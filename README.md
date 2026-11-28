@@ -2,6 +2,8 @@
 
 [🇫🇷](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/LISEZMOI.md) · [🇬🇧](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/README.md)
 
+[![check](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml)
+
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
 data, the code and the figures behind the study that measures it, flow by flow, among 69 companies that make or buy
 AI and the governments that fund them.
