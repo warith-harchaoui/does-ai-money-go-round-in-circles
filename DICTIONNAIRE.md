@@ -85,7 +85,7 @@ flux restent à part dans tout compte de l'argent public.
 contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 20261122).
 
 
-## `debt/instruments.csv` (100 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
+## `debt/instruments.csv` (130 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
 
 | colonne | sens |
 |---|---|
@@ -117,7 +117,7 @@ contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 
 
 | fichier | contenu |
 |---|---|
-| `lenders.csv` | 27 prêteurs : identifiant, nom, type par défaut, région, `dataset_node` quand le prêteur est l'une des 69 entreprises |
+| `lenders.csv` | 32 prêteurs : identifiant, nom, type par défaut, région, `dataset_node` quand le prêteur est l'une des 69 entreprises |
 | `tranches.csv` | 158 tranches obligataires copiées des fiches de prix : émetteur, date, devise, année d'échéance, taux variable, principal (Md, devise locale), coupon |
 | `maturities.csv` | échéanciers de remboursement des dépôts réglementaires (Oracle, CoreWeave, Meta, SpaceX) |
 | `equity_raises.csv` | capital levé en bourse par les mêmes entreprises (hors relevé), pour la comparaison dette-capital |

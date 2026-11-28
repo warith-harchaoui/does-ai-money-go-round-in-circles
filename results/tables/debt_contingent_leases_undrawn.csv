@@ -6,11 +6,18 @@ D032,undrawn,coreweave,,bank_syndicate_undisclosed,revolving_credit,0.754,0.754,
 D043,contingent,meta,meta,beignet_investor,residual_value_guarantee,41.493,41.493,41.493,41.493,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
 D044,lease_commitment,meta,,dc_lessors,lease,355.73,355.73,355.73,355.73,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
 D067,lease_commitment,amazon,,dc_lessors,lease,164.922,164.922,164.922,164.922,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
-D083,contingent,fluidstack,google,wulf_compute,lease_backstop,3.2,3.2,3.2,3.2,2025-08,press,https://finviz.com/news/142964/terawulf-announces-fluidstack-expansion-with-160-mw-cb-5-lease-at-lake-mariner
-D084,contingent,fluidstack,google,cipher_mining,lease_backstop,1.73,1.73,1.73,1.73,2025-11,press,https://sacra.com/research/fluidstack
-D085,undrawn,openai,,jpmorgan,revolving_credit,≈ 4.7,4.7,4.7,4.7,2026-04,press,https://itbrief.com.au/story/openai-raises-usd-122-billion-in-record-ai-funding
+D083,contingent,fluidstack,google,wulf_compute,lease_backstop,3.2,3.2,3.2,3.2,2025-08-18,primary,https://www.citybiz.co/article/732661/terawulf-announces-fluidstack-expansion-with-160-mw-cb-5-lease-at-lake-mariner/
+D084,contingent,fluidstack,google,cipher_mining,lease_backstop,1.73,1.73,1.73,1.73,2025-11-20,primary,https://finviz.com/news/234782/cipher-mining-signs-additional-56-mw-10-year-ai-hosting-agreement-with-fluidstack
+D085,undrawn,openai,,jpmorgan,revolving_credit,≈ 4.7,4.7,4.7,4.7,2026-04-07,press,https://itbrief.com.au/story/openai-raises-usd-122-billion-in-record-ai-funding
 D086,contingent,openai,nvidia,sb_energy,lease_guarantee,up to 105,0.0,105.0,105.0,2026-08-17,press,https://www.thestar.com.my/tech/tech-news/2026/08/17/nvidia-to-invest-15-billion-in-sb-energy-under-openai-data-center-deal
 D087,undrawn,anthropic,,morgan_stanley,revolving_credit,15,15.0,15.0,15.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
 D088,undrawn,anthropic,,broadcom,vendor_convertible_note_facility,up to 42,0.0,42.0,42.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
-D089,undrawn,anthropic,,google,vendor_convertible_note_facility,up to 10,0.0,10.0,10.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
+D089,undrawn,anthropic,,google,vendor_convertible_note_facility,up to 10,0.0,10.0,10.0,2026-11-20,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
 D090,lease_commitment,anthropic,,broadcom,lease,161.2,161.2,161.2,161.2,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
+D103,undrawn,coreweave,,jpmorgan,gpu_backed_loan,≈ 1.045,1.045,1.045,1.045,2026-09-30,primary,https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf
+D105,contingent,fluidstack,google,flash_compute,lease_backstop,1.3,1.3,1.3,1.3,2025-10-28,press,https://www.theblock.co/amp/post/376561/terawulf-expands-ai-push-9-5-billion-usd-google-backed-fluidstack-joint-venture-stock-jumps
+D107,contingent,fluidstack,google,hut8_dc,lease_backstop,≈ 7.0,7.0,7.0,7.0,2025-12-17,primary,https://www.sec.gov/Archives/edgar/data/1964789/000110465925122052/hut-20251217xex99d1.htm
+D109,lease_commitment,musk,,apollo,lease,≈ 40,40.0,40.0,40.0,2026-10-24,primary,https://www.sec.gov/Archives/edgar/data/1181412/000110465926118614/tm2628247d1_8k.htm
+D125,undrawn,amazon,,oem_undisclosed,vendor_financing,up to ≈ 80,0.0,80.0,80.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
+D126,undrawn,anthropic,,amazon,vendor_convertible_note_facility,up to 15,0.0,15.0,15.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
+D129,contingent,amazon,amazon,stingray_compute,lease_guarantee,≈ 2.0,2.0,2.0,2.0,2026-06-08,primary,https://www.sec.gov/Archives/edgar/data/1819989/000095010326008635/dp248110_ex9901.htm

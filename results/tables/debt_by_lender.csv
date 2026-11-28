@@ -1,19 +1,21 @@
 lender_id,lender_label,lender_type,bn_mid,n,share_mid
-bond_market,Bond market (holders not published),bond_market,438.6863367485209,41,0.6601717590991424
-jpmorgan,JPMorgan Chase,bank,49.855,6,0.07502595885213358
-pimco,Pimco,bond_market,41.3,2,0.06215168188934143
-bank_syndicate_undisclosed,Bank syndicate (not published),bank,37.25,4,0.05605690436750529
-goldman_sachs,Goldman Sachs,bank,18.0,1,0.027087900097049533
-citi,Citibank,bank,17.5,1,0.026335458427687048
-undisclosed_lenders,Lenders not published,undisclosed,14.363999999999999,2,0.021616144277445525
-valor,Valor Equity Partners,private_credit,12.897,1,0.01940848041953599
-macquarie,Macquarie,private_credit,10.0,1,0.015048833387249742
-oem_undisclosed,Equipment makers (not named),supplier,7.661,2,0.011528911257972027
-morgan_stanley,Morgan Stanley,bank,5.072,2,0.007632768294013069
-mufg,MUFG,bank,4.583,1,0.0068968803413765566
-blackstone,Blackstone,private_credit,3.9349999999999996,2,0.0059217159378827725
-pimco,Pimco,private_credit,1.4,1,0.0021068366742149638
-bank_syndicate_fr,French-led bank syndicate,bank,0.83,1,0.0012490531711417284
-brookfield,Brookfield Asset Management,private_credit,0.75,1,0.0011286625040437307
-upper90,Upper90,private_credit,0.225,1,0.0003385987512131192
-magnetar,Magnetar,private_credit,0.195,1,0.00029345225105136994
+bond_market,Bond market (holders not published),bond_market,481.70021213061494,59,0.6699751454255812
+jpmorgan,JPMorgan Chase,bank,49.855,6,0.06934107570236106
+pimco,Pimco,bond_market,41.3,2,0.05744231123272514
+bank_syndicate_undisclosed,Bank syndicate (not published),bank,39.25,4,0.054591058495991815
+citi,Citibank,bank,21.0,2,0.02920795486409753
+goldman_sachs,Goldman Sachs,bank,18.0,1,0.025035389883512168
+undisclosed_lenders,Lenders not published,undisclosed,15.764,3,0.021925438117982546
+valor,Valor Equity Partners,private_credit,12.897,1,0.01793785685153647
+macquarie,Macquarie,private_credit,10.0,1,0.013908549935284538
+oem_undisclosed,Equipment makers (not named),supplier,7.661,2,0.010655340105421485
+mufg,MUFG,bank,5.3580000000000005,2,0.007452201055325456
+morgan_stanley,Morgan Stanley,bank,5.072,2,0.007054416527176318
+blackstone,Blackstone,private_credit,3.9349999999999996,2,0.005473014399534465
+natixis,"Natixis, MUFG, Société Générale",bank,3.0,1,0.004172564980585361
+pimco,Pimco,private_credit,1.4,1,0.0019471969909398352
+bank_syndicate_fr,French-led bank syndicate,bank,0.83,1,0.0011544096446286167
+bank_syndicate_nordic,"Nordic bank syndicate (ABN AMRO, DNB, Nordea)",bank,0.79,1,0.0010987754448874786
+brookfield,Brookfield Asset Management,private_credit,0.75,1,0.0010431412451463403
+upper90,Upper90,private_credit,0.225,1,0.0003129423735439021
+magnetar,Magnetar,private_credit,0.195,1,0.0002712167237380485

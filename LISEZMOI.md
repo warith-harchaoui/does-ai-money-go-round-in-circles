@@ -47,9 +47,9 @@ GitHub affiche chaque fichier CSV ci-dessous comme un tableau consultable, avec 
 | [`data/flows_states.csv`](data/flows_states.csv) | 134 | chaque flux entre un État (ou un fonds public) et une entreprise |
 | [`data/nodes.csv`](data/nodes.csv) | 69 | les entreprises : zone, couche (matériel, calcul, modèles, usages), valeur en Bourse et sa source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 123 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 100 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 130 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 158 | les tranches d'obligations, recopiées des fiches de prix |
-| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 27 | les prêteurs et leur type |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 32 | les prêteurs et leur type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | les échéanciers des comptes déposés |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | les capitaux levés en Bourse |
 

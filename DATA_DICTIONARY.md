@@ -83,7 +83,7 @@ sellers' own geographic revenue disclosures (China, ten sellers). It is kept apa
 the 2,000 draws of each uncertainty scenario (seed 20261122).
 
 
-## `debt/instruments.csv` (100 rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (130 rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|
@@ -115,7 +115,7 @@ the 2,000 draws of each uncertainty scenario (seed 20261122).
 
 | file | content |
 |---|---|
-| `lenders.csv` | 27 lenders: id, label, default type, region, `dataset_node` when the lender is one of the 69 companies |
+| `lenders.csv` | 32 lenders: id, label, default type, region, `dataset_node` when the lender is one of the 69 companies |
 | `tranches.csv` | 158 bond tranches copied from the term sheets: issuer, offering date, currency, maturity year, floating, principal (bn, local currency), coupon |
 | `maturities.csv` | principal repayment schedules of the filings (Oracle, CoreWeave, Meta, SpaceX) |
 | `equity_raises.csv` | equity sold on public markets by the same companies (not in the dataset), for the debt-equity comparison |
