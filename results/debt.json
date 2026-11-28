@@ -101,12 +101,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 248.0,
    "labs_promises_low": 248.0,
-   "all_promises_mid": 258.26,
+   "all_promises_mid": 258.21,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.049,
    "debt_high_over_value": 0.068,
    "debt_mid_over_labs_promises_mid": 0.523,
-   "debt_mid_over_all_promises_mid": 0.502
+   "debt_mid_over_all_promises_mid": 0.503
   },
   "meta": {
    "debt_low": 39.6,
@@ -331,12 +331,12 @@
    "value_measure": "valuation",
    "labs_promises_mid": 0.0,
    "labs_promises_low": 0.0,
-   "all_promises_mid": 6.115,
+   "all_promises_mid": 5.765,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.032,
    "debt_high_over_value": 0.032,
    "debt_mid_over_labs_promises_mid": null,
-   "debt_mid_over_all_promises_mid": 0.159
+   "debt_mid_over_all_promises_mid": 0.169
   },
   "mistral": {
    "debt_low": 0.83,
@@ -828,20 +828,20 @@
   "nscale": {
    "debt_mid": 5.35,
    "debt_low": 0.0,
-   "equity_dataset_companies_mid": 0.39,
+   "equity_dataset_companies_mid": 0.5,
    "equity_dataset_states_mid": 0.0,
    "equity_markets_mid": 0.0,
-   "debt_share_vs_dataset_equity": 0.932,
-   "debt_share_vs_all_equity": 0.932
+   "debt_share_vs_dataset_equity": 0.915,
+   "debt_share_vs_all_equity": 0.915
   },
   "crusoe": {
    "debt_mid": 0.975,
    "debt_low": 0.0,
-   "equity_dataset_companies_mid": 0.14,
+   "equity_dataset_companies_mid": 0.12,
    "equity_dataset_states_mid": 0.5,
    "equity_markets_mid": 0.0,
-   "debt_share_vs_dataset_equity": 0.604,
-   "debt_share_vs_all_equity": 0.604
+   "debt_share_vs_dataset_equity": 0.611,
+   "debt_share_vs_all_equity": 0.611
   },
   "mistral": {
    "debt_mid": 0.83,

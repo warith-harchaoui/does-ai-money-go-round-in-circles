@@ -61,7 +61,16 @@
   <rect x="140.00" y="118.00" width="195.11" height="17.00" rx="0.0" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
   <text x="437.00" y="131.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 1.1</text>
   <text x="616.00" y="131.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">25 / 22</text>
-  <svg x="73.04" y="142.51" width="57.30" height="25.62" viewBox="-6.792 -6.7876 1138.1821 508.8251" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cerebras">
+  <svg x="26.05" y="147.52" width="104.57" height="14.64" viewBox="-1.8584 -1.3897 234.0651 32.7795" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Oracle">
+    <title>Oracle</title>
+    <svg xmlns="http://www.w3.org/2000/svg" x="-2.31" y="-2.31" width="235.428" height="34.62" viewBox="-2.31 -2.31 235.428 34.62">
+      <path d="M99.61,19.52h15.24l-8.05-13L92,30H85.27l18-28.17a4.29,4.29,0,0,1,7-.05L128.32,30h-6.73l-3.17-5.25H103l-3.36-5.23m69.93,5.23V0.28h-5.72V27.16a2.76,2.76,0,0,0,.85,2,2.89,2.89,0,0,0,2.08.87h26l3.39-5.25H169.54M75,20.38A10,10,0,0,0,75,.28H50V30h5.71V5.54H74.65a4.81,4.81,0,0,1,0,9.62H58.54L75.6,30h8.29L72.43,20.38H75M14.88,30H32.15a14.86,14.86,0,0,0,0-29.71H14.88a14.86,14.86,0,1,0,0,29.71m16.88-5.23H15.26a9.62,9.62,0,0,1,0-19.23h16.5a9.62,9.62,0,1,1,0,19.23M140.25,30h17.63l3.34-5.23H140.64a9.62,9.62,0,1,1,0-19.23h16.75l3.38-5.25H140.25a14.86,14.86,0,1,0,0,29.71m69.87-5.23a9.62,9.62,0,0,1-9.26-7h24.42l3.36-5.24H200.86a9.61,9.61,0,0,1,9.26-7h16.76l3.35-5.25h-20.5a14.86,14.86,0,0,0,0,29.71h17.63l3.35-5.23h-20.6" transform="translate(-0.02 0)" style="fill:#C74634"/>
+    </svg>
+  </svg>
+  <rect x="140.00" y="146.00" width="187.92" height="17.00" rx="0.0" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
+  <text x="437.00" y="159.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 0.95</text>
+  <text x="616.00" y="159.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">300 / 316</text>
+  <svg x="73.04" y="170.51" width="57.30" height="25.62" viewBox="-6.792 -6.7876 1138.1821 508.8251" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cerebras">
     <title>Cerebras</title>
     <svg xmlns="http://www.w3.org/2000/svg" x="-11.246" y="-11.246" width="1147.09" height="517.742" viewBox="-11.246 -11.246 1147.09 517.742">
       <g transform="translate(-2.2762e-5 -.00037576)">
@@ -77,18 +86,9 @@
       </g>
     </svg>
   </svg>
-  <rect x="140.00" y="146.00" width="189.79" height="17.00" rx="0.0" fill="#EEE2DB" stroke="#A8704D" stroke-width="1.1"/>
-  <text x="437.00" y="159.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 1.00</text>
-  <text x="616.00" y="159.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">20 / 20</text>
-  <svg x="26.05" y="175.52" width="104.57" height="14.64" viewBox="-1.8584 -1.3897 234.0651 32.7795" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Oracle">
-    <title>Oracle</title>
-    <svg xmlns="http://www.w3.org/2000/svg" x="-2.31" y="-2.31" width="235.428" height="34.62" viewBox="-2.31 -2.31 235.428 34.62">
-      <path d="M99.61,19.52h15.24l-8.05-13L92,30H85.27l18-28.17a4.29,4.29,0,0,1,7-.05L128.32,30h-6.73l-3.17-5.25H103l-3.36-5.23m69.93,5.23V0.28h-5.72V27.16a2.76,2.76,0,0,0,.85,2,2.89,2.89,0,0,0,2.08.87h26l3.39-5.25H169.54M75,20.38A10,10,0,0,0,75,.28H50V30h5.71V5.54H74.65a4.81,4.81,0,0,1,0,9.62H58.54L75.6,30h8.29L72.43,20.38H75M14.88,30H32.15a14.86,14.86,0,0,0,0-29.71H14.88a14.86,14.86,0,1,0,0,29.71m16.88-5.23H15.26a9.62,9.62,0,0,1,0-19.23h16.5a9.62,9.62,0,1,1,0,19.23M140.25,30h17.63l3.34-5.23H140.64a9.62,9.62,0,1,1,0-19.23h16.75l3.38-5.25H140.25a14.86,14.86,0,1,0,0,29.71m69.87-5.23a9.62,9.62,0,0,1-9.26-7h24.42l3.36-5.24H200.86a9.61,9.61,0,0,1,9.26-7h16.76l3.35-5.25h-20.5a14.86,14.86,0,0,0,0,29.71h17.63l3.35-5.23h-20.6" transform="translate(-0.02 0)" style="fill:#C74634"/>
-    </svg>
-  </svg>
-  <rect x="140.00" y="174.00" width="187.92" height="17.00" rx="0.0" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
-  <text x="437.00" y="187.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 0.95</text>
-  <text x="616.00" y="187.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">300 / 316</text>
+  <rect x="140.00" y="174.00" width="161.20" height="17.00" rx="0.0" fill="#EEE2DB" stroke="#A8704D" stroke-width="1.1"/>
+  <text x="437.00" y="187.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 0.50</text>
+  <text x="616.00" y="187.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">10 / 20</text>
   <svg x="34.46" y="204.03" width="96.11" height="14.06" viewBox="-1.2511 -1.2404 242.5021 35.4806" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Broadcom">
     <title>Broadcom</title>
     <svg xmlns="http://www.w3.org/2000/svg" x="-2.2" y="-2.2" width="244.4" height="37.4" viewBox="-2.2 -2.2 244.4 37.4">
