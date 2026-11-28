@@ -16,10 +16,10 @@
   "fx": "ECB reference rate on or before each row's as_of date"
  },
  "inventory": {
-  "rows": 130,
-  "rows_counted_as_debt": 104,
+  "rows": 132,
+  "rows_counted_as_debt": 106,
   "rows_by_layer": {
-   "debt": 104,
+   "debt": 106,
    "undrawn": 10,
    "contingent": 7,
    "lease_commitment": 5,
@@ -29,7 +29,7 @@
   },
   "final_borrowers": 18,
   "final_borrowers_in_dataset": 18,
-  "vehicles": 19,
+  "vehicles": 21,
   "lenders": 32,
   "lenders_by_type": {
    "bank": 9,
@@ -40,28 +40,51 @@
    "undisclosed": 1,
    "lessor": 1
   },
-  "rows_primary_source": 100,
-  "rows_press": 30,
+  "rows_primary_source": 101,
+  "rows_press": 31,
   "tranches": 158
  },
  "totals": {
   "ai_debt": {
-   "low": 280.697,
-   "mid": 718.982,
-   "high": 1148.091
+   "low": 307.697,
+   "mid": 745.982,
+   "high": 1175.091
   },
-  "ai_debt_direct_mid": 297.022,
+  "ai_debt_direct_mid": 324.022,
   "ai_debt_ai_era_mid": 421.961,
   "legacy_mid": 246.693,
   "undrawn_high": 182.416,
   "proof_mix_mid": {
-   "reported": 0.91,
-   "reported_converted": 0.059,
-   "estimated": 0.031
+   "reported": 0.913,
+   "reported_converted": 0.057,
+   "estimated": 0.03
   },
-  "primary_source_share_mid": 0.715
+  "primary_source_share_mid": 0.696
  },
  "by_borrower": {
+  "google": {
+   "debt_low": 27.0,
+   "debt_mid": 142.513,
+   "debt_high": 165.434,
+   "balance_sheet_mid": 120.513,
+   "off_balance_mid": 22.0,
+   "legacy_mid": 22.921,
+   "undrawn_high": 0.0,
+   "n_rows_counted": 15.0,
+   "reported_share_mid": 1.0,
+   "primary_source_share_mid": 0.846,
+   "in_dataset": true,
+   "value_bn_usd": 3260.0,
+   "value_measure": "market cap",
+   "labs_promises_mid": 123.3,
+   "labs_promises_low": 123.3,
+   "all_promises_mid": 184.89,
+   "debt_low_over_value": 0.008,
+   "debt_mid_over_value": 0.044,
+   "debt_high_over_value": 0.051,
+   "debt_mid_over_labs_promises_mid": 1.156,
+   "debt_mid_over_all_promises_mid": 0.771
+  },
   "amazon": {
    "debt_low": 2.81,
    "debt_mid": 132.583,
@@ -130,29 +153,6 @@
    "debt_high_over_value": 0.106,
    "debt_mid_over_labs_promises_mid": 818.486,
    "debt_mid_over_all_promises_mid": 105.839
-  },
-  "google": {
-   "debt_low": 0.0,
-   "debt_mid": 115.513,
-   "debt_high": 138.434,
-   "balance_sheet_mid": 115.513,
-   "off_balance_mid": 0.0,
-   "legacy_mid": 22.921,
-   "undrawn_high": 0.0,
-   "n_rows_counted": 13.0,
-   "reported_share_mid": 1.0,
-   "primary_source_share_mid": 1.0,
-   "in_dataset": true,
-   "value_bn_usd": 3260.0,
-   "value_measure": "market cap",
-   "labs_promises_mid": 123.3,
-   "labs_promises_low": 123.3,
-   "all_promises_mid": 184.89,
-   "debt_low_over_value": 0.0,
-   "debt_mid_over_value": 0.035,
-   "debt_high_over_value": 0.042,
-   "debt_mid_over_labs_promises_mid": 0.937,
-   "debt_mid_over_all_promises_mid": 0.625
   },
   "softbank": {
    "debt_low": 33.007,
@@ -478,31 +478,31 @@
   }
  },
  "shares_mid": {
-  "gpu_collateral": 0.064,
-  "data_center_collateral": 0.192,
-  "gpu_or_data_center": 0.256,
-  "gpu_data_center_or_equipment": 0.269,
-  "off_balance": 0.192,
-  "private_credit_strict": 0.041,
+  "gpu_collateral": 0.091,
+  "data_center_collateral": 0.185,
+  "gpu_or_data_center": 0.276,
+  "gpu_data_center_or_equipment": 0.288,
+  "off_balance": 0.215,
+  "private_credit_strict": 0.039,
   "private_credit_incl_private_placements": 0.172,
   "by_lender_type": {
-   "bond_market": 0.727,
-   "bank": 0.199,
-   "private_credit": 0.041,
-   "undisclosed": 0.022,
-   "supplier": 0.011
+   "bond_market": 0.701,
+   "bank": 0.221,
+   "private_credit": 0.039,
+   "undisclosed": 0.028,
+   "supplier": 0.01
   },
   "by_instrument": {
-   "bond": 0.597,
-   "project_bond": 0.095,
-   "project_loan": 0.08,
-   "margin_loan": 0.049,
-   "gpu_backed_loan": 0.046,
-   "term_loan": 0.042,
-   "convertible_bond": 0.033,
-   "sale_leaseback": 0.018,
+   "bond": 0.575,
+   "project_bond": 0.092,
+   "project_loan": 0.077,
+   "gpu_backed_loan": 0.074,
+   "term_loan": 0.047,
+   "margin_loan": 0.047,
+   "convertible_bond": 0.032,
+   "sale_leaseback": 0.017,
    "construction_loan": 0.017,
-   "vendor_financing": 0.011,
+   "vendor_financing": 0.01,
    "bridge_loan": 0.005,
    "revolving_credit": 0.003,
    "credit_facility": 0.002,
@@ -510,15 +510,15 @@
    "customer_deposit_loan": 0.0
   },
   "direct_only": {
-   "gpu_or_data_center": 0.62,
-   "off_balance": 0.465,
-   "private_credit_strict": 0.099,
+   "gpu_or_data_center": 0.636,
+   "off_balance": 0.495,
+   "private_credit_strict": 0.091,
    "by_lender_type": {
-    "bond_market": 0.483,
-    "bank": 0.339,
-    "private_credit": 0.099,
-    "undisclosed": 0.053,
-    "supplier": 0.026
+    "bond_market": 0.443,
+    "bank": 0.379,
+    "private_credit": 0.091,
+    "undisclosed": 0.064,
+    "supplier": 0.024
    }
   }
  },
@@ -527,61 +527,61 @@
    "label": "Bond market (holders not published)",
    "type": "bond_market",
    "bn_mid": 481.7,
-   "share_mid": 0.67
+   "share_mid": 0.646
   },
   "jpmorgan": {
    "label": "JPMorgan Chase",
    "type": "bank",
    "bn_mid": 49.855,
-   "share_mid": 0.069
+   "share_mid": 0.067
   },
   "pimco": {
    "label": "Pimco",
    "type": "bond_market",
    "bn_mid": 41.3,
-   "share_mid": 0.057
+   "share_mid": 0.055
+  },
+  "goldman_sachs": {
+   "label": "Goldman Sachs",
+   "type": "bank",
+   "bn_mid": 40.0,
+   "share_mid": 0.054
   },
   "bank_syndicate_undisclosed": {
    "label": "Bank syndicate (not published)",
    "type": "bank",
    "bn_mid": 39.25,
-   "share_mid": 0.055
+   "share_mid": 0.053
   },
   "citi": {
    "label": "Citibank",
    "type": "bank",
    "bn_mid": 21.0,
-   "share_mid": 0.029
-  },
-  "goldman_sachs": {
-   "label": "Goldman Sachs",
-   "type": "bank",
-   "bn_mid": 18.0,
-   "share_mid": 0.025
+   "share_mid": 0.028
   },
   "undisclosed_lenders": {
    "label": "Lenders not published",
    "type": "undisclosed",
-   "bn_mid": 15.764,
-   "share_mid": 0.022
+   "bn_mid": 20.764,
+   "share_mid": 0.028
   },
   "valor": {
    "label": "Valor Equity Partners",
    "type": "private_credit",
    "bn_mid": 12.897,
-   "share_mid": 0.018
+   "share_mid": 0.017
   },
   "macquarie": {
    "label": "Macquarie",
    "type": "private_credit",
    "bn_mid": 10.0,
-   "share_mid": 0.014
+   "share_mid": 0.013
   },
   "oem_undisclosed": {
    "label": "Equipment makers (not named)",
    "type": "supplier",
    "bn_mid": 7.661,
-   "share_mid": 0.011
+   "share_mid": 0.01
   },
   "mufg": {
    "label": "MUFG",
@@ -598,8 +598,8 @@
  },
  "maturities": {
   "due_before_2031_mid": 140.066,
-  "unknown_maturity_mid": 167.19,
-  "share_due_before_2031_of_known": 0.254,
+  "unknown_maturity_mid": 189.19,
+  "share_due_before_2031_of_known": 0.252,
   "by_borrower": {
    "alibaba": {
     "debt_mid": 4.732,
@@ -632,9 +632,9 @@
     "unknown_maturity_mid": 10.0
    },
    "google": {
-    "debt_mid": 115.513,
+    "debt_mid": 142.513,
     "due_before_2031_mid": 20.177,
-    "unknown_maturity_mid": 7.532
+    "unknown_maturity_mid": 29.532
    },
    "meta": {
     "debt_mid": 122.773,
@@ -714,15 +714,15 @@
   }
  },
  "gpu_secured": {
-  "bn_mid": 45.986,
-  "bn_low": 31.311,
-  "rows": 13,
+  "bn_mid": 67.986,
+  "bn_low": 53.311,
+  "rows": 14,
   "with_known_tenor_mid": 18.414,
   "weighted_tenor_years": 5.494,
   "outlives_3y_gpu_mid": 18.414,
   "outlives_6y_gpu_mid": 0.0,
   "due_before_2031_mid": 7.033,
-  "unknown_maturity_mid": 27.572
+  "unknown_maturity_mid": 49.572
  },
  "contingent": {
   "by_guarantor_high": {
@@ -863,6 +863,15 @@
   }
  },
  "debt_vs_equity": {
+  "google": {
+   "debt_mid": 142.513,
+   "debt_low": 27.0,
+   "equity_dataset_companies_mid": 0.0,
+   "equity_dataset_states_mid": 3.171,
+   "equity_markets_mid": 84.75,
+   "debt_share_vs_dataset_equity": 0.978,
+   "debt_share_vs_all_equity": 0.618
+  },
   "amazon": {
    "debt_mid": 132.583,
    "debt_low": 2.81,
@@ -889,15 +898,6 @@
    "equity_markets_mid": 35.0,
    "debt_share_vs_dataset_equity": 0.967,
    "debt_share_vs_all_equity": 0.758
-  },
-  "google": {
-   "debt_mid": 115.513,
-   "debt_low": 0.0,
-   "equity_dataset_companies_mid": 0.0,
-   "equity_dataset_states_mid": 3.171,
-   "equity_markets_mid": 84.75,
-   "debt_share_vs_dataset_equity": 0.973,
-   "debt_share_vs_all_equity": 0.568
   },
   "softbank": {
    "debt_mid": 61.569,

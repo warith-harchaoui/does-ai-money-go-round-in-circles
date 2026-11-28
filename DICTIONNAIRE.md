@@ -85,7 +85,7 @@ flux restent à part dans tout compte de l'argent public.
 contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 20261122).
 
 
-## `debt/instruments.csv` (130 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
+## `debt/instruments.csv` (132 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
 
 | colonne | sens |
 |---|---|

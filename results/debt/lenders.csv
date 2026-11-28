@@ -6,7 +6,7 @@ bank_syndicate_fr,French-led bank syndicate,bank,banque,europe,,"Bpifrance (publ
 jpmorgan,JPMorgan Chase,bank,banque,usa,,,,49.855,9
 mufg,MUFG,bank,banque,japon,,,,5.3580000000000005,3
 morgan_stanley,Morgan Stanley,bank,banque,usa,,,,5.072,4
-goldman_sachs,Goldman Sachs,bank,banque,usa,,,,18.0,1
+goldman_sachs,Goldman Sachs,bank,banque,usa,,,,40.0,2
 citi,Citibank,bank,banque,usa,,,,21.0,2
 blackstone,Blackstone,private_credit,crédit privé,usa,,,,3.9349999999999996,2
 magnetar,Magnetar,private_credit,crédit privé,usa,,also an early CoreWeave shareholder,aussi actionnaire de la première heure de CoreWeave,0.195,1
@@ -20,7 +20,7 @@ oem_undisclosed,Equipment makers (not named),supplier,fournisseur,world,,origina
 broadcom,Broadcom,supplier,fournisseur,usa,broadcom,lessor and note facility to Anthropic,bailleur et facilité de billets pour Anthropic,0.0,2
 google,Google,supplier,fournisseur,usa,google,convertible note facility to Anthropic; guarantor of Fluidstack's leases,facilité de billets convertibles pour Anthropic ; garant des loyers de Fluidstack,0.0,1
 amazon,Amazon,supplier,fournisseur,usa,amazon,rollover notes from its investment in Anthropic,billets issus de son investissement dans Anthropic,0.0,2
-undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,15.764,4
+undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,20.764,5
 dc_lessors,Data-centre lessors,lessor,bailleur,world,,owners of leased data centres (lease commitments not yet commenced),propriétaires des centres de données loués (baux pas encore commencés),0.0,3
 beignet_investor,Beignet Investor LLC (Hyperion),vehicle,véhicule,usa,,beneficiary of Meta's residual value guarantee,bénéficiaire de la garantie de valeur résiduelle de Meta,0.0,1
 wulf_compute,WULF Compute (TeraWulf),vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google,0.0,1

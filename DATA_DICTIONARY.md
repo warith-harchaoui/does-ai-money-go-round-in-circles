@@ -83,7 +83,7 @@ sellers' own geographic revenue disclosures (China, ten sellers). It is kept apa
 the 2,000 draws of each uncertainty scenario (seed 20261122).
 
 
-## `debt/instruments.csv` (130 rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (132 rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|
