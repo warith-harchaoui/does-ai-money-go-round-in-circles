@@ -86,6 +86,7 @@ conda env create -f environment.yaml      # ou : pip install -r requirements.txt
 conda activate does-ai-money-go-round-in-circles
 make all                                  # results/, results/debt/ et report/gen/*/nombres.tex
 make report                               # les deux rapports PDF (il faut TeX Live avec LuaLaTeX et biber)
+make check                                # contrôles de cohérence de chaque table de data/
 ```
 
 - `src/csai/amounts.py` lit les montants tels qu'ils sont écrits dans les tables (`13`, `≈ 41/yr`, `up to 40`,
