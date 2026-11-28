@@ -120,6 +120,21 @@ Voir [CITATION.cff](CITATION.cff), ou :
 > Warith Harchaoui (2026). *L'argent de l'IA tourne-t-il en rond ?* deraison.ai.
 > https://deraison.ai/blog/argent-ia-tourne-en-rond
 
+En BibTeX :
+
+```bibtex
+@misc{harchaoui2026argentia,
+  author       = {Harchaoui, Warith},
+  title        = {L'argent de l'{IA} tourne-t-il en rond~?},
+  year         = {2026},
+  month        = nov,
+  publisher    = {deraison.ai},
+  howpublished = {\url{https://deraison.ai/blog/argent-ia-tourne-en-rond}},
+  note         = {Rapport technique, données et code : \url{https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles}. Données CC BY 4.0, code BSD 3-Clause},
+  language     = {french}
+}
+```
+
 ## Un flux manque ?
 
 Cette étude ne demande qu'à s'agrandir. Écrivez à Warith Harchaoui à

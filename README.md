@@ -118,6 +118,20 @@ See [CITATION.cff](CITATION.cff), or:
 > Warith Harchaoui (2026). *Does AI money go round in circles?* deraison.ai.
 > https://deraison.ai/en/blog/does-ai-money-go-round-in-circles
 
+In BibTeX:
+
+```bibtex
+@misc{harchaoui2026aimoney,
+  author       = {Harchaoui, Warith},
+  title        = {Does {AI} Money Go Round in Circles?},
+  year         = {2026},
+  month        = nov,
+  publisher    = {deraison.ai},
+  howpublished = {\url{https://deraison.ai/en/blog/does-ai-money-go-round-in-circles}},
+  note         = {Technical report, data and code: \url{https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles}. Data CC BY 4.0, code BSD 3-Clause}
+}
+```
+
 ## A missing flow?
 
 This study is only too glad to grow. Write to Warith Harchaoui at
