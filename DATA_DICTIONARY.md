@@ -101,7 +101,7 @@ the 2,000 draws of each uncertainty scenario (seed 20261122).
 | `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates as published; first and last maturity years |
 | `tranche_keys` | links to `tranches.csv` (`;`-separated) when the term sheet gives every tranche |
 | `coupon_or_margin` | coupon, spread or effective rate when published |
-| `collateral` | none, gpu, data_center, equipment, leases, shares, all_assets, undisclosed |
+| `collateral` | none, gpu, data_center, equipment, leases, shares, cash, all_assets, undisclosed |
 | `guarantor` | who guarantees (Meta's residual value guarantee, Google's backstops, Nvidia's guarantee) |
 | `off_balance` | True when the debt is not on the final borrower's balance sheet |
 | `recourse_to_final_borrower` | full, limited, none, or the form of recourse |
@@ -116,7 +116,7 @@ the 2,000 draws of each uncertainty scenario (seed 20261122).
 | file | content |
 |---|---|
 | `lenders.csv` | 32 lenders: id, label, default type, region, `dataset_node` when the lender is one of the 69 companies |
-| `tranches.csv` | 158 bond tranches copied from the term sheets: issuer, offering date, currency, maturity year, floating, principal (bn, local currency), coupon |
+| `tranches.csv` | 203 bond tranches copied from the term sheets and issue notices: issuer, offering date, currency, maturity year, floating, principal (bn, local currency), coupon |
 | `maturities.csv` | principal repayment schedules of the filings (Oracle, CoreWeave, Meta, SpaceX) |
 | `equity_raises.csv` | equity sold on public markets by the same companies (not in the dataset), for the debt-equity comparison |
 

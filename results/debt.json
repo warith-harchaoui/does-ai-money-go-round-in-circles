@@ -40,9 +40,9 @@
    "undisclosed": 1,
    "lessor": 1
   },
-  "rows_primary_source": 101,
-  "rows_press": 31,
-  "tranches": 158
+  "rows_primary_source": 103,
+  "rows_press": 29,
+  "tranches": 203
  },
  "totals": {
   "ai_debt": {
@@ -59,7 +59,7 @@
    "reported_converted": 0.057,
    "estimated": 0.03
   },
-  "primary_source_share_mid": 0.696
+  "primary_source_share_mid": 0.725
  },
  "by_borrower": {
   "google": {
@@ -164,7 +164,7 @@
    "undrawn_high": 0.0,
    "n_rows_counted": 7.0,
    "reported_share_mid": 1.0,
-   "primary_source_share_mid": 0.239,
+   "primary_source_share_mid": 0.594,
    "in_dataset": true,
    "value_bn_usd": 108.7,
    "value_measure": "market cap",
@@ -597,9 +597,9 @@
   }
  },
  "maturities": {
-  "due_before_2031_mid": 140.066,
-  "unknown_maturity_mid": 189.19,
-  "share_due_before_2031_of_known": 0.252,
+  "due_before_2031_mid": 172.635,
+  "unknown_maturity_mid": 122.774,
+  "share_due_before_2031_of_known": 0.277,
   "by_borrower": {
    "alibaba": {
     "debt_mid": 4.732,
@@ -608,13 +608,13 @@
    },
    "amazon": {
     "debt_mid": 132.583,
-    "due_before_2031_mid": 42.95,
-    "unknown_maturity_mid": 3.375
+    "due_before_2031_mid": 44.028,
+    "unknown_maturity_mid": 0.0
    },
    "baidu": {
     "debt_mid": 1.994,
-    "due_before_2031_mid": 0.617,
-    "unknown_maturity_mid": 1.377
+    "due_before_2031_mid": 1.65,
+    "unknown_maturity_mid": 0.0
    },
    "coreweave": {
     "debt_mid": 51.255,
@@ -633,8 +633,8 @@
    },
    "google": {
     "debt_mid": 142.513,
-    "due_before_2031_mid": 20.177,
-    "unknown_maturity_mid": 29.532
+    "due_before_2031_mid": 22.142,
+    "unknown_maturity_mid": 22.0
    },
    "meta": {
     "debt_mid": 122.773,
@@ -658,8 +658,8 @@
    },
    "nebius": {
     "debt_mid": 14.225,
-    "due_before_2031_mid": 4.275,
-    "unknown_maturity_mid": 5.95
+    "due_before_2031_mid": 7.825,
+    "unknown_maturity_mid": 0.0
    },
    "nscale": {
     "debt_mid": 6.14,
@@ -673,13 +673,13 @@
    },
    "softbank": {
     "debt_mid": 61.569,
-    "due_before_2031_mid": 25.0,
-    "unknown_maturity_mid": 36.569
+    "due_before_2031_mid": 49.663,
+    "unknown_maturity_mid": 0.0
    },
    "tencent": {
     "debt_mid": 11.614,
-    "due_before_2031_mid": 0.0,
-    "unknown_maturity_mid": 11.614
+    "due_before_2031_mid": 0.281,
+    "unknown_maturity_mid": 0.0
    }
   },
   "filings": {

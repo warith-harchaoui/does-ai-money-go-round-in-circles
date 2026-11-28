@@ -48,7 +48,7 @@ GitHub shows every CSV file below as a searchable table: click one to browse it.
 | [`data/nodes.csv`](data/nodes.csv) | 69 | the companies: region, layer (hardware, compute, models, uses), market value with its source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 123 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | 132 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
-| [`data/debt/tranches.csv`](data/debt/tranches.csv) | 158 | bond tranches copied from the pricing term sheets |
+| [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | bond tranches copied from the pricing term sheets and issue notices |
 | [`data/debt/lenders.csv`](data/debt/lenders.csv) | 32 | the lenders and their type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | maturity schedules from the filings |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | equity raised on public markets |

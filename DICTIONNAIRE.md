@@ -103,7 +103,7 @@ contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 
 | `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates publiées ; première et dernière année d'échéance |
 | `tranche_keys` | liens vers `tranches.csv` (séparés par `;`) quand la fiche de prix donne chaque tranche |
 | `coupon_or_margin` | coupon, marge ou taux effectif publiés |
-| `collateral` | aucune, GPU, centre de données, équipement, loyers, actions, tous actifs, non publiée |
+| `collateral` | aucune, GPU, centre de données, équipement, loyers, actions, compte en espèces, tous actifs, non publiée |
 | `guarantor` | le garant (garantie de valeur résiduelle de Meta, garanties de Google, garantie de Nvidia) |
 | `off_balance` | vrai quand la dette n'est pas au bilan de l'emprunteur final |
 | `recourse_to_final_borrower` | recours entier, limité, nul, ou sa forme |
@@ -118,7 +118,7 @@ contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 
 | fichier | contenu |
 |---|---|
 | `lenders.csv` | 32 prêteurs : identifiant, nom, type par défaut, région, `dataset_node` quand le prêteur est l'une des 69 entreprises |
-| `tranches.csv` | 158 tranches obligataires copiées des fiches de prix : émetteur, date, devise, année d'échéance, taux variable, principal (Md, devise locale), coupon |
+| `tranches.csv` | 203 tranches obligataires copiées des fiches de prix et des avis d'émission : émetteur, date, devise, année d'échéance, taux variable, principal (Md, devise locale), coupon |
 | `maturities.csv` | échéanciers de remboursement des dépôts réglementaires (Oracle, CoreWeave, Meta, SpaceX) |
 | `equity_raises.csv` | capital levé en bourse par les mêmes entreprises (hors relevé), pour la comparaison dette-capital |
 
