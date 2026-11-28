@@ -9,6 +9,22 @@ achètent l'IA et les États qui les financent.
 - Rapport technique (PDF) : [`report/l-argent-de-l-ia-tourne-t-il-en-rond.pdf`](report/l-argent-de-l-ia-tourne-t-il-en-rond.pdf)
 - Version anglaise de cette page : [README.md](README.md)
 
+## Pourquoi ce dépôt existe
+
+Le billet [L'argent de l'IA tourne-t-il en rond ?](https://deraison.ai/blog/argent-ia-tourne-en-rond) donne la
+réponse en mots simples ; le rapport technique
+([PDF sur deraison.ai](https://deraison.ai/assets/pdf/l-argent-de-l-ia-tourne-t-il-en-rond.pdf),
+[le même PDF ici](report/l-argent-de-l-ia-tourne-t-il-en-rond.pdf)) donne chaque nombre avec sa source, son statut de
+preuve et sa méthode. Ce dépôt est ce sur quoi les deux reposent :
+
+- **vérifier** : chaque nombre du billet et du rapport remonte à une ligne de table, à sa source et à son calcul, sans
+  avoir à croire qui que ce soit sur parole ;
+- **recalculer** : `make all` refait chaque résultat à partir des tables, et changer une hypothèse montre aussitôt ce
+  qui bouge et ce qui ne bouge pas ;
+- **réutiliser** : les tables sont libres d'usage sous licence CC BY 4.0, pour une thèse, un article, une rédaction ou
+  un régulateur ;
+- **compléter** : un flux qui manque, ou un montant publié depuis, peut être ajouté et toute l'étude recalculée.
+
 ## Ce que disent les données, en un paragraphe
 
 Le relevé compte 502 flux d'argent entre entreprises, dont 438 en cours au 22 novembre 2026, et 134 flux entre des

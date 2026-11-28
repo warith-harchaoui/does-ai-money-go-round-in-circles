@@ -9,6 +9,22 @@ AI and the governments that fund them.
 - Technical report (PDF): [`report/does-ai-money-go-round-in-circles.pdf`](report/does-ai-money-go-round-in-circles.pdf)
 - French version of this page: [LISEZMOI.md](LISEZMOI.md)
 
+## Why this repository exists
+
+The blog post [Does AI money go round in circles?](https://deraison.ai/en/blog/does-ai-money-go-round-in-circles)
+gives the answer in plain words; the technical report
+([PDF on deraison.ai](https://deraison.ai/assets/pdf/does-ai-money-go-round-in-circles.pdf),
+[same PDF here](report/does-ai-money-go-round-in-circles.pdf)) gives every number with its source, its proof status
+and its method. This repository is what both of them stand on:
+
+- **to check**: every number of the post and of the report can be traced back to a row of a table, its source and its
+  calculation, without taking anyone's word for it;
+- **to recompute**: `make all` rebuilds every result from the tables, and changing an assumption shows at once what
+  moves and what does not;
+- **to reuse**: the tables are free to use under CC BY 4.0, for a thesis, an article, a newsroom or a regulator;
+- **to complete**: a flow that is missing, or an amount that has since been published, can be added and the whole
+  study recomputed.
+
 ## What the data says, in one paragraph
 
 The dataset holds 502 money flows between companies, 438 of them current on 22 November 2026, and 134 flows between
