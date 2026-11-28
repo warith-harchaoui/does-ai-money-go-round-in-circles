@@ -17,7 +17,7 @@ Every table of `data/` and `results/`, column by column. Amounts are in billions
 | `value_bn_usd` | value in billions of US dollars, at `value_date` (closing prices of 2026-11-20 for listed firms) |
 | `value_source_url` | source of the value |
 
-## `flows_companies.csv` (one row per documented flow between two companies, 502)
+## `flows_companies.csv` (one row per documented flow between two companies, 501)
 
 | column | meaning |
 |---|---|

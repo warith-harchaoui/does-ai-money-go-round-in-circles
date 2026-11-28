@@ -17,7 +17,7 @@ de `results/` sont calculées à partir de `data/` par `make all` ; rien n'y est
 | `value_bn_usd` | valeur en milliards de dollars à la date `value_date` (clôture du 20 novembre 2026 pour les cotées) |
 | `value_source_url` | source de la valeur |
 
-## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 502)
+## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 501)
 
 | colonne | sens |
 |---|---|
