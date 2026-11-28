@@ -61,7 +61,7 @@ scenario).
 ## The figures
 
 [`figures/`](figures/) holds the eight figures of the study in French and in English, each as SVG, PDF and PNG, and a
-phone version (360 wide, `-mobile`) of the seven figures of the blog post. They were drawn with **sprezzature.ai**,
+phone version (360 wide, `-mobile`) of the seven figures of the blog post. They were drawn with **[sprezzature.ai](https://sprezzature.ai)**,
 the proprietary figure tool of [deraison.ai](https://deraison.ai); the SVG files are plain, readable SVG.
 
 | figure | file (English) |

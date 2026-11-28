@@ -62,7 +62,7 @@ tirages de chaque scénario de Monte-Carlo).
 
 [`figures/`](figures/) contient les huit figures de l'étude en français et en anglais, chacune en SVG, PDF et PNG, et
 une version téléphone (360 de large, `-mobile`) des sept figures du billet. Elles ont été dessinées avec
-**sprezzature.ai**, l'outil de figures propriétaire de [deraison.ai](https://deraison.ai) ; les fichiers SVG sont du
+**[sprezzature.ai](https://sprezzature.ai)**, l'outil de figures propriétaire de [deraison.ai](https://deraison.ai) ; les fichiers SVG sont du
 SVG simple et lisible.
 
 | figure | fichier (français) |
