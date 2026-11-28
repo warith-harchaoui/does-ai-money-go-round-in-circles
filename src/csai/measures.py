@@ -239,7 +239,7 @@ def exposure_table(fc: pd.DataFrame, nodes: pd.DataFrame, cur: pd.Series, H: flo
     t["labs_over_value_low"] = t.inflow_labs_low / t.value_bn_usd
     t["all_over_value_mid"] = t.inflow_all_mid / t.value_bn_usd
     t["labs_share_of_inflow"] = t.inflow_labs_mid / t.inflow_all_mid
-    return t.sort_values("labs_over_value_mid", ascending=False)
+    return t.sort_values("labs_over_value_mid", ascending=False, kind="stable")
 
 
 def concentration_table(fc: pd.DataFrame, v: pd.Series) -> pd.DataFrame:
@@ -255,7 +255,7 @@ def concentration_table(fc: pd.DataFrame, v: pd.Series) -> pd.DataFrame:
         rows[s] = {"buyers": fc[(fc.kind == "purchase") & (fc.target == s)].source.nunique(), "sales_bn": k.sum(),
                    "hhi": (sh ** 2).sum(), "effective_buyers": 1 / (sh ** 2).sum(), "top_buyer": sh.idxmax(),
                    "top_share": sh.max()}
-    return pd.DataFrame(rows).T.sort_values("sales_bn", ascending=False)
+    return pd.DataFrame(rows).T.sort_values("sales_bn", ascending=False, kind="stable")
 
 
 def region_matrix(fc: pd.DataFrame, v: pd.Series) -> pd.DataFrame:
@@ -269,8 +269,8 @@ def network_stats(fc: pd.DataFrame, cur: pd.Series) -> dict:
     G.add_edges_from(zip(d.source, d.target))
     scc = max(nx.strongly_connected_components(G), key=len)
     und = G.to_undirected()
-    deg = pd.Series(dict(G.degree())).sort_values(ascending=False)
-    btw = pd.Series(nx.betweenness_centrality(G)).sort_values(ascending=False)
+    deg = pd.Series(dict(G.degree())).sort_values(ascending=False, kind="stable")
+    btw = pd.Series(nx.betweenness_centrality(G)).sort_values(ascending=False, kind="stable")
     return {
         "nodes": G.number_of_nodes(), "edges_distinct_pairs": G.number_of_edges(),
         "density": nx.density(G), "reciprocity": nx.reciprocity(G),
@@ -326,7 +326,7 @@ def states(fs: pd.DataFrame, nodes: pd.DataFrame, exposed: list[str]) -> dict:
     cnt_type_layer = cur.pivot_table(index="money_type", columns="target_layer", values="flow_id",
                                      aggfunc="count", fill_value=0)
     by_country = net_of_tranches(cur, "v_mid").groupby("country_en").agg(n=("flow_id", "size"), bn_mid=("v_mid", "sum")).sort_values(
-        "bn_mid", ascending=False)
+        "bn_mid", ascending=False, kind="stable")
     to_exposed = cur[cur.company.isin(exposed)]
     return {"by_type": by_type, "by_type_layer": by_type_layer, "count_type_layer": cnt_type_layer,
             "by_country": by_country, "to_exposed": to_exposed}
@@ -375,7 +375,7 @@ def main() -> None:
     back = round_trips(P, I)
     pairs = [{"investor": ids[a], "investee": ids[b], "investment_bn": I[a, b], "purchases_back_bn": P[b, a],
               "roundtrip_bn": back[a, b]} for a, b in zip(*np.nonzero(back))]
-    rt = pd.DataFrame(pairs).sort_values("roundtrip_bn", ascending=False)
+    rt = pd.DataFrame(pairs).sort_values("roundtrip_bn", ascending=False, kind="stable")
     rt.to_csv(TAB / "roundtrip_pairs.csv", index=False)
     # count-based circularity (comparable with the BIS ratio): investments whose investee also trades with investor
     inv_e = fcc[fcc.kind == "investment"]
@@ -420,7 +420,7 @@ def main() -> None:
                                      undisclosed=("disclosed", lambda s: int((~s).sum())))
     buyers["share_H1"] = buyers.bn_H1 / buyers.bn_H1.sum()
     buyers["share_H5"] = buyers.bn_H5 / buyers.bn_H5.sum()
-    buyers.sort_values("bn_H1", ascending=False).to_csv(TAB / "buyers.csv")
+    buyers.sort_values("bn_H1", ascending=False, kind="stable").to_csv(TAB / "buyers.csv")
 
     # external anchors: the two labs' own declared totals against what the dataset sees
     a = anchors.set_index("key")

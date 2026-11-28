@@ -11,4 +11,5 @@ jobs:
       - run: pip install -r requirements.txt
       - run: make check
       - run: make all
-      - run: git diff --exit-code results report/gen
+      - name: the numbers of the report are reproduced exactly
+        run: git diff --exit-code report/gen

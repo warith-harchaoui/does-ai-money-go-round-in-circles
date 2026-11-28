@@ -137,7 +137,7 @@ def readings(d: pd.DataFrame) -> pd.DataFrame:
 def split(m: pd.DataFrame, by: str) -> pd.DataFrame:
     g = m.groupby(by).agg(bn_mid=("bn_mid", "sum"), n=("debt_id", "size"))
     g["share_mid"] = g.bn_mid / g.bn_mid.sum()
-    return g.sort_values("bn_mid", ascending=False)
+    return g.sort_values("bn_mid", ascending=False, kind="stable")
 
 
 def maturity_tables(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -225,7 +225,7 @@ def main() -> None:
         r[f"debt_{k}_over_value"] = r[f"debt_{k}"] / r.value_bn_usd
     r["debt_mid_over_labs_promises_mid"] = r.debt_mid / r.labs_promises_mid.replace(0, np.nan)
     r["debt_mid_over_all_promises_mid"] = r.debt_mid / r.all_promises_mid.replace(0, np.nan)
-    r = r.sort_values("debt_mid", ascending=False)
+    r = r.sort_values("debt_mid", ascending=False, kind="stable")
     r.to_csv(TAB / "debt_by_borrower.csv")
 
     # splits of the AI-linked debt (mid, counted rows)
