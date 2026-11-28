@@ -1,5 +1,7 @@
 # L'argent de l'IA tourne-t-il en rond ?
 
+[🇫🇷](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/LISEZMOI.md) · [🇬🇧](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/README.md)
+
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
 données, le code et les figures de l'étude qui le mesure, flux par flux, entre 69 entreprises qui fabriquent ou
 achètent l'IA et les États qui les financent.
@@ -7,7 +9,6 @@ achètent l'IA et les États qui les financent.
 - Billet : [L'argent de l'IA tourne-t-il en rond ?](https://deraison.ai/blog/argent-ia-tourne-en-rond)
 - Carte interactive : [Qui paie qui dans l'IA, à l'échelle du monde](https://deraison.ai/blog/argent-ia-tourne-en-rond/qui-paie-qui)
 - Rapport technique (PDF) : [`report/l-argent-de-l-ia-tourne-t-il-en-rond.pdf`](report/l-argent-de-l-ia-tourne-t-il-en-rond.pdf)
-- Version anglaise de cette page : [README.md](README.md)
 
 ## Pourquoi ce dépôt existe
 
