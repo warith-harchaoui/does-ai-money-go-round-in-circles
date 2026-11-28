@@ -1,0 +1,164 @@
+\chapter{Les mesures}
+\label{chap:03-methode}
+
+Chaque mesure répond à une question précise. Ce chapitre la définit une fois pour toutes, d'abord sur un exemple,
+puis par sa formule quand elle en a une. Les chapitres suivants s'en servent sans la redéfinir.
+
+\section{Compter l'argent qui revient}
+\label{sec:mesures-boucle}
+
+\paragraph{L'aller-retour d'une paire}
+Le boulanger qui a acheté une part de la cantine montre le calcul. S'il a investi l'équivalent d'un mois de pain et que la
+cantine lui achète du pain toute l'année, son propre argent paie au plus un mois de ventes. Le reste de l'année
+est payé par autre chose, les repas des élèves. Le calcul est le même pour deux entreprises : un investisseur $a$
+et l'entreprise investie $b$. Notons $I_{ab}$ ce que $a$ a investi chez $b$ et $P_{ba}$ ce que $b$ achète à $a$.
+L'argent que $a$ récupère au plus de son investissement, sous forme de ventes à $b$, vaut
+\[
+  R_{ab} = \min\left(I_{ab},\, P_{ba}\right),
+\]
+le plus petit des deux montants. Amazon a investi \NRtAmznInv{} milliards de dollars chez OpenAI, qui lui achète
+pour \NRtAmznBuy{} milliards. L'aller-retour vaut \NRtAmznInv{} : au plus \NRtAmznInv{} des \NRtAmznBuy{} milliards
+d'achats viennent de l'argent d'Amazon. Les \NRtAmznRest{} autres viennent forcément d'ailleurs.
+
+\paragraph{La part d'aller-retour}
+La \emph{part d'aller-retour} additionne ces minimums sur toutes les paires, puis divise par l'ensemble des achats :
+\[
+  \rho = \frac{\sum_{a,b} \min\left(I_{ab}, P_{ba}\right)}{\sum_{a,b} P_{ab}}.
+\]
+Elle surestime volontairement l'argent recyclé en deux temps, puisqu'elle suppose que chaque dollar investi
+revient entier en commandes. C'est une borne haute pour les flux du relevé : sur ces flux, la vraie part est plus petite ou égale. Les
+chemins que le relevé ne compte pas, garanties et crédits de fournisseur, peuvent la relever (chapitre~\ref{chap:09-limites}).
+
+\paragraph{Les détours : l'indice de recyclage de Finn}
+L'argent revient parfois par un détour. Nvidia investit chez OpenAI, OpenAI achète du calcul à Oracle, Oracle
+achète des puces à Nvidia. Une partie du dollar parti de Nvidia y revient au bout de trois étapes, alors
+qu'aucune paire ne montre d'aller-retour. Pour compter tous ces détours, nous empruntons un outil à l'écologie.
+En 1976, l'écologue John Finn cherchait quelle part de l'énergie ou de l'azote d'un écosystème est recyclée,
+c'est-à-dire repasse par les mêmes êtres vivants au lieu de quitter le système \parencite{finn1976}. Son indice
+répond à cette question pour tout réseau où quelque chose circule. Ici, ce quelque chose est l'argent.
+
+\paragraph{Suivre un dollar à la trace}
+Chaque entreprise reçoit de l'argent et en verse. À chaque passage, une partie du dollar continue dans le réseau,
+vers une autre entreprise du relevé. Le reste en sort : il paie des salaires, rembourse une dette, devient du
+bénéfice. De l'argent entre aussi depuis l'extérieur : le revenu des clients finaux, l'argent emprunté. L'indice
+suit chaque dollar sur tous les chemins possibles, si longs soient-ils. Il compte la part qui finit par repasser
+par son point de départ. Il vaut 0 pour une chaîne où l'argent ne revient jamais, comme un fleuve qui descend vers
+la mer. Il vaut 1 pour un circuit fermé, comme l'eau d'un chauffage central qui tourne sans fin dans les mêmes
+tuyaux.
+
+\paragraph{La formule}
+Soit le \emph{débit} $T_j$ de l'entreprise $j$ : c'est le maximum entre ce qu'elle reçoit et ce qu'elle verse
+dans le réseau. Le surplus provient de l'extérieur du réseau ou y repart. La part du débit de $j$ envoyée à $k$
+vaut $Q_{jk} = F_{jk} / T_j$, $F$ étant la somme des achats et investissements. La matrice $N = (I - Q)^{-1}$
+contient la somme des différents chemins possibles (un pas, deux pas, trois pas et ainsi de suite). Son terme
+diagonal $n_{jj}$ représente le nombre moyen de fois qu'un dollar parti de $j$ traverse $j$ (y compris au
+départ). S'il traverse $n_{jj}$ fois, la part qui revient est égale à $(n_{jj} -
+1)/n_{jj}$. L'indice pondère
+ensuite ces parts par les débits : \[
+  \mathrm{FCI} = \frac{\sum_j T_j \,(n_{jj} - 1)/n_{jj}}{\sum_j T_j}.
+\]
+
+\section{Mesurer le poids des promesses}
+\label{sec:mesures-promesses}
+
+\paragraph{La couverture d'un laboratoire}
+Pour OpenAI et Anthropic, nous divisons les participations reçues par les promesses d'achat émises. Une
+couverture totale voudrait dire que l'argent des investisseurs paie tout ce que le laboratoire promet. Nous la
+calculons sur tous les investisseurs, puis sur les seuls fournisseurs qui sont aussi investisseurs.
+
+\paragraph{Promesses et revenu}
+Pour chaque laboratoire, nous comparons ce qu'il promet de payer par an à ce qu'il encaisse par an, comme on
+compare le loyer d'un appartement au salaire de celui qui le loue. Anthropic publie les deux montants. Pour OpenAI,
+nous divisons la promesse annoncée par huit, la durée en années qu'il annonce lui-même.
+
+\paragraph{L'exposition d'un vendeur}
+Un artisan dont un seul client a commandé l'équivalent de tout son atelier dépend de ce client bien plus qu'un
+grand magasin et sa foule d'acheteurs. L'\emph{exposition} mesure cette dépendance. Pour chaque vendeur, nous
+additionnons les promesses d'achat que lui font les deux laboratoires, puis nous les divisons par sa propre
+valeur. Pour une entreprise cotée, cette valeur est sa \emph{capitalisation boursière} au 20 novembre 2026, le
+prix de toutes ses actions au cours du jour, autrement dit ce que la Bourse estime que l'entreprise entière vaut. Anthropic (cotée au Nasdaq depuis le 19 novembre 2026) et
+le groupe Musk sont pris à la clôture du 23 novembre.
+Pour une entreprise non cotée, c'est sa dernière \emph{valorisation} publiée, le prix fixé lors de sa dernière
+levée de fonds. Un rapport de 1 veut dire que le vendeur a reçu des deux laboratoires des promesses qui valent
+toute l'entreprise. Le rapport ne mesure pas un risque de faillite, puisqu'un vendeur honore ses contrats avec
+d'autres ressources. Il mesure combien la santé d'un vendeur dépend de deux clients, rapportée à sa taille.
+
+\paragraph{La concentration des clients}
+L'exposition rapporte les promesses à la taille du vendeur, mais n'indique pas en combien d'acheteurs il partage ses ventes. C'est ce que mesure l'indice de Herfindahl-Hirschman \parencite{hirschman1964}. Il consiste, pour chaque vendeur, à calculer la part de ses ventes du relevé représentée par chaque acheteur, à faire le carré de chaque part et à sommer tous les carrés obtenus, $\mathrm{HHI} = \sum_i s_i^2$. Si un seul acheteur représentait toutes les ventes d'un vendeur, on aurait un indice égal à 1. Si un vendeur avait un très grand nombre d'acheteurs représentant chacun une faible part de ses ventes, on aurait un indice proche de 0. L'inverse $1/\mathrm{HHI}$ de l'indice ainsi calculé donne le nombre d'acheteurs de même poids qui aboutiraient à la même concentration.
+
+\section{Mesurer la dette et ceux qui la tiennent}
+\label{sec:mesures-dette}
+
+\paragraph{La dette face à la valeur et aux promesses}
+Pour un emprunteur, nous divisons sa dette liée à l'IA, à la lecture du milieu, par deux grandeurs. La dette
+rapportée à la valeur divise par la capitalisation boursière au 20 novembre 2026, ou par la dernière valorisation
+publiée. Un rapport de 2 veut dire que l'emprunteur doit deux fois ce que le marché pense qu'il vaut. La dette
+rapportée aux promesses divise par les promesses d'achat que l'emprunteur a reçues des deux laboratoires. Un
+rapport de 2 veut dire qu'il doit deux fois ce que les deux laboratoires ont promis de lui payer : une partie du
+remboursement attend d'autres clients.
+
+\paragraph{Ce qui garantit la dette, ce que le bilan montre}
+Le \emph{bilan} d'une entreprise est la photographie de ce qu'elle possède et de ce qu'elle doit, publiée dans ses
+comptes. Deux parts se calculent sur la seule dette directe, parce que les obligations générales des grands
+groupes ne sont garanties par aucun bien particulier et figurent toutes à leur bilan : les y mêler écraserait la
+mesure. La \emph{part garantie} divise la dette directe dont la garantie est un GPU ou un centre de données par
+toute la dette directe. Le prêteur se rembourse alors sur l'objet même que la dette a payé. La \emph{part hors
+bilan} divise la dette directe qui n'apparaît pas au bilan de l'emprunteur final, celle des sociétés de projet,
+par toute la dette directe. Cette dette existe, mais elle n'est pas sur la photographie.
+
+\paragraph{Qui tient la dette}
+Chaque ligne range son prêteur dans une famille. Le \emph{marché obligataire} désigne les acheteurs d'obligations
+sur le marché. Leurs noms ne sont pas publiés. Suivent les banques, puis le \emph{crédit privé}, qui réunit des fonds
+prêteurs non bancaires. Enfin, les fournisseurs prêtent à leurs clients. La dette du milieu est répartie entre ces
+familles. Une obligation placée auprès de quelques gestionnaires de fonds, hors du marché public (un
+\emph{placement privé}), est d'abord attribuée au marché obligataire. Mais une seconde lecture l'attribue au crédit
+privé, pour des raisons de similitude de pratiques.
+
+\paragraph{Les échéances}
+La part due avant 2031 divise la dette d'échéance connue qui arrive à échéance en 2030 ou avant par toute la dette
+d'échéance connue. Une obligation découpée en tranches compte chaque tranche avec son année. Pour CoreWeave et
+Oracle, le calendrier de remboursement de leurs rapports déposés donne la même part sur toute leur dette. La date
+pose une question simple : la dette tombe-t-elle avant que les promesses des laboratoires, étalées jusqu'en 2030
+et au-delà, soient payées~? La dette garantie par des GPU se compare en outre à la vie utile d'un GPU, le temps
+pendant lequel il reste rentable, de \NDtGpuLifeLo{} à \NDtGpuLifeHi{} ans selon des estimations débattues. Les
+trois lectures de la dette servent de fourchette : ses montants ne passent pas par les tirages au hasard décrits
+ci-dessous.
+
+\section{Mesurer ce qu'on ignore}
+\label{sec:incertitude}
+
+\paragraph{Deux choix que les données ne tranchent pas}
+Chaque mesure dépend de deux choix. Le premier est la durée $H$ d'un flux annuel : une année ou cinq. Le second
+est la taille des montants non publiés. Le scénario « à zéro » leur donne une valeur nulle. Le scénario
+« imputé » leur donne la valeur d'un flux publié tiré au hasard parmi les flux de même nature entre les deux mêmes
+couches, pour les faire ressembler aux flux que l'on connaît. Les deux choix se combinent en quatre hypothèses.
+
+\paragraph{Des milliers de tirages au sort}
+Même publiés, certains montants ne peuvent être connus avec certitude. Il peut s'agir d'un plafond, d'une fourchette ou d'une
+estimation. On décide alors de générer plusieurs milliers de versions plausibles du relevé et de recalculer chaque mesure sur
+chacune. On appelle méthode de Monte-Carlo ce genre de procédure (en référence au casino). Dans chaque hypothèse, tous les
+montants sont tirés \NMcDraws{} fois. Un montant connu avec exactitude et un minimum restent constants. Un plafond ou une
+fourchette sont tirés entre leur part ferme et leur valeur haute. Une estimation est multipliée par un facteur, lui-même tiré
+au hasard et compris, neuf fois sur dix, entre la moitié et le double (loi log-normale). Chaque mesure reçoit sa
+\emph{médiane} et son \emph{intervalle} contenant \NMcLevel{} des tirages. La médiane est la valeur du milieu quand on
+range les tirages du plus petit au plus grand. La génération part d'une graine aléatoire fixée (\NMcSeed), de manière à
+ce que les mêmes tirages puissent être retrouvés.
+
+\section{Lire les indices}
+\label{sec:lecture}
+
+\paragraph{Deux indices de plus}
+Les mesures de ce chapitre donnent les indices de l'étude : la part d'aller-retour et l'indice de Finn pour la
+boucle, la couverture et le rapport entre promesses et revenu pour les laboratoires, l'exposition pour les
+vendeurs, les mesures de la dette (section~\ref{sec:mesures-dette}). Deux indices s'y ajoutent. L'\emph{écart
+d'exposition} divise l'exposition d'un loueur de calcul par celle d'AMD, le plus exposé des grands fabricants de
+puces. Il dit combien de fois plus, à taille égale, le milieu de la chaîne attend des laboratoires que le bas. Pour
+CoreWeave, nous ne gardons que l'argent ferme. AMD garde sa valeur centrale, qui est aussi sa valeur basse : les
+promesses qu'il a reçues des deux laboratoires sont toutes fermes. La comparaison ne mêle donc pas deux lectures. Le compte des flux publics chiffrés vers un loueur de calcul dit si
+l'argent public entre au milieu de la chaîne.
+
+\paragraph{Le danger et son absence}
+Une valeur donnée de l'indice peut être rassurante et inquiétante. Une part d'aller-retour faible est rassurante
+quant à l'argent des vendeurs et inquiétante quant au revenu futur des clients. C'est pourquoi chaque indice est
+repris au chapitre~\ref{chap:07-lecture}. On y signale ce qu'il y a d'alarmant et ce qu'il y a de rassurant dans
+sa valeur.

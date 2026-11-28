@@ -1,0 +1,166 @@
+\chapter{The measures}
+\label{chap:03-methode}
+
+Every measure answers a precise question. This chapter defines each one once and for all, first on an example,
+then with its formula when it has one. The chapters that follow use the measures without defining them again.
+
+\section{Counting the money that comes back}
+\label{sec:mesures-boucle}
+
+\paragraph{The round trip of a pair}
+The baker who bought a share of the canteen shows the calculation. Say he invested the equivalent of one month of
+bread and the canteen buys bread from him all year. His own money then pays for at most one month of sales. The
+rest of the year is paid for by something else, the pupils' lunches. The calculation is the same for two
+companies: an investor $a$ and the company it invests in, $b$. Write $I_{ab}$ for what $a$ has invested in $b$ and
+$P_{ba}$ for what $b$ buys from $a$. The most money $a$ can recover from its investment, in the form of sales to
+$b$, is
+\[
+  R_{ab} = \min\left(I_{ab},\, P_{ba}\right),
+\]
+the smaller of the two amounts. Amazon has invested \$\NRtAmznInv{} billion in OpenAI, which buys
+\$\NRtAmznBuy{} billion from it. The round trip comes to \$\NRtAmznInv{} billion: at most \$\NRtAmznInv{} billion of
+the \$\NRtAmznBuy{} billion of purchases comes from Amazon's money. The other \$\NRtAmznRest{} billion has to come
+from somewhere else.
+
+\paragraph{The round-trip share}
+The \emph{round-trip share} adds up these minimums over every pair, then divides by all purchases:
+\[
+  \rho = \frac{\sum_{a,b} \min\left(I_{ab}, P_{ba}\right)}{\sum_{a,b} P_{ab}}.
+\]
+It deliberately overstates the money recycled in two steps, since it assumes that every dollar invested comes back
+whole as orders. It is an upper bound for the flows in the dataset: on those flows, the true share is smaller or equal. The
+paths the dataset does not count, guarantees and vendor credit, can raise it (chapter~\ref{chap:09-limites}).
+
+\paragraph{Detours: Finn's cycling index}
+Money sometimes comes back by a detour. Nvidia invests in OpenAI, OpenAI buys computing power from Oracle, Oracle
+buys chips from Nvidia. Part of the dollar that left Nvidia comes home after three steps, even though no single
+pair shows a round trip. To count all these detours, we borrow a tool from ecology. In 1976, the ecologist John
+Finn wanted to know what share of the energy or the nitrogen in a forest or a lake is recycled, that is, passes
+again through the same living things instead of leaving \parencite{finn1976}. His index answers that question for
+any network in which something circulates. Here, that something is money.
+
+\paragraph{Following a dollar}
+Every company receives money and pays money out. At each step, part of the dollar stays in the network and goes on
+to another company in the dataset. The rest leaves: it pays wages, repays a debt, becomes profit. Money also comes in
+from outside: the revenue from end customers, borrowed money. The index follows every dollar along every possible
+path, however long. It counts the share that ends up passing again through its starting point. It is 0 for a chain
+in which money never comes back, like a river running down to the sea. It is 1 for a closed circuit, like the
+water in central heating, which goes round and round the same pipes.
+
+\paragraph{The formula}
+The \emph{throughflow} $T_j$ of a company $j$ is the larger of what it receives and what it pays out in the
+network. The difference comes from outside the network, or leaves it. The share of $j$'s throughflow sent to $k$ is
+$Q_{jk} = F_{jk} / T_j$, where $F$ adds purchases and investments together. The matrix $N = (I - Q)^{-1}$ adds up
+the paths of every length: one step, two steps, three steps and so on. Its diagonal term $n_{jj}$ counts how many
+times, on average, a dollar leaving $j$ passes through $j$, its departure included. If it passes through $n_{jj}$
+times, the share that comes back is $(n_{jj} - 1)/n_{jj}$. The index weights these shares by the throughflows:
+\[
+  \mathrm{FCI} = \frac{\sum_j T_j \,(n_{jj} - 1)/n_{jj}}{\sum_j T_j}.
+\]
+
+\section{Measuring the weight of the promises}
+\label{sec:mesures-promesses}
+
+\paragraph{A lab's coverage}
+For OpenAI and Anthropic, we divide the stakes they have received by the promises to buy they have made. Full
+coverage would mean that the investors' money pays for everything the lab promises. We compute it over all
+investors, then over the suppliers who are also investors.
+
+\paragraph{Promises and revenue}
+For each lab, we compare what it promises to pay each year with what it takes in each year, as one would compare
+the rent of a flat with the salary of the person renting it. Anthropic publishes both amounts. For OpenAI, we divide
+the announced promise by eight, the number of years it gives itself.
+
+\paragraph{A seller's exposure}
+A craftsman with one client who has ordered the equivalent of his whole workshop depends on that client far more
+than a department store with its crowd of shoppers. \emph{Exposure} measures that dependence. For each seller, we
+add up the promises to buy that the two labs have made to it, then divide them by the seller's own value. For a
+listed company, that value is its \emph{market capitalisation} on 20 November 2026: the price of all its shares at
+that day's price, in other words what the stock market thinks the whole company is worth. Anthropic (listed on Nasdaq since 19 November 2026) and
+the Musk group are taken at the close of 23 November. For an unlisted company,
+it is its latest published \emph{valuation}, the price set in its most recent funding round. A ratio of 1 means
+that the seller has received promises from the two labs worth the entire company. The ratio does not measure a
+risk of bankruptcy, since a seller meets its contracts with other resources too. It measures how much a seller's
+health depends on two customers, set against its size.
+
+\paragraph{Customer concentration}
+Exposure sets the promises against the seller's size. It does not say how many customers share its sales. The
+Herfindahl-Hirschman index \parencite{hirschman1964} measures that. For a seller, take each buyer's share of its
+sales in the dataset, square it, then add them up, $\mathrm{HHI} = \sum_i s_i^2$. A single buyer gives 1.
+Many small buyers give a number close to 0. The inverse, $1/\mathrm{HHI}$, gives the number of buyers of equal
+weight that would produce the same concentration.
+
+\section{Measuring the debt and who holds it}
+\label{sec:mesures-dette}
+
+\paragraph{Debt against value and against promises}
+For a borrower, we divide its AI debt, at the middle reading, by two quantities. Debt against value divides by the
+market capitalisation on 20 November 2026, or by the latest published valuation. A ratio of 2 means that the
+borrower owes twice what the market thinks it is worth. Debt against promises divides by the promises to buy the
+borrower has received from the two labs. A ratio of 2 means that it owes twice what the two labs have promised to
+pay it: part of the repayment is waiting on other customers.
+
+\paragraph{What secures the debt, what the balance sheet shows}
+A company's \emph{balance sheet} is the snapshot of what it owns and what it owes, published in its accounts. Two
+shares are computed on direct debt alone, because the general bonds of the big groups are secured on no
+particular asset and all appear on their balance sheets: mixing them in would flatten the measure. The
+\emph{secured share} divides the direct debt whose collateral is a GPU or a data center by all direct debt. The
+lender then gets repaid from the object the debt paid for. The \emph{off-balance-sheet share} divides the
+direct debt that does not appear on the final borrower's balance sheet, the debt of project companies, by all
+direct debt. That debt exists, but it is missing from the snapshot.
+
+\paragraph{Who holds the debt}
+Every line sorts its lender into a family. The \emph{bond market} gathers the buyers of bonds, whose names are not
+published. Next come the banks. \emph{Private credit} brings together funds that lend without being banks. Finally,
+suppliers lend to their customers. We split the middle-reading debt among these families. A bond sold directly to
+a few fund managers, off the public market (a \emph{private placement}), counts first with the bond market. A second
+reading puts it with private credit, whose logic it follows.
+
+\paragraph{Maturities}
+The share due before 2031 divides the debt of known maturity that falls due in 2030 or earlier by all the debt of
+known maturity. A bond cut into tranches counts each tranche with its own year. For CoreWeave and Oracle, the
+repayment schedule in their filed reports gives the same share over all their debt. The date asks a simple
+question: does the debt fall due before the labs' promises, spread out until 2030 and beyond, are paid? Debt
+secured on GPUs is also set against the useful life of a GPU, the time it stays profitable, from \NDtGpuLifeLo{}
+to \NDtGpuLifeHi{} years according to disputed estimates. The three readings of the debt serve as a range: its
+amounts do not go through the random draws described below.
+
+\section{Measuring what we do not know}
+\label{sec:incertitude}
+
+\paragraph{Two choices the data do not settle}
+Every measure depends on two choices. The first is the span $H$ of a yearly flow: one year or five. The second is
+the size of the undisclosed amounts. The ``zero'' scenario gives them no value at all. The ``imputed'' scenario
+gives each one the value of a published flow picked at random among flows of the same kind between the same two
+layers, so that they resemble the flows we know. The two choices combine into four assumptions.
+
+\paragraph{Thousands of random draws}
+Some amounts are blurred even when they are published: a ceiling, a range, an estimate. Instead of choosing a
+single value, we draw thousands of plausible versions of the dataset at random, then recompute every measure on
+each one. The method is called Monte Carlo, after the casino, because it lets chance play. Under each assumption,
+we draw all the amounts \NMcDraws{} times. An exact published amount and a minimum stay fixed. A ceiling and a
+range take a random value between their firm part and their high value. An estimate is multiplied by a factor
+drawn at random, which stays between half and double nine times out of ten (a so-called log-normal factor). Every
+measure thus receives a \emph{median}, the middle value when the draws are lined up from smallest to largest. It
+also receives an \emph{interval} that holds \NMcLevel{} of the draws. The draws start from a fixed random seed
+(\NMcSeed), a starting number that lets anyone repeat the same draws exactly.
+
+\section{Reading the indices}
+\label{sec:lecture}
+
+\paragraph{Two more indices}
+The measures in this chapter give the study its indices: the round-trip share and Finn's index for the loop,
+coverage and the ratio of promises to revenue for the labs, exposure for the sellers, the debt measures
+(section~\ref{sec:mesures-dette}). Two indices join them. The \emph{exposure gap} divides a compute renter's
+exposure by AMD's, the most exposed of the large chip makers. It says how many times more, size for size, the middle
+of the chain expects from the labs than the bottom does. For CoreWeave, we keep firm money only. AMD keeps its
+central value, which is also its low value: the promises it has received from the two labs are all firm. The
+comparison thus does not mix two readings. The count of
+public flows with a known amount going to a compute renter says whether public money enters the middle of the
+chain.
+
+\paragraph{Danger and its absence}
+One value of an index reassures on one point and worries on another. A small round-trip share, for instance,
+reassures about the sellers' money and worries about the future revenue of customers.
+Chapter~\ref{chap:07-lecture} therefore takes up every index again. It says what is dangerous about its value and
+what is reassuring.

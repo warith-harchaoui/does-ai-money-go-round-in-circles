@@ -1,0 +1,89 @@
+\chapter*{Abstract}\label{chap:00-resume}
+\addcontentsline{toc}{chapter}{Abstract}
+
+{\small\color{ink2}In the margin, a badge tells where each number comes from: \mesbadge{} computed by us from the
+dataset, \estbadge{} computed from published quantities, by a named analyst or by us, \rapbadge{} published as it
+stands by a company, a regulator or the press.\par}
+
+\paragraph{The seller who funds its customer}
+In September 2025, Nvidia, which makes most of the chips behind artificial intelligence, announced that it would
+invest in OpenAI, the company behind ChatGPT. At the same time OpenAI pledged to buy chips from Nvidia. Analysts
+at once spoke of ``circular financing''. The picture needs no training in finance. A baker buys a share of the
+school canteen and becomes one of its owners. The canteen spends that money on bread, from him. The baker's sales
+climb, even though part of the money paying for them came out of his own till. Economists call this practice, a seller
+funding its customer, \emph{vendor finance}. If all of AI worked that way, its sales would rest in part on money
+going round in circles. We measured how much money really comes back to the seller, where the rest comes from
+and who takes the risk.
+
+\paragraph{A dataset built pair by pair}
+The dataset records \NFlows{} documented flows, purchases or investments, among \NCompanies{} companies that make
+AI: chip makers, renters of computing power, the labs that design the models and the companies that put those
+models into their products. \NCurrent{} of these flows were current on 22 November 2026. Every pair of companies
+was searched in both directions, for purchases and for investments. SoftBank, added at review, was recorded from its own press releases. On top come \NStFlows{} flows between these
+companies and governments or their public funds, then a database of \NDtRows{} debts that pay for the building.
+Every amount keeps its status: published, estimated or undisclosed. Undisclosed amounts stay in the calculation.
+We lend them a plausible size, then watch how far the results move.
+
+\paragraph{The thesis}\leavevmode\par
+\begin{keybox}
+The AI money loop is open. Cross-investments are mostly vendor finance, yet they pay for only \NMcRtMin{} to
+\NMcRtMax{} of current purchases\mes{}. The promises to buy made by the two big labs, OpenAI and Anthropic,
+therefore rest on revenue they have not yet earned. Size for size, that risk weighs \NExGapAmd{} times more on
+CoreWeave, a compute renter, than on AMD, the most exposed of the large chip makers\mes. At low values, only Cerebras, a
+smaller chip maker, is more exposed than CoreWeave\mes. The renters, who wait to be paid, borrow to
+build. In our middle reading, between the most cautious and the widest, \$\NDtMid{} billion of debt pays for AI.
+CoreWeave alone owes \NDtCwOverValue{} times its stock market value\mes. Public money enters at both ends of the
+chain, the chip factories and the labs. No public dollar with a known amount reaches the renters.
+\end{keybox}
+
+\paragraph{The facts behind it}
+\begin{itemize}
+  \item \NLinkedN{} of the \NInvN{} current investments link a customer and its supplier. They make up
+  \NLinkedShareDollars{} of the dollars invested\mes{}. Vendor finance does dominate investment.
+  \item Yet these stakes cover \$\NRtDollars{} billion out of \$\NTotPurch{} billion of current purchases, a
+  \emph{round-trip share} of \NRtShare{}\mes. We redid the sum under four assumptions, drawing the uncertain
+  amounts at random \NMcDraws{} times under each: the share stays between \NMcRtMin{} and \NMcRtMax{}\mes. Finn's
+  cycling index follows the money along detours of any length (A pays B, who pays C, who pays A). It stays below
+  \NMcFciMax{}\mes.
+  \item Anthropic has promised to buy \$\NAnCommit{} billion of computing power\rap{}, \NAnYears{} years of its
+  revenue at the current pace\mes{}. Until 2030, each year's promise comes to \NAnPerYearRatio{} times that
+  revenue\mes{}. OpenAI promises each year \NOaPerYearRatio{} times what it takes in\mes{}, going by its own
+  announcements\rap{}.
+  \item The two labs' promises to Oracle come to \NExOracle{} times its stock market value. That ratio is
+  \NExGap{} times higher than Nvidia's (\NExNvidia)\mes{}.
+  \item The \NStSubPriced{} public subsidies with a known amount all go to chip or memory factories
+  (\$\NStSub{} billion\rap). Sovereign wealth funds, the investment funds that belong to a country, buy into the
+  labs (\NStEqModN{} flows, \NStEqModPriced{} of them with an amount). The six compute renters receive
+  \NStRentN{} public flows, \NStRentPriced{} of them with an amount\mes{}.
+  \item The middle of the chain borrows. CoreWeave owes \NDtCwOverValue{} times its stock market value. Its debt
+  also exceeds the promises it has received from the two labs\mes{}. The two labs have drawn not one dollar of
+  debt.
+\end{itemize}
+
+\paragraph{One number, two readings}
+Every index reads both ways. Anthropic's promises for the next twelve months come to \NAnTwelveRatio{} times its
+yearly revenue\mes{}: today's revenue pays next year's bills. The sellers' money pays for a small share of their
+own sales, so it does not manufacture their revenue. Further out, the reading turns. Until 2030, Anthropic's
+yearly promise comes to \NAnPerYearRatio{} times its current revenue and OpenAI's to \NOaPerYearRatio{}
+times\mes{}: their revenue will have to grow. Counting only money promised firmly, with no strings attached,
+CoreWeave expects from the two labs, size for size, \NExGapAmd{} times more than AMD does\mes{}.
+Chapter~\ref{chap:07-lecture} weighs both readings, index by index.
+
+\paragraph{Jeff Bezos and the industrial bubble}
+In October 2025, in Turin, Amazon's founder Jeff Bezos called AI an ``industrial'' bubble. Such a bubble ruins
+its investors but leaves the world useful inventions, as fibre-optic cable outlived the internet bubble of 2000.
+He set it against financial bubbles, such as the banking crisis of 2008, which harm the whole economy. Our indices
+prove him right about the loop: the money does not go round in circles. His reasoning leaves out how the building
+gets paid for. We measured it. In the middle reading, \$\NDtMid{} billion of debt pays for AI. The bond market,
+where IOUs are sold to thousands of lenders, holds \NDtBondShare{} of it, banks \NDtBankShare\mes. That debt brings
+AI closer to the telecom carriers of 2000, which laid their networks on credit, than to a bubble paid for with
+shares alone. Chapter~\ref{chap:08-bezos} describes the mechanisms. It also puts a figure on what a burst would
+cost workers, savers and households, even in a ``not nearly as bad'' crisis.
+
+\paragraph{The weak points, laid out}
+The two labs' share of all purchases depends on two choices the data do not settle: how many years a yearly
+purchase counts for and how big the undisclosed amounts are. It ranges from \NMcLabsMin{} to
+\NMcLabsMax{}\mes{}. We do not keep it as a result. The dataset counts stakes. It leaves aside the guarantees and
+loans a supplier grants its customer, two other roads by which the loop could close. The debt database records
+them separately. \NDtRowsPress{} of its lines rest on the press alone. The maturity of \$\NDtUnknownMat{} billion of
+debt is unknown\mes{}.

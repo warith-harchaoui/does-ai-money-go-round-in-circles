@@ -1,0 +1,86 @@
+\chapter{Introduction}
+\label{chap:01-introduction}
+
+\paragraph{Septembre 2025, une annonce qui intrigue}
+En septembre 2025, Nvidia annonce un investissement dans OpenAI. Nvidia vend la plupart des puces qui font tourner
+l'IA, en particulier des processeurs graphiques initialement conçus pour les jeux vidéo et devenus les moteurs de
+calcul des grands modèles. OpenAI conçoit ChatGPT. Le même mois, OpenAI s'engage à acheter des puces
+à Nvidia. L'argent transite de l'une à l'autre, puis revient. Des analystes ne sont pas longs à parler de
+« financement circulaire ». Un an plus tard, la Banque des règlements internationaux (BRI), sise à Bâle, dont les
+membres sont les principales banques centrales du monde, consacre un bulletin entier à ces relations
+croisées \parencite{bis2026circular}\rap.
+
+\paragraph{Le boulanger et la cantine}
+Le mécanisme se voit mieux sur l'exemple d'un boulanger. Supposons qu'il prenne une \emph{participation} dans la
+cantine du lycée. Il devient alors l'un de ses propriétaires. La cantine dépense cet argent en pain, chez lui. Le
+chiffre d'affaires du boulanger augmente. Pourtant une partie de cet argent sortait de ses propres réserves. Quand
+un vendeur finance ainsi son client, les économistes parlent de \emph{finance de fournisseur}. La pratique est
+légale et souvent sensée : le boulanger se garantit un client fidèle. Mais cela donne l'illusion que le boulanger
+vend beaucoup de pain parce que les élèves ont faim. Or, une partie de ces ventes n'est autre que son propre
+argent revenu chez lui. L'exemple s'arrête à l'échelle : dans l'IA, les parts représentent des milliards de
+dollars et les commandes s'étalent sur des années.
+
+\paragraph{Trois questions, dans l'ordre}
+Le schéma appelle une mesure. Si l'argent dépensé par les vendeurs revenait pour l'essentiel en commandes chez
+eux, la demande d'IA se nourrirait d'elle-même. Tout ralentissement d'un vendeur entraînerait un recul de ses
+investissements, donc des commandes de ses clients, donc de ses propres ventes, comme une rangée de dominos posée
+en cercle. En revanche, si la boucle reste ouverte, l'argent qui fait tourner le secteur vient d'autres sources :
+les clients qui paient pour se servir de l'IA, la dette, les marchés financiers, les États. Le risque se trouve
+là où ces sources viendraient à manquer. Nous posons trois questions.
+\begin{enumerate}
+  \item Quelle part de l'argent qui circule entre les entreprises de l'IA revient à sa source~?
+  \item Si elle est faible, sur quoi reposent les promesses d'achat~? Qui court ce risque~?
+  \item Où l'argent public entre-t-il dans cette chaîne~?
+\end{enumerate}
+
+\paragraph{La thèse}\leavevmode\par
+\begin{keybox}
+La boucle de l'argent de l'IA est ouverte. Les investissements croisés sont surtout de la finance de
+fournisseur, mais ils ne paient que \NMcRtMin{} à \NMcRtMax{} des achats en cours\mes{}. Les promesses d'achat
+des deux grands laboratoires reposent donc sur un revenu à venir. À taille égale, ce risque pèse \NExGapAmd{} fois
+plus lourd sur CoreWeave, un loueur de calcul, que sur AMD, le plus exposé des grands fabricants de puces\mes.
+En valeurs basses, seul Cerebras, un fabricant plus petit, est plus exposé que CoreWeave\mes. L'argent public entre par
+les deux extrémités de la chaîne. Aucun dollar public chiffré n'atteint ces loueurs.
+\end{keybox}
+
+\paragraph{Deux récits mis à l'épreuve}
+La thèse contredit deux récits opposés. Le premier voit dans les accords croisés une façon d'engendrer
+artificiellement du chiffre d'affaires. Le second les tient pour anodins. Or, nos mesures montrent que l'argent
+recyclé est bien trop faible pour engendrer ce chiffre d'affaires. Elles montrent aussi que ces accords déplacent
+le risque vers des entreprises plus petites que les promesses qu'elles reçoivent. Le danger vient surtout de ce
+qui remplace la boucle : une promesse de revenu futur.
+
+\paragraph{Les mots du rapport}
+Quelques mots reviennent à chaque page. Nous les fixons ici, puis nous les employons toujours dans ce sens.
+\begin{itemize}
+  \item Un \emph{flux} est un paiement documenté d'une entreprise à une autre. C'est un \emph{achat} (des puces,
+  une location de puissance de calcul, la licence d'un modèle) ou un \emph{investissement} (une prise de
+  participation, ou l'engagement d'en prendre une). L'argent va de l'acheteur au vendeur, de l'investisseur à
+  l'entreprise investie.
+  \item Une \emph{promesse d'achat} est un achat signé par contrat, étalé sur plusieurs années et pas encore payé,
+  comme un abonnement qu'on s'engage à régler chaque mois. Les plus gros flux du relevé sont de cette nature.
+  \item Un \emph{laboratoire} conçoit et entraîne des modèles d'IA, ces programmes qui apprennent à écrire ou à
+  raisonner sur d'immenses quantités de textes. OpenAI et Anthropic sont les deux plus grands.
+  \item Un \emph{loueur de calcul} remplit des centres de données, de vastes entrepôts d'ordinateurs, avec des
+  processeurs graphiques (GPU), puis loue leur puissance à d'autres : Oracle, CoreWeave, Nebius, Nscale,
+  Fluidstack, Crusoe. Amazon, Microsoft et Google louent aussi du calcul, par Internet, ce qu'on appelle le
+  \emph{cloud}, mais ils le font au sein de groupes bien plus vastes : nous les appelons les géants du
+  \emph{cloud}.
+  \item Le \emph{statut de preuve} d'un nombre dit comment il a été établi : \mesbadge{} calculé par nous à
+  partir du relevé, \estbadge{} calculé à partir de quantités publiées, par un analyste nommé ou par nous,
+  \rapbadge{} publié tel quel par une entreprise, un régulateur ou la presse.
+\end{itemize}
+
+\paragraph{Le chemin du rapport}
+Le rapport avance dans l'ordre des questions.
+\begin{itemize}
+  \item Le chapitre~\ref{chap:02-donnees} décrit le relevé, la base de la dette qui le complète et ce qu'ils
+  voient. Le chapitre~\ref{chap:03-methode} définit les mesures et la façon de les lire.
+  \item Le chapitre~\ref{chap:04-boucle} mesure la boucle. Le chapitre~\ref{chap:05-promesses} mesure ce qui la
+  remplace, qui court ce risque et avec quelle dette. Le chapitre~\ref{chap:06-etats} suit l'argent public.
+  \item Le chapitre~\ref{chap:07-lecture} dit, pour chaque indice, ce qu'il a d'inquiétant et de rassurant.
+  \item Le chapitre~\ref{chap:08-bezos} compare ensuite ces indices au point de vue avancé par Jeff Bezos, selon lequel l'IA forme une bulle industrielle. Il chiffre aussi ce qu'un éclatement coûterait aux ménages.
+  \item Le chapitre~\ref{chap:09-limites} dit ce que le relevé ne voit pas.
+  \item L'annexe~\ref{chap:A-preuves} rassemble les nombres clés et leur preuve. L'annexe~\ref{chap:C-crises}
+  raconte en chiffres les crises de 2000 et de 2008, aux États-Unis, dans la zone euro et en Chine.
+\end{itemize}

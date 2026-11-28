@@ -1,0 +1,90 @@
+\chapter*{Résumé}\label{chap:00-resume}
+\addcontentsline{toc}{chapter}{Résumé}
+
+{\small\color{ink2}Dans la marge, une pastille dit d'où vient chaque nombre : \mesbadge{} calculé par nous à partir
+du relevé, \estbadge{} calculé à partir de quantités publiées, par un analyste nommé ou par nous, \rapbadge{}
+publié tel quel par une entreprise, un régulateur ou la presse.\par}
+
+\paragraph{Le vendeur qui finance son client}
+En septembre 2025, Nvidia, qui fabrique la plupart des puces de l'intelligence artificielle, annonce qu'il va
+investir chez OpenAI, l'entreprise de ChatGPT. OpenAI s'engage dans le même temps à lui acheter des puces. Des
+analystes parlent aussitôt de « financement circulaire ». L'image se comprend sans rien savoir de la finance. Un
+boulanger achète une part de la cantine du lycée et devient l'un de ses propriétaires. La cantine dépense cet
+argent en pain, chez lui. Les ventes du boulanger grimpent, alors qu'une partie de l'argent qui les paie sortait
+de sa propre caisse. Les économistes appellent \emph{finance de fournisseur} ce vendeur qui finance son client.
+Si toute l'IA fonctionnait ainsi, ses ventes reposeraient en partie sur un argent qui tourne en rond. Nous avons
+mesuré combien d'argent revient vraiment au vendeur, d'où vient le reste et qui court le risque.
+
+\paragraph{Un relevé fait paire par paire}
+Le relevé compte \NFlows{} flux documentés, achats ou investissements, entre \NCompanies{} entreprises qui
+produisent l'IA : fabricants de puces, loueurs de puissance de calcul, laboratoires qui conçoivent les modèles,
+entreprises qui les emploient dans leurs produits. \NCurrent{} de ces flux sont en cours au 22 novembre 2026.
+Chaque paire d'entreprises a été cherchée dans les deux sens, pour l'achat comme pour l'investissement. SoftBank, ajouté à la relecture, a été relevé dans ses propres communiqués. S'y
+ajoutent \NStFlows{} flux entre ces entreprises et des États ou leurs fonds publics, puis une base de \NDtRows{}
+dettes qui financent la construction. Chaque montant garde son statut : publié, estimé ou non publié. Les montants
+non publiés restent dans le calcul. Nous leur prêtons une taille plausible, puis nous regardons de combien les
+résultats bougent.
+
+\paragraph{La thèse}\leavevmode\par
+\begin{keybox}
+La boucle de l'argent de l'IA est ouverte. Les investissements croisés sont surtout de la finance de
+fournisseur, mais ils ne paient que \NMcRtMin{} à \NMcRtMax{} des achats en cours\mes{}. Les promesses d'achat
+des deux grands laboratoires, OpenAI et Anthropic, reposent donc sur un revenu qu'ils n'ont pas encore gagné. À
+taille égale, ce risque pèse \NExGapAmd{} fois plus lourd sur CoreWeave, un loueur de calcul, que sur AMD, le plus
+exposé des grands fabricants de puces\mes. En valeurs basses, seul Cerebras, un fabricant
+plus petit, est plus exposé que CoreWeave\mes. Les loueurs, qui attendent d'être payés, empruntent pour construire. Dans notre lecture du milieu, entre la plus prudente et la plus large,
+\NDtMid{} milliards de dollars de dette financent l'IA. CoreWeave doit à lui seul \NDtCwOverValue{} fois sa valeur
+en Bourse\mes. L'argent public entre par les deux extrémités de la chaîne, les usines de puces et les
+laboratoires. Aucun dollar public chiffré n'atteint les loueurs.
+\end{keybox}
+
+\paragraph{Les faits qui la fondent}
+\begin{itemize}
+  \item \NLinkedN{} des \NInvN{} investissements en cours relient un client et son fournisseur. Ils pèsent
+  \NLinkedShareDollars{} des dollars investis\mes{}. La finance de fournisseur domine bien l'investissement.
+  \item Ces participations représentent pourtant \NRtDollars{} milliards de dollars sur \NTotPurch{} milliards d'achats en cours, c'est-à-dire une \emph{part d'aller-retour} de \NRtShare{}\mes. Nous avons répété le calcul sous quatre hypothèses, en tirant \NMcDraws{} fois au hasard les montants incertains sous chacune. La part reste entre \NMcRtMin{} et \NMcRtMax{}\mes. L'indice de recyclage de Finn suit l'argent sur des détours de toute longueur (A verse à B qui verse à C qui verse à A). Il est inférieur à \NMcFciMax{}\mes.
+  \item Anthropic a promis \NAnCommit{} milliards de dollars d'achats de calcul\rap{}, soit \NAnYears{} années de
+  son chiffre d'affaires au rythme actuel\mes{}. Jusqu'en 2030, la promesse de chaque année vaut
+  \NAnPerYearRatio{} fois ce revenu\mes{}. OpenAI promet chaque année \NOaPerYearRatio{} fois ce qu'il
+  encaisse\mes{}, d'après ses propres annonces\rap{}.
+  \item Les promesses des deux laboratoires à Oracle valent \NExOracle{} fois sa valeur en Bourse. Ce rapport est
+  \NExGap{} fois plus haut que celui de Nvidia (\NExNvidia)\mes{}.
+  \item Les \NStSubPriced{} subventions publiques chiffrées vont toutes à des usines de puces ou de mémoire
+  (\NStSub{} milliards de dollars\rap). Les fonds souverains, ces fonds d'investissement qui appartiennent à un
+  État, entrent au capital des laboratoires (\NStEqModN{} flux, dont \NStEqModPriced{} chiffrés). Les six loueurs
+  de calcul reçoivent \NStRentN{} flux publics, dont \NStRentPriced{} chiffré\mes{}.
+  \item Le milieu de la chaîne emprunte. CoreWeave doit \NDtCwOverValue{} fois sa valeur en Bourse. Sa dette
+  dépasse aussi les promesses reçues des deux laboratoires\mes{}. Les deux laboratoires n'ont tiré aucun dollar de
+  dette.
+\end{itemize}
+
+\paragraph{Le même nombre, deux lectures}
+Chaque indice se lit dans les deux sens. Les promesses d'Anthropic pour les douze prochains mois valent
+\NAnTwelveRatio{} fois son revenu annuel\mes{} : le revenu d'aujourd'hui paie les factures de l'année qui vient.
+L'argent des vendeurs paie une petite part de leurs propres ventes, donc il ne fabrique pas leur chiffre
+d'affaires. Plus loin dans le temps, la lecture s'inverse. Jusqu'en 2030, la promesse annuelle d'Anthropic vaut
+\NAnPerYearRatio{} fois son revenu actuel, celle d'OpenAI \NOaPerYearRatio{} fois\mes{} : leurs revenus devront
+grandir. En ne gardant que l'argent promis ferme, sans condition, CoreWeave attend des deux laboratoires, à taille
+égale, \NExGapAmd{} fois plus qu'AMD\mes{}. Le chapitre~\ref{chap:07-lecture} pèse les deux lectures, indice par
+indice.
+
+\paragraph{Jeff Bezos et la bulle industrielle}
+En octobre 2025, à Turin, Jeff Bezos, le fondateur d'Amazon, qualifie l'IA de bulle « industrielle ». Une telle
+bulle ruine ses investisseurs, mais elle laisse au monde des inventions utiles, comme la fibre optique après la
+bulle Internet de 2000. Il l'oppose aux bulles financières, comme la crise bancaire de 2008, qui abîment toute
+l'économie. Nos indices lui donnent raison sur la boucle : l'argent ne tourne pas en rond. Son raisonnement laisse
+pourtant de côté la façon dont on paie la construction. Nous l'avons mesurée. Dans la lecture du milieu,
+\NDtMid{} milliards de dollars de dette financent l'IA. Le marché des obligations, ces reconnaissances de dette
+vendues à des milliers de prêteurs, en tient \NDtBondShare{}, les banques \NDtBankShare\mes. Cette dette rapproche
+l'IA des télécoms de 2000, qui avaient posé leurs réseaux à crédit, plus que d'une bulle financée par les seules
+actions. Le chapitre~\ref{chap:08-bezos} décrit les mécanismes. Il chiffre aussi ce qu'un éclatement coûterait aux
+salariés, aux épargnants et aux ménages, même dans une crise « pas si grave ».
+
+\paragraph{Les points faibles, sur la table}
+La part des deux laboratoires dans l'ensemble des achats repose sur deux hypothèses que les données ne permettent
+pas de départager : la durée qu'on prête aux achats annuels et la taille des montants non publiés. Elle est
+comprise entre \NMcLabsMin{} et \NMcLabsMax{}\mes{}. Pour cette raison, nous ne la retenons pas comme résultat. Le
+relevé compte les participations. Il ne fait pas mention des garanties et des crédits consentis par un
+fournisseur à son client, deux autres chemins par lesquels la boucle se fermerait. La base de la dette les recense
+à part. \NDtRowsPress{} de ses lignes sont issues uniquement d'articles de presse. L'échéance de \NDtUnknownMat{}
+milliards de dollars de dette n'est pas précisée\mes{}.

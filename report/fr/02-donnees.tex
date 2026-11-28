@@ -1,0 +1,180 @@
+\chapter{Les données}
+\label{chap:02-donnees}
+
+\section{Un relevé bâti paire par paire}
+\label{sec:relevé}
+
+\paragraph{Quatre questions pour chaque paire}
+Le relevé a été fait du 13 au 21 novembre 2026, avec l'aide d'agents d'IA, paire par paire et source par
+source. Pour chaque paire d'entreprises A et B, prise dans un sens puis dans l'autre, quatre questions ont été
+posées : A achète-t-il à B ? B achète-t-il à A ? A investit-il chez B ? B investit-il chez A ? Une réponse
+positive devient un flux, avec sa source, son année, son statut et son montant. Une réponse négative laisse elle
+aussi une trace datée, dans une liste à part : la paire a été cherchée et aucune source ne documente le flux. Le
+relevé distingue ainsi « rien trouvé » de « pas cherché ». Il compte \NFlows{} flux entre \NCompanies{}
+entreprises\mes. Chaque ligne de ce relevé, des flux des États et de la base de la dette a été relue contre la
+source qu'elle cite. SoftBank, l'un des plus gros investisseurs d'OpenAI, y figure avec \NAddN{} flux tirés de ses
+communiqués et de la presse. Il est compté avec sa filiale SB Energy, comme xAI et SpaceX dans le
+groupe Musk : l'argent que SoftBank investit chez OpenAI et celui qu'OpenAI verse à SB Energy se retrouvent ainsi
+dans la même paire.
+
+\paragraph{Quatre couches, des puces aux applications}
+Les \NCompanies{} entreprises sont des producteurs d'IA ou des acheteurs en grande quantité. Elles appartiennent
+à neuf zones : États-Unis, Canada, Inde, Europe, Golfe, Chine, Japon, Taïwan et Corée du Sud. Nous les regroupons en
+quatre couches, de la plus matérielle à la plus proche de l'utilisateur, selon ce qu'elles vendent dans le
+relevé.
+\begin{itemize}
+  \item Le \emph{matériel} (\NNHardware{} entreprises) fabrique les objets : puces, mémoire, machines qui gravent
+  les puces, usines, serveurs, équipement de réseau. Nvidia dessine les puces, TSMC les fabrique pour d'autres,
+  SK hynix produit de la mémoire, ASML construit les machines de gravure.
+  \item Le \emph{calcul} (\NNCompute{}) vend de la puissance de calcul : les géants du \emph{cloud}, les loueurs
+  de calcul, l'énergie des centres de données et deux groupes du Golfe, G42 et Humain. SoftBank y entre par sa
+  filiale SB Energy, qui bâtit des centres de données.
+  \item Les \emph{modèles} (\NNModels{}) réunissent les laboratoires qui entraînent des modèles d'IA : OpenAI,
+  Anthropic, le groupe d'Elon Musk (xAI et SpaceX, comptés ensemble), Mistral, DeepSeek et d'autres.
+  \item Les \emph{usages} (\NNUses{}) achètent de l'IA pour la mettre dans leurs logiciels, leurs plateformes ou
+  leurs appareils : Meta, Apple, Palantir, SAP.
+\end{itemize}
+Une entreprise qui vend plusieurs choses se range dans la couche de ce qu'elle vend le plus dans le relevé.
+Google vend du \emph{cloud}, des puces maison (les TPU) et des modèles : il est rangé au calcul.
+
+\paragraph{Les flux qui comptent aujourd'hui}
+Un flux est \emph{actif}, \emph{réduit}, \emph{annoncé}, \emph{évoqué}, \emph{en pourparlers} ou \emph{passé}.
+Nous appelons \emph{en cours} les flux actifs, réduits ou annoncés, parce qu'ils engagent de l'argent aujourd'hui
+ou par un contrat signé. Le relevé en compte \NCurrent{}\mes. \NCurCross{} d'entre eux franchissent une frontière
+entre deux zones\mes.
+
+\section{Des montants écrits avec prudence}
+\label{sec:montants}
+
+\paragraph{Le montant tel que la source le donne}
+Le relevé écrit chaque montant comme le ferait un journaliste prudent, en milliards de dollars : « 13 »
+(publié), « $\approx$ 41/an » (estimé, chaque année), « jusqu'à 40 » (un plafond), « 8 + jusqu'à 25 » (une part
+ferme et une part sous condition), « $\approx$ 5 à 10 » (une fourchette), « au moins 110 » (un minimum), « n.p. »
+(flux documenté, montant non publié). Le calcul que nous faisons ici tient compte de chacune de ces formes. Sur
+les \NCurrent{} flux en cours, \NCurReported{} affichent un montant publié tel quel, \NCurEstimated{} un montant
+estimé et \NCurUndisclosed{} aucun montant publié\mes.
+
+\paragraph{Trois valeurs pour chaque montant}
+Chaque montant donne trois valeurs. La valeur \emph{basse} garde l'argent ferme et lui seul : un plafond y compte
+zéro, une fourchette y compte son bas. La valeur \emph{centrale} est le chiffre que la source met en avant : le
+plafond pour « jusqu'à », le milieu d'une fourchette. La valeur \emph{haute} prend chaque plafond en entier. Un
+minimum reste à son minimum dans les trois cas, puisque rien ne documente davantage. Tout résultat du rapport se
+donne à la valeur centrale, puis se vérifie à la valeur basse.
+
+\paragraph{Une année ou cinq}
+Certains flux se paient chaque année : « $\approx$ 41/an », c'est ce que Microsoft achète à Nvidia par an.
+D'autres sont des engagements de plusieurs années : « plus de 300 », c'est ce qu'OpenAI promet à Oracle sur cinq
+ans. Les additionner demande une convention, comme on ne peut additionner un loyer mensuel et le prix d'une
+maison sans dire sur combien de mois on compte le loyer. Nous appelons $H$ le nombre d'années pendant lesquelles
+on compte un flux annuel. Le relevé prend $H = 1$. Nous donnons chaque résultat sensible pour $H = 1$ et pour
+$H = 5$, la durée des plus gros engagements. Le choix de $H$ change beaucoup une seule mesure, la part des deux
+laboratoires dans les achats. Il ne change presque rien aux autres (chapitre~\ref{chap:04-boucle}).
+
+\paragraph{Les totaux}
+À la valeur centrale, les achats en cours chiffrés totalisent \NTotPurch{} milliards de dollars avec $H = 1$ et
+\NTotPurchFive{} avec $H = 5$\mes. Les investissements en cours chiffrés totalisent \NTotInv{} milliards\mes. Les
+dollars d'achats reposent pour \NPurchRepShare{} sur des montants publiés, pour le reste sur des estimations\mes.
+Ceux des investissements reposent pour \NInvRepShare{} sur des montants publiés\mes.
+
+\section{L'argent des États}
+\label{sec:flux-publics}
+
+\paragraph{Cinq façons pour un État de payer}
+Un second relevé, bâti de la même manière, compte \NStFlows{} flux entre une entreprise et un État ou l'un de
+ses véhicules publics : gouvernements, ministères, banques publiques, fonds souverains. \NStCurrent{} sont en
+cours\mes. Nous les rangeons selon ce que l'État obtient en échange de son argent.
+\begin{itemize}
+  \item La \emph{subvention} donne de l'argent ou un terrain pour une usine ou un projet, sans part du capital en
+  retour.
+  \item L'\emph{achat public} fait de l'État un client, par un contrat, un achat ou une location.
+  \item La \emph{participation ou l'engagement} donne à l'État une part du capital, ou la promesse d'en prendre
+  une.
+  \item Le \emph{portefeuille coté} rassemble les actions qu'un fonds souverain détient en Bourse.
+  \item Les \emph{achats d'un pays} additionnent ce que les entreprises d'un pays achètent à des vendeurs
+  étrangers, d'après ce que ces vendeurs déclarent vendre dans ce pays. Cet argent vient d'entreprises, pas de
+  l'État. Ces flux, tous chinois, restent à part dans chaque compte.
+\end{itemize}
+
+\section{La dette qui finance l'IA}
+\label{sec:dette-donnees}
+
+\paragraph{Une troisième base, ligne par ligne}
+Les deux relevés comptent ce que les entreprises et les États se versent. Ils ne disent pas avec quel argent
+les acheteurs paient. Une troisième base, relevée le 22 novembre 2026, recense les dettes qui financent la
+construction de l'IA. Elle compte \NDtRows{} lignes, de plusieurs sortes.
+\begin{itemize}
+  \item Une \emph{obligation} est une reconnaissance de dette découpée en petits morceaux et vendue à de nombreux
+  prêteurs. L'emprunteur leur verse chaque année un intérêt fixé d'avance, le \emph{coupon}, puis rend la somme à
+  une date fixée, l'\emph{échéance}.
+  \item Un \emph{prêt de projet} finance un seul chantier, par exemple un centre de données. Il se rembourse
+  avec ce que ce chantier rapporte.
+  \item Un prêt \emph{garanti par des GPU} fonctionne comme un prêt immobilier : si l'emprunteur ne paie pas, le
+  prêteur saisit les puces, comme la banque saisit la maison.
+  \item Une \emph{ligne de crédit} est une réserve d'argent qu'une banque tient à disposition. L'emprunteur la
+  \emph{tire} quand il en a besoin. Tant qu'il ne l'a pas tirée, il ne doit rien.
+  \item Le \emph{crédit de fournisseur} est le prêt qu'un vendeur accorde à son client pour qu'il lui achète ses
+  produits.
+  \item Une \emph{garantie} est la promesse de payer à la place d'un autre s'il fait défaut. Un \emph{loyer
+  promis} est un bail signé pour plus tard.
+\end{itemize}
+Chaque ligne donne le nom de l'\emph{emprunteur final}, la société qui rembourse le prêt (souvent un locataire).
+Si un promoteur emprunte pour construire un centre de données à louer à Oracle, la dette est imputée à Oracle. On
+trouvera à côté le nom de la société de projet qui a contracté le prêt. La ligne indique aussi le prêteur, la
+garantie, l'échéance, le coupon et un extrait littéral de la source.
+
+\paragraph{Des sources de première main, surtout}
+\NDtRowsPrimary{} lignes s'appuient sur un document primaire : rapport trimestriel ou annuel déposé auprès de la
+SEC (le gendarme de la Bourse américaine), fiche de prix d'une émission d'obligations, communiqué de l'emprunteur
+ou du prêteur. \NDtRowsPress{} reposent sur la presse seule\mes. Les \NDtTranches{} tranches d'obligations des
+fiches de prix sont recopiées une à une, avec leur coupon et leur année d'échéance. Un montant en euros, en
+livres, en yens ou en dollars canadiens passe en dollars au taux de référence de la Banque centrale européenne du
+jour de la ligne. Le statut de preuve suit la ligne : un montant publié tel quel est rapporté\rap, un montant que
+nous déduisons d'un document est estimé\est, un total que nous calculons est mesuré\mes.
+
+\paragraph{Trois estimations, de la plus ferme à la plus large}
+Toute la dette contractée par une grande entreprise ne sert pas à financer l'IA. Quand Amazon s'endette, cet
+argent va également financer ses entrepôts et ses flottes de véhicules. La base a donc défini trois niveaux de
+lien avec l'IA et propose trois \emph{lectures} en conséquence.
+\begin{itemize}
+  \item La lecture \emph{basse} garde la seule dette \emph{directe}, à sa valeur ferme : prêts garantis par des
+  GPU, dette des sociétés de projet de centres de données, dette des loueurs de calcul et des laboratoires,
+  obligations que l'émetteur rattache lui-même à sa capacité d'IA. Une ligne de crédit non tirée y compte zéro.
+  Elle totalise \NDtLow{} milliards de dollars\mes.
+  \item La lecture \emph{du milieu} y ajoute, à leur montant annoncé, les obligations et les prêts généraux que
+  les grands investisseurs de l'IA ont émis depuis septembre 2025. Elle totalise \NDtMid{} milliards\mes, dont
+  \NDtDirect{} de dette directe et \NDtEra{} de cette dette générale récente.
+  \item La lecture \emph{haute} ajoute la dette plus ancienne des mêmes groupes et les lignes de crédit non
+  tirées. Elle atteint \NDtHigh{} milliards\mes.
+\end{itemize}
+Les résultats se donnent à la lecture du milieu, comme ceux des flux à leur valeur centrale. \NDtPrimaryShare{}
+de ses dollars s'appuient sur un document primaire\mes.
+
+\paragraph{Septembre 2025, une date choisie}
+La date qui sépare la dette générale récente de l'ancienne est un choix. Nous la plaçons en septembre 2025, le
+mois de l'accord entre Nvidia et OpenAI et de la première grande émission d'obligations d'Oracle liée à ses
+contrats d'IA. Une obligation d'Amazon émise en novembre 2025 entre dans la lecture du milieu. Une obligation
+qu'Amazon a émise avant septembre 2025 reste dans la lecture haute. La convention date le début de la vague
+d'emprunts que décrivent la BRI et le Fonds monétaire international (FMI). Elle n'affirme pas que chaque dollar
+emprunté depuis paie des centres de données.
+
+\paragraph{Garanties et baux, comptés à part}
+Deux engagements ressemblent à de la dette sans en être. Les engagements sous forme de garantie ne sont appelés que si un certain événement se produit. Meta garantit la valeur résiduelle, c'est-à-dire la valeur des bâtiments à la fin du contrat, des centres de données de ses coentreprises de Louisiane et du Texas, détenues avec un partenaire financier. Le montant maximal garanti est de \NDtMetaRvg{} milliards de dollars. Nvidia garantit jusqu'à \NGuar{} milliards les loyers qu'OpenAI doit à SB Energy et à d'autres bailleurs, Google jusqu'à \NDtGoogleGuar{} milliards ceux de Fluidstack\rap. On compte également des engagements sur des loyers futurs de bâtiments dont le bail n'a pas encore commencé : \NDtOrLeases{} milliards chez Oracle, \NDtMetaLeases{} chez Meta, \NDtAmznLeases{} chez Amazon et \NDtAnLeases{} chez Anthropic, selon les documents déposés par ces entreprises\rap. Tous ces engagements sont recensés dans la base, mais ne sont pas pris en compte dans les trois lectures. Aucun total de dette ne les additionne.
+
+\section{Les nombres pris hors du relevé}
+\label{sec:ancres}
+
+\paragraph{Les ancres}
+Quelques chiffres viennent d'ailleurs, chacun avec sa date, sa source et sa citation exacte. On trouve dans le
+prospectus d'introduction en Bourse d'Anthropic déposé à la SEC ses promesses d'achat, son revenu et sa
+trésorerie, c'est-à-dire l'argent dont il dispose tout de suite \parencite{anthropic2026s1a}\rap. OpenAI ne publie
+pas de comptes. Ses promesses proviennent d'une déclaration de son PDG \parencite{techcrunch2025altman}\rap, son
+revenu de la presse \parencite{bloomberg2026openai}\rap. Le carnet de commandes d'Oracle (montant des contrats
+signés qu'il reste à livrer) provient de son rapport trimestriel à la SEC \parencite{oracle2026q1}\rap. Les soldes
+de dettes des fournisseurs de \emph{cloud} computing proviennent de la BRI \parencite{bis2026credit}\rap.
+
+\paragraph{Ce que le relevé voit des deux laboratoires}
+Ces ancres mesurent aussi ce que le relevé attrape. Anthropic déclare \NAnCommit{} milliards de dollars de
+promesses d'achat\rap. Le relevé en voit \NAnDataset{}, soit \NAnDatasetShare\mes. OpenAI annonce environ
+\NOaCommit{} milliards\rap. Le relevé en voit \NOaDataset{}, soit \NOaDatasetShare\mes. Le relevé attrape donc la
+majorité des promesses des deux laboratoires. Le reste se compose de contrats au montant non publié, ou de contrats
+que la presse n'a pas encore vus.

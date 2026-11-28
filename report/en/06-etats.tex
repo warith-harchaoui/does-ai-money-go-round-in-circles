@@ -1,0 +1,117 @@
+\chapter{Public money}
+\label{chap:06-etats}
+
+The compute renters gather the risk of the promises. If governments backed them, that risk would have a safety
+net, like the one stretched beneath a trapeze artist. Where does public money enter the chain? Where does it stay
+out?
+
+\section{What governments pay}
+\label{sec:etats-natures}
+
+\paragraph{Spending or investing}
+The government dataset counts \NStCurrent{} current flows, out of \NStFlows\mes. Figure~\ref{fig:etats} sorts them by
+kind of money and by layer. These kinds differ in size and in meaning. Subsidies (\NStSubN{} flows) and public
+purchases (\NStPubN{}) are spending: the government pays and expects no money back. Stakes and commitments
+(\NStEqN{}) and the listed holdings of sovereign wealth funds (\NStPortN{}) are investments: the government buys a
+share of a company that it hopes will grow in value. China's purchases (\$\NStChina{} billion a year, from the sales
+that sellers report there) come from Chinese companies and not from the government: we keep them apart.
+
+\fig{etats}{\textbf{Public money for AI enters at both ends of the chain.} Current flows from a government or a
+public body (government, ministry, public bank, sovereign wealth fund) to a company, sorted by kind of money (in
+rows) and by layer of the chain (in columns). The area of each disc is proportional to the published amount, in
+billions of dollars. Under each disc, the number of flows and the number of flows with an amount. The red frame
+surrounds the six compute renters. ``State to state'': commitments by one government to projects chosen by
+another, outside the companies of the dataset. Amounts reported\rap{} or estimated\est{} depending on the flow,
+counts measured\mes.}
+
+\paragraph{The largest figure stays outside the chain}
+The largest cell in the figure is a commitment from one government to another. In the trade agreement between
+Japan and the United States, Japan promises \$\NStJapanUs{} billion of investment in projects that Washington will
+choose\rap. The dataset singles out one slice of it, \$\NStSbEnergy{} billion for the gas power plants that SB Energy
+is building for data centers\rap, without counting it twice. The rest has no recipient yet. Added to this are the
+shares of MGX (United Arab Emirates) and of Bpifrance, the French public investment bank, in the AI campus planned
+near Paris: \$\NStCampus{} billion between them, by our estimate\est. These \$\NStStateToState{} billion reach no
+company in the dataset. Without them, the current public stakes with a known amount come to \$\NStEqChain{}
+billion\mes.
+
+\section{At both ends}
+\label{sec:deux-bouts}
+
+\paragraph{At the bottom, the chip factories}
+Subsidies go to hardware. \NStSubHwN{} of the \NStSubN{} current subsidies go to makers of chips or memory, for
+\$\NStSubHw{} billion\rap{}: TSMC in Japan, Germany and the United States, Micron, Samsung, SK hynix. The last
+subsidy with a known amount, \$\NStSubOther{} billion, pays for the chip factory that the Tata group is building in
+Dholera, India\est. The \NStSubPriced{} subsidies with a known amount thus all serve the making of semiconductors,
+the material chips are made of. The American federal government turned part of its own into a \$\NStIntel{}
+billion stake in Intel\rap. Governments pay for the physical base, the one they consider strategic.
+
+\paragraph{At the top, the labs}
+At the other end, sovereign wealth funds buy into the labs. \NStEqModN{} current public flows go to the models
+layer, \NStEqModPriced{} of them with an amount, for \$\NStEqMod{} billion\mes. MGX, the Abu Dhabi fund, holds
+stakes in OpenAI, in Anthropic and in Musk's group. The Qatari fund QIA and the Singapore funds GIC and Temasek come
+in too, as do Bpifrance at Mistral and the Canadian government at Cohere. Most of these amounts are not published.
+The funds join collective funding rounds, in which several investors put money in together. Only the total is
+announced. The dataset therefore measures their presence by the number of flows. Their stake mostly stays secret.
+
+\section{The middle, with no net}
+\label{sec:milieu}
+
+\paragraph{No public amount at the renters}
+Between the two ends, the six compute renters receive \NStRentN{} public flows, \NStRentPriced{} of them with an
+amount\mes. The funds QIA and GIC bought into Crusoe, with no amount published. The American federal government
+gave Oracle a share of a defense cloud contract shared with Amazon, Google and Microsoft, under a joint ceiling of
+\$\NJwcc{} billion and for general use, with no AI share published\rap. Oracle, CoreWeave, Nebius, Nscale and
+Fluidstack receive no subsidy, no stake and no public purchase with a known amount.
+
+\paragraph{The neighbor of the middle}
+One public flow with a known amount comes close to the middle. The \$\NStSbEnergy{} billion from Japan go to SB
+Energy, which is building the power supply and the data centers promised to OpenAI\rap. SB Energy, a subsidiary of
+SoftBank, counts within the SoftBank group. We place that group in the compute layer, outside the renters,
+because SB Energy builds data centers without renting graphics processors to others.
+It is the public flow with a known amount closest to the renters. Chapter~\ref{chap:07-lecture} draws both
+readings from it.
+
+\paragraph{The middle left to the market}
+Public money follows a logic of sovereignty, each country's wish to master at home the technologies it considers
+vital, more than a logic of financial stability. It pays for chip factories, which governments want on their soil.
+It buys seats in the labs' capital, which the funds want to own. The middle, where the risk of the promises gathers,
+is left to the market and to debt. This reading is an interpretation. The column without a disc in
+figure~\ref{fig:etats} is measured.
+
+\section{China, a chain nearly of its own}
+\label{sec:chine}
+
+\paragraph{Sixteen companies, few dollars}
+The dataset holds \NChnCompanies{} Chinese companies out of \NCompanies{}: Huawei and its Ascend chips, SMIC, which
+makes them, CXMT for memory, Alibaba and Tencent for the cloud, DeepSeek, Moonshot, Zhipu and MiniMax for models,
+ByteDance, Baidu and Xiaomi among the uses. Of the current flows, \NChnFlows{} touch China, \NChnIntra{} of them between two
+Chinese companies\mes. The labs buy their chips from Huawei and their compute from Alibaba. Tencent and Alibaba buy
+into them. The Chinese state, through the Big Fund (its semiconductor fund) and other public funds, holds stakes in
+SMIC, CXMT, Moonshot and Zhipu. Of these \NChnFlows{} flows, \NChnPriced{} have an amount, published or estimated. The priced
+flows that touch China add up to \$\NChnBn{} billion, \NChnShare{} of the dataset\mes. That small number mostly
+measures how little Chinese companies disclose. We draw no size of Chinese AI from it.
+
+\paragraph{Two bridges}
+Chinese companies buy \$\NStChina{} billion a year of chips, memory and machines from foreign sellers, going by what
+those sellers report selling in China (section~\ref{sec:etats-natures}). Samsung, Nvidia, SK hynix, Intel, Broadcom,
+TSMC and ASML each sell more than \$10 billion a year there. Chinese money flows far less into the American chain:
+\$\NChnToUs{} billion\mes. The largest flow is a five-year lease Tencent signed with Oracle, about \$7 billion for a
+hundred thousand chips in Southeast Asia, according to the \emph{Financial Times}, unconfirmed by either party\est.
+ByteDance also buys more than \$1 billion a year of services from Microsoft, mostly OpenAI's models\rap.
+
+\paragraph{The challenge of summer 2026}
+On July 17, 2026, in Shanghai, Xi Jinping cast China as the leader of a new global AI order
+\parencite{reuters2026xi}. The day before, Beijing had launched the World AI Cooperation Organization (WAICO), with 29
+member countries. Washington has 35 behind its own statement\rap. Xi pledged training and cooperation centers to the
+BRICS, ASEAN, Latin American and African Union countries. His case rests on open-weight models: anyone can download
+their parameters and run them on their own machines without paying for a license. According to Reuters, Chinese
+models of this kind are quickly catching up with those of OpenAI and Anthropic. The same day, Moonshot unveiled Kimi
+K3, which it calls the world's largest open model by parameter count\rap.
+
+\paragraph{What it changes for the promises}
+Our dataset does not capture this competition, yet it reaches the chain at its weakest link. Anthropic's and OpenAI's
+promises count on revenue that grows fast (section~\ref{sec:revenu}). A model nearly as good, free to download, pulls
+down the price customers will pay. A lower price slows that revenue, then the rent the renters earn from their chips,
+the same chips that secure part of their debt (section~\ref{sec:dette-milieu}). This chain of causes is our reading.
+We have not put a number on it. It also meets a brake: Beijing is weighing limits on foreign access to some of its
+models \parencite{reuters2026xi}.

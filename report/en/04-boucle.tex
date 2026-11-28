@@ -1,0 +1,117 @@
+\chapter{The loop is open}
+\label{chap:04-boucle}
+
+What share of the money moving among AI companies comes back to where it started? Of the three questions, this
+one is the simplest. To answer it, we first draw the chain, layer by layer, then measure the round trips between
+two companies and finally the detours of any length.
+
+\section{Money flows down, stakes flow back up}
+\label{sec:chaine}
+
+\paragraph{Purchases run down to the hardware}
+Figure~\ref{fig:boucle} groups the \NCompanies{} companies into four layers. Nearly all purchases run in the same
+direction, down the chain. The labs buy computing power (\$\NLMC{} billion) and hardware (\$\NLMH{}
+billion)\mes. The renters and the cloud giants buy hardware (\$\NLCH{} billion)\mes. The uses layer buys hardware
+(\$\NLUH{} billion) and computing power (\$\NLUC{} billion)\mes. No blue arrow climbs back up: hardware buys almost
+nothing from the layers above.
+
+\paragraph{The stakes, a trickle}
+Investments take the opposite road. Compute invests \$\NICM{} billion in the labs, hardware \$\NIHM{}
+billion\mes. These \$\NIUp{} billion climb towards the buyers, while \$\NLMC{} billion and \$\NLMH{} billion run
+down towards the sellers. In figure~\ref{fig:boucle}, the width of each arrow follows the amount: the orange of the
+stakes is a mere trickle beside the blue of the purchases.
+
+\fig{boucle}{\textbf{The AI money loop is open.} Current purchases (blue) and stakes (orange) among
+\NCompanies{} companies, grouped into four layers: hardware, compute, models, uses. Amounts in billions of dollars,
+at the central value, with a yearly flow counted for one year only. The width of an arrow is proportional to the
+amount. ``Among themselves'' adds up the flows inside a layer. The dashed gray boxes show three inflows of money
+from outside, each in its own unit: the yearly revenue of OpenAI and Anthropic, the bonds issued in 2026 by the
+five largest cloud giants \parencite{bis2026credit}, the current public subsidies. The network values are
+measured\mes{} from the dataset, the outside inflows are reported\rap.}
+
+\paragraph{What is missing comes from elsewhere}
+Since the chain does not close, whatever keeps it turning comes in from the side. The gray boxes of
+figure~\ref{fig:boucle} show three such inflows. The end customers of the two labs, people and businesses who pay
+to use their models, hand them \$\NLabsRev{} billion a year\rap. The five largest cloud giants had issued
+\$\NBonds{} billion of bonds in 2026 by the end of September\rap. Their capital spending will top \$\NCapex{}
+billion over the year \parencite{bis2026credit}\rap. Governments pay \$\NStSub{} billion of current subsidies\rap.
+These three numbers do not share a unit: a yearly revenue, debt issued within the year, a total of subsidies. They
+show where the money comes from without adding up.
+
+\section{The round trips of a pair}
+\label{sec:allers-retours}
+
+\paragraph{Investing in a customer, the rule at the top}
+A first fact backs the picture of the loop. Of the \NInvN{} current investments, \NLinkedN{} link two companies
+that also trade with each other, \NLinkedShareCount{} by count\mes. These \NLinkedN{} investments make up
+\NLinkedShareDollars{} of the dollars invested\mes. The BIS, looking at \NBisFirms{} AI companies over five years,
+finds a lower proportion: \NBisCount{} of deals and \NBisValue{} of their value \parencite{bis2026circular}\rap. The
+gap comes from the field observed. The BIS counts hundreds of young companies, while we keep the largest. At the top
+of AI, investing in a customer is the rule.
+
+\paragraph{Money that rarely comes back as orders}
+Figure~\ref{fig:aller-retour} goes through every pair in which a seller holds a stake in its customer. Amazon has
+invested \$\NRtAmznInv{} billion in OpenAI, which buys \$\NRtAmznBuy{} billion from it: the stake covers at most
+\NRtAmznShare{} of those purchases\mes. Microsoft has invested \$\NRtMsftInv{} billion in OpenAI, which buys
+\$\NRtMsftBuy{} billion from it: the stake covers at most \NRtMsftShare{} of them\mes. Across the whole network, the
+sellers' stakes cover \$\NRtDollars{} billion out of \$\NTotPurch{} billion of current purchases. The round-trip
+share is \NRtShare\mes. At low values it falls to \NRtShareLow\mes. With $H = 5$ it is \NRtShareFive\mes.
+
+\fig{aller-retour}{\textbf{What each round trip gives back to the seller.} Each row is a pair in which a seller
+holds a stake of at least one billion dollars in its customer. The light blue bar gives what the customer buys from
+the seller. The orange part gives the largest share of those purchases the stake could cover, if every dollar
+invested came back whole as orders. On the right: the stake, the purchases and the share covered. Central values, a
+yearly flow counted for one year, in billions of dollars. The amounts are measured\mes{} from the dataset:
+\NInvRepShare{} of the dollars invested rest on published amounts, \NPurchRepShare{} of the purchase dollars.}
+
+\paragraph{A stake that opens the door}
+The mismatch comes from the nature of the two flows. A stake is paid once, out of money the investor already has.
+A promise to buy stretches over five to ten years and is paid out of the customer's revenue. The seller invests to
+win the order. Its money opens the door, then the rest of the contract waits on revenue that does not exist yet.
+This reading is an interpretation. The numbers that follow put it to the test.
+
+\section{Detours of any length}
+\label{sec:finn}
+
+\paragraph{Finn's index, lower still}
+A round trip between two companies misses the three-way detour: Nvidia invests in OpenAI, which buys from Oracle,
+which buys from Nvidia. Finn's cycling index, defined in section~\ref{sec:mesures-boucle}, follows the money along
+all these detours. On the current network it is \NFci\mes. At low values it is \NFciLow{}, with $H = 5$
+\NFciFive\mes. On purchases alone, leaving out the stakes, it falls to \NFciPurch\mes. A dollar of purchases almost
+never returns to the company that paid it. AI money looks more like the river than like the central heating: it
+crosses the chain almost in one run.
+
+\paragraph{A tight network, an open loop}
+The loop stays open inside a network that is nonetheless very tight. The current flows link \NPairs{} distinct
+pairs of companies, each direction counted separately. \NScc{} of the \NCompanies{} companies belong to one block in
+which every company is reachable: from each, a path of flows leads to every other, like a road network on which you
+can drive from any town to any other\mes. Mathematicians call such a block a strongly connected component. Nvidia
+touches \NNvDeg{} current flows, more than any other company\mes. The roads home exist. The money that travels them
+is small.
+
+\section{Results that hold up under every assumption}
+\label{sec:robustesse}
+
+\paragraph{Four assumptions, little spread}
+Figure~\ref{fig:robustesse} redoes every measure under the four assumptions of chapter~\ref{chap:03-methode},
+with \NMcDraws{} random draws under each. The round-trip share stays between \NMcRtMin{} and \NMcRtMax\mes. Finn's
+index stays between \NMcFciMin{} and \NMcFciMax\mes. Both move little from one assumption to the next. Giving the
+undisclosed amounts the size of the known ones even lowers both measures, because most undisclosed flows are
+purchases. They swell the denominator, the total of purchases we divide by.
+
+\fig{robustesse}{\textbf{The loop measures move little from one assumption to the next, the two labs' share a great
+deal.} For each measure and each assumption, the symbol marks the median of \NMcDraws{} random draws of the
+amounts and the line the interval that holds \NMcLevel{} of the draws. The assumptions cross two choices: a yearly
+flow counted for one year or for five, the undisclosed amounts set to zero or imputed from published flows of the
+same kind. The last measure is not part of the thesis. All values are measured\mes.}
+
+\paragraph{The measure we set aside}
+The last row of figure~\ref{fig:robustesse} shows a fragile measure, the two labs' share of all purchases. With
+$H = 1$ and the undisclosed amounts at zero, OpenAI and Anthropic make \NLabsShare{} of the purchase
+dollars\mes. With $H = 5$, the share falls to \NLabsShareFive\mes. With the undisclosed amounts imputed, it falls
+further. Across the four assumptions it ranges from \NMcLabsMin{} to \NMcLabsMax\mes. The explanation is
+arithmetic. The two labs' promises are commitments over several years, counted in one go. The cloud giants'
+purchases are often yearly: the more years we count, the more they weigh. The other buyers also have \NBeUnd{}
+purchases with no published amount. The median published purchase is \$\NBeMed{} billion and one published
+purchase in ten tops \$\NBeNinety{} billion\mes. Depending on the size we lend those hidden purchases, the two labs'
+share changes beyond recognition. We therefore do not keep it as a result.

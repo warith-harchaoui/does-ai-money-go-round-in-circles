@@ -1,0 +1,16 @@
+debt_id,layer,final_borrower,guarantor,lender_id,instrument,amount_text,bn_low,bn_mid,bn_high,as_of,source_type,source_url
+D007,undrawn,oracle,,bank_syndicate_undisclosed,revolving_credit,10,10.0,10.0,10.0,2026-05-31,primary,https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+D008,lease_commitment,oracle,,dc_lessors,lease,288,288.0,288.0,288.0,2026-08-31,primary,https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+D020,undrawn,coreweave,,mufg,gpu_backed_loan,≈ 3.917,3.917,3.917,3.917,2026-09-30,primary,https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf
+D032,undrawn,coreweave,,bank_syndicate_undisclosed,revolving_credit,0.754,0.754,0.754,0.754,2026-09-30,primary,https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf
+D043,contingent,meta,meta,beignet_investor,residual_value_guarantee,41.493,41.493,41.493,41.493,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
+D044,lease_commitment,meta,,dc_lessors,lease,355.73,355.73,355.73,355.73,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
+D067,lease_commitment,amazon,,dc_lessors,lease,164.922,164.922,164.922,164.922,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
+D083,contingent,fluidstack,google,wulf_compute,lease_backstop,3.2,3.2,3.2,3.2,2025-08,press,https://finviz.com/news/142964/terawulf-announces-fluidstack-expansion-with-160-mw-cb-5-lease-at-lake-mariner
+D084,contingent,fluidstack,google,cipher_mining,lease_backstop,1.73,1.73,1.73,1.73,2025-11,press,https://sacra.com/research/fluidstack
+D085,undrawn,openai,,jpmorgan,revolving_credit,≈ 4.7,4.7,4.7,4.7,2026-04,press,https://itbrief.com.au/story/openai-raises-usd-122-billion-in-record-ai-funding
+D086,contingent,openai,nvidia,sb_energy,lease_guarantee,up to 105,0.0,105.0,105.0,2026-08-17,press,https://www.thestar.com.my/tech/tech-news/2026/08/17/nvidia-to-invest-15-billion-in-sb-energy-under-openai-data-center-deal
+D087,undrawn,anthropic,,morgan_stanley,revolving_credit,15,15.0,15.0,15.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
+D088,undrawn,anthropic,,broadcom,vendor_convertible_note_facility,up to 42,0.0,42.0,42.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
+D089,undrawn,anthropic,,google,vendor_convertible_note_facility,up to 10,0.0,10.0,10.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
+D090,lease_commitment,anthropic,,broadcom,lease,161.2,161.2,161.2,161.2,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm

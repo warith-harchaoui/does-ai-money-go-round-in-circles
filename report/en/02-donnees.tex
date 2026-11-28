@@ -1,0 +1,176 @@
+\chapter{The data}
+\label{chap:02-donnees}
+
+\section{A dataset built pair by pair}
+\label{sec:releve}
+
+\paragraph{Four questions for every pair}
+The dataset was compiled from 13 to 21 November 2026, with the help of AI agents, pair by pair and source by
+source. For every pair of companies A and B, taken one way and then the other, four questions were asked. Does A
+buy from B? Does B buy from A? Does A invest in B? Does B invest in A? A yes becomes a flow, with its source, its
+year, its status and its amount. A no leaves a dated trace too, in a separate list: the pair was searched and no
+source documents the flow. The dataset thus tells ``found nothing'' apart from ``never looked''. It holds
+\NFlows{} flows among \NCompanies{} companies\mes. Every line of this dataset, of the government flows and of the debt database
+was checked against the source it cites. SoftBank, one of OpenAI's largest investors, appears with \NAddN{} flows
+taken from its press releases and from the press. It is counted with its subsidiary SB Energy, as xAI and SpaceX are in Musk's group: the money
+SoftBank invests in OpenAI and the money OpenAI pays to SB Energy thus meet in the same pair.
+
+\paragraph{Four layers, from chips to apps}
+The \NCompanies{} companies make AI or buy it in bulk. They come from nine zones: the United States, Canada,
+India, Europe, the Gulf, China, Japan, Taiwan and South Korea. We sort them into four layers, from the most physical to
+the closest to the user, according to what they sell in the dataset.
+\begin{itemize}
+  \item \emph{Hardware} (\NNHardware{} companies) makes the objects: chips, memory, the machines that etch chips,
+  factories, servers, networking gear. Nvidia designs chips, TSMC manufactures them for others, SK hynix produces
+  memory, ASML builds the etching machines.
+  \item \emph{Compute} (\NNCompute{}) sells computing power: the cloud giants, the compute renters, the energy
+  supply of data centers and two Gulf groups, G42 and Humain. SoftBank belongs here through its subsidiary SB
+  Energy, which builds data centers.
+  \item \emph{Models} (\NNModels{}) brings together the labs that train AI models: OpenAI, Anthropic, Elon Musk's
+  group (xAI and SpaceX, counted together), Mistral, DeepSeek and others.
+  \item \emph{Uses} (\NNUses{}) buys AI to put it into software, platforms or devices: Meta, Apple, Palantir, SAP.
+\end{itemize}
+A company that sells several things goes into the layer of what it sells most in the dataset. Google sells cloud
+computing, chips of its own design (TPUs) and models: it goes into compute.
+
+\paragraph{The flows that count today}
+A flow is \emph{active}, \emph{reduced}, \emph{announced}, \emph{mentioned}, \emph{in talks} or \emph{past}. We call
+\emph{current} the active, reduced and announced flows, because they commit money today or through a signed
+contract. The dataset holds \NCurrent{} of them\mes. \NCurCross{} of them cross a border between two zones\mes.
+
+\section{Amounts written with care}
+\label{sec:montants}
+
+\paragraph{The amount as the source gives it}
+The dataset writes each amount as a careful journalist would, in billions of dollars: ``13'' (published),
+``$\approx$~41/yr'' (estimated, every year), ``up to 40'' (a ceiling), ``8 + up to 25'' (a firm part and a part
+that depends on conditions), ``$\approx$~5 to 10'' (a range), ``at least 110'' (a minimum), ``n.d.'' (a documented
+flow whose amount is not disclosed). The calculation reads each of these forms. Of the \NCurrent{} current
+flows, \NCurReported{} have an amount published as it stands, \NCurEstimated{} an estimated amount and
+\NCurUndisclosed{} no published amount\mes.
+
+\paragraph{Three values for every amount}
+Every amount yields three values. The \emph{low} value keeps firm money and nothing else: a ceiling counts as
+zero, a range as its bottom. The \emph{central} value is the figure the source puts forward: the ceiling for ``up
+to'', the middle of a range. The \emph{high} value takes every ceiling in full. A minimum stays at its minimum in
+all three, since nothing documents more. Every result in the report is given at the central value, then checked
+at the low value.
+
+\paragraph{One year or five}
+Some flows are paid every year: ``$\approx$~41/yr'' is what Microsoft buys from Nvidia each year. Others are
+commitments over several years: ``over 300'' is what OpenAI promises Oracle over five years. Adding them up takes
+a convention, just as nobody adds a monthly rent to the price of a house without saying how many months of rent
+they count. We call $H$ the number of years a yearly flow is counted for. The dataset takes $H = 1$. We give every
+sensitive result for $H = 1$ and for $H = 5$, the span of the largest commitments. The choice of $H$ moves a single
+measure a great deal, the two labs' share of purchases. It barely moves the others (chapter~\ref{chap:04-boucle}).
+
+\paragraph{The totals}
+At the central value, current purchases with a known amount add up to \$\NTotPurch{} billion with $H = 1$ and
+\$\NTotPurchFive{} billion with $H = 5$\mes. Current investments with a known amount add up to \$\NTotInv{}
+billion\mes. Of the purchase dollars, \NPurchRepShare{} rest on published amounts and the rest on estimates\mes. Of
+the investment dollars, \NInvRepShare{} rest on published amounts\mes.
+
+\section{Government money}
+\label{sec:flux-publics}
+
+\paragraph{Five ways for a government to pay}
+A second dataset, built the same way, records \NStFlows{} flows between a company and a government or one of its
+public bodies: governments, ministries, public banks, sovereign wealth funds. \NStCurrent{} of them are
+current\mes. We sort them by what the government gets in exchange for its money.
+\begin{itemize}
+  \item A \emph{subsidy} gives money or land for a factory or a project, with no share of the company in return.
+  \item A \emph{public purchase} makes the government a customer, through a contract, a purchase or a lease.
+  \item A \emph{stake or commitment} gives the government a share of the company, or the promise to take one.
+  \item \emph{Listed holdings} gather the shares a sovereign wealth fund owns on the stock market.
+  \item \emph{A country's purchases} add up what a country's companies buy from foreign sellers, going by what those
+  sellers report selling in that country. This money comes from companies and not from the government. These
+  flows, all Chinese, are kept apart in every count.
+\end{itemize}
+
+\section{The debt that pays for AI}
+\label{sec:dette-donnees}
+
+\paragraph{A third database, line by line}
+The two datasets count what companies and governments pay one another. They do not say what money the buyers pay
+with. A third database, compiled on 22 November 2026, lists the debts that pay for building AI. It holds
+\NDtRows{} lines, of several kinds.
+\begin{itemize}
+  \item A \emph{bond} is an IOU cut into small pieces and sold to many lenders. The borrower pays them interest
+  every year at a rate set in advance, the \emph{coupon}, then hands back the sum on a set date, the
+  \emph{maturity}.
+  \item A \emph{project loan} pays for a single building site, a data center for instance. It is repaid out of what
+  that site earns.
+  \item A loan \emph{secured on GPUs} works like a mortgage: if the borrower stops paying, the lender seizes the
+  chips, as the bank seizes the house.
+  \item A \emph{credit line} is a reserve of money that a bank keeps on hand. The borrower \emph{draws} on it when
+  needed. Until the line is drawn, the borrower owes nothing.
+  \item \emph{Vendor credit} is the loan a seller grants its customer so that the customer buys its products.
+  \item A \emph{guarantee} is a promise to pay in someone else's place if they default. A \emph{promised rent} is a
+  lease signed for later.
+\end{itemize}
+Every line names the \emph{final borrower}, the company whose payments repay the debt. Often it is a tenant. When
+a developer borrows to build a data center leased to Oracle, the debt is booked to Oracle. The project company that
+signed the loan is named alongside. The line also gives the lender, the collateral, the maturity, the coupon and an
+exact quotation from the source.
+
+\paragraph{Mostly first-hand sources}
+\NDtRowsPrimary{} lines rest on a primary document: a quarterly or annual report filed with the SEC (the American
+stock market regulator), the pricing sheet of a bond issue, a press release from the borrower or the lender.
+\NDtRowsPress{} rest on the press alone\mes. The \NDtTranches{} bond tranches in the pricing sheets are copied out
+one at a time, with their coupon and their year of maturity. An amount in euros, pounds, yen or Canadian dollars is
+converted into dollars at the European Central Bank's reference rate on the line's date. The proof status follows
+the line: an amount published as it stands is reported\rap, an amount we derive from a document is estimated\est,
+a total we compute is measured\mes.
+
+\paragraph{Three estimates, from the firmest to the widest}
+Not all of a large group's debt pays for AI. When Amazon borrows, the money also pays for its warehouses and its
+lorries. The database therefore tells apart three degrees of link with AI and draws three \emph{readings} from
+them.
+\begin{itemize}
+  \item The \emph{low} reading keeps \emph{direct} debt alone, at its firm value: loans secured on GPUs, the debt of
+  data center project companies, the debt of compute renters and labs, bonds that the issuer ties to its own AI
+  capacity. An undrawn credit line counts as zero. It comes to \$\NDtLow{} billion\mes.
+  \item The \emph{middle} reading adds, at their announced amount, the general bonds and loans that the big AI
+  spenders have issued since September 2025. It comes to \$\NDtMid{} billion\mes, of which \$\NDtDirect{} billion is
+  direct debt and \$\NDtEra{} billion this recent general debt.
+  \item The \emph{high} reading adds the older debt of the same groups and the undrawn credit lines. It reaches
+  \$\NDtHigh{} billion\mes.
+\end{itemize}
+Results are given at the middle reading, as the flows are given at their central value. \NDtPrimaryShare{} of its
+dollars rest on a primary document\mes.
+
+\paragraph{September 2025, a chosen date}
+The date that separates recent general debt from older debt is a choice. We set it in September 2025, the month
+of the deal between Nvidia and OpenAI and of Oracle's first large bond issue tied to its AI contracts. An Amazon
+bond issued in November 2025 enters the middle reading. A bond Amazon issued before September 2025 stays in the
+high reading. The convention dates the start of the wave of borrowing that the BIS and the International Monetary
+Fund (IMF) describe. It does not claim that every dollar borrowed since then pays for data centers.
+
+\paragraph{Guarantees and leases, counted apart}
+Two commitments look like debt without being debt. A guarantee is owed only if something happens. Meta guarantees
+up to \$\NDtMetaRvg{} billion of the residual value of the data centers of its joint ventures in Louisiana and
+Texas (companies it owns with a financial partner), that is, what the buildings will be worth when the contract
+ends. Nvidia guarantees up to \$\NGuar{} billion of the rent OpenAI owes SB Energy and other lessors, Google \$\NDtGoogleGuar{} billion of
+Fluidstack's\rap. A lease that has not yet started promises future rent: \$\NDtOrLeases{} billion at Oracle,
+\$\NDtMetaLeases{} billion at Meta, \$\NDtAmznLeases{} billion at Amazon, \$\NDtAnLeases{} billion at Anthropic,
+according to their filings\rap. The database records these commitments and keeps them out of the three readings.
+No debt total adds them in.
+
+\section{Numbers taken from outside the dataset}
+\label{sec:ancres}
+
+\paragraph{The anchors}
+A few numbers come from elsewhere, each with its date, its source and its exact wording. Anthropic's filing for
+its stock market listing, lodged with the SEC, gives its promises to buy, its revenue and its cash, the money it
+has to hand right now \parencite{anthropic2026s1a}\rap. OpenAI publishes no accounts. Its promises come from a
+statement by its chief executive \parencite{techcrunch2025altman}\rap, its revenue from the press
+\parencite{bloomberg2026openai}\rap. Oracle's order backlog, the sum of signed contracts it has yet to deliver,
+comes from its quarterly report to the SEC \parencite{oracle2026q1}\rap. The debt figures for the cloud giants come
+from the BIS \parencite{bis2026credit}\rap.
+
+\paragraph{What the dataset sees of the two labs}
+These anchors also measure what the dataset catches. Anthropic declares \$\NAnCommit{} billion of promises to
+buy\rap. The dataset sees \$\NAnDataset{} billion of them, \NAnDatasetShare\mes. OpenAI announces about
+\$\NOaCommit{} billion\rap. The dataset sees \$\NOaDataset{} billion, \NOaDatasetShare\mes. The dataset thus catches
+most of the two labs' promises. The rest are contracts whose amount is not disclosed, or contracts the press has
+not yet spotted.

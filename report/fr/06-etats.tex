@@ -1,0 +1,125 @@
+\chapter{L'argent public}
+\label{chap:06-etats}
+
+Les loueurs de calcul concentrent le risque des promesses. Si les États les soutenaient, ce risque aurait
+un filet, comme le trapéziste au-dessus de la piste. Où l'argent public entre-t-il dans la chaîne~? Où n'entre-t-il pas~?
+
+\section{Ce que les États versent}
+\label{sec:etats-natures}
+
+\paragraph{Dépenser ou placer}
+Le relevé des États compte actuellement \NStCurrent{} flux, sur \NStFlows\mes. La figure~\ref{fig:etats} les classe
+par type de financement et par couche. Ces types n'ont ni les mêmes montants ni la même signification. D'une part
+les subventions (\NStSubN{} flux) et les achats publics (\NStPubN{}), qui représentent des dépenses de l'État,
+sans contrepartie en argent. D'autre part les participations et engagements (\NStEqN{}) et le portefeuille coté
+des fonds souverains (\NStPortN{}), qui correspondent à un placement : l'État acquiert une part d'une société,
+qu'il espère voir prendre de la valeur. Enfin, les achats de la Chine (\NStChina{} milliards de dollars par an,
+d'après les ventes que les vendeurs y déclarent) proviennent d'entreprises chinoises et non de l'État : nous les
+gardons à part.
+
+\fig{etats}{\textbf{L'argent public de l'IA entre par les deux extrémités de la chaîne.} Flux en cours d'un État
+ou d'un véhicule public (gouvernement, ministère, banque publique, fonds souverain) vers une entreprise, rangés par
+nature d'argent (en ligne) et par couche de la chaîne (en colonne). L'aire du disque est proportionnelle au
+montant publié, en milliards de dollars. Sous chaque disque, le nombre de flux et le nombre de flux chiffrés. Le
+cadre rouge entoure les six loueurs de calcul. « État à État » : engagements d'un État envers des projets choisis
+par un autre, hors des entreprises du relevé. Montants rapportés\rap{} ou estimés\est{} selon le flux, comptes
+mesurés\mes.}
+
+\paragraph{Le plus gros chiffre reste hors de la chaîne}
+La plus grande case de la figure correspond à un engagement entre gouvernements. Suite à un accord commercial avec
+les États-Unis, le Japon s'est engagé à investir \NStJapanUs{} milliards de dollars dans des projets définis par
+Washington\rap. Parmi ces investissements, le relevé indique \NStSbEnergy{} milliards pour la réalisation de
+centrales à gaz par SB Energy, destinées à alimenter des centres de données\rap, sans les compter deux fois. Les
+autres sont en cours de répartition. MGX (Émirats arabes unis) et Bpifrance, la banque publique d'investissement
+française, ont prévu de prendre des parts dans le campus d'IA près de Paris : \NStCampus{} milliards à elles deux,
+selon notre estimation\est. Ces \NStStateToState{} milliards ne vont à aucune entreprise du relevé. Hors ces
+contributions, les participations publiques chiffrées en cours s'élèvent à \NStEqChain{} milliards\mes.
+
+\section{Aux deux extrémités}
+\label{sec:deux-bouts}
+
+\paragraph{En bas, les usines de puces}
+Les subventions vont au matériel. \NStSubHwN{} des \NStSubN{} subventions en cours reviennent à des fabricants de
+puces ou de mémoire, pour \NStSubHw{} milliards de dollars\rap{} : TSMC au Japon, en Allemagne et aux États-Unis,
+Micron, Samsung, SK hynix. La dernière subvention chiffrée, \NStSubOther{} milliards, finance l'usine de puces que
+le groupe Tata bâtit à Dholera, en Inde\est. Les \NStSubPriced{} subventions chiffrées servent donc toutes la
+fabrication de semi-conducteurs, le matériau des puces. L'État fédéral américain a converti une partie des siennes
+en une participation de \NStIntel{} milliards dans Intel\rap. Les États paient le socle matériel, celui qu'ils
+jugent stratégique.
+
+\paragraph{En haut, les laboratoires}
+De l'autre côté, des fonds souverains entrent au capital des laboratoires. \NStEqModN{} flux publics en cours vont à la
+couche des modèles, dont \NStEqModPriced{} chiffrés, pour un montant cumulé de \NStEqMod{} milliards de dollars\mes. MGX
+(Abou Dhabi) figure notamment parmi les actionnaires d'OpenAI, d'Anthropic et du groupe Musk. Des fonds comme le QIA
+(Qatar), le GIC et Temasek (Singapour) y figurent également, aux côtés de Bpifrance (Mistral) et du gouvernement
+canadien (Cohere). Pour la plupart, le montant de leurs participations ne transparaît pas. Leurs apports s'inscrivent
+généralement dans des opérations de financement regroupant plusieurs investisseurs. Seule la somme globale est
+communiquée. C'est donc en comptant le nombre de flux que le relevé mesure leur présence. Le montant de chacun reste
+le plus souvent secret.
+
+\section{Le milieu, sans filet}
+\label{sec:milieu}
+
+\paragraph{Aucun montant public chez les loueurs}
+Entre les deux extrémités, les six loueurs de calcul reçoivent \NStRentN{} flux publics, dont \NStRentPriced{}
+chiffré\mes. Les fonds QIA et GIC sont entrés au capital de Crusoe, sans montant publié. L'État fédéral américain a
+confié à Oracle une part d'un contrat de \emph{cloud} de défense partagé avec Amazon, Google et Microsoft, sous un
+plafond commun de \NJwcc{} milliards de dollars et pour un usage général, sans part d'IA publiée\rap. Oracle,
+CoreWeave, Nebius, Nscale et Fluidstack ne reçoivent ni subvention, ni participation, ni achat public chiffré.
+
+\paragraph{Le voisin du milieu}
+Un flux public chiffré se rapproche du milieu. Les \NStSbEnergy{} milliards japonais iront à SB Energy pour
+construire les installations d'énergie et les centres de données promis à OpenAI\rap. SB Energy, filiale de
+SoftBank, compte dans le groupe SoftBank. Nous classons ce groupe dans la couche du calcul (non parmi les
+loueurs), puisque SB Energy construit des centres de données, mais ne loue pas de processeurs graphiques à
+d'autres. Ce flux public chiffré est le plus proche des loueurs. Nous discutons de ses
+deux lectures au chapitre~\ref{chap:07-lecture}.
+
+\paragraph{Le milieu laissé au marché}
+L'argent public suit une logique de souveraineté, la volonté de chaque pays de maîtriser chez lui les techniques
+qu'il juge vitales, plus qu'une logique de stabilité financière. Il paie les usines de puces, que les États veulent
+sur leur sol. Il achète des places au capital des laboratoires, que les fonds veulent posséder. Le milieu, où se
+concentre le risque des promesses, reste au marché et à la dette. Cette lecture est une interprétation. La colonne
+sans disque de la figure~\ref{fig:etats}, elle, est mesurée.
+
+\section{La Chine, une chaîne presque à part}
+\label{sec:chine}
+
+\paragraph{Seize entreprises, peu de dollars}
+Le relevé compte \NChnCompanies{} entreprises chinoises sur \NCompanies{} : Huawei et ses puces Ascend, SMIC qui
+les fabrique, CXMT pour la mémoire, Alibaba et Tencent pour le \emph{cloud}, DeepSeek, Moonshot, Zhipu et MiniMax
+pour les modèles, ByteDance, Baidu et Xiaomi parmi les usages. Parmi les flux en cours, \NChnFlows{} touchent la Chine, dont
+\NChnIntra{} relient deux entreprises chinoises\mes. Les laboratoires achètent leurs puces à Huawei et leur calcul à
+Alibaba. Tencent et Alibaba entrent à leur capital. L'État chinois, par le \emph{Big Fund} (son fonds pour les
+semi-conducteurs) et d'autres fonds publics, détient des parts de SMIC, de CXMT, de Moonshot et de Zhipu. Parmi
+ces \NChnFlows{} flux, \NChnPriced{} ont un montant chiffré, publié ou estimé. Les flux chiffrés qui touchent la Chine pèsent
+\NChnBn{} milliards de dollars, \NChnShare{} du relevé\mes. Ce petit nombre mesure surtout le silence des comptes
+chinois. Nous n'en tirons aucune taille de l'IA chinoise.
+
+\paragraph{Deux passerelles}
+Les entreprises chinoises achètent chaque année \NStChina{} milliards de dollars de puces, de mémoire et de machines
+à des vendeurs étrangers, d'après ce que ces vendeurs déclarent vendre en Chine (section~\ref{sec:etats-natures}).
+Samsung, Nvidia, SK hynix, Intel, Broadcom, TSMC et ASML y vendent chacun plus de dix milliards par an. L'argent
+chinois entre bien moins dans la chaîne américaine : \NChnToUs{} milliards de dollars\mes. Le plus gros flux est un
+bail de cinq ans de Tencent chez Oracle, environ sept milliards pour cent mille puces installées en Asie du Sud-Est,
+selon le \emph{Financial Times} et sans confirmation des parties\est. ByteDance achète aussi plus d'un milliard par an
+de services de Microsoft, surtout les modèles d'OpenAI\rap.
+
+\paragraph{Le défi de l'été 2026}
+Le 17 juillet 2026, à Shanghai, Xi Jinping a présenté la Chine comme le chef de file d'un nouvel ordre mondial de
+l'IA \parencite{reuters2026xi}. La veille, Pékin avait lancé l'Organisation mondiale de coopération en IA (WAICO), qui
+compte 29 pays membres. Washington en rassemble 35 derrière sa propre déclaration\rap. Xi a promis des formations et
+des centres de coopération aux pays des BRICS, de l'ASEAN, d'Amérique latine et de l'Union africaine. Son argument
+repose sur les modèles à poids ouverts : leurs paramètres se téléchargent. Chacun les fait tourner sur ses propres
+machines sans payer de licence. D'après Reuters, les modèles chinois de ce type rattrapent vite ceux d'OpenAI et
+d'Anthropic. Le même jour, Moonshot présentait Kimi K3, le plus grand modèle ouvert du monde par le nombre de
+paramètres, selon l'entreprise\rap.
+
+\paragraph{Ce que cela change pour les promesses}
+Cette concurrence échappe à notre relevé. Elle atteint pourtant la chaîne par son maillon le plus fragile. Les
+promesses d'Anthropic et d'OpenAI comptent sur un revenu qui grandit vite (section~\ref{sec:revenu}). Un modèle
+presque aussi bon, téléchargeable sans licence, tire vers le bas le prix que les clients acceptent de payer. Un prix
+plus bas freine ce revenu, puis le loyer que les loueurs tirent de leurs puces, ces puces qui garantissent une partie
+de leur dette (section~\ref{sec:dette-milieu}). Cette suite de causes est une interprétation, que nous n'avons pas
+chiffrée. Elle connaît aussi un frein : Pékin envisage de restreindre l'accès étranger à certains de ses modèles
+\parencite{reuters2026xi}.

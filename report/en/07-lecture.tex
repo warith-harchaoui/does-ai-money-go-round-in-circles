@@ -1,0 +1,211 @@
+\chapter{What worries, what reassures}
+\label{chap:07-lecture}
+
+A thermometer showing a low temperature reassures the patient who feared a fever and worries the one who feared
+the cold. The study's indices read the same way: one number reassures on one point and worries on another. This
+chapter takes them up one at a time. Each index was defined in chapter~\ref{chap:03-methode}, then computed in
+chapters~\ref{chap:04-boucle} to~\ref{chap:06-etats}. Here we recall what it measures with an example from the
+dataset, then say what is dangerous about its value and what is reassuring. Table~\ref{tab:indices} gathers the
+values.
+
+\begin{table}[!htb]
+\caption{The study's indices and their values. When a value is a range, it runs from the lowest to the highest of
+the intervals that hold \NMcLevel{} of the random draws, under the four assumptions of
+chapter~\ref{chap:03-methode}. Exposure divides the promises to buy received from the two labs by the seller's
+value. The debt indices take the middle reading of the debt database (section~\ref{sec:dette-donnees}). All values
+are measured\mes.}
+\label{tab:indices}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X l@{}}
+\toprule
+Index & What it measures & Value \\
+\midrule
+Round-trip share & The share of purchases that the seller's stake in its customer pays for, at most &
+\NMcRtMin{} to \NMcRtMax \\
+Finn's cycling index & The share of money that comes back to its starting point, by detours of any length &
+\NMcFciMin{} to \NMcFciMax \\
+OpenAI's coverage & The share of its promises to buy that the stakes it has received pay for & \NMcOaMin{} to
+\NMcOaMax \\
+Anthropic's coverage & The same share for Anthropic & \NMcAnMin{} to \NMcAnMax \\
+Anthropic's promises and revenue over twelve months & What Anthropic has to pay within the year, divided by its
+yearly revenue & \NAnTwelveRatio \\
+Anthropic's promises and revenue until 2030 & The average yearly promise until the end of 2030, divided by current
+revenue & \NAnPerYearRatio \\
+OpenAI's promises and revenue & The announced yearly promise, divided by the reported yearly revenue &
+\NOaPerYearRatio \\
+Oracle's exposure & The promises Oracle has received, divided by its stock market value & \NExOracle \\
+CoreWeave's exposure in firm money & The promises CoreWeave has received, leaving out amounts that depend on
+conditions, divided by its value & \NExCoreLow \\
+Gap between CoreWeave and AMD & CoreWeave's exposure in firm money, divided by AMD's & \NExGapAmd \\
+Oracle's customers & The number of equal-weight buyers that would concentrate its AI sales in the dataset as much &
+\NConcOrMin{} to \NConcOrMax \\
+Nvidia's customers & The same number for Nvidia & \NConcNvMin{} to \NConcNvMax \\
+Public money to the renters & The public flows with an amount going to a compute renter, out of all the public
+flows that reach one & \NStRentPriced{} of \NStRentN \\
+CoreWeave's debt and value & CoreWeave's AI debt, divided by its stock market value & \NDtCwOverValue \\
+CoreWeave's debt and promises & CoreWeave's debt, divided by the promises to buy it has received from the two labs
+& \NDtCwOverLabs \\
+Secured direct debt & The share of direct debt secured on GPUs or data centers & \NDtDirSecured \\
+Off-balance-sheet direct debt & The share of direct debt missing from the final borrower's accounts & \NDtDirOff
+\\
+Debt held by banks & The share of the debt, at the middle reading, lent by banks & \NDtBankShare \\
+Debt due before 2031 & The share of the debt of known maturity that falls due in 2030 or earlier & \NDtDueShare \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The round-trip share, small}
+Amazon has invested in OpenAI, which buys computing power from it. Part of those purchases may have been paid for
+with Amazon's own money. The round-trip share adds up that part over every pair, at most, then divides it by all
+purchases (section~\ref{sec:mesures-boucle}). It ranges from \NMcRtMin{} to \NMcRtMax{} depending on the
+assumptions\mes. That value reassures about the most worrying story: the sellers' money does not manufacture their
+sales. Even counting Nvidia's guarantee on OpenAI's rent as money paid in, the share only rises to \NRtGuar\mes.
+
+Yet the danger moves along with it. If the sellers' money pays for so little of the purchases, the rest comes from
+outside the network, mostly from revenue that the labs' end customers have not yet paid. A small share also shows
+that the loop exists in its form, if not in its volume: \NLinkedShareDollars{} of the dollars invested link a
+customer and its supplier\mes. Finally, the dataset counts neither vendor credit nor off-balance-sheet vehicles,
+companies set up apart to keep a debt out of a firm's accounts. The BIS puts at \$\NOffLow{} billion to
+\$\NOffHigh{} billion the securities tied to these vehicles placed in 2026\rap. Money might come back through that
+channel without the round-trip share seeing it.
+
+\paragraph{Finn's index, smaller still}
+Nvidia invests in OpenAI, OpenAI buys computing power from Oracle, Oracle buys chips from Nvidia. The dollar that
+left Nvidia comes home in three steps. Finn's index follows every dollar along every detour, of every length. It
+gives the share that returns to its starting point (section~\ref{sec:mesures-boucle}). It ranges from \NMcFciMin{}
+to \NMcFciMax{} depending on the assumptions, \NFciPurch{} on purchases alone\mes. That value rules out the picture
+of a self-sustaining machine, in which a seller's slowdown would cut its own sales by a detour.
+
+The network is tight all the same. \NScc{} of the \NCompanies{} companies belong to one block, in which a path of
+flows leads from each to every other\mes. Nvidia alone touches \NNvDeg{} current flows\mes. A low index measures the
+money that comes back. It leaves aside the money that flows down. A lab that stopped paying its promises would
+cut off the revenue of the renter that sells it computing power, then of the chip maker that sells chips to
+that renter.
+Those paths all exist.
+
+\paragraph{Coverage of the promises, thin}
+Microsoft, Amazon and Nvidia have invested \$\NOaEqSup{} billion in OpenAI, which promises them \$\NOaPurchInv{}
+billion of purchases\mes. Their money covers \NOaCovSame{} of what they will sell. Across all investors, coverage
+ranges from \NMcOaMin{} to \NMcOaMax{} for OpenAI, from \NMcAnMin{} to \NMcAnMax{} for Anthropic\mes. For these
+suppliers, the figure describes a good deal: they win back in orders several times their stake. Their investment
+does not pay for their own sales.
+
+For the chain, the same figure signals a dependence. Most of the promises wait on money nobody has yet paid in, the
+labs' future revenue. Coverage also depends partly on conditions. Keeping firm money only, Anthropic's falls to
+\NAnCovLow, because Google and Amazon promised most of their stakes on conditions\mes.
+
+\paragraph{Anthropic, the year ahead paid for}
+Anthropic owes \$\NAnTwelve{} billion in the twelve months after 30 September 2026 and takes in \$\NAnRun{}
+billion a year\rap. The ratio of promises to revenue is \NAnTwelveRatio\mes. Today's revenue thus pays next year's
+bills, with no further growth needed. Cash, short-term investments and the listing together also cover
+\NAnLiqIpoShare{} of the total promised\mes.
+
+Beyond that, the reading turns. Until the end of 2030, the average yearly promise comes to \NAnPerYearRatio{} times
+current revenue\mes. All the promises together come to \NAnYears{} years of revenue\mes. And revenue also pays for
+wages, research and every other expense. Anthropic's distant promises thus assume that its revenue keeps growing,
+year after year.
+
+\paragraph{OpenAI, the heaviest promise}
+OpenAI has announced \$\NOaCommit{} billion of commitments to computing power over eight years, or \$\NOaPerYear{}
+billion a year on average\rap. Bloomberg reports yearly revenue of more than \$\NOaRun{} billion\rap. The ratio is
+\NOaPerYearRatio\mes: each year, OpenAI promises several times what it takes in. It is the most worrying index in
+the study, because revenue has to multiply before the bills arrive. Two facts soften the reading. Both numbers are
+statements, with no audited accounts. More recent revenue estimates are higher: with Axios's, \$\NOaRunAxios{}
+billion, the ratio falls to \NOaPerYearRatioAxios\mes. In every version, the promise still outweighs the revenue.
+
+\paragraph{The middle of the chain, the most exposed}
+Oracle's exposure is \NExOracle\mes: the promises received from the two labs are worth almost the whole company.
+Keeping firm money only, CoreWeave's exposure is \NExCoreLow, or \NExGapAmd{} times that of AMD, the most exposed
+of the large chip makers\mes. Size for size, CoreWeave thus expects \NExGapAmd{} times more firm money from the two
+labs than AMD does. The danger gathers there, with the car hire firm of section~\ref{sec:exposition}, which buys its
+chips with cash or on credit and gets paid as the contract runs. At CoreWeave, two customers make up more than half
+of revenue in the third quarter of 2026\rap. OpenAI's promise makes up \NOrRpoShare{} of Oracle's order
+backlog\mes.
+
+Other facts partly reassure. A promise to buy fills an order book: it stays an asset as long as the customer pays.
+The highest exposures, those of Fluidstack (\NExFluid) and Nscale (\NExNscale), are ceilings with no firm part
+published\mes. Finally, the ratio measures a dependence. A seller meets its contracts with other resources too, so
+a high exposure does not by itself foretell a bankruptcy. The chip makers have already been paid: Nvidia has
+received promises worth \NExNvidia{} times its value\mes.
+
+\paragraph{Public money, missing from the middle}
+The last index counts the public flows with an amount that go to the six compute renters. It finds
+\NStRentPriced{} out of \NStRentN\mes. The value reassures on one point: if a renter gave way, no public money with
+a known amount would be lost with it. Governments pay for chip factories and buy shares in labs, two choices that
+follow a logic of sovereignty.
+
+The same zero worries on another point. The middle, where the risk of the promises gathers, has no public safety
+net: it depends on the market and on debt. The closest case is SB Energy, which receives \$\NStSbEnergy{} billion
+from Japan to build the power supply for OpenAI's data centers\rap. We place SB Energy, with SoftBank, outside the renters,
+because it rents out no computing power. A reader who would rather count it among them finds the flow and its note among
+the government flows of the dataset. Finally, the zero rests on an absence: a loan from a public bank to a renter,
+if it went unannounced, would escape the dataset.
+
+\paragraph{CoreWeave owes more than it is worth}
+Debt against value compares what a borrower owes with what the stock market thinks it is worth. CoreWeave owes
+\$\NDtCw{} billion for a stock market value of \$\NDtCwValue{} billion, a ratio of \NDtCwOverValue\mes. Oracle's is
+\NDtOrOverValue\mes. CoreWeave's figure worries its shareholders first. If the rent for computing power falls, the
+share price melts faster than the debt, which stays due in full. The creditors, those who lent, are repaid before
+the shareholders, but the cushion protecting them is thin.
+
+The same figure partly reassures. A stock market value measures the profits the market expects. It ignores part
+of what the company owns: CoreWeave has pledged \$\NCwSecured{} billion of assets as collateral, mostly servers,
+according to its quarterly report\rap. At Oracle, the AI debt stays below half the stock market value\mes.
+
+\paragraph{More debt than promises}
+Debt against promises compares what a renter owes with what the two labs have promised it. CoreWeave owes
+\NDtCwOverLabs{} times the promises received, Oracle \NDtOrOverLabs{} times\mes. For CoreWeave, the reading
+worries. Even if OpenAI and Anthropic paid every dollar promised, that money would not cover the debt. The rest of
+the repayment rests on other customers, while two customers already make up more than half of its revenue\rap. For
+Oracle, the reading reassures: once paid, the two labs' promises would repay its AI debt more than twice over.
+
+\paragraph{A debt secured on what it pays for}
+The secured share of direct debt is \NDtDirSecured\mes. CoreWeave's loans on its GPUs and the bonds of Meta's
+campuses in Louisiana and Texas are part of it. The share worries because it goes round in a circle. The
+collateral is worth what renting out computing power earns, hence what the bubble is worth. If rents fall, the
+collateral and the income that repays the loan fall together, as if a house lost its value on the day its owner
+lost his job. The \$\NDtGpu{} billion secured on GPUs run on average \NDtGpuTenor{} years, where the maturity is
+known\mes, for a chip whose useful life is estimated at \NDtGpuLifeLo{} to \NDtGpuLifeHi{} years.
+
+The same share reassures on another point. A secured lender gets something back. GPUs make up only
+\NDtDirGpuShare{} of direct debt\mes. The rest is secured on buildings and grid connections, which keep their value
+far longer than a chip.
+
+\paragraph{Nearly half of direct debt off the balance sheet}
+The off-balance-sheet share of direct debt, the share that no final borrower's balance sheet shows, is
+\NDtDirOff\mes. The \$\NDtOrOff{} billion borrowed by the developers of Oracle's campuses and the \$\NDtMetaOff{}
+billion of Meta's joint ventures are part of it\mes. The share worries, because a reader of Oracle's balance sheet
+sees \$\NDtOrBal{} billion of AI debt there, out of \$\NDtOr{} billion\mes. The BIS describes these arrangements as
+obligations ``economically akin to debt'' \parencite{bis2026qr}.
+
+The share also reassures. The lenders to Oracle's campuses have no recourse against it. Meta's have only its
+residual value guarantee. If a campus fails, the loss falls first on lenders who lent knowing the building. Oracle's
+creditors lose nothing from it. Finally, the leases that repay these loans appear in the filed reports:
+\$\NDtOrLeases{} billion at Oracle\rap.
+
+\paragraph{Banks hold a fifth}
+Knowing who holds the debt means knowing who would lose if it went unpaid. At the middle reading, the bond market
+holds \NDtBondShare{} of it, banks \NDtBankShare, private credit \NDtPrivShare\mes, or \NDtPrivPlusShare{} counting
+private placements with it\mes. The banks' share worries, because the crisis of 2008 ran through them. It rises to
+\NDtDirBankShare{} in direct debt, the debt of the campuses and the renters\mes. JPMorgan alone lends \$\NDtJpm{}
+billion\mes. Private credit itself borrows from banks \parencite{bis2026qr}.
+
+The split reassures all the same. Nearly three quarters of the debt are bonds, held by insurers, pension funds and
+investment funds. These lenders do not live on the deposits of ordinary savers, as banks do. A loss on these
+securities makes savers poorer without cutting off credit to the whole economy.
+
+\paragraph{CoreWeave repays before it knows}
+The share of the debt of known maturity that falls due in 2030 or earlier is \NDtDueShare\mes. That overall value
+reassures: the cloud giants' debt runs for decades, until 2065 for Oracle. AI revenue has time to arrive. The
+detail worries. CoreWeave has to repay or \emph{refinance}, which means borrowing again to repay,
+\NDtCwDueShare{} of its debt before the end of 2030\mes. It will do so before it has seen the labs pay most of their
+promises. A refinancing is paid at the going rate. That rate is climbing: Oracle's latest issue pays up to
+\NDtOrCpnNewHi\%\rap. Finally, the maturity of \$\NDtUnknownMat{} billion of the middle reading remains
+unknown\mes.
+
+\paragraph{The indices taken together}
+Read together, the indices move the worry elsewhere. The recycled money is too small to manufacture the sector's
+revenue. The danger comes first from the revenue the labs have yet to earn beyond the coming year. It gathers next at
+the compute renters, who wait for that revenue with no public safety net and with debt to repay. That debt is
+concentrated in the middle, at CoreWeave and with Oracle's developers. Bondholders hold most of it, with a larger share of banks
+where the risk is closest.

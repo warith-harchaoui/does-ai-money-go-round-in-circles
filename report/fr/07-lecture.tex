@@ -1,0 +1,217 @@
+\chapter{Ce qui inquiète, ce qui rassure}
+\label{chap:07-lecture}
+
+Un thermomètre qui affiche une température basse rassure le malade qui craignait la fièvre et inquiète celui qui
+craignait le froid. Les indices de l'étude se lisent de la même façon : un même nombre rassure sur un point et
+inquiète sur un autre. Ce chapitre les reprend un par un. Chaque indice a été défini au
+chapitre~\ref{chap:03-methode}, puis calculé aux chapitres~\ref{chap:04-boucle} à~\ref{chap:06-etats}. Ici, nous
+rappelons ce qu'il mesure sur un exemple tiré du relevé, puis nous disons ce que sa valeur a de dangereux et ce
+qu'elle a de rassurant. Le tableau~\ref{tab:indices} rassemble les valeurs.
+
+\begin{table}[!htb]
+\caption{Les indices de l'étude et leur valeur. Quand la valeur est une fourchette, elle va du plus bas au plus
+haut des intervalles qui contiennent \NMcLevel{} des tirages au sort, sous les quatre hypothèses du
+chapitre~\ref{chap:03-methode}. L'exposition divise les promesses d'achat reçues des deux laboratoires par la
+valeur du vendeur. Les indices de dette prennent la lecture du milieu de la base de la dette
+(section~\ref{sec:dette-donnees}). Toutes les valeurs sont mesurées\mes.}
+\label{tab:indices}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X l@{}}
+\toprule
+Indice & Ce qu'il mesure & Valeur \\
+\midrule
+Part d'aller-retour & La part des achats que la participation du vendeur chez son client paie, au plus &
+de \NMcRtMin{} à \NMcRtMax \\
+Indice de recyclage de Finn & La part de l'argent qui revient à son point de départ, par des détours de toute
+longueur & de \NMcFciMin{} à \NMcFciMax \\
+Couverture d'OpenAI & La part de ses promesses d'achat que les participations reçues paient & de \NMcOaMin{} à
+\NMcOaMax \\
+Couverture d'Anthropic & La même part pour Anthropic & de \NMcAnMin{} à \NMcAnMax \\
+Promesses et revenu d'Anthropic sur douze mois & Ce qu'Anthropic doit payer dans l'année, divisé par son revenu
+annuel & \NAnTwelveRatio \\
+Promesses et revenu d'Anthropic jusqu'en 2030 & La promesse annuelle moyenne jusqu'à la fin de 2030, divisée par
+le revenu actuel & \NAnPerYearRatio \\
+Promesses et revenu d'OpenAI & La promesse annuelle annoncée, divisée par le revenu annuel rapporté &
+\NOaPerYearRatio \\
+Exposition d'Oracle & Les promesses qu'Oracle a reçues, divisées par sa valeur en Bourse & \NExOracle \\
+Exposition de CoreWeave en argent ferme & Les promesses que CoreWeave a reçues, sans les montants sous condition,
+divisées par sa valeur & \NExCoreLow \\
+Écart entre CoreWeave et AMD & L'exposition de CoreWeave en argent ferme, divisée par celle d'AMD &
+\NExGapAmd \\
+Clients d'Oracle & Le nombre d'acheteurs de même poids qui concentreraient autant ses ventes d'IA du relevé &
+de \NConcOrMin{} à \NConcOrMax \\
+Clients de Nvidia & Le même nombre pour Nvidia & de \NConcNvMin{} à \NConcNvMax \\
+Argent public vers les loueurs & Les flux publics chiffrés vers un loueur de calcul, sur l'ensemble des flux
+publics qui en atteignent un & \NStRentPriced{} sur \NStRentN \\
+Dette et valeur de CoreWeave & La dette de CoreWeave liée à l'IA, divisée par sa valeur en Bourse &
+\NDtCwOverValue \\
+Dette et promesses de CoreWeave & La dette de CoreWeave, divisée par les promesses d'achat reçues des deux
+laboratoires & \NDtCwOverLabs \\
+Dette directe garantie & La part de la dette directe garantie par des GPU ou des centres de données &
+\NDtDirSecured \\
+Dette directe hors bilan & La part de la dette directe absente des comptes de l'emprunteur final & \NDtDirOff \\
+Dette tenue par les banques & La part de la dette, à la lecture du milieu, prêtée par des banques &
+\NDtBankShare \\
+Dette due avant 2031 & La part de la dette d'échéance connue qui tombe en 2030 ou avant & \NDtDueShare \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{La part d'aller-retour, petite}
+Amazon a investi chez OpenAI, qui lui achète du calcul. Une partie de ces achats a pu être payée avec l'argent
+d'Amazon lui-même. La part d'aller-retour additionne cette partie sur toutes les paires, au plus, puis la divise par
+l'ensemble des achats (section~\ref{sec:mesures-boucle}). Elle vaut de \NMcRtMin{} à \NMcRtMax{} selon les
+hypothèses\mes. Cette valeur rassure sur le récit le plus inquiétant : l'argent des vendeurs ne fabrique pas leurs
+ventes. Même en comptant comme de l'argent versé la garantie de Nvidia sur les loyers d'OpenAI, la part ne monte
+qu'à \NRtGuar\mes.
+
+Le danger se déplace pourtant avec elle. Si l'argent des vendeurs paie si peu des achats, le reste vient de
+l'extérieur du réseau, surtout d'un revenu que les clients finaux des laboratoires n'ont pas encore versé. Une part
+faible montre aussi que la boucle existe dans sa forme, même sans le volume : \NLinkedShareDollars{} des dollars
+investis relient un client et son fournisseur\mes. Le relevé ne compte enfin ni les crédits de fournisseur ni les
+véhicules hors bilan, ces sociétés créées à part pour garder une dette hors des comptes d'une entreprise. La BRI
+chiffre de \NOffLow{} à \NOffHigh{} milliards de dollars les titres liés à ces véhicules placés en 2026\rap.
+L'argent reviendrait peut-être par ce canal sans que la part d'aller-retour le voie.
+
+\paragraph{L'indice de Finn, plus petit encore}
+Nvidia investit chez OpenAI, OpenAI achète du calcul à Oracle, Oracle achète des puces à Nvidia. Le dollar parti de
+Nvidia y revient en trois étapes. L'indice de Finn suit chaque dollar sur tous les détours, de toutes les longueurs. Il donne la part qui revient à son point de départ (section~\ref{sec:mesures-boucle}). Il vaut de
+\NMcFciMin{} à \NMcFciMax{} selon les hypothèses, \NFciPurch{} sur les seuls achats\mes. Cette valeur écarte l'image
+d'une machine qui s'entretient elle-même, où le ralentissement d'un vendeur couperait ses propres ventes par un
+détour.
+
+Le réseau reste pourtant dense. \NScc{} des \NCompanies{} sociétés appartiennent à un même ensemble relié par des
+flux, c'est-à-dire qu'il existe un chemin entre n'importe laquelle et chacune des autres\mes. Nvidia touche à lui
+seul \NNvDeg{} flux en cours\mes. Un indice bas prend en compte l'argent qui revient. Il ne considère pas l'argent
+qui descend. Un laboratoire qui cesserait de payer ses promesses laisserait sans revenu le loueur qui lui vend du
+calcul, puis à son tour le fabricant de puces de ce loueur. Tous ces chemins existent.
+
+\paragraph{La couverture des promesses, mince}
+Microsoft, Amazon et Nvidia ont investi \NOaEqSup{} milliards de dollars chez OpenAI, qui leur promet \NOaPurchInv{}
+milliards d'achats\mes. Leur argent couvre \NOaCovSame{} de ce qu'ils vendront. Sur tous les investisseurs, la
+couverture vaut de \NMcOaMin{} à \NMcOaMax{} pour OpenAI, de \NMcAnMin{} à \NMcAnMax{} pour Anthropic\mes. Pour ces
+fournisseurs, le chiffre décrit une bonne affaire : ils gagnent en commandes plusieurs fois leur mise. Leur investissement ne paie pas leurs propres ventes.
+
+Pour la chaîne, le même chiffre annonce une dépendance. La plus grande part des promesses attend un argent que
+personne n'a encore versé, le revenu futur des laboratoires. La couverture dépend en outre en partie de conditions.
+En ne gardant que l'argent ferme, celle d'Anthropic descend à \NAnCovLow, car Google et Amazon ont promis
+l'essentiel de leurs participations sous condition\mes.
+
+\paragraph{Anthropic, l'année qui vient payée}
+Anthropic doit \NAnTwelve{} milliards de dollars dans les douze mois qui suivent le 30 septembre 2026 et encaisse
+\NAnRun{} milliards par an\rap. Le rapport entre promesses et revenu vaut \NAnTwelveRatio\mes. Le revenu
+d'aujourd'hui paie donc les factures de l'année qui vient, sans croissance supplémentaire. La trésorerie, les
+placements et l'introduction en Bourse réunis couvrent de plus \NAnLiqIpoShare{} du total promis\mes.
+
+La lecture s'inverse au-delà. Jusqu'à la fin de 2030, la promesse annuelle moyenne vaut \NAnPerYearRatio{} fois le
+revenu actuel\mes. L'ensemble des promesses représente \NAnYears{} années de chiffre d'affaires\mes. Or le chiffre
+d'affaires paie aussi les salaires, la recherche et toutes les autres dépenses. Les promesses lointaines
+d'Anthropic supposent donc que son revenu continue de croître, année après année.
+
+\paragraph{OpenAI, la promesse la plus lourde}
+OpenAI s'est engagé sur \NOaCommit{} milliards de dollars de calcul sur huit ans, soit en moyenne \NOaPerYear{}
+milliards par an\rap. Bloomberg signale des revenus dépassant \NOaRun{} milliards par an\rap. Soit un rapport de
+\NOaPerYearRatio\mes, ce qui signifie qu'OpenAI promet chaque année plusieurs fois le montant de ses revenus. C'est
+le chiffre le plus inquiétant de l'étude, dans la mesure où les revenus devront connaître une forte croissance
+avant que les factures arrivent. Deux faits en tempèrent la lecture. Les deux chiffres sont uniquement des
+déclarations, sans compte audité. Des estimations plus récentes donnent un revenu plus élevé, comme celle d'Axios,
+\NOaRunAxios{} milliards, qui ramène le rapport à \NOaPerYearRatioAxios\mes. Quelle que soit la valeur choisie, la
+promesse reste plus lourde que le revenu.
+
+\paragraph{Le milieu de la chaîne, le plus exposé}
+L'exposition d'Oracle vaut \NExOracle\mes : les promesses reçues des deux laboratoires valent presque toute
+l'entreprise. En ne gardant que l'argent ferme, celle de CoreWeave vaut \NExCoreLow, soit \NExGapAmd{} fois celle
+d'AMD, le plus exposé des grands fabricants de puces\mes. À taille égale, CoreWeave attend donc des deux
+laboratoires \NExGapAmd{} fois plus d'argent ferme qu'AMD. Le danger se concentre là, chez le loueur de voitures de
+la section~\ref{sec:exposition}, qui achète ses puces comptant ou à crédit et se fait payer au fil du contrat. Chez
+CoreWeave, deux clients font plus de la moitié du chiffre d'affaires du troisième trimestre 2026\rap. La promesse
+d'OpenAI représente \NOrRpoShare{} du carnet de commandes d'Oracle\mes.
+
+D'autres faits rassurent en partie. Une promesse d'achat remplit un carnet de commandes : elle reste un bien tant
+que le client paie. Les expositions les plus hautes, celles de Fluidstack (\NExFluid) et de Nscale (\NExNscale),
+sont des plafonds sans part ferme publiée\mes. Le rapport mesure enfin une dépendance. Un vendeur honore ses contrats avec d'autres ressources, si bien qu'une forte exposition n'annonce pas à elle seule une faillite. Les fabricants de puces ont déjà encaissé : Nvidia
+a reçu des promesses qui valent \NExNvidia{} fois sa valeur\mes.
+
+\paragraph{L'argent public, absent du milieu}
+Le dernier indice est un compte des flux publics chiffrés versés aux six loueurs de calcul. Il en trouve
+\NStRentPriced{} sur \NStRentN\mes. Cela a le mérite de montrer que si un loueur cédait, aucune
+somme publique chiffrée ne disparaîtrait avec lui. Les dépenses des États vont aux usines de puces ou à des parts de
+laboratoires, deux choix motivés par la souveraineté.
+
+Le même zéro inquiète sur un autre point. Le milieu, où se concentre le risque des promesses, n'a pas de filet
+public : il dépend du marché et de la dette. Le cas le plus proche est celui de SB Energy, qui reçoit
+\NStSbEnergy{} milliards de dollars du Japon pour bâtir l'énergie des centres de données d'OpenAI\rap. Nous rangeons
+SB Energy, avec SoftBank, hors des loueurs, parce qu'elle ne loue pas de calcul. Le lecteur qui la rangerait parmi eux trouve le
+flux et sa note parmi les flux des États du relevé. Le zéro repose enfin sur une absence : un prêt d'une banque
+publique à un loueur, s'il n'était pas annoncé, échapperait au relevé.
+
+\paragraph{CoreWeave doit plus qu'il ne vaut}
+La dette rapportée à la valeur compare ce qu'un emprunteur doit à ce que la Bourse pense qu'il vaut. CoreWeave doit
+\NDtCw{} milliards de dollars pour une valeur en Bourse de \NDtCwValue{} milliards, un rapport de
+\NDtCwOverValue\mes. Celui d'Oracle vaut \NDtOrOverValue\mes. Le chiffre de CoreWeave inquiète d'abord ses
+actionnaires. Si les loyers du calcul baissent, l'action fond plus vite que la dette, qui reste due en entier. Les
+créanciers, ceux qui ont prêté, sont remboursés avant les actionnaires, mais la marge qui les protège est mince.
+
+Ce chiffre est en partie réconfortant. La valeur en Bourse d'une entreprise reflète les profits qu'attend le
+marché. Elle ne prend pas en compte la totalité de ses actifs. CoreWeave a mis en garantie \NCwSecured{} milliards
+d'actifs, principalement des serveurs, selon son rapport trimestriel\rap. Chez Oracle, la dette liée à l'IA est
+inférieure à la moitié de la valeur en Bourse\mes.
+
+\paragraph{Plus de dette que de promesses}
+La dette rapportée aux promesses indique combien un loueur doit par rapport à ce que lui ont promis OpenAI et
+Anthropic. CoreWeave doit \NDtCwOverLabs{} fois les promesses reçues, Oracle \NDtOrOverLabs{} fois\mes. Le cas de
+CoreWeave est préoccupant : même si les deux laboratoires payaient tout ce qu'ils lui ont promis, ce ne serait
+toujours pas suffisant pour éponger sa dette. Le solde devra être remboursé par d'autres clients, alors que deux
+clients représentent déjà plus de la moitié de son chiffre d'affaires\rap. Pour Oracle en revanche, cela s'annonce
+bien : les promesses des deux laboratoires, une fois honorées, dépasseraient deux fois sa dette liée à l'IA.
+
+\paragraph{Une dette garantie par ce qu'elle finance}
+La part garantie de la dette directe vaut \NDtDirSecured\mes. Les prêts de CoreWeave sur ses GPU, les obligations
+des campus de Meta en Louisiane et au Texas en font partie. La part inquiète par sa circularité. La garantie vaut ce
+que rapporte la location du calcul, donc ce que vaut la bulle elle-même. Si les loyers baissent, la garantie et le
+revenu qui rembourse le prêt baissent ensemble, comme si une maison perdait sa valeur le jour où son propriétaire
+perd son emploi. Les \NDtGpu{} milliards de dollars garantis par des GPU courent en moyenne \NDtGpuTenor{} ans,
+quand l'échéance est connue\mes, pour une puce dont la vie utile est estimée de \NDtGpuLifeLo{} à \NDtGpuLifeHi{}
+ans.
+
+La même part rassure sur un autre point. Un prêteur garanti récupère quelque chose. Les GPU ne font que
+\NDtDirGpuShare{} de la dette directe\mes. Le reste est garanti par des bâtiments et des raccordements électriques,
+qui gardent leur valeur bien plus longtemps qu'une puce.
+
+\paragraph{Près de la moitié de la dette directe hors bilan}
+La part hors bilan de la dette directe, celle qu'aucun bilan d'emprunteur final ne montre, vaut \NDtDirOff\mes. Les
+\NDtOrOff{} milliards de dollars empruntés par les promoteurs des campus d'Oracle et les \NDtMetaOff{} milliards des
+coentreprises de Meta en font partie\mes. La part inquiète, parce qu'un lecteur du bilan d'Oracle y voit
+\NDtOrBal{} milliards de dette liée à l'IA sur \NDtOr\mes. La BRI décrit ces montages comme des engagements
+« économiquement assimilables à de la dette » \parencite{bis2026qr}.
+
+La part rassure aussi. Les prêteurs des campus d'Oracle n'ont aucun recours contre lui. Les prêteurs de Meta n'ont que sa garantie de valeur résiduelle. Dans l'hypothèse de l'échec d'un campus, les pertes affecteront d'abord des prêteurs qui connaissaient le bâtiment au moment du prêt. Aucun créancier d'Oracle ne subira de perte. Enfin, les baux qui remboursent ces prêts sont mentionnés dans les rapports déposés : \NDtOrLeases{} milliards pour Oracle\rap.
+
+\paragraph{Les banques tiennent un cinquième}
+Savoir qui tient la dette, c'est savoir qui perdrait si elle n'était pas remboursée. À la lecture du milieu, le
+marché obligataire en tient \NDtBondShare, les banques \NDtBankShare, le crédit privé \NDtPrivShare\mes, ou
+\NDtPrivPlusShare{} en y rangeant les placements privés\mes. La part des banques inquiète, parce que la crise de 2008
+est passée par elles. Elle monte à \NDtDirBankShare{} dans la dette directe, celle des campus et des loueurs\mes.
+JPMorgan prête à lui seul \NDtJpm{} milliards de dollars\mes. Le crédit privé emprunte lui-même aux banques
+\parencite{bis2026qr}.
+
+La répartition rassure pourtant. Près des trois quarts de la dette sont des obligations, tenues par des assureurs,
+des fonds de pension et des fonds de placement. Ces prêteurs ne vivent pas des dépôts des particuliers, à la
+différence des banques. Une perte sur ces titres appauvrit les épargnants sans couper le crédit à toute l'économie.
+
+\paragraph{CoreWeave rembourse avant de savoir}
+La part de la dette d'échéance connue qui tombe en 2030 ou avant vaut \NDtDueShare\mes. Cette valeur d'ensemble
+rassure : la dette des géants du \emph{cloud} court sur des décennies, jusqu'en 2065 pour Oracle. Le revenu de l'IA
+a le temps de venir. Le détail inquiète. CoreWeave doit rembourser ou \emph{refinancer}, c'est-à-dire emprunter de
+nouveau pour rembourser, \NDtCwDueShare{} de sa dette avant la fin de 2030\mes. Il le fera avant d'avoir vu les
+laboratoires payer l'essentiel de leurs promesses. Un refinancement se paie au taux du moment. Ce taux monte : la
+dernière émission d'Oracle paie jusqu'à \NDtOrCpnNewHi~\%\rap. L'échéance de \NDtUnknownMat{} milliards de dollars
+de la lecture du milieu reste enfin inconnue\mes.
+
+\paragraph{Les indices mis ensemble}
+Lus ensemble, les indices déplacent l'inquiétude. L'argent recyclé est trop petit pour fabriquer le chiffre
+d'affaires du secteur. Le danger se trouve d'abord dans le revenu que les laboratoires doivent encore gagner
+au-delà de l'année qui vient. Il se trouve ensuite chez les loueurs de calcul, qui attendent ce revenu sans filet
+public et avec une dette à rembourser. Cette dette se concentre au milieu, chez CoreWeave et chez les promoteurs
+d'Oracle. Elle est tenue surtout par des acheteurs d'obligations, avec une part de banques plus forte là où le
+risque est le plus proche.

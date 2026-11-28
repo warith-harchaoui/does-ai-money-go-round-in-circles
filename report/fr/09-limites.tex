@@ -1,0 +1,78 @@
+\chapter{Ce que le relevé ne voit pas}
+\label{chap:09-limites}
+
+Un relevé bâti à partir de sources publiques voit ce que la presse, les régulateurs et les entreprises
+publient. Le reste lui échappe. Nous recensons ici chaque angle mort et le sens dans lequel il pourrait déplacer
+les résultats.
+
+\paragraph{Les montants non publiés}
+\NCurUndisclosed{} des \NCurrent{} flux en cours n'ont pas de montant publié\mes. Le scénario imputé leur donne la
+taille des flux connus de même nature (section~\ref{sec:incertitude}). Il ignore si les contrats qu'on tait sont
+plus gros ou plus petits que ceux qu'on annonce. Les mesures de la boucle bougent peu d'un scénario à l'autre. La
+part des deux laboratoires dans les achats change beaucoup : nous ne la retenons pas.
+
+\paragraph{Les promesses que le relevé n'attrape pas}
+Le relevé voit \NAnDatasetShare{} des promesses déclarées par Anthropic et \NOaDatasetShare{} de celles annoncées
+par OpenAI\mes. Les promesses manquantes iraient presque toutes à des vendeurs. Elles grossiraient l'exposition
+mesurée sans changer la boucle, car une promesse sans participation en face n'ajoute rien à l'aller-retour.
+
+\paragraph{Les autres chemins du retour}
+Le relevé compte les achats et les participations. Il laisse de côté les garanties de loyers, les crédits
+consentis par un fournisseur à son client, les rachats de capacité inutilisée et les véhicules hors bilan. La
+boucle pourrait se fermer par ces chemins-là. La Banque des règlements internationaux (BRI) rapporte que de
+\NOffLow{} à \NOffHigh{} milliards de dollars d'obligations et de titres adossés, liés aux véhicules hors bilan des
+centres de données, ont été placés en 2026 jusqu'à la fin octobre. Elle chiffre à \NLeases{} milliards les
+engagements de location de centres de données des plus grands géants du \emph{cloud} à la mi-2026, dont
+\NLeasesNot{} pour des baux pas encore commencés \parencite{bis2026credit}\rap. Notre seul test de ce canal, la
+garantie de Nvidia sur les loyers d'OpenAI, fait monter la part d'aller-retour à \NRtGuar\mes. La base de la dette
+(section~\ref{sec:dette-donnees}) recense une partie de ce canal : garanties, crédit de fournisseur, dette des
+sociétés de projet. Elle les tient hors du calcul de la boucle. Son recensement reste incomplet : Google garantit
+aussi des loyers chez Hut 8, sans montant publié.
+
+\paragraph{Les angles morts de la dette}
+La base de la dette a ses propres limites.
+\begin{itemize}
+  \item \NDtRowsPress{} lignes reposent sur la presse seule, dont les \NDtOrOff{} milliards de dollars empruntés par
+  les promoteurs des campus d'Oracle.
+  \item Le montant tiré des lignes de crédit de Nscale, de Crusoe et de celle de Macquarie pour Fluidstack n'est
+  pas publié. Leur valeur basse est nulle.
+  \item L'échéance des \NDtUnknownMat{} milliards de la lecture du milieu est inconnue : dette d'équipement de
+  Valor au sein du groupe Musk, prêts des campus de Vantage, de Project Jupiter et d'Abilene, prêts de
+  SoftBank. La part due avant 2031 est calculée hors de ces montants.
+  \item La convention de septembre 2025 range une obligation générale selon sa date. Elle ignore ce que
+  l'obligation finance vraiment.
+  \item Les détenteurs des obligations des géants du \emph{cloud} ne sont pas publiés. Lorsqu'un groupe de
+  banques prête ensemble à un même emprunteur (syndicat bancaire), seules les principales banques, les
+  chefs de file, sont souvent connues.
+  \item Nous n'avons pas pris connaissance des baux d'Alphabet, de Microsoft et de CoreWeave (pas encore commencés).
+  Pour les titres adossés à des centres de données, aucun détail n'est donné ligne à ligne, alors que la BRI
+  en compte de \NOffLow{} à \NOffHigh{} milliards placés en 2026\rap.
+  \item Lambda, loueur de calcul absent des \NCompanies{} entreprises du relevé, n'est pas compté. Il est possible
+  que le prêt de SoftBank garanti par ses actions OpenAI recoupe un autre de ses prêts. Les deux prêts sont
+  comptés, le premier avec une confiance faible.
+  \item La dette rapportée aux promesses se lit pour un loueur qui reçoit des promesses. Pour une entreprise qui
+  n'en reçoit presque pas, comme Meta, le rapport grossit sans rien dire du risque : nous ne le citons pas.
+\end{itemize}
+
+\paragraph{Les montants des États}
+Les fonds souverains investissent dans des tours de table dont on ne connaît que le montant global. Le relevé
+public sait qu'ils sont présents dans les laboratoires (rarement le montant de ces participations). C'est l'absence
+de flux public chiffré vers un loueur qui fonde la conclusion sur le milieu de la chaîne. Il ne faut pas confondre
+« absence de preuve » et « preuve d'absence » : un prêt consenti par une banque publique à un loueur, non annoncé,
+échapperait au relevé.
+
+\paragraph{Une photo prise un jour donné}
+L'exposition divise des promesses de plusieurs années par une valeur en Bourse d'un seul jour, le 20 novembre 2026
+(le 23 pour Anthropic et le groupe Musk).
+Si l'action d'un loueur baisse, son exposition augmente sans que rien ne change dans ses contrats. Les
+valorisations des entreprises non cotées datent de leur dernière levée de fonds, parfois de plusieurs mois. Le
+revenu d'OpenAI vient d'une déclaration rapportée par la presse, sans compte audité publié.
+
+\paragraph{Les choix de classement}
+Ranger une entreprise dans une couche est un choix : Google au calcul, le groupe Musk aux modèles, SoftBank compté
+avec sa filiale SB Energy et rangé au calcul, hors des loueurs. Arm, que SoftBank détient à 90~\%, reste une
+entreprise à part, cotée en Bourse. Chaque choix est écrit une fois et vaut pour tous les calculs.
+
+\paragraph{Le temps}
+Le relevé est arrêté au 22 novembre 2026. Les flux de l'IA changent chaque semaine. Les mesures valent pour
+cette date.

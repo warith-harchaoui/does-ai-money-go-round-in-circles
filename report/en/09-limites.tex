@@ -1,0 +1,73 @@
+\chapter{What the dataset cannot see}
+\label{chap:09-limites}
+
+A dataset built from public sources sees what the press, regulators and companies publish. The rest escapes it.
+Here we list every blind spot and the direction in which it could move the results.
+
+\paragraph{The undisclosed amounts}
+\NCurUndisclosed{} of the \NCurrent{} current flows have no published amount\mes. The imputed scenario gives them
+the size of known flows of the same kind (section~\ref{sec:incertitude}). It cannot tell whether the contracts kept
+quiet are larger or smaller than the ones announced. The loop measures move little from one scenario to the other.
+The two labs' share of purchases changes a great deal: we do not keep it.
+
+\paragraph{The promises the dataset misses}
+The dataset sees \NAnDatasetShare{} of the promises declared by Anthropic and \NOaDatasetShare{} of those announced by
+OpenAI\mes. The missing promises would almost all go to sellers. They would raise the measured exposure without
+changing the loop, since a promise with no stake on the other side adds nothing to the round trip.
+
+\paragraph{Other roads home}
+The dataset counts purchases and stakes. It leaves aside rent guarantees, loans a supplier grants its customer,
+buybacks of unused capacity and off-balance-sheet vehicles. The loop could close along those roads. The Bank for
+International Settlements (BIS) reports that \$\NOffLow{} billion to \$\NOffHigh{} billion of bonds and asset-backed
+securities, tied to the off-balance-sheet vehicles of data centers, were placed in 2026 up to the end of October.
+It puts at \$\NLeases{} billion the data center lease commitments of the largest cloud giants in mid-2026,
+\$\NLeasesNot{} billion of them for leases not yet started \parencite{bis2026credit}\rap. Our only test of this
+channel, Nvidia's guarantee on OpenAI's rent, lifts the round-trip share to \NRtGuar\mes. The debt database
+(section~\ref{sec:dette-donnees}) records part of this channel: guarantees, vendor credit, the debt of project
+companies. It keeps them out of the loop calculation. Its record is incomplete: Google also guarantees rent at
+Hut 8, with no amount published.
+
+\paragraph{The blind spots of the debt}
+The debt database has its own limits.
+\begin{itemize}
+  \item \NDtRowsPress{} lines rest on the press alone, among them the \$\NDtOrOff{} billion borrowed by the
+  developers of Oracle's campuses.
+  \item The amount drawn is not published for the credit lines of Nscale, of Crusoe or of Macquarie for
+  Fluidstack. Their low value is zero.
+  \item The maturity of \$\NDtUnknownMat{} billion of the middle reading is unknown: Valor's equipment debt in
+  Musk's group, the loans for the campuses of Vantage, Project Jupiter and Abilene, SoftBank's loans. The share due
+  before 2031 is computed without them.
+  \item The September 2025 convention sorts a general bond by its date. It does not know what the bond really pays
+  for.
+  \item The holders of the cloud giants' bonds are not published. The groups of banks that lend together, the
+  banking syndicates, are often known only by their lead banks.
+  \item The leases not yet started at Alphabet, Microsoft and CoreWeave were not read. Securities backed by data
+  centers are not itemized line by line, although the BIS counts \$\NOffLow{} billion to \$\NOffHigh{} billion of
+  them placed in 2026\rap.
+  \item Lambda, a compute renter missing from the \NCompanies{} companies of the dataset, is left out. SoftBank's
+  loan secured on its OpenAI shares may overlap with another of its loans. Both are counted, the first with low
+  confidence.
+  \item Debt against promises makes sense for a renter that receives promises. For a company that receives almost
+  none, such as Meta, the ratio swells without saying anything about risk: we do not quote it.
+\end{itemize}
+
+\paragraph{Government amounts}
+Sovereign wealth funds join funding rounds of which only the total is published. The dataset knows that they
+are present at the labs, rarely for how much. The conclusion about the middle of the chain rests on an absence: no
+public flow with an amount going to a renter. Absence of evidence is not evidence of absence. A loan from a public
+bank to a renter, if it went unannounced, would escape the dataset.
+
+\paragraph{A photograph taken on one day}
+Exposure divides promises spread over several years by a stock market value on a single day, 20 November 2026
+(23 November for Anthropic and the Musk group). If
+a renter's share price falls, its exposure rises without anything changing in its contracts. The valuations of
+unlisted companies date from their latest funding round, sometimes several months back. OpenAI's revenue comes from
+a statement reported by the press, with no audited accounts published.
+
+\paragraph{Choices of classification}
+Putting a company in a layer is a choice: Google in compute, Musk's group in models, SoftBank counted
+with its subsidiary SB Energy and placed in compute, outside the renters. Arm, 90\% owned by SoftBank, stays a
+company of its own, listed on the stock market. Each choice is written down once and holds for every calculation.
+
+\paragraph{Time}
+The dataset stops on 22 November 2026. AI flows change every week. The measures are valid for that date.

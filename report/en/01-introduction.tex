@@ -1,0 +1,81 @@
+\chapter{Introduction}
+\label{chap:01-introduction}
+
+\paragraph{September 2025, a puzzling announcement}
+In September 2025, Nvidia announced that it would invest in OpenAI. Nvidia sells most of the chips that run AI,
+graphics processors first built for video games that became the calculating engines of large models. OpenAI
+makes ChatGPT. That same month, OpenAI pledged to buy chips from Nvidia. Money leaves Nvidia for OpenAI, then
+leaves OpenAI for Nvidia. Analysts at once spoke of ``circular financing''. A year later the Bank for
+International Settlements (BIS), the institution in Basel where the world's central banks meet to coordinate,
+devoted a whole bulletin to these crossed relationships \parencite{bis2026circular}\rap.
+
+\paragraph{The baker and the canteen}
+A familiar example shows the mechanism better. A baker buys a share of the school canteen: he takes a
+\emph{stake} and becomes one of its owners. The canteen spends that money on bread, from him. The baker's sales
+go up. Yet part of the money paying for that bread came out of his own till. When a seller funds its customer this
+way, economists speak of \emph{vendor finance}. The practice is legal and often sensible, since the baker secures a
+loyal customer. The trap is the illusion it creates. Seen from afar, the baker's sales seem to prove that the
+pupils are hungry, when in part they measure his own money finding its way home. The example stops at scale: in
+AI, the stakes run to billions of dollars and the orders stretch over years.
+
+\paragraph{Three questions, in order}
+The picture calls for a measurement. If most of the money the sellers invest came back to them as orders, AI
+demand would feed on itself. A seller that slowed down would cut its investments, hence its customers' orders,
+hence its own sales, like a ring of dominoes. If the loop stays open, the money that keeps the industry turning
+comes from elsewhere: customers who pay to use AI, debt, financial markets, governments. The risk then shows up
+wherever those outside sources run short. We ask three questions.
+\begin{enumerate}
+  \item What share of the money moving among AI companies comes back to where it started?
+  \item If that share is small, what do the promises to buy rest on? Who takes that risk?
+  \item Where does public money enter this chain?
+\end{enumerate}
+
+\paragraph{The thesis}\leavevmode\par
+\begin{keybox}
+The AI money loop is open. Cross-investments are mostly vendor finance, yet they pay for only \NMcRtMin{} to
+\NMcRtMax{} of current purchases\mes{}. The promises to buy made by the two big labs therefore rest on revenue
+still to come. Size for size, that risk weighs \NExGapAmd{} times more on CoreWeave, a compute renter, than on
+AMD, the most exposed of the large chip makers\mes. At low values, only Cerebras, a
+smaller chip maker, is more exposed than CoreWeave\mes. Public money enters at both ends of the chain. No public dollar with a known amount reaches these renters.
+\end{keybox}
+
+\paragraph{Two stories put to the test}
+The thesis contradicts two opposite stories. The first sees the crossed deals as a machine for manufacturing
+make-believe revenue. Our measurements show that the recycled money is far too small for that. The second treats
+the deals as harmless. Our measurements show that they shift risk towards companies smaller than the promises
+they receive. The danger comes mostly from what takes the loop's place: a promise of future revenue.
+
+\paragraph{The words of this report}
+A few words come back on every page. We fix them here, then always use them in this sense.
+\begin{itemize}
+  \item A \emph{flow} is a documented payment from one company to another. It is either a \emph{purchase}
+  (chips, rented computing power, a license for a model) or an \emph{investment} (a stake in the company, or a
+  pledge to take one). Money goes from buyer to seller, from investor to the company invested in.
+  \item A \emph{promise to buy} is a purchase signed by contract, spread over several years and not yet paid,
+  like a subscription you sign up to pay every month. Company filings call it a purchase commitment. The largest
+  flows in the dataset are of this kind.
+  \item A \emph{lab} designs and trains AI models, programs that learn to write or to reason from vast amounts
+  of text. OpenAI and Anthropic are the two largest.
+  \item A \emph{compute renter} fills data centers, huge warehouses of computers, with graphics processors
+  (GPUs), then rents out their computing power to others: Oracle, CoreWeave, Nebius, Nscale, Fluidstack, Crusoe.
+  Amazon, Microsoft and Google rent out computing power too, over the internet, which is what people call the
+  \emph{cloud}. They do it inside far larger groups: we call them the cloud giants.
+  \item The \emph{proof status} of a number says how it was established: \mesbadge{} computed by us from the
+  dataset, \estbadge{} computed from published quantities, by a named analyst or by us, \rapbadge{} published as
+  it stands by a company, a regulator or the press.
+\end{itemize}
+
+\paragraph{The road through the report}
+The report follows the order of the questions.
+\begin{itemize}
+  \item Chapter~\ref{chap:02-donnees} describes the dataset, the debt database that completes it and what they
+  see. Chapter~\ref{chap:03-methode} defines the measures and how to read them.
+  \item Chapter~\ref{chap:04-boucle} measures the loop. Chapter~\ref{chap:05-promesses} measures what takes its
+  place, who takes that risk and on how much debt. Chapter~\ref{chap:06-etats} follows public money.
+  \item Chapter~\ref{chap:07-lecture} says, for each index, what is worrying about it and what is reassuring.
+  \item Chapter~\ref{chap:08-bezos} holds these indices up against the thesis of Jeff Bezos, for whom AI is an
+  industrial bubble. It also puts a figure on what a burst would cost ordinary people.
+  \item Chapter~\ref{chap:09-limites} says what the dataset cannot see.
+  \item Appendix~\ref{chap:A-preuves} gathers the key numbers and their proof. Appendix~\ref{chap:C-crises} tells
+  the crises of 2000 and 2008 in numbers, in the United States, the euro area and China.
+\end{itemize}

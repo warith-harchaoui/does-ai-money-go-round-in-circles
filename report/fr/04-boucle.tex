@@ -1,0 +1,126 @@
+\chapter{La boucle est ouverte}
+\label{chap:04-boucle}
+
+Quelle part de l'argent qui circule entre les entreprises de l'IA revient à sa source~? La question est la plus
+simple des trois. Pour y répondre, nous dessinons d'abord la chaîne, couche par couche, puis nous mesurons les
+allers-retours entre deux entreprises et enfin les détours de toute longueur.
+
+\section{L'argent monte, les participations redescendent}
+\label{sec:chaine}
+
+\paragraph{Les achats montent vers le matériel}
+La figure~\ref{fig:boucle} regroupe les \NCompanies{} entreprises en quatre couches. Les achats vont presque tous
+dans le même sens, vers le bas de la chaîne. Les laboratoires achètent du calcul (\NLMC{} milliards de dollars) et
+du matériel (\NLMH{})\mes. Les loueurs et les géants du \emph{cloud} achètent du matériel (\NLCH{})\mes. Les usages
+achètent du matériel (\NLUH{}) et du calcul (\NLUC{})\mes. Aucune flèche bleue ne remonte : le matériel n'achète
+presque rien aux couches du dessus.
+
+\paragraph{Les participations, un filet}
+L'inverse se produit pour les investissements. Le calcul investit \NICM{} milliards de dollars chez les
+laboratoires, le matériel \NIHM{}\mes. Ces \NIUp{} milliards remontent vers ceux qui achètent, tandis que
+\NLMC{} et \NLMH{} milliards descendent vers les vendeurs. On remarque sur la figure~\ref{fig:boucle} que
+l'épaisseur de la flèche est proportionnelle au montant : les participations (en orange) n'apparaissent
+pratiquement pas à côté des achats (en bleu).
+
+\fig{boucle}{\textbf{La boucle de l'argent de l'IA est ouverte.} Les achats (en bleu) et les participations (en
+orange) en cours entre \NCompanies{} entreprises, regroupées en quatre couches : matériel, calcul, modèles, usages.
+Montants en milliards de dollars, à la valeur centrale, un flux annuel étant compté pour une seule année. La
+largeur d'une flèche est proportionnelle au montant. « Entre elles » additionne les flux internes à une couche. Les
+cadres gris pointillés montrent trois entrées d'argent venu de l'extérieur, chacune dans sa propre unité : le
+chiffre d'affaires annuel d'OpenAI et d'Anthropic, les obligations émises en 2026 par les cinq plus grands géants du
+\emph{cloud} \parencite{bis2026credit}, les subventions publiques en cours. Les valeurs du réseau sont
+mesurées\mes{} à partir du relevé, les entrées extérieures sont rapportées\rap.}
+
+\paragraph{Ce qui manque vient d'ailleurs}
+Puisque la chaîne ne se referme pas, ce qui la fait tourner entre par le côté. Les cadres gris de la
+figure~\ref{fig:boucle} en montrent trois. Les clients finaux des deux laboratoires, particuliers et entreprises
+qui paient pour se servir de leurs modèles, leur versent \NLabsRev{} milliards de dollars par an\rap. Les cinq plus
+grands géants du \emph{cloud} ont émis \NBonds{} milliards de dollars d'obligations en 2026, à la fin
+septembre\rap. Leurs dépenses d'investissement dépasseront \NCapex{} milliards sur l'année
+\parencite{bis2026credit}\rap. Les États versent \NStSub{} milliards de subventions en cours\rap. Ces trois nombres
+n'ont pas la même unité : un revenu annuel, une dette émise dans l'année, un total de subventions. Ils montrent
+d'où vient l'argent, sans s'additionner.
+
+\section{Les allers-retours d'une paire}
+\label{sec:allers-retours}
+
+\paragraph{Investir chez un client, la règle au sommet}
+Un premier élément va dans le sens de la boucle. Parmi les \NInvN{} investissements en cours, \NLinkedN{}
+concernent deux sociétés s'échangeant aussi des biens ou services, soit \NLinkedShareCount{} en nombre\mes. La
+valeur de ces \NLinkedN{} investissements représente \NLinkedShareDollars{} des dollars investis\mes. Pour
+\NBisFirms{} sociétés d'intelligence artificielle et cinq ans, la BRI trouve un taux plus bas, respectivement
+\NBisCount{} des opérations et \NBisValue{} de leur valeur \parencite{bis2026circular}\rap. Cela s'explique par le
+périmètre retenu : la BRI recense des centaines de start-up, nous ne gardons que les plus grosses. Au sommet de
+l'IA, investir chez un client est la règle.
+
+\paragraph{Un argent qui revient peu en commandes}
+Chaque ligne de la figure~\ref{fig:aller-retour} correspond à un vendeur détenteur d'une participation chez son
+client. Par exemple, Amazon a investi \NRtAmznInv{} milliards de dollars chez OpenAI, lequel lui achète pour
+\NRtAmznBuy{} milliards : la participation couvre au plus \NRtAmznShare{} de ces achats\mes. Microsoft a investi
+\NRtMsftInv{} milliards chez OpenAI, qui lui achète pour \NRtMsftBuy{} milliards : la participation en couvre au
+plus \NRtMsftShare\mes. Au total, les participations détenues par les vendeurs chez leurs clients couvrent
+\NRtDollars{} milliards sur les \NTotPurch{} milliards d'achats en cours. La part d'aller-retour vaut
+\NRtShare\mes. Avec les valeurs basses, elle passe à \NRtShareLow\mes. Avec $H = 5$, cette part vaut
+\NRtShareFive\mes.
+
+\fig{aller-retour}{\textbf{Ce que chaque aller-retour rend au vendeur.} Chaque ligne est une paire où un vendeur
+détient une participation d'au moins un milliard de dollars chez son client. La barre bleu clair donne ce que le
+client achète au vendeur. La partie orange donne la part de ces achats que la participation couvre au plus, si
+chaque dollar investi revenait entier en commandes. À droite : la participation, les achats et la part couverte.
+Valeurs centrales, flux annuel compté une année, en milliards de dollars. Les montants sont mesurés\mes{} à partir
+du relevé : \NInvRepShare{} des dollars investis reposent sur des montants publiés, \NPurchRepShare{} des
+dollars d'achat.}
+
+\paragraph{Une mise qui ouvre la porte}
+L'écart est dû à la différence de nature des deux flux. La participation est versée une seule fois, tirée de
+l'argent que l'investisseur a déjà. La promesse d'achat couvre cinq à dix ans et repose sur le revenu du client.
+Le vendeur investit pour gagner la commande. Son argent ouvre la porte. Le reste du contrat sera
+payé sur des recettes futures. Il s'agit là d'une interprétation. Les chiffres qui suivent la mettent à l'épreuve.
+
+\section{Les détours de toute longueur}
+\label{sec:finn}
+
+\paragraph{L'indice de Finn, plus bas encore}
+Un aller-retour entre deux entreprises ne voit pas le détour à trois : Nvidia investit chez OpenAI, qui achète à
+Oracle, qui achète à Nvidia. L'indice de recyclage de Finn, défini à la section~\ref{sec:mesures-boucle}, suit
+l'argent sur tous ces détours. Sur le réseau en cours, il vaut \NFci\mes. En valeurs basses, il vaut \NFciLow{},
+avec $H = 5$, \NFciFive\mes. Sur les seuls achats, sans les participations, il descend à \NFciPurch\mes. Un dollar
+d'achat ne revient presque jamais à l'entreprise qui l'a versé. L'argent de l'IA ressemble au fleuve plus qu'au
+chauffage central : il traverse la chaîne presque d'un seul trait.
+
+\paragraph{Un réseau serré, une boucle ouverte}
+On pourrait penser que la présence de si nombreuses connexions entraînerait une fermeture de la boucle. Elle reste pourtant ouverte. Les flux en
+cours relient \NPairs{} couples distincts d'entreprises, chaque sens compté à part. Parmi les \NCompanies{}
+entreprises, \NScc{} appartiennent à un même groupe fortement lié : chacune est reliée par un chemin de flux à
+chacune des autres (comme si toutes les villes d'une région pouvaient être reliées entre elles par des routes)\mes.
+C'est ce qu'on appelle une composante fortement connexe. La firme Nvidia est présente sur \NNvDeg{} flux en cours,
+un record absolu\mes. On peut donc retrouver le chemin inverse. Mais l'argent qui l'emprunte représente un très
+faible montant.
+
+\section{Des résultats qui résistent aux hypothèses}
+\label{sec:robustesse}
+
+\paragraph{Quatre hypothèses, peu d'écart}
+La figure~\ref{fig:robustesse} refait chaque mesure sous les quatre hypothèses du chapitre~\ref{chap:03-methode},
+avec \NMcDraws{} tirages au sort dans chacune. La part d'aller-retour reste entre \NMcRtMin{} et \NMcRtMax\mes.
+L'indice de Finn reste entre \NMcFciMin{} et \NMcFciMax\mes. Les deux bougent peu d'une hypothèse à l'autre. Donner
+aux montants non publiés la taille des montants connus fait même baisser les deux mesures, parce que la plupart des
+flux non publiés sont des achats. Ils grossissent le dénominateur, le total des achats par lequel on divise.
+
+\fig{robustesse}{\textbf{Les mesures de la boucle bougent peu d'une hypothèse à l'autre, la part des deux
+laboratoires beaucoup.} Pour chaque mesure et chaque hypothèse, le symbole marque la médiane de \NMcDraws{} tirages
+au sort des montants et le trait l'intervalle qui contient \NMcLevel{} des tirages. Les hypothèses croisent deux
+choix : un flux annuel compté une ou cinq années, les montants non publiés mis à zéro ou imputés à partir des flux
+publiés de même nature. La dernière mesure ne fait pas partie de la thèse. Toutes les valeurs sont mesurées\mes.}
+
+\paragraph{La mesure que nous écartons}
+La dernière ligne de la figure~\ref{fig:robustesse} donne une mesure instable, à savoir la part des deux
+laboratoires dans le total des achats. Avec $H = 1$ et en mettant à zéro les montants non publiés, OpenAI et
+Anthropic représentent \NLabsShare{} des dollars d'achat\mes. Avec $H = 5$, leur part baisse à \NLabsShareFive\mes.
+En imputant des valeurs aux montants non publiés, elle est encore plus faible. Selon les quatre hypothèses, cette
+part va de \NMcLabsMin{} à \NMcLabsMax\mes. Il s'agit d'un simple effet de calcul : les promesses des deux
+laboratoires couvrent plusieurs années et sont toutes comptabilisées en une fois. Les achats des géants du
+\emph{cloud}, souvent annuels, pèsent d'autant plus qu'on compte d'années. D'autres acheteurs ont aussi déclaré
+\NBeUnd{} achats sans mention du montant. Le montant médian d'un achat publié est de \NBeMed{} milliards de
+dollars. Un achat publié sur dix dépasse \NBeNinety{} milliards\mes. La part des deux laboratoires dépend fortement
+de l'estimation que l'on fait de ces montants non publiés. Nous ne la retenons donc pas comme résultat.

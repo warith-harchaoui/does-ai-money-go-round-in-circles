@@ -1,0 +1,18 @@
+# Python packages needed to recompute every result and every number of the report from data/.
+# Versions pinned to the ones the published results were computed with (Python 3.13).
+
+# tables and arithmetic
+numpy==2.2.6
+pandas==2.3.3
+
+# the flow graph (Finn cycling index, degrees, betweenness)
+networkx==3.6.1
+
+# installed with pandas, pinned for exact reproducibility
+python-dateutil==2.9.0.post0
+pytz==2026.2
+tzdata==2026.2
+six==1.17.0
+
+# The PDF report also needs a TeX distribution with LuaLaTeX, biber and the Latin Modern fonts
+# (TeX Live 2025 or later), outside pip.

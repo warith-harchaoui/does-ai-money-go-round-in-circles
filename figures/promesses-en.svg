@@ -1,0 +1,94 @@
+<!--
+  What the two labs promise to pay each year, against what they take in
+  Numbers: results/measures.json, data/external_anchors.csv.
+  "Does AI money go round in circles?", Warith Harchaoui, 2026. License CC BY 4.0.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="408" viewBox="0 0 640 408" role="img" lang="en">
+  <title>What the two labs promise to pay each year, against what they take in</title>
+  <desc>Declared compute purchase commitments, per year, and annualized revenue.</desc>
+  <rect x="0" y="0" width="640" height="408" fill="#FFFFFF"/>
+  <text x="616.00" y="48.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">promises / revenue</text>
+  <rect x="24.00" y="14.00" width="22.00" height="12.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.0"/>
+  <text x="54.00" y="25.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">purchase promises per year</text>
+  <rect x="274.00" y="14.00" width="22.00" height="12.00" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="1.0"/>
+  <text x="304.00" y="25.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">annualized revenue</text>
+  <svg x="23.47" y="59.81" width="88.76" height="10.90" viewBox="-6.1857 -6.1238 1036.5674 127.2474" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Anthropic">
+    <title>Anthropic</title>
+    <svg xmlns="http://www.w3.org/2000/svg" x="-10.242" y="-10.242" width="1044.68" height="135.484" viewBox="-10.242 -10.242 1044.68 135.484">
+      <defs/>
+      <path d="M250.649,23.3494h37.328V113.094h23.825V23.3494H349.13V1.9061H250.649Z" style="fill:#1f1f1e"/>
+      <path d="M208.557,79.7376,158.522,1.9061H131.519V113.094h23.032V35.2624l50.035,77.8316h27.002V1.9061H208.557Z" style="fill:#1f1f1e"/>
+      <path d="M444.434,46.2224H392.017V1.9061H368.191V113.094h23.826V67.6657h52.417V113.094H468.26V1.9061H444.434Z" style="fill:#1f1f1e"/>
+      <path d="M44.3163,1.9061,0,113.094H24.779l9.0634-23.3495H80.2061L89.268,113.094h24.779L69.7307,1.9061ZM41.8575,69.0953l15.166-39.0746L72.19,69.0953Z" style="fill:#1f1f1e"/>
+      <path d="M665.698,0c-32.086,0-54.8,23.826-54.8,57.6588,0,33.5152,22.714,57.3412,54.8,57.3412,31.926,0,54.482-23.826,54.482-57.3412C720.18,23.826,697.624,0,665.698,0Zm0,92.7624c-18.744,0-30.18-13.3425-30.18-35.1036,0-22.0787,11.436-35.4212,30.18-35.4212,18.584,0,29.861,13.3425,29.861,35.4212C695.559,79.42,684.282,92.7624,665.698,92.7624Z" style="fill:#1f1f1e"/>
+      <path d="M998.785,75.7666c-4.13,10.8011-12.39,16.9958-23.668,16.9958-18.743,0-30.179-13.3425-30.179-35.1036,0-22.0787,11.436-35.4212,30.179-35.4212,11.278,0,19.538,6.1947,23.668,16.9958h25.255C1017.85,15.4075,999.261,0,975.117,0c-32.085,0-54.799,23.826-54.799,57.6588C920.318,91.174,943.032,115,975.117,115,999.42,115,1018,99.4337,1024.2,75.7666Z" style="fill:#1f1f1e"/>
+      <path d="M846.934,1.9061,891.25,113.094h24.302L871.236,1.9061Z" style="fill:#1f1f1e"/>
+      <path d="M796.74,1.9061H742.417V113.094h23.826V72.7486H796.74c25.256,0,40.663-13.3425,40.663-35.4213S821.996,1.9061,796.74,1.9061Zm-1.112,49.3991H766.243V23.3494h29.385c11.755,0,17.949,4.7652,17.949,13.9779S807.383,51.3052,795.628,51.3052Z" style="fill:#1f1f1e"/>
+      <path d="M592.631,35.7389c0-20.9668-15.407-33.8328-40.663-33.8328H497.645V113.094h23.826V69.5718h26.525l23.827,43.5222h26.368L571.807,66.2568C585.05,61.166,592.631,50.4459,592.631,35.7389Zm-71.16-12.39h29.385c11.754,0,17.949,4.2887,17.949,12.39s-6.195,12.39-17.949,12.39H521.471Z" style="fill:#1f1f1e"/>
+    </svg>
+  </svg>
+  <text x="121.71" y="70.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">due in the 12 months after Sept. 30, 2026</text>
+  <rect x="24.00" y="78.00" width="175.18" height="20.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.0"/>
+  <text x="207.18" y="93.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">71 $bn</text>
+  <rect x="24.00" y="102.00" width="200.70" height="20.00" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="1.0"/>
+  <text x="232.70" y="117.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">81 $bn</text>
+  <text x="616.00" y="108.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="17" font-weight="bold" text-anchor="end" fill="#261F1F">× 0.87</text>
+  <svg x="23.47" y="133.81" width="88.76" height="10.90" viewBox="-6.1857 -6.1238 1036.5674 127.2474" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Anthropic">
+    <title>Anthropic</title>
+    <svg xmlns="http://www.w3.org/2000/svg" x="-10.242" y="-10.242" width="1044.68" height="135.484" viewBox="-10.242 -10.242 1044.68 135.484">
+      <defs/>
+      <path d="M250.649,23.3494h37.328V113.094h23.825V23.3494H349.13V1.9061H250.649Z" style="fill:#1f1f1e"/>
+      <path d="M208.557,79.7376,158.522,1.9061H131.519V113.094h23.032V35.2624l50.035,77.8316h27.002V1.9061H208.557Z" style="fill:#1f1f1e"/>
+      <path d="M444.434,46.2224H392.017V1.9061H368.191V113.094h23.826V67.6657h52.417V113.094H468.26V1.9061H444.434Z" style="fill:#1f1f1e"/>
+      <path d="M44.3163,1.9061,0,113.094H24.779l9.0634-23.3495H80.2061L89.268,113.094h24.779L69.7307,1.9061ZM41.8575,69.0953l15.166-39.0746L72.19,69.0953Z" style="fill:#1f1f1e"/>
+      <path d="M665.698,0c-32.086,0-54.8,23.826-54.8,57.6588,0,33.5152,22.714,57.3412,54.8,57.3412,31.926,0,54.482-23.826,54.482-57.3412C720.18,23.826,697.624,0,665.698,0Zm0,92.7624c-18.744,0-30.18-13.3425-30.18-35.1036,0-22.0787,11.436-35.4212,30.18-35.4212,18.584,0,29.861,13.3425,29.861,35.4212C695.559,79.42,684.282,92.7624,665.698,92.7624Z" style="fill:#1f1f1e"/>
+      <path d="M998.785,75.7666c-4.13,10.8011-12.39,16.9958-23.668,16.9958-18.743,0-30.179-13.3425-30.179-35.1036,0-22.0787,11.436-35.4212,30.179-35.4212,11.278,0,19.538,6.1947,23.668,16.9958h25.255C1017.85,15.4075,999.261,0,975.117,0c-32.085,0-54.799,23.826-54.799,57.6588C920.318,91.174,943.032,115,975.117,115,999.42,115,1018,99.4337,1024.2,75.7666Z" style="fill:#1f1f1e"/>
+      <path d="M846.934,1.9061,891.25,113.094h24.302L871.236,1.9061Z" style="fill:#1f1f1e"/>
+      <path d="M796.74,1.9061H742.417V113.094h23.826V72.7486H796.74c25.256,0,40.663-13.3425,40.663-35.4213S821.996,1.9061,796.74,1.9061Zm-1.112,49.3991H766.243V23.3494h29.385c11.755,0,17.949,4.7652,17.949,13.9779S807.383,51.3052,795.628,51.3052Z" style="fill:#1f1f1e"/>
+      <path d="M592.631,35.7389c0-20.9668-15.407-33.8328-40.663-33.8328H497.645V113.094h23.826V69.5718h26.525l23.827,43.5222h26.368L571.807,66.2568C585.05,61.166,592.631,50.4459,592.631,35.7389Zm-71.16-12.39h29.385c11.754,0,17.949,4.2887,17.949,12.39s-6.195,12.39-17.949,12.39H521.471Z" style="fill:#1f1f1e"/>
+    </svg>
+  </svg>
+  <text x="121.71" y="144.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">yearly average until the end of 2030</text>
+  <rect x="24.00" y="152.00" width="263.29" height="20.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.0"/>
+  <text x="295.29" y="167.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">106 $bn</text>
+  <rect x="24.00" y="176.00" width="200.70" height="20.00" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="1.0"/>
+  <text x="232.70" y="191.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">81 $bn</text>
+  <text x="616.00" y="182.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="17" font-weight="bold" text-anchor="end" fill="#261F1F">× 1.3</text>
+  <svg x="23.65" y="204.69" width="58.85" height="16.60" viewBox="-6.193 -7.1517 1181.5725 333.3214" preserveAspectRatio="xMidYMid meet" role="img" aria-label="OpenAI">
+    <title>OpenAI</title>
+    <svg xmlns="http://www.w3.org/2000/svg" x="-10.8167" y="-11.8" width="1190.82" height="342.618" viewBox="-10.8167 -11.8 1190.82 342.618">
+      <path d="M444.7,68.2c-47.3,0-86.1,38.7-86.1,86.1s38.7,86.1,86.1,86.1s86.1-38.5,86.1-86.1S492.2,68.2,444.7,68.2z M444.7,209.5  c-29.4,0-53.1-24.1-53.1-55.2S415.3,99,444.7,99c29.4,0,53.1,24.1,53.1,55.2S474.1,209.5,444.7,209.5z"/>
+      <path d="M617.7,116c-15.5,0-30.6,6.2-38.5,16.7v-14.3h-31.1v167.3h31.1v-60.5c7.9,9.8,22.5,15.1,38.5,15.1  c33.5,0,59.8-26.3,59.8-62.2S651.2,116,617.7,116z M612.5,213.3c-17.7,0-33.5-13.9-33.5-35.1s15.8-35.1,33.5-35.1  c17.7,0,33.5,13.9,33.5,35.1S630.2,213.3,612.5,213.3z"/>
+      <path d="M750.6,116c-33.9,0-60.7,26.5-60.7,62.2s23.4,62.2,61.7,62.2c31.3,0,51.4-18.9,57.6-40.2h-30.4  c-3.8,8.8-14.6,15.1-27.5,15.1c-16,0-28.2-11.2-31.1-27.3h90.4v-12.2C810.6,143.2,787.9,116,750.6,116z M720.5,165.9  c3.3-15.1,15.8-24.9,30.8-24.9c16,0,28.2,10.5,29.6,24.9H720.5z"/>
+      <path d="M893.3,116c-13.9,0-28.4,6.2-35.1,16.5v-14.1h-31.1v119.5h31.1v-64.3c0-18.6,10-30.8,26.3-30.8c15.1,0,23.2,11.5,23.2,27.5  v67.6h31.1v-72.7C938.8,135.6,920.6,116,893.3,116z"/>
+      <path d="M1018.3,70.6l-67.6,167.3h33.2l14.3-36.6h77l14.3,36.6h33.7l-67.2-167.3H1018.3z M1009,173.6l27.7-70l27.5,70H1009z"/>
+      <path d="M1167.5,70.6H1136v167.3h31.6V70.6z"/>
+      <path id="l2f341f08-mark" d="M123.2,118.3V85c0-2.2,0.6-3.8,2.9-5.1L187.9,44c8.3-4.8,18.9-7,29.2-7c39.1,0,63.8,30.1,63.8,62.5  c0,2.6,0,6.1-0.6,9l-64.7-37.8c-3.2-1.9-6.7-2.2-10.6,0L123.2,118.3z M266.1,236.6v-74c0-4.2-1.6-7-5.4-9.3l-82-47.7l28.8-16.7  c1.6-1,4.2-1,5.8,0l62.2,35.9c17.6,10.3,29.8,32.7,29.8,54.1C305.2,204.2,289.8,227.6,266.1,236.6z M106.2,172.8l-28.5-17  c-2.2-1.3-2.9-2.9-2.9-5.1V79.3c0-34.9,26.6-61.2,62.8-61.2c14.1,0,27.6,4.8,38.4,13.5L111.7,69c-3.8,2.2-5.4,5.1-5.4,9.3V172.8z   M162,204.9l-38.8-21.8v-46.1l38.8-21.8l38.4,21.8v46.1L162,204.9z M186,301.9c-14.1,0-27.6-4.8-38.4-13.5L212,251  c3.8-2.2,5.4-5.1,5.4-9.3v-94.5l28.8,17c2.2,1.3,2.9,2.9,2.9,5.1v71.5C249.1,275.7,222.2,301.9,186,301.9z M110.4,231.1l-62.2-35.9  c-17.6-10.3-29.8-32.7-29.8-54.1c0-25.6,15.7-48.7,39.4-57.7v74.3c0,4.2,1.6,7,5.4,9.3l81.7,47.4l-28.8,16.7  C114.6,232.1,112,232.1,110.4,231.1z M106.5,283c-36.8,0-63.8-27.6-63.8-61.8c0-3.2,0.3-6.4,0.6-9.3l64.4,37.2c3.8,2.2,7,2.2,10.9,0  l81.7-47.4V235c0,2.2-0.6,3.8-2.9,5.1L135.7,276C127.4,280.8,116.8,283,106.5,283z M186,319.2c38.4,0,70.5-27.6,77.5-64.1  c35.9-9,59-42.3,59-76.3c0-22.4-9.6-43.9-27.2-59.6c1.6-6.7,2.9-13.8,2.9-20.5c0-45.2-36.8-79.1-79.1-79.1c-8.7,0-17.3,1.6-25.6,4.5  C179,9.7,159.4,0.8,137.6,0.8c-38.4,0-70.5,27.6-77.5,64.1c-35.9,9-59,42.3-59,76.3c0,22.4,9.6,43.9,27.2,59.6  c-1.6,6.7-2.9,13.8-2.9,20.5c0,45.2,36.8,79.1,79.1,79.1c8.7,0,17.3-1.6,25.6-4.5C144.7,310.3,164.2,319.2,186,319.2z"/>
+    </svg>
+  </svg>
+  <text x="92.15" y="218.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">yearly average over eight years</text>
+  <rect x="24.00" y="226.00" width="433.61" height="20.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.0"/>
+  <text x="465.61" y="241.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">175 $bn</text>
+  <rect x="24.00" y="250.00" width="99.11" height="20.00" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="1.0"/>
+  <text x="131.11" y="265.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">40 $bn</text>
+  <text x="616.00" y="256.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="17" font-weight="bold" text-anchor="end" fill="#261F1F">× 4.4</text>
+  <line x1="24.00" y1="280.00" x2="470.00" y2="280.00" stroke="#818690" stroke-width="0.9"/>
+  <line x1="24.00" y1="280.00" x2="24.00" y2="284.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="24.00" y="298.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">0</text>
+  <line x1="98.33" y1="280.00" x2="98.33" y2="284.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="98.33" y="298.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">30</text>
+  <line x1="172.67" y1="280.00" x2="172.67" y2="284.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="172.67" y="298.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">60</text>
+  <line x1="247.00" y1="280.00" x2="247.00" y2="284.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="247.00" y="298.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">90</text>
+  <line x1="321.33" y1="280.00" x2="321.33" y2="284.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="321.33" y="298.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">120</text>
+  <line x1="395.67" y1="280.00" x2="395.67" y2="284.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="395.67" y="298.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">150</text>
+  <line x1="470.00" y1="280.00" x2="470.00" y2="284.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="470.00" y="298.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">180</text>
+  <text x="470.00" y="316.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">$bn a year</text>
+  <text x="24.00" y="342.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Anthropic: filing with the US securities regulator (Form S-1/A, Nov. 10, 2026).</text>
+  <text x="24.00" y="358.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">OpenAI: $1,400bn over eight years announced by its chief executive (Nov. 2025); annualized</text>
+  <text x="24.00" y="375.75" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">revenue of $40bn reported by Bloomberg (Aug. 2026). OpenAI publishes no audited accounts.</text>
+</svg>

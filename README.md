@@ -1,0 +1,107 @@
+# Does AI money go round in circles?
+
+Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
+data, the code and the figures behind the study that measures it, flow by flow, among 69 companies that make or buy
+AI and the governments that fund them.
+
+- Blog post: [Does AI money go round in circles?](https://deraison.ai/en/blog/does-ai-money-go-round-in-circles)
+- Interactive map: [Who pays whom in AI, worldwide](https://deraison.ai/en/blog/does-ai-money-go-round-in-circles/who-pays-whom)
+- Technical report (PDF): [`report/does-ai-money-go-round-in-circles.pdf`](report/does-ai-money-go-round-in-circles.pdf)
+- French version of this page: [LISEZMOI.md](LISEZMOI.md)
+
+## What the data says, in one paragraph
+
+The dataset holds 502 money flows between companies, 438 of them current on 22 November 2026, and 134 flows between
+governments and these companies. Each flow has its source, its year, its status and its amount, or the mention "not
+disclosed". The sellers' stakes in their customers cover 6.4% of the $3,010 billion of current purchases: the loop
+exists, but it is small. Most of the money rests on promises made by two AI labs, OpenAI and Anthropic, and the
+compute renters in the middle borrow to build. The report gives every number with its proof status: reported,
+estimated or measured.
+
+## The tables
+
+GitHub shows every CSV file below as a searchable table: click one to browse it.
+
+| table | rows | what it holds |
+|---|---|---|
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 502 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_states.csv`](data/flows_states.csv) | 134 | every flow between a government (or a public fund) and a company |
+| [`data/nodes.csv`](data/nodes.csv) | 69 | the companies: region, layer (hardware, compute, models, uses), market value with its source |
+| [`data/external_anchors.csv`](data/external_anchors.csv) | 123 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 100 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
+| [`data/debt/tranches.csv`](data/debt/tranches.csv) | 158 | bond tranches copied from the pricing term sheets |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 27 | the lenders and their type |
+| [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | maturity schedules from the filings |
+| [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | equity raised on public markets |
+
+The column-by-column description is in [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
+
+The results computed from these tables are in [`results/`](results/): `measures.json` and `debt.json` hold every
+headline number, `results/tables/` holds the tables the figures and the report read (round-trip pairs, exposure of
+each seller, flows between layers and regions, debt by borrower and by lender, the 2,000 draws of each Monte Carlo
+scenario).
+
+## The figures
+
+[`figures/`](figures/) holds the eight figures of the study in French and in English, each as SVG, PDF and PNG, and a
+phone version (360 wide, `-mobile`) of the seven figures of the blog post. They were drawn with **sprezzature.ai**,
+the proprietary figure tool of [deraison.ai](https://deraison.ai); the SVG files are plain, readable SVG.
+
+| figure | file (English) |
+|---|---|
+| The AI money loop is open | [`figures/boucle-en.svg`](figures/boucle-en.svg) |
+| What each round trip hands back to the seller | [`figures/aller-retour-en.svg`](figures/aller-retour-en.svg) |
+| The loop measures barely move across the four assumptions, concentration swings widely | [`figures/robustesse-en.svg`](figures/robustesse-en.svg) |
+| What the two labs promise to pay each year, against what they take in | [`figures/promesses-en.svg`](figures/promesses-en.svg) |
+| Who carries the two labs' promises, relative to its own value | [`figures/exposition-en.svg`](figures/exposition-en.svg) |
+| Public AI money enters at both ends of the chain | [`figures/etats-en.svg`](figures/etats-en.svg) |
+| Two bubbles, two paths of the loss: where AI stands | [`figures/bulles-en.svg`](figures/bulles-en.svg) |
+| Who borrows for AI, how much, and from whom | [`figures/dette-en.svg`](figures/dette-en.svg) |
+
+## Recompute everything
+
+The measures, the debt layer and every number quoted in the report are recomputed from `data/` by the code in
+`src/csai/`.
+
+```bash
+conda env create -f environment.yaml      # or: pip install -r requirements.txt
+conda activate does-ai-money-go-round-in-circles
+make all                                  # results/, results/debt/ and report/gen/*/nombres.tex
+make report                               # both PDF reports (needs TeX Live with LuaLaTeX and biber)
+```
+
+- `src/csai/amounts.py` reads the amounts as written in the tables (`13`, `≈ 41/yr`, `up to 40`, `at least 110`,
+  `≈ 5–10`, `n.d.`) into low, mid and high values with a proof status.
+- `src/csai/measures.py` computes the round-trip share, the Finn cycling index, the exposure of each seller, the
+  concentration of buyers and the Monte Carlo ranges.
+- `src/csai/debt.py` computes the debt layer: totals, borrowers, lenders, collateral, maturities.
+- `report/tools/gen_numbers.py` writes every number of the report as a LaTeX macro: the chapters never type a number
+  that comes from the data.
+
+## How to read an amount
+
+Amounts are in billions of US dollars. A yearly amount (`/yr`) counts for one year in the headline results and for
+five years in the robustness checks. "Low" keeps firm money only (a ceiling counts zero), "mid" is the headline the
+source prints, "high" takes every ceiling at face value. An amount marked `≈` is an estimate: the `calculation_en`
+column says how it was obtained and which assumptions it rests on.
+
+## Licenses
+
+- Code (`src/`, `report/tools/`, `report/build.sh`, `Makefile`): [BSD 3-Clause](LICENSE).
+- Data, results, figures and report: [CC BY 4.0](LICENSE-DATA.md). Credit: Warith Harchaoui, *Does AI money go round
+  in circles?*, deraison.ai, 2026.
+- Logos (`data/logos/`) remain the trademarks of their owners; each file's origin and license is in
+  [`data/logos/SOURCES.csv`](data/logos/SOURCES.csv). Flags (`data/flags/`) are in the public domain
+  ([`data/flags/SOURCES.csv`](data/flags/SOURCES.csv)).
+
+## Cite
+
+See [CITATION.cff](CITATION.cff), or:
+
+> Warith Harchaoui (2026). *Does AI money go round in circles?* deraison.ai.
+> https://deraison.ai/en/blog/does-ai-money-go-round-in-circles
+
+## A missing flow?
+
+This study is only too glad to grow. Write to Warith Harchaoui at
+[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai) with the flow and its source.

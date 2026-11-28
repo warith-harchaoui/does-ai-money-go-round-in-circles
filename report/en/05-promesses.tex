@@ -1,0 +1,168 @@
+\chapter{Promises on revenue still to come}
+\label{chap:05-promesses}
+
+The money the sellers invest pays for only a small share of what they sell. Whatever will pay for the promises to
+buy has to be found elsewhere. Who is waiting to be paid? With how much debt on their backs?
+
+\section{What the stakes cover}
+\label{sec:couverture}
+
+\paragraph{OpenAI and Anthropic, thinly covered}
+The two labs make the largest promises in the dataset. The dataset sees \$\NOaPurch{} billion of promises from
+OpenAI and \$\NOaEq{} billion of stakes it has received from companies in the dataset, a coverage of
+\NOaCov\mes. SoftBank alone brings \$\NSbOai{} billion of it\rap: without it, coverage would fall to
+\NOaCovNoSb\mes. For Anthropic, it sees \$\NAnPurch{} billion of promises and \$\NAnEq{} billion of stakes, a coverage
+of \NAnCov\mes. At low values, which keep firm money only, Anthropic falls to \NAnCovLow, because Google and Amazon
+promised most of their stakes on conditions\mes. Under the four assumptions, OpenAI's coverage stays between
+\NMcOaMin{} and \NMcOaMax{}, Anthropic's between \NMcAnMin{} and \NMcAnMax\mes.
+
+\paragraph{Even with the suppliers who invest}
+The calculation can be narrowed to the sellers who have also invested in the lab. OpenAI promises \$\NOaPurchInv{}
+billion to its investing suppliers, Microsoft, Amazon and Nvidia, which have invested \$\NOaEqSup{} billion: the
+coverage is \NOaCovSame\mes. SoftBank sells to OpenAI too, through SB Energy's data centers, but the amount of
+that lease is not published: it stays out of the calculation. Anthropic promises \$\NAnPurchInv{} billion to its own, which have invested
+\$\NAnEqSup{} billion: \NAnCovSame\mes. These suppliers thus win back several times their stake in orders. The rest
+of those orders will be paid for with something other than their money.
+
+\section{What the labs take in}
+\label{sec:revenu}
+
+\paragraph{Anthropic, figures on file}
+To list its shares on the stock market, a company files with the SEC a document that sets out its accounts in
+detail. Anthropic filed its own on 10 November 2026 \parencite{anthropic2026s1a}. It declares \$\NAnCommit{} billion
+of promises to buy and to rent, ``primarily'' for computing power and infrastructure. \$\NAnBefore{} billion fall due
+before the end of 2030, \$\NAnTwelve{} billion in the twelve months after 30 September 2026\rap. The document
+declares revenue at an annual pace of \$\NAnRun{} billion on 31 October 2026\rap{}, meaning what the company would
+take in over a year if every month looked like the last one. It also declares \$\NAnRevNine{} billion of revenue
+over the first nine months of the year\rap. Anthropic holds \$\NAnCash{} billion of cash, money available right
+away. It also holds \$\NAnShort{} billion of short-term investments, which can be sold within a few days\rap.
+According to a forecast in the same document, the listing, completed on Nasdaq on 19 November 2026,
+should bring it about \$\NAnIpo{} billion net\rap.
+
+\paragraph{Anthropic pays for the year ahead}
+Set against revenue, these promises amount to \NAnYears{} years of revenue at the current pace\mes. The calendar
+changes the picture, though. The next twelve months cost \NAnTwelveRatio{} times yearly revenue\mes{}: today's
+revenue pays for them. Until the end of 2030, the average promise comes to \$\NAnPerYear{} billion a year, or
+\NAnPerYearRatio{} times current revenue\mes. Cash, short-term investments and the listing together
+(\$\NAnLiqIpo{} billion) cover \NAnLiqIpoShare{} of the total promised\mes. Anthropic thus keeps its near promises.
+Its distant promises assume that its revenue goes on growing.
+
+\paragraph{OpenAI, figures announced}
+OpenAI publishes no audited accounts, meaning accounts checked by an independent firm. In November 2025 its chief
+executive announced about \$\NOaCommit{} billion of commitments to computing power over eight years
+\parencite{techcrunch2025altman}\rap. In August 2026, Bloomberg reported revenue running at more than
+\$\NOaRun{} billion a year \parencite{bloomberg2026openai}\rap. More recent estimates, which count differently, give
+\$\NOaRunFt{} billion (\emph{Financial Times}) \parencite{bloomberg2026ft} and \$\NOaRunAxios{} billion (Axios)
+\parencite{axios2026openai}\rap. The average promise then comes to \$\NOaPerYear{} billion a year,
+\NOaPerYearRatio{} times revenue\mes. Both numbers are statements, with no audited accounts behind them. Their ratio
+gives an order of magnitude.
+
+\fig{promesses}{\textbf{What the two labs promise to pay each year, against what they take in.} In blue, the
+promises to buy computing power, brought down to one year. In green, revenue at an annual pace, what the lab would
+take in over a year at the pace of the last known month. Anthropic: listing document filed on 10 November 2026
+\parencite{anthropic2026s1a}, reported amounts\rap{}, with the average to the end of 2030 obtained by dividing
+\$\NAnBefore{} billion by \NAnSpan{} years. OpenAI: \$\NOaCommit{} billion over eight years announced by its chief
+executive \parencite{techcrunch2025altman}, revenue reported by Bloomberg \parencite{bloomberg2026openai}. The ratios
+shown on the right are measured\mes.}
+
+\section{Who receives the promises}
+\label{sec:exposition}
+
+\paragraph{Oracle and CoreWeave in the front line}
+A promise to buy is an asset for the seller who receives it: it fills the order book. It turns into a risk if the
+customer does not pay. Figure~\ref{fig:exposition} divides the two labs' promises received by each seller by that
+seller's value, what section~\ref{sec:mesures-promesses} calls exposure. Oracle has received from OpenAI a promise
+of more than \$\NOrOpenAi{} billion over five years\rap{}, for a stock market value of \$\NOracleValue{} billion.
+Oracle's exposure is \NExOracle\mes. OpenAI's \$\NOrOpenAi{} billion make up \NOrRpoShare{} of Oracle's order
+backlog, \$\NOrRpo{} billion on 31 August 2026 \parencite{oracle2026q1}\mes. Paid over five years, they would each
+year equal \NOrRevShare{} of its current revenue\mes. CoreWeave has received \NExCore{} times its value\mes,
+\NExCoreLow{} at low values\mes. Fluidstack (\NExFluid) and Nscale (\NExNscale) have received promises several times
+their value\mes. Both promises are ceilings, with no firm part published.
+
+\fig{exposition}{\textbf{Who receives the two labs' promises, set against its own value.} For each seller, the
+promises to buy from OpenAI and Anthropic it has received, in billions of dollars, divided by its market
+capitalisation on 20 November 2026 (the price of all its shares) or by its latest published valuation. A ratio of
+1 means that the promises are worth the entire company. The scale is logarithmic: each step multiplies by ten.
+Dashed outline: the amount is a ceiling (``up to''), with no firm part published. The color gives the seller's
+layer. Amounts and values reported\rap{} or estimated\est{} depending on the flow, ratios measured\mes.}
+
+\paragraph{Chip makers far behind}
+Nvidia, by contrast, has received promises from the two labs worth \NExNvidia{} times its value, AMD \NExAmd{},
+Broadcom \NExBroadcom\mes. The cloud giants sit lower still: Amazon \NExAmzn, Microsoft \NExMsft, Google
+\NExGoogle\mes. Oracle's ratio is \NExGap{} times Nvidia's\mes. It is \NExGapOrAmd{} times that of AMD\mes, the most
+exposed of the large chip makers. At low values, CoreWeave's is still \NExGapAmd{} times AMD's\mes. Cerebras, a
+smaller chip maker, reaches \NExCerebras\mes.
+
+\paragraph{The car hire firm}
+The compute renters hold the most uncomfortable place in the chain. Their trade resembles that of a car hire firm.
+The firm buys its cars from the manufacturer, with cash or on credit, then rents them to a few large customers
+over several years. The manufacturer is paid on delivery. The hire firm is paid month by month, as long as its
+customers pay. Nvidia plays the manufacturer, CoreWeave the hire firm, OpenAI and Anthropic the customers. Those
+customers are few: at CoreWeave, two customers alone made up \NCwTopTwo{} of revenue in the third quarter of 2026,
+according to its quarterly report as recorded in the dataset\rap. The chip makers have more customers and
+have already been paid. The Herfindahl-Hirschman index of section~\ref{sec:mesures-promesses} measures it on the
+purchases in the dataset. Nvidia sells there to \NNvBuyers{} buyers, whose shares amount to \NConcNv{} buyers of
+equal weight\mes. Oracle sells to buyers that amount to \NConcOr{} single buyer: OpenAI pays \NOrTopShare{} of
+its AI sales in the dataset\mes. Under the four hypotheses, Oracle never exceeds \NConcOrMax{} buyers of equal
+weight. Nvidia never falls below \NConcNvMin\mes. The image stops at resale. A used car finds a buyer, while an AI chip stays profitable for
+\NDtGpuLifeLo{} to \NDtGpuLifeHi{} years according to disputed estimates. This reading of the mechanism is an
+interpretation. The exposure gap is measured.
+
+\section{The debt in the middle of the chain}
+\label{sec:dette-milieu}
+
+\paragraph{Two renters, most of the debt}
+The compute renters wait for the money promised. To build what they will rent out, they borrow. The debt database
+(section~\ref{sec:dette-donnees}) says how much, from whom, against what collateral and for how long. Two renters
+account for most of what it sees: CoreWeave and Oracle. Figure~\ref{fig:dette} places their debt among that of the
+other borrowers.
+
+\fig{dette}{\textbf{Who owes AI's debt, to whom, against what collateral.} For each final borrower, the company
+whose payments repay the debt, the bar gives its AI debt at the middle reading, in billions of dollars. It is split
+by lender: bond market (the buyers of bonds), banks, private credit (funds that lend without being banks),
+suppliers, undisclosed lender. The horizontal line runs from the low reading (direct debt, firm amounts) to the
+high reading (adding the older debt of the same groups and the undrawn credit lines). On the right, for each
+borrower, the middle total, the share secured on chips or data centers and the share off the balance sheet,
+missing from its accounts. At the bottom, the lenders the sources name, ranked by amount lent. Anthropic and OpenAI
+have drawn no debt. Guarantees and leases not yet started are left out. Amounts reported\rap{} or estimated\est{}
+depending on the line, totals and shares measured\mes.}
+
+\paragraph{CoreWeave owes twice its value}
+CoreWeave owed \$\NDtCw{} billion on 30 September 2026, spread over \NDtCwRows{} lines of its quarterly report
+\parencite{coreweave2026q3}\rap. Its stock market value is \$\NDtCwValue{} billion: the debt comes to
+\NDtCwOverValue{} times the company\mes. It also comes to \NDtCwOverLabs{} times the promises the two labs have
+made to it, \$\NDtCwLabs{} billion\mes. Repayment therefore also waits on customers other than the two labs.
+\$\NDtCwGpu{} billion, \NDtCwGpuShare{} of the debt, are loans secured on its GPUs\mes. Its dollar bonds, with no
+collateral, pay coupons of \NDtCwCpnLo\% to \NDtCwCpnHi\% a year\rap. Its repayment schedule brings \$\NDtCwDue{}
+billion, \NDtCwDueShare{} of the debt, due before the end of 2030\mes. Adding up all the new money CoreWeave has
+received, from shareholders and from lenders, debt makes up \NDtCwDebtShare{} of it\mes.
+
+\paragraph{Oracle, a debt booked with the developers}
+In the middle reading, Oracle owes \$\NDtOr{} billion tied to AI\mes. \$\NDtOrBal{} billion are bonds Oracle itself
+has issued since September 2025, on its balance sheet\rap. The other \$\NDtOrOff{} billion are not on it\mes. They
+are borrowed by the \emph{developers}, the companies building the data center campuses that Oracle will rent:
+Vantage in Texas and Wisconsin, Project Jupiter in New Mexico, Related Digital in Michigan, Crusoe's joint venture
+in Abilene, Texas. The press gives these amounts. No filed document confirms them\rap. The lenders, mostly banks
+led by JPMorgan, MUFG and Goldman Sachs, have no recourse against Oracle: if they are not repaid, they cannot claim
+anything from it. They get their money back from Oracle's rent and from the value of the buildings. The rent
+Oracle will pay thus repays part of these loans. Its quarterly report of 31 August 2026 puts at \$\NDtOrLeases{}
+billion the signed leases that have not yet started \parencite{oracle2026q1}\rap. That rent stays out of the debt,
+counted apart. Set against its stock market value, Oracle's debt comes to \NDtOrOverValue\mes. Set against the two
+labs' promises, it comes to \NDtOrOverLabs\mes.
+
+\paragraph{The price of money climbs}
+Oracle's pricing sheets show what this debt costs. In September 2025, its bonds pay coupons of \NDtOrCpnOldLo\% to
+\NDtOrCpnOldHi\%. In November 2026, its latest issue pays \NDtOrCpnNewLo\% to \NDtOrCpnNewHi\%\rap, for shorter
+maturities: the most distant moves from 2065 to 2046. Lenders charge more to lend for less time. The agency
+Standard \& Poor's rates these latest bonds BBB-. On the rating agencies' ladder, that is the lowest rung of
+so-called ``investment grade'' securities, just above speculative ones, those judged risky. On the same day,
+Oracle also sells shares. Of all the new money Oracle has received, from shareholders and lenders together, debt
+makes up \NDtOrDebtShare\mes. Its repayment schedule brings \NDtOrDueShare{} of its bonds due before the end of
+2030\mes.
+
+\paragraph{A fixed debt against promises}
+Debt and a promise get paid in two different ways. A lab's promise is paid as the contract runs, if the lab takes in
+enough to keep it. Debt is repaid on a fixed date, whether the customer pays or not. The renter is caught between
+the two. At CoreWeave, the debt exceeds the promises received and more than half of it falls due before the end of
+2030. At Oracle, most of the AI debt is booked with the developers. That arrangement protects Oracle's balance
+sheet and leaves the campus banks facing the tenant's risk.

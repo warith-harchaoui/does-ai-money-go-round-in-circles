@@ -1,0 +1,357 @@
+"""The debt layer of the study: who lends to whom, how much, how and against what.
+
+Reads ``data/debt/`` (the instruments, each with its source, date and exact wording; the lenders; the maturity
+schedules of the filings; the bond tranches copied from the pricing term sheets; the equity raised on markets; the
+ECB reference rates), with ``data/`` and ``results/tables/exposure_sellers_H1.csv`` from the rest of the study.
+Writes ``results/debt/*.csv``, ``results/debt.json`` and ``results/tables/debt_*.csv``.
+
+Run ``python -m csai.debt`` from the repository root, after ``make results``.
+
+Conventions, stated once (amounts in billions of US dollars, parsed by ``amounts.parse`` as in the dataset):
+
+- ``layer`` says what a row is: ``debt`` (money owed today), ``undrawn`` (committed and not drawn),
+  ``contingent`` (a guarantee, owed only if something happens), ``lease_commitment`` (rents of leases not yet
+  commenced), ``repaid``, ``converted``, ``talks``. Only ``debt`` rows are ever summed as debt;
+- ``final_borrower`` is the company whose AI capacity the money builds and whose payments repay it (the tenant
+  of a data-center vehicle); ``borrower_vehicle`` is the legal borrower when it differs;
+- ``ai_link``: ``direct`` (a GPU loan, a data-center vehicle, a neocloud's or an AI lab's debt, or a bond whose
+  issuer tied it to AI capacity), ``ai_era`` (a general-purpose bond or loan of a large spender, issued since
+  Sept. 2025, the start of the wave of AI-related issuance), ``legacy`` (older debt of the same balance sheets);
+- three readings, no more: ``low`` = direct rows at their low value (firm money: a ceiling counts 0);
+  ``mid`` = direct and AI-era rows at their headline value; ``high`` = direct, AI-era and legacy rows at their high
+  value, plus undrawn commitments. Contingent guarantees and lease commitments are reported apart, never added;
+- foreign-currency amounts are converted at the ECB reference rate of the row's ``as_of`` date (last rate on or
+  before it); amounts that a 10-Q already gives in dollars are kept as given.
+
+No threshold, no verdict: every output is a value with its proof status.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .amounts import parse
+
+ROOT = Path(__file__).resolve().parents[2]
+DEBT = ROOT / "data" / "debt"
+CUR = DEBT
+RAW = DEBT
+OUT = ROOT / "results" / "debt"
+CLEAN = ROOT / "data"
+RES = ROOT / "results"
+TAB = RES / "tables"
+
+AMOUNT_COLS = ["stock_low", "stock_mid", "stock_high", "proof", "bound", "partial", "disclosed"]
+CUTOFF_YEAR = 2030            # "before 2031": everything maturing in 2030 or earlier
+GPU_LIFE = (3, 6)             # useful life of a GPU in years, the span the debate quotes (Meta: 5.5)
+HYPERSCALERS = ["amazon", "google", "meta", "microsoft", "oracle"]   # the BIS's five largest hyperscalers
+
+
+def num(x, nd=3):
+    return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), nd)
+
+
+def share(a, b):
+    return num(a / b) if b else None
+
+
+# --------------------------------------------------------------------------- loading
+def fx_rates() -> pd.DataFrame:
+    """ECB reference rates, units of each currency per euro, one column per currency."""
+    r = pd.read_csv(RAW / "ecb_exr_usd_gbp_jpy_cad_per_eur.csv", usecols=["CURRENCY", "TIME_PERIOD", "OBS_VALUE"])
+    r = r.pivot(index="TIME_PERIOD", columns="CURRENCY", values="OBS_VALUE")
+    r.index = pd.to_datetime(r.index)
+    r["EUR"] = 1.0
+    return r.sort_index()
+
+
+def usd_per_unit(fx: pd.DataFrame, ccy: str, date: str) -> float:
+    if ccy == "USD":
+        return 1.0
+    row = fx.loc[: pd.Timestamp(date)].iloc[-1]
+    return float(row["USD"] / row[ccy])
+
+
+def load_instruments(fx: pd.DataFrame) -> pd.DataFrame:
+    d = pd.read_csv(CUR / "instruments.csv")
+    d = d.reset_index(drop=True)
+    amt = pd.DataFrame([parse(t).as_dict() for t in d.amount_text], index=d.index)[AMOUNT_COLS]
+    d = pd.concat([d, amt], axis=1)
+    d["usd_per_unit"] = [usd_per_unit(fx, c, a) for c, a in zip(d.currency, d.as_of)]
+    for k in ("low", "mid", "high"):
+        d[f"bn_{k}"] = d[f"stock_{k}"] * d.usd_per_unit
+    if (d.currency != "USD").any():
+        conv = d.currency != "USD"
+        d.loc[conv & (d.proof == "reported"), "proof"] = "reported_converted"
+    lend = pd.read_csv(CUR / "lenders.csv")
+    d = d.merge(lend[["lender_id", "label"]].rename(columns={"label": "lender_label"}), on="lender_id", how="left",
+                validate="m:1")
+    assert d.lender_label.notna().all(), d[d.lender_label.isna()].lender_id.unique()
+    d["counted"] = (d.layer == "debt") & (d.status == "active")
+    d["due_before_2031_share"] = maturity_shares(d)
+    d["issue_year"] = pd.to_numeric(d.issue_date.astype(str).str[:4], errors="coerce")
+    return d
+
+
+def maturity_shares(d: pd.DataFrame) -> pd.Series:
+    """Share of each row's principal that matures in 2030 or earlier: from its tranches when the term sheets give
+    them, else from its first and last maturity years; NaN when neither settles it."""
+    tr = pd.read_csv(CUR / "tranches.csv")
+    out = []
+    for keys, first, last in zip(d.tranche_keys.fillna(""), d.maturity_first, d.maturity_last):
+        if keys:
+            t = tr[tr.offering_key.isin(keys.split(";"))]
+            out.append(t[t.maturity_year <= CUTOFF_YEAR].principal_ccy_bn.sum() / t.principal_ccy_bn.sum())
+        elif pd.notna(last) and last <= CUTOFF_YEAR:
+            out.append(1.0)
+        elif pd.notna(first) and first > CUTOFF_YEAR:
+            out.append(0.0)
+        else:
+            out.append(np.nan)
+    return pd.Series(out, index=d.index)
+
+
+# --------------------------------------------------------------------------- measures
+def readings(d: pd.DataFrame) -> pd.DataFrame:
+    """Low, mid, high AI-linked debt per final borrower (see the module docstring)."""
+    c = d[d.counted]
+    low = c[c.ai_link == "direct"].groupby("final_borrower").bn_low.sum()
+    mid = c[c.ai_link.isin(["direct", "ai_era"])].groupby("final_borrower").bn_mid.sum()
+    high = c.groupby("final_borrower").bn_high.sum().add(
+        d[d.layer == "undrawn"].groupby("final_borrower").bn_high.sum(), fill_value=0)
+    m = c[c.ai_link.isin(["direct", "ai_era"])]
+    t = pd.DataFrame({"debt_low": low, "debt_mid": mid, "debt_high": high}).fillna(0.0)
+    t["balance_sheet_mid"] = m[~m.off_balance].groupby("final_borrower").bn_mid.sum()
+    t["off_balance_mid"] = m[m.off_balance].groupby("final_borrower").bn_mid.sum()
+    t["legacy_mid"] = c[c.ai_link == "legacy"].groupby("final_borrower").bn_mid.sum()
+    t["undrawn_high"] = d[d.layer == "undrawn"].groupby("final_borrower").bn_high.sum()
+    t["n_rows_counted"] = c.groupby("final_borrower").size()
+    t["reported_share_mid"] = m[m.proof.str.startswith("reported")].groupby("final_borrower").bn_mid.sum() / t.debt_mid
+    t["primary_source_share_mid"] = m[m.source_type == "primary"].groupby("final_borrower").bn_mid.sum() / t.debt_mid
+    return t.fillna({"balance_sheet_mid": 0.0, "off_balance_mid": 0.0, "legacy_mid": 0.0, "undrawn_high": 0.0})
+
+
+def split(m: pd.DataFrame, by: str) -> pd.DataFrame:
+    g = m.groupby(by).agg(bn_mid=("bn_mid", "sum"), n=("debt_id", "size"))
+    g["share_mid"] = g.bn_mid / g.bn_mid.sum()
+    return g.sort_values("bn_mid", ascending=False)
+
+
+def maturity_tables(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    m = d[d.counted & d.ai_link.isin(["direct", "ai_era"])].copy()
+    m["due_before_2031_mid"] = m.bn_mid * m.due_before_2031_share
+    rows = m.groupby("final_borrower").agg(debt_mid=("bn_mid", "sum"), due_before_2031_mid=("due_before_2031_mid", "sum"),
+                                           unknown_maturity_mid=("bn_mid", lambda s: s[m.loc[s.index,
+                                                                 "due_before_2031_share"].isna()].sum()))
+    sched = pd.read_csv(CUR / "maturities.csv")
+    sched["period_end"] = pd.to_datetime(sched.period_end)
+    f = sched.groupby("borrower").apply(lambda g: pd.Series({
+        "as_of": g.as_of.iloc[0], "total": g.total_bn_usd.iloc[0],
+        "due_by_end_2030": g[g.period_end <= "2030-12-31"].principal_bn_usd.sum(),
+        "due_by_end_fy_ending_2031": g[g.period_end <= "2031-12-31"].principal_bn_usd.sum()}), include_groups=False)
+    f["share_by_end_2030"] = f.due_by_end_2030 / f.total
+    return rows, f
+
+
+def gpu_tenor(d: pd.DataFrame) -> pd.DataFrame:
+    """GPU-secured debt: years from issue to last maturity, against a GPU life of three to six years."""
+    g = d[d.counted & (d.collateral == "gpu")].copy()
+    g["tenor_years"] = g.maturity_last - g.issue_year
+    for y in GPU_LIFE:
+        g[f"outlives_{y}y_gpu"] = g.tenor_years > y
+    return g[["debt_id", "final_borrower", "borrower_vehicle", "instrument", "lender_id", "issue_date", "maturity",
+              "bn_mid", "bn_low", "tenor_years", "outlives_3y_gpu", "outlives_6y_gpu", "due_before_2031_share"]]
+
+
+def equity_compare(r: pd.DataFrame) -> pd.DataFrame:
+    """Debt against the equity the same companies received: in the dataset (current investments, companies and
+    states, mid, H = 1) and on public markets (data/debt/equity_raises.csv)."""
+    fc = pd.read_csv(CLEAN / "flows_companies.csv")
+    fs = pd.read_csv(CLEAN / "flows_states.csv")
+    inv = fc[fc.current & (fc.kind == "investment")]
+    led = (inv.stock_mid + inv.yearly_mid).groupby(inv.target).sum(min_count=1)
+    sinv = fs[fs.current & (fs.kind == "investment") & (fs.direction == "pays_vers_entreprise")]
+    led_s = (sinv.stock_mid + sinv.yearly_mid).groupby(sinv.company).sum(min_count=1)
+    eq = pd.read_csv(CUR / "equity_raises.csv")
+    eq["bn_mid"] = [parse(t).stock_mid for t in eq.amount_text]
+    mk = eq.groupby("company").bn_mid.sum()
+    t = pd.DataFrame({"debt_mid": r.debt_mid, "debt_low": r.debt_low})
+    t["equity_dataset_companies_mid"] = led.reindex(t.index)
+    t["equity_dataset_states_mid"] = led_s.reindex(t.index)
+    t["equity_markets_mid"] = mk.reindex(t.index)
+    t = t.fillna(0.0)
+    e1 = t.equity_dataset_companies_mid + t.equity_dataset_states_mid
+    t["debt_share_vs_dataset_equity"] = t.debt_mid / (t.debt_mid + e1)
+    t["debt_share_vs_all_equity"] = t.debt_mid / (t.debt_mid + e1 + t.equity_markets_mid)
+    return t
+
+
+# --------------------------------------------------------------------------- main
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    TAB.mkdir(parents=True, exist_ok=True)
+    fx = fx_rates()
+    d = load_instruments(fx)
+    nodes = pd.read_csv(CLEAN / "nodes.csv").set_index("id")
+    lenders = pd.read_csv(CUR / "lenders.csv")
+
+    # clean layer
+    d.to_csv(OUT / "instruments.csv", index=False)
+    tr = pd.read_csv(CUR / "tranches.csv")
+    tr["usd_per_unit"] = [usd_per_unit(fx, c, a) for c, a in zip(tr.currency, tr.offering_date)]
+    tr["principal_bn_usd_at_issue"] = tr.principal_ccy_bn * tr.usd_per_unit
+    tr.to_csv(OUT / "tranches.csv", index=False)
+    pd.read_csv(CUR / "maturities.csv").to_csv(OUT / "maturities.csv", index=False)
+    c = d[d.counted]
+    m = c[c.ai_link.isin(["direct", "ai_era"])]
+    lt = lenders.set_index("lender_id")
+    lt["bn_mid_counted"] = m.groupby("lender_id").bn_mid.sum()
+    lt["n_rows"] = d.groupby("lender_id").size()
+    lt.fillna({"bn_mid_counted": 0.0, "n_rows": 0}).to_csv(OUT / "lenders.csv")
+
+    # per borrower, with market value and the labs' promises
+    r = readings(d)
+    r["in_dataset"] = r.index.isin(nodes.index)
+    r["value_bn_usd"] = nodes.value_bn_usd.reindex(r.index)
+    r["value_measure"] = nodes.value_measure.reindex(r.index)
+    ex = pd.read_csv(TAB / "exposure_sellers_H1.csv", index_col=0)
+    r["labs_promises_mid"] = ex.inflow_labs_mid.reindex(r.index)
+    r["labs_promises_low"] = ex.inflow_labs_low.reindex(r.index)
+    r["all_promises_mid"] = ex.inflow_all_mid.reindex(r.index)
+    for k in ("low", "mid", "high"):
+        r[f"debt_{k}_over_value"] = r[f"debt_{k}"] / r.value_bn_usd
+    r["debt_mid_over_labs_promises_mid"] = r.debt_mid / r.labs_promises_mid.replace(0, np.nan)
+    r["debt_mid_over_all_promises_mid"] = r.debt_mid / r.all_promises_mid.replace(0, np.nan)
+    r = r.sort_values("debt_mid", ascending=False)
+    r.to_csv(TAB / "debt_by_borrower.csv")
+
+    # splits of the AI-linked debt (mid, counted rows)
+    by_type = split(m, "lender_type")
+    by_type.to_csv(TAB / "debt_by_lender_type.csv")
+    by_lender = split(m, ["lender_id", "lender_label", "lender_type"])
+    by_lender.to_csv(TAB / "debt_by_lender.csv")
+    by_coll = split(m, "collateral")
+    by_coll.to_csv(TAB / "debt_by_collateral.csv")
+    by_instr = split(m, "instrument")
+    by_instr.to_csv(TAB / "debt_by_instrument.csv")
+    direct = m[m.ai_link == "direct"]
+
+    # maturities
+    mat_rows, mat_filings = maturity_tables(d)
+    mat_rows.to_csv(TAB / "debt_maturities_rows.csv")
+    mat_filings.to_csv(TAB / "debt_maturities_filings.csv")
+    gt = gpu_tenor(d)
+    gt.to_csv(TAB / "debt_gpu_tenor.csv", index=False)
+
+    # contingent guarantees and lease commitments, apart
+    cont = d[d.layer.isin(["contingent", "lease_commitment", "undrawn"])][
+        ["debt_id", "layer", "final_borrower", "guarantor", "lender_id", "instrument", "amount_text", "bn_low", "bn_mid",
+         "bn_high", "as_of", "source_type", "source_url"]]
+    cont.to_csv(TAB / "debt_contingent_leases_undrawn.csv", index=False)
+
+    eqc = equity_compare(r)
+    eqc.to_csv(TAB / "debt_vs_equity.csv")
+
+    # the BIS cross-check: 2026 bond issuance of the five hyperscalers, January to September
+    hb = c[c.final_borrower.isin(HYPERSCALERS) & c.instrument.eq("bond") & c.borrower_vehicle.isna()
+           & c.issue_date.astype(str).str.startswith("2026") & (c.issue_date.astype(str) <= "2026-09-30")]
+
+    T = lambda col, frame=c: num(frame[col].sum())
+    tot = {"low": num(c[c.ai_link == "direct"].bn_low.sum()), "mid": T("bn_mid", m),
+           "high": num(c.bn_high.sum() + d[d.layer == "undrawn"].bn_high.sum())}
+    priv_strict = m[m.lender_type == "private_credit"].bn_mid.sum()
+    priv_broad = m[(m.lender_type == "private_credit") | m.private_placement].bn_mid.sum()
+    gpu_m = gt.bn_mid.sum()
+    out = {
+        "conventions": {
+            "unit": "billions of US dollars", "layers_summed_as_debt": ["debt"], "low": "direct rows, low value",
+            "mid": "direct + ai_era rows, headline value", "high": "direct + ai_era + legacy rows at high value + undrawn",
+            "ai_era_start": "2025-09", "maturity_cutoff_year": CUTOFF_YEAR, "gpu_life_years": list(GPU_LIFE),
+            "fx": "ECB reference rate on or before each row's as_of date",
+        },
+        "inventory": {
+            "rows": len(d), "rows_counted_as_debt": int(d.counted.sum()), "rows_by_layer": d.layer.value_counts().to_dict(),
+            "final_borrowers": int(d.final_borrower.nunique()),
+            "final_borrowers_in_dataset": int(d[d.final_borrower.isin(nodes.index)].final_borrower.nunique()),
+            "vehicles": int(d.borrower_vehicle.nunique()), "lenders": len(lenders),
+            "lenders_by_type": lenders.lender_type.value_counts().to_dict(),
+            "rows_primary_source": int((d.source_type == "primary").sum()), "rows_press": int((d.source_type == "press").sum()),
+            "tranches": len(tr),
+        },
+        "totals": {
+            "ai_debt": tot,
+            "ai_debt_direct_mid": num(direct.bn_mid.sum()),
+            "ai_debt_ai_era_mid": num(m[m.ai_link == "ai_era"].bn_mid.sum()),
+            "legacy_mid": num(c[c.ai_link == "legacy"].bn_mid.sum()),
+            "undrawn_high": num(d[d.layer == "undrawn"].bn_high.sum()),
+            "proof_mix_mid": {"reported": share(m[m.proof == "reported"].bn_mid.sum(), m.bn_mid.sum()),
+                              "reported_converted": share(m[m.proof == "reported_converted"].bn_mid.sum(), m.bn_mid.sum()),
+                              "estimated": share(m[m.proof == "estimated"].bn_mid.sum(), m.bn_mid.sum())},
+            "primary_source_share_mid": share(m[m.source_type == "primary"].bn_mid.sum(), m.bn_mid.sum()),
+        },
+        "by_borrower": {i: {k: num(v) if not isinstance(v, (bool, np.bool_, str)) else (bool(v) if not isinstance(v, str) else v)
+                            for k, v in row.items()} for i, row in r.iterrows()},
+        "shares_mid": {
+            "gpu_collateral": share(by_coll.bn_mid.get("gpu", 0), m.bn_mid.sum()),
+            "data_center_collateral": share(by_coll.bn_mid.get("data_center", 0), m.bn_mid.sum()),
+            "gpu_or_data_center": share(by_coll.bn_mid.reindex(["gpu", "data_center"]).fillna(0).sum(), m.bn_mid.sum()),
+            "gpu_data_center_or_equipment": share(by_coll.bn_mid.reindex(["gpu", "data_center", "equipment"]).fillna(0).sum(),
+                                                  m.bn_mid.sum()),
+            "off_balance": share(m[m.off_balance].bn_mid.sum(), m.bn_mid.sum()),
+            "private_credit_strict": share(priv_strict, m.bn_mid.sum()),
+            "private_credit_incl_private_placements": share(priv_broad, m.bn_mid.sum()),
+            "by_lender_type": {k: num(v) for k, v in by_type.share_mid.items()},
+            "by_instrument": {k: num(v) for k, v in by_instr.share_mid.items()},
+            "direct_only": {
+                "gpu_or_data_center": share(direct[direct.collateral.isin(["gpu", "data_center"])].bn_mid.sum(), direct.bn_mid.sum()),
+                "off_balance": share(direct[direct.off_balance].bn_mid.sum(), direct.bn_mid.sum()),
+                "private_credit_strict": share(direct[direct.lender_type == "private_credit"].bn_mid.sum(), direct.bn_mid.sum()),
+                "by_lender_type": {k: num(v) for k, v in split(direct, "lender_type").share_mid.items()},
+            },
+        },
+        "lenders_top": {f"{i[0]}": {"label": i[1], "type": i[2], "bn_mid": num(x.bn_mid), "share_mid": num(x.share_mid)}
+                        for i, x in by_lender.head(12).iterrows()},
+        "maturities": {
+            "due_before_2031_mid": num(mat_rows.due_before_2031_mid.sum()),
+            "unknown_maturity_mid": num(mat_rows.unknown_maturity_mid.sum()),
+            "share_due_before_2031_of_known": share(mat_rows.due_before_2031_mid.sum(),
+                                                    m.bn_mid.sum() - mat_rows.unknown_maturity_mid.sum()),
+            "by_borrower": {i: {k: num(v) for k, v in x.items()} for i, x in mat_rows.iterrows()},
+            "filings": {i: {k: (num(v) if not isinstance(v, str) else v) for k, v in x.items()} for i, x in mat_filings.iterrows()},
+        },
+        "gpu_secured": {
+            "bn_mid": num(gpu_m), "bn_low": num(gt.bn_low.sum()), "rows": len(gt),
+            "with_known_tenor_mid": num(gt[gt.tenor_years.notna()].bn_mid.sum()),
+            "weighted_tenor_years": num((gt.tenor_years * gt.bn_mid).sum() / gt[gt.tenor_years.notna()].bn_mid.sum()),
+            "outlives_3y_gpu_mid": num(gt[gt.outlives_3y_gpu].bn_mid.sum()),
+            "outlives_6y_gpu_mid": num(gt[gt.outlives_6y_gpu].bn_mid.sum()),
+            "due_before_2031_mid": num((gt.bn_mid * gt.due_before_2031_share).sum()),
+            "unknown_maturity_mid": num(gt[gt.due_before_2031_share.isna()].bn_mid.sum()),
+        },
+        "contingent": {
+            "by_guarantor_high": {k: num(v) for k, v in d[d.layer == "contingent"].groupby("guarantor").bn_high.sum().items()},
+            "rows": {x.debt_id: {"final_borrower": x.final_borrower, "guarantor": x.guarantor, "bn_high": num(x.bn_high),
+                                 "bound": x.bound, "source_type": x.source_type} for x in d[d.layer == "contingent"].itertuples()},
+        },
+        "lease_commitments_not_commenced": {x.final_borrower: {"bn": num(x.bn_mid), "as_of": x.as_of, "source_type": x.source_type}
+                                            for x in d[d.layer == "lease_commitment"].itertuples()},
+        "undrawn": {x.debt_id: {"final_borrower": x.final_borrower, "lender": x.lender_id, "bn_high": num(x.bn_high)}
+                    for x in d[d.layer == "undrawn"].itertuples()},
+        "debt_vs_equity": {i: {k: num(v) for k, v in x.items()} for i, x in eqc.iterrows()},
+        "bis_crosscheck": {"hyperscaler_bonds_2026_jan_sep_in_layer": num(hb.bn_mid.sum()),
+                           "by_issuer": {k: num(v) for k, v in hb.groupby("final_borrower").bn_mid.sum().items()},
+                           "bis_bulletin_140_value": 222.0,
+                           "note": "BIS: gross bond issuance of the five largest hyperscalers by Sept. 2026 (external_anchors.csv)"},
+    }
+    (RES / "debt.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: None))
+    print(json.dumps({k: out[k] for k in ("inventory", "totals", "shares_mid", "gpu_secured", "bis_crosscheck")}, indent=1,
+                     ensure_ascii=False, default=lambda o: None))
+    print(r[["debt_low", "debt_mid", "debt_high", "off_balance_mid", "value_bn_usd", "debt_mid_over_value",
+             "labs_promises_mid", "debt_mid_over_labs_promises_mid"]].round(3).to_string())
+
+
+if __name__ == "__main__":
+    main()
