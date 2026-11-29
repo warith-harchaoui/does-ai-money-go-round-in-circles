@@ -22,11 +22,11 @@ openai,OpenAI,AI models,usa,modèles IA,USA,models,frontier models,modèles,valu
 anthropic,Anthropic,AI models,usa,modèles IA,USA,models,frontier models,modèles,market cap,1170.0,2026-11-23,https://stockanalysis.com/stocks/ant/market-cap/
 musk,Musk group,"SpaceX, xAI, X, Tesla",usa,"SpaceX, xAI, X, Tesla",USA,models,xAI (with SpaceX and X; Tesla),modèles,market cap,3330.0,2026-11-23,https://stockanalysis.com/stocks/spcx/market-cap/
 scale,Scale AI,training data,usa,données d'entraînement,USA,uses,training data,usages,valuation,29.0,2025-06-12,https://scale.com/blog/
-thinkingmachines,Thinking Machines,AI models,usa,modèles IA,USA,models,models,modèles,valuation,12.0,2025-07,https://thinkingmachines.ai/
+thinkingmachines,Thinking Machines,AI models,usa,modèles IA,USA,models,models,modèles,valuation,12.0,2025-07-15,https://techcrunch.com/2025/07/15/mira-muratis-thinking-machines-lab-is-worth-12b-in-seed-round/
 meta,Meta,social media,usa,réseaux sociaux,USA,uses,social media; also open-weight models,usages,market cap,1430.0,2026-11-20,https://stockanalysis.com/stocks/meta/market-cap/
 apple,Apple,devices,usa,appareils,USA,uses,devices,usages,market cap,4980.0,2026-11-20,https://stockanalysis.com/stocks/aapl/market-cap/
 salesforce,Salesforce,software,usa,logiciels,USA,uses,software,usages,market cap,148.7,2026-11-20,https://stockanalysis.com/stocks/crm/market-cap/
-databricks,Databricks,data platform,usa,plateforme de données,USA,uses,data platform,usages,valuation,190.0,2026-08,https://www.databricks.com/
+databricks,Databricks,data platform,usa,plateforme de données,USA,uses,data platform,usages,valuation,190.0,2026-08-13,https://www.thestar.com.my/tech/tech-news/2026/08/13/databricks-valued-at-190-billion-in-latest-funding-round
 palantir,Palantir,AI software,usa,logiciels d'IA,USA,uses,analytics software,usages,market cap,345.74,2026-11-20,https://stockanalysis.com/stocks/pltr/market-cap/
 tsmc,TSMC,fabrication and packaging,taiwan,gravure et encapsulation,Taiwan,hardware,foundry and packaging,matériel,market cap,1570.0,2026-11-20,https://stockanalysis.com/stocks/tsm/market-cap/
 foxconn,Foxconn,server assembly,taiwan,assemblage de serveurs,Taiwan,hardware,server assembly,matériel,market cap,89.7,2026-11-20,https://stockanalysis.com/quote/tpe/2317/market-cap/
@@ -35,7 +35,7 @@ samsung,Samsung,HBM memory,coree,mémoire HBM,South Korea,hardware,memory (HBM) 
 asml,ASML,"lithography, Netherlands",europe,"lithographie, Pays-Bas",Europe,hardware,lithography machines,matériel,market cap,490.4,2026-11-20,https://stockanalysis.com/stocks/asml/market-cap/
 arm,Arm,"chip designs, UK",europe,"architectures de puces, Royaume-Uni",Europe,hardware,chip designs (licences),matériel,market cap,162.9,2026-11-20,https://stockanalysis.com/stocks/arm/market-cap/
 nscale,Nscale,"cloud, UK",europe,"cloud, Royaume-Uni",Europe,compute,GPU cloud,calcul,valuation,14.6,2026-03-09,https://thenextweb.com/news/nscale-raises-2bn-series-c-at-14-6bn-valuation
-fluidstack,Fluidstack,GPU cloud,europe,cloud GPU,Europe,compute,GPU cloud,calcul,valuation,7.5,2026-07-21,https://www.fluidstack.io/
+fluidstack,Fluidstack,GPU cloud,europe,cloud GPU,Europe,compute,GPU cloud,calcul,valuation,18.0,2026-09-03,https://dealroom.co/news/157101-fluidstack-raises-1-5b-led-by-jane-street-valuation-quadruples-to-18b-in/
 nebius,Nebius,"cloud, Netherlands",europe,"cloud, Pays-Bas",Europe,compute,GPU cloud,calcul,market cap,23.8,2026-11-20,https://stockanalysis.com/stocks/nbis/market-cap/
 poolside,Poolside,"coding models, Paris",europe,"modèles de code, Paris",Europe,models,coding models,modèles,valuation,13.0,2026-08-20,https://www.newcomer.co/p/sources-poolside-strikes-6-billion
 mistral,Mistral,"AI models, France",europe,"modèles IA, France",Europe,models,models,modèles,valuation,24.0,2026-09-08,https://www.thestar.com.my/tech/tech-news/2026/09/08/french-ai-company-mistral-hits-24-billion-valuation-in-funding-round
@@ -52,8 +52,8 @@ huawei,Huawei,Ascend chips,chine,puces Ascend,China,hardware,Ascend chips (also 
 cambricon,Cambricon,AI chips,chine,puces d'IA,China,hardware,AI chips,matériel,market cap,86.6,2026-11-20,https://stockanalysis.com/quote/sha/688256/market-cap/
 smic,SMIC,foundry,chine,fonderie,China,hardware,foundry,matériel,market cap,85.6,2026-11-20,https://stockanalysis.com/quote/hkg/0981/market-cap/
 lenovo,Lenovo,PCs and AI servers,chine,ordinateurs et serveurs d'IA,China,hardware,PCs and AI servers,matériel,market cap,26.8,2026-11-20,https://stockanalysis.com/quote/hkg/0992/market-cap/
-deepseek,DeepSeek,"AI models, High-Flyer fund",chine,"modèles IA, fonds High-Flyer",China,models,models,modèles,valuation,52.0,2026-07-17,https://www.caixinglobal.com/2026-07-17/deepseek-reaches-52-billion-valuation-in-round-backed-by-tencent-catl-102465358.html
-moonshot,Moonshot,Kimi models,chine,modèles Kimi,China,models,models,modèles,valuation,20.0,2026-05-07,https://techcrunch.com/2026/05/07/chinas-moonshot-ai-raises-2b-at-20b-valuation-as-demand-for-open-source-ai-skyrockets
+deepseek,DeepSeek,"AI models, High-Flyer fund",chine,"modèles IA, fonds High-Flyer",China,models,models,modèles,valuation,92.0,2026-10-30,https://www.yicaiglobal.com/news/chinas-deepseek-adds-multiple-industrial-financial-investors-in-new-fundraiser
+moonshot,Moonshot,Kimi models,chine,modèles Kimi,China,models,models,modèles,valuation,35.0,2026-07-29,https://technode.com/2026/07/30/moonshot-ai-reportedly-closes-3-5-billion-round-at-35-billion-valuation/
 minimax,MiniMax,AI models,chine,modèles IA,China,models,models,modèles,market cap,4.6,2026-11-20,https://stockanalysis.com/quote/hkg/0100/market-cap/
 zhipu,Zhipu,GLM models,chine,modèles GLM,China,models,models,modèles,market cap,19.8,2026-11-20,https://stockanalysis.com/quote/hkg/2513/market-cap/
 bytedance,ByteDance,"TikTok, Doubao models",chine,"TikTok, modèles Doubao",China,uses,TikTok; also Doubao models,usages,valuation,400.0,2026-11-13,https://investinglive.com/stocks/bytedance-plans-6bn-share-buyback-at-about-400-billion-valuation-up-20-in-a-year/
@@ -65,6 +65,6 @@ baidu,Baidu,"search, Ernie models",chine,"recherche, modèles Ernie",China,uses,
 xiaomi,Xiaomi,"phones, cars, MiMo",chine,"téléphones, voitures, MiMo",China,uses,phones and cars,usages,market cap,90.7,2026-11-20,https://stockanalysis.com/quote/hkg/1810/market-cap/
 g42,G42,Abu Dhabi AI group,golfe,groupe d'IA d'Abou Dhabi,Gulf,compute,data centres and AI group (Abu Dhabi),calcul,none,,,
 humain,Humain,"AI, Saudi sovereign fund",golfe,"IA, fonds souverain saoudien",Gulf,compute,data centres and AI group (Saudi Arabia),calcul,none,,,
-cohere,Cohere,AI models,canada,modèles IA,Canada,models,models,modèles,valuation,7.0,2025-09,https://cohere.com/
+cohere,Cohere,AI models,canada,modèles IA,Canada,models,models,modèles,valuation,25.7,2026-10-29,https://lightreading.com/ai-machine-learning/cohere-wraps-initial-close-of-new-funding-round-to-fuel-sovereign-ai-efforts
 reliance,Reliance (Jio),"telecoms, retail",inde,"télécoms, commerce",India,uses,telecoms and retail,usages,market cap,201.1,2026-11-20,https://stockanalysis.com/quote/nse/RELIANCE/market-cap/
 tata,Tata,"conglomerate, IT services",inde,"conglomérat, services numériques",India,uses,conglomerate (also a foundry project),usages,none,,,

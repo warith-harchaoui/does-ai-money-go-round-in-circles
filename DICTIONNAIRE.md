@@ -17,7 +17,7 @@ de `results/` sont calculées à partir de `data/` par `make all` ; rien n'y est
 | `value_bn_usd` | valeur en milliards de dollars à la date `value_date` (clôture du 20 novembre 2026 pour les cotées) |
 | `value_source_url` | source de la valeur |
 
-## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 505)
+## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 515)
 
 | colonne | sens |
 |---|---|
@@ -51,7 +51,7 @@ trois cas, puisque rien ne documente davantage.
 **Flux annuels.** Un montant annuel compte pour H années. La convention du relevé est H = 1. Tout résultat qui
 dépend de H est donné pour H = 1 et H = 5 (la durée des plus gros engagements pluriannuels).
 
-## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 139)
+## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 141)
 
 | colonne | sens |
 |---|---|
@@ -89,7 +89,7 @@ flux restent à part dans tout compte de l'argent public.
 contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 20261122).
 
 
-## `debt/instruments.csv` (172 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
+## `debt/instruments.csv` (180 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
 
 | colonne | sens |
 |---|---|

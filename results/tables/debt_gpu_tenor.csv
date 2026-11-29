@@ -1,16 +1,16 @@
 debt_id,final_borrower,borrower_vehicle,instrument,lender_id,issue_date,maturity,bn_mid,bn_low,tenor_years,outlives_3y_gpu,outlives_6y_gpu,due_before_2031_share
-D015,coreweave,,gpu_backed_loan,blackstone,2023-08,2028-03,1.139,1.139,5.0,True,False,1.0
-D016,coreweave,,gpu_backed_loan,blackstone,2024-05,2030-08,2.796,2.796,6.0,True,False,1.0
-D017,coreweave,,gpu_backed_loan,undisclosed_lenders,2025-09,2031-03,2.494,2.494,6.0,True,False,0.0
-D018,coreweave,,gpu_backed_loan,morgan_stanley,2025-07,2030-08,2.323,2.323,5.0,True,False,1.0
-D019,coreweave,,gpu_backed_loan,mufg,2026-03,2032-03,4.583,4.583,6.0,True,False,0.0
-D021,coreweave,,gpu_backed_loan,morgan_stanley,2026-05,2031-11,2.749,2.749,5.0,True,False,0.0
-D022,coreweave,,gpu_backed_loan,jpmorgan,2026-08,2031-09,1.555,1.555,5.0,True,False,0.0
-D072,musk,ctc_property,sale_leaseback,valor,2025-10,"amortizing lease debt, final maturity not disclosed; 2.181 of the 12.897 is due within twelve months of 2026-09-30 (current portion), 10.716 later; three failed sale-leasebacks signed Oct. 12, 2025 (amended Nov. 10, 2025), Jan. 2026 (amended Feb. 18, 2026) and a third in 2026",12.897,12.897,,False,False,
+D015,coreweave,,gpu_backed_loan,blackstone,2023-07-30,2028-03,1.139,1.139,5.0,True,False,1.0
+D016,coreweave,,gpu_backed_loan,blackstone,2024-05-16,2030-08,2.796,2.796,6.0,True,False,1.0
+D017,coreweave,,gpu_backed_loan,undisclosed_lenders,2025-09-29,2031-03,2.494,2.494,6.0,True,False,0.0
+D018,coreweave,,gpu_backed_loan,morgan_stanley,2025-07-28,2030-08,2.323,2.323,5.0,True,False,1.0
+D019,coreweave,,gpu_backed_loan,mufg,2026-03-30,2032-03,4.583,4.583,6.0,True,False,0.0
+D021,coreweave,,gpu_backed_loan,morgan_stanley,2026-05-15,2031-11,2.749,2.749,5.0,True,False,0.0
+D022,coreweave,,gpu_backed_loan,jpmorgan,2026-08-07,2031-09,1.555,1.555,5.0,True,False,0.0
+D072,musk,ctc_property,sale_leaseback,valor,2025-10-12,"amortizing lease debt, final maturity not disclosed; 2.181 of the 12.897 is due within twelve months of 2026-09-30 (current portion), 10.716 later; three failed sale-leasebacks signed Oct. 12, 2025 (amended Nov. 10, 2025), Jan. 2026 (amended Feb. 18, 2026) and a third in 2026",12.897,12.897,,False,False,
 D076,crusoe,,credit_facility,upper90,2025-03-27,,0.225,0.0,,False,False,
-D077,nscale,,gpu_backed_loan,pimco,2026-02,,1.4,0.0,,False,False,
-D079,nscale,,gpu_backed_loan,bank_syndicate_undisclosed,2026-08-31,,3.05,0.0,,False,False,
-D080,fluidstack,,gpu_backed_loan,macquarie,2024,,10.0,0.0,,False,False,
-D123,nebius,,gpu_backed_loan,mufg,2026-07,2030-10-31,0.775,0.775,4.0,True,False,1.0
-D131,google,crux_ai,gpu_backed_loan,goldman_sachs,2026-09,,22.0,22.0,,False,False,
-D169,crusoe,,gpu_backed_loan,goldman_sachs,2026-02,,0.3,0.3,,False,False,
+D077,nscale,,gpu_backed_loan,pimco,2026-02-11,,1.4,0.0,,False,False,
+D079,nscale,,gpu_backed_loan,bank_syndicate_undisclosed,2026-08-27,,3.05,0.0,,False,False,
+D080,fluidstack,,gpu_backed_loan,macquarie,2025-04-01,,10.0,0.0,,False,False,
+D123,nebius,,gpu_backed_loan,mufg,2026-07-10,2030-10-31,0.775,0.775,4.0,True,False,1.0
+D131,google,crux_ai,gpu_backed_loan,goldman_sachs,2026-09-16,,22.0,22.0,,False,False,
+D169,crusoe,,gpu_backed_loan,goldman_sachs,2026-02-19,,0.3,0.3,,False,False,

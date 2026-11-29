@@ -6,7 +6,7 @@
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
-<p align="center"><em>The AI money loop is open: purchases (blue, $3,031 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount. Flow by flow on the <a href="https://deraison.ai/en/blog/does-ai-money-go-round-in-circles/who-pays-whom">interactive map</a>.</em></p>
+<p align="center"><em>The AI money loop is open: purchases (blue, $2,988 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount. Flow by flow on the <a href="https://deraison.ai/en/blog/does-ai-money-go-round-in-circles/who-pays-whom">interactive map</a>.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
 data, the code and the figures behind the study that measures it, flow by flow, among 69 companies that make or buy
@@ -34,9 +34,9 @@ and its method. This repository is what both of them stand on:
 
 ## What the data says, in one paragraph
 
-The dataset holds 505 money flows between companies, 440 of them current on 22 November 2026, and 139 flows between
+The dataset holds 515 money flows between companies, 438 of them current on 22 November 2026, and 141 flows between
 governments and these companies. Each flow has its source, its date (to the day when a source gives it), its status and its amount, or the mention "not
-disclosed". The sellers' stakes in their customers cover 6.4% of the $3,031 billion of current purchases: the loop
+disclosed". The sellers' stakes in their customers cover 6.7% of the $2,988 billion of current purchases: the loop
 exists, but it is small. Most of the money rests on promises made by two AI labs, OpenAI and Anthropic, and the
 compute renters in the middle borrow to build. The report gives every number with its proof status: reported,
 estimated or measured.
@@ -47,13 +47,13 @@ GitHub shows every CSV file below as a searchable table: click one to browse it.
 
 | table | rows | what it holds |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | 505 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
-| [`data/flows_states.csv`](data/flows_states.csv) | 139 | every flow between a government (or a public fund) and a company |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 515 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_states.csv`](data/flows_states.csv) | 141 | every flow between a government (or a public fund) and a company |
 | [`data/nodes.csv`](data/nodes.csv) | 69 | the companies: region, layer (hardware, compute, models, uses), market value with its source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 133 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 172 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 180 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | bond tranches copied from the pricing term sheets and issue notices |
-| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 37 | the lenders and their type |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 38 | the lenders and their type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | maturity schedules from the filings |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | equity raised on public markets |
 

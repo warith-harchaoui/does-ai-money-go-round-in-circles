@@ -1,27 +1,28 @@
 lender_id,lender_label,lender_type,bn_mid,n,share_mid
-bond_market,Bond market (holders not published),bond_market,515.5922121306149,71,0.5686380617317844
-bank_of_america,"Bank of America (with Citi, Morgan Stanley; Blackstone second lien)",bank,63.0,1,0.0694816505103205
-jpmorgan,JPMorgan Chase,bank,50.855,7,0.056087132328608715
-bank_syndicate_undisclosed,Bank syndicate (not published),bank,42.9,5,0.04731369534750396
-pimco,Pimco,bond_market,41.3,2,0.045549082001210106
-goldman_sachs,Goldman Sachs,bank,40.3,3,0.04444619865977645
-apollo,Apollo Global Management,private_credit,34.5,1,0.03804947527946123
-citi,Citibank,bank,21.0,2,0.023160550170106833
-undisclosed_lenders,Lenders not published,undisclosed,20.764,4,0.02290026970152849
-morgan_stanley,Morgan Stanley,bank,19.272,3,0.02125476775610947
-valor,Valor Equity Partners,private_credit,12.897,1,0.014223886454469897
-macquarie,Macquarie,private_credit,10.0,1,0.011028833414336588
-oem_undisclosed,Equipment makers (not named),supplier,7.661,2,0.008449189278723259
-mufg,MUFG,bank,5.3580000000000005,2,0.005909248943401544
-jpmorgan,JPMorgan Chase,bond_market,4.6,1,0.00507326337059483
-blackstone,Blackstone,private_credit,3.9349999999999996,2,0.004339845948541447
-natixis,"Natixis, MUFG, Société Générale",bank,3.0,1,0.0033086500243009764
-dell,Dell Financial Services,supplier,2.54,1,0.0028013236872414934
-kdb,Korea Development Bank (Advanced Strategic Industry Fund) and five commercial banks,bank,1.75,1,0.001930045847508903
-pimco,Pimco,private_credit,1.4,1,0.0015440366780071222
-eagle_point,Eagle Point Credit Management,private_credit,1.3,1,0.0014337483438637566
-bank_syndicate_fr,French-led bank syndicate,bank,0.83,1,0.0009153931733899368
-bank_syndicate_nordic,"Nordic bank syndicate (ABN AMRO, DNB, Nordea)",bank,0.79,1,0.0008712778397325905
-brookfield,Brookfield Asset Management,private_credit,0.75,1,0.0008271625060752441
-upper90,Upper90,private_credit,0.225,1,0.00024814875182257323
-magnetar,Magnetar,private_credit,0.195,1,0.00021506225157956346
+bond_market,Bond market (holders not published),bond_market,549.8422121306149,74,0.565935020316182
+bank_syndicate_undisclosed,Bank syndicate (not published),bank,72.5,6,0.07462193347057257
+bank_of_america,"Bank of America (with Citi, Morgan Stanley; Blackstone second lien)",bank,63.0,1,0.06484388701580789
+jpmorgan,JPMorgan Chase,bank,50.855,7,0.05234342657442714
+pimco,Pimco,bond_market,41.3,2,0.04250877037702961
+goldman_sachs,Goldman Sachs,bank,40.3,3,0.041479502329159645
+apollo,Apollo Global Management,private_credit,34.5,1,0.035509747651513844
+citi,Citibank,bank,21.0,2,0.021614629005269295
+undisclosed_lenders,Lenders not published,undisclosed,20.764,4,0.021371721745971982
+morgan_stanley,Morgan Stanley,bank,19.272,3,0.01983605381854999
+valor,Valor Equity Partners,private_credit,12.897,1,0.013274470013378958
+macquarie,Macquarie,private_credit,10.0,1,0.010292680478699665
+oem_undisclosed,Equipment makers (not named),supplier,7.661,2,0.007885222514731812
+mufg,MUFG,bank,5.3580000000000005,2,0.005514818200487281
+jpmorgan,JPMorgan Chase,bond_market,4.6,1,0.004734633020201846
+blackstone,Blackstone,private_credit,3.9349999999999996,2,0.004050169768368318
+natixis,"Natixis, MUFG, Société Générale",bank,3.0,1,0.0030878041436098996
+dell,Dell Financial Services,supplier,2.54,1,0.0026143408415897147
+kdb,Korea Development Bank (Advanced Strategic Industry Fund) and five commercial banks,bank,1.75,1,0.0018012190837724412
+pimco,Pimco,private_credit,1.4,1,0.001440975267017953
+eagle_point,Eagle Point Credit Management,private_credit,1.3,1,0.0013380484622309565
+openai,OpenAI,supplier,1.0,1,0.0010292680478699665
+bank_syndicate_fr,French-led bank syndicate,bank,0.83,1,0.0008542924797320721
+bank_syndicate_nordic,"Nordic bank syndicate (ABN AMRO, DNB, Nordea)",bank,0.79,1,0.0008131217578172735
+brookfield,Brookfield Asset Management,private_credit,0.75,1,0.0007719510359024749
+upper90,Upper90,private_credit,0.225,1,0.00023158531077074245
+magnetar,Magnetar,private_credit,0.195,1,0.00020070726933464346

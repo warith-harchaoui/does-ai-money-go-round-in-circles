@@ -17,7 +17,7 @@ Every table of `data/` and `results/`, column by column. Amounts are in billions
 | `value_bn_usd` | value in billions of US dollars, at `value_date` (closing prices of 2026-11-20 for listed firms) |
 | `value_source_url` | source of the value |
 
-## `flows_companies.csv` (one row per documented flow between two companies, 505)
+## `flows_companies.csv` (one row per documented flow between two companies, 515)
 
 | column | meaning |
 |---|---|
@@ -50,7 +50,7 @@ value. A floor stays at its floor in all three: nothing documents more.
 **Yearly flows.** A yearly amount counts for H years. The dataset's convention is H = 1. Every result that depends
 on H is given for H = 1 and H = 5 (the five-year span of the largest multi-year commitments).
 
-## `flows_states.csv` (one row per flow involving a state or a public vehicle, 139)
+## `flows_states.csv` (one row per flow involving a state or a public vehicle, 141)
 
 | column | meaning |
 |---|---|
@@ -87,7 +87,7 @@ sellers' own geographic revenue disclosures (China, ten sellers). It is kept apa
 the 2,000 draws of each uncertainty scenario (seed 20261122).
 
 
-## `debt/instruments.csv` (172 rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (180 rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|
