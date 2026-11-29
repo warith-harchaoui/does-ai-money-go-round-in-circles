@@ -21,3 +21,20 @@ D109,lease_commitment,musk,,apollo,lease,≈ 40,40.0,40.0,40.0,2026-10-24,primar
 D125,undrawn,amazon,,oem_undisclosed,vendor_financing,up to ≈ 80,0.0,80.0,80.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
 D126,undrawn,anthropic,,amazon,vendor_convertible_note_facility,up to 15,0.0,15.0,15.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
 D129,contingent,amazon,amazon,stingray_compute,lease_guarantee,≈ 2.0,2.0,2.0,2.0,2026-06-08,primary,https://www.sec.gov/Archives/edgar/data/1819989/000095010326008635/dp248110_ex9901.htm
+D133,lease_commitment,microsoft,,dc_lessors,lease,364.6,364.6,364.6,364.6,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm
+D134,lease_commitment,google,,dc_lessors,lease,130.5,130.5,130.5,130.5,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+D135,lease_commitment,coreweave,,dc_lessors,lease,47.4 + up to 16.9,47.4,64.3,64.3,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+D136,lease_commitment,nvidia,,dc_lessors,lease,74,74.0,74.0,74.0,2026-10-25,primary,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm
+D137,lease_commitment,amd,,dc_lessors,lease,13.3,13.3,13.3,13.3,2026-09-26,primary,https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
+D138,contingent,undisclosed,google,dc_lessors,lease_backstop,≈ 34.8,34.8,34.8,34.8,2026-09-30,press,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+D139,contingent,undisclosed,google,undisclosed_lenders,financial_guarantee,up to 16.2,0.0,16.2,16.2,2026-09-30,press,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+D140,contingent,undisclosed,google,undisclosed_lenders,repurchase_guarantee,up to 6.6,0.0,6.6,6.6,2026-09-30,press,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+D141,contingent,undisclosed,google,undisclosed_lenders,backstop_commitment,up to 27.7,0.0,27.7,27.7,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+D142,contingent,undisclosed,nvidia,dc_lessors,lease_guarantee,up to 3.5,0.0,3.5,3.5,2026-10-25,primary,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm
+D143,contingent,undisclosed,nvidia,undisclosed_lenders,credit_support_guarantee,up to 9.5,0.0,9.5,9.5,2026-10-25,primary,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm
+D144,contingent,undisclosed,nvidia,undisclosed_lenders,capacity_buyback_commitment,up to 32,0.0,32.0,32.0,2026-10-25,primary,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm
+D145,contingent,undisclosed,amd,dc_lessors,lease_guarantee,up to 7.7,0.0,7.7,7.7,2026-09-26,primary,https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
+D146,contingent,undisclosed,amd,undisclosed_lenders,loan_guarantee,up to 0.75,0.0,0.75,0.75,2026-09-26,primary,https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
+D147,contingent,undisclosed,amd,undisclosed_lenders,capacity_buyback_commitment,up to 6.2,0.0,6.2,6.2,2026-09-26,primary,https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
+D148,contingent,anthropic,broadcom,bank_of_america,residual_value_guarantee,up to ≈ 43,0.0,43.0,43.0,2026-10-26,primary,https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm
+D172,undrawn,tsmc,tsmc (parent guarantee),us_doc,government_loan,up to 5,0.0,5.0,5.0,2024-11,20-F,https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm

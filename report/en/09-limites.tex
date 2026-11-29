@@ -24,8 +24,11 @@ It puts at \$\NLeases{} billion the data center lease commitments of the largest
 \$\NLeasesNot{} billion of them for leases not yet started \parencite{bis2026credit}\rap. Our only test of this
 channel, Nvidia's guarantee on OpenAI's rent, lifts the round-trip share to \NRtGuar\mes. The debt database
 (section~\ref{sec:dette-donnees}) records part of this channel: guarantees, vendor credit, the debt of project
-companies. It keeps them out of the loop calculation. Its record is incomplete: Google also guarantees rent at
-Hut 8, with no amount published.
+companies. It keeps them out of the loop calculation. Its record is incomplete. Google reports \$\NDtGoogleBackstops{}
+billion of signed backstops on third-party data center leases, of which the database names only a part. It
+promises \$\NDtGoogleFuture{} billion more. Nvidia commits to buy back up to \$\NDtNvBackstop{} billion of unused
+capacity from renters it does not name, AMD up to \$\NDtAmdBackstop{} billion\rap. These commitments enter the
+database, with no amount per beneficiary.
 
 \paragraph{The blind spots of the debt}
 The debt database has its own limits.
@@ -35,18 +38,19 @@ The debt database has its own limits.
   \item The amount drawn is not published for the credit lines of Nscale, of Crusoe or of Macquarie for
   Fluidstack. Their low value is zero.
   \item The maturity of \$\NDtUnknownMat{} billion of the middle reading is unknown: Valor's equipment debt in
-  Musk's group, the loans for the campuses of Vantage, Project Jupiter and Abilene, the Crux AI loan. The share due
+  Musk's group, the loans for the campuses of Vantage, Project Jupiter and Abilene, the Crux AI loan, the vehicles that pay
+  for Anthropic's chips. The share due
   before 2031 is computed without them.
   \item The September 2025 convention sorts a general bond by its date. It does not know what the bond really pays
   for.
   \item The holders of the cloud giants' bonds are not published. The groups of banks that lend together, the
   banking syndicates, are often known only by their lead banks.
-  \item The leases not yet started at Alphabet, Microsoft and CoreWeave were not read. Securities backed by data
-  centers are not itemized line by line, although the BIS counts \$\NOffLow{} billion to \$\NOffHigh{} billion of
-  them placed in 2026\rap.
-  \item Lambda, a compute renter missing from the \NCompanies{} companies of the dataset, is left out. SoftBank's
-  loan secured on its OpenAI shares may overlap with another of its loans. Both are counted, the first with low
-  confidence.
+  \item The leases not yet started are now read in the filings: \$\NDtMsftLeases{} billion at Microsoft,
+  \$\NDtGoogleLeases{} billion at Alphabet, \$\NDtCwLeases{} billion at CoreWeave, \$\NDtNvLeases{} billion at
+  Nvidia\rap. Securities backed by data centers are itemized only when the press or the issuer names the tenant,
+  although the BIS counts \$\NOffLow{} billion to \$\NOffHigh{} billion of them placed in 2026\rap.
+  \item Lambda, a compute renter missing from the \NCompanies{} companies of the dataset, appears only through the
+  debt it raises for GPUs leased to Microsoft, filed under Microsoft.
   \item Debt against promises makes sense for a renter that receives promises. For a company that receives almost
   none, such as Meta, the ratio swells without saying anything about risk: we do not quote it.
 \end{itemize}
@@ -55,7 +59,9 @@ The debt database has its own limits.
 Sovereign wealth funds join funding rounds of which only the total is published. The dataset knows that they
 are present at the labs, rarely for how much. The conclusion about the middle of the chain rests on an absence: no
 public flow with an amount going to a renter. Absence of evidence is not evidence of absence. A loan from a public
-bank to a renter, if it went unannounced, would escape the dataset.
+bank to a renter, if it went unannounced, would escape the dataset. Such loans exist: Saudi Arabia's public fund
+Infra lends to Humain for its GPUs and grid connection; Norway's export credit agency takes part in Nscale's Narvik
+loan; Japan's JBIC is expected to lend about half of SB Energy's gas plants in Ohio\rap.
 
 \paragraph{A photograph taken on one day}
 Exposure divides promises spread over several years by a stock market value on a single day, 20 November 2026

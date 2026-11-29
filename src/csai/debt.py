@@ -539,7 +539,8 @@ def main() -> None:
         "contingent": {
             "by_guarantor_high": {k: num(v) for k, v in d[d.layer == "contingent"].groupby("guarantor").bn_high.sum().items()},
             "rows": {x.debt_id: {"final_borrower": x.final_borrower, "guarantor": x.guarantor, "bn_high": num(x.bn_high),
-                                 "bound": x.bound, "source_type": x.source_type} for x in d[d.layer == "contingent"].itertuples()},
+                                 "bound": x.bound, "source_type": x.source_type, "instrument": x.instrument,
+                                 "status": x.status} for x in d[d.layer == "contingent"].itertuples()},
         },
         "lease_commitments_not_commenced": {x.final_borrower: {"bn": num(x.bn_mid), "as_of": x.as_of, "source_type": x.source_type}
                                             for x in d[d.layer == "lease_commitment"].itertuples()},

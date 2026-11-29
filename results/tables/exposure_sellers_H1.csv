@@ -1,6 +1,6 @@
 target,inflow_all_mid,inflow_all_low,inflow_labs_mid,inflow_labs_low,n_flows,n_undisclosed,label,layer,region,value_bn_usd,value_measure,labs_over_value_mid,labs_over_value_low,all_over_value_mid,labs_share_of_inflow
 fluidstack,50.64,0.44,50.0,0.0,5,2,Fluidstack,compute,europe,7.5,valuation,6.666666666666667,0.0,6.752,0.9873617693522907
-nscale,63.6,14.0,44.6,0.0,2,0,Nscale,compute,europe,14.6,valuation,3.0547945205479454,0.0,4.356164383561644,0.7012578616352201
+nscale,85.2,40.6,44.6,0.0,2,0,Nscale,compute,europe,14.6,valuation,3.0547945205479454,0.0,5.835616438356165,0.5234741784037559
 coreweave,70.6,66.1,24.9,20.4,8,2,CoreWeave,compute,usa,22.0,market cap,1.1318181818181818,0.9272727272727272,3.209090909090909,0.3526912181303116
 oracle,309.25,309.25,300.0,300.0,8,2,Oracle,compute,usa,315.5,market cap,0.9508716323296355,0.9508716323296355,0.9801901743264659,0.9700889248181084
 cerebras,10.27,10.12,10.0,10.0,6,2,Cerebras,hardware,usa,20.1,market cap,0.49751243781094523,0.49751243781094523,0.5109452736318407,0.9737098344693281
@@ -48,7 +48,7 @@ samsung,33.675,33.65,0.0,0.0,8,3,Samsung,hardware,coree,868.2,market cap,0.0,0.0
 sap,,,0.0,0.0,1,1,SAP,uses,europe,232.8,market cap,0.0,0.0,,
 scale,0.45,0.45,0.0,0.0,3,2,Scale AI,uses,usa,29.0,valuation,0.0,0.0,0.015517241379310345,0.0
 skhynix,38.0,38.0,0.0,0.0,5,3,SK hynix,hardware,coree,590.9,market cap,0.0,0.0,0.06430868167202572,0.0
-smic,0.55,0.55,0.0,0.0,4,2,SMIC,hardware,chine,85.6,market cap,0.0,0.0,0.006425233644859814,0.0
+smic,0.44999999999999996,0.44999999999999996,0.0,0.0,4,2,SMIC,hardware,chine,85.6,market cap,0.0,0.0,0.005257009345794392,0.0
 supermicro,2.0,2.0,0.0,0.0,2,0,Supermicro,hardware,usa,14.27,market cap,0.0,0.0,0.1401541695865452,0.0
 tsmc,70.8,67.5,0.0,0.0,12,4,TSMC,hardware,taiwan,1570.0,market cap,0.0,0.0,0.045095541401273885,0.0
 zhipu,0.002,0.002,0.0,0.0,1,0,Zhipu,models,chine,19.8,market cap,0.0,0.0,0.00010101010101010101,0.0

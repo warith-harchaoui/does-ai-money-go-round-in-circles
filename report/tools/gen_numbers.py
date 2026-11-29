@@ -453,6 +453,23 @@ def debt_numbers(lang: str) -> dict[str, str]:
     lt = sh["by_lender_type"]
     cwg = ins[(ins.final_borrower == "coreweave") & ins.counted & (ins.collateral == "gpu")].bn_mid.sum()
     d = sh["direct_only"]
+
+    def guar(who: str, keep) -> float:
+        """Sum the ceilings of the guarantees one company gives.
+
+        Parameters
+        ----------
+        who : str
+            Company id of the guarantor, as in the ``guarantor`` column.
+        keep : callable
+            Predicate on a ``contingent.rows`` entry of ``debt.json``; only the rows it accepts are summed.
+
+        Returns
+        -------
+        float
+            Sum of ``bn_high`` over the selected contingent rows, billions of US dollars.
+        """
+        return sum(r["bn_high"] for r in D["contingent"]["rows"].values() if r["guarantor"] == who and keep(r))
     n = {
         # inventory of the layer
         "DtRows": str(inv["rows"]), "DtRowsDebt": str(inv["rows_counted_as_debt"]), "DtRowsPress": str(inv["rows_press"]),
@@ -511,7 +528,21 @@ def debt_numbers(lang: str) -> dict[str, str]:
         "DtUnknownMat": f(mat["unknown_maturity_mid"], lang),
         # guarantees and leases, kept apart
         "DtMetaRvg": f(D["contingent"]["by_guarantor_high"]["meta"], lang, 1),
-        "DtGoogleGuar": f(D["contingent"]["by_guarantor_high"]["google"], lang, 1),
+        "DtGoogleGuar": f(guar("google", lambda r: r["final_borrower"] == "fluidstack"), lang, 1),
+        "DtGoogleBackstops": f(guar("google", lambda r: r["instrument"] == "lease_backstop" and r["status"] == "active"), lang),
+        "DtGoogleFuture": f(guar("google", lambda r: r["status"] != "active"), lang, 1),
+        "DtGoogleEnergyTpu": f(guar("google", lambda r: r["instrument"] in ("financial_guarantee", "repurchase_guarantee")), lang, 1),
+        "DtNvGuarOther": f(guar("nvidia", lambda r: r["final_borrower"] != "openai"
+                                and r["instrument"] != "capacity_buyback_commitment"), lang),
+        "DtNvBackstop": f(guar("nvidia", lambda r: r["instrument"] == "capacity_buyback_commitment"), lang),
+        "DtAmdGuar": f(guar("amd", lambda r: r["instrument"] != "capacity_buyback_commitment"), lang, 1),
+        "DtAmdBackstop": f(guar("amd", lambda r: r["instrument"] == "capacity_buyback_commitment"), lang, 1),
+        "DtBroadcomGuar": f(guar("broadcom", lambda r: True), lang),
+        "DtAnVeh": f(b["anthropic"]["debt_mid"], lang, 1),
+        "DtMsftLeases": f(D["lease_commitments_not_commenced"]["microsoft"]["bn"], lang, 1),
+        "DtGoogleLeases": f(D["lease_commitments_not_commenced"]["google"]["bn"], lang, 1),
+        "DtCwLeases": f(D["lease_commitments_not_commenced"]["coreweave"]["bn"], lang, 1),
+        "DtNvLeases": f(D["lease_commitments_not_commenced"]["nvidia"]["bn"], lang),
         "DtMetaLeases": f(D["lease_commitments_not_commenced"]["meta"]["bn"], lang),
         "DtAmznLeases": f(D["lease_commitments_not_commenced"]["amazon"]["bn"], lang),
         "DtAnLeases": f(D["lease_commitments_not_commenced"]["anthropic"]["bn"], lang),

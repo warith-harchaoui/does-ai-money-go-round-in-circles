@@ -17,7 +17,7 @@ Every table of `data/` and `results/`, column by column. Amounts are in billions
 | `value_bn_usd` | value in billions of US dollars, at `value_date` (closing prices of 2026-11-20 for listed firms) |
 | `value_source_url` | source of the value |
 
-## `flows_companies.csv` (one row per documented flow between two companies, 501)
+## `flows_companies.csv` (one row per documented flow between two companies, 505)
 
 | column | meaning |
 |---|---|
@@ -50,7 +50,7 @@ value. A floor stays at its floor in all three: nothing documents more.
 **Yearly flows.** A yearly amount counts for H years. The dataset's convention is H = 1. Every result that depends
 on H is given for H = 1 and H = 5 (the five-year span of the largest multi-year commitments).
 
-## `flows_states.csv` (one row per flow involving a state or a public vehicle, 133)
+## `flows_states.csv` (one row per flow involving a state or a public vehicle, 139)
 
 | column | meaning |
 |---|---|
@@ -69,7 +69,7 @@ on H is given for H = 1 and H = 5 (the five-year span of the largest multi-year 
 `national_purchases` is not public money: it is what a country's firms buy from foreign sellers, summed from the
 sellers' own geographic revenue disclosures (China, ten sellers). It is kept apart in every count of public money.
 
-## `external_anchors.csv` (123 rows, numbers taken from outside the flows)
+## `external_anchors.csv` (133 rows, numbers taken from outside the flows)
 
 | column | meaning |
 |---|---|
@@ -87,14 +87,14 @@ sellers' own geographic revenue disclosures (China, ten sellers). It is kept apa
 the 2,000 draws of each uncertainty scenario (seed 20261122).
 
 
-## `debt/instruments.csv` (132 rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (172 rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|
 | `debt_id` | D001 to D100 |
 | `final_borrower` | the company whose AI capacity the money builds and whose payments repay it: a node id of `data/nodes.csv`, or `softbank` (not one of the 69) |
 | `borrower_vehicle`, `vehicle_label` | the legal borrower when it is a vehicle (joint venture, SPV, developer, miner), else empty |
-| `instrument` | bond, convertible_bond, project_bond, project_loan, construction_loan, term_loan, gpu_backed_loan, revolving_credit, credit_facility, commercial_paper, vendor_financing, vendor_convertible_note(_facility), sale_leaseback, equipment_financing, margin_loan, bridge_loan, customer_deposit_loan, residual_value_guarantee, lease_guarantee, lease_backstop, lease |
+| `instrument` | the kind of instrument, as a code: bonds (`bond`, `convertible_bond`, `exchangeable_bond`, `project_bond`, `abs`), loans (`term_loan`, `project_loan`, `construction_loan`, `bridge_loan`, `mezzanine_loan`, `gpu_backed_loan`, `margin_loan`, `nav_loan`, `concessional_loan`, `government_loan`, `revolving_credit`, `credit_facility`, `commercial_paper`), supplier and customer credit (`vendor_financing`, `vendor_convertible_note(_facility)`, `equipment_financing`, `equipment_lease_financing`, `customer_deposit_loan`, `sale_leaseback`), guarantees (`lease_guarantee`, `lease_backstop`, `backstop_commitment`, `capacity_buyback_commitment`, `credit_support_guarantee`, `loan_guarantee`, `financial_guarantee`, `repurchase_guarantee`, `residual_value_guarantee`) and `lease` |
 | `layer` | `debt` (owed today: the only layer ever summed as debt), `undrawn`, `contingent` (guarantee), `lease_commitment` (rents of leases not yet commenced), `repaid`, `converted`, `talks` |
 | `ai_link` | `direct` (GPU loan, data-center vehicle, neocloud or lab debt, or a bond its issuer tied to AI capacity), `ai_era` (general-purpose debt of a large spender issued since Sept. 2025), `legacy` (older debt of the same balance sheet) |
 | `lender_id`, `lender_type` | the lender (see `lenders.csv`) and its role on this row: bank, private_credit, bond_market, supplier, lessor, vehicle, undisclosed |
@@ -105,7 +105,7 @@ the 2,000 draws of each uncertainty scenario (seed 20261122).
 | `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates as published; first and last maturity years |
 | `tranche_keys` | links to `tranches.csv` (`;`-separated) when the term sheet gives every tranche |
 | `coupon_or_margin` | coupon, spread or effective rate when published |
-| `collateral` | none, gpu, data_center, equipment, leases, shares, cash, all_assets, undisclosed |
+| `collateral` | none, gpu, data_center, equipment, leases, shares, cash, all_assets, undisclosed, or a short description when the security is specific (for instance the chips and the leases they serve) |
 | `guarantor` | who guarantees (Meta's residual value guarantee, Google's backstops, Nvidia's guarantee) |
 | `off_balance` | True when the debt is not on the final borrower's balance sheet |
 | `recourse_to_final_borrower` | full, limited, none, or the form of recourse |

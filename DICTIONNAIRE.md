@@ -17,7 +17,7 @@ de `results/` sont calculées à partir de `data/` par `make all` ; rien n'y est
 | `value_bn_usd` | valeur en milliards de dollars à la date `value_date` (clôture du 20 novembre 2026 pour les cotées) |
 | `value_source_url` | source de la valeur |
 
-## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 501)
+## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 505)
 
 | colonne | sens |
 |---|---|
@@ -51,7 +51,7 @@ trois cas, puisque rien ne documente davantage.
 **Flux annuels.** Un montant annuel compte pour H années. La convention du relevé est H = 1. Tout résultat qui
 dépend de H est donné pour H = 1 et H = 5 (la durée des plus gros engagements pluriannuels).
 
-## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 133)
+## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 139)
 
 | colonne | sens |
 |---|---|
@@ -71,7 +71,7 @@ dépend de H est donné pour H = 1 et H = 5 (la durée des plus gros engagements
 étrangers, additionné à partir de ce que les vendeurs déclarent vendre dans ce pays (la Chine, dix vendeurs). Ces
 flux restent à part dans tout compte de l'argent public.
 
-## `external_anchors.csv` (123 lignes, les nombres pris hors des flux)
+## `external_anchors.csv` (133 lignes, les nombres pris hors des flux)
 
 | colonne | sens |
 |---|---|
@@ -89,14 +89,14 @@ flux restent à part dans tout compte de l'argent public.
 contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 20261122).
 
 
-## `debt/instruments.csv` (132 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
+## `debt/instruments.csv` (172 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
 
 | colonne | sens |
 |---|---|
 | `debt_id` | D001 à D100 |
 | `final_borrower` | l'entreprise dont l'argent construit la capacité d'IA et dont les paiements le remboursent : un identifiant de `data/nodes.csv`, ou `softbank` (hors des 69) |
 | `borrower_vehicle`, `vehicle_label` | l'emprunteur juridique quand c'est un véhicule (coentreprise, SPV, promoteur, mineur), sinon vide |
-| `instrument` | obligation, convertible, obligation de projet, prêt de projet, prêt de construction, prêt à terme, prêt garanti par des GPU, ligne renouvelable, facilité de crédit, papier commercial, financement fournisseur, billets convertibles fournisseur, cession-bail, financement d'équipement, prêt sur titres, prêt relais, dépôt client remboursable, garantie de valeur résiduelle, garantie de loyers, bail (codes anglais dans le fichier) |
+| `instrument` | la nature de l'instrument, en code anglais : obligations (`bond`, `convertible_bond`, `exchangeable_bond`, `project_bond`, `abs`), prêts (`term_loan`, `project_loan`, `construction_loan`, `bridge_loan`, `mezzanine_loan`, `gpu_backed_loan`, `margin_loan`, `nav_loan`, `concessional_loan`, `government_loan`, `revolving_credit`, `credit_facility`, `commercial_paper`), crédit de fournisseur ou de client (`vendor_financing`, `vendor_convertible_note(_facility)`, `equipment_financing`, `equipment_lease_financing`, `customer_deposit_loan`, `sale_leaseback`), garanties (`lease_guarantee`, `lease_backstop`, `backstop_commitment`, `capacity_buyback_commitment`, `credit_support_guarantee`, `loan_guarantee`, `financial_guarantee`, `repurchase_guarantee`, `residual_value_guarantee`) et `lease` (bail) |
 | `layer` | `debt` (dû aujourd'hui : la seule couche jamais additionnée comme dette), `undrawn` (non tiré), `contingent` (garantie), `lease_commitment` (loyers de baux pas encore commencés), `repaid` (remboursé), `converted` (converti), `talks` (en discussion) |
 | `ai_link` | `direct` (prêt sur GPU, véhicule de centre de données, dette d'un néo-cloud ou d'un laboratoire, ou obligation que l'émetteur lie à sa capacité d'IA), `ai_era` (dette générale d'un grand investisseur émise depuis sept. 2025), `legacy` (dette plus ancienne du même bilan) |
 | `lender_id`, `lender_type` | le prêteur (voir `lenders.csv`) et son rôle sur la ligne : banque, crédit privé, marché obligataire, fournisseur, bailleur, véhicule, non publié |
@@ -107,7 +107,7 @@ contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 
 | `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates publiées ; première et dernière année d'échéance |
 | `tranche_keys` | liens vers `tranches.csv` (séparés par `;`) quand la fiche de prix donne chaque tranche |
 | `coupon_or_margin` | coupon, marge ou taux effectif publiés |
-| `collateral` | aucune, GPU, centre de données, équipement, loyers, actions, compte en espèces, tous actifs, non publiée |
+| `collateral` | aucune, GPU, centre de données, équipement, loyers, actions, compte en espèces, tous actifs, non publiée, ou une courte description quand la garantie est particulière (par exemple les puces et les baux qu'elles servent) |
 | `guarantor` | le garant (garantie de valeur résiduelle de Meta, garanties de Google, garantie de Nvidia) |
 | `off_balance` | vrai quand la dette n'est pas au bilan de l'emprunteur final |
 | `recourse_to_final_borrower` | recours entier, limité, nul, ou sa forme |

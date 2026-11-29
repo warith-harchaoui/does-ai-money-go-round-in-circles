@@ -6,7 +6,7 @@
 
 <p align="center"><a href="figures/boucle-fr.svg"><img src="figures/boucle-fr.png" width="100%" alt="La boucle de l'argent de l'IA est ouverte : les achats (en bleu) écrasent les participations des vendeurs (en orange) entre modèles, calcul et matériel"></a></p>
 
-<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 009 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant. Flux par flux, sur la <a href="https://deraison.ai/blog/argent-ia-tourne-en-rond/qui-paie-qui">carte interactive</a>.</em></p>
+<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 031 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant. Flux par flux, sur la <a href="https://deraison.ai/blog/argent-ia-tourne-en-rond/qui-paie-qui">carte interactive</a>.</em></p>
 
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
 données, le code et les figures de l'étude qui le mesure, flux par flux, entre 69 entreprises qui fabriquent ou
@@ -34,9 +34,9 @@ preuve et sa méthode. Ce dépôt est ce sur quoi les deux reposent :
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte 501 flux d'argent entre entreprises, dont 437 en cours au 22 novembre 2026, et 133 flux entre des
+Le relevé compte 505 flux d'argent entre entreprises, dont 440 en cours au 22 novembre 2026, et 139 flux entre des
 États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne), son statut et son montant, ou la mention « non
-publié ». Les participations des vendeurs chez leurs clients couvrent 6,4 % des 3 009 milliards de dollars d'achats
+publié ». Les participations des vendeurs chez leurs clients couvrent 6,4 % des 3 031 milliards de dollars d'achats
 en cours : la boucle existe, mais elle est petite. L'essentiel repose sur les promesses de deux laboratoires d'IA,
 OpenAI et Anthropic, et les loueurs de calcul du milieu empruntent pour construire. Le rapport donne chaque nombre
 avec son statut de preuve : rapporté, estimé ou mesuré.
@@ -47,13 +47,13 @@ GitHub affiche chaque fichier CSV ci-dessous comme un tableau consultable, avec 
 
 | table | lignes | contenu |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | 501 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
-| [`data/flows_states.csv`](data/flows_states.csv) | 133 | chaque flux entre un État (ou un fonds public) et une entreprise |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 505 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
+| [`data/flows_states.csv`](data/flows_states.csv) | 139 | chaque flux entre un État (ou un fonds public) et une entreprise |
 | [`data/nodes.csv`](data/nodes.csv) | 69 | les entreprises : zone, couche (matériel, calcul, modèles, usages), valeur en Bourse et sa source |
-| [`data/external_anchors.csv`](data/external_anchors.csv) | 123 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 132 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
+| [`data/external_anchors.csv`](data/external_anchors.csv) | 133 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 172 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
-| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 32 | les prêteurs et leur type |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 37 | les prêteurs et leur type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | les échéanciers des comptes déposés |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | les capitaux levés en Bourse |
 
