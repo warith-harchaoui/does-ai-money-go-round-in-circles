@@ -1,11 +1,11 @@
 lender_id,label,lender_type,lender_type_fr,region,dataset_node,note_en,note_fr,bn_mid_counted,n_rows
-bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,549.8422121306149,85
+bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,565.1172121306149,94
 money_market,Commercial paper buyers,bond_market,marché obligataire,world,,short-term commercial paper,papier commercial à court terme,0.0,1
-bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées,72.5,9
+bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées,72.5,10
 bank_syndicate_fr,French-led bank syndicate,bank,banque,europe,,"Bpifrance (public), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB","Bpifrance (publique), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB",0.83,1
-jpmorgan,JPMorgan Chase,bank,banque,usa,,,,55.455,11
+jpmorgan,JPMorgan Chase,bank,banque,usa,,,,55.455,12
 mufg,MUFG,bank,banque,japon,,,,5.3580000000000005,3
-morgan_stanley,Morgan Stanley,bank,banque,usa,,,,19.272,5
+morgan_stanley,Morgan Stanley,bank,banque,usa,,,,20.197999999999997,8
 goldman_sachs,Goldman Sachs,bank,banque,usa,,,,40.3,3
 citi,Citibank,bank,banque,usa,,,,21.0,2
 blackstone,Blackstone,private_credit,crédit privé,usa,,,,3.9349999999999996,2
@@ -15,13 +15,13 @@ apollo,Apollo Global Management,private_credit,crédit privé,usa,,,,34.5,3
 brookfield,Brookfield Asset Management,private_credit,crédit privé,canada,,infrastructure debt platform,plateforme de dette d'infrastructure,0.75,1
 upper90,Upper90,private_credit,crédit privé,usa,,,,0.225,1
 macquarie,Macquarie,private_credit,crédit privé,australie,,asset finance arm of the Macquarie group,branche de financement d'actifs du groupe Macquarie,10.0,1
-pimco,Pimco,private_credit,crédit privé,usa,,"asset manager; anchors 144A project bonds (typed bond_market on those rows, private_placement = True) and lends directly (Nscale)","gérant d'actifs ; ancre des obligations de projet 144A (typées marché obligataire sur ces lignes, private_placement = True) et prête en direct (Nscale)",42.7,3
+pimco,Pimco,private_credit,crédit privé,usa,,"asset manager; anchors 144A project bonds (typed bond_market on those rows, private_placement = True) and lends directly (Nscale)","gérant d'actifs ; ancre des obligations de projet 144A (typées marché obligataire sur ces lignes, private_placement = True) et prête en direct (Nscale)",43.647,4
 oem_undisclosed,Equipment makers (not named),supplier,fournisseur,world,,original equipment manufacturers financing CoreWeave's servers,fabricants d'équipement finançant les serveurs de CoreWeave,7.661,3
 broadcom,Broadcom,supplier,fournisseur,usa,broadcom,lessor and note facility to Anthropic,bailleur et facilité de billets pour Anthropic,0.0,2
 google,Google,supplier,fournisseur,usa,google,convertible note facility to Anthropic; guarantor of Fluidstack's leases,facilité de billets convertibles pour Anthropic ; garant des loyers de Fluidstack,0.0,1
 amazon,Amazon,supplier,fournisseur,usa,amazon,rollover notes from its investment in Anthropic,billets issus de son investissement dans Anthropic,0.0,2
-undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,20.764,12
-dc_lessors,Data-centre lessors,lessor,bailleur,world,,owners of leased data centres (lease commitments not yet commenced),propriétaires des centres de données loués (baux pas encore commencés),0.0,11
+undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,21.127,18
+dc_lessors,Data-centre lessors,lessor,bailleur,world,,owners of leased data centres (lease commitments not yet commenced),propriétaires des centres de données loués (baux pas encore commencés),0.0,12
 beignet_investor,Beignet Investor LLC (Hyperion),vehicle,véhicule,usa,,beneficiary of Meta's residual value guarantee,bénéficiaire de la garantie de valeur résiduelle de Meta,0.0,1
 wulf_compute,WULF Compute (TeraWulf),vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google,0.0,1
 cipher_mining,Cipher Mining,vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google,0.0,1

@@ -236,7 +236,7 @@ def build(lang: str) -> dict[str, str]:
         # exposure
         "ExOracle": f(ex["oracle"]["labs_over_value_mid"], lang, 2), "ExCore": f(ex["coreweave"]["labs_over_value_mid"], lang, 2),
         "ExCoreLow": f(ex["coreweave"]["labs_over_value_low"], lang, 2), "ExFluid": f(ex["fluidstack"]["labs_over_value_mid"], lang, 1),
-        "ExNscale": f(ex["nscale"]["labs_over_value_mid"], lang, 1), "ExCerebras": f(ex["cerebras"]["labs_over_value_mid"], lang, 2),
+        "ExNscale": f(ex["nscale"]["labs_over_value_mid"], lang, 1), "ExLambda": f(ex["lambda"]["labs_over_value_mid"], lang, 1), "ExCerebras": f(ex["cerebras"]["labs_over_value_mid"], lang, 2),
         "ExAmd": f(ex["amd"]["labs_over_value_mid"], lang, 2), "ExNvidia": f(ex["nvidia"]["labs_over_value_mid"], lang, 3),
         "ExMsft": f(ex["microsoft"]["labs_over_value_mid"], lang, 3), "ExAmzn": f(ex["amazon"]["labs_over_value_mid"], lang, 3),
         "ExGoogle": f(ex["google"]["labs_over_value_mid"], lang, 3), "ExBroadcom": f(ex["broadcom"]["labs_over_value_mid"], lang, 3),
@@ -469,7 +469,7 @@ def debt_numbers(lang: str) -> dict[str, str]:
         float
             Sum of ``bn_high`` over the selected contingent rows, billions of US dollars.
         """
-        return sum(r["bn_high"] for r in D["contingent"]["rows"].values() if r["guarantor"] == who and keep(r))
+        return sum(r["bn_high"] or 0.0 for r in D["contingent"]["rows"].values() if r["guarantor"] == who and keep(r))
     n = {
         # inventory of the layer
         "DtRows": str(inv["rows"]), "DtRowsDebt": str(inv["rows_counted_as_debt"]), "DtRowsPress": str(inv["rows_press"]),
@@ -532,7 +532,7 @@ def debt_numbers(lang: str) -> dict[str, str]:
         "DtGoogleBackstops": f(guar("google", lambda r: r["instrument"] == "lease_backstop" and r["status"] == "active"), lang),
         "DtGoogleFuture": f(guar("google", lambda r: r["status"] != "active"), lang, 1),
         "DtGoogleEnergyTpu": f(guar("google", lambda r: r["instrument"] in ("financial_guarantee", "repurchase_guarantee")), lang, 1),
-        "DtNvGuarOther": f(guar("nvidia", lambda r: r["final_borrower"] != "openai"
+        "DtNvGuarOther": f(guar("nvidia", lambda r: r["final_borrower"] != "openai" and r["status"] == "active"
                                 and r["instrument"] != "capacity_buyback_commitment"), lang),
         "DtNvBackstop": f(guar("nvidia", lambda r: r["instrument"] == "capacity_buyback_commitment"), lang),
         "DtAmdGuar": f(guar("amd", lambda r: r["instrument"] != "capacity_buyback_commitment"), lang, 1),

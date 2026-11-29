@@ -8,54 +8,54 @@
   <desc>Médiane et intervalle à 90 % de 2 000 tirages par hypothèse.</desc>
   <rect x="0" y="0" width="640" height="514" fill="#FFFFFF"/>
   <text x="24.00" y="30.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">Part des achats couverte par une participation du vendeur</text>
-  <line x1="58.78" y1="47.00" x2="75.06" y2="47.00" stroke="#437DB5" stroke-width="2.0"/>
-  <circle cx="66.18" cy="47.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="46.94" y1="58.00" x2="62.48" y2="58.00" stroke="#4FBFB9" stroke-width="2.0"/>
-  <rect x="50.20" y="53.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <line x1="52.86" y1="69.00" x2="65.44" y2="69.00" stroke="#BC67AB" stroke-width="2.0"/>
-  <path d="M58.78,63.480000000000004 L64.3,69 L58.78,74.52 L53.260000000000005,69 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <line x1="43.24" y1="80.00" x2="54.34" y2="80.00" stroke="#A8704D" stroke-width="2.0"/>
-  <path d="M48.42,74.48 L53.480000000000004,84.14 L43.36,84.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
+  <line x1="56.56" y1="47.00" x2="72.84" y2="47.00" stroke="#437DB5" stroke-width="2.0"/>
+  <circle cx="64.70" cy="47.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
+  <line x1="46.20" y1="58.00" x2="61.74" y2="58.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <rect x="49.46" y="53.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
+  <line x1="51.38" y1="69.00" x2="63.22" y2="69.00" stroke="#BC67AB" stroke-width="2.0"/>
+  <path d="M56.559999999999995,63.480000000000004 L62.08,69 L56.559999999999995,74.52 L51.03999999999999,69 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
+  <line x1="43.24" y1="80.00" x2="53.60" y2="80.00" stroke="#A8704D" stroke-width="2.0"/>
+  <path d="M47.67999999999999,74.48 L52.739999999999995,84.14 L42.61999999999999,84.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <line x1="24.00" y1="92.00" x2="616.00" y2="92.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="114.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">Indice de recyclage de Finn (argent qui revient à sa source)</text>
-  <line x1="39.54" y1="131.00" x2="50.64" y2="131.00" stroke="#437DB5" stroke-width="2.0"/>
-  <circle cx="44.72" cy="131.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="33.62" y1="142.00" x2="43.24" y2="142.00" stroke="#4FBFB9" stroke-width="2.0"/>
-  <rect x="33.92" y="137.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <line x1="41.02" y1="153.00" x2="51.38" y2="153.00" stroke="#BC67AB" stroke-width="2.0"/>
-  <path d="M46.199999999999996,147.48 L51.72,153 L46.199999999999996,158.52 L40.67999999999999,153 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
+  <line x1="38.80" y1="131.00" x2="49.16" y2="131.00" stroke="#437DB5" stroke-width="2.0"/>
+  <circle cx="43.98" cy="131.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
+  <line x1="32.88" y1="142.00" x2="43.24" y2="142.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <rect x="33.18" y="137.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
+  <line x1="40.28" y1="153.00" x2="49.16" y2="153.00" stroke="#BC67AB" stroke-width="2.0"/>
+  <path d="M44.72,147.48 L50.239999999999995,153 L44.72,158.52 L39.2,153 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
   <line x1="34.36" y1="164.00" x2="44.72" y2="164.00" stroke="#A8704D" stroke-width="2.0"/>
   <path d="M38.8,158.48 L43.86,168.14 L33.739999999999995,168.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <line x1="24.00" y1="176.00" x2="616.00" y2="176.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="198.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">Promesses d'achat d'OpenAI couvertes par les participations reçues</text>
-  <line x1="84.68" y1="215.00" x2="128.34" y2="215.00" stroke="#437DB5" stroke-width="2.0"/>
+  <line x1="84.68" y1="215.00" x2="129.08" y2="215.00" stroke="#437DB5" stroke-width="2.0"/>
   <circle cx="105.40" cy="215.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="79.50" y1="226.00" x2="125.38" y2="226.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <line x1="78.76" y1="226.00" x2="125.38" y2="226.00" stroke="#4FBFB9" stroke-width="2.0"/>
   <rect x="98.30" y="221.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <line x1="81.72" y1="237.00" x2="123.16" y2="237.00" stroke="#BC67AB" stroke-width="2.0"/>
+  <line x1="80.98" y1="237.00" x2="123.90" y2="237.00" stroke="#BC67AB" stroke-width="2.0"/>
   <path d="M101.69999999999999,231.48 L107.21999999999998,237 L101.69999999999999,242.52 L96.17999999999999,237 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <line x1="75.80" y1="248.00" x2="119.46" y2="248.00" stroke="#A8704D" stroke-width="2.0"/>
-  <path d="M98.0,242.48 L103.06,252.14 L92.94,252.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
+  <line x1="77.28" y1="248.00" x2="120.20" y2="248.00" stroke="#A8704D" stroke-width="2.0"/>
+  <path d="M98.74,242.48 L103.8,252.14 L93.67999999999999,252.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <line x1="24.00" y1="260.00" x2="616.00" y2="260.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="282.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">Promesses d'achat d'Anthropic couvertes par les participations reçues</text>
-  <line x1="92.08" y1="299.00" x2="172.74" y2="299.00" stroke="#437DB5" stroke-width="2.0"/>
-  <circle cx="129.82" cy="299.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="92.08" y1="310.00" x2="172.74" y2="310.00" stroke="#4FBFB9" stroke-width="2.0"/>
-  <rect x="127.16" y="305.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <line x1="92.08" y1="321.00" x2="171.26" y2="321.00" stroke="#BC67AB" stroke-width="2.0"/>
-  <path d="M129.82,315.48 L135.34,321 L129.82,326.52 L124.3,321 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <line x1="92.08" y1="332.00" x2="173.48" y2="332.00" stroke="#A8704D" stroke-width="2.0"/>
-  <path d="M130.56,326.48 L135.62,336.14 L125.5,336.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
+  <line x1="86.90" y1="299.00" x2="157.20" y2="299.00" stroke="#437DB5" stroke-width="2.0"/>
+  <circle cx="117.98" cy="299.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
+  <line x1="86.90" y1="310.00" x2="157.94" y2="310.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <rect x="116.06" y="305.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
+  <line x1="85.42" y1="321.00" x2="155.72" y2="321.00" stroke="#BC67AB" stroke-width="2.0"/>
+  <path d="M117.97999999999999,315.48 L123.49999999999999,321 L117.97999999999999,326.52 L112.46,321 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
+  <line x1="86.16" y1="332.00" x2="155.72" y2="332.00" stroke="#A8704D" stroke-width="2.0"/>
+  <path d="M117.97999999999999,326.48 L123.03999999999999,336.14 L112.91999999999999,336.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <line x1="24.00" y1="344.00" x2="616.00" y2="344.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="366.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">Part des deux laboratoires dans les achats (mesure fragile)</text>
-  <line x1="452.46" y1="383.00" x2="542.00" y2="383.00" stroke="#437DB5" stroke-width="2.0"/>
-  <circle cx="496.12" cy="383.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="294.10" y1="394.00" x2="433.96" y2="394.00" stroke="#4FBFB9" stroke-width="2.0"/>
-  <rect x="355.82" y="389.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <line x1="317.04" y1="405.00" x2="411.76" y2="405.00" stroke="#BC67AB" stroke-width="2.0"/>
-  <path d="M362.92,399.48 L368.44,405 L362.92,410.52 L357.40000000000003,405 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <line x1="218.62" y1="416.00" x2="320.74" y2="416.00" stroke="#A8704D" stroke-width="2.0"/>
-  <path d="M262.28,410.48 L267.34,420.14 L257.21999999999997,420.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
+  <line x1="446.54" y1="383.00" x2="533.86" y2="383.00" stroke="#437DB5" stroke-width="2.0"/>
+  <circle cx="490.20" cy="383.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
+  <line x1="305.20" y1="394.00" x2="436.92" y2="394.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <rect x="361.00" y="389.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
+  <line x1="314.08" y1="405.00" x2="405.84" y2="405.00" stroke="#BC67AB" stroke-width="2.0"/>
+  <path d="M356.26,399.48 L361.78,405 L356.26,410.52 L350.74,405 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
+  <line x1="221.58" y1="416.00" x2="317.78" y2="416.00" stroke="#A8704D" stroke-width="2.0"/>
+  <path d="M263.76,410.48 L268.82,420.14 L258.7,420.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <line x1="24.00" y1="426.00" x2="616.00" y2="426.00" stroke="#818690" stroke-width="0.9"/>
   <line x1="24.00" y1="426.00" x2="24.00" y2="430.00" stroke="#818690" stroke-width="0.9"/>
   <text x="24.00" y="444.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">0 %</text>

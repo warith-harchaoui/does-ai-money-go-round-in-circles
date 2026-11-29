@@ -3,7 +3,7 @@
 Every table of `data/` and `results/`, column by column. Amounts are in billions of US dollars. The tables of
 `results/` are computed from `data/` by `make all`; nothing in `results/` is edited by hand.
 
-## `nodes.csv` (69 rows, one per company)
+## `nodes.csv` (80 rows, one per company)
 
 | column | meaning |
 |---|---|
@@ -17,7 +17,7 @@ Every table of `data/` and `results/`, column by column. Amounts are in billions
 | `value_bn_usd` | value in billions of US dollars, at `value_date` (closing prices of 2026-11-20 for listed firms) |
 | `value_source_url` | source of the value |
 
-## `flows_companies.csv` (one row per documented flow between two companies, 515)
+## `flows_companies.csv` (one row per documented flow between two companies, 549)
 
 | column | meaning |
 |---|---|
@@ -50,7 +50,7 @@ value. A floor stays at its floor in all three: nothing documents more.
 **Yearly flows.** A yearly amount counts for H years. The dataset's convention is H = 1. Every result that depends
 on H is given for H = 1 and H = 5 (the five-year span of the largest multi-year commitments).
 
-## `flows_states.csv` (one row per flow involving a state or a public vehicle, 141)
+## `flows_states.csv` (one row per flow involving a state or a public vehicle, 142)
 
 | column | meaning |
 |---|---|
@@ -87,7 +87,7 @@ sellers' own geographic revenue disclosures (China, ten sellers). It is kept apa
 the 2,000 draws of each uncertainty scenario (seed 20261122).
 
 
-## `debt/instruments.csv` (180 rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (202 rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|
@@ -119,7 +119,7 @@ the 2,000 draws of each uncertainty scenario (seed 20261122).
 
 | file | content |
 |---|---|
-| `lenders.csv` | 32 lenders: id, label, default type, region, `dataset_node` when the lender is one of the 69 companies |
+| `lenders.csv` | 38 lenders: id, label, default type, region, `dataset_node` when the lender is one of the 80 companies |
 | `tranches.csv` | 203 bond tranches copied from the term sheets and issue notices: issuer, offering date, currency, maturity year, floating, principal (bn, local currency), coupon |
 | `maturities.csv` | principal repayment schedules of the filings (Oracle, CoreWeave, Meta, SpaceX) |
 | `equity_raises.csv` | equity sold on public markets by the same companies (not in the dataset), for the debt-equity comparison |
