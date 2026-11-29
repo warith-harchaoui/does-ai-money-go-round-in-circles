@@ -4,6 +4,10 @@
 
 [![check](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml)
 
+<p align="center"><a href="figures/boucle-fr.svg"><img src="figures/boucle-fr.png" width="100%" alt="La boucle de l'argent de l'IA est ouverte : les achats (en bleu) écrasent les participations des vendeurs (en orange) entre modèles, calcul et matériel"></a></p>
+
+<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 009 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant. Flux par flux, sur la <a href="https://deraison.ai/blog/argent-ia-tourne-en-rond/qui-paie-qui">carte interactive</a>.</em></p>
+
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
 données, le code et les figures de l'étude qui le mesure, flux par flux, entre 69 entreprises qui fabriquent ou
 achètent l'IA et les États qui les financent.

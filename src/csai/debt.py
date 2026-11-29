@@ -24,8 +24,29 @@ Conventions, stated once (amounts in billions of US dollars, parsed by ``amounts
   before it); amounts that a 10-Q already gives in dollars are kept as given.
 
 No threshold, no verdict: every output is a value with its proof status.
+
+Notes
+-----
+A reported amount converted from another currency gets the proof status ``reported_converted``.
+
+See Also
+--------
+csai.amounts : parses the ``amount_text`` of every instrument.
+csai.measures : writes ``results/tables/exposure_sellers_H1.csv``, read here for the labs' promises.
+
+Author
+------
+Warith HARCHAOUI <warithmetics@deraison.ai>
+
+License
+-------
+BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DATA.md).
 """
 from __future__ import annotations
+
+__author__ = "Warith HARCHAOUI"
+__email__ = "warithmetics@deraison.ai"
+__license__ = "BSD-3-Clause"
 
 import json
 from pathlib import Path
@@ -51,16 +72,50 @@ HYPERSCALERS = ["amazon", "google", "meta", "microsoft", "oracle"]   # the BIS's
 
 
 def num(x, nd=3):
+    """Round a number for JSON output, mapping None and NaN to None.
+
+    Parameters
+    ----------
+    x : float, int, numpy scalar or None
+        The number.
+    nd : int, default 3
+        Number of decimals kept.
+
+    Returns
+    -------
+    float or None
+        ``round(float(x), nd)``, or None when ``x`` is None or NaN.
+    """
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), nd)
 
 
 def share(a, b):
+    """Return ``a / b`` rounded by :func:`num`, or None when ``b`` is zero.
+
+    Parameters
+    ----------
+    a : float
+        The part.
+    b : float
+        The whole.
+
+    Returns
+    -------
+    float or None
+        The share, rounded to three decimals, or None when ``b`` is zero.
+    """
     return num(a / b) if b else None
 
 
 # --------------------------------------------------------------------------- loading
 def fx_rates() -> pd.DataFrame:
-    """ECB reference rates, units of each currency per euro, one column per currency."""
+    """Read the ECB reference rates, units of each currency per euro, one column per currency.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Indexed by date (sorted), one column per currency of the ECB file plus ``EUR`` (always 1.0).
+    """
     r = pd.read_csv(RAW / "ecb_exr_usd_gbp_jpy_cad_per_eur.csv", usecols=["CURRENCY", "TIME_PERIOD", "OBS_VALUE"])
     r = r.pivot(index="TIME_PERIOD", columns="CURRENCY", values="OBS_VALUE")
     r.index = pd.to_datetime(r.index)
@@ -69,6 +124,29 @@ def fx_rates() -> pd.DataFrame:
 
 
 def usd_per_unit(fx: pd.DataFrame, ccy: str, date: str) -> float:
+    """Return the US dollars per unit of a currency at the last ECB rate on or before a date.
+
+    Parameters
+    ----------
+    fx : pandas.DataFrame
+        The rates, as returned by :func:`fx_rates`.
+    ccy : str
+        ISO currency code, for example ``"EUR"`` or ``"JPY"``.
+    date : str
+        ISO date, for example ``"2026-09-30"``.
+
+    Returns
+    -------
+    float
+        1.0 for ``"USD"``; else the USD per euro over the currency per euro of that day.
+
+    Raises
+    ------
+    IndexError
+        When ``fx`` has no rate on or before ``date``.
+    KeyError
+        When ``ccy`` is not a column of ``fx``.
+    """
     if ccy == "USD":
         return 1.0
     row = fx.loc[: pd.Timestamp(date)].iloc[-1]
@@ -76,6 +154,29 @@ def usd_per_unit(fx: pd.DataFrame, ccy: str, date: str) -> float:
 
 
 def load_instruments(fx: pd.DataFrame) -> pd.DataFrame:
+    """Read ``data/debt/instruments.csv`` and add the parsed amounts, in dollars, and the derived columns.
+
+    Parameters
+    ----------
+    fx : pandas.DataFrame
+        The rates, as returned by :func:`fx_rates`.
+
+    Returns
+    -------
+    pandas.DataFrame
+        The instruments with the columns of ``AMOUNT_COLS``, ``usd_per_unit``, ``bn_low``, ``bn_mid``,
+        ``bn_high`` (billions of US dollars at the rate of ``as_of``), ``lender_label``, ``counted`` (an
+        active row of the ``debt`` layer), ``due_before_2031_share`` and ``issue_year``.
+
+    Raises
+    ------
+    AssertionError
+        When a ``lender_id`` is missing from ``data/debt/lenders.csv``.
+    pandas.errors.MergeError
+        When ``lenders.csv`` holds a ``lender_id`` twice.
+    ValueError
+        When an ``amount_text`` does not parse (see :func:`csai.amounts.parse`).
+    """
     d = pd.read_csv(CUR / "instruments.csv")
     d = d.reset_index(drop=True)
     amt = pd.DataFrame([parse(t).as_dict() for t in d.amount_text], index=d.index)[AMOUNT_COLS]
@@ -97,8 +198,28 @@ def load_instruments(fx: pd.DataFrame) -> pd.DataFrame:
 
 
 def maturity_shares(d: pd.DataFrame) -> pd.Series:
-    """Share of each row's principal that matures in 2030 or earlier: from its tranches when the term sheets give
-    them, else from its first and last maturity years; NaN when neither settles it."""
+    """Return the share of each row's principal that matures in 2030 or earlier.
+
+    From its tranches when the term sheets give them, else from its first and last maturity years; NaN when
+    neither settles it.
+
+    Parameters
+    ----------
+    d : pandas.DataFrame
+        Instruments with ``tranche_keys`` (offering keys joined by ``;``), ``maturity_first`` and
+        ``maturity_last``.
+
+    Returns
+    -------
+    pandas.Series
+        One share between 0 and 1 per row, aligned on ``d``.
+
+    Notes
+    -----
+    The tranche share weighs each tranche by its principal in its own currency (``principal_ccy_bn`` of
+    ``data/debt/tranches.csv``). Without tranches, a row is 1.0 when its last maturity is 2030 or earlier,
+    0.0 when its first maturity is after 2030.
+    """
     tr = pd.read_csv(CUR / "tranches.csv")
     out = []
     for keys, first, last in zip(d.tranche_keys.fillna(""), d.maturity_first, d.maturity_last):
@@ -116,7 +237,21 @@ def maturity_shares(d: pd.DataFrame) -> pd.Series:
 
 # --------------------------------------------------------------------------- measures
 def readings(d: pd.DataFrame) -> pd.DataFrame:
-    """Low, mid, high AI-linked debt per final borrower (see the module docstring)."""
+    """Return the low, mid, high AI-linked debt per final borrower (see the module docstring).
+
+    Parameters
+    ----------
+    d : pandas.DataFrame
+        The instruments, as returned by :func:`load_instruments`.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Indexed by ``final_borrower``, billions of US dollars: ``debt_low``, ``debt_mid``, ``debt_high``,
+        ``balance_sheet_mid`` and ``off_balance_mid`` (the mid split by balance sheet), ``legacy_mid``,
+        ``undrawn_high``, ``n_rows_counted``, and the shares of ``debt_mid`` that are reported
+        (``reported_share_mid``) and from a primary source (``primary_source_share_mid``).
+    """
     c = d[d.counted]
     low = c[c.ai_link == "direct"].groupby("final_borrower").bn_low.sum()
     mid = c[c.ai_link.isin(["direct", "ai_era"])].groupby("final_borrower").bn_mid.sum()
@@ -135,12 +270,42 @@ def readings(d: pd.DataFrame) -> pd.DataFrame:
 
 
 def split(m: pd.DataFrame, by: str) -> pd.DataFrame:
+    """Split the mid debt of some rows by one or several columns.
+
+    Parameters
+    ----------
+    m : pandas.DataFrame
+        Instrument rows with ``bn_mid`` and ``debt_id``.
+    by : str or list of str
+        The column or columns to group by.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per group, sorted by ``bn_mid`` (largest first): ``bn_mid``, ``n`` (rows) and ``share_mid``.
+    """
     g = m.groupby(by).agg(bn_mid=("bn_mid", "sum"), n=("debt_id", "size"))
     g["share_mid"] = g.bn_mid / g.bn_mid.sum()
     return g.sort_values("bn_mid", ascending=False, kind="stable")
 
 
 def maturity_tables(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Tabulate what falls due before 2031, from the rows and from the schedules of the filings.
+
+    Parameters
+    ----------
+    d : pandas.DataFrame
+        The instruments, as returned by :func:`load_instruments`.
+
+    Returns
+    -------
+    rows : pandas.DataFrame
+        Per final borrower, over its counted direct and AI-era rows: ``debt_mid``, ``due_before_2031_mid``
+        and ``unknown_maturity_mid`` (the mid debt of rows whose share due before 2031 is unknown).
+    filings : pandas.DataFrame
+        Per borrower of ``data/debt/maturities.csv``: ``as_of``, ``total``, ``due_by_end_2030``,
+        ``due_by_end_fy_ending_2031`` and ``share_by_end_2030``.
+    """
     m = d[d.counted & d.ai_link.isin(["direct", "ai_era"])].copy()
     m["due_before_2031_mid"] = m.bn_mid * m.due_before_2031_share
     rows = m.groupby("final_borrower").agg(debt_mid=("bn_mid", "sum"), due_before_2031_mid=("due_before_2031_mid", "sum"),
@@ -157,7 +322,19 @@ def maturity_tables(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def gpu_tenor(d: pd.DataFrame) -> pd.DataFrame:
-    """GPU-secured debt: years from issue to last maturity, against a GPU life of three to six years."""
+    """List the GPU-secured debt: years from issue to last maturity, against a GPU life of three to six years.
+
+    Parameters
+    ----------
+    d : pandas.DataFrame
+        The instruments, as returned by :func:`load_instruments`.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One counted row with GPU collateral per line, with ``tenor_years`` (NaN when a year is missing) and
+        ``outlives_3y_gpu``, ``outlives_6y_gpu`` (tenor longer than that GPU life).
+    """
     g = d[d.counted & (d.collateral == "gpu")].copy()
     g["tenor_years"] = g.maturity_last - g.issue_year
     for y in GPU_LIFE:
@@ -167,8 +344,29 @@ def gpu_tenor(d: pd.DataFrame) -> pd.DataFrame:
 
 
 def equity_compare(r: pd.DataFrame) -> pd.DataFrame:
-    """Debt against the equity the same companies received: in the dataset (current investments, companies and
-    states, mid, H = 1) and on public markets (data/debt/equity_raises.csv)."""
+    """Compare the debt with the equity the same companies received.
+
+    In the dataset (current investments, companies and states, mid, H = 1) and on public markets
+    (data/debt/equity_raises.csv).
+
+    Parameters
+    ----------
+    r : pandas.DataFrame
+        Readings per final borrower, as returned by :func:`readings`, with ``debt_mid`` and ``debt_low``.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Indexed like ``r``, billions of US dollars, 0 where nothing is recorded: ``debt_mid``, ``debt_low``,
+        ``equity_dataset_companies_mid``, ``equity_dataset_states_mid``, ``equity_markets_mid``, and the debt
+        share of debt plus dataset equity (``debt_share_vs_dataset_equity``) and of debt plus all equity
+        (``debt_share_vs_all_equity``).
+
+    Notes
+    -----
+    State money counts only when it is an investment paid to the company (``direction`` is
+    ``pays_vers_entreprise``).
+    """
     fc = pd.read_csv(CLEAN / "flows_companies.csv")
     fs = pd.read_csv(CLEAN / "flows_states.csv")
     inv = fc[fc.current & (fc.kind == "investment")]
@@ -191,6 +389,13 @@ def equity_compare(r: pd.DataFrame) -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- main
 def main() -> None:
+    """Compute the debt layer and write its tables and ``results/debt.json``.
+
+    Notes
+    -----
+    Writes ``results/debt/*.csv``, ``results/debt.json`` and ``results/tables/debt_*.csv``. Needs ``results/tables/exposure_sellers_H1.csv`` from ``make results``. Also prints the headline sections of
+    ``debt.json`` and the readings of each borrower.
+    """
     OUT.mkdir(parents=True, exist_ok=True)
     TAB.mkdir(parents=True, exist_ok=True)
     fx = fx_rates()

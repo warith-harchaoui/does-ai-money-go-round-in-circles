@@ -4,6 +4,10 @@
 
 [![check](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml)
 
+<p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
+
+<p align="center"><em>The AI money loop is open: purchases (blue, $3,009 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount. Flow by flow on the <a href="https://deraison.ai/en/blog/does-ai-money-go-round-in-circles/who-pays-whom">interactive map</a>.</em></p>
+
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
 data, the code and the figures behind the study that measures it, flow by flow, among 69 companies that make or buy
 AI and the governments that fund them.

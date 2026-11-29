@@ -1,9 +1,32 @@
-"""Consistency checks on the tables of data/: run ``make check`` (or ``python tools/check_data.py``).
+"""Consistency checks on the tables of data/.
+
+Run ``make check`` (or ``python tools/check_data.py``).
 
 Every flow links known actors, has a source, a valid kind and status, and an amount that parses into the numeric
-columns stored beside it. Exits with an error on the first table that fails.
+columns stored beside it.
+
+Notes
+-----
+Every table is checked; the problems found are collected in ``problems``, printed together at the end, and the
+script exits with status 1 when there is at least one.
+
+See Also
+--------
+csai.amounts.parse : the parser whose output the stored numeric columns must match.
+
+Author
+------
+Warith HARCHAOUI <warithmetics@deraison.ai>
+
+License
+-------
+BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DATA.md).
 """
 from __future__ import annotations
+
+__author__ = "Warith HARCHAOUI"
+__email__ = "warithmetics@deraison.ai"
+__license__ = "BSD-3-Clause"
 
 import math
 import sys
@@ -22,11 +45,32 @@ problems: list[str] = []
 
 
 def check(cond: bool, msg: str) -> None:
+    """Record a problem when a condition fails.
+
+    Parameters
+    ----------
+    cond : bool
+        The condition that must hold.
+    msg : str
+        The message appended to ``problems`` when it does not.
+    """
     if not cond:
         problems.append(msg)
 
 
 def same(a: float, b: float) -> bool:
+    """Tell whether a parsed value and a stored value agree.
+
+    Parameters
+    ----------
+    a, b : float or None
+        The two values; None and NaN mean missing.
+
+    Returns
+    -------
+    bool
+        True when both are missing, or when they differ by less than 1e-6 with a missing value read as 0.
+    """
     if (a is None or (isinstance(a, float) and math.isnan(a))) and (b is None or (isinstance(b, float) and math.isnan(b))):
         return True
     a = 0.0 if a is None or (isinstance(a, float) and math.isnan(a)) else float(a)
@@ -35,6 +79,22 @@ def same(a: float, b: float) -> bool:
 
 
 def flows(path: str, actor_cols: tuple[str, ...]) -> None:
+    """Check one table of flows and print how many rows it holds.
+
+    Parameters
+    ----------
+    path : str
+        File name of the table under ``data/``, for example ``"flows_companies.csv"``.
+    actor_cols : tuple of str
+        The columns whose values must be ids of ``data/nodes.csv``.
+
+    Notes
+    -----
+    Checks unique ``flow_id``, known actors (the ``company`` column also accepts ``etats_unis`` and
+    ``campus``), known ``kind`` and ``status``, a ``current`` column that matches the status, an http
+    ``source_url``, and an ``amount_text_en`` that parses into the stored ``stock_*``, ``yearly_*`` and
+    ``proof`` columns. Problems go to ``problems``.
+    """
     f = pd.read_csv(ROOT / "data" / path)
     nodes = set(pd.read_csv(ROOT / "data" / "nodes.csv").id)
     check(f.flow_id.is_unique, f"{path}: duplicate flow_id")
@@ -61,6 +121,13 @@ def flows(path: str, actor_cols: tuple[str, ...]) -> None:
 
 
 def debt() -> None:
+    """Check ``data/debt/instruments.csv`` and print how many rows it holds.
+
+    Notes
+    -----
+    Checks unique ``debt_id``, an http ``source_url`` and an ``amount_text`` that parses. Problems go to
+    ``problems``.
+    """
     d = pd.read_csv(ROOT / "data" / "debt" / "instruments.csv")
     check(d.debt_id.is_unique, "debt/instruments.csv: duplicate debt_id")
     nosrc = d[~d.source_url.astype(str).str.startswith("http")]

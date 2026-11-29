@@ -3,8 +3,25 @@
 gen/fr/nombres.tex and gen/en/nombres.tex define \\N<Name> macros, formatted for each language (decimal comma and
 thin no-break spaces in French). The chapters never type a number that comes from the data: they call the macro.
 Also writes gen/<lang>/tab-preuves.tex, the appendix table of key numbers with their proof status.
+
+Notes
+-----
+Run ``make numbers`` after ``make results`` and ``make debt``: the JSON files are read when the module is
+imported. Paths ``gen/...`` are relative to ``report/``.
+
+Author
+------
+Warith HARCHAOUI <warithmetics@deraison.ai>
+
+License
+-------
+BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DATA.md).
 """
 from __future__ import annotations
+
+__author__ = "Warith HARCHAOUI"
+__email__ = "warithmetics@deraison.ai"
+__license__ = "BSD-3-Clause"
 
 import json
 from pathlib import Path
@@ -23,6 +40,23 @@ ANTHROPIC_SPAN_YEARS = 4.25
 
 
 def f(x: float, lang: str, nd: int = 0) -> str:
+    """Format a number for LaTeX in one language.
+
+    Parameters
+    ----------
+    x : float
+        The number.
+    lang : {"fr", "en"}
+        The language: French uses a thin space between thousands and a decimal comma, English a comma
+        between thousands (braced, so math mode adds no space after it) and a decimal point.
+    nd : int, default 0
+        Number of decimals.
+
+    Returns
+    -------
+    str
+        The LaTeX text of the number.
+    """
     s = f"{x:,.{nd}f}"
     if lang == "fr":
         s = s.replace(",", "\\,").replace(".", "{,}")
@@ -32,14 +66,64 @@ def f(x: float, lang: str, nd: int = 0) -> str:
 
 
 def pc(x: float, lang: str, nd: int = 0) -> str:
+    """Format a share as a LaTeX percentage in one language.
+
+    Parameters
+    ----------
+    x : float
+        The share, 0.25 for 25 %.
+    lang : {"fr", "en"}
+        The language; French puts a no-break space before the percent sign.
+    nd : int, default 0
+        Number of decimals of the percentage.
+
+    Returns
+    -------
+    str
+        The LaTeX text of the percentage.
+    """
     return f(100 * x, lang, nd) + ("~\\%" if lang == "fr" else "\\%")
 
 
 def bn(x: float, lang: str, nd: int = 0) -> str:
+    """Format an amount in billions of US dollars as LaTeX words in one language.
+
+    Parameters
+    ----------
+    x : float
+        The amount, billions of US dollars.
+    lang : {"fr", "en"}
+        The language: « 12 milliards de dollars » or « $12 billion ».
+    nd : int, default 0
+        Number of decimals.
+
+    Returns
+    -------
+    str
+        The LaTeX text of the amount.
+    """
     return (f(x, lang, nd) + "~milliards de dollars") if lang == "fr" else ("\\$" + f(x, lang, nd) + "~billion")
 
 
 def build(lang: str) -> dict[str, str]:
+    """Compute every number the report quotes, formatted for one language.
+
+    Parameters
+    ----------
+    lang : {"fr", "en"}
+        The language of the formatting.
+
+    Returns
+    -------
+    dict of str to str
+        Macro name without its ``N`` prefix (for example ``"TotPurch"``) to its LaTeX text; includes the
+        numbers of :func:`debt_numbers`.
+
+    Notes
+    -----
+    Reads ``results/measures.json``, ``data/external_anchors.csv`` (loaded at import), the tables of
+    ``results/tables/`` and ``data/flows_states.csv`` and ``data/nodes.csv``.
+    """
     d = M["deterministic"]
     mc = M["montecarlo"]
     inv = M["inventory"]
@@ -341,7 +425,20 @@ def build(lang: str) -> dict[str, str]:
 
 
 def debt_numbers(lang: str) -> dict[str, str]:
-    """The debt layer (results/debt.json, results/debt/): totals, borrowers, holders, collateral, maturities."""
+    """Compute the numbers of the debt layer (results/debt.json, results/debt/), formatted for one language.
+
+    Totals, borrowers, holders, collateral, maturities.
+
+    Parameters
+    ----------
+    lang : {"fr", "en"}
+        The language of the formatting.
+
+    Returns
+    -------
+    dict of str to str
+        Macro name without its ``N`` prefix (for example ``"DtMid"``) to its LaTeX text.
+    """
     import re
     t, b, sh, inv = D["totals"], D["by_borrower"], D["shares_mid"], D["inventory"]
     mat, gpu, fil = D["maturities"], D["gpu_secured"], D["maturities"]["filings"]
@@ -496,6 +593,30 @@ ROWS = [  # (macro, status, FR label, EN label)
 
 
 def proof_table(n: dict[str, str], lang: str) -> str:
+    """Write the appendix table of key numbers with their proof status, as a LaTeX longtable.
+
+    Parameters
+    ----------
+    n : dict of str to str
+        The numbers, as returned by :func:`build` for the same language.
+    lang : {"fr", "en"}
+        The language of the caption, the headers and the labels.
+
+    Returns
+    -------
+    str
+        The LaTeX source of the table, one line per entry of ``ROWS``, ending with a newline.
+
+    Raises
+    ------
+    KeyError
+        When a key of ``ROWS`` is missing from ``n``.
+
+    Notes
+    -----
+    The status of each row is the LaTeX macro named by its tag (``mes`` measured, ``rap`` reported,
+    ``est`` estimated), defined by the report.
+    """
     fr = lang == "fr"
     head = ("Les nombres clés et leur statut de preuve" if fr else "Key numbers and their proof status")
     lines = ["% GENERATED by report/tools/gen_numbers.py; do not edit.",
@@ -511,6 +632,7 @@ def proof_table(n: dict[str, str], lang: str) -> str:
 
 
 def main() -> None:
+    """Write ``gen/<lang>/nombres.tex`` and ``gen/<lang>/tab-preuves.tex`` for French and English."""
     for lang in ("fr", "en"):
         out = HERE / "gen" / lang
         out.mkdir(parents=True, exist_ok=True)
