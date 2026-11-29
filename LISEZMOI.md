@@ -35,7 +35,7 @@ preuve et sa méthode. Ce dépôt est ce sur quoi les deux reposent :
 ## Ce que disent les données, en un paragraphe
 
 Le relevé compte 501 flux d'argent entre entreprises, dont 437 en cours au 22 novembre 2026, et 133 flux entre des
-États et ces entreprises. Chaque flux a sa source, son année, son statut et son montant, ou la mention « non
+États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne), son statut et son montant, ou la mention « non
 publié ». Les participations des vendeurs chez leurs clients couvrent 6,4 % des 3 009 milliards de dollars d'achats
 en cours : la boucle existe, mais elle est petite. L'essentiel repose sur les promesses de deux laboratoires d'IA,
 OpenAI et Anthropic, et les loueurs de calcul du milieu empruntent pour construire. Le rapport donne chaque nombre

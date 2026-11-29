@@ -35,7 +35,7 @@ and its method. This repository is what both of them stand on:
 ## What the data says, in one paragraph
 
 The dataset holds 501 money flows between companies, 437 of them current on 22 November 2026, and 133 flows between
-governments and these companies. Each flow has its source, its year, its status and its amount, or the mention "not
+governments and these companies. Each flow has its source, its date (to the day when a source gives it), its status and its amount, or the mention "not
 disclosed". The sellers' stakes in their customers cover 6.4% of the $3,009 billion of current purchases: the loop
 exists, but it is small. Most of the money rests on promises made by two AI labs, OpenAI and Anthropic, and the
 compute renters in the middle borrow to build. The report gives every number with its proof status: reported,

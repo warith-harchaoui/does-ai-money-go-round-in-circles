@@ -31,7 +31,10 @@ Every table of `data/` and `results/`, column by column. Amounts are in billions
 | `proof` | `reported` (published as is), `estimated` (« ≈ », an analyst's or our calculation), `undisclosed` |
 | `bound` | `exact`, `ceiling` (« up to »), `floor` (« at least », « over »), `range`, `mixed`, `partial`, `with_high` (« X (up to Y) »: Y is only the high value) |
 | `partial` | True when a disclosed part comes with an undisclosed part |
-| `year` | year the flow started or was announced |
+| `year` | year of the event the amount belongs to |
+| `date` | most precise date of that event: `YYYY-MM-DD`, else `YYYY-MM`, else `YYYY` when no source gives more |
+| `date_kind` | what the date marks: `announced`, `signed`, `closed`, `filed` (a filing, its period may be the year before), `reported` (first dated press report), `awarded` (public contract or grant) |
+| `date_source_url` | the source that carries the date (often the row's own source) |
 | `status` | active, reduced, announced, mentioned, talks, past |
 | `current` | True for active, reduced and announced |
 | `confidence` | high, medium, low: the dataset's confidence that the flow exists as described |
@@ -60,6 +63,7 @@ on H is given for H = 1 and H = 5 (the five-year span of the largest multi-year 
 | `nature_en`, `nature_fr` | grant, government contract, equity stake, listed portfolio holding, national total… |
 | `money_type` | our five classes: `subsidy`, `public_purchase`, `equity_or_commitment`, `portfolio`, `national_purchases` |
 | amount columns | as in the company table |
+| `year`, `date`, `date_kind`, `date_source_url` | as in the company table |
 | `status`, `current`, `confidence`, `source_url`, `note_en`, `note_fr` | as in the company table |
 
 `national_purchases` is not public money: it is what a country's firms buy from foreign sellers, summed from the

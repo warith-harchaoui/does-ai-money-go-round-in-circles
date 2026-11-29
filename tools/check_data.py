@@ -41,6 +41,7 @@ from csai.amounts import parse  # noqa: E402
 KINDS = {"purchase", "investment"}
 STATUS = {"active", "reduced", "announced", "mentioned", "talks", "past"}
 CURRENT = {"active", "reduced", "announced"}
+DATE_KINDS = {"announced", "signed", "closed", "filed", "reported", "awarded"}
 problems: list[str] = []
 
 
@@ -92,8 +93,9 @@ def flows(path: str, actor_cols: tuple[str, ...]) -> None:
     -----
     Checks unique ``flow_id``, known actors (the ``company`` column also accepts ``etats_unis`` and
     ``campus``), known ``kind`` and ``status``, a ``current`` column that matches the status, an http
-    ``source_url``, and an ``amount_text_en`` that parses into the stored ``stock_*``, ``yearly_*`` and
-    ``proof`` columns. Problems go to ``problems``.
+    ``source_url``, a ``date`` written ``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD`` with a known ``date_kind``, and an
+    ``amount_text_en`` that parses into the stored ``stock_*``, ``yearly_*`` and ``proof`` columns. Problems go to
+    ``problems``.
     """
     f = pd.read_csv(ROOT / "data" / path)
     nodes = set(pd.read_csv(ROOT / "data" / "nodes.csv").id)
@@ -108,6 +110,8 @@ def flows(path: str, actor_cols: tuple[str, ...]) -> None:
     check((f.current == f.status.isin(CURRENT)).all(), f"{path}: current does not match status")
     nosrc = f[~f.source_url.astype(str).str.startswith("http")]
     check(nosrc.empty, f"{path}: missing source_url in {list(nosrc.flow_id)[:5]}")
+    nodate = f[~f.date.astype(str).str.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?") | ~f.date_kind.isin(DATE_KINDS)]
+    check(nodate.empty, f"{path}: missing or malformed date in {list(nodate.flow_id)[:5]}")
     for r in f.itertuples():
         try:
             a = parse(r.amount_text_en).as_dict()

@@ -8,7 +8,9 @@
 Le relevé a été fait du 13 au 21 novembre 2026, avec l'aide d'agents d'IA, paire par paire et source par
 source. Pour chaque paire d'entreprises A et B, prise dans un sens puis dans l'autre, quatre questions ont été
 posées : A achète-t-il à B ? B achète-t-il à A ? A investit-il chez B ? B investit-il chez A ? Une réponse
-positive devient un flux, avec sa source, son année, son statut et son montant. Une réponse négative laisse elle
+positive devient un flux, avec sa source, sa date, son statut et son montant. La date est celle de l'événement
+dont vient le montant (annonce, signature, clôture, dépôt d'un document, article, attribution d'une aide), au
+jour près quand une source la donne. Une réponse négative laisse elle
 aussi une trace datée, dans une liste à part : la paire a été cherchée et aucune source ne documente le flux. Le
 relevé distingue ainsi « rien trouvé » de « pas cherché ». Il compte \NFlows{} flux entre \NCompanies{}
 entreprises\mes. Chaque ligne de ce relevé, des flux des États et de la base de la dette a été relue contre la

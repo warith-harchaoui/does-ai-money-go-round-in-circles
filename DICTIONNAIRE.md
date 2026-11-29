@@ -31,7 +31,10 @@ de `results/` sont calculées à partir de `data/` par `make all` ; rien n'y est
 | `proof` | `reported` (rapporté : publié tel quel), `estimated` (estimé : « ≈ », calcul d'un analyste ou le nôtre), `undisclosed` (non publié) |
 | `bound` | `exact`, `ceiling` (« jusqu'à »), `floor` (« au moins », « plus de »), `range`, `mixed`, `partial`, `with_high` (« X (jusqu'à Y) » : Y n'est que la valeur haute) |
 | `partial` | vrai quand une partie publiée s'accompagne d'une partie non publiée |
-| `year` | année de début ou d'annonce du flux |
+| `year` | année de l'événement dont vient le montant |
+| `date` | date la plus précise de cet événement : `AAAA-MM-JJ`, sinon `AAAA-MM`, sinon `AAAA` quand aucune source n'en dit plus |
+| `date_kind` | ce que marque la date : `announced` (annonce), `signed` (signature), `closed` (clôture), `filed` (dépôt d'un document, dont la période peut être l'année d'avant), `reported` (premier article daté), `awarded` (attribution d'un contrat ou d'une aide publique) |
+| `date_source_url` | la source qui porte la date (souvent celle de la ligne) |
 | `status` | actif, réduit, annoncé, évoqué, pourparlers, passé (en anglais dans la table) |
 | `current` | vrai pour actif, réduit et annoncé |
 | `confidence` | haute, moyenne, faible : la confiance du relevé dans l'existence du flux tel que décrit |
@@ -61,6 +64,7 @@ dépend de H est donné pour H = 1 et H = 5 (la durée des plus gros engagements
 | `nature_en`, `nature_fr` | subvention, contrat public, participation, portefeuille coté, total national… |
 | `money_type` | nos cinq classes : `subsidy` (subvention), `public_purchase` (achat public), `equity_or_commitment` (participation ou engagement), `portfolio` (portefeuille coté), `national_purchases` (achats d'un pays) |
 | colonnes de montant | comme dans la table des entreprises |
+| `year`, `date`, `date_kind`, `date_source_url` | comme dans la table des entreprises |
 | `status`, `current`, `confidence`, `source_url`, `note_en`, `note_fr` | comme dans la table des entreprises |
 
 `national_purchases` n'est pas de l'argent public : c'est ce que les entreprises d'un pays achètent à des vendeurs

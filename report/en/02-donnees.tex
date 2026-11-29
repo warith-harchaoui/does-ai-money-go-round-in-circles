@@ -8,7 +8,8 @@
 The dataset was compiled from 13 to 21 November 2026, with the help of AI agents, pair by pair and source by
 source. For every pair of companies A and B, taken one way and then the other, four questions were asked. Does A
 buy from B? Does B buy from A? Does A invest in B? Does B invest in A? A yes becomes a flow, with its source, its
-year, its status and its amount. A no leaves a dated trace too, in a separate list: the pair was searched and no
+date, its status and its amount. The date is that of the event the amount comes from (announcement, signing,
+closing, filing, press report, award), to the day when a source gives it. A no leaves a dated trace too, in a separate list: the pair was searched and no
 source documents the flow. The dataset thus tells ``found nothing'' apart from ``never looked''. It holds
 \NFlows{} flows among \NCompanies{} companies\mes. Every line of this dataset, of the government flows and of the debt database
 was checked against the source it cites. SoftBank, one of OpenAI's largest investors, appears with \NAddN{} flows
