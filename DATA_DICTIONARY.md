@@ -47,7 +47,7 @@ value. A floor stays at its floor in all three: nothing documents more.
 **Yearly flows.** A yearly amount counts for H years. The dataset's convention is H = 1. Every result that depends
 on H is given for H = 1 and H = 5 (the five-year span of the largest multi-year commitments).
 
-## `flows_states.csv` (one row per flow involving a state or a public vehicle, 134)
+## `flows_states.csv` (one row per flow involving a state or a public vehicle, 133)
 
 | column | meaning |
 |---|---|

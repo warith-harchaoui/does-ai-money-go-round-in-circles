@@ -34,7 +34,7 @@ preuve et sa méthode. Ce dépôt est ce sur quoi les deux reposent :
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte 501 flux d'argent entre entreprises, dont 437 en cours au 22 novembre 2026, et 134 flux entre des
+Le relevé compte 501 flux d'argent entre entreprises, dont 437 en cours au 22 novembre 2026, et 133 flux entre des
 États et ces entreprises. Chaque flux a sa source, son année, son statut et son montant, ou la mention « non
 publié ». Les participations des vendeurs chez leurs clients couvrent 6,4 % des 3 009 milliards de dollars d'achats
 en cours : la boucle existe, mais elle est petite. L'essentiel repose sur les promesses de deux laboratoires d'IA,
@@ -48,7 +48,7 @@ GitHub affiche chaque fichier CSV ci-dessous comme un tableau consultable, avec 
 | table | lignes | contenu |
 |---|---|---|
 | [`data/flows_companies.csv`](data/flows_companies.csv) | 501 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
-| [`data/flows_states.csv`](data/flows_states.csv) | 134 | chaque flux entre un État (ou un fonds public) et une entreprise |
+| [`data/flows_states.csv`](data/flows_states.csv) | 133 | chaque flux entre un État (ou un fonds public) et une entreprise |
 | [`data/nodes.csv`](data/nodes.csv) | 69 | les entreprises : zone, couche (matériel, calcul, modèles, usages), valeur en Bourse et sa source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 123 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | 132 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |

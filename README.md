@@ -34,7 +34,7 @@ and its method. This repository is what both of them stand on:
 
 ## What the data says, in one paragraph
 
-The dataset holds 501 money flows between companies, 437 of them current on 22 November 2026, and 134 flows between
+The dataset holds 501 money flows between companies, 437 of them current on 22 November 2026, and 133 flows between
 governments and these companies. Each flow has its source, its year, its status and its amount, or the mention "not
 disclosed". The sellers' stakes in their customers cover 6.4% of the $3,009 billion of current purchases: the loop
 exists, but it is small. Most of the money rests on promises made by two AI labs, OpenAI and Anthropic, and the
@@ -48,7 +48,7 @@ GitHub shows every CSV file below as a searchable table: click one to browse it.
 | table | rows | what it holds |
 |---|---|---|
 | [`data/flows_companies.csv`](data/flows_companies.csv) | 501 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
-| [`data/flows_states.csv`](data/flows_states.csv) | 134 | every flow between a government (or a public fund) and a company |
+| [`data/flows_states.csv`](data/flows_states.csv) | 133 | every flow between a government (or a public fund) and a company |
 | [`data/nodes.csv`](data/nodes.csv) | 69 | the companies: region, layer (hardware, compute, models, uses), market value with its source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 123 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | 132 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
