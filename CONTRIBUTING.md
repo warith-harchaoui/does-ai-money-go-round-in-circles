@@ -1,0 +1,57 @@
+# Contributing
+
+[🇬🇧 English](#english) · [🇫🇷 Français](#français)
+
+## English
+
+The dataset grows with what readers find. Two kinds of help count most:
+
+- **a missing flow**: a purchase, a stake, a guarantee, a loan or public money between companies the study follows, or
+  with a company it should follow;
+- **a correction**: an amount, a date or a status that a newer source contradicts.
+
+**How.** Open an issue with the matching form: [missing flow](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml) or
+[correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml). One flow per issue. If you would rather not post in public, write
+to [warithmetics@deraison.ai](mailto:warithmetics@deraison.ai).
+
+**What makes a flow usable.**
+
+- A public source, ideally a filing or the company's own release, else reputable press. The sentence that carries
+  the amount, quoted.
+- The amount as the source writes it: "up to", "at least" and "per year" change how it counts.
+- The date, as precise as the source allows.
+- No amount is fine: "not disclosed" is a value the dataset keeps.
+
+**What happens next.** Each source is read before anything enters the dataset. The flow is then added, every measure,
+figure and report is recomputed, and the issue is closed with the commit that brings it in.
+
+**Pull requests.** The tables of `data/` are exported from the study's working files, so a pull request on them is
+read as a proposal and carried over by hand. Fixes to the code, the docs or the figures' text are welcome as pull
+requests. Please run `make check` first.
+
+## Français
+
+Les données s'enrichissent de ce que trouvent les lecteurs. Deux aides comptent le plus :
+
+- **un flux manquant** : un achat, une participation, une garantie, un prêt ou de l'argent public entre entreprises
+  suivies par l'étude, ou avec une entreprise qu'elle devrait suivre ;
+- **une correction** : un montant, une date ou un statut qu'une source plus récente contredit.
+
+**Comment.** Ouvrez un ticket avec le formulaire adapté : [flux manquant](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml) ou
+[correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml). Un flux par ticket. Si vous préférez ne pas publier, écrivez à
+[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai).
+
+**Ce qui rend un flux utilisable.**
+
+- Une source publique : de préférence un document officiel ou le communiqué de l'entreprise, sinon la presse
+  reconnue. La phrase qui porte le montant, citée.
+- Le montant tel que la source l'écrit : « jusqu'à », « au moins » et « par an » changent la façon de le compter.
+- La date, aussi précise que la source le permet.
+- Pas de montant, ce n'est pas grave : « non communiqué » est une valeur que les données gardent.
+
+**La suite.** Chaque source est lue avant que quoi que ce soit n'entre dans les données. Le flux est alors ajouté,
+toutes les mesures, figures et rapports sont recalculés, et le ticket est fermé par le commit qui l'apporte.
+
+**Pull requests.** Les tables de `data/` sont exportées des fichiers de travail de l'étude : une pull request qui
+les modifie est lue comme une proposition et reportée à la main. Les corrections du code, de la documentation ou des
+textes des figures sont bienvenues en pull request. Lancez d'abord `make check`.

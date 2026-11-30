@@ -141,5 +141,7 @@ In BibTeX:
 
 ## A missing flow?
 
-This study is only too glad to grow. Write to Warith Harchaoui at
-[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai) with the flow and its source.
+This study is only too glad to grow. Open an issue for a [missing flow](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml) or
+a [correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml), with its source, or write to Warith Harchaoui at
+[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai). What makes a flow usable, and what happens next, is in
+[CONTRIBUTING.md](CONTRIBUTING.md).

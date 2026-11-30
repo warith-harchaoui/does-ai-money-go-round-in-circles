@@ -144,5 +144,7 @@ En BibTeX :
 
 ## Un flux manque ?
 
-Cette étude ne demande qu'à s'agrandir. Écrivez à Warith Harchaoui à
-[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai) avec le flux et sa source.
+Cette étude ne demande qu'à s'agrandir. Ouvrez un ticket pour un [flux manquant](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml)
+ou une [correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml), avec sa source, ou écrivez à Warith Harchaoui à
+[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai). Ce qui rend un flux utilisable, et la suite, sont dans
+[CONTRIBUTING.md](CONTRIBUTING.md#français).

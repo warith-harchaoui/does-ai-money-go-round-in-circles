@@ -1,0 +1,27 @@
+name: Correction / Correction
+description: A row of the dataset that is wrong, out of date, or badly sourced. / Une ligne des données fausse, dépassée ou mal sourcée.
+title: "Correction: <flow_id or company>"
+labels: ["correction"]
+body:
+  - type: input
+    id: row
+    attributes:
+      label: Row / Ligne
+      description: The flow_id (C…, A…, S…, D…) or the company and the table. / Le flow_id, ou l'entreprise et la table.
+      placeholder: C042 in data/flows_companies.csv
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what it should say / Ce qui est faux, et ce qu'il faudrait
+      description: Amount, date, status, direction, a source that no longer says it. / Montant, date, statut, sens, une source qui ne le dit plus.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: One URL per line, with the sentence that settles it. / Une URL par ligne, avec la phrase qui tranche.
+    validations:
+      required: true
