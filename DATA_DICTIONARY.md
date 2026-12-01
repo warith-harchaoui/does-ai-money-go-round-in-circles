@@ -92,7 +92,7 @@ the 2,000 draws of each uncertainty scenario (seed 20261122).
 | column | meaning |
 |---|---|
 | `debt_id` | D001 to D100 |
-| `final_borrower` | the company whose AI capacity the money builds and whose payments repay it: a node id of `data/nodes.csv`, or `softbank` (not one of the 69) |
+| `final_borrower` | the company whose AI capacity the money builds and whose payments repay it: a node id of `data/nodes.csv`, or `firmus`, `sharonai` (not among the 80 companies), or `undisclosed` when the borrower is not named |
 | `borrower_vehicle`, `vehicle_label` | the legal borrower when it is a vehicle (joint venture, SPV, developer, miner), else empty |
 | `instrument` | the kind of instrument, as a code: bonds (`bond`, `convertible_bond`, `exchangeable_bond`, `project_bond`, `abs`), loans (`term_loan`, `project_loan`, `construction_loan`, `bridge_loan`, `mezzanine_loan`, `gpu_backed_loan`, `margin_loan`, `nav_loan`, `concessional_loan`, `government_loan`, `revolving_credit`, `credit_facility`, `commercial_paper`), supplier and customer credit (`vendor_financing`, `vendor_convertible_note(_facility)`, `equipment_financing`, `equipment_lease_financing`, `customer_deposit_loan`, `sale_leaseback`), guarantees (`lease_guarantee`, `lease_backstop`, `backstop_commitment`, `capacity_buyback_commitment`, `credit_support_guarantee`, `loan_guarantee`, `financial_guarantee`, `repurchase_guarantee`, `residual_value_guarantee`) and `lease` |
 | `layer` | `debt` (owed today: the only layer ever summed as debt), `undrawn`, `contingent` (guarantee), `lease_commitment` (rents of leases not yet commenced), `repaid`, `converted`, `talks` |

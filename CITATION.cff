@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these data, results or figures, please cite them as below."
 title: "Does AI money go round in circles?"
 abstract: >-
-  A sourced dataset of the money flows among 69 companies that make or buy AI and the governments that fund them
+  A sourced dataset of the money flows among 80 companies that make or buy AI and the governments that fund them
   (purchases, investments, debt), the code that measures how much of that money goes round in circles, and the
   figures and technical report drawn from it, in English and French.
 authors:
@@ -10,9 +10,11 @@ authors:
     given-names: Warith
     email: warithmetics@deraison.ai
 type: dataset
-date-released: 2026-11-28
-version: "1.0"
-license: CC-BY-4.0
+date-released: 2026-12-01
+version: "1.1"
+license:
+  - CC-BY-4.0
+  - BSD-3-Clause
 url: "https://deraison.ai/en/blog/does-ai-money-go-round-in-circles"
 repository-code: "https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles"
 keywords:
