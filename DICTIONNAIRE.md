@@ -17,7 +17,7 @@ de `results/` sont calculées à partir de `data/` par `make all` ; rien n'y est
 | `value_bn_usd` | valeur en milliards de dollars à la date `value_date` (clôture du 20 novembre 2026 pour les cotées) |
 | `value_source_url` | source de la valeur |
 
-## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 549)
+## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 552)
 
 | colonne | sens |
 |---|---|
@@ -89,7 +89,7 @@ flux restent à part dans tout compte de l'argent public.
 contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 20261122).
 
 
-## `debt/instruments.csv` (202 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
+## `debt/instruments.csv` (206 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
 
 | colonne | sens |
 |---|---|

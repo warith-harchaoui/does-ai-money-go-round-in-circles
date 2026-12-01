@@ -17,7 +17,7 @@ Every table of `data/` and `results/`, column by column. Amounts are in billions
 | `value_bn_usd` | value in billions of US dollars, at `value_date` (closing prices of 2026-11-20 for listed firms) |
 | `value_source_url` | source of the value |
 
-## `flows_companies.csv` (one row per documented flow between two companies, 549)
+## `flows_companies.csv` (one row per documented flow between two companies, 552)
 
 | column | meaning |
 |---|---|
@@ -87,7 +87,7 @@ sellers' own geographic revenue disclosures (China, ten sellers). It is kept apa
 the 2,000 draws of each uncertainty scenario (seed 20261122).
 
 
-## `debt/instruments.csv` (202 rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (206 rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|

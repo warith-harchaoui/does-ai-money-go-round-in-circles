@@ -800,7 +800,7 @@ def main() -> None:
     out["exposure_top"] = {i: {k: num(r[k]) for k in ("inflow_labs_mid", "inflow_labs_low", "value_bn_usd",
                                                       "labs_over_value_mid", "labs_over_value_low",
                                                       "labs_share_of_inflow", "all_over_value_mid")}
-                           for i, r in ex.head(14).iterrows()}
+                           for i, r in ex.head(15).iterrows()}
     out["breakeven"] = {f"H{H}": {k: num(v) for k, v in undisclosed_breakeven(fc, cur, H).items()} for H in (1, 5)}
 
     # buyers table

@@ -236,7 +236,7 @@ def build(lang: str) -> dict[str, str]:
         # exposure
         "ExOracle": f(ex["oracle"]["labs_over_value_mid"], lang, 2), "ExCore": f(ex["coreweave"]["labs_over_value_mid"], lang, 2),
         "ExCoreLow": f(ex["coreweave"]["labs_over_value_low"], lang, 2), "ExFluid": f(ex["fluidstack"]["labs_over_value_mid"], lang, 1),
-        "ExNscale": f(ex["nscale"]["labs_over_value_mid"], lang, 1), "ExLambda": f(ex["lambda"]["labs_over_value_mid"], lang, 1), "ExCerebras": f(ex["cerebras"]["labs_over_value_mid"], lang, 2),
+        "ExNscale": f(ex["nscale"]["labs_over_value_mid"], lang, 1), "ExLambda": f(ex["lambda"]["labs_over_value_mid"], lang, 1), "ExTensor": f(ex["tensorwave"]["labs_over_value_mid"], lang, 1), "ExCerebras": f(ex["cerebras"]["labs_over_value_mid"], lang, 2),
         "ExAmd": f(ex["amd"]["labs_over_value_mid"], lang, 2), "ExNvidia": f(ex["nvidia"]["labs_over_value_mid"], lang, 3),
         "ExMsft": f(ex["microsoft"]["labs_over_value_mid"], lang, 3), "ExAmzn": f(ex["amazon"]["labs_over_value_mid"], lang, 3),
         "ExGoogle": f(ex["google"]["labs_over_value_mid"], lang, 3), "ExBroadcom": f(ex["broadcom"]["labs_over_value_mid"], lang, 3),
