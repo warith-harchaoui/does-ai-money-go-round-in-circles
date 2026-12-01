@@ -134,7 +134,7 @@ En BibTeX :
   author       = {Harchaoui, Warith},
   title        = {L'argent de l'{IA} tourne-t-il en rond~?},
   year         = {2026},
-  month        = nov,
+  month        = dec,
   publisher    = {deraison.ai},
   howpublished = {\url{https://deraison.ai/blog/argent-ia-tourne-en-rond}},
   note         = {Rapport technique, données et code : \url{https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles}. Données CC BY 4.0, code BSD 3-Clause},
