@@ -50,7 +50,7 @@ GitHub shows every CSV file below as a searchable table: click one to browse it.
 | [`data/flows_companies.csv`](data/flows_companies.csv) | 552 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
 | [`data/flows_states.csv`](data/flows_states.csv) | 142 | every flow between a government (or a public fund) and a company |
 | [`data/nodes.csv`](data/nodes.csv) | 80 | the companies: region, layer (hardware, compute, models, uses), market value with its source |
-| [`data/external_anchors.csv`](data/external_anchors.csv) | 133 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
+| [`data/external_anchors.csv`](data/external_anchors.csv) | 159 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | 206 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | bond tranches copied from the pricing term sheets and issue notices |
 | [`data/debt/lenders.csv`](data/debt/lenders.csv) | 38 | the lenders and their type |

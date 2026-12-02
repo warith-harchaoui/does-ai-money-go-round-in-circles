@@ -69,7 +69,7 @@ on H is given for H = 1 and H = 5 (the five-year span of the largest multi-year 
 `national_purchases` is not public money: it is what a country's firms buy from foreign sellers, summed from the
 sellers' own geographic revenue disclosures (China, ten sellers). It is kept apart in every count of public money.
 
-## `external_anchors.csv` (133 rows, numbers taken from outside the flows)
+## `external_anchors.csv` (159 rows, numbers taken from outside the flows)
 
 | column | meaning |
 |---|---|

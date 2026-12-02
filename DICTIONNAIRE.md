@@ -71,7 +71,7 @@ dépend de H est donné pour H = 1 et H = 5 (la durée des plus gros engagements
 étrangers, additionné à partir de ce que les vendeurs déclarent vendre dans ce pays (la Chine, dix vendeurs). Ces
 flux restent à part dans tout compte de l'argent public.
 
-## `external_anchors.csv` (133 lignes, les nombres pris hors des flux)
+## `external_anchors.csv` (159 lignes, les nombres pris hors des flux)
 
 | colonne | sens |
 |---|---|

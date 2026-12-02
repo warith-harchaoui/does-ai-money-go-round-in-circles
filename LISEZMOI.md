@@ -50,7 +50,7 @@ GitHub affiche chaque fichier CSV ci-dessous comme un tableau consultable, avec 
 | [`data/flows_companies.csv`](data/flows_companies.csv) | 552 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
 | [`data/flows_states.csv`](data/flows_states.csv) | 142 | chaque flux entre un État (ou un fonds public) et une entreprise |
 | [`data/nodes.csv`](data/nodes.csv) | 80 | les entreprises : zone, couche (matériel, calcul, modèles, usages), valeur en Bourse et sa source |
-| [`data/external_anchors.csv`](data/external_anchors.csv) | 133 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
+| [`data/external_anchors.csv`](data/external_anchors.csv) | 159 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | 206 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
 | [`data/debt/lenders.csv`](data/debt/lenders.csv) | 38 | les prêteurs et leur type |
