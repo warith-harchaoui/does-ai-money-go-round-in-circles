@@ -515,6 +515,22 @@ def exposure_table(fc: pd.DataFrame, nodes: pd.DataFrame, cur: pd.Series, H: flo
     return t.sort_values("labs_over_value_mid", ascending=False, kind="stable")
 
 
+def lab_chain_table(fcc: pd.DataFrame, ex: pd.DataFrame, H: float) -> pd.DataFrame:
+    """For each lab and each seller it buys from: what the lab promises, its share of everything promised to that
+    seller, and the promise over the seller's own value (the chain a lab that stopped paying would pull)."""
+    d = fcc[(fcc.kind == "purchase") & fcc.source.isin(LABS)].copy()
+    d["v_mid"], d["v_low"] = value(d, "mid", H), value(d, "low", H)
+    t = d.groupby(["source", "target"]).agg(promised_mid=("v_mid", "sum"), promised_low=("v_low", "sum"),
+                                            n_flows=("flow_id", "size")).reset_index()
+    t = t.rename(columns={"source": "lab", "target": "seller"})
+    t["seller_inflow_all_mid"] = ex.inflow_all_mid.reindex(t.seller).to_numpy()
+    t["value_bn_usd"] = ex.value_bn_usd.reindex(t.seller).to_numpy()
+    t["layer"] = ex.layer.reindex(t.seller).to_numpy()
+    t["share_of_seller_inflow"] = t.promised_mid / t.seller_inflow_all_mid
+    t["promised_over_value"] = t.promised_mid / t.value_bn_usd
+    return t.sort_values(["lab", "promised_mid"], ascending=[True, False], kind="stable")
+
+
 def concentration_table(fc: pd.DataFrame, v: pd.Series) -> pd.DataFrame:
     """Tabulate the customer concentration of each seller.
 
@@ -797,6 +813,7 @@ def main() -> None:
     ex = exposure_table(fc, nodes, cur, 1.0)
     ex.to_csv(TAB / "exposure_sellers_H1.csv")
     concentration_table(fcc, v1).to_csv(TAB / "seller_concentration.csv")
+    lab_chain_table(fcc, ex, 1.0).to_csv(TAB / "lab_chain_H1.csv", index=False)
     out["exposure_top"] = {i: {k: num(r[k]) for k in ("inflow_labs_mid", "inflow_labs_low", "value_bn_usd",
                                                       "labs_over_value_mid", "labs_over_value_low",
                                                       "labs_share_of_inflow", "all_over_value_mid")}

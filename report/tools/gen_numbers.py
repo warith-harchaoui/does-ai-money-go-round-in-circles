@@ -449,6 +449,22 @@ def build(lang: str) -> dict[str, str]:
     nb = fc[(fc.current) & (fc.kind == "purchase")].groupby("target").source.nunique()
     n["NvBuyers"] = str(int(nb["nvidia"]))
     n["OrTopShare"] = pc(float(pd.read_csv(TAB / "seller_concentration.csv", index_col=0).loc["oracle", "top_share"]), lang)
+    # if a lab stopped paying (figure chaine): OpenAI's promises seller by seller
+    ch = pd.read_csv(TAB / "lab_chain_H1.csv").query("lab == 'openai'").set_index("seller")
+    n["ChOaTotal"] = f(ch.promised_mid.sum(), lang)
+    for k, sel in (("Or", "oracle"), ("Bc", "broadcom"), ("Ms", "microsoft"), ("Nv", "nvidia")):
+        n[f"ChOa{k}"] = f(ch.loc[sel, "promised_mid"], lang)
+        n[f"ChOa{k}Share"] = pc(ch.loc[sel, "share_of_seller_inflow"], lang)
+    # the cloud giants' cash, last quarter filed (figure tresorerie)
+    cash = pd.read_csv(ROOT / "data" / "hyperscaler_cash.csv").sort_values("period_end")
+    last = cash.groupby("company").tail(1).set_index("company")
+    n["CashNeg"] = str(int((last.fcf_bn < 0).sum()))
+    n["CashCos"] = str(len(last))
+    n["AmOcfQc"] = f(last.loc["amazon", "ocf_bn"], lang, 1)
+    n["AmCapexQc"] = f(last.loc["amazon", "capex_bn"], lang, 1)
+    n["AmGapQc"] = f(-last.loc["amazon", "fcf_bn"], lang, 1)
+    n["OrGapQc"] = f(-last.loc["oracle", "fcf_bn"], lang, 1)
+    n["MetaGapQc"] = f(-last.loc["meta", "fcf_bn"], lang, 1)
     n["McLevel"] = pc(0.95 - 0.05, lang)            # the Monte Carlo intervals run from the 5th to the 95th percentile
     n["McSeed"] = str(M["conventions"]["seed"])
     n.update(debt_numbers(lang))

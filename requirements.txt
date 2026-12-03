@@ -8,11 +8,17 @@ pandas==2.3.3
 # the flow graph (Finn cycling index, degrees, betweenness)
 networkx==3.6.1
 
+# the figures (make figures): logos measured on their ink, text measured and drawn in the fonts of fonts/
+pillow==11.3.0
+fonttools==4.62.1
+
 # installed with pandas, pinned for exact reproducibility
 python-dateutil==2.9.0.post0
 pytz==2026.2
 tzdata==2026.2
 six==1.17.0
 
+# The figures also need the rsvg-convert command (librsvg 2.61, outside pip: brew install librsvg, or apt install
+# librsvg2-bin) and the Latin Modern fonts of fonts/ installed where it finds them (~/Library/Fonts, ~/.fonts).
 # The PDF report also needs a TeX distribution with LuaLaTeX, biber and the Latin Modern fonts
 # (TeX Live 2025 or later), outside pip.

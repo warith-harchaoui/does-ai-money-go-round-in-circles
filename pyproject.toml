@@ -11,7 +11,7 @@ license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 authors = [{ name = "Warith Harchaoui", email = "warithmetics@deraison.ai" }]
 requires-python = ">=3.11"
-dependencies = ["numpy>=2.0", "pandas>=2.2", "networkx>=3.2"]
+dependencies = ["numpy>=2.0", "pandas>=2.2", "networkx>=3.2", "pillow>=10", "fonttools>=4"]
 
 [project.urls]
 Homepage = "https://deraison.ai/en/blog/does-ai-money-go-round-in-circles"

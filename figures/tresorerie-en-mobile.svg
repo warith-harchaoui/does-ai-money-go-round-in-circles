@@ -1,0 +1,270 @@
+<!--
+  What the cloud giants take in and what they spend to build
+  Phone version, 360 wide. Numbers: data/hyperscaler_cash.csv (tools/sec_cash.py, from data/sec/).
+  "Does AI money go round in circles?", Warith Harchaoui, 2026. License CC BY 4.0.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="914" viewBox="0 0 360 914" role="img" lang="en">
+  <title>What the cloud giants take in and what they spend to build</title>
+  <desc>Every quarter since 2024, for Amazon, Alphabet, Oracle, Meta and Microsoft: the cash the business brings in (bars) and the cash spent on land, buildings and servers (line), in billions of dollars, from the accounts filed with the US Securities and Exchange Commission (SEC). In red, what the spending exceeds.</desc>
+  <rect x="0" y="0" width="360" height="914" fill="#FFFFFF"/>
+  <rect x="21.00" y="9.00" width="12.00" height="13.00" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="1.0"/>
+  <text x="46.00" y="20.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">taken in by the business</text>
+  <line x1="16.00" y1="36.00" x2="38.00" y2="36.00" stroke="#261F1F" stroke-width="1.8"/>
+  <text x="46.00" y="40.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">spent to build</text>
+  <rect x="21.00" y="49.00" width="12.00" height="13.00" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="1.0"/>
+  <text x="46.00" y="60.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">spending beyond what came in</text>
+  <text x="344.00" y="88.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">gap in the last quarter, $bn</text>
+  <svg x="16.00" y="103.66" width="74.94" height="22.68" viewBox="0.419 -0.385 602.162 182.268" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Amazon">
+    <title>Amazon</title>
+    <g style="fill:#221f1f">
+      <path d="m 374.00642,142.18404 c -34.99948,25.79739 -85.72909,39.56123 -129.40634,39.56123 -61.24255,0 -116.37656,-22.65135 -158.08757,-60.32496 -3.2771,-2.96252 -0.34083,-6.9999 3.59171,-4.69283 45.01431,26.19064 100.67269,41.94697 158.16623,41.94697 38.774689,0 81.4295,-8.02237 120.6499,-24.67006 5.92501,-2.51683 10.87999,3.88009 5.08607,8.17965" id="amazon-path8" style="fill:#ff9900"/>
+      <path d="m 388.55678,125.53635 c -4.45688,-5.71527 -29.57261,-2.70033 -40.84585,-1.36327 -3.43442,0.41947 -3.95874,-2.56925 -0.86517,-4.71905 20.00346,-14.07844 52.82696,-10.01483 56.65462,-5.2958 3.82764,4.74526 -0.99624,37.64741 -19.79373,53.35128 -2.88385,2.41195 -5.63662,1.12734 -4.35198,-2.07113 4.2209,-10.53917 13.68519,-34.16054 9.20211,-39.90203" id="amazon-path10" style="fill:#ff9900"/>
+      <path d="M 348.49744,20.06598 V 6.38079 c 0,-2.07113 1.57301,-3.46062 3.46062,-3.46062 h 61.26875 c 1.96628,0 3.53929,1.41571 3.53929,3.46062 v 11.71893 c -0.0262,1.96626 -1.67788,4.53551 -4.61418,8.59912 l -31.74859,45.32893 c 11.79759,-0.28837 24.25059,1.46814 34.94706,7.49802 2.41195,1.36327 3.06737,3.35575 3.25089,5.32203 V 99.4506 c 0,1.99248 -2.20222,4.32576 -4.5093,3.1198 -18.84992,-9.88376 -43.887,-10.95865 -64.72939,0.10487 -2.12356,1.15354 -4.35199,-1.15354 -4.35199,-3.14602 V 85.66054 c 0,-2.22843 0.0262,-6.02989 2.25463,-9.41186 l 36.78224,-52.74829 h -32.01076 c -1.96626,0 -3.53927,-1.38948 -3.53927,-3.43441" id="amazon-path12"/>
+      <path d="m 124.99883,105.45424 h -18.64017 c -1.78273,-0.13107 -3.19845,-1.46813 -3.32954,-3.17224 V 6.61676 c 0,-1.91383 1.59923,-3.43442 3.59171,-3.43442 h 17.38176 c 1.80898,0.0786 3.25089,1.46814 3.38199,3.19845 v 12.50545 h 0.34082 c 4.53551,-12.08598 13.05597,-17.7226 24.53896,-17.7226 11.66649,0 18.95477,5.63662 24.19814,17.7226 4.5093,-12.08598 14.76008,-17.7226 25.74495,-17.7226 7.81262,0 16.35931,3.22467 21.57646,10.46052 5.89879,8.04857 4.69281,19.74128 4.69281,29.99208 l -0.0262,60.37739 c 0,1.91383 -1.59923,3.46061 -3.59171,3.46061 h -18.61397 c -1.86138,-0.13107 -3.35574,-1.62543 -3.35574,-3.46061 V 51.29025 c 0,-4.03739 0.36702,-14.10466 -0.52434,-17.93233 -1.38949,-6.42311 -5.55797,-8.23209 -10.95865,-8.23209 -4.5093,0 -9.22833,3.01494 -11.14216,7.83885 -1.91383,4.8239 -1.73031,12.89867 -1.73031,18.32557 v 50.70338 c 0,1.91383 -1.59923,3.46061 -3.59171,3.46061 h -18.61395 c -1.88761,-0.13107 -3.35576,-1.62543 -3.35576,-3.46061 L 152.946,51.29025 c 0,-10.67025 1.75651,-26.37415 -11.48298,-26.37415 -13.39682,0 -12.87248,15.31063 -12.87248,26.37415 v 50.70338 c 0,1.91383 -1.59923,3.46061 -3.59171,3.46061" id="amazon-path14"/>
+      <path d="m 469.51439,1.16364 c 27.65877,0 42.62858,23.75246 42.62858,53.95427 0,29.17934 -16.54284,52.32881 -42.62858,52.32881 -27.16066,0 -41.94697,-23.75246 -41.94697,-53.35127 0,-29.78234 14.96983,-52.93181 41.94697,-52.93181 m 0.15729,19.53156 c -13.73761,0 -14.60278,18.71881 -14.60278,30.38532 0,11.69271 -0.18352,36.65114 14.44549,36.65114 14.44548,0 15.12712,-20.13452 15.12712,-32.40403 0,-8.07477 -0.34082,-17.72257 -2.779,-25.3779 -2.09735,-6.65906 -6.26581,-9.25453 -12.19083,-9.25453" id="amazon-path16"/>
+      <path d="M 548.00762,105.45424 H 529.4461 c -1.86141,-0.13107 -3.35577,-1.62543 -3.35577,-3.46061 l -0.0262,-95.69149 c 0.1573,-1.75653 1.7041,-3.1198 3.59171,-3.1198 h 17.27691 c 1.62543,0.0786 2.96249,1.17976 3.32954,2.67412 v 14.62899 h 0.3408 c 5.21717,-13.0822 12.53165,-19.32181 25.40412,-19.32181 8.36317,0 16.51662,3.01494 21.75999,11.27324 4.87633,7.65532 4.87633,20.5278 4.87633,29.78233 v 60.22011 c -0.20973,1.67786 -1.75653,3.01492 -3.59169,3.01492 h -18.69262 c -1.70411,-0.13107 -3.11982,-1.38948 -3.30332,-3.01492 V 50.47753 c 0,-10.46052 1.20597,-25.77117 -11.66651,-25.77117 -4.5355,0 -8.70399,3.04117 -10.77512,7.65532 -2.62167,5.84637 -2.96249,11.66651 -2.96249,18.11585 v 51.5161 c -0.0262,1.91383 -1.65166,3.46061 -3.64414,3.46061" id="amazon-path18"/>
+      <g transform="translate(244.36719) translate(0.0,0.0)">
+        <path d="M 55.288261,59.75829 V 55.7209 c -13.475471,0 -27.711211,2.88385 -27.711211,18.77125 0,8.04857 4.16847,13.50169 11.32567,13.50169 5.24337,0 9.93618,-3.22467 12.8987,-8.46805 3.670341,-6.44935 3.486841,-12.50544 3.486841,-19.7675 m 18.79747,45.43378 c -1.23219,1.10111 -3.01495,1.17976 -4.40444,0.4457 -6.18716,-5.1385 -7.28828,-7.52423 -10.69647,-12.42678 -10.224571,10.4343 -17.460401,13.55409 -30.726141,13.55409 -15.67768,0 -27.89471,-9.67401 -27.89471,-29.04824 0,-15.12713 8.20587,-25.43035 19.87236,-30.46398 10.1197,-4.45688 24.25058,-5.24337 35.051931,-6.47556 v -2.41195 c 0,-4.43066 0.34082,-9.67403 -2.25465,-13.50167 -2.280881,-3.43442 -6.632861,-4.85013 -10.460531,-4.85013 -7.10475,0 -13.44924,3.64414 -14.99603,11.19459 -0.31461,1.67789 -1.5468,3.32955 -3.22467,3.4082 L 6.26276,32.67628 C 4.74218,32.33548 3.0643,31.10327 3.48377,28.76999 7.65225,6.85271 27.44596,0.24605 45.16856,0.24605 c 9.071011,0 20.921021,2.41195 28.078221,9.28076 9.07104,8.46804 8.20587,19.7675 8.20587,32.06321 v 29.04826 c 0,8.73022 3.61794,12.55786 7.02613,17.27691 1.20597,1.67786 1.46814,3.69656 -0.05244,4.95497 -3.80144,3.17225 -10.56538,9.07104 -14.28819,12.37436 l -0.05242,-0.0525"/>
+      </g>
+      <path d="M 55.288261,59.75829 V 55.7209 c -13.475471,0 -27.711211,2.88385 -27.711211,18.77125 0,8.04857 4.16847,13.50169 11.32567,13.50169 5.24337,0 9.93618,-3.22467 12.8987,-8.46805 3.670341,-6.44935 3.486841,-12.50544 3.486841,-19.7675 m 18.79747,45.43378 c -1.23219,1.10111 -3.01495,1.17976 -4.40444,0.4457 -6.18716,-5.1385 -7.28828,-7.52423 -10.69647,-12.42678 -10.224571,10.4343 -17.460401,13.55409 -30.726141,13.55409 -15.67768,0 -27.89471,-9.67401 -27.89471,-29.04824 0,-15.12713 8.20587,-25.43035 19.87236,-30.46398 10.1197,-4.45688 24.25058,-5.24337 35.051931,-6.47556 v -2.41195 c 0,-4.43066 0.34082,-9.67403 -2.25465,-13.50167 -2.280881,-3.43442 -6.632861,-4.85013 -10.460531,-4.85013 -7.10475,0 -13.44924,3.64414 -14.99603,11.19459 -0.31461,1.67789 -1.5468,3.32955 -3.22467,3.4082 L 6.26276,32.67628 C 4.74218,32.33548 3.0643,31.10327 3.48377,28.76999 7.65225,6.85271 27.44596,0.24605 45.16856,0.24605 c 9.071011,0 20.921021,2.41195 28.078221,9.28076 9.07104,8.46804 8.20587,19.7675 8.20587,32.06321 v 29.04826 c 0,8.73022 3.61794,12.55786 7.02613,17.27691 1.20597,1.67786 1.46814,3.69656 -0.05244,4.95497 -3.80144,3.17225 -10.56538,9.07104 -14.28819,12.37436 l -0.05242,-0.0525" id="amazon-path30"/>
+    </g>
+  </svg>
+  <text x="344.00" y="120.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="14.0" font-weight="bold" text-anchor="end" fill="#261F1F">−34.8</text>
+  <rect x="288.90" y="109.00" width="12.00" height="13.00" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="1.0"/>
+  <line x1="16.00" y1="198.00" x2="322.00" y2="198.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="182.50" x2="322.00" y2="182.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="167.00" x2="322.00" y2="167.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="151.50" x2="322.00" y2="151.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="136.00" x2="322.00" y2="136.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <text x="325.00" y="140.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">80</text>
+  <text x="325.00" y="202.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">0</text>
+  <rect x="30.87" y="183.28" width="14.60" height="14.72" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="57.42" y="178.41" width="14.60" height="19.59" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="84.25" y="177.87" width="14.60" height="20.13" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="111.09" y="162.63" width="14.60" height="35.37" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="137.34" y="184.81" width="14.60" height="13.19" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="137.34" y="178.61" width="14.60" height="6.20" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="163.89" y="172.80" width="14.60" height="25.20" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="190.72" y="170.47" width="14.60" height="27.53" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="217.56" y="155.79" width="14.60" height="42.21" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="243.82" y="177.83" width="14.60" height="20.17" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="243.82" y="163.74" width="14.60" height="14.08" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="270.36" y="162.83" width="14.60" height="35.17" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="270.36" y="155.99" width="14.60" height="6.84" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="297.20" y="165.12" width="14.60" height="32.88" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="297.20" y="138.12" width="14.60" height="27.00" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <path d="M38.17,186.43 L64.71,184.34 L91.55,180.47 L118.39,176.43 L144.64,178.61 L171.19,173.06 L198.02,170.80 L224.86,167.37 L251.12,163.74 L277.66,155.99 L304.50,138.12" fill="none" stroke="#261F1F" stroke-width="1.6"/>
+  <circle cx="38.17" cy="186.43" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="64.71" cy="184.34" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="91.55" cy="180.47" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="118.39" cy="176.43" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="144.64" cy="178.61" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="171.19" cy="173.06" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="198.02" cy="170.80" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="224.86" cy="167.37" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="251.12" cy="163.74" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="277.66" cy="155.99" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="304.50" cy="138.12" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <line x1="16.00" y1="198.00" x2="322.00" y2="198.00" stroke="#818690" stroke-width="0.9"/>
+  <svg x="16.00" y="215.17" width="71.84" height="23.66" viewBox="0.253 0.483 269.515 88.769" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Google">
+    <title>Google</title>
+    <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+    <path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+    <path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z"/>
+    <path fill="#34A853" d="M225 3v65h-9.5V3h9.5z"/>
+    <path fill="#EA4335" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/>
+    <path fill="#4285F4" d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z"/>
+  </svg>
+  <text x="344.00" y="232.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="14.0" font-weight="bold" text-anchor="end" fill="#261F1F">−9.1</text>
+  <rect x="296.32" y="221.00" width="12.00" height="13.00" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="1.0"/>
+  <line x1="16.00" y1="310.00" x2="322.00" y2="310.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="294.50" x2="322.00" y2="294.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="279.00" x2="322.00" y2="279.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="263.50" x2="322.00" y2="263.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="248.00" x2="322.00" y2="248.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <text x="325.00" y="252.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">80</text>
+  <text x="325.00" y="314.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">0</text>
+  <rect x="30.87" y="287.64" width="14.60" height="22.36" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="57.42" y="289.35" width="14.60" height="20.65" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="84.25" y="286.21" width="14.60" height="23.79" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="111.09" y="279.69" width="14.60" height="30.31" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="137.34" y="281.98" width="14.60" height="28.02" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="163.89" y="288.50" width="14.60" height="21.50" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="190.72" y="272.48" width="14.60" height="37.52" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="217.56" y="269.39" width="14.60" height="40.61" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="243.82" y="274.51" width="14.60" height="35.49" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="270.36" y="279.72" width="14.60" height="30.28" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="270.36" y="275.18" width="14.60" height="4.54" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="297.20" y="277.23" width="14.60" height="32.77" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="297.20" y="270.20" width="14.60" height="7.03" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <path d="M38.17,300.69 L64.71,299.78 L91.55,299.88 L118.39,298.94 L144.64,296.67 L171.19,292.60 L198.02,291.44 L224.86,288.42 L251.12,282.35 L277.66,275.18 L304.50,270.20" fill="none" stroke="#261F1F" stroke-width="1.6"/>
+  <circle cx="38.17" cy="300.69" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="64.71" cy="299.78" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="91.55" cy="299.88" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="118.39" cy="298.94" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="144.64" cy="296.67" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="171.19" cy="292.60" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="198.02" cy="291.44" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="224.86" cy="288.42" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="251.12" cy="282.35" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="277.66" cy="275.18" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="304.50" cy="270.20" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <line x1="16.00" y1="310.00" x2="322.00" y2="310.00" stroke="#818690" stroke-width="0.9"/>
+  <svg x="16.00" y="331.55" width="114.11" height="14.90" viewBox="-0.436 -0.002 230.959 30.148" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Oracle">
+    <title>Oracle</title>
+    <path d="M99.61,19.52h15.24l-8.05-13L92,30H85.27l18-28.17a4.29,4.29,0,0,1,7-.05L128.32,30h-6.73l-3.17-5.25H103l-3.36-5.23m69.93,5.23V0.28h-5.72V27.16a2.76,2.76,0,0,0,.85,2,2.89,2.89,0,0,0,2.08.87h26l3.39-5.25H169.54M75,20.38A10,10,0,0,0,75,.28H50V30h5.71V5.54H74.65a4.81,4.81,0,0,1,0,9.62H58.54L75.6,30h8.29L72.43,20.38H75M14.88,30H32.15a14.86,14.86,0,0,0,0-29.71H14.88a14.86,14.86,0,1,0,0,29.71m16.88-5.23H15.26a9.62,9.62,0,0,1,0-19.23h16.5a9.62,9.62,0,1,1,0,19.23M140.25,30h17.63l3.34-5.23H140.64a9.62,9.62,0,1,1,0-19.23h16.75l3.38-5.25H140.25a14.86,14.86,0,1,0,0,29.71m69.87-5.23a9.62,9.62,0,0,1-9.26-7h24.42l3.36-5.24H200.86a9.61,9.61,0,0,1,9.26-7h16.76l3.35-5.25h-20.5a14.86,14.86,0,0,0,0,29.71h17.63l3.35-5.23h-20.6" transform="translate(-0.02 0)" style="fill:#C74634"/>
+  </svg>
+  <text x="344.00" y="344.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="14.0" font-weight="bold" text-anchor="end" fill="#261F1F">−5.4</text>
+  <rect x="296.32" y="333.00" width="12.00" height="13.00" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="1.0"/>
+  <line x1="16.00" y1="422.00" x2="322.00" y2="422.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="406.50" x2="322.00" y2="406.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="391.00" x2="322.00" y2="391.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="375.50" x2="322.00" y2="375.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="360.00" x2="322.00" y2="360.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <text x="325.00" y="364.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">80</text>
+  <text x="325.00" y="426.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">0</text>
+  <rect x="21.83" y="417.76" width="14.60" height="4.24" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="48.66" y="417.29" width="14.60" height="4.71" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="75.50" y="416.24" width="14.60" height="5.76" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="102.05" y="420.99" width="14.60" height="1.01" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="102.05" y="418.92" width="14.60" height="2.07" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="128.30" y="417.40" width="14.60" height="4.60" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="155.14" y="417.23" width="14.60" height="4.77" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="155.14" y="414.96" width="14.60" height="2.27" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="181.97" y="415.69" width="14.60" height="6.31" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="181.97" y="415.41" width="14.60" height="0.28" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="208.52" y="420.40" width="14.60" height="1.60" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="208.52" y="412.67" width="14.60" height="7.72" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="234.77" y="416.46" width="14.60" height="5.54" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="234.77" y="407.56" width="14.60" height="8.90" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="261.61" y="410.67" width="14.60" height="11.33" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="261.61" y="409.22" width="14.60" height="1.45" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <rect x="288.45" y="404.10" width="14.60" height="17.90" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="288.45" y="399.91" width="14.60" height="4.18" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <path d="M29.13,420.70 L55.96,419.83 L82.80,420.22 L109.35,418.92 L135.60,417.46 L162.44,414.96 L189.27,415.41 L215.82,412.67 L242.07,407.56 L268.91,409.22 L295.75,399.91" fill="none" stroke="#261F1F" stroke-width="1.6"/>
+  <circle cx="29.13" cy="420.70" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="55.96" cy="419.83" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="82.80" cy="420.22" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="109.35" cy="418.92" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="135.60" cy="417.46" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="162.44" cy="414.96" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="189.27" cy="415.41" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="215.82" cy="412.67" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="242.07" cy="407.56" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="268.91" cy="409.22" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="295.75" cy="399.91" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <line x1="16.00" y1="422.00" x2="322.00" y2="422.00" stroke="#818690" stroke-width="0.9"/>
+  <svg x="16.00" y="441.71" width="91.53" height="18.57" viewBox="-0.737 -0.732 948.600 192.463" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Meta">
+    <title>Meta</title>
+    <defs>
+      <linearGradient id="meta-Grad_Logo1" x1="61" y1="117" x2="259" y2="127" gradientUnits="userSpaceOnUse">
+        <stop offset="0" style="stop-color:#0064e1"/>
+        <stop offset="0.4" style="stop-color:#0064e1"/>
+        <stop offset="0.83" style="stop-color:#0073ee"/>
+        <stop offset="1" style="stop-color:#0082fb"/>
+      </linearGradient>
+      <linearGradient id="meta-Grad_Logo2" x1="45" y1="139" x2="45" y2="66" gradientUnits="userSpaceOnUse">
+        <stop offset="0" style="stop-color:#0082fb"/>
+        <stop offset="1" style="stop-color:#0064e0"/>
+      </linearGradient>
+    </defs>
+    <path id="meta-Logo0" d="m31.06,125.96c0,10.98 2.41,19.41 5.56,24.51 4.13,6.68 10.29,9.51 16.57,9.51 8.1,0 15.51-2.01 29.79-21.76 11.44-15.83 24.92-38.05 33.99-51.98l15.36-23.6c10.67-16.39 23.02-34.61 37.18-46.96 11.56-10.08 24.03-15.68 36.58-15.68 21.07,0 41.14,12.21 56.5,35.11 16.81,25.08 24.97,56.67 24.97,89.27 0,19.38-3.82,33.62-10.32,44.87-6.28,10.88-18.52,21.75-39.11,21.75l0-31.02c17.63,0 22.03-16.2 22.03-34.74 0-26.42-6.16-55.74-19.73-76.69-9.63-14.86-22.11-23.94-35.84-23.94-14.85,0-26.8,11.2-40.23,31.17-7.14,10.61-14.47,23.54-22.7,38.13l-9.06,16.05c-18.2,32.27-22.81,39.62-31.91,51.75-15.95,21.24-29.57,29.29-47.5,29.29-21.27,0-34.72-9.21-43.05-23.09-6.8-11.31-10.14-26.15-10.14-43.06z" style="fill:#0081fb"/>
+    <path id="meta-Logo1" d="m24.49,37.3c14.24-21.95 34.79-37.3 58.36-37.3 13.65,0 27.22,4.04 41.39,15.61 15.5,12.65 32.02,33.48 52.63,67.81l7.39,12.32c17.84,29.72 27.99,45.01 33.93,52.22 7.64,9.26 12.99,12.02 19.94,12.02 17.63,0 22.03-16.2 22.03-34.74l27.4-.86c0,19.38-3.82,33.62-10.32,44.87-6.28,10.88-18.52,21.75-39.11,21.75-12.8,0-24.14-2.78-36.68-14.61-9.64-9.08-20.91-25.21-29.58-39.71l-25.79-43.08c-12.94-21.62-24.81-37.74-31.68-45.04-7.39-7.85-16.89-17.33-32.05-17.33-12.27,0-22.69,8.61-31.41,21.78z" style="fill:url(#meta-Grad_Logo1)"/>
+    <path id="meta-Logo2" d="m82.35,31.23c-12.27,0-22.69,8.61-31.41,21.78-12.33,18.61-19.88,46.33-19.88,72.95 0,10.98 2.41,19.41 5.56,24.51l-26.48,17.44c-6.8-11.31-10.14-26.15-10.14-43.06 0-30.75 8.44-62.8 24.49-87.55 14.24-21.95 34.79-37.3 58.36-37.3z" style="fill:url(#meta-Grad_Logo2)"/>
+    <path id="meta-Text" d="m347.94,6.04h35.93l61.09,110.52 61.1-110.52h35.15v181.6h-29.31v-139.18l-53.58,96.38h-27.5l-53.57-96.38v139.18h-29.31z m285.11,67.71c-21.02,0-33.68,15.82-36.71,35.41h71.34c-1.47-20.18-13.11-35.41-34.63-35.41z m-65.77,46.57c0-41.22 26.64-71.22 66.28-71.22 38.99,0 62.27,29.62 62.27,73.42v8.05h-99.49c3.53,21.31 17.67,35.67 40.47,35.67 18.19,0 29.56-5.55 40.34-15.7l15.57,19.07c-14.67,13.49-33.33,21.27-56.95,21.27-42.91,0-68.49-31.29-68.49-70.56z m164.09-43.97h-26.98v-24h26.98v-39.69h28.28v39.69h40.99v24h-40.99v60.83c0,20.77 6.64,28.15 22.96,28.15 7.45,0 11.72-.64 18.03-1.69v23.74c-7.86,2.22-15.36,3.24-23.48,3.24-30.53,0-45.79-16.68-45.79-50.07z m188.35,23.34c-5.68-14.34-18.35-24.9-36.97-24.9-24.2,0-39.69,17.17-39.69,45.14 0,27.27 14.26,45.27 38.53,45.27 19.08,0 32.7-11.1 38.13-24.91z m28.28,87.95h-27.76v-18.94c-7.76,11.15-21.88,22.18-44.75,22.18-36.78,0-61.36-30.79-61.36-70.95 0-40.54 25.17-70.83 62.92-70.83 18.66,0 33.3,7.46 43.19,20.63v-17.38h27.76z" style="fill:#192830"/>
+  </svg>
+  <text x="344.00" y="456.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="14.0" font-weight="bold" text-anchor="end" fill="#261F1F">−1.2</text>
+  <rect x="296.32" y="445.00" width="12.00" height="13.00" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="1.0"/>
+  <line x1="16.00" y1="534.00" x2="322.00" y2="534.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="518.50" x2="322.00" y2="518.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="503.00" x2="322.00" y2="503.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="487.50" x2="322.00" y2="487.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="472.00" x2="322.00" y2="472.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <text x="325.00" y="476.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">80</text>
+  <text x="325.00" y="538.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">0</text>
+  <rect x="30.87" y="519.08" width="14.60" height="14.92" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="57.42" y="518.99" width="14.60" height="15.01" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="84.25" y="514.84" width="14.60" height="19.16" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="111.09" y="512.31" width="14.60" height="21.69" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="137.34" y="515.38" width="14.60" height="18.62" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="163.89" y="514.19" width="14.60" height="19.81" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="190.72" y="510.75" width="14.60" height="23.25" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="217.56" y="505.93" width="14.60" height="28.07" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="243.82" y="509.02" width="14.60" height="24.98" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="270.36" y="509.31" width="14.60" height="24.69" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="297.20" y="508.59" width="14.60" height="25.41" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="297.20" y="507.69" width="14.60" height="0.90" rx="0.0" fill="#FCDADB" stroke="#EE454C" stroke-width="0.8"/>
+  <path d="M38.17,529.04 L64.71,527.67 L91.55,527.60 L118.39,522.82 L144.64,523.97 L171.19,521.18 L198.02,519.41 L224.86,517.43 L251.12,519.28 L277.66,510.66 L304.50,507.69" fill="none" stroke="#261F1F" stroke-width="1.6"/>
+  <circle cx="38.17" cy="529.04" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="64.71" cy="527.67" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="91.55" cy="527.60" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="118.39" cy="522.82" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="144.64" cy="523.97" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="171.19" cy="521.18" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="198.02" cy="519.41" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="224.86" cy="517.43" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="251.12" cy="519.28" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="277.66" cy="510.66" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="304.50" cy="507.69" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <line x1="16.00" y1="534.00" x2="322.00" y2="534.00" stroke="#818690" stroke-width="0.9"/>
+  <svg x="16.00" y="553.47" width="89.18" height="19.06" viewBox="-0.096 -0.095 337.793 72.189" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Microsoft">
+    <title>Microsoft</title>
+    <path fill="#737373" d="M140.4,14.4v43.2h-7.5V23.7h-0.1l-13.4,33.9h-5l-13.7-33.9h-0.1v33.9h-6.9V14.4h10.8l12.4,32h0.2l13.1-32H140.4 z M146.6,17.7c0-1.2,0.4-2.2,1.3-3c0.9-0.8,1.9-1.2,3.1-1.2c1.3,0,2.4,0.4,3.2,1.2s1.3,1.8,1.3,3c0,1.2-0.4,2.2-1.3,3 c-0.9,0.8-1.9,1.2-3.2,1.2s-2.3-0.4-3.1-1.2C147.1,19.8,146.6,18.8,146.6,17.7z M154.7,26.6v31h-7.3v-31H154.7z M176.8,52.3 c1.1,0,2.3-0.2,3.6-0.8c1.3-0.5,2.5-1.2,3.6-2v6.8c-1.2,0.7-2.5,1.2-4,1.5c-1.5,0.3-3.1,0.5-4.9,0.5c-4.6,0-8.3-1.4-11.1-4.3 c-2.9-2.9-4.3-6.6-4.3-11c0-5,1.5-9.1,4.4-12.3c2.9-3.2,7-4.8,12.4-4.8c1.4,0,2.8,0.2,4.1,0.5c1.4,0.3,2.5,0.8,3.3,1.2v7 c-1.1-0.8-2.3-1.5-3.4-1.9c-1.2-0.4-2.4-0.7-3.6-0.7c-2.9,0-5.2,0.9-7,2.8s-2.6,4.4-2.6,7.6c0,3.1,0.9,5.6,2.6,7.3 C171.6,51.4,173.9,52.3,176.8,52.3z M204.7,26.1c0.6,0,1.1,0,1.6,0.1s0.9,0.2,1.2,0.3v7.4c-0.4-0.3-0.9-0.6-1.7-0.8 s-1.6-0.4-2.7-0.4c-1.8,0-3.3,0.8-4.5,2.3s-1.9,3.8-1.9,7v15.6h-7.3v-31h7.3v4.9h0.1c0.7-1.7,1.7-3,3-4 C201.2,26.6,202.8,26.1,204.7,26.1z M207.9,42.6c0-5.1,1.5-9.2,4.3-12.2c2.9-3,6.9-4.5,12-4.5c4.8,0,8.6,1.4,11.3,4.3 s4.1,6.8,4.1,11.7c0,5-1.5,9-4.3,12c-2.9,3-6.8,4.5-11.8,4.5c-4.8,0-8.6-1.4-11.4-4.2C209.3,51.3,207.9,47.4,207.9,42.6z M215.5,42.3c0,3.2,0.7,5.7,2.2,7.4s3.6,2.6,6.3,2.6c2.6,0,4.7-0.8,6.1-2.6c1.4-1.7,2.1-4.2,2.1-7.6c0-3.3-0.7-5.8-2.1-7.6 c-1.4-1.7-3.5-2.6-6-2.6c-2.7,0-4.7,0.9-6.2,2.7C216.2,36.5,215.5,39,215.5,42.3z M250.5,34.8c0,1,0.3,1.9,1,2.5 c0.7,0.6,2.1,1.3,4.4,2.2c2.9,1.2,5,2.5,6.1,3.9c1.2,1.5,1.8,3.2,1.8,5.3c0,2.9-1.1,5.2-3.4,7c-2.2,1.8-5.3,2.6-9.1,2.6 c-1.3,0-2.7-0.2-4.3-0.5c-1.6-0.3-2.9-0.7-4-1.2v-7.2c1.3,0.9,2.8,1.7,4.3,2.2c1.5,0.5,2.9,0.8,4.2,0.8c1.6,0,2.9-0.2,3.6-0.7 c0.8-0.5,1.2-1.2,1.2-2.3c0-1-0.4-1.8-1.2-2.6c-0.8-0.7-2.4-1.5-4.6-2.4c-2.7-1.1-4.6-2.4-5.7-3.8s-1.7-3.2-1.7-5.4 c0-2.8,1.1-5.1,3.3-6.9c2.2-1.8,5.1-2.7,8.6-2.7c1.1,0,2.3,0.1,3.6,0.4s2.5,0.6,3.4,0.9V34c-1-0.6-2.1-1.2-3.4-1.7 c-1.3-0.5-2.6-0.7-3.8-0.7c-1.4,0-2.5,0.3-3.2,0.8C250.9,33.1,250.5,33.8,250.5,34.8z M266.9,42.6c0-5.1,1.5-9.2,4.3-12.2 c2.9-3,6.9-4.5,12-4.5c4.8,0,8.6,1.4,11.3,4.3s4.1,6.8,4.1,11.7c0,5-1.5,9-4.3,12c-2.9,3-6.8,4.5-11.8,4.5c-4.8,0-8.6-1.4-11.4-4.2 C268.4,51.3,266.9,47.4,266.9,42.6z M274.5,42.3c0,3.2,0.7,5.7,2.2,7.4s3.6,2.6,6.3,2.6c2.6,0,4.7-0.8,6.1-2.6 c1.4-1.7,2.1-4.2,2.1-7.6c0-3.3-0.7-5.8-2.1-7.6c-1.4-1.7-3.5-2.6-6-2.6c-2.7,0-4.7,0.9-6.2,2.7C275.3,36.5,274.5,39,274.5,42.3z M322.9,32.6h-10.9v25h-7.4v-25h-5.2v-6h5.2v-4.3c0-3.2,1.1-5.9,3.2-8s4.8-3.1,8.1-3.1c0.9,0,1.7,0.1,2.4,0.1s1.3,0.2,1.8,0.4v6.3 c-0.2-0.1-0.7-0.3-1.3-0.5c-0.6-0.2-1.3-0.3-2.1-0.3c-1.5,0-2.7,0.5-3.5,1.4c-0.8,0.9-1.2,2.4-1.2,4.2v3.7h10.9v-7l7.3-2.2v9.2h7.4 v6h-7.4v14.5c0,1.9,0.4,3.2,1,4c0.7,0.8,1.8,1.2,3.3,1.2c0.4,0,0.9-0.1,1.5-0.3c0.6-0.2,1.1-0.4,1.5-0.7v6c-0.5,0.3-1.2,0.5-2.3,0.7 c-1.1,0.2-2.1,0.3-3.2,0.3c-3.1,0-5.4-0.8-6.9-2.4c-1.5-1.6-2.3-4.1-2.3-7.4L322.9,32.6L322.9,32.6z"/>
+    <rect fill="#F25022" width="34.2" height="34.2"/>
+    <rect x="37.8" fill="#7FBA00" width="34.2" height="34.2"/>
+    <rect y="37.8" fill="#00A4EF" width="34.2" height="34.2"/>
+    <rect x="37.8" y="37.8" fill="#FFB900" width="34.2" height="34.2"/>
+  </svg>
+  <text x="344.00" y="568.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="14.0" font-weight="bold" text-anchor="end" fill="#261F1F">+18.6</text>
+  <rect x="288.90" y="557.00" width="12.00" height="13.00" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="1.0"/>
+  <line x1="16.00" y1="646.00" x2="322.00" y2="646.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="630.50" x2="322.00" y2="630.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="615.00" x2="322.00" y2="615.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="599.50" x2="322.00" y2="599.50" stroke="#E6E7E9" stroke-width="0.6"/>
+  <line x1="16.00" y1="584.00" x2="322.00" y2="584.00" stroke="#E6E7E9" stroke-width="0.6"/>
+  <text x="325.00" y="588.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">80</text>
+  <text x="325.00" y="650.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10.5" text-anchor="start" fill="#261F1F">0</text>
+  <rect x="30.87" y="621.26" width="14.60" height="24.74" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="57.42" y="617.17" width="14.60" height="28.83" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="84.25" y="619.51" width="14.60" height="26.49" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="111.09" y="628.72" width="14.60" height="17.28" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="137.34" y="617.29" width="14.60" height="28.71" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="163.89" y="612.95" width="14.60" height="33.05" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="190.72" y="611.08" width="14.60" height="34.92" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="217.56" y="618.29" width="14.60" height="27.71" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="243.82" y="609.82" width="14.60" height="36.18" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="270.36" y="603.03" width="14.60" height="42.97" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <rect x="297.20" y="601.05" width="14.60" height="44.95" rx="0.0" fill="#B8EAD9" stroke="#14B880" stroke-width="0.8"/>
+  <path d="M38.17,637.51 L64.71,635.25 L91.55,634.43 L118.39,633.75 L144.64,633.02 L171.19,632.76 L198.02,630.97 L224.86,622.85 L251.12,622.07 L277.66,618.25 L304.50,615.49" fill="none" stroke="#261F1F" stroke-width="1.6"/>
+  <circle cx="38.17" cy="637.51" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="64.71" cy="635.25" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="91.55" cy="634.43" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="118.39" cy="633.75" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="144.64" cy="633.02" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="171.19" cy="632.76" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="198.02" cy="630.97" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="224.86" cy="622.85" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="251.12" cy="622.07" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="277.66" cy="618.25" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <circle cx="304.50" cy="615.49" r="2.00" fill="#261F1F" stroke="none" stroke-width="1.0"/>
+  <line x1="16.00" y1="646.00" x2="322.00" y2="646.00" stroke="#818690" stroke-width="0.9"/>
+  <line x1="25.04" y1="650.00" x2="25.04" y2="658.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="78.43" y="668.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">2024</text>
+  <line x1="131.81" y1="650.00" x2="131.81" y2="658.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="185.04" y="668.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">2025</text>
+  <line x1="238.28" y1="650.00" x2="238.28" y2="658.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="280.14" y="668.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">2026</text>
+  <text x="16.00" y="698.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Taken in by the business: operating cash flow, what</text>
+  <text x="16.00" y="714.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">sales bring in once wages, suppliers and taxes are paid.</text>
+  <text x="16.00" y="731.75" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Spent to build: purchases of property and equipment</text>
+  <text x="16.00" y="748.62" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">(land, buildings, servers), leases left out. When the line</text>
+  <text x="16.00" y="765.50" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">rises above the bar, the company builds more than its</text>
+  <text x="16.00" y="782.38" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">business brings in and fills the gap with its cash, with</text>
+  <text x="16.00" y="799.25" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">loans or with shares. Oracle's quarters end in</text>
+  <text x="16.00" y="816.12" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">February, May, August and November; Microsoft's</text>
+  <text x="16.00" y="833.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">fiscal year starts in July. Amazon publishes a slightly</text>
+  <text x="16.00" y="849.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">smaller gap: it also deducts what equipment sales and</text>
+  <text x="16.00" y="866.75" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">incentives bring in. Sources: 10-Q and 10-K filings</text>
+  <text x="16.00" y="883.62" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">with the SEC, read on 3 December 2026. Google</text>
+  <text x="16.00" y="900.50" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">stands for its parent company, Alphabet.</text>
+</svg>

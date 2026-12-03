@@ -80,11 +80,31 @@ sellers' own geographic revenue disclosures (China, ten sellers). It is kept apa
 | `source_title`, `source_url` | the filing, release or article |
 | `quote_or_note` | the sentence of the source, or how the number was read |
 
+## `hyperscaler_cash.csv` (55 rows, one per company and quarter since 2024)
+
+Rebuilt by `python tools/sec_cash.py` from the XBRL company facts of the SEC saved in `data/sec/` (fetched on
+3 December 2026). A 10-Q's cash-flow statement runs from the start of the fiscal year: a quarter is the three-month
+amount when one is filed, else the year-to-date amount minus that of the quarter before.
+
+| column | meaning |
+|---|---|
+| `company` | the node of the dataset (`google` for Alphabet) |
+| `filer` | the company that files with the SEC |
+| `period_end` | last day of the fiscal quarter (Oracle's quarters end in February, May, August and November) |
+| `ocf_bn` | net cash provided by operating activities, bn USD |
+| `capex_bn` | purchases of property and equipment as filed, gross, bn USD (finance leases left out) |
+| `fcf_bn` | `ocf_bn` minus `capex_bn` |
+| `capex_concept` | the XBRL concept read for `capex_bn` |
+| `form`, `accession`, `source_url` | the last filing that reports the quarter, and its folder on EDGAR |
+
 ## `results/`
 
 `results/measures.json` holds every number quoted in the report, with the conventions above.
 `results/tables/*.csv` hold the tables the figures and the report read. `results/tables/montecarlo_*.csv` hold
-the 2,000 draws of each uncertainty scenario (seed 20261122).
+the 2,000 draws of each uncertainty scenario (seed 20261122). `results/tables/lab_chain_H1.csv` gives, for each of
+the two labs and each seller it buys from, what the lab promises (`promised_mid`, `promised_low`, one year for yearly
+contracts), the lab's share of everything the buyers in the dataset promise that seller (`share_of_seller_inflow`)
+and the promise over the seller's value (`promised_over_value`).
 
 
 ## `debt/instruments.csv` (206 rows, one per debt instrument, facility, guarantee or lease commitment)

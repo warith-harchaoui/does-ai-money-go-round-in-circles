@@ -13,3 +13,8 @@ jobs:
       - run: make all
       - name: the numbers of the report are reproduced exactly
         run: git diff --exit-code report/gen
+      - name: the figures are redrawn from the tables, with the fonts of fonts/
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
+          make figures

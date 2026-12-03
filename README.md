@@ -56,6 +56,7 @@ GitHub shows every CSV file below as a searchable table: click one to browse it.
 | [`data/debt/lenders.csv`](data/debt/lenders.csv) | 38 | the lenders and their type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | maturity schedules from the filings |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | equity raised on public markets |
+| [`data/hyperscaler_cash.csv`](data/hyperscaler_cash.csv) | 55 | operating cash flow and capital spending of Amazon, Alphabet, Microsoft, Meta and Oracle, quarter by quarter since 2024, from their SEC filings (rebuilt by `tools/sec_cash.py` from the XBRL facts saved in `data/sec/`) |
 
 The column-by-column description is in [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
 
@@ -66,9 +67,12 @@ scenario).
 
 ## The figures
 
-[`figures/`](figures/) holds the eight figures of the study in French and in English, each as SVG, PDF and PNG, and a
-phone version (360 wide, `-mobile`) of the seven figures of the blog post. They were drawn with **[sprezzature.ai](https://sprezzature.ai)**,
-the proprietary figure tool of [deraison.ai](https://deraison.ai); the SVG files are plain, readable SVG.
+[`figures/`](figures/) holds the ten figures of the study in French and in English, each as SVG, PDF and PNG, and a
+phone version (360 wide, `-mobile`) of the nine figures of the blog post. `make figures` redraws all of them from
+the tables, with the code of this repository and no outside figure library: the SVG is written by hand
+(`src/csai/svg.py`, `src/csai/figures.py`, `src/csai/figmobile/`), the logos are placed at equal visual weight,
+measured on their ink (`src/csai/marks.py`), and rsvg-convert turns each SVG into PDF and PNG. The logos name the
+companies, as a newspaper does.
 
 | figure | file (English) |
 |---|---|
@@ -80,6 +84,8 @@ the proprietary figure tool of [deraison.ai](https://deraison.ai); the SVG files
 | Public AI money enters at both ends of the chain | [`figures/etats-en.svg`](figures/etats-en.svg) |
 | Two bubbles, two paths of the loss: where AI stands | [`figures/bulles-en.svg`](figures/bulles-en.svg) |
 | Who borrows for AI, how much, and from whom | [`figures/dette-en.svg`](figures/dette-en.svg) |
+| If OpenAI stopped paying: who is waiting for its money and what each one already owes | [`figures/chaine-en.svg`](figures/chaine-en.svg) |
+| What the cloud giants take in and what they spend to build | [`figures/tresorerie-en.svg`](figures/tresorerie-en.svg) |
 
 ## Recompute everything
 
@@ -90,6 +96,7 @@ The measures, the debt layer and every number quoted in the report are recompute
 conda env create -f environment.yaml      # or: pip install -r requirements.txt
 conda activate does-ai-money-go-round-in-circles
 make all                                  # results/, results/debt/ and report/gen/*/nombres.tex
+make figures                              # every figure, SVG, PDF and PNG (needs rsvg-convert and the fonts of fonts/)
 make report                               # both PDF reports (needs TeX Live with LuaLaTeX and biber)
 make check                                # consistency checks on every table of data/
 ```
@@ -99,6 +106,9 @@ make check                                # consistency checks on every table of
 - `src/csai/measures.py` computes the round-trip share, the Finn cycling index, the exposure of each seller, the
   concentration of buyers and the Monte Carlo ranges.
 - `src/csai/debt.py` computes the debt layer: totals, borrowers, lenders, collateral, maturities.
+- `src/csai/figures.py` and `src/csai/figmobile/` draw the figures from `results/` and `data/`; no number is typed
+  in them.
+- `tools/sec_cash.py` rebuilds `data/hyperscaler_cash.csv` from the SEC's XBRL facts kept in `data/sec/`.
 - `report/tools/gen_numbers.py` writes every number of the report as a LaTeX macro: the chapters never type a number
   that comes from the data.
 
@@ -111,12 +121,14 @@ column says how it was obtained and which assumptions it rests on.
 
 ## Licenses
 
-- Code (`src/`, `report/tools/`, `report/build.sh`, `Makefile`): [BSD 3-Clause](LICENSE).
+- Code (`src/`, `tools/`, `report/tools/`, `report/build.sh`, `Makefile`): [BSD 3-Clause](LICENSE).
 - Data, results, figures and report: [CC BY 4.0](LICENSE-DATA.md). Credit: Warith Harchaoui, *Does AI money go round
   in circles?*, deraison.ai, 2026.
 - Logos (`data/logos/`) remain the trademarks of their owners; each file's origin and license is in
   [`data/logos/SOURCES.csv`](data/logos/SOURCES.csv). Flags (`data/flags/`) are in the public domain
   ([`data/flags/SOURCES.csv`](data/flags/SOURCES.csv)).
+- Fonts (`fonts/`): Latin Modern, by the GUST e-foundry, under the
+  [GUST Font License](fonts/GUST-FONT-LICENSE.TXT).
 
 ## Cite
 

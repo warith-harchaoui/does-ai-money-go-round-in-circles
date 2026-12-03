@@ -82,11 +82,33 @@ flux restent à part dans tout compte de l'argent public.
 | `source_title`, `source_url` | le document déposé, le communiqué ou l'article |
 | `quote_or_note` | la phrase de la source, ou la façon dont le nombre a été lu |
 
+## `hyperscaler_cash.csv` (55 lignes, une par entreprise et par trimestre depuis 2024)
+
+Refait par `python tools/sec_cash.py` à partir des données XBRL de la SEC gardées dans `data/sec/` (récupérées le
+3 décembre 2026). Le tableau des flux de trésorerie d'un 10-Q court depuis le début de l'exercice : un trimestre est
+le montant sur trois mois quand il est déposé, sinon le cumul depuis le début de l'exercice moins celui du trimestre
+précédent.
+
+| colonne | sens |
+|---|---|
+| `company` | le nœud du relevé (`google` pour Alphabet) |
+| `filer` | l'entreprise qui dépose ses comptes à la SEC |
+| `period_end` | dernier jour du trimestre de l'exercice (ceux d'Oracle finissent en février, mai, août et novembre) |
+| `ocf_bn` | flux de trésorerie d'exploitation, en milliards de dollars |
+| `capex_bn` | achats d'immobilisations tels que déposés, bruts, en milliards de dollars (hors contrats de location-financement) |
+| `fcf_bn` | `ocf_bn` moins `capex_bn` |
+| `capex_concept` | le concept XBRL lu pour `capex_bn` |
+| `form`, `accession`, `source_url` | le dernier dépôt qui donne le trimestre, et son dossier sur EDGAR |
+
 ## `results/`
 
 `results/measures.json` contient chaque nombre cité dans le rapport, avec les conventions ci-dessus.
 `results/tables/*.csv` contient les tables que lisent les figures et le rapport. `results/tables/montecarlo_*.csv`
 contient les 2 000 tirages de chaque scénario d'incertitude (graine aléatoire 20261122).
+`results/tables/lab_chain_H1.csv` donne, pour chacun des deux laboratoires et chaque vendeur auquel il achète, ce
+que le laboratoire promet (`promised_mid`, `promised_low`, un an pour les contrats annuels), sa part dans tout ce que
+les acheteurs du relevé promettent à ce vendeur (`share_of_seller_inflow`) et la promesse rapportée à la valeur du
+vendeur (`promised_over_value`).
 
 
 ## `debt/instruments.csv` (206 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
