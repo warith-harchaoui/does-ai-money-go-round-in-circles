@@ -13,7 +13,7 @@ BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DA
 __author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
-import re, sys, glob
+import re, glob
 from xml.dom import minidom
 
 # Where the numbers of each figure come from, keyed by the figure's base name (the file name without its

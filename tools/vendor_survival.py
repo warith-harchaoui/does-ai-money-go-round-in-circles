@@ -167,17 +167,27 @@ def main() -> None:
     larger of the remaining performance obligations and the lease payments still to be received, over monthly revenue.
     The sellers of ``NOT_COVERED`` are written with their reason in English and French. Then writes
     ``data/dependence/backlog_allocation.csv`` through ``allocate``, and prints both tables.
+
+    Raises
+    ------
+    ValueError
+        When a covered seller's file lacks revenue, operating income over the revenue's period, cash, or both kinds of
+        backlog; the message names the seller and the missing amount.
     """
     rows = []
     for co, cik in CIK.items():
         # us-gaap facts of the filer, saved from the SEC's company facts API
-        g = json.loads((RAW / f"{co}.json").read_text())["facts"]["us-gaap"]
+        g = json.loads((RAW / f"{co}.json").read_text(encoding="utf-8"))["facts"]["us-gaap"]
         # latest revenue fact of each revenue concept
         revs = [x for x in (last(g, [k], instant=False) for k in REVENUE) if x]
+        if not revs:
+            raise ValueError(f"{co}: no revenue filed since 2025 ({', '.join(REVENUE)})")
         rev = max(revs, key=lambda x: (months_in(x) == 3, x["end"]))  # latest quarter; on a tie, total revenue
         # operating income over the same period as revenue, latest filing
-        opi = [x for x in g["OperatingIncomeLoss"]["units"]["USD"]
+        opi = [x for x in g.get("OperatingIncomeLoss", {}).get("units", {}).get("USD", [])
                if x.get("start") == rev["start"] and x["end"] == rev["end"]]
+        if not opi:
+            raise ValueError(f"{co}: no operating income filed for {rev['start']} to {rev['end']}")
         opi = max(opi, key=lambda x: x["filed"])
         # 3 for a quarter, 12 for a year (Nebius files a 20-F)
         n = months_in(rev)
@@ -187,6 +197,10 @@ def main() -> None:
         cash = last(g, ["CashAndCashEquivalentsAtCarryingValue"], instant=True)
         rpo = last(g, ["RevenueRemainingPerformanceObligation"], instant=True)
         lease = last(g, ["LessorOperatingLeasePaymentsToBeReceived"], instant=True)
+        if cash is None:
+            raise ValueError(f"{co}: no cash filed since 2025 (CashAndCashEquivalentsAtCarryingValue)")
+        if rpo is None and lease is None:
+            raise ValueError(f"{co}: neither remaining performance obligations nor lease payments filed since 2025")
         # backlog: remaining performance obligations or lease payments still to be received, whichever is larger
         back = max([b for b in (rpo, lease) if b], key=lambda b: b["val"])
         url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{rev['accn'].replace('-', '')}/"

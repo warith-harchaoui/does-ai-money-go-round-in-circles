@@ -25,7 +25,7 @@ import math
 import pandas as pd
 
 from .. import svg as S
-from ..figures import (DATA_CLEAN, DATA_CUR, BLUE, priced_count, BROWN, LIGHT, ORANGE, OTHER_COMPUTE, PURPLE, RED, RENTERS, ROOT, SMALL, TURQUOISE,
+from ..figures import (DATA_CLEAN, BLUE, priced_count, BROWN, LIGHT, ORANGE, OTHER_COMPUTE, PURPLE, RED, RENTERS, SMALL, TURQUOISE,
                        VEHICLE_NAMES, fmt, logo_row, money, net_of_tranches, nodes)
 from ..i18n import has, tr
 
@@ -68,9 +68,9 @@ def figure(lang: str) -> S.Svg:
     fs = fs[fs.current].copy()
     fs["col"] = fs.company.map(nd.layer).fillna("public")
     fs.loc[fs.company.isin(RENTERS), "col"] = "renters"
-    # Amount of a flow: stock plus yearly money. Without fillna, a flow that lacks either value gets NaN and
-    # drops out of the sums below.
-    fs["v"] = (fs.stock_mid + fs.yearly_mid)
+    # Amount of a flow: stock plus yearly money. A missing part counts as zero, so a flow that publishes only one
+    # of the two still reaches the sums below; a flow with no published amount adds zero either way.
+    fs["v"] = fs.stock_mid.fillna(0) + fs.yearly_mid.fillna(0)
     # Kinds of money in display order, then their labels (the desktop figure's lines joined by a space) and colours.
     types = ["subsidy", "public_purchase", "equity_or_commitment", "portfolio", "national_purchases"]
     TL = {ty: " ".join(tr(f"etats.kind.{ty}", lang)) for ty in types}

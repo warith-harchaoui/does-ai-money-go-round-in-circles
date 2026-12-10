@@ -92,8 +92,8 @@ def figure(lang: str) -> S.Svg:
     # x of the arrow between the two logos; the investee's logo starts 12 units after it.
     ax = x0 + lw + 12
     # One logo size shared by both columns (the smaller of the two fits), so every logo reads at the same scale.
-    col = min(col_size([(i, name(i, lang, nd)) for i in rt.investor], lw, 26, "end"),
-              col_size([(i, name(i, lang, nd)) for i in rt.investee], aw, 26, "start"))
+    col = min(col_size([(i, name(i, lang, nd)) for i in rt.investor], 26, "end"),
+              col_size([(i, name(i, lang, nd)) for i in rt.investee], 26, "start"))
     for n, r in rt.iterrows():
         y = top + n * row_h
         logo_or_name(s, r.investor, name(r.investor, lang, nd), x0, y - 4, lw, 26, anchor="end", col=col)

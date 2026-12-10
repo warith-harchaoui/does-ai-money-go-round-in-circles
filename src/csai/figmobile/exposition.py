@@ -77,7 +77,7 @@ def figure(lang: str) -> S.Svg:
     s.text(R, top - 32, tr("exposition.value_head", lang), size=SMALL, anchor="end")
     s.text(R, top - 14, tr("common.bn", lang), size=SMALL, anchor="end")
 
-    col = col_size([(i, name(i, lang, nd)) for i in ex.index], logo_w, logo_h, anchor="start")
+    col = col_size([(i, name(i, lang, nd)) for i in ex.index], logo_h, anchor="start")
     for n, (i, r) in enumerate(ex.iterrows()):
         y = top + n * row_h
         c = S.LAYER_COLOR[r.layer]

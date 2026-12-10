@@ -27,14 +27,13 @@ import pandas as pd
 from . import svg as S
 from .i18n import has, tr
 from .measures import net_of_tranches
-from .svg import BLUE, BROWN, GREEN, INK, LIGHT, NEUTRAL, ORANGE, PINK, PURPLE, RED, RULE, TURQUOISE, fmt, pct
+from .svg import BLUE, BROWN, GREEN, INK, LIGHT, NEUTRAL, ORANGE, PURPLE, RED, TURQUOISE, fmt, pct
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
 TAB = RES / "tables"
 OUT = ROOT / "figures"
-DATA_CLEAN = ROOT / "data"                      # nodes and flows
-DATA_CUR = ROOT / "data"                        # external anchors, the cloud giants' cash
+DATA_CLEAN = ROOT / "data"                      # nodes, flows, external anchors, the cloud giants' cash
 DEBT_CLEAN = ROOT / "results" / "debt"           # the debt instruments, as csai.debt writes them
 # Layout units: every coordinate below is an SVG user unit, one pixel at scale 1; y grows downward.
 W = 640                 # width of every desktop figure
@@ -143,7 +142,7 @@ def fig_boucle(lang: str) -> S.Svg:
     # yearly contracts counted one year (H1), mid estimates
     P = pd.read_csv(TAB / "layers_purchase_H1_mid.csv", index_col=0)
     I = pd.read_csv(TAB / "layers_investment_H1_mid.csv", index_col=0)
-    A = pd.read_csv(DATA_CUR / "external_anchors.csv").set_index("key").value
+    A = pd.read_csv(DATA_CLEAN / "external_anchors.csv").set_index("key").value
     fs = pd.read_csv(DATA_CLEAN / "flows_states.csv")
     # current state subsidies; an undisclosed amount counts as zero
     subs = (fs[(fs.money_type == "subsidy") & fs.current].stock_mid.fillna(0)).sum()
@@ -306,8 +305,8 @@ def fig_aller_retour(lang: str) -> S.Svg:
         if gx <= vmax:
             s.line(x0 + gx * sc, top - 6, x0 + gx * sc, top + row_h * len(rt) - 4, stroke=S.RULE_SOFT, sw=0.8)
     # one size for both columns: a logo of median weight fills 65 % of the 28-unit slot centred on the bar
-    col = min(col_size([(i, name(i, lang, nd)) for i in rt.investor], 92, 28, "end"),
-              col_size([(i, name(i, lang, nd)) for i in rt.investee], 82, 28, "start"))
+    col = min(col_size([(i, name(i, lang, nd)) for i in rt.investor], 28, "end"),
+              col_size([(i, name(i, lang, nd)) for i in rt.investee], 28, "start"))
     for n, r in rt.iterrows():
         y = top + n * row_h             # top of the row
         logo_or_name(s, r.investor, name(r.investor, lang, nd), 18, y - 3, 92, 28, anchor="end", col=col)
@@ -465,7 +464,7 @@ def fig_promesses(lang: str) -> S.Svg:
     s.text(x0 + 30, 25, tr("promesses.legend_promises", lang), size=SMALL)
     s.rect(x0 + 250, 14, 22, 12, fill=LIGHT[GREEN], stroke=GREEN, sw=1.0)
     s.text(x0 + 280, 25, tr("promesses.legend_revenue", lang), size=SMALL)
-    pcol = col_size([(r[0], r[0]) for r in rows], 110, 22, "start")   # one size for the labs' headings
+    pcol = col_size([(r[0], r[0]) for r in rows], 22, "start")   # one size for the labs' headings
     for n, (lab, what, prom, rev) in enumerate(rows):
         y = top + n * row_h             # baseline of the row's heading
         # the logo's slot is centered on the capitals of the heading text, then the text follows the logo
@@ -522,7 +521,7 @@ def fig_exposition(lang: str) -> S.Svg:
     for v in (0.01, 0.1, 1, 10):
         s.line(X(v), top - 8, X(v), top + row_h * len(ex) - 6, stroke=S.RULE_SOFT, sw=0.8)
     s.text(x1 + 12, top - 14, tr("exposition.ratio_head", lang), size=SMALL)
-    col = col_size([(i, name(i, lang, nd)) for i in ex.index], x0 - 28, 26)   # one size for the column of sellers
+    col = col_size([(i, name(i, lang, nd)) for i in ex.index], 26)   # one size for the column of sellers
     for n, (i, r) in enumerate(ex.iterrows()):
         y = top + n * row_h
         c = S.LAYER_COLOR[r.layer]
@@ -664,8 +663,9 @@ def fig_etats(lang: str) -> S.Svg:
     # project; the renters get their own column
     fs["col"] = fs.company.map(nd.layer).fillna("public")
     fs.loc[fs.company.isin(RENTERS), "col"] = "renters"
-    # amount: stock plus one year of yearly money, billions of US dollars (NaN when either part is missing)
-    fs["v"] = (fs.stock_mid + fs.yearly_mid)
+    # amount: stock plus one year of yearly money, billions of US dollars; a missing part counts as zero, so a flow
+    # that publishes only one of the two still reaches the sums
+    fs["v"] = fs.stock_mid.fillna(0) + fs.yearly_mid.fillna(0)
     types = ["subsidy", "public_purchase", "equity_or_commitment", "portfolio", "national_purchases"]
     # the row labels, one or two lines each, are the etats.kind texts of i18n.yaml
     TC = {"subsidy": PURPLE, "public_purchase": BLUE, "equity_or_commitment": ORANGE, "portfolio": BROWN,
@@ -898,8 +898,8 @@ def logo_entry(nid: str, label: str, anchor: str = "end") -> tuple[str, str | No
     return nid, (label if anchor == "end" and S.logo_ratio(nid) < 1.5 else None)
 
 
-def col_size(items: list[tuple[str, str]], w: float, h: float, anchor: str = "end") -> float:
-    """Return the shared size of a column of logos facing bars (svg.column_size), each in a w x h slot.
+def col_size(items: list[tuple[str, str]], h: float, anchor: str = "end") -> float:
+    """Return the shared size of a column of logos facing bars (svg.column_size), each in a slot of height h.
 
     Actors without a logo are left out of the computation.
 
@@ -907,8 +907,6 @@ def col_size(items: list[tuple[str, str]], w: float, h: float, anchor: str = "en
     ----------
     items : list[tuple[str, str]]
         One (actor id, printed name) pair per row of the column.
-    w : float
-        Width of each slot, in user units.
     h : float
         Height of each slot, in user units.
     anchor : str, optional
@@ -920,7 +918,7 @@ def col_size(items: list[tuple[str, str]], w: float, h: float, anchor: str = "en
     float
         The shared size.
     """
-    return S.column_size([logo_entry(i, lab, anchor) for i, lab in items if S.has_logo(i)], w, h)
+    return S.column_size([logo_entry(i, lab, anchor) for i, lab in items if S.has_logo(i)], h)
 
 
 def logo_or_name(s: S.Svg, nid: str, label: str, x: float, y: float, w: float, h: float, anchor="end",
@@ -1051,7 +1049,6 @@ def fig_dette(lang: str) -> S.Svg:
     # the lenders named by the sources, by amount lent, largest first
     lt = pd.read_csv(TAB / "debt_by_lender.csv")
     lt = lt[lt.lender_id.isin(NAMED_LENDERS)].groupby("lender_id", sort=False).bn_mid.sum().sort_values(ascending=False)
-    lenders_w_logo = [i for i in lt.index if S.has_logo(i)]
     H = top + row_h * len(bb) + 214
     s = S.Svg(W, H, tr("dette.title", lang), tr("dette.desc", lang), lang)
     x0, x1 = 128, 418
@@ -1083,7 +1080,7 @@ def fig_dette(lang: str) -> S.Svg:
     for gx in range(0, int(vmax) + 1, 50):
         s.line(x0 + gx * sc, top - 4, x0 + gx * sc, top + row_h * len(bb) - 4, stroke=S.RULE_SOFT, sw=0.8)
     dash = "–"                          # an en dash, the same in every language
-    col = col_size([(i, nm(i)) for i in bb.index], x0 - 30, 28)      # one size for the column of borrowers
+    col = col_size([(i, nm(i)) for i in bb.index], 28)      # one size for the column of borrowers
     for n, (i, r) in enumerate(bb.iterrows()):
         y = top + n * row_h
         logo_or_name(s, i, nm(i), 18, y - 2, x0 - 30, 28, anchor="end", col=col)
@@ -1124,7 +1121,7 @@ def fig_dette(lang: str) -> S.Svg:
     labels = pd.read_csv(TAB / "debt_by_lender.csv").drop_duplicates("lender_id").set_index("lender_id").lender_label
     labels = labels.str.replace(" Asset Management", "", regex=False)    # shorter names for narrow cells
     xx, yy, cellw = 18, sy + 12, 120    # five cells of 120 units per row
-    lcol = col_size([(i, labels[i]) for i in lt.index], cellw - 30, 30, "start")   # one size for every lender
+    lcol = col_size([(i, labels[i]) for i in lt.index], 30, "start")   # one size for every lender
     for k, (i, v) in enumerate(lt.items()):
         cx = 18 + (k % 5) * cellw       # left to right, then the next row, 50 units lower
         cy = yy + (k // 5) * 50
@@ -1147,7 +1144,7 @@ def anchors() -> pd.Series:
     pd.Series
         The values, indexed by their key, as floats.
     """
-    return pd.read_csv(DATA_CUR / "external_anchors.csv").set_index("key").value.astype(float)
+    return pd.read_csv(DATA_CLEAN / "external_anchors.csv").set_index("key").value.astype(float)
 
 
 def chain_rows(lab: str = CHAIN_LAB) -> pd.DataFrame:
@@ -1287,12 +1284,12 @@ def fig_chaine(lang: str) -> S.Svg:
     xn = 104                            # left edge of the 7-unit-wide node
     s.rect(xn, yc - hn / 2, 7, hn, fill=S.LAYER_COLOR["models"])
     logo_or_name(s, CHAIN_LAB, name(CHAIN_LAB, lang, nd), 10, yc - 42, 90, 34, anchor="end",
-                 col=col_size([(CHAIN_LAB, name(CHAIN_LAB, lang, nd))], 90, 34))
+                 col=col_size([(CHAIN_LAB, name(CHAIN_LAB, lang, nd))], 34))
     s.lines(59, yc + 14, S.wrap(tx["total"], 84, SMALL, "sans"), size=SMALL, anchor="middle")
     y0 = yc - hn / 2                    # where the next band leaves the node; bands stack from its top
     dmax = ch.debt_mid.max()
     sc = 78 / dmax                      # the largest debt bar is 78 units long
-    col = col_size([(i, name(i, lang, nd)) for i in ch.index], xl1 - xl0, 24, anchor="start")
+    col = col_size([(i, name(i, lang, nd)) for i in ch.index], 24, anchor="start")
     for j, (i, r) in enumerate(ch.iterrows()):
         y = top + j * row_h
         c = S.LAYER_COLOR[r.layer]
@@ -1350,7 +1347,7 @@ def cash_rows() -> pd.DataFrame:
         One row per company and quarter, with ``period_end`` as a date and ``ocf_bn``, ``capex_bn``, ``fcf_bn`` in
         billions of US dollars.
     """
-    c = pd.read_csv(DATA_CUR / "hyperscaler_cash.csv", parse_dates=["period_end"])
+    c = pd.read_csv(DATA_CLEAN / "hyperscaler_cash.csv", parse_dates=["period_end"])
     return c
 
 
@@ -1419,20 +1416,16 @@ def fig_tresorerie(lang: str) -> S.Svg:
     lx, ly = 18, 20
     # three legend entries: a green swatch, a black line, a red swatch; w is the symbol's width
     for k, lab in enumerate(tx["legend"]):
+        w = 22 if k == 1 else 12
+        # the entry would pass the right margin: the whole entry, symbol and label, moves to a new line
+        if lx > 18 and lx + w + 6 + S.width(lab, SMALL) > W - 18:
+            lx, ly = 18, ly + 20
         if k == 0:
             s.rect(lx, ly - 11, 12, 13, fill=LIGHT[GREEN], stroke=GREEN, sw=1.0)
-            w = 12
         elif k == 1:
             s.line(lx, ly - 4, lx + 22, ly - 4, stroke=INK, sw=1.8)
-            w = 22
         else:
             s.rect(lx, ly - 11, 12, 13, fill=LIGHT[RED], stroke=RED, sw=1.0)
-            w = 12
-        # the entry's label would pass the right margin: move to a new line. The symbol already drawn stays
-        # on the old line, and this label is skipped
-        if lx + w + 6 + S.width(lab, SMALL) > W - 18:
-            lx, ly = 18, ly + 20
-            continue
         s.text(lx + w + 6, ly, lab, size=SMALL)
         lx += w + 6 + S.width(lab, SMALL) + 18
     x0, x1 = 120, 520
@@ -1443,7 +1436,7 @@ def fig_tresorerie(lang: str) -> S.Svg:
     Y = lambda v, yb: yb - ph * v / vmax        # amount to y in a panel whose baseline is yb (y grows downward)
     bw = 0.55 * (x1 - x0) * 91 / (t1 - t0).days  # a bar covers 55 % of a quarter's 91 days
     s.lines(W - 18, top - 26, tx["last"], size=SMALL, anchor="end", lead=1.1)
-    col = col_size([(i, name(i, lang, nd)) for i in order], x0 - 30, 28)
+    col = col_size([(i, name(i, lang, nd)) for i in order], 28)
     for j, co in enumerate(order):
         d = c[c.company == co].sort_values("period_end")
         yb = top + j * (ph + gap) + ph
@@ -1556,7 +1549,7 @@ def fig_asml(lang: str) -> S.Svg:
     vmax = float(hw.max())
     sc = (x1 - x0) / vmax               # one scale for both charts, set by the best-paid hardware maker
     s.text(24, top - 26, t["a"], size=LABEL, bold=True)
-    col = col_size([(i, name(i, lang, nd)) for i in list(hw.index) + list(payers.index)], x0 - 34, 24)
+    col = col_size([(i, name(i, lang, nd)) for i in list(hw.index) + list(payers.index)], 24)
     for n, (i, v) in enumerate(hw.items()):
         y = top + n * row_h
         c = ORANGE if i == "asml" else BROWN      # ASML stands out in orange, with a thicker outline

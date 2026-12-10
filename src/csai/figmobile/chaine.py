@@ -57,7 +57,7 @@ def figure(lang: str) -> S.Svg:
 
     # the lab and its total
     logo_or_name(s, CHAIN_LAB, name(CHAIN_LAB, lang, nd), L, 8, 120, 30, anchor="start",
-                 col=col_size([(CHAIN_LAB, name(CHAIN_LAB, lang, nd))], 120, 30, anchor="start"))
+                 col=col_size([(CHAIN_LAB, name(CHAIN_LAB, lang, nd))], 30, anchor="start"))
     s.text(R, 29, tx["total"], size=LABEL, anchor="end", bold=True)
 
     # legend: lender types flowing over several lines
@@ -95,7 +95,7 @@ def figure(lang: str) -> S.Svg:
     row_h = head_h + bar_h + gap
     # Bar scale: the largest debt leaves 40 units for its amount.
     sc = (R - L - 40) / ch.debt_mid.max()
-    col = col_size([(i, name(i, lang, nd)) for i in ch.index], 120, 24, anchor="start")
+    col = col_size([(i, name(i, lang, nd)) for i in ch.index], 24, anchor="start")
     for j, (i, r) in enumerate(ch.iterrows()):
         y = top + j * row_h
         logo_or_name(s, i, name(i, lang, nd), L, y, 120, 24, anchor="start", col=col)

@@ -310,15 +310,13 @@ def round_trips(P: np.ndarray, I: np.ndarray):
     return back
 
 
-def core(fc: pd.DataFrame, nodes: pd.DataFrame, v: pd.Series, ids: list[str]) -> dict:
+def core(fc: pd.DataFrame, v: pd.Series, ids: list[str]) -> dict:
     """Compute the core measures of the network on one valuation of its flows.
 
     Parameters
     ----------
     fc : pandas.DataFrame
         Flows between companies, with ``source``, ``target`` and ``kind`` columns.
-    nodes : pandas.DataFrame
-        The companies (kept for a uniform signature; not read).
     v : pandas.Series or numpy.ndarray
         Dollar value of each flow, in the row order of ``fc``; NaN counts as 0.
     ids : list of str
@@ -496,15 +494,13 @@ class Sampler:
         return x
 
 
-def monte_carlo(fc, nodes, ids, H: float, impute: bool, n: int = N_DRAWS) -> pd.DataFrame:
+def monte_carlo(fc, ids, H: float, impute: bool, n: int = N_DRAWS) -> pd.DataFrame:
     """Recompute the core measures on ``n`` random valuations of the flows.
 
     Parameters
     ----------
     fc : pandas.DataFrame
         Flows between companies, as read by :class:`Sampler`.
-    nodes : pandas.DataFrame
-        The companies, passed to :func:`core`.
     ids : list of str
         Company ids, passed to :func:`core`.
     H : float
@@ -535,7 +531,7 @@ def monte_carlo(fc, nodes, ids, H: float, impute: bool, n: int = N_DRAWS) -> pd.
     # in the results are kept.
     for _ in range(n):
         v = sampler.draw(rng, impute)
-        c = core(fc, nodes, v, ids)
+        c = core(fc, v, ids)
         rows.append({
             "labs_share_of_purchases": c["labs_share_of_purchases"],
             "roundtrip_share_of_purchases": c["roundtrip_share_of_purchases"],
@@ -942,7 +938,7 @@ def main() -> None:
     for H in (1, 5):
         for which in ("low", "mid", "high"):
             v = value(fcc, which, H)
-            c = core(fcc, nodes, v, ids)
+            c = core(fcc, v, ids)
             det[f"H{H}_{which}"] = {k: (num(x) if not isinstance(x, dict) else
                                         {l: ({kk: num(vv) for kk, vv in d.items()} if isinstance(d, dict)
                                              else num(d)) for l, d in x.items()})
@@ -988,7 +984,7 @@ def main() -> None:
         for imp in (False, True):
             # Four settings: H = 1 or 5, undisclosed flows at 0 (zero) or imputed from donors (impute). Every draw goes
             # to a CSV; the JSON keeps the 5th, 50th and 95th percentiles.
-            mc = monte_carlo(fcc, nodes, ids, H, imp)
+            mc = monte_carlo(fcc, ids, H, imp)
             key = f"H{H}_{'impute' if imp else 'zero'}"
             mc.to_csv(TAB / f"montecarlo_{key}.csv", index=False)
             mcs[key] = summarize(mc)

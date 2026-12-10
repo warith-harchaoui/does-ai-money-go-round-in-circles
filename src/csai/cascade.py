@@ -168,8 +168,8 @@ def principal_due(t: dict, company: str, h: float, unknown_years: float = 5.0) -
     """Compute the principal a company owes between T0 and T0 + h.
 
     The schedule filed by the company is used when the dataset holds one: each period's principal is spread evenly over
-    the period, and the part falling inside the horizon is kept; the schedule stops at the first period without an end
-    date. Otherwise the counted instruments of ``csai.debt`` are used, each spread evenly between its first maturity and
+    the period, and the part falling inside the horizon is kept; the open-ended remainder ("thereafter") is spread over
+    ``unknown_years`` from the end of the last dated period. Otherwise the counted instruments of ``csai.debt`` are used, each spread evenly between its first maturity and
     one year after its last, or over ``unknown_years`` from T0 when no maturity is known.
 
     Parameters
@@ -193,15 +193,17 @@ def principal_due(t: dict, company: str, h: float, unknown_years: float = 5.0) -
     if len(s):
         # periods follow each other: each starts where the previous one ended, the first at the schedule's date; dates
         # are decimal years, to compare with T0
-        due, start = 0.0, None
+        due = 0.0
         as_of = pd.Timestamp(s["as_of"].iloc[0])
         start = as_of.year + (as_of.dayofyear / 365.25)
         for x in s.itertuples():
-            # an open-ended period ("thereafter") has no end date: counting stops there
             if pd.isna(x.period_end):
-                break
-            e = pd.Timestamp(x.period_end)
-            end = e.year + e.dayofyear / 365.25
+                # an open-ended period ("thereafter") has no end date: its principal is spread over unknown_years from
+                # where the dated periods stop, like an instrument without a known maturity
+                end = start + unknown_years
+            else:
+                e = pd.Timestamp(x.period_end)
+                end = e.year + e.dayofyear / 365.25
             # overlap of the period with the horizon; the period's principal is spread evenly over its length
             lo, hi = max(start, T0), min(end, T0 + h)
             if hi > lo and end > start:
@@ -309,7 +311,7 @@ def yearly_values(arr: dict, rng: np.random.Generator | None) -> np.ndarray:
     return v
 
 
-def run(t: dict, ctx: dict, val: np.ndarray, a: dict, shock: dict, h: float, refi: float) -> dict:
+def run(ctx: dict, val: np.ndarray, a: dict, shock: dict, h: float, refi: float) -> dict:
     """Run one cascade, round by round, until no new company fails.
 
     In each round, every seller loses the yearly value of the promises of the companies that no longer pay, times the
@@ -318,8 +320,6 @@ def run(t: dict, ctx: dict, val: np.ndarray, a: dict, shock: dict, h: float, ref
 
     Parameters
     ----------
-    t : dict
-        The tables returned by ``load``.
     ctx : dict
         The context returned by ``make_context``; ``ctx["val"]`` must hold ``val``, which the test reads.
     val : numpy.ndarray
@@ -341,7 +341,6 @@ def run(t: dict, ctx: dict, val: np.ndarray, a: dict, shock: dict, h: float, ref
         and its reason; ``lost`` (dict[str, float]): the yearly revenue lost by each company hit, in the last round,
         billions of US dollars per year; ``half`` (set[str]): the labs that pay part of their promises.
     """
-    p = t["p"]
     src, tgt = ctx["src"], ctx["tgt"]
     missing = {k: v for k, v in shock.items()}       # company -> share of its promises no longer paid
     # a lab that stops paying all fails at round 0; a lab paying half keeps paying the rest and is not counted as failed
@@ -686,10 +685,10 @@ def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.D
     for _ in range(N_DRAWS):
         ctx["val"] = yearly_values(ctx["arr"], rng)
         a = draw_assumptions(rng)
-        base = run(t, ctx, ctx["val"], a, {}, h, 1.0)["failed"]  # no shock, every maturity rolled over
+        base = run(ctx, ctx["val"], a, {}, h, 1.0)["failed"]  # no shock, every maturity rolled over
         # with the shock; a failure counts as caused only when the run without shock does not fail and the company is
         # not a lab of the shock
-        res = run(t, ctx, ctx["val"], a, shock, h, refi)
+        res = run(ctx, ctx["val"], a, shock, h, refi)
         caused = {c for c in res["failed"] if c not in base and c not in shock}
         for c in base:
             base_fail[c] += 1
@@ -748,7 +747,7 @@ def central_path(t: dict, ctx: dict, name: str, h: float, refi: float, a: dict |
     """
     ctx["val"] = yearly_values(ctx["arr"], None)
     a = a or central()
-    res = run(t, ctx, ctx["val"], a, SCENARIOS[name], h, refi)
+    res = run(ctx, ctx["val"], a, SCENARIOS[name], h, refi)
     rows = []
     for c, l in sorted(res["lost"].items(), key=lambda kv: -kv[1]):
         r, why = res["failed"].get(c, (None, ""))

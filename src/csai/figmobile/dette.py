@@ -171,7 +171,7 @@ def figure(lang: str) -> S.Svg:
     # One logo size for every borrower that has a logo, fitted in 150 by 28 units, its name included when
     # _named keeps it.
     entries = [(i, _named(i, nm(i))) for i in bb.index if S.has_logo(i)]
-    col = S.column_size(entries, logo_w, logo_h)
+    col = S.column_size(entries, logo_h)
     row_h = 62
     top = hb + 12
     # An en dash stands for a share under 0.5%.
@@ -233,7 +233,7 @@ def figure(lang: str) -> S.Svg:
     # Two cells per row, 62 units tall: the logo (or the name) on top, the amount lent under it.
     cellw = (R - L) / 2
     yy = y + 12
-    lcol = col_size([(i, labels[i]) for i in lt.index], cellw - 30, 30, "start")
+    lcol = col_size([(i, labels[i]) for i in lt.index], 30, "start")
     for k, (i, v) in enumerate(lt.items()):
         cx = L + (k % 2) * cellw
         cy = yy + (k // 2) * 62

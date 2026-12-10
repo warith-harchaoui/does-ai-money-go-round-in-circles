@@ -130,11 +130,16 @@ def main() -> None:
 
     One row per company and quarter ending on or after ``SINCE`` with both amounts filed, in billions of US dollars,
     with the free cash flow (operating cash flow minus capital spending). Prints the number of quarters written.
+
+    Raises
+    ------
+    ValueError
+        When no quarter has both amounts filed.
     """
     rows = []
     for co, cik in CIK.items():
         # us-gaap facts of the filer, saved from the SEC's company facts API
-        g = json.loads((RAW / f"{co}.json").read_text())["facts"]["us-gaap"]
+        g = json.loads((RAW / f"{co}.json").read_text(encoding="utf-8"))["facts"]["us-gaap"]
         # quarterly amounts of each measure, by end date
         q = {m: quarterly(facts(g, keys)) for m, keys in CONCEPTS.items()}
         # only the quarters where both amounts are known
@@ -150,7 +155,10 @@ def main() -> None:
                          "fcf_bn": round((ocf - cap) / 1e9, 3), "capex_concept": xc["concept"], "form": xo["form"],
                          "accession": accn,
                          "source_url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/"})
-    with OUT.open("w", newline="") as fh:
+    # nothing to write is an error, not an empty file: DictWriter needs the first row for its header
+    if not rows:
+        raise ValueError(f"no quarter since {SINCE} has both operating cash flow and capital spending filed")
+    with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)

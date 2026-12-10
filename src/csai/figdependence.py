@@ -154,7 +154,11 @@ def stress(lang: str) -> None:
         s.text(left - 14, cy - 6, t(f"scen.{row.scenario}"), size=15, bold=True, anchor="end")
         s.text(left - 14, cy + 14, f"{row.exposed_p50} {t('exposed')} / {row.relations_cut} {t('rel')}",
                size=13.5, anchor="end", fill=NEUTRAL)
-        r = rel[rel["scenario"] == row.scenario]
+        r = rel[rel["scenario"] == row.scenario].dropna(subset=["t_survival_p50_days", "t_recovery_p50_days"])
+        # a scenario that cuts no relation has no dependant to draw: its row keeps its label and stays empty, instead of
+        # bands and dots at NaN coordinates
+        if r.empty:
+            continue
         ts, trec = r["t_survival_p50_days"], r["t_recovery_p50_days"]
         # bands: the spread of the median survival (green, above) and of the median recovery (red, below) across the
         # dependants, in days

@@ -271,8 +271,8 @@ def place(ink: Ink, slot: tuple[float, float, float, float], size: float | None 
             f'role="img" aria-label="{t}"><title>{t}</title>{inner}</svg>'), w
 
 
-def common_size(inks: list[Ink], w: float, h: float, cap: float) -> float:
-    """Return one size for logos that each stand in a w x h slot.
+def common_size(inks: list[Ink], h: float, cap: float) -> float:
+    """Return one size for logos that each stand in a slot of height h.
 
     The size is ``cap`` at most, and small enough that no logo is taller than its slot. A long wordmark too wide
     at that size is shrunk alone by ``place``.
@@ -281,8 +281,6 @@ def common_size(inks: list[Ink], w: float, h: float, cap: float) -> float:
     ----------
     inks : list[Ink]
         The measured logos that must look alike.
-    w : float
-        Width of each slot, in user units. The computation does not use it: ``place`` handles the width.
     h : float
         Height of each slot, in user units.
     cap : float

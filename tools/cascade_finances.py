@@ -164,7 +164,7 @@ def yearly(f: dict) -> tuple[float, dict, str]:
     Raises
     ------
     ValueError
-        When fewer than four consecutive quarters and no fiscal year are filed (``max`` of an empty list).
+        When fewer than four consecutive quarters and no fiscal year are filed.
     """
     q = quarterly(f)
     ends = sorted(q)[-4:]
@@ -173,6 +173,8 @@ def yearly(f: dict) -> tuple[float, dict, str]:
         return sum(q[e][0] for e in ends), q[ends[-1]][1], "last four quarters"
     # else the latest fiscal year (350 to 380 days)
     years = [(k, x) for k, x in f.items() if 350 <= (day(k[1]) - day(k[0])).days <= 380]
+    if not years:
+        raise ValueError("neither four consecutive quarters nor a fiscal year are filed")
     k, x = max(years, key=lambda kx: kx[0][1])
     return x["val"], x, "last fiscal year"
 
@@ -208,16 +210,34 @@ def main() -> None:
 
     Amounts are written in billions of US dollars; ``period_end``, ``span``, ``form`` and ``accession`` are those of the
     operating cash flow. Prints one line per company.
+
+    Raises
+    ------
+    ValueError
+        When a filer's file lacks revenue, operating cash flow or balance-sheet cash; the message names the filer and
+        the missing amount, so the dataset is never written with a company silently left out.
     """
     rows = []
     for node, (fname, cik) in FILERS.items():
         # us-gaap facts of the filer, saved from the SEC's company facts API
-        g = json.loads((RAW / f"{fname}.json").read_text())["facts"]["us-gaap"]
-        rev, xr, span = total_revenue(g)
+        g = json.loads((RAW / f"{fname}.json").read_text(encoding="utf-8"))["facts"]["us-gaap"]
+        found = total_revenue(g)
+        if found is None:
+            raise ValueError(f"{fname}: no revenue concept filed ({', '.join(REVENUE)})")
+        rev, xr, span = found
         # the revenue's span is not written: period_end and span come from the operating cash flow
-        ocf, xo, span_o = yearly(facts(g, OCF))
+        f_ocf = facts(g, OCF)
+        if not f_ocf:
+            raise ValueError(f"{fname}: no operating cash flow filed ({', '.join(OCF)})")
+        try:
+            ocf, xo, span_o = yearly(f_ocf)
+        except ValueError as e:
+            raise ValueError(f"{fname}: operating cash flow: {e}") from None
         # latest balance-sheet cash (an instant: no start date), the latest filing winning
-        cash = max((x for x in g[CASH[0]]["units"]["USD"] if "start" not in x), key=lambda x: (x["end"], x["filed"]))
+        cash_facts = [x for x in g.get(CASH[0], {}).get("units", {}).get("USD", []) if "start" not in x]
+        if not cash_facts:
+            raise ValueError(f"{fname}: no balance-sheet cash filed ({CASH[0]})")
+        cash = max(cash_facts, key=lambda x: (x["end"], x["filed"]))
         liq = cash["val"]
         # liquidity: the filed total of cash and short-term investments on the same date, when larger
         for k in SHORT:

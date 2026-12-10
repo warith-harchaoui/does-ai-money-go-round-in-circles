@@ -3,10 +3,10 @@
   Phone version, 360 wide. Numbers: results/tables/exposure_sellers_H1.csv.
   "Does AI money go round in circles?", Warith Harchaoui, 2026. License CC BY 4.0.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1183" viewBox="0 0 360 1183" role="img" lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1200" viewBox="0 0 360 1200" role="img" lang="en">
   <title>Who carries the two labs' promises, relative to its own value</title>
   <desc>OpenAI's and Anthropic's purchase promises received by each seller, divided by its market value or last valuation. Logarithmic scale.</desc>
-  <rect x="0" y="0" width="360" height="1183" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="360" height="1200" fill="#FFFFFF"/>
   <text x="186.00" y="38.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">ratio</text>
   <text x="340.00" y="20.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">promised / value</text>
   <text x="340.00" y="38.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">$bn</text>
@@ -382,6 +382,7 @@
   <text x="242.76" y="1098.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Models</text>
   <rect x="20.00" y="1112.00" width="20.00" height="12.00" rx="0.0" fill="#FFFFFF" stroke="#818690" stroke-width="1.1" stroke-dasharray="4 2"/>
   <text x="46.00" y="1122.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">ceiling only (“up to”), nothing firm</text>
-  <text x="20.00" y="1150.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Amazon, Microsoft and Google sit in compute; the</text>
-  <text x="20.00" y="1166.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Musk group rents its chips to Anthropic.</text>
+  <text x="20.00" y="1150.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Amazon, Microsoft and Google are counted in</text>
+  <text x="20.00" y="1166.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">compute; the Musk group rents its chips to</text>
+  <text x="20.00" y="1183.75" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Anthropic.</text>
 </svg>

@@ -213,18 +213,16 @@ def text_size(font_size: float, emblem: float = EMBLEM) -> tuple[float, float]:
     return emblem * cap, FLOOR * cap
 
 
-def column_size(entries: list[tuple[str, str | None]], w: float, h: float, fill: float = FILL) -> float:
+def column_size(entries: list[tuple[str, str | None]], h: float, fill: float = FILL) -> float:
     """Return the shared size of a column of logos facing bars.
 
-    Each logo stands in a w x h slot. A logo of median aspect and weight fills ``fill`` of the slot's height,
+    Each logo stands in a slot of height h; ``place`` handles the width. A logo of median aspect and weight fills ``fill`` of the slot's height,
     unless a logo would then be taller than its slot.
 
     Parameters
     ----------
     entries : list[tuple[str, str or None]]
         One (actor id, name written in front of its emblem or None) pair per logo of the column.
-    w : float
-        Width of each slot, in user units.
     h : float
         Height of each slot, in user units.
     fill : float, optional
@@ -236,11 +234,11 @@ def column_size(entries: list[tuple[str, str | None]], w: float, h: float, fill:
         The shared size.
     """
     # cap: the size at which a logo of median aspect is fill x h tall (its height at size 1 is MEDIAN_UNIT_H)
-    return M.common_size([logo_source(i, n) for i, n in entries], w, h, fill * h / MEDIAN_UNIT_H)
+    return M.common_size([logo_source(i, n) for i, n in entries], h, fill * h / MEDIAN_UNIT_H)
 
 
 def logo_markup(nid: str, x: float, y: float, w: float, h: float, alt: str | None, anchor: str = "start",
-                size: float | None = None, min_height: float = 0.0, group: str = "",
+                size: float | None = None, min_height: float = 0.0,
                 named: str | None = None) -> tuple[str, float]:
     """Place an actor's logo in the slot (x, y, w, h) at the shared ``size``.
 
@@ -266,8 +264,6 @@ def logo_markup(nid: str, x: float, y: float, w: float, h: float, alt: str | Non
         The size shared by the logos that must look alike. Default None fits the logo alone to the slot.
     min_height : float, optional
         The smallest height of the ink box, in user units. Default 0.0.
-    group : str, optional
-        Not used. Default empty.
     named : str, optional
         Name to write in front of an emblem (see ``logo_source``). Default None.
 
@@ -303,7 +299,7 @@ def row_size(ids: list[str], box: tuple[float, float, float, float], gap: float 
 
 
 def logo_row(ids: list[str], box: tuple[float, float, float, float], titles: list[str], justify: str = "start",
-             gap: float = 0.6, group: str = "row", size: float | None = None) -> tuple[list[str], float]:
+             gap: float = 0.6, size: float | None = None) -> tuple[list[str], float]:
     """Lay out a row of logos at equal weight and even rhythm in the band ``box``.
 
     ``size`` (at most the row's own) shares one size between several rows: the gaps stay 0.6 x size.
@@ -320,8 +316,6 @@ def logo_row(ids: list[str], box: tuple[float, float, float, float], titles: lis
         ``"center"`` centers the row in the band; anything else packs it to the left. Default ``"start"``.
     gap : float, optional
         Space between two inks, in units of the size. Default 0.6.
-    group : str, optional
-        Not used. Default ``"row"``.
     size : float, optional
         A size to impose, shared with other rows. Default None computes the row's own.
 
@@ -750,7 +744,7 @@ class Svg:
         return y + (len(rows) - 1) * size * lead
 
     def logo(self, nid: str, x: float, y: float, w: float, h: float, alt: str, anchor: str = "start",
-             size: float | None = None, min_height: float = 0.0, group: str = "", named: str | None = None) -> float:
+             size: float | None = None, min_height: float = 0.0, named: str | None = None) -> float:
         """Embed an actor's logo in the slot (x, y, w, h) at the shared ``size`` (see ``logo_markup``).
 
         The logo is copied into the SVG (no external link) and carries a ``<title>`` with its name.
@@ -775,8 +769,6 @@ class Svg:
             The size shared by the logos that must look alike. Default None fits the logo alone to the slot.
         min_height : float, optional
             The smallest height of the ink box, in user units. Default 0.0.
-        group : str, optional
-            Passed on to ``logo_markup``, which does not use it. Default empty.
         named : str, optional
             Name to write in front of an emblem (see ``logo_source``). Default None.
 
@@ -785,7 +777,7 @@ class Svg:
         float
             The drawn width of the ink, in user units.
         """
-        mk, lw = logo_markup(nid, x, y, w, h, alt, anchor, size, min_height, group, named)
+        mk, lw = logo_markup(nid, x, y, w, h, alt, anchor, size, min_height, named)
         self.add(mk)
         return lw
 
@@ -895,7 +887,6 @@ def arrow_head(x, y, ang, size, fill):
     str
         A ``<path>`` element.
     """
-    import math
     # the two back corners: from the tip, go backward (ang + π) turned by ±0.42 radian, about 24 degrees
     a1, a2 = ang + math.pi - 0.42, ang + math.pi + 0.42
     p = [(x, y), (x + size * math.cos(a1), y + size * math.sin(a1)), (x + size * math.cos(a2), y + size * math.sin(a2))]

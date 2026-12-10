@@ -25,7 +25,7 @@ import math
 import pandas as pd
 
 from .. import svg as S
-from ..figures import DATA_CLEAN, DATA_CUR, LABEL, LOOP_LOGOS, ROOT, SMALL, TAB, logo_row, money, nodes
+from ..figures import DATA_CLEAN, LABEL, LOOP_LOGOS, SMALL, TAB, logo_row, money, nodes
 from ..i18n import tr
 from ..svg import BLUE, LIGHT, NEUTRAL, ORANGE
 
@@ -56,7 +56,7 @@ def figure(lang: str) -> S.Svg:
     # the states' current subsidies, blanks counted as 0.
     P = pd.read_csv(TAB / "layers_purchase_H1_mid.csv", index_col=0)
     I = pd.read_csv(TAB / "layers_investment_H1_mid.csv", index_col=0)
-    A = pd.read_csv(DATA_CUR / "external_anchors.csv").set_index("key").value
+    A = pd.read_csv(DATA_CLEAN / "external_anchors.csv").set_index("key").value
     fs = pd.read_csv(DATA_CLEAN / "flows_states.csv")
     subs = (fs[(fs.money_type == "subsidy") & fs.current].stock_mid.fillna(0)).sum()
     nd = nodes()

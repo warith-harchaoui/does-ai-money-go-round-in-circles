@@ -91,7 +91,7 @@ def figure(lang: str) -> S.Svg:
     s.text(XR, head_y, tr("promesses.ratio_head", lang), size=SMALL, anchor="end")
 
     # One logo size for both labs.
-    pcol = col_size([(r[0], r[0]) for r in rows], 110, logo_h, "start")
+    pcol = col_size([(r[0], r[0]) for r in rows], logo_h, "start")
     y = top
     for (lab, what, prom, rev), w, rh in zip(rows, wraps, row_hs):
         s.logo(lab, X0, y, 110, logo_h, {"anthropic": "Anthropic", "openai": "OpenAI"}[lab], size=pcol)

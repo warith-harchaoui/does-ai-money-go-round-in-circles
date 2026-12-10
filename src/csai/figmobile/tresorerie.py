@@ -85,7 +85,7 @@ def figure(lang: str) -> S.Svg:
     # Bar width: 55% of a quarter (91 days).
     bw = 0.55 * (x1 - x0) * 91 / (t1 - t0).days
     top = y + 22
-    col = col_size([(i, name(i, lang, nd)) for i in order], 120, 26, anchor="start")
+    col = col_size([(i, name(i, lang, nd)) for i in order], 26, anchor="start")
     for j, co in enumerate(order):
         d = c[c.company == co].sort_values("period_end")
         y = top + j * (head_h + ph + gap)

@@ -188,16 +188,16 @@ def assainit(brut: str, prefixe: str, viewbox: str | None = None) -> tuple[str, 
 
     Raises
     ------
-    AssertionError
-        When the document declares an entity, or when the cleaned markup still holds a script, a link, an image,
-        a foreignObject, ``javascript:`` or text.
     ValueError
-        When a ``url(...)`` points outside the document.
+        When the document declares an entity, when the cleaned markup still holds a script, a link, an image,
+        a foreignObject, ``javascript:`` or text, or when a ``url(...)`` points outside the document.
     xml.etree.ElementTree.ParseError
         When the document is not well-formed XML.
     """
-    # Entity declarations are refused outright: they could expand into huge or external content.
-    assert "<!ENTITY" not in brut, prefixe
+    # Entity declarations are refused outright: they could expand into huge or external content. A real raise,
+    # not an assert, so the guard still holds when Python runs with -O.
+    if "<!ENTITY" in brut:
+        raise ValueError(f"{prefixe}: entity declaration refused")
     # currentColor would take the color of the page's text: white in dark
     # mode, on the white badge. The logo keeps its black.
     brut = re.sub(r"currentColor", "#000000", brut, flags=re.I)
@@ -293,7 +293,8 @@ def assainit(brut: str, prefixe: str, viewbox: str | None = None) -> tuple[str, 
     dedans = f'<g style="{esc(st, {chr(34): "&quot;"})}">{dedans}</g>' if st else dedans
     # Last guard: the cleaning has removed every one of these strings, or the logo is refused.
     for interdit in ("<script", "href=", "<image", "<foreignObject", "javascript:", "<text"):
-        assert interdit not in dedans, (prefixe, interdit)
+        if interdit in dedans:
+            raise ValueError(f"{prefixe}: {interdit} left after cleaning")
     return vb, vw / vh, dedans
 
 
@@ -519,6 +520,11 @@ def _bloc_marques(doc: str):
     ------
     tuple of (int, int)
         Start and end offsets of each logo block in ``doc``, its closing ``</svg>`` included.
+
+    Raises
+    ------
+    ValueError
+        When a logo block has no matching ``</svg>``.
     """
     i = 0
     while True:
@@ -527,13 +533,16 @@ def _bloc_marques(doc: str):
             return
         d = i + m.start()
         # Walk the <svg> openings and closings from the logo's start, counting the depth, until the one that
-        # closes the logo. Without a matching close, j stays at d.
-        prof, j = 0, d
+        # closes the logo.
+        prof, j = 0, None
         for t in re.finditer(r'<svg\b|</svg>', doc[d:]):
             prof += 1 if t.group(0) == "<svg" else -1
             if prof == 0:
                 j = d + t.end()
                 break
+        # Without a matching close the search would restart at d and find the same logo forever.
+        if j is None:
+            raise ValueError(f"unclosed logo <svg> at offset {d}")
         yield d, j
         # Resume the search after this block, so the logos nested in it are not reported again.
         i = j
@@ -646,10 +655,9 @@ def nettoie(brut_chemin: Path, nid: str, viewbox: str | None = None) -> Path:
 
     Raises
     ------
-    AssertionError
-        When the raw file declares an entity or keeps forbidden markup after cleaning.
     ValueError
-        When a ``url(...)`` points outside the document.
+        When the raw file declares an entity, keeps forbidden markup after cleaning, or holds a ``url(...)``
+        pointing outside the document.
     subprocess.CalledProcessError
         When rsvg-convert fails during the cropping.
     """

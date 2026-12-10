@@ -63,7 +63,7 @@ def figure(lang: str) -> S.Svg:
     x0, x1 = 112, 262
     sc = (x1 - x0) / float(hw.max())
     # One logo size for both panels, fitted in the logo column (x0 - L - 12 wide, 22 high).
-    col = col_size([(i, name(i, lang, nd)) for i in list(hw.index) + list(payers.index)], x0 - L - 12, 22)
+    col = col_size([(i, name(i, lang, nd)) for i in list(hw.index) + list(payers.index)], 22)
 
     def rows(series, ystart, colour_of):
         """Draw one panel: a row per company, its logo on the left, its bar and its yearly amount on the right.
