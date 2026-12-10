@@ -21,30 +21,30 @@ The test, for a seller ``v`` over a horizon of ``h`` years (1 or 2), every amoun
             + raise * value * refi                   # new money the market still lends it or buys from it
 
 ``lost`` is the yearly value of the promises of the failed or half-paying buyers: a one-off promise spread over its
-published duration, five years otherwise (a draw between three and seven), plus its yearly amount. Most of it is
-future revenue, which the current cash flow does not hold: losing it hurts through the purchases already promised to
-serve it and through the market's refusal to roll the debt over, both counted below, not through today's cash.
-``current_lost`` is the part of today's revenue that leaves with the failed buyers: for a seller whose filed backlog
-is split client by client (``data/dependence/backlog_allocation.csv``, read the same way as by ``csai.dependence``),
-their share of the backlog applied to its revenue; for the other sellers, a share of ``lost`` (a draw between 0 and
-50 %), bounded by the revenue. ``current_lost_net`` takes away the part let again to someone else after a delay.
-``m`` is the seller's cash margin, operating cash flow over revenue (bounded between 10 and 90 %): a lost dollar of
-sales takes away its margin, the costs of delivering it go with it. ``s`` is the share of the seller's yearly promises received that the failed buyers held: the part of its
-own firm purchases (status ``active``) made to serve them is left stranded. ``value`` is its market value or last valuation
-(``nodes.csv``) and ``raise`` the share of it the market would lend or buy in new shares within the horizon when open
-(a draw between 0 and 20 %), scaled by the same roll-over lever: an open market lends to a large group whose cushion
-falls short for a year, a closed one does not. ``v`` fails when ``cover < 0``; the
+published duration, five years otherwise (a draw between three and seven), plus its yearly amount. Most of it is future
+revenue, which the current cash flow does not hold: losing it hurts through the purchases already promised to serve it
+and through the market's refusal to roll the debt over, both counted below, not through today's cash. ``current_lost``
+is the part of today's revenue that leaves with the failed buyers: for a seller whose filed backlog is split client by
+client (``data/dependence/backlog_allocation.csv``, read the same way as by ``csai.dependence``), their share of the
+backlog applied to its revenue; for the other sellers, a share of ``lost`` (a draw between 0 and 50 %), bounded by the
+revenue. ``current_lost_net`` takes away the part let again to someone else after a delay. ``m`` is the seller's cash
+margin, operating cash flow over revenue (bounded between 10 and 90 %): a lost dollar of sales takes away its margin,
+the costs of delivering it go with it. ``s`` is the share of the seller's yearly promises received that the failed
+buyers held: the part of its own firm purchases (status ``active``) made to serve them is left stranded. ``value`` is
+its market value or last valuation (``nodes.csv``) and ``raise`` the share of it the market would lend or buy in new
+shares within the horizon when open (a draw between 0 and 20 %), scaled by the same roll-over lever: an open market
+lends to a large group whose cushion falls short for a year, a closed one does not. ``v`` fails when ``cover < 0``; the
 failure is counted as caused by the shock only when the same draw, without the shock and with every maturity rolled
-over, does not fail. Companies with published accounts (``finances.csv``) take that test. The compute companies
-without published accounts (``LEDGER_ONLY``) fail when the failed buyers hold at least half of the yearly promises
-they receive (a draw between 40 and 60 %): a rule on concentration, stated as such. Every other company (large groups
-that do not file with the SEC, users) loses revenue and is not tested.
+over, does not fail. Companies with published accounts (``finances.csv``) take that test. The compute companies without
+published accounts (``LEDGER_ONLY``) fail when the failed buyers hold at least half of the yearly promises they receive
+(a draw between 40 and 60 %): a rule on concentration, stated as such. Every other company (large groups that do not
+file with the SEC, users) loses revenue and is not tested.
 
-Assumptions without a source, each drawn in a range and each also run at its ends (``sensitivity.csv``):
-the duration of a promise whose duration is not published, the share of a lost promise already in today's revenue
-(sellers without a split backlog), the share of lost revenue re-let and its delay, the part
-of the operating cash flow that recurs (customer prepayments inflate it), the cancellable part of stranded purchases,
-the payout of a guarantee within the horizon, the new money an open market provides, the maturity of an instrument whose maturity is not published, the
+Assumptions without a source, each drawn in a range and each also run at its ends (``sensitivity.csv``): the duration of
+a promise whose duration is not published, the share of a lost promise already in today's revenue (sellers without a
+split backlog), the share of lost revenue re-let and its delay, the part of the operating cash flow that recurs
+(customer prepayments inflate it), the cancellable part of stranded purchases, the payout of a guarantee within the
+horizon, the new money an open market provides, the maturity of an instrument whose maturity is not published, the
 useful life of a GPU taken as collateral. The roll-over of maturities is not drawn: it is the scenario's lever, at
 100 %, 50 % and 0 %.
 
@@ -52,7 +52,7 @@ No threshold on the results, no verdict: every output is a share of draws or a q
 
 Author
 ------
-Warith HARCHAOUI <warithmetics@deraison.ai>
+Warith Harchaoui <warithmetics@deraison.ai>
 
 License
 -------
@@ -60,7 +60,7 @@ BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DA
 """
 from __future__ import annotations
 
-__author__ = "Warith HARCHAOUI"
+__author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
@@ -75,20 +75,28 @@ import pandas as pd
 
 from . import debt as dbt
 
+# repository root: this file is src/csai/cascade.py, two levels below it
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 OUT = ROOT / "results" / "cascade"
+# fixed seed (a date, 10 December 2026), so two runs write the same files
 RNG_SEED = 20261210
+# Monte Carlo draws for each scenario, horizon and roll-over level
 N_DRAWS = 1000
 T0 = 2026 + 11 / 12          # 1 December 2026, the date of the record
+# horizons of the test, in years from T0
 HORIZONS = (1, 2)
 REFI = (1.0, 0.5, 0.0)       # share of the principal falling due that the market rolls over, once hit
+# the two labs whose default the scenarios simulate
 LABS = ("openai", "anthropic")
+# scenario -> {lab: share of its promises it stops paying}; in openai_half, OpenAI pays half and does not fail
 SCENARIOS = {"openai": {"openai": 1.0}, "anthropic": {"anthropic": 1.0},
              "both": {"openai": 1.0, "anthropic": 1.0}, "openai_half": {"openai": 0.5}}
 CHIPMAKERS = ("nvidia", "amd", "broadcom")   # the chip designers that file with the SEC
+# compute companies without published accounts: tested by the concentration rule (``theta``), not by their cash
 LEDGER_ONLY = ("nscale", "fluidstack", "lambda", "crusoe", "tensorwave", "vultr", "together", "galaxy", "hut8",
                "cerebras")
+# the layers of the dataset, with their French and English labels
 GROUPS = {"hardware": "matériel / hardware", "compute": "calcul / compute", "models": "modèles / models",
           "uses": "usages / uses"}
 # ranges of the assumptions without a source: (low, central, high)
@@ -97,68 +105,124 @@ ASSUME = {
     "relet": (0.0, 0.25, 0.5),       # share of the lost revenue let again to someone else
     "delay": (0.5, 1.0, 1.5),        # years before the re-let capacity pays
     "k": (0.5, 0.75, 1.0),           # share of the operating cash flow that recurs
-    "cancel": (0.0, 0.25, 0.5),      # share of firm purchases that can be cancelled
+    "cancel": (0.0, 0.25, 0.5),      # share of firm purchases the seller cancels
     "current": (0.0, 0.25, 0.5),     # share of a lost promise already in today's revenue, sellers without allocation
     "payout": (0.0, 0.5, 1.0),       # share of a guarantee paid within the horizon
     "raise": (0.0, 0.1, 0.2),        # share of its value an open market lends or buys in new shares
     "theta": (0.4, 0.5, 0.6),        # share of promises held by failed buyers that sinks a company without accounts
     "life": (3.0, 4.5, 6.0),         # useful life of a GPU taken as collateral, years
 }
+# reads a published duration in a calculation note: "over 5 years", "for about 3 years", "for ≈ 4 years" or "10-year"
 _YEARS = re.compile(r"(?:over|for)\s+(?:about\s+|≈\s*)?(\d+(?:\.\d+)?)\s*years?|(\d+)-year", re.I)
 
 
 # --------------------------------------------------------------------------- inputs
 def load() -> dict:
-    """Read the tables the cascade uses and prepare the promises, the accounts and the debt of every company."""
+    """Read the tables the cascade uses and prepare the promises, the accounts and the debt of every company.
+
+    Returns
+    -------
+    dict
+        ``p`` (pandas.DataFrame): the current purchase promises between two different companies, from
+        ``flows_companies.csv``, with ``years_published`` (the duration read from the calculation note, NaN when none is
+        published) and ``firm`` (true when the status is ``active``);
+        ``nodes`` (pandas.DataFrame): ``nodes.csv`` indexed by company id;
+        ``fin`` (pandas.DataFrame): ``data/cascade/finances.csv`` indexed by company, amounts in billions of US dollars;
+        ``ins`` (pandas.DataFrame): the debt instruments of ``csai.debt``, converted to US dollars;
+        ``readings`` (pandas.DataFrame): the low, mid and high debt of each borrower, from ``csai.debt``;
+        ``sched`` (pandas.DataFrame): ``data/debt/maturities.csv``, the filed maturity schedules;
+        ``lenders`` (pandas.DataFrame): ``data/debt/lenders.csv`` indexed by lender id;
+        ``alloc`` (dict[tuple[str, str], float]): the backlog each (buyer, seller) pair takes away, billions of US
+        dollars, from ``backlog_allocation.csv``;
+        ``backlog`` (pandas.Series): the filed backlog of each seller covered by ``vendor_survival.csv``, billions of US
+        dollars.
+    """
     fc = pd.read_csv(DATA / "flows_companies.csv")
     nodes = pd.read_csv(DATA / "nodes.csv").set_index("id")
     fin = pd.read_csv(DATA / "cascade" / "finances.csv").set_index("company")
+    # current purchase promises between two different companies: the source (buyer) pays the target (seller)
     p = fc[(fc["kind"] == "purchase") & fc["current"] & (fc["source"] != fc["target"])].copy()
+    # duration of a one-off promise when its note publishes it, in years; NaN otherwise
     yrs = p["calculation_en"].fillna("").map(lambda s: _YEARS.search(s))
     p["years_published"] = yrs.map(lambda m: float(m.group(1) or m.group(2)) if m else np.nan)
+    # firm promises (status active) are the purchases a supplier of a failed buyer stays bound to
     p["firm"] = p["status"].eq("active")
     p = p.reset_index(drop=True)
+    # debt: every instrument in US dollars, the low/mid/high reading of each borrower, the filed maturity schedules and
+    # the lenders
     instruments = dbt.load_instruments(dbt.fx_rates())
     readings = dbt.readings(instruments)
     sched = pd.read_csv(DATA / "debt" / "maturities.csv")
     lenders = pd.read_csv(DATA / "debt" / "lenders.csv").set_index("lender_id")
+    # split of each covered seller's filed backlog among its clients, the same one csai.dependence reads
     alloc = pd.read_csv(DATA / "dependence" / "backlog_allocation.csv")
     vend = pd.read_csv(DATA / "dependence" / "vendor_survival.csv")
     backlog = vend[vend["covered"] == "yes"].set_index("vendor")["backlog_bn"].astype(float)
+    # (buyer, seller) -> backlog that leaves with the buyer, billions of US dollars
     alloc = {(b, s): float(x) for b, s, x in zip(alloc["buyer"], alloc["seller"], alloc["lost_backlog_bn"])}
     return dict(p=p, nodes=nodes, fin=fin, ins=instruments, readings=readings, sched=sched, lenders=lenders,
                 alloc=alloc, backlog=backlog)
 
 
 def principal_due(t: dict, company: str, h: float, unknown_years: float = 5.0) -> float:
-    """Principal falling due between T0 and T0 + h, billions: from the filing's schedule when the dataset holds one,
-    else from the instruments, spread evenly between their first and last maturity (over ``unknown_years`` from T0
-    when no maturity is known)."""
+    """Compute the principal a company owes between T0 and T0 + h.
+
+    The schedule filed by the company is used when the dataset holds one: each period's principal is spread evenly over
+    the period, and the part falling inside the horizon is kept; the schedule stops at the first period without an end
+    date. Otherwise the counted instruments of ``csai.debt`` are used, each spread evenly between its first maturity and
+    one year after its last, or over ``unknown_years`` from T0 when no maturity is known.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``; reads ``sched`` and ``ins``.
+    company : str
+        The id of the borrower.
+    h : float
+        The horizon, in years from T0 (1 December 2026).
+    unknown_years : float, optional
+        The span, in years from T0, over which an instrument without a known maturity falls due. Default 5.0.
+
+    Returns
+    -------
+    float
+        The principal falling due within the horizon, billions of US dollars.
+    """
+    # first source: the maturity schedule filed by the company, one row per period
     s = t["sched"][t["sched"]["borrower"] == company]
     if len(s):
+        # periods follow each other: each starts where the previous one ended, the first at the schedule's date; dates
+        # are decimal years, to compare with T0
         due, start = 0.0, None
         as_of = pd.Timestamp(s["as_of"].iloc[0])
         start = as_of.year + (as_of.dayofyear / 365.25)
         for x in s.itertuples():
+            # an open-ended period ("thereafter") has no end date: counting stops there
             if pd.isna(x.period_end):
                 break
             e = pd.Timestamp(x.period_end)
             end = e.year + e.dayofyear / 365.25
+            # overlap of the period with the horizon; the period's principal is spread evenly over its length
             lo, hi = max(start, T0), min(end, T0 + h)
             if hi > lo and end > start:
                 due += x.principal_bn_usd * (hi - lo) / (end - start)
             start = end
         return due
+    # fallback: the counted instruments of the company, from csai.debt
     c = t["ins"][t["ins"]["counted"] & (t["ins"]["final_borrower"] == company)]
     due = 0.0
     for x in c.itertuples():
+        # mid amount, billions of US dollars; an instrument without an amount counts zero
         amt = x.bn_mid if not np.isnan(x.bn_mid) else 0.0
         first, last = x.maturity_first, x.maturity_last
+        # no maturity known: spread over unknown_years from T0
         if np.isnan(last):
             a, b = T0, T0 + unknown_years
         else:
             a = (first if not np.isnan(first) else last)
+            # known maturities: spread from the first maturity to the end of the year of the last one
             a, b = min(a, last), last + 1.0
+        # part of the spread that falls inside the horizon
         lo, hi = max(a, T0), min(b, T0 + h)
         if hi > lo:
             due += amt * (hi - lo) / (b - a)
@@ -167,11 +231,29 @@ def principal_due(t: dict, company: str, h: float, unknown_years: float = 5.0) -
 
 # --------------------------------------------------------------------------- one cascade
 def promise_arrays(p: pd.DataFrame) -> dict:
-    """The columns of the promises that every valuation reads, as arrays, and the donor pools of the undisclosed."""
+    """Turn the columns of the promises that every valuation reads into arrays, with the donor pools of the undisclosed.
+
+    Parameters
+    ----------
+    p : pandas.DataFrame
+        The promises, ``load()["p"]``.
+
+    Returns
+    -------
+    dict
+        ``stock_low``, ``stock_mid``, ``stock_high`` (one-off amounts), ``yearly_low``, ``yearly_mid``, ``yearly_high``
+        (yearly amounts), all in billions of US dollars, and ``years_published`` (years), as float arrays; ``est``, a
+        boolean array true for the estimated promises; ``pools``, a list of (undisclosed indices, donor indices) pairs,
+        one per pair of layers (seller's layer, buyer's layer) that holds undisclosed promises and at least three
+        disclosed ones.
+    """
     a = {k: p[k].to_numpy(float) for k in ("stock_low", "stock_mid", "stock_high", "yearly_low", "yearly_mid",
                                              "yearly_high", "years_published")}
+    # estimated promises (marked ≈ in the dataset) get a wider draw in yearly_values
     a["est"] = (p["proof"] == "estimated").to_numpy()
     disc = p["disclosed"].to_numpy(bool)
+    # donors: an undisclosed promise takes the value of a disclosed one between the same pair of layers (seller's layer,
+    # buyer's layer), when at least three such donors exist
     pools = []
     for key, idx in p[~disc].groupby(["source_layer", "target_layer"]).groups.items():
         pool = p.index[disc & (p["source_layer"] == key[0]).to_numpy() & (p["target_layer"] == key[1]).to_numpy()]
@@ -182,91 +264,212 @@ def promise_arrays(p: pd.DataFrame) -> dict:
 
 
 def yearly_values(arr: dict, rng: np.random.Generator | None) -> np.ndarray:
-    """Yearly value of every promise: one-off part over its duration plus yearly part, drawn when ``rng`` is given
-    (uniform between the readings, a log-normal factor on estimates, undisclosed promises from donors of the same
-    layers), central otherwise (headline value, five years, undisclosed promises at zero)."""
+    """Compute the yearly value of every promise: its one-off part over its duration plus its yearly part.
+
+    With ``rng``, the value is drawn: uniform between the low and high readings (one uniform number per promise, shared
+    by the one-off and the yearly part), a duration drawn between three and seven years when none is published, a
+    log-normal factor on estimates (90 % of the draws within a factor of two), and each undisclosed promise takes the
+    value of a disclosed one drawn from the same pair of layers. Without ``rng``, the central value: headline amount,
+    five years when no duration is published, undisclosed promises at zero.
+
+    Parameters
+    ----------
+    arr : dict
+        The arrays returned by ``promise_arrays``.
+    rng : numpy.random.Generator or None
+        The generator of the draw, or ``None`` for the central value.
+
+    Returns
+    -------
+    numpy.ndarray
+        The yearly value of each promise, billions of US dollars per year, in the order of the rows of ``load()["p"]``.
+    """
     lo, mid, hi = arr["stock_low"], arr["stock_mid"], arr["stock_high"]
     ylo, ymid, yhi, pub = arr["yearly_low"], arr["yearly_mid"], arr["yearly_high"], arr["years_published"]
+    # central value: headline amount, five years when the duration is not published; nan_to_num sets a missing amount to
+    # zero
     if rng is None:
         yrs = np.where(np.isnan(pub), ASSUME["years"][1], pub)
         return np.nan_to_num(mid) / yrs + np.nan_to_num(ymid)
     n = len(lo)
+    # one uniform number per promise, shared by the one-off and the yearly part, so both move together between their low
+    # and high readings
     u = rng.uniform(size=n)
+    # unpublished duration: drawn between three and seven years
     yrs = np.where(np.isnan(pub), rng.uniform(ASSUME["years"][0], ASSUME["years"][2], n), pub)
     st = np.where(hi > lo, lo + u * (hi - lo), mid)
     yy = np.where(yhi > ylo, ylo + u * (yhi - ylo), ymid)
     v = np.nan_to_num(st) / yrs + np.nan_to_num(yy)
+    # estimates: a log-normal factor whose 90 % range is a factor of two each way (1.645 is the 95th percentile of the
+    # standard normal law)
     v = np.where(arr["est"], v * np.exp(rng.normal(0, np.log(2) / 1.645, n)), v)
+    # undisclosed promises: each takes the value of a disclosed one drawn at random from its pool
     for idx, pool in arr["pools"]:
         v[idx] = v[rng.choice(pool, len(idx))]
     return v
 
 
 def run(t: dict, ctx: dict, val: np.ndarray, a: dict, shock: dict, h: float, refi: float) -> dict:
-    """One cascade. ``a`` holds one value of each assumption; ``shock`` maps a lab to the share of its promises it
-    stops paying. Returns the failed companies with their round and reason, and the yearly revenue lost by each."""
+    """Run one cascade, round by round, until no new company fails.
+
+    In each round, every seller loses the yearly value of the promises of the companies that no longer pay, times the
+    share they no longer pay; each seller hit that has not failed and still pays is tested by ``ctx["test"]``. A company
+    that fails stops paying all its promises, and the next round starts.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``.
+    ctx : dict
+        The context returned by ``make_context``; ``ctx["val"]`` must hold ``val``, which the test reads.
+    val : numpy.ndarray
+        The yearly value of each promise, billions of US dollars per year, from ``yearly_values``.
+    a : dict
+        One value of each assumption of ``ASSUME``, plus ``unk`` (years), from ``central`` or ``draw_assumptions``.
+    shock : dict[str, float]
+        Maps a lab to the share of its promises it stops paying (1.0 for all, 0.5 for half); empty for a run without
+        shock.
+    h : float
+        The horizon, in years.
+    refi : float
+        The share of the principal falling due that the market rolls over, between 0 and 1.
+
+    Returns
+    -------
+    dict
+        ``failed`` (dict[str, tuple[int, str]]): each failed company with its round (0 for a lab that stops paying all)
+        and its reason; ``lost`` (dict[str, float]): the yearly revenue lost by each company hit, in the last round,
+        billions of US dollars per year; ``half`` (set[str]): the labs that pay part of their promises.
+    """
     p = t["p"]
     src, tgt = ctx["src"], ctx["tgt"]
     missing = {k: v for k, v in shock.items()}       # company -> share of its promises no longer paid
+    # a lab that stops paying all fails at round 0; a lab paying half keeps paying the rest and is not counted as failed
     failed = {lab: (0, "initial shock") for lab, s in shock.items() if s >= 1.0}
     half = {lab for lab, s in shock.items() if s < 1.0}
     rnd = 0
+    # rounds: sum what each seller loses from every company that no longer pays, test each seller hit, add the new
+    # failures to the companies that no longer pay, and repeat until a round brings no new failure
     while True:
         rnd += 1
+        # yearly value lost by each seller, recomputed from scratch each round, billions of US dollars per year
         lost = Counter()
         for i in np.flatnonzero(np.isin(src, list(missing))):
             lost[tgt[i]] += val[i] * missing[src[i]]
         new = {}
         for v, l in lost.items():
+            # already failed, or a lab of the shock: not tested again
             if v in failed or v in missing:
                 continue
             reason = ctx["test"](v, l, a, h, refi, missing)
             if reason:
                 new[v] = (rnd, reason)
+        # no new failure: the cascade has stopped
         if not new:
             return dict(failed=failed, lost=dict(lost), half=half)
         failed.update(new)
+        # a company that fails stops paying all its promises from the next round on
         for v in new:
             missing[v] = 1.0
 
 
 def make_context(t: dict) -> dict:
-    """Precompute what every cascade reuses: the promise arrays, the accounts, the principal due, the guarantees."""
+    """Precompute what every cascade reuses: the promise arrays, the accounts, the principal due, the guarantees.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``.
+
+    Returns
+    -------
+    dict
+        ``src`` and ``tgt`` (numpy.ndarray): the buyer and the seller of each promise; ``due`` (dict[tuple[str, int,
+        float], float]): the principal due by (company, horizon in years, years assumed when no maturity is known),
+        billions of US dollars; ``guar`` (list[tuple[str, str, float]]): each active guarantee as (borrower, guarantor,
+        high amount in billions of US dollars); ``arr``: the arrays of ``promise_arrays``; ``test``: the failure test of
+        one seller. The caller sets ``ctx["val"]`` (the yearly values of the promises) before any cascade runs.
+    """
     p, fin = t["p"], t["fin"]
     src, tgt = p["source"].to_numpy(), p["target"].to_numpy()
+    # principal due for every company that is tested or a lab, at every horizon and for each maturity assumed for
+    # undated instruments (3, 5 or 7 years), computed once; billions of US dollars
     due = {(c, h, u): principal_due(t, c, h, u) for c in set(fin.index) | set(LEDGER_ONLY) | set(LABS)
            for h in HORIZONS for u in (3.0, 5.0, 7.0)}
+    # active guarantees: (borrower, guarantor, high amount in billions of US dollars); a company guaranteeing itself is
+    # left out
     g = t["ins"][(t["ins"]["layer"] == "contingent") & t["ins"]["status"].eq("active")]
     guar = [(x.final_borrower, x.guarantor, x.bn_high) for x in g.itertuples()
             if isinstance(x.guarantor, str) and not np.isnan(x.bn_high) and x.final_borrower != x.guarantor]
     firm_mask = p["firm"].to_numpy()
     alloc, backlog = t["alloc"], t["backlog"]
+    # market value or last valuation, billions of US dollars; zero when unknown
     value = t["nodes"]["value_bn_usd"].fillna(0.0).to_dict()
     fins = {c: r for c, r in fin.to_dict("index").items()}
     bl = backlog.to_dict()
     ctx = dict(src=src, tgt=tgt, due=due, guar=guar, arr=promise_arrays(p))
 
     def test(v, l, a, h, refi, missing):
+        """Test whether seller ``v`` fails, and say why.
+
+        A company with published accounts fails when its cover is below zero (see the module docstring for the formula);
+        a compute company without published accounts (``LEDGER_ONLY``) fails when the failed buyers hold at least
+        ``theta`` of the yearly promises it receives; every other company is not tested.
+
+        Parameters
+        ----------
+        v : str
+            The id of the seller tested.
+        l : float
+            The yearly value of the promises it lost, billions of US dollars per year.
+        a : dict
+            One value of each assumption of ``ASSUME``, plus ``unk``.
+        h : float
+            The horizon, in years.
+        refi : float
+            The share of the principal falling due that the market rolls over, between 0 and 1.
+        missing : dict[str, float]
+            The companies that no longer pay, each with the share of its promises it no longer pays.
+
+        Returns
+        -------
+        str or None
+            The reason of the failure (the cover in billions of US dollars, or the share of promises the failed buyers
+            hold), or ``None`` when the seller holds.
+        """
+        # yearly values of the current draw, set by the caller before the cascade runs
         val = ctx["val"]
+        # share of the seller's yearly promises received that the failed buyers held, at most 1 (zero when it receives
+        # none)
         inflow = val[tgt == v].sum()
         share = min(l / inflow, 1.0) if inflow > 0 else 0.0
         if v in fins:
             f = fins[v]
+            # cash margin: operating cash flow over revenue, bounded between 10 and 90 %
             m = float(np.clip(f["ocf_bn"] / f["revenue_bn"], 0.1, 0.9))
+            # revenue lost today: with a split backlog, the failed buyers' share of the backlog applied to revenue (a
+            # lab paying half counts for half); else a drawn share of the promises lost
             if v in bl:
                 cur = sum(s * alloc.get((b, v), 0.0) for b, s in missing.items()) / bl[v] * f["revenue_bn"]
             else:
                 cur = a["current"] * l
+            # never more than the promises lost, nor than the revenue itself
             cur = min(cur, l, f["revenue_bn"])
+            # part let again to someone else, which earns only after the delay, over a horizon of h years
             cur_net = cur - a["relet"] * cur * max(0.0, h - a["delay"]) / h
+            # the seller's own firm yearly purchases; the share ``share`` of them served the failed buyers
             firm = val[(src == v) & firm_mask].sum()
+            # what it pays under its guarantees of borrowers that no longer pay
             paid = sum(b * a["payout"] for fb, gu, b in guar if gu == v and fb in missing)
+            # the cover of the module docstring, billions of US dollars: ``k`` is the recurring share of the operating
+            # cash flow, ``unk`` the maturity assumed for undated debt
             cover = (f["liquidity_bn"] + h * a["k"] * f["ocf_bn"] - h * m * cur_net
                      - h * share * firm * (1 - a["cancel"]) - ctx["due"][(v, h, a["unk"])] * (1 - refi) - paid
                      + a["raise"] * value.get(v, 0.0) * refi)
             if cover < 0:
                 return f"cover {cover:.1f} bn < 0"
             return None
+        # no published accounts: the concentration rule; any other company is not tested
         if v in LEDGER_ONLY and share >= a["theta"]:
             return f"failed buyers hold {share:.0%} of its promises"
         return None
@@ -277,7 +480,23 @@ def make_context(t: dict) -> dict:
 
 # --------------------------------------------------------------------------- readings of a cascade
 def debt_in_default(t: dict, failed: set) -> dict:
-    """Debt of the failed companies at the three readings of ``csai.debt``, with what is known of its holders."""
+    """Sum the debt of the failed companies at the three readings of ``csai.debt``, with what is known of its holders.
+
+    The result is kept in ``t["_debt_memo"]``, keyed by the set of companies, so a set already seen is not summed again.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``.
+    failed : set[str]
+        The ids of the failed companies.
+
+    Returns
+    -------
+    dict[str, float]
+        The amounts returned by ``_debt_in_default``, billions of US dollars.
+    """
+    # memo keyed by the set of failed companies and kept in t: many draws fail the same set
     key = frozenset(failed)
     memo = t.setdefault("_debt_memo", {})
     if key not in memo:
@@ -286,14 +505,36 @@ def debt_in_default(t: dict, failed: set) -> dict:
 
 
 def _debt_in_default(t: dict, failed: set) -> dict:
+    """Sum the debt of the failed companies, without the memo.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``; reads ``readings``, ``ins``, ``lenders`` and ``nodes``.
+    failed : set[str]
+        The ids of the failed companies.
+
+    Returns
+    -------
+    dict[str, float]
+        All in billions of US dollars: ``low``, ``mid`` and ``high``, their debt at the three readings;
+        ``unpublished_holders_mid``, the part held by the bond market or by undisclosed lenders;
+        ``european_lenders_mid``, the part lent by European lenders; ``european_borrowers_mid``, the debt of the failed
+        companies based in Europe; ``off_balance_mid``, the part kept off the balance sheet. The holder breakdowns read
+        the counted instruments linked to AI (``ai_link`` ``direct`` or ``ai_era``) at their mid amount.
+    """
+    # low/mid/high debt of each failed company; a company without debt counts zero
     r = t["readings"].reindex(sorted(failed)).fillna(0.0)
     ins = t["ins"]
+    # instruments linked to AI (direct, or issued in the AI era), for the breakdown by holder
     c = ins[ins["counted"] & ins["final_borrower"].isin(failed) & ins["ai_link"].isin(["direct", "ai_era"])]
+    # holders not published: the bond market and undisclosed lenders
     unpub = c[c["lender_type"].isin(["bond_market", "undisclosed"])
               | c["lender_id"].str.contains("undisclosed", na=False)]["bn_mid"].sum()
     eu_ids = t["lenders"].index[t["lenders"]["region"] == "europe"]
     eu = c[c["lender_id"].isin(eu_ids)]["bn_mid"].sum()
     off = c[c["off_balance"]]["bn_mid"].sum()
+    # debt of the failed companies based in Europe
     eu_b = [b for b in failed if t["nodes"]["region"].get(b) == "europe"]
     eub = float(r.reindex(eu_b)["debt_mid"].sum()) if eu_b else 0.0
     return dict(low=float(r["debt_low"].sum()), mid=float(r["debt_mid"].sum()), high=float(r["debt_high"].sum()),
@@ -302,8 +543,31 @@ def _debt_in_default(t: dict, failed: set) -> dict:
 
 
 def gpu_loss(t: dict, failed: set, life: float, h: float) -> tuple[float, float]:
-    """GPU-secured debt of the failed companies, and the part of it the collateral no longer covers once the GPUs
-    are valued straight-line over ``life`` years from the issue date to the end of the horizon."""
+    """Measure the GPU-secured debt of the failed companies, and the part the GPUs no longer cover.
+
+    The GPUs are valued straight-line over ``life`` years from the issue date to the end of the horizon; an instrument
+    without an issue year is taken as issued one year before T0. The selection of instruments is kept in
+    ``t["_gpu_memo"]``, keyed by the set of companies.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``.
+    failed : set[str]
+        The ids of the failed companies.
+    life : float
+        The useful life of a GPU taken as collateral, years.
+    h : float
+        The horizon, in years from T0.
+
+    Returns
+    -------
+    total : float
+        The GPU-secured debt of the failed companies, at its mid amount, billions of US dollars.
+    uncovered : float
+        The part of it the depreciated GPUs no longer cover, billions of US dollars.
+    """
+    # the selection of instruments depends only on the set of failed companies: memo kept in t
     key = frozenset(failed)
     memo = t.setdefault("_gpu_memo", {})
     if key not in memo:
@@ -311,41 +575,120 @@ def gpu_loss(t: dict, failed: set, life: float, h: float) -> tuple[float, float]
         memo[key] = ins[ins["counted"] & ins["final_borrower"].isin(failed)
                         & ins["collateral"].fillna("").str.contains("gpu", case=False)]
     g = memo[key]
+    # age of the GPUs at the end of the horizon, years; an unknown issue year is taken as one year before T0
     age = (T0 + h) - g["issue_year"].fillna(T0 - 1)
+    # share of the GPUs' value left under straight-line depreciation
     left = np.clip(1 - age / life, 0, 1)
     tot = float(g["bn_mid"].sum())
     return tot, float((g["bn_mid"] * (1 - left)).sum())
 
 
 def layer_of(t: dict, c: str) -> str:
+    """Give the layer of a company.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``; reads ``nodes``.
+    c : str
+        The id of the company.
+
+    Returns
+    -------
+    str
+        Its layer in ``nodes.csv`` (``hardware``, ``compute``, ``models`` or ``uses``), ``uses`` when the company is not
+        in the table.
+    """
+    # a company missing from nodes.csv is counted among the uses
     return str(t["nodes"]["layer"].get(c, "uses"))
 
 
 # --------------------------------------------------------------------------- experiments
 def central(a_override: dict | None = None) -> dict:
+    """Give the central value of every assumption, with some of them replaced.
+
+    Parameters
+    ----------
+    a_override : dict or None, optional
+        Values that replace the central ones, by assumption name. Default ``None``: no replacement.
+
+    Returns
+    -------
+    dict
+        The central value of each assumption of ``ASSUME``, plus ``unk`` (the years over which an instrument without a
+        known maturity falls due) at 5.0, updated with ``a_override``.
+    """
     a = {k: v[1] for k, v in ASSUME.items()}
+    # years over which an instrument without a known maturity falls due, central value
     a["unk"] = 5.0
     a.update(a_override or {})
     return a
 
 
 def draw_assumptions(rng: np.random.Generator) -> dict:
+    """Draw one value of every assumption.
+
+    Parameters
+    ----------
+    rng : numpy.random.Generator
+        The generator of the draw.
+
+    Returns
+    -------
+    dict
+        Each assumption of ``ASSUME`` drawn uniformly between its low and high ends, plus ``unk`` drawn among 3, 5 and 7
+        years.
+    """
     a = {k: float(rng.uniform(lo, hi)) for k, (lo, _, hi) in ASSUME.items()}
+    # undated maturity: one of 3, 5 or 7 years, the values precomputed in make_context
     a["unk"] = float(rng.choice([3.0, 5.0, 7.0]))
     return a
 
 
 def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """``N_DRAWS`` cascades of one scenario: per draw, the failures caused and their debt; per company, its share of
-    draws in failure."""
+    """Run ``N_DRAWS`` cascades of one scenario.
+
+    Each draw values the promises and the assumptions, runs the cascade once without the shock and with every maturity
+    rolled over, then once with the shock; a failure counts as caused by the shock only when the run without it does not
+    fail. The generator is seeded by ``RNG_SEED`` and the scenario, horizon and roll-over level.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``.
+    ctx : dict
+        The context returned by ``make_context``; ``ctx["val"]`` is set at each draw.
+    name : str
+        The scenario, a key of ``SCENARIOS``.
+    h : float
+        The horizon, in years.
+    refi : float
+        The share of the principal falling due that the market rolls over, between 0 and 1.
+
+    Returns
+    -------
+    draws : pandas.DataFrame
+        One row per draw: ``n_failed`` (failures caused), ``rounds``, ``chipmaker_failed``, the debt in default of the
+        failures caused (``debt_*``), the own debt of the labs that stop paying all (``debt_of_failed_labs_mid``), the
+        GPU-secured and uncovered debt, and the yearly revenue lost by each layer (``lost_*``), all in billions of US
+        dollars.
+    firms : pandas.DataFrame
+        One row per company hit or failed: ``company``, ``layer``, ``region``, ``share_failed`` (share of draws in which
+        the shock makes it fail), ``share_failed_without_shock``, ``lost_revenue_mean_bn_per_year`` and ``tested``
+        (``accounts``, ``concentration rule`` or ``not tested``).
+    """
+    # one generator per scenario, horizon and roll-over level, so changing one leaves the others' draws as they were
     rng = np.random.default_rng([RNG_SEED, zlib.crc32(f"{name}|{h}|{refi}".encode())])
     shock = SCENARIOS[name]
     draws, firms = [], Counter()
     base_fail, lost_tot = Counter(), Counter()
+    # each draw: value the promises, draw the assumptions, run once without the shock and once with it
     for _ in range(N_DRAWS):
         ctx["val"] = yearly_values(ctx["arr"], rng)
         a = draw_assumptions(rng)
         base = run(t, ctx, ctx["val"], a, {}, h, 1.0)["failed"]  # no shock, every maturity rolled over
+        # with the shock; a failure counts as caused only when the run without shock does not fail and the company is
+        # not a lab of the shock
         res = run(t, ctx, ctx["val"], a, shock, h, refi)
         caused = {c for c in res["failed"] if c not in base and c not in shock}
         for c in base:
@@ -354,12 +697,14 @@ def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.D
             firms[c] += 1
         for c, l in res["lost"].items():
             lost_tot[c] += l
+        # debt in default of the failures caused, and the labs' own debt, given apart
         dd = debt_in_default(t, caused)
         dl = debt_in_default(t, {k for k, s in shock.items() if s >= 1.0})
         g_tot, g_loss = gpu_loss(t, caused, a["life"], h)
         lay = Counter()
         for c, l in res["lost"].items():
             lay[layer_of(t, c)] += l
+        # number of rounds the cascade lasted (0 when nothing beyond the shock fails)
         rounds = max([r for r, _ in res["failed"].values()] + [0])
         draws.append(dict(n_failed=len(caused), rounds=rounds,
                           chipmaker_failed=int(any(c in CHIPMAKERS for c in caused)),
@@ -377,7 +722,30 @@ def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.D
 
 
 def central_path(t: dict, ctx: dict, name: str, h: float, refi: float, a: dict | None = None) -> pd.DataFrame:
-    """The cascade at central values, round by round, with each company's lost revenue and reason."""
+    """Run the cascade at central values, round by round, with each company's lost revenue and reason.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``.
+    ctx : dict
+        The context returned by ``make_context``; ``ctx["val"]`` is set to the central values.
+    name : str
+        The scenario, a key of ``SCENARIOS``.
+    h : float
+        The horizon, in years.
+    refi : float
+        The share of the principal falling due that the market rolls over, between 0 and 1.
+    a : dict or None, optional
+        The assumptions; default ``None`` uses ``central()``.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per company hit, by decreasing lost revenue: ``company``, ``layer``, ``region``, ``lost_bn_per_year``
+        (billions of US dollars per year), ``failed``, ``round``, ``reason`` and ``tested``; the failed companies that
+        lose nothing (the labs of the shock) come first, with ``tested`` set to ``shock``.
+    """
     ctx["val"] = yearly_values(ctx["arr"], None)
     a = a or central()
     res = run(t, ctx, ctx["val"], a, SCENARIOS[name], h, refi)
@@ -388,6 +756,7 @@ def central_path(t: dict, ctx: dict, name: str, h: float, refi: float, a: dict |
                          lost_bn_per_year=round(l, 3), failed=c in res["failed"], round=r, reason=why,
                          tested=("accounts" if c in t["fin"].index else "concentration rule"
                                  if c in LEDGER_ONLY else "not tested")))
+    # failed companies that lose no revenue (the labs of the shock) go first
     for c, (r, why) in res["failed"].items():
         if c not in res["lost"]:
             rows.insert(0, dict(company=c, layer=layer_of(t, c), region=str(t["nodes"]["region"].get(c, "")),
@@ -396,6 +765,23 @@ def central_path(t: dict, ctx: dict, name: str, h: float, refi: float, a: dict |
 
 
 def summarize(d: pd.DataFrame) -> dict:
+    """Summarize the draws of one scenario.
+
+    Parameters
+    ----------
+    d : pandas.DataFrame
+        The draws returned by ``simulate``.
+
+    Returns
+    -------
+    dict
+        The 5th, 50th and 95th percentiles of the failures caused and of the mid debt in default, the median number of
+        rounds, the share of draws in which a chip maker fails, the own debt of the failed labs, and the medians of the
+        other debt readings, of the GPU-secured and uncovered debt and of the yearly revenue lost by each layer; amounts
+        in billions of US dollars, rounded to three decimals.
+    """
+    # 5th, 50th and 95th percentiles across the draws; the labs' own debt is the same in every draw, so the first row
+    # gives it
     q = lambda s: [round(float(np.percentile(s, x)), 3) for x in (5, 50, 95)]  # noqa: E731
     return dict(n_failed_p5_p50_p95=q(d["n_failed"]), rounds_p50=float(np.median(d["rounds"])),
                 share_draws_chipmaker_failed=round(float(d["chipmaker_failed"].mean()), 3),
@@ -412,13 +798,30 @@ def summarize(d: pd.DataFrame) -> dict:
 
 
 def sensitivity(t: dict, ctx: dict) -> pd.DataFrame:
-    """The OpenAI scenario at central values, each assumption moved to its low and its high end in turn."""
+    """Run the OpenAI scenario at central values, each assumption moved to its low and its high end in turn.
+
+    Every roll-over level of ``REFI`` and every horizon of ``HORIZONS`` is run.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``.
+    ctx : dict
+        The context returned by ``make_context``.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per run: ``assumption`` (``central`` for the run at central values), ``value``, ``horizon``, ``refi``,
+        ``failed`` (the companies the shock brings down, joined by ``;``) and ``n_failed``.
+    """
     rows = []
     for refi in REFI:
         for h in HORIZONS:
             base = central_path(t, ctx, "openai", h, refi)
             rows.append(dict(assumption="central", value="", horizon=h, refi=refi,
                              failed=";".join(sorted(base[base.failed & (base.tested != "shock")].company))))
+            # move one assumption at a time to each end, the others at their central value
             for k, (lo, _, hi) in ASSUME.items():
                 for v in (lo, hi):
                     pth = central_path(t, ctx, "openai", h, refi, central({k: v}))
@@ -430,11 +833,29 @@ def sensitivity(t: dict, ctx: dict) -> pd.DataFrame:
 
 
 def time_vs_money(firms: pd.DataFrame) -> pd.DataFrame:
-    """Seller by seller, for OpenAI's default over one year: the dependence ratio in time of ``csai.dependence``
-    (``results/dependence/stress_relations.csv``) beside the share of draws in which this module finds the seller
-    failing, at each roll-over level, with the reason when the two readings part."""
+    """Set the dependence ratio in time beside the failure in money, seller by seller, for OpenAI's default in one year.
+
+    The ratio comes from ``csai.dependence`` (``results/dependence/stress_relations.csv``); the failure is the share of
+    draws in which this module finds the seller failing, at each roll-over level. When the two readings part, the reason
+    is given.
+
+    Parameters
+    ----------
+    firms : pandas.DataFrame
+        The per-company results of every scenario, horizon and roll-over level, as concatenated by ``main`` (columns
+        ``scenario``, ``horizon_years``, ``refi``, ``company``, ``share_failed``, ``tested``).
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per company other than the labs: ``company``, ``ratio_time_p50`` (``None`` without a direct relation
+        with OpenAI), ``exposed_in_time`` (ratio above 1), ``share_failed_refi_100``, ``share_failed_refi_50``,
+        ``share_failed_refi_0``, ``tested_in_money``, ``diverge`` and ``reason``.
+    """
     sr = pd.read_csv(ROOT / "results" / "dependence" / "stress_relations.csv")
+    # OpenAI's default, one row per dependant (its first relation)
     sr = sr[sr["scenario"] == "openai_default"].drop_duplicates("dependant").set_index("dependant")
+    # money reading over one year: share of draws failing at each roll-over level
     f = firms[(firms["scenario"] == "openai") & (firms["horizon_years"] == 1)]
     share = {r: f[f["refi"] == r].set_index("company")["share_failed"] for r in REFI}
     tested = f.drop_duplicates("company").set_index("company")["tested"]
@@ -443,9 +864,11 @@ def time_vs_money(firms: pd.DataFrame) -> pd.DataFrame:
         if c in LABS:
             continue
         ratio = float(sr["ratio_p50"].get(c, np.nan))
+        # exposed in time: median ratio above 1; None without a direct relation with OpenAI
         exposed = None if np.isnan(ratio) else bool(ratio > 1)
         s = {r: float(share[r].get(c, 0.0)) for r in REFI}
         how = tested.get(c, "not tested")
+        # failing in money: in at least half of the draws, with the market open (refi 1.0) or closed (refi 0.0)
         open_fail, closed_fail = s[1.0] >= 0.5, s[0.0] >= 0.5
         if exposed is None:
             why = "no direct relation with OpenAI: reached in money only through another failed buyer"
@@ -473,10 +896,17 @@ def time_vs_money(firms: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
+    """Run every scenario, horizon and roll-over level, and write the results.
+
+    Writes ``results/cascade/scenarios.csv``, ``firms.csv``, ``central_paths.csv``, ``sensitivity.csv`` and
+    ``time_vs_money_openai.csv``, then ``results/cascade.json`` (amounts in billions of US dollars), and prints the
+    headline columns of every scenario.
+    """
     t = load()
     ctx = make_context(t)
     OUT.mkdir(parents=True, exist_ok=True)
     summ, allf = [], []
+    # Monte Carlo runs: every scenario, horizon and roll-over level
     for name in SCENARIOS:
         for h in HORIZONS:
             for refi in REFI:
@@ -489,6 +919,7 @@ def main() -> None:
                 allf.append(f)
     summary = pd.DataFrame(summ)
     firms = pd.concat(allf, ignore_index=True).round(3)
+    # split each list column (5th, 50th, 95th percentiles) into one column per percentile for the CSV
     flat = summary.copy()
     for col in [c for c in flat.columns if flat[c].map(lambda x: isinstance(x, list)).any()]:
         for i, p in enumerate(("p5", "p50", "p95")):
@@ -497,6 +928,7 @@ def main() -> None:
     flat.to_csv(OUT / "scenarios.csv", index=False)
     firms.to_csv(OUT / "firms.csv", index=False)
     paths = []
+    # central paths: the same grid at central values, round by round
     for name in SCENARIOS:
         for h in HORIZONS:
             for refi in REFI:

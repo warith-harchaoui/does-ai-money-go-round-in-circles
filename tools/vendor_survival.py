@@ -28,7 +28,7 @@ Each share is bounded by the backlog, so a lost client never takes away more tha
 
 Author
 ------
-Warith HARCHAOUI <warithmetics@deraison.ai>
+Warith Harchaoui <warithmetics@deraison.ai>
 
 License
 -------
@@ -36,7 +36,7 @@ BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DA
 """
 from __future__ import annotations
 
-__author__ = "Warith HARCHAOUI"
+__author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
@@ -50,9 +50,11 @@ RAW = ROOT / "data" / "sec"
 OUT = ROOT / "data" / "dependence" / "vendor_survival.csv"
 ALLOC = ROOT / "data" / "dependence" / "backlog_allocation.csv"
 FLOWS = ROOT / "data" / "flows_companies.csv"
+# sellers read from their SEC filings, with their CIK (the SEC's company number)
 CIK = {"coreweave": 1769628, "applied_digital": 1144879, "core_scientific": 1839341, "terawulf": 1083301,
        "cipher": 1819989, "iren": 1878848, "nebius": 1513845, "oracle": 1341439}
 REVENUE = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]
+# sellers left out, with the reason in English and in French
 NOT_COVERED = {
     "galaxy": ("crypto trading fills revenue and expenses (8.1 bn of revenue and 8.3 bn of operating expenses in "
                "Q3 2026), so neither duration reads the data-center business",
@@ -92,16 +94,48 @@ REVENUE_SHARE = {("microsoft", "coreweave"): (0.24, "CoreWeave 10-Q, Q3 2026: Cu
 
 
 def day(s: str) -> dt.date:
+    """Parse an ISO date.
+
+    Parameters
+    ----------
+    s : str
+        A date written ``YYYY-MM-DD``.
+
+    Returns
+    -------
+    datetime.date
+        The date.
+    """
     return dt.date.fromisoformat(s)
 
 
 def last(g: dict, keys: list[str], instant: bool, since: str = "2025-01-01") -> dict | None:
-    """The latest fact of the first concept that has one since ``since``: an instant, or a quarter (a year when
-    no quarter is filed, flagged by its length)."""
+    """Find the latest fact of the first concept that has one since ``since``.
+
+    Parameters
+    ----------
+    g : dict
+        The ``us-gaap`` facts of one company.
+    keys : list[str]
+        The concept names, by priority.
+    instant : bool
+        True for a balance-sheet amount at a date (a fact without ``start``); false for an amount over a period, then a
+        quarter (80 to 100 days), or a year (350 to 380 days) when no quarter is filed, flagged by its length.
+    since : str, optional
+        The earliest end date kept, ISO format. Default ``"2025-01-01"``.
+
+    Returns
+    -------
+    dict or None
+        The fact with the latest end date (then the latest filing), with the concept name added under ``concept``, or
+        ``None`` when no concept has one.
+    """
     for k in keys:
         xs = [x for x in g.get(k, {}).get("units", {}).get("USD", []) if x["end"] >= since]
+        # instants have no start date, durations have one
         xs = [x for x in xs if ("start" in x) != instant]
         if not instant:
+            # a quarter (80 to 100 days), else a year (350 to 380 days)
             q = [x for x in xs if 80 <= (day(x["end"]) - day(x["start"])).days <= 100]
             xs = q or [x for x in xs if 350 <= (day(x["end"]) - day(x["start"])).days <= 380]
         if xs:
@@ -110,27 +144,54 @@ def last(g: dict, keys: list[str], instant: bool, since: str = "2025-01-01") -> 
 
 
 def months_in(x: dict) -> int:
+    """Give the length of a reported period in months.
+
+    Parameters
+    ----------
+    x : dict
+        A duration fact, with ``start`` and ``end``.
+
+    Returns
+    -------
+    int
+        3 for a period of at most 100 days (a quarter), 12 otherwise (a year).
+    """
     return 3 if (day(x["end"]) - day(x["start"])).days <= 100 else 12
 
 
 def main() -> None:
+    """Read the cash and backlog durations of every covered seller and write ``data/dependence/vendor_survival.csv``.
+
+    For each seller of ``CIK``: monthly revenue and monthly expenses (revenue minus operating income) of the latest
+    quarter, or of the year for a 20-F filer; ``cash_months``, cash over monthly expenses; ``backlog_months``, the
+    larger of the remaining performance obligations and the lease payments still to be received, over monthly revenue.
+    The sellers of ``NOT_COVERED`` are written with their reason in English and French. Then writes
+    ``data/dependence/backlog_allocation.csv`` through ``allocate``, and prints both tables.
+    """
     rows = []
     for co, cik in CIK.items():
+        # us-gaap facts of the filer, saved from the SEC's company facts API
         g = json.loads((RAW / f"{co}.json").read_text())["facts"]["us-gaap"]
+        # latest revenue fact of each revenue concept
         revs = [x for x in (last(g, [k], instant=False) for k in REVENUE) if x]
         rev = max(revs, key=lambda x: (months_in(x) == 3, x["end"]))  # latest quarter; on a tie, total revenue
+        # operating income over the same period as revenue, latest filing
         opi = [x for x in g["OperatingIncomeLoss"]["units"]["USD"]
                if x.get("start") == rev["start"] and x["end"] == rev["end"]]
         opi = max(opi, key=lambda x: x["filed"])
+        # 3 for a quarter, 12 for a year (Nebius files a 20-F)
         n = months_in(rev)
         monthly_rev = rev["val"] / n
+        # monthly expenses: revenue minus operating income; depreciation stays in, so cash_months errs short
         monthly_exp = (rev["val"] - opi["val"]) / n
         cash = last(g, ["CashAndCashEquivalentsAtCarryingValue"], instant=True)
         rpo = last(g, ["RevenueRemainingPerformanceObligation"], instant=True)
         lease = last(g, ["LessorOperatingLeasePaymentsToBeReceived"], instant=True)
+        # backlog: remaining performance obligations or lease payments still to be received, whichever is larger
         back = max([b for b in (rpo, lease) if b], key=lambda b: b["val"])
         url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{rev['accn'].replace('-', '')}/"
         rows.append(dict(
+            # durations in months; amounts in billions of US dollars
             vendor=co, covered="yes", period_end=rev["end"], form=rev["form"], period_months=n,
             cash_months=round(cash["val"] / monthly_exp, 1), backlog_months=round(back["val"] / monthly_rev, 1),
             backlog_concept=back["concept"], cash_bn=round(cash["val"] / 1e9, 3),
@@ -146,17 +207,40 @@ def main() -> None:
         w.writerows(rows)
     for r in rows:
         print(r["vendor"], r["covered"], r.get("cash_months", ""), r.get("backlog_months", ""), r.get("form", ""))
+    # then split each backlog among the seller's clients, writing backlog_allocation.csv
     for a in allocate(rows):
         print(a["seller"], a["buyer"], a["allocation_rule"], a["lost_backlog_bn"])
 
 
 def allocate(vend: list[dict]) -> list[dict]:
-    """The share of each covered seller's backlog held by each of its clients of the dataset (see the module doc)."""
+    """Share each covered seller's backlog among its clients of the dataset (see the module docstring).
+
+    The first rule that applies sets a client's share: ``contract`` (``CONTRACT``, or the flow's ``stock_mid`` when
+    positive, none of it when signed after the filing's period), ``revenue_share`` (``REVENUE_SHARE``), then ``equal``
+    (what the first two rules leave, shared equally among the remaining clients). Each share is bounded by the backlog.
+    Writes ``data/dependence/backlog_allocation.csv``.
+
+    Parameters
+    ----------
+    vend : list[dict]
+        The rows of ``vendor_survival.csv`` as built by ``main``; reads ``vendor``, ``covered``, ``backlog_bn`` and
+        ``period_end``.
+
+    Returns
+    -------
+    list[dict]
+        One row per (buyer, seller) pair, sorted by seller then buyer: ``buyer``, ``seller``, ``allocation_rule``,
+        ``contract_bn``, ``revenue_share``, ``lost_backlog_bn`` (billions of US dollars), ``whole_amount`` and
+        ``allocation_source``.
+    """
+    # backlog (billions of US dollars) and period end of each covered seller
     backlog = {r["vendor"]: r["backlog_bn"] for r in vend if r["covered"] == "yes"}
     period = {r["vendor"]: r["period_end"] for r in vend if r["covered"] == "yes"}
+    # current purchases of the dataset whose seller is covered, a company buying from itself left out
     with FLOWS.open(encoding="utf-8") as fh:
         flows = [f for f in csv.DictReader(fh) if f["kind"] == "purchase" and f["current"] == "True"
                  and f["target"] in backlog and f["source"] != f["target"]]
+    # flows grouped by (buyer, seller)
     pairs: dict[tuple[str, str], list[dict]] = {}
     for f in flows:
         pairs.setdefault((f["source"], f["target"]), []).append(f)
@@ -166,11 +250,15 @@ def allocate(vend: list[dict]) -> list[dict]:
         for (buyer, s), fs in sorted(pairs.items()):
             if s != seller:
                 continue
+            # rule 1, contract: total of the contracts, and the part of them the filed backlog holds (billions of US
+            # dollars)
             total, todo, src, ids = 0.0, 0.0, [], []
             whole = False
             for f in fs:
                 if f["flow_id"] in NOT_A_CONTRACT:
                     continue
+                # a contract known from CONTRACT, else the flow's one-off amount, none of it in the backlog when signed
+                # after the filing's period
                 if f["flow_id"] in CONTRACT:
                     c, left, note = CONTRACT[f["flow_id"]]
                 elif f["stock_mid"] and float(f["stock_mid"]) > 0:
@@ -180,14 +268,17 @@ def allocate(vend: list[dict]) -> list[dict]:
                 else:
                     continue
                 total += c
+                # when the dates do not separate it, the whole amount counts (flagged whole_amount)
                 todo += c if left is None else left
                 whole |= left is None
                 src.append(note)
                 ids.append(f["flow_id"])
             if ids:
                 known.append(dict(buyer=buyer, seller=seller, allocation_rule="contract", contract_bn=round(total, 3),
+                                  # bounded by the backlog: a client never takes away more than the seller holds
                                   revenue_share="", lost_backlog_bn=round(min(todo, b), 3),
                                   whole_amount="yes" if whole else "no", allocation_source="; ".join(src)))
+            # rule 2, revenue_share: the client's published share of revenue applied to the backlog
             elif (buyer, seller) in REVENUE_SHARE:
                 sh, note = REVENUE_SHARE[(buyer, seller)]
                 known.append(dict(buyer=buyer, seller=seller, allocation_rule="revenue_share", contract_bn="",
@@ -195,6 +286,7 @@ def allocate(vend: list[dict]) -> list[dict]:
                                   allocation_source=note))
             else:
                 rest.append(buyer)
+        # rule 3, equal: what the first two rules leave, shared equally among the remaining clients
         left = max(b - sum(k["lost_backlog_bn"] for k in known), 0.0)
         for buyer in rest:
             known.append(dict(buyer=buyer, seller=seller, allocation_rule="equal", contract_bn="", revenue_share="",

@@ -10,13 +10,13 @@ The package holds three modules:
 
 Author
 ------
-Warith HARCHAOUI <warithmetics@deraison.ai>
+Warith Harchaoui <warithmetics@deraison.ai>
 
 License
 -------
 BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DATA.md).
 """
 
-__author__ = "Warith HARCHAOUI"
+__author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"

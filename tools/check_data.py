@@ -16,7 +16,7 @@ csai.amounts.parse : the parser whose output the stored numeric columns must mat
 
 Author
 ------
-Warith HARCHAOUI <warithmetics@deraison.ai>
+Warith Harchaoui <warithmetics@deraison.ai>
 
 License
 -------
@@ -24,7 +24,7 @@ BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DA
 """
 from __future__ import annotations
 
-__author__ = "Warith HARCHAOUI"
+__author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
@@ -34,14 +34,23 @@ from pathlib import Path
 
 import pandas as pd
 
+# Repository root (this file lives in tools/), and src/ on the import path so that the script runs without installing
+# the csai package.
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from csai.amounts import parse  # noqa: E402
 
+# Accepted values of the categorical columns. In a purchase a buyer pays a seller for goods or services; in an
+# investment an investor pays an investee.
 KINDS = {"purchase", "investment"}
 STATUS = {"active", "reduced", "announced", "mentioned", "talks", "past"}
+# Statuses that make a flow current (the `current` column must equal membership in this set); mentioned, talks and past
+# flows stay out of every current total.
 CURRENT = {"active", "reduced", "announced"}
+# What the `date` of a flow refers to.
 DATE_KINDS = {"announced", "signed", "closed", "filed", "reported", "awarded"}
+# Every failed check appends one message here; the script prints them all at the end instead of stopping at the first
+# one.
 problems: list[str] = []
 
 
@@ -72,10 +81,14 @@ def same(a: float, b: float) -> bool:
     bool
         True when both are missing, or when they differ by less than 1e-6 with a missing value read as 0.
     """
+    # Both missing: the parsed and stored values agree (an undisclosed amount stored as NaN).
     if (a is None or (isinstance(a, float) and math.isnan(a))) and (b is None or (isinstance(b, float) and math.isnan(b))):
         return True
+    # One missing value is read as 0: a parsed amount without a yearly part leaves it at 0 while the CSV leaves the cell
+    # empty.
     a = 0.0 if a is None or (isinstance(a, float) and math.isnan(a)) else float(a)
     b = 0.0 if b is None or (isinstance(b, float) and math.isnan(b)) else float(b)
+    # Tolerance of 1e-6 billion US dollars (1,000 dollars): absorbs the rounding of floats written to CSV.
     return abs(a - b) < 1e-6
 
 
@@ -98,20 +111,27 @@ def flows(path: str, actor_cols: tuple[str, ...]) -> None:
     ``problems``.
     """
     f = pd.read_csv(ROOT / "data" / path)
+    # Ids of every known actor; each actor column must point to one of them.
     nodes = set(pd.read_csv(ROOT / "data" / "nodes.csv").id)
     check(f.flow_id.is_unique, f"{path}: duplicate flow_id")
     for col in actor_cols:
         bad = f[~f[col].isin(nodes)]
         if col == "company":
+            # The company column of the states table also accepts the United States government (etats_unis) and the
+            # Paris AI campus (campus), two counterparties that are not rows of nodes.csv.
             bad = bad[~bad[col].isin({"etats_unis", "campus"})]
         check(bad.empty, f"{path}: unknown {col} in {list(bad.flow_id)[:5]}")
     check(f.kind.isin(KINDS).all(), f"{path}: unknown kind")
     check(f.status.isin(STATUS).all(), f"{path}: unknown status")
     check((f.current == f.status.isin(CURRENT)).all(), f"{path}: current does not match status")
+    # Every flow needs a web source; the first five offending ids go into the message.
     nosrc = f[~f.source_url.astype(str).str.startswith("http")]
     check(nosrc.empty, f"{path}: missing source_url in {list(nosrc.flow_id)[:5]}")
+    # Date as YYYY, YYYY-MM or YYYY-MM-DD, and a known date kind.
     nodate = f[~f.date.astype(str).str.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?") | ~f.date_kind.isin(DATE_KINDS)]
     check(nodate.empty, f"{path}: missing or malformed date in {list(nodate.flow_id)[:5]}")
+    # Parse the English amount text again and compare it with the numeric columns stored beside it: a hand edit of one
+    # without the other shows up here.
     for r in f.itertuples():
         try:
             a = parse(r.amount_text_en).as_dict()
@@ -132,6 +152,7 @@ def debt() -> None:
     Checks unique ``debt_id``, an http ``source_url`` and an ``amount_text`` that parses. Problems go to
     ``problems``.
     """
+    # Same checks for the debt instruments: unique id, a web source and an amount text that parses.
     d = pd.read_csv(ROOT / "data" / "debt" / "instruments.csv")
     check(d.debt_id.is_unique, "debt/instruments.csv: duplicate debt_id")
     nosrc = d[~d.source_url.astype(str).str.startswith("http")]
@@ -145,6 +166,8 @@ def debt() -> None:
 
 
 if __name__ == "__main__":
+    # Run every check, then print all problems at once and exit with status 1 when there is at least one, which makes
+    # `make check` fail.
     n = pd.read_csv(ROOT / "data" / "nodes.csv")
     check(n.id.is_unique, "nodes.csv: duplicate id")
     print(f"nodes.csv: {len(n)} rows checked")

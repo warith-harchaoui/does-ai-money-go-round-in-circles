@@ -36,7 +36,7 @@ csai.measures : writes ``results/tables/exposure_sellers_H1.csv``, read here for
 
 Author
 ------
-Warith HARCHAOUI <warithmetics@deraison.ai>
+Warith Harchaoui <warithmetics@deraison.ai>
 
 License
 -------
@@ -44,7 +44,7 @@ BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DA
 """
 from __future__ import annotations
 
-__author__ = "Warith HARCHAOUI"
+__author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
@@ -56,6 +56,9 @@ import pandas as pd
 
 from .amounts import parse
 
+# Repository root (this file lives in src/csai/). DEBT, CUR and RAW all point to data/debt/: the names say what is read
+# (current tables, raw downloads), not where. OUT holds the clean copy of the debt layer; TAB holds the tables shared
+# with csai.measures.
 ROOT = Path(__file__).resolve().parents[2]
 DEBT = ROOT / "data" / "debt"
 CUR = DEBT
@@ -65,6 +68,7 @@ CLEAN = ROOT / "data"
 RES = ROOT / "results"
 TAB = RES / "tables"
 
+# Fields of csai.amounts.Amount kept for each instrument; debt has no yearly part, so only the stock readings are kept.
 AMOUNT_COLS = ["stock_low", "stock_mid", "stock_high", "proof", "bound", "partial", "disclosed"]
 CUTOFF_YEAR = 2030            # "before 2031": everything maturing in 2030 or earlier
 GPU_LIFE = (3, 6)             # useful life of a GPU in years, the span the debate quotes (Meta: 5.5)
@@ -104,6 +108,7 @@ def share(a, b):
     float or None
         The share, rounded to three decimals, or None when ``b`` is zero.
     """
+    # A zero or missing denominator gives None (null in the JSON) rather than a division by zero.
     return num(a / b) if b else None
 
 
@@ -116,9 +121,12 @@ def fx_rates() -> pd.DataFrame:
     pandas.DataFrame
         Indexed by date (sorted), one column per currency of the ECB file plus ``EUR`` (always 1.0).
     """
+    # ECB reference rates are quoted as units of each currency per euro: one row per (currency, day) in the download,
+    # pivoted to one column per currency.
     r = pd.read_csv(RAW / "ecb_exr_usd_gbp_jpy_cad_per_eur.csv", usecols=["CURRENCY", "TIME_PERIOD", "OBS_VALUE"])
     r = r.pivot(index="TIME_PERIOD", columns="CURRENCY", values="OBS_VALUE")
     r.index = pd.to_datetime(r.index)
+    # The euro is the base: one euro per euro, so euro amounts go through the same formula.
     r["EUR"] = 1.0
     return r.sort_index()
 
@@ -149,6 +157,8 @@ def usd_per_unit(fx: pd.DataFrame, ccy: str, date: str) -> float:
     """
     if ccy == "USD":
         return 1.0
+    # Last rate on or before the date (no rate is published on weekends and holidays). Dollars per unit = (dollars per
+    # euro) / (units per euro).
     row = fx.loc[: pd.Timestamp(date)].iloc[-1]
     return float(row["USD"] / row[ccy])
 
@@ -179,20 +189,28 @@ def load_instruments(fx: pd.DataFrame) -> pd.DataFrame:
     """
     d = pd.read_csv(CUR / "instruments.csv")
     d = d.reset_index(drop=True)
+    # Parse each amount text in its own currency, billions of units; parse raises ValueError on a text it does not read.
     amt = pd.DataFrame([parse(t).as_dict() for t in d.amount_text], index=d.index)[AMOUNT_COLS]
     d = pd.concat([d, amt], axis=1)
     d["usd_per_unit"] = [usd_per_unit(fx, c, a) for c, a in zip(d.currency, d.as_of)]
+    # Convert the three readings to billions of US dollars at the rate of the row's as_of date.
     for k in ("low", "mid", "high"):
         d[f"bn_{k}"] = d[f"stock_{k}"] * d.usd_per_unit
     if (d.currency != "USD").any():
+        # A converted amount is still reported, but its dollar value depends on our choice of rate: the proof status
+        # says so.
         conv = d.currency != "USD"
         d.loc[conv & (d.proof == "reported"), "proof"] = "reported_converted"
     lend = pd.read_csv(CUR / "lenders.csv")
+    # validate="m:1" raises a MergeError when lenders.csv holds a lender_id twice; the assert below catches a lender_id
+    # missing from lenders.csv.
     d = d.merge(lend[["lender_id", "label"]].rename(columns={"label": "lender_label"}), on="lender_id", how="left",
                 validate="m:1")
     assert d.lender_label.notna().all(), d[d.lender_label.isna()].lender_id.unique()
+    # Only active rows of the debt layer are summed as debt (see the module conventions).
     d["counted"] = (d.layer == "debt") & (d.status == "active")
     d["due_before_2031_share"] = maturity_shares(d)
+    # Year of issue from the first four characters of issue_date; NaN when the date is missing.
     d["issue_year"] = pd.to_numeric(d.issue_date.astype(str).str[:4], errors="coerce")
     return d
 
@@ -223,9 +241,13 @@ def maturity_shares(d: pd.DataFrame) -> pd.Series:
     tr = pd.read_csv(CUR / "tranches.csv")
     out = []
     for keys, first, last in zip(d.tranche_keys.fillna(""), d.maturity_first, d.maturity_last):
+        # With bond tranches: the share of the principal (in the currency of issue) whose tranche matures in CUTOFF_YEAR
+        # or earlier.
         if keys:
             t = tr[tr.offering_key.isin(keys.split(";"))]
             out.append(t[t.maturity_year <= CUTOFF_YEAR].principal_ccy_bn.sum() / t.principal_ccy_bn.sum())
+        # Without tranches: all due when the last maturity falls by the cutoff, none when the first one falls after it,
+        # unknown (NaN) otherwise.
         elif pd.notna(last) and last <= CUTOFF_YEAR:
             out.append(1.0)
         elif pd.notna(first) and first > CUTOFF_YEAR:
@@ -252,18 +274,22 @@ def readings(d: pd.DataFrame) -> pd.DataFrame:
         ``undrawn_high``, ``n_rows_counted``, and the shares of ``debt_mid`` that are reported
         (``reported_share_mid``) and from a primary source (``primary_source_share_mid``).
     """
+    # The three readings per final borrower: low takes the direct rows at their low value, mid the direct and AI-era
+    # rows at their headline, high every counted row at its high value plus undrawn commitments.
     c = d[d.counted]
     low = c[c.ai_link == "direct"].groupby("final_borrower").bn_low.sum()
     mid = c[c.ai_link.isin(["direct", "ai_era"])].groupby("final_borrower").bn_mid.sum()
     high = c.groupby("final_borrower").bn_high.sum().add(
         d[d.layer == "undrawn"].groupby("final_borrower").bn_high.sum(), fill_value=0)
     m = c[c.ai_link.isin(["direct", "ai_era"])]
+    # A borrower absent from one reading gets 0 there.
     t = pd.DataFrame({"debt_low": low, "debt_mid": mid, "debt_high": high}).fillna(0.0)
     t["balance_sheet_mid"] = m[~m.off_balance].groupby("final_borrower").bn_mid.sum()
     t["off_balance_mid"] = m[m.off_balance].groupby("final_borrower").bn_mid.sum()
     t["legacy_mid"] = c[c.ai_link == "legacy"].groupby("final_borrower").bn_mid.sum()
     t["undrawn_high"] = d[d.layer == "undrawn"].groupby("final_borrower").bn_high.sum()
     t["n_rows_counted"] = c.groupby("final_borrower").size()
+    # Reported includes reported_converted; both shares are of the mid reading.
     t["reported_share_mid"] = m[m.proof.str.startswith("reported")].groupby("final_borrower").bn_mid.sum() / t.debt_mid
     t["primary_source_share_mid"] = m[m.source_type == "primary"].groupby("final_borrower").bn_mid.sum() / t.debt_mid
     return t.fillna({"balance_sheet_mid": 0.0, "off_balance_mid": 0.0, "legacy_mid": 0.0, "undrawn_high": 0.0})
@@ -284,6 +310,7 @@ def split(m: pd.DataFrame, by: str) -> pd.DataFrame:
     pandas.DataFrame
         One row per group, sorted by ``bn_mid`` (largest first): ``bn_mid``, ``n`` (rows) and ``share_mid``.
     """
+    # Mid debt and row count per group, with each group's share of the total, largest first.
     g = m.groupby(by).agg(bn_mid=("bn_mid", "sum"), n=("debt_id", "size"))
     g["share_mid"] = g.bn_mid / g.bn_mid.sum()
     return g.sort_values("bn_mid", ascending=False, kind="stable")
@@ -306,11 +333,14 @@ def maturity_tables(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
         Per borrower of ``data/debt/maturities.csv``: ``as_of``, ``total``, ``due_by_end_2030``,
         ``due_by_end_fy_ending_2031`` and ``share_by_end_2030``.
     """
+    # From the rows: the mid debt times its share due before 2031; rows of unknown maturity are summed apart.
     m = d[d.counted & d.ai_link.isin(["direct", "ai_era"])].copy()
     m["due_before_2031_mid"] = m.bn_mid * m.due_before_2031_share
     rows = m.groupby("final_borrower").agg(debt_mid=("bn_mid", "sum"), due_before_2031_mid=("due_before_2031_mid", "sum"),
                                            unknown_maturity_mid=("bn_mid", lambda s: s[m.loc[s.index,
                                                                  "due_before_2031_share"].isna()].sum()))
+    # From the filings: each borrower's own schedule of principal repayments, summed to the end of 2030 and to the end
+    # of a fiscal year ending in 2031 (some fiscal years end mid-year).
     sched = pd.read_csv(CUR / "maturities.csv")
     sched["period_end"] = pd.to_datetime(sched.period_end)
     f = sched.groupby("borrower").apply(lambda g: pd.Series({
@@ -336,6 +366,8 @@ def gpu_tenor(d: pd.DataFrame) -> pd.DataFrame:
         ``outlives_3y_gpu``, ``outlives_6y_gpu`` (tenor longer than that GPU life).
     """
     g = d[d.counted & (d.collateral == "gpu")].copy()
+    # Tenor in years from issue to last maturity, compared with both ends of the GPU_LIFE span: a loan that outlives its
+    # collateral is repaid by GPUs past their useful life.
     g["tenor_years"] = g.maturity_last - g.issue_year
     for y in GPU_LIFE:
         g[f"outlives_{y}y_gpu"] = g.tenor_years > y
@@ -369,10 +401,13 @@ def equity_compare(r: pd.DataFrame) -> pd.DataFrame:
     """
     fc = pd.read_csv(CLEAN / "flows_companies.csv")
     fs = pd.read_csv(CLEAN / "flows_states.csv")
+    # Equity each borrower received in the dataset: current investments from companies, and from states to companies
+    # (pays_vers_entreprise, French for country to company), at mid, H = 1, billions of US dollars.
     inv = fc[fc.current & (fc.kind == "investment")]
     led = (inv.stock_mid + inv.yearly_mid).groupby(inv.target).sum(min_count=1)
     sinv = fs[fs.current & (fs.kind == "investment") & (fs.direction == "pays_vers_entreprise")]
     led_s = (sinv.stock_mid + sinv.yearly_mid).groupby(sinv.company).sum(min_count=1)
+    # Equity raised on markets (share sales, convertible preferred stock), parsed like any other amount.
     eq = pd.read_csv(CUR / "equity_raises.csv")
     eq["bn_mid"] = [parse(t).stock_mid for t in eq.amount_text]
     mk = eq.groupby("company").bn_mid.sum()
@@ -380,8 +415,10 @@ def equity_compare(r: pd.DataFrame) -> pd.DataFrame:
     t["equity_dataset_companies_mid"] = led.reindex(t.index)
     t["equity_dataset_states_mid"] = led_s.reindex(t.index)
     t["equity_markets_mid"] = mk.reindex(t.index)
+    # A borrower with no equity in a source gets 0, so the shares below stay defined.
     t = t.fillna(0.0)
     e1 = t.equity_dataset_companies_mid + t.equity_dataset_states_mid
+    # Share of debt in debt plus equity, against the dataset's equity alone and against all equity.
     t["debt_share_vs_dataset_equity"] = t.debt_mid / (t.debt_mid + e1)
     t["debt_share_vs_all_equity"] = t.debt_mid / (t.debt_mid + e1 + t.equity_markets_mid)
     return t
@@ -393,7 +430,8 @@ def main() -> None:
 
     Notes
     -----
-    Writes ``results/debt/*.csv``, ``results/debt.json`` and ``results/tables/debt_*.csv``. Needs ``results/tables/exposure_sellers_H1.csv`` from ``make results``. Also prints the headline sections of
+    Writes ``results/debt/*.csv``, ``results/debt.json`` and ``results/tables/debt_*.csv``. Needs
+    ``results/tables/exposure_sellers_H1.csv`` from ``make results``. Also prints the headline sections of
     ``debt.json`` and the readings of each borrower.
     """
     OUT.mkdir(parents=True, exist_ok=True)
@@ -404,6 +442,8 @@ def main() -> None:
     lenders = pd.read_csv(CUR / "lenders.csv")
 
     # clean layer
+    # Clean copies of the inputs, with the dollar columns added; tranches are converted at the rate of their offering
+    # date.
     d.to_csv(OUT / "instruments.csv", index=False)
     tr = pd.read_csv(CUR / "tranches.csv")
     tr["usd_per_unit"] = [usd_per_unit(fx, c, a) for c, a in zip(tr.currency, tr.offering_date)]
@@ -413,6 +453,7 @@ def main() -> None:
     c = d[d.counted]
     m = c[c.ai_link.isin(["direct", "ai_era"])]
     lt = lenders.set_index("lender_id")
+    # Per lender: the counted AI-linked mid debt and the number of rows of any layer.
     lt["bn_mid_counted"] = m.groupby("lender_id").bn_mid.sum()
     lt["n_rows"] = d.groupby("lender_id").size()
     lt.fillna({"bn_mid_counted": 0.0, "n_rows": 0}).to_csv(OUT / "lenders.csv")
@@ -422,6 +463,8 @@ def main() -> None:
     r["in_dataset"] = r.index.isin(nodes.index)
     r["value_bn_usd"] = nodes.value_bn_usd.reindex(r.index)
     r["value_measure"] = nodes.value_measure.reindex(r.index)
+    # The labs' promises to each borrower, from csai.measures (run make results first); a zero promise becomes NaN so
+    # that the ratio is NaN, not infinite.
     ex = pd.read_csv(TAB / "exposure_sellers_H1.csv", index_col=0)
     r["labs_promises_mid"] = ex.inflow_labs_mid.reindex(r.index)
     r["labs_promises_low"] = ex.inflow_labs_low.reindex(r.index)
@@ -442,6 +485,7 @@ def main() -> None:
     by_coll.to_csv(TAB / "debt_by_collateral.csv")
     by_instr = split(m, "instrument")
     by_instr.to_csv(TAB / "debt_by_instrument.csv")
+    # The direct rows alone, for the shares computed without the AI-era bonds.
     direct = m[m.ai_link == "direct"]
 
     # maturities
@@ -452,6 +496,7 @@ def main() -> None:
     gt.to_csv(TAB / "debt_gpu_tenor.csv", index=False)
 
     # contingent guarantees and lease commitments, apart
+    # Listed apart and never added to the debt: guarantees, rents of leases not yet commenced and undrawn commitments.
     cont = d[d.layer.isin(["contingent", "lease_commitment", "undrawn"])][
         ["debt_id", "layer", "final_borrower", "guarantor", "lender_id", "instrument", "amount_text", "bn_low", "bn_mid",
          "bn_high", "as_of", "source_type", "source_url"]]
@@ -461,12 +506,17 @@ def main() -> None:
     eqc.to_csv(TAB / "debt_vs_equity.csv")
 
     # the BIS cross-check: 2026 bond issuance of the five hyperscalers, January to September
+    # Bonds issued by the parent company itself (no vehicle), from January to September 2026, the window of the BIS
+    # figure.
     hb = c[c.final_borrower.isin(HYPERSCALERS) & c.instrument.eq("bond") & c.borrower_vehicle.isna()
            & c.issue_date.astype(str).str.startswith("2026") & (c.issue_date.astype(str) <= "2026-09-30")]
 
+    # Headline totals at the three readings, billions of US dollars; high adds the undrawn commitments to every counted
+    # row.
     T = lambda col, frame=c: num(frame[col].sum())
     tot = {"low": num(c[c.ai_link == "direct"].bn_low.sum()), "mid": T("bn_mid", m),
            "high": num(c.bn_high.sum() + d[d.layer == "undrawn"].bn_high.sum())}
+    # Private credit, strict (private-credit lenders) and broad (adding private placements of any lender).
     priv_strict = m[m.lender_type == "private_credit"].bn_mid.sum()
     priv_broad = m[(m.lender_type == "private_credit") | m.private_placement].bn_mid.sum()
     gpu_m = gt.bn_mid.sum()
@@ -497,6 +547,7 @@ def main() -> None:
                               "estimated": share(m[m.proof == "estimated"].bn_mid.sum(), m.bn_mid.sum())},
             "primary_source_share_mid": share(m[m.source_type == "primary"].bn_mid.sum(), m.bn_mid.sum()),
         },
+        # Numbers are rounded, booleans kept as JSON booleans, strings kept as they are.
         "by_borrower": {i: {k: num(v) if not isinstance(v, (bool, np.bool_, str)) else (bool(v) if not isinstance(v, str) else v)
                             for k, v in row.items()} for i, row in r.iterrows()},
         "shares_mid": {
@@ -530,6 +581,7 @@ def main() -> None:
         "gpu_secured": {
             "bn_mid": num(gpu_m), "bn_low": num(gt.bn_low.sum()), "rows": len(gt),
             "with_known_tenor_mid": num(gt[gt.tenor_years.notna()].bn_mid.sum()),
+            # Tenor weighted by mid debt, over the rows of known tenor.
             "weighted_tenor_years": num((gt.tenor_years * gt.bn_mid).sum() / gt[gt.tenor_years.notna()].bn_mid.sum()),
             "outlives_3y_gpu_mid": num(gt[gt.outlives_3y_gpu].bn_mid.sum()),
             "outlives_6y_gpu_mid": num(gt[gt.outlives_6y_gpu].bn_mid.sum()),
@@ -549,9 +601,12 @@ def main() -> None:
         "debt_vs_equity": {i: {k: num(v) for k, v in x.items()} for i, x in eqc.iterrows()},
         "bis_crosscheck": {"hyperscaler_bonds_2026_jan_sep_in_layer": num(hb.bn_mid.sum()),
                            "by_issuer": {k: num(v) for k, v in hb.groupby("final_borrower").bn_mid.sum().items()},
+                           # BIS Bulletin 140 figure, billions of US dollars; the same value as hyperscalers_bonds_2026
+                           # in external_anchors.csv.
                            "bis_bulletin_140_value": 222.0,
                            "note": "BIS: gross bond issuance of the five largest hyperscalers by Sept. 2026 (external_anchors.csv)"},
     }
+    # default=lambda o: None writes any value JSON cannot encode as null.
     (RES / "debt.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: None))
     print(json.dumps({k: out[k] for k in ("inventory", "totals", "shares_mid", "gpu_secured", "bis_crosscheck")}, indent=1,
                      ensure_ascii=False, default=lambda o: None))

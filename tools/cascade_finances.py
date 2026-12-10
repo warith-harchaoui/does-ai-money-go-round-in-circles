@@ -4,7 +4,7 @@ Run from the repository root: ``python tools/cascade_finances.py``. Reads the XB
 (https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json, fetched on 3, 9 and 10 December 2026) and writes
 data/cascade/finances.csv, one row per filer.
 
-Three figures, in billions of US dollars, from the last four filed quarters (the last fiscal year when fewer than
+Four figures, in billions of US dollars, from the last four filed quarters (the last fiscal year when fewer than
 four quarters are filed, as for Nebius, which files a 20-F):
 
 - ``revenue_bn``: total revenue over the period;
@@ -18,7 +18,7 @@ four quarters are filed, as for Nebius, which files a 20-F):
 
 Author
 ------
-Warith HARCHAOUI <warithmetics@deraison.ai>
+Warith Harchaoui <warithmetics@deraison.ai>
 
 License
 -------
@@ -26,7 +26,7 @@ BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DA
 """
 from __future__ import annotations
 
-__author__ = "Warith HARCHAOUI"
+__author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
@@ -45,43 +45,96 @@ FILERS = {"nvidia": ("nvidia", 1045810), "amd": ("amd", 2488), "broadcom": ("bro
           "applied_digital": ("applied_digital", 1144879), "core_scientific": ("core_scientific", 1839341),
           "terawulf": ("terawulf", 1083301), "cipher": ("cipher", 1819989), "iren": ("iren", 1878848),
           "nebius": ("nebius", 1513845)}
+# XBRL concepts read, by priority: revenue, operating cash flow, cash, cash plus short-term investments, and the
+# securities added to cash
 REVENUE = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]
 OCF = ["NetCashProvidedByUsedInOperatingActivities"]
 CASH = ["CashAndCashEquivalentsAtCarryingValue"]
 SHORT = ["CashCashEquivalentsAndShortTermInvestments"]
 SECURITIES = ["ShortTermInvestments", "MarketableSecuritiesCurrent", "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
               "AvailableForSaleSecuritiesDebtSecurities"]
+# facts ending before this date are ignored: they are older than the last four quarters
 SINCE = "2024-06-01"
 
 
 def day(s: str) -> dt.date:
+    """Parse an ISO date.
+
+    Parameters
+    ----------
+    s : str
+        A date written ``YYYY-MM-DD``.
+
+    Returns
+    -------
+    datetime.date
+        The date.
+    """
     return dt.date.fromisoformat(s)
 
 
 def facts(g: dict, keys: list[str]) -> dict:
-    """Duration facts by (start, end), the last filed one winning; the first concept present wins over later ones."""
+    """Collect the duration facts of some XBRL concepts, by (start, end), the last filed one winning.
+
+    The first concept present for a period wins over later ones, so the order of ``keys`` sets the priority. Only facts
+    ending on or after ``SINCE`` are kept.
+
+    Parameters
+    ----------
+    g : dict
+        The ``us-gaap`` facts of one company, from its XBRL company facts file.
+    keys : list[str]
+        The concept names, by priority.
+
+    Returns
+    -------
+    dict
+        Maps each (start, end) pair of ISO dates to the fact (a dict with ``val`` in US dollars, ``filed``, ``form``,
+        ``accn``...), with the concept name added under ``concept``.
+    """
     out: dict = {}
     for k in keys:
         for x in g.get(k, {}).get("units", {}).get("USD", []):
+            # a duration fact has a start date; instants (balance-sheet amounts) are skipped
             if "start" not in x or x["end"] < SINCE:
                 continue
             key = (x["start"], x["end"])
+            # an earlier concept already fills this period: it wins
             if key in out and out[key]["concept"] != k:
                 continue
+            # the same period filed again (a later 10-Q or 10-K repeats it): the latest filing wins
             if key not in out or x["filed"] > out[key]["filed"]:
                 out[key] = dict(x, concept=k)
     return out
 
 
 def quarterly(f: dict) -> dict:
-    """Three-month amounts by end date: filed as such, or year-to-date minus the year-to-date before."""
+    """Compute three-month amounts by end date.
+
+    A quarter is the filed three-month amount (a period of 80 to 100 days) when there is one, else the year-to-date
+    amount minus the year-to-date amount that starts on the same day and ends 80 to 100 days earlier (the cash-flow
+    statement of a 10-Q is cumulative from the start of the fiscal year).
+
+    Parameters
+    ----------
+    f : dict
+        The duration facts by (start, end), from ``facts``.
+
+    Returns
+    -------
+    dict
+        Maps each quarter's end date (ISO string) to a pair (amount in US dollars, the fact it was read from).
+    """
     q = {}
     for (s, e), x in f.items():
+        # filed three-month amounts: periods of 80 to 100 days
         if 80 <= (day(e) - day(s)).days <= 100:
             q[e] = (x["val"], x)
     for (s, e), x in f.items():
         if e in q:
             continue
+        # year-to-date amount minus the year-to-date that starts on the same day and ends about a quarter (80 to 100
+        # days) earlier
         prev = [k for k in f if k[0] == s and 80 <= (day(e) - day(k[1])).days <= 100]
         if prev:
             q[e] = (x["val"] - f[prev[0]]["val"], x)
@@ -89,47 +142,96 @@ def quarterly(f: dict) -> dict:
 
 
 def yearly(f: dict) -> tuple[float, dict, str]:
-    """The sum of the last four quarters when they are consecutive, else the last fiscal year."""
+    """Sum the last four quarters when they are consecutive, else take the last fiscal year.
+
+    Four quarters count as consecutive when the first and the last end at most 290 days apart; a fiscal year is a period
+    of 350 to 380 days.
+
+    Parameters
+    ----------
+    f : dict
+        The duration facts by (start, end), from ``facts``.
+
+    Returns
+    -------
+    value : float
+        The yearly amount, US dollars.
+    fact : dict
+        The fact of the last quarter, or of the fiscal year.
+    span : str
+        ``"last four quarters"`` or ``"last fiscal year"``.
+
+    Raises
+    ------
+    ValueError
+        When fewer than four consecutive quarters and no fiscal year are filed (``max`` of an empty list).
+    """
     q = quarterly(f)
     ends = sorted(q)[-4:]
+    # four quarters ending within 290 days of each other are consecutive (three quarters apart, with some slack)
     if len(ends) == 4 and (day(ends[-1]) - day(ends[0])).days <= 290:
         return sum(q[e][0] for e in ends), q[ends[-1]][1], "last four quarters"
+    # else the latest fiscal year (350 to 380 days)
     years = [(k, x) for k, x in f.items() if 350 <= (day(k[1]) - day(k[0])).days <= 380]
     k, x = max(years, key=lambda kx: kx[0][1])
     return x["val"], x, "last fiscal year"
 
 
 def total_revenue(g: dict) -> tuple[float, dict, str]:
-    """Total revenue: of the revenue concepts, the one with the larger latest year."""
+    """Read total revenue: of the revenue concepts, the one with the latest period, then the larger amount.
+
+    Parameters
+    ----------
+    g : dict
+        The ``us-gaap`` facts of one company.
+
+    Returns
+    -------
+    tuple[float, dict, str] or None
+        The result of ``yearly`` for the chosen concept (amount in US dollars, last fact, span), or ``None`` when no
+        revenue concept is filed.
+    """
     best = None
     for k in REVENUE:
         f = facts(g, [k])
         if not f:
             continue
         v = yearly(f)
+        # latest period first, then the larger amount
         if best is None or (v[1]["end"], v[0]) > (best[1]["end"], best[0]):
             best = v
     return best
 
 
 def main() -> None:
+    """Read the revenue, operating cash flow, cash and liquidity of every filer and write ``data/cascade/finances.csv``.
+
+    Amounts are written in billions of US dollars; ``period_end``, ``span``, ``form`` and ``accession`` are those of the
+    operating cash flow. Prints one line per company.
+    """
     rows = []
     for node, (fname, cik) in FILERS.items():
+        # us-gaap facts of the filer, saved from the SEC's company facts API
         g = json.loads((RAW / f"{fname}.json").read_text())["facts"]["us-gaap"]
         rev, xr, span = total_revenue(g)
+        # the revenue's span is not written: period_end and span come from the operating cash flow
         ocf, xo, span_o = yearly(facts(g, OCF))
+        # latest balance-sheet cash (an instant: no start date), the latest filing winning
         cash = max((x for x in g[CASH[0]]["units"]["USD"] if "start" not in x), key=lambda x: (x["end"], x["filed"]))
         liq = cash["val"]
+        # liquidity: the filed total of cash and short-term investments on the same date, when larger
         for k in SHORT:
             xs = [x for x in g.get(k, {}).get("units", {}).get("USD", []) if x["end"] == cash["end"]]
             if xs:
                 liq = max(liq, max(xs, key=lambda x: x["filed"])["val"])
+        # or cash plus the first securities concept filed on the same date, when larger
         for k in SECURITIES:
             xs = [x for x in g.get(k, {}).get("units", {}).get("USD", []) if x["end"] == cash["end"]]
             if xs:
                 liq = max(liq, cash["val"] + max(xs, key=lambda x: x["filed"])["val"])
                 break
         accn = xo["accn"]
+        # amounts from US dollars to billions; source_url is the filing's folder on EDGAR
         rows.append({"company": node, "filer": fname, "period_end": xo["end"], "span": span_o,
                      "revenue_bn": round(rev / 1e9, 3), "ocf_bn": round(ocf / 1e9, 3),
                      "cash_bn": round(cash["val"] / 1e9, 3), "liquidity_bn": round(liq / 1e9, 3), "cash_date": cash["end"], "form": xo["form"],

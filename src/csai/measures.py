@@ -1,7 +1,7 @@
 """Every measure of the study, computed from the tables of ``data/``.
 
 Run ``python -m csai.measures`` (or ``make results``). Writes ``results/measures.json`` (every headline
-number, with its proof status) and ``results/tables/*.csv`` (what the figures and the report read).
+number, with its proof status) and ``results/tables/*.csv`` (what the figures read).
 
 Conventions, stated once and used everywhere:
 
@@ -25,7 +25,7 @@ csai.debt : the debt layer, which reads ``results/tables/exposure_sellers_H1.csv
 
 Author
 ------
-Warith HARCHAOUI <warithmetics@deraison.ai>
+Warith Harchaoui <warithmetics@deraison.ai>
 
 License
 -------
@@ -33,7 +33,7 @@ BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DA
 """
 from __future__ import annotations
 
-__author__ = "Warith HARCHAOUI"
+__author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
@@ -44,16 +44,21 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
+# Repository root (this file lives in src/csai/). The tables are read from data/ and every output goes under results/.
 ROOT = Path(__file__).resolve().parents[2]
 CLEAN = ROOT / "data"
 CUR = ROOT / "data"
 RES = ROOT / "results"
 TAB = RES / "tables"
 
+# The two AI labs whose promises the study follows: their purchases are the "labs" columns of every table.
 LABS = ["openai", "anthropic"]
-# sellers whose customer concentration the report reads: the chip makers and the compute renters
+# sellers whose customer concentration the results read: the chip makers and the compute renters
 CONCENTRATION_SELLERS = ["nvidia", "amd", "broadcom", "cerebras", "oracle", "coreweave", "nscale", "nebius"]
+# Layers of the AI stack, from chips to applications, in the order of the rows and columns of the layer matrices.
 LAYERS = ["hardware", "compute", "models", "uses"]
+# Seed of the Monte Carlo draws (a date, 2026-11-22), so that two runs write the same files; N_DRAWS random valuations
+# per setting, enough for stable 5th and 95th percentiles.
 RNG_SEED = 20261122
 N_DRAWS = 2000
 
@@ -73,6 +78,8 @@ def load():
     anchors : pandas.DataFrame
         ``external_anchors.csv``: the published totals the dataset is compared with.
     """
+    # Companies, flows between companies, flows from states, and the external anchors (totals the companies or the press
+    # publish outside the dataset).
     nodes = pd.read_csv(CLEAN / "nodes.csv")
     fc = pd.read_csv(CLEAN / "flows_companies.csv")
     fs = pd.read_csv(CLEAN / "flows_states.csv")
@@ -97,6 +104,8 @@ def value(df: pd.DataFrame, which: str = "mid", H: float = 1.0) -> pd.Series:
     pandas.Series
         ``stock_{which} + H * yearly_{which}``, aligned on ``df``.
     """
+    # One-off part plus the yearly part counted for H years, billions of US dollars; NaN propagates for undisclosed
+    # flows.
     return df[f"stock_{which}"] + H * df[f"yearly_{which}"]
 
 
@@ -117,6 +126,7 @@ def proof_mix(df: pd.DataFrame, v: pd.Series) -> dict:
         total is zero.
     """
     tot = v.sum()
+    # The estimated share is the rest of the total; an empty total gives None rather than a division by zero.
     rep = v[df.proof == "reported"].sum()
     return {"reported_share": round(float(rep / tot), 3) if tot else None,
             "estimated_share": round(float(1 - rep / tot), 3) if tot else None}
@@ -137,6 +147,7 @@ def num(x, nd=3):
     float or None
         ``round(float(x), nd)``, or None when ``x`` is None or NaN.
     """
+    # JSON has no NaN: a missing number is written null.
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), nd)
 
 
@@ -164,13 +175,17 @@ def matrices(fc: pd.DataFrame, v: pd.Series, ids: list[str]):
     -----
     Several flows between the same two companies are summed into one cell.
     """
+    # Row and column position of each company id.
     idx = {k: n for n, k in enumerate(ids)}
+    # An undisclosed flow (NaN) counts as 0 in the matrices.
     vv = np.nan_to_num(np.asarray(v, dtype=float))
     src = fc.source.map(idx).to_numpy()
     tgt = fc.target.map(idx).to_numpy()
     isp = (fc.kind == "purchase").to_numpy()
     P = np.zeros((len(ids), len(ids)))
     I = np.zeros_like(P)
+    # np.add.at sums several flows between the same pair into one cell (plain fancy-index assignment would keep only the
+    # last one). Purchases go to P, investments to I.
     np.add.at(P, (src[isp], tgt[isp]), vv[isp])
     np.add.at(I, (src[~isp], tgt[~isp]), vv[~isp])
     return P, I
@@ -198,12 +213,19 @@ def finn_cycling_index(F: np.ndarray) -> float:
     the share of all the money moving through the network that moves in a loop. Nodes with no throughflow
     are dropped before the inversion.
     """
+    # Throughflow of each node: the larger of its inflow (column sum) and outflow (row sum); the outside world closes
+    # the gap.
     T = np.maximum(F.sum(axis=0), F.sum(axis=1))
+    # Drop the nodes with no throughflow: their rows would divide by zero and make I - P singular.
     keep = T > 0
     F, T = F[np.ix_(keep, keep)], T[keep]
+    # P[j, k]: share of j's throughflow passed to k. N = (I - P)^-1 counts every path; its diagonal n_jj gives the share
+    # (n_jj - 1) / n_jj of a dollar leaving j that comes back to j.
     P = F / T[:, None]
     N = np.linalg.inv(np.eye(len(T)) - P)
     d = np.diag(N)
+    # Weight each node's return share by its throughflow: the share of all the money moving through the network that
+    # moves in a loop.
     return float((T * (d - 1) / d).sum() / T.sum())
 
 
@@ -242,15 +264,26 @@ def leontief_money(P: np.ndarray, I: np.ndarray) -> dict:
     which is why it is higher.
     """
     n = len(P)
+    # Sales of each company (column sums) and its throughflow T = max(sales, purchases), as in finn_cycling_index.
     sales = P.sum(axis=0)
     T = np.maximum(sales, P.sum(axis=1))
+    # Technical coefficients: A[j, i] = P[i, j] / T_i, what i buys from j per dollar of its own throughflow; 0 for a
+    # company with no throughflow.
     A = np.divide(P.T, T[None, :], out=np.zeros_like(P), where=T[None, :] > 0)
+    # Leontief inverse: (L - I)[j, i] is the sales j books, by every path, per dollar entering at i.
     L = np.linalg.inv(np.eye(n) - A)
+    # Money entering each company from outside the purchases of the network (end customers, investors, lenders, its own
+    # cash), billions of US dollars.
     e = T - sales
+    # Share phi[k, i] of the money entering i that is k's equity: the denominator is at least the equity i received, so
+    # that phi never exceeds 1.
     funds = np.maximum(e, I.sum(axis=0))
     phi = np.divide(I, funds[None, :], out=np.zeros_like(I), where=funds[None, :] > 0)
+    # Money each investor k gets back as sales, by any path, out of the money it put into the companies it invested in
+    # (money is fungible: its equity is spent like the rest of i's funds).
     back = (phi * e[None, :] * (L - np.eye(n))).sum(axis=1)
     tot = P.sum()
+    # Multiplier: purchases booked in the network per dollar entering it from outside; NaN guards an empty network.
     return {"multiplier": tot / e.sum() if e.sum() else np.nan,
             "roundtrip_dollars": back.sum(), "roundtrip_share": back.sum() / tot if tot else np.nan,
             "seller_roundtrip": back, "sales": sales}
@@ -271,6 +304,8 @@ def round_trips(P: np.ndarray, I: np.ndarray):
     numpy.ndarray
         ``back[a, b] = min(I[a, b], P[b, a])``; its sum over pairs is the round-trip total.
     """
+    # Pairwise bound: what a invested in b and b paid back to a in purchases; the smaller of the two is the money that
+    # went round. P.T puts P[b, a] in cell (a, b).
     back = np.minimum(I, P.T)
     return back
 
@@ -297,8 +332,8 @@ def core(fc: pd.DataFrame, nodes: pd.DataFrame, v: pd.Series, ids: list[str]) ->
         ``effective_buyers``, ``hhi_sellers``, ``effective_sellers``, ``roundtrip_dollars``,
         ``roundtrip_share_of_purchases``, ``roundtrip_share_of_investments``, ``fci_all_money``,
         ``fci_purchases_only``, ``leontief_multiplier``, ``leontief_roundtrip_dollars``,
-        ``leontief_roundtrip_share`` (see :func:`leontief_money`) and ``lab_coverage`` (lab id to a dict of the equity it receives from its
-        suppliers and investors against the purchases it promises them).
+        ``leontief_roundtrip_share`` (see :func:`leontief_money`) and ``lab_coverage`` (lab id to a dict of
+        the equity it receives from its suppliers and investors against the purchases it promises them).
 
     Notes
     -----
@@ -308,11 +343,16 @@ def core(fc: pd.DataFrame, nodes: pd.DataFrame, v: pd.Series, ids: list[str]) ->
     """
     P, I = matrices(fc, v, ids)
     idx = {k: n for n, k in enumerate(ids)}
+    # Positions of the two labs in the matrices.
     lab = [idx[x] for x in LABS]
     tot_p, tot_i = P.sum(), I.sum()
+    # Two readings of circularity: the pairwise bound (each invested dollar comes back whole) and the Leontief tracing
+    # (each invested dollar is spent like the rest of the investee's money).
     back = round_trips(P, I)
     leo = leontief_money(P, I)
     buyers = P.sum(axis=1)
+    # Herfindahl-Hirschman index (HHI) of the buyers' and of the sellers' shares of all purchases; 1 / HHI is the number
+    # of equal companies that would concentrate the market as much.
     sh = buyers / tot_p
     hhi_buy = float((sh ** 2).sum())
     sellers = P.sum(axis=0)
@@ -321,8 +361,10 @@ def core(fc: pd.DataFrame, nodes: pd.DataFrame, v: pd.Series, ids: list[str]) ->
     cov = {}
     for x in LABS:
         i = idx[x]
+        # Suppliers of the lab (companies it buys from), and the equity they put into it.
         suppliers = P[i, :] > 0
         eq = I[suppliers, i].sum()
+        # Coverage ratios: NaN when the lab buys nothing from the companies concerned, rather than a division by zero.
         cov[x] = {"equity_from_suppliers": eq, "purchases_from_investors": P[i, I[:, i] > 0].sum(),
                   "purchases_all": P[i, :].sum(), "equity_all": I[:, i].sum(),
                   "coverage_same_firms": eq / P[i, I[:, i] > 0].sum() if P[i, I[:, i] > 0].sum() else np.nan,
@@ -332,6 +374,7 @@ def core(fc: pd.DataFrame, nodes: pd.DataFrame, v: pd.Series, ids: list[str]) ->
     conc = {}
     for s in CONCENTRATION_SELLERS:
         col = P[:, idx[s]]
+        # NaN for a seller with no priced sales on this valuation.
         conc[s] = float(1 / ((col / col.sum()) ** 2).sum()) if col.sum() > 0 else np.nan
     return {
         "total_purchases": tot_p, "total_investments": tot_i,
@@ -342,6 +385,7 @@ def core(fc: pd.DataFrame, nodes: pd.DataFrame, v: pd.Series, ids: list[str]) ->
         "roundtrip_dollars": back.sum(),
         "roundtrip_share_of_purchases": back.sum() / tot_p,
         "roundtrip_share_of_investments": back.sum() / tot_i if tot_i else np.nan,
+        # Finn's index on all money (purchases plus investments) and on purchases alone.
         "fci_all_money": finn_cycling_index(P + I),
         "fci_purchases_only": finn_cycling_index(P),
         "leontief_multiplier": leo["multiplier"],
@@ -387,15 +431,31 @@ class Sampler:
     """
 
     def __init__(self, fc: pd.DataFrame, H: float):
-        """Precompute the bounds, the flags and the donor pools of every flow (see the class docstring)."""
+        """Precompute the bounds, the flags and the donor pools of every flow (see the class docstring).
+
+        Parameters
+        ----------
+        fc : pandas.DataFrame
+            Flows between companies, with the amount columns of ``csai.amounts`` (``stock_*``, ``yearly_*``,
+            ``disclosed``, ``proof``, ``bound``) and ``kind``, ``source_layer``, ``target_layer``.
+        H : float
+            Number of years a yearly flow counts for.
+        """
+        # Low, high and mid value of each flow at horizon H, billions of US dollars (NaN for undisclosed flows).
         self.lo = (fc.stock_low + H * fc.yearly_low).to_numpy(float)
         self.hi = (fc.stock_high + H * fc.yearly_high).to_numpy(float)
         self.mid = (fc.stock_mid + H * fc.yearly_mid).to_numpy(float)
         self.disc = fc.disclosed.to_numpy(bool)
         self.est = (fc.proof == "estimated").to_numpy()
+        # Flows with a real interval between their firm part and their face value are drawn uniformly in it; the others
+        # keep their mid value.
         self.unif = fc.bound.isin(["ceiling", "range", "mixed", "partial"]).to_numpy() & (self.hi > self.lo)
+        # Sigma of the log-normal factor of the estimates: 1.645 is the 95th percentile of the standard normal, so 90 %
+        # of the draws fall within a factor of two of the estimate.
         self.sig = np.log(2) / 1.645
         self.pools = []  # (indices of undisclosed flows, indices of their donor pool)
+        # Donor pools: for each (kind, source layer, target layer) group of undisclosed flows, the disclosed flows of
+        # the same group; when fewer than three exist, every disclosed flow of the same kind.
         dis = fc[fc.disclosed]
         for key, g in fc[~fc.disclosed].groupby(["kind", "source_layer", "target_layer"]):
             donors = dis[(dis.kind == key[0]) & (dis.source_layer == key[1]) & (dis.target_layer == key[2])]
@@ -419,9 +479,15 @@ class Sampler:
         numpy.ndarray
             One value per flow, billions of US dollars, in the row order of the flows.
         """
+        # Step 1: uniform draw between low and high for the intervals (NaN bounds set to 0 to keep the draw defined;
+        # undisclosed flows are masked below), mid value for the others.
         x = np.where(self.unif, rng.uniform(np.nan_to_num(self.lo), np.nan_to_num(self.hi)), self.mid)
+        # Step 2: an estimated flow is multiplied by a log-normal factor of median 1.
         x = np.where(self.est, x * rng.lognormal(0.0, self.sig, len(x)), x)
+        # Step 3: undisclosed flows are NaN (counted as 0 downstream)...
         x = np.where(self.disc, x, np.nan)
+        # ...unless impute: then each takes the drawn value of a random donor of its pool, drawn with replacement. The
+        # donors are read from x, the draw before imputation, so an imputed value never feeds another.
         if impute:
             y = x.copy()
             for und, don in self.pools:
@@ -460,9 +526,13 @@ def monte_carlo(fc, nodes, ids, H: float, impute: bool, n: int = N_DRAWS) -> pd.
     -----
     The seed is ``RNG_SEED + 10 * int(H) + int(impute)``: each assumption has its own reproducible stream.
     """
+    # One seed per setting (H = 1 or 5, imputed or not), so each setting is reproducible on its own and the four
+    # settings draw different numbers.
     rng = np.random.default_rng(RNG_SEED + int(H) * 10 + int(impute))
     sampler = Sampler(fc, H)
     rows = []
+    # Each draw values every flow once and recomputes the core measures on that valuation; only the measures summarized
+    # in the results are kept.
     for _ in range(n):
         v = sampler.draw(rng, impute)
         c = core(fc, nodes, v, ids)
@@ -496,6 +566,7 @@ def summarize(mc: pd.DataFrame) -> dict:
     dict
         Column name to ``{"p05": ..., "median": ..., "p95": ...}``, each rounded by :func:`num`.
     """
+    # Fifth percentile, median and 95th percentile: the 90 % band of each measure over the draws.
     return {k: {"p05": num(mc[k].quantile(0.05)), "median": num(mc[k].median()), "p95": num(mc[k].quantile(0.95))}
             for k in mc.columns}
 
@@ -520,6 +591,7 @@ def layer_matrix(fc: pd.DataFrame, v: pd.Series, layers: list[str], kind: str) -
     pandas.DataFrame
         Source layer in rows, target layer in columns, billions of US dollars, 0 where no flow.
     """
+    # Undisclosed flows (NaN) are left out; a missing layer pair stays 0 after the reindex.
     d = fc.assign(v=v)[(fc.kind == kind) & v.notna()]
     m = d.pivot_table(index="source_layer", columns="target_layer", values="v", aggfunc="sum", fill_value=0.0)
     return m.reindex(index=layers, columns=layers, fill_value=0.0)
@@ -546,12 +618,15 @@ def exposure_table(fc: pd.DataFrame, nodes: pd.DataFrame, cur: pd.Series, H: flo
         inflows from all buyers and from the labs (mid and low), the number of flows and of undisclosed
         flows, the seller's label, layer, region and value, and the ratios to that value.
     """
+    # Current purchases only, valued at the mid and low readings, billions of US dollars.
     d = fc[cur & (fc.kind == "purchase")].copy()
     d["v_mid"] = value(d, "mid", H)
     d["v_low"] = value(d, "low", H)
     d["from_labs"] = d.source.isin(LABS)
     g = d.groupby("target")
     t = pd.DataFrame({
+        # min_count=1: a seller whose purchases are all undisclosed gets NaN, not 0. A seller that sells nothing to the
+        # labs gets 0 from the fillna below.
         "inflow_all_mid": g.v_mid.sum(min_count=1),
         "inflow_all_low": g.v_low.sum(min_count=1),
         "inflow_labs_mid": d[d.from_labs].groupby("target").v_mid.sum(min_count=1),
@@ -559,6 +634,8 @@ def exposure_table(fc: pd.DataFrame, nodes: pd.DataFrame, cur: pd.Series, H: flo
         "n_flows": g.size(),
         "n_undisclosed": g.disclosed.apply(lambda s: int((~s).sum())),
     }).fillna({"inflow_labs_mid": 0.0, "inflow_labs_low": 0.0})
+    # Company attributes, and each inflow divided by the company's own value (value_bn_usd, billions of US dollars;
+    # value_measure says which value: market cap, valuation, last round, or none, which leaves the ratios NaN).
     nd = nodes.set_index("id")
     t["label"] = nd.label.reindex(t.index)
     t["layer"] = nd.layer.reindex(t.index)
@@ -573,13 +650,37 @@ def exposure_table(fc: pd.DataFrame, nodes: pd.DataFrame, cur: pd.Series, H: flo
 
 
 def lab_chain_table(fcc: pd.DataFrame, ex: pd.DataFrame, H: float) -> pd.DataFrame:
-    """For each lab and each seller it buys from: what the lab promises, its share of everything promised to that
-    seller, and the promise over the seller's own value (the chain a lab that stopped paying would pull)."""
+    """Tabulate what each lab promises each seller it buys from, against that seller's inflow and value.
+
+    For each lab and each seller it buys from: what the lab promises, its share of everything promised to that
+    seller, and the promise over the seller's own value (the chain a lab that stopped paying would pull).
+
+    Parameters
+    ----------
+    fcc : pandas.DataFrame
+        Current flows between companies, with the amount columns of ``csai.amounts`` and ``flow_id``,
+        ``kind``, ``source`` and ``target``.
+    ex : pandas.DataFrame
+        Exposure table of the sellers, indexed by company id, as returned by ``exposure_table``
+        (``inflow_all_mid``, ``value_bn_usd`` and ``layer`` are read).
+    H : float
+        Number of years a yearly flow counts for.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per (lab, seller) pair of purchases by a lab in ``LABS``, sorted by ``lab`` then by
+        ``promised_mid`` (largest first), with the columns ``lab``, ``seller``, ``promised_mid`` and
+        ``promised_low`` (billions of US dollars), ``n_flows``, ``seller_inflow_all_mid``, ``value_bn_usd``,
+        ``layer``, ``share_of_seller_inflow`` and ``promised_over_value``.
+    """
+    # Current purchases by the two labs, summed per (lab, seller) pair.
     d = fcc[(fcc.kind == "purchase") & fcc.source.isin(LABS)].copy()
     d["v_mid"], d["v_low"] = value(d, "mid", H), value(d, "low", H)
     t = d.groupby(["source", "target"]).agg(promised_mid=("v_mid", "sum"), promised_low=("v_low", "sum"),
                                             n_flows=("flow_id", "size")).reset_index()
     t = t.rename(columns={"source": "lab", "target": "seller"})
+    # Seller attributes read from the exposure table, aligned on the seller of each row.
     t["seller_inflow_all_mid"] = ex.inflow_all_mid.reindex(t.seller).to_numpy()
     t["value_bn_usd"] = ex.value_bn_usd.reindex(t.seller).to_numpy()
     t["layer"] = ex.layer.reindex(t.seller).to_numpy()
@@ -611,10 +712,12 @@ def concentration_table(fc: pd.DataFrame, v: pd.Series) -> pd.DataFrame:
     -----
     ``buyers`` counts every distinct buyer of a purchase flow in ``fc``, disclosed or not.
     """
+    # Priced purchases only; for each seller, its buyers' shares of its sales and their HHI.
     d = fc.assign(v=v)[(fc.kind == "purchase") & v.notna()]
     rows = {}
     for s, g in d.groupby("target"):
         k = g.groupby("source").v.sum()
+        # A seller whose priced sales sum to zero has no shares to concentrate.
         if k.sum() <= 0:
             continue
         sh = k / k.sum()
@@ -639,6 +742,7 @@ def region_matrix(fc: pd.DataFrame, v: pd.Series) -> pd.DataFrame:
     pandas.DataFrame
         Source region in rows, target region in columns, billions of US dollars, 0 where no flow.
     """
+    # Both kinds of flow, priced ones only, summed from region to region.
     d = fc.assign(v=v)[v.notna()]
     return d.pivot_table(index="source_region", columns="target_region", values="v", aggfunc="sum", fill_value=0.0)
 
@@ -665,8 +769,11 @@ def network_stats(fc: pd.DataFrame, cur: pd.Series) -> dict:
     One edge per ordered pair of companies: several flows between the same pair, of either kind, make one edge.
     """
     d = fc[cur]
+    # Directed graph of the current flows, amounts ignored: one edge per (payer, payee) pair, whatever the number of
+    # flows between them.
     G = nx.DiGraph()
     G.add_edges_from(zip(d.source, d.target))
+    # Largest strongly connected component: the companies between which money goes round by some path.
     scc = max(nx.strongly_connected_components(G), key=len)
     und = G.to_undirected()
     deg = pd.Series(dict(G.degree())).sort_values(ascending=False, kind="stable")
@@ -705,10 +812,14 @@ def undisclosed_breakeven(fc: pd.DataFrame, cur: pd.Series, H: float) -> dict:
     """
     d = fc[cur & (fc.kind == "purchase")]
     v = value(d, "mid", H)
+    # Undisclosed purchases count as 0 in both sums. The break-even is the mean amount each undisclosed non-lab purchase
+    # would need for the other buyers to match the labs, so that the labs fall to half of the purchases; 0 when they are
+    # there already.
     labs = v[d.source.isin(LABS)].sum()
     other = v[~d.source.isin(LABS)].sum()
     n_und = int(((~d.disclosed) & ~d.source.isin(LABS)).sum())
     need = max(0.0, labs - other) / n_und if n_und else np.nan
+    # Typical size of a disclosed non-lab purchase, to compare with the amount needed.
     med = float(v[d.disclosed & ~d.source.isin(LABS)].median())
     p90 = float(v[d.disclosed & ~d.source.isin(LABS)].quantile(0.9))
     return {"H": H, "labs_bn": labs, "others_bn": other, "undisclosed_nonlab_purchases": n_und,
@@ -735,6 +846,8 @@ def net_of_tranches(s: pd.DataFrame, col: str) -> pd.DataFrame:
     pandas.DataFrame
         A copy of ``s``; a pledge of ``TRANCHE_OF`` is reduced only when both it and its tranche are in ``s``.
     """
+    # Subtract each tranche from its whole, when both rows are present, so that a total by country counts the money
+    # once; the copy leaves the caller's table untouched.
     s = s.copy()
     ids = s.flow_id.tolist()
     for part, whole in TRANCHE_OF.items():
@@ -769,9 +882,12 @@ def states(fs: pd.DataFrame, nodes: pd.DataFrame, exposed: list[str]) -> dict:
     ``public`` layer.
     """
     s = fs.copy()
+    # State flows at H = 1, billions of US dollars.
     s["v_mid"] = value(s, "mid", 1.0)
     s["v_low"] = value(s, "low", 1.0)
     lay = nodes.set_index("id").layer
+    # Layer of the receiving company; a recipient that is not a company (the United States government, etats_unis, or
+    # the Paris AI campus, campus) counts as public.
     s["target_layer"] = s.company.map(lay).fillna("public")
     s.loc[s.company.isin(["campus", "etats_unis"]), "target_layer"] = "public"
     cur = s[s.current]
@@ -781,6 +897,7 @@ def states(fs: pd.DataFrame, nodes: pd.DataFrame, exposed: list[str]) -> dict:
                                     aggfunc="sum", fill_value=0.0)
     cnt_type_layer = cur.pivot_table(index="money_type", columns="target_layer", values="flow_id",
                                      aggfunc="count", fill_value=0)
+    # Totals by country count a tranche once (see TRANCHE_OF).
     by_country = net_of_tranches(cur, "v_mid").groupby("country_en").agg(n=("flow_id", "size"), bn_mid=("v_mid", "sum")).sort_values(
         "bn_mid", ascending=False, kind="stable")
     to_exposed = cur[cur.company.isin(exposed)]
@@ -799,6 +916,8 @@ def main() -> None:
     """
     TAB.mkdir(parents=True, exist_ok=True)
     nodes, fc, fs, anchors = load()
+    # Every company that appears in a flow, sorted so that the matrices have a stable order; the measures run on the
+    # current flows only (status active, reduced or announced).
     ids = sorted(set(fc.source) | set(fc.target))
     cur = fc.current
     fcc = fc[cur].reset_index(drop=True)
@@ -818,6 +937,8 @@ def main() -> None:
 
     # deterministic measures at three valuations and two horizons
     det = {}
+    # Deterministic measures at the low, mid and high readings, for H = 1 and H = 5; nested dictionaries (lab coverage,
+    # seller concentration) are rounded level by level.
     for H in (1, 5):
         for which in ("low", "mid", "high"):
             v = value(fcc, which, H)
@@ -827,6 +948,7 @@ def main() -> None:
                                              else num(d)) for l, d in x.items()})
                                     for k, x in c.items()}
     out["deterministic"] = det
+    # Proof mix: the shares of each total that rest on reported versus estimated amounts (mid reading, H = 1).
     v1 = value(fcc, "mid", 1)
     out["proof_mix_current_purchases_H1"] = proof_mix(fcc[fcc.kind == "purchase"], v1[fcc.kind == "purchase"])
     out["proof_mix_current_investments"] = proof_mix(fcc[fcc.kind == "investment"], v1[fcc.kind == "investment"])
@@ -836,6 +958,8 @@ def main() -> None:
     # round-trip pairs, listed (mid, H = 1)
     P, I = matrices(fcc, v1, ids)
     back = round_trips(P, I)
+    # One row per (investor, investee) pair whose money came back as purchases; np.nonzero lists the nonzero cells of
+    # the bound.
     pairs = [{"investor": ids[a], "investee": ids[b], "investment_bn": I[a, b], "purchases_back_bn": P[b, a],
               "roundtrip_bn": back[a, b]} for a, b in zip(*np.nonzero(back))]
     rt = pd.DataFrame(pairs).sort_values("roundtrip_bn", ascending=False, kind="stable")
@@ -843,11 +967,14 @@ def main() -> None:
     # Leontief: each seller's sales paid, by any path, with the money it invested itself (mid, H = 1)
     leo = leontief_money(P, I)
     lt = pd.DataFrame({"seller": ids, "sales_bn": leo["sales"], "own_money_back_bn": leo["seller_roundtrip"]})
+    # Sellers without sales are dropped; share is the part of each seller's sales paid with its own invested money.
     lt = lt[lt.sales_bn > 0].assign(share=lambda d: d.own_money_back_bn / d.sales_bn)
     lt.sort_values("own_money_back_bn", ascending=False, kind="stable").round(6).to_csv(
         TAB / "leontief_sellers_H1.csv", index=False)
     # count-based circularity (comparable with the BIS ratio): investments whose investee also trades with investor
     inv_e = fcc[fcc.kind == "investment"]
+    # BIS here is the Bank for International Settlements, whose ratio counts deals; a pair is linked when a purchase
+    # runs between the two companies in either direction.
     trade_pairs = set(zip(fcc[fcc.kind == "purchase"].source, fcc[fcc.kind == "purchase"].target))
     linked = inv_e.apply(lambda r: (r.target, r.source) in trade_pairs or (r.source, r.target) in trade_pairs, axis=1)
     vi = value(inv_e, "mid", 1)
@@ -859,6 +986,8 @@ def main() -> None:
     mcs = {}
     for H in (1, 5):
         for imp in (False, True):
+            # Four settings: H = 1 or 5, undisclosed flows at 0 (zero) or imputed from donors (impute). Every draw goes
+            # to a CSV; the JSON keeps the 5th, 50th and 95th percentiles.
             mc = monte_carlo(fcc, nodes, ids, H, imp)
             key = f"H{H}_{'impute' if imp else 'zero'}"
             mc.to_csv(TAB / f"montecarlo_{key}.csv", index=False)
@@ -870,9 +999,11 @@ def main() -> None:
         layer_matrix(fcc, v1, LAYERS, kind).to_csv(TAB / f"layers_{kind}_H1_mid.csv")
         layer_matrix(fcc, value(fcc, "mid", 5), LAYERS, kind).to_csv(TAB / f"layers_{kind}_H5_mid.csv")
     region_matrix(fcc, v1).to_csv(TAB / "regions_all_H1_mid.csv")
+    # The graph statistics take every flow and the current mask: network_stats keeps the current ones itself.
     out["network"] = network_stats(fc, cur)
 
     # exposure
+    # Exposure, concentration and lab chains at H = 1; the JSON keeps the 15 most exposed sellers.
     ex = exposure_table(fc, nodes, cur, 1.0)
     ex.to_csv(TAB / "exposure_sellers_H1.csv")
     concentration_table(fcc, v1).to_csv(TAB / "seller_concentration.csv")
@@ -881,9 +1012,12 @@ def main() -> None:
                                                       "labs_over_value_mid", "labs_over_value_low",
                                                       "labs_share_of_inflow", "all_over_value_mid")}
                            for i, r in ex.head(15).iterrows()}
+    # Break-even of the undisclosed purchases, at H = 1 and H = 5.
     out["breakeven"] = {f"H{H}": {k: num(v) for k, v in undisclosed_breakeven(fc, cur, H).items()} for H in (1, 5)}
 
     # buyers table
+    # Buyers: what each one promises at H = 1 and H = 5, how many purchases, how many undisclosed, and its share of all
+    # purchases.
     d = fcc[fcc.kind == "purchase"].assign(v1=value(fcc[fcc.kind == "purchase"], "mid", 1),
                                            v5=value(fcc[fcc.kind == "purchase"], "mid", 5))
     buyers = d.groupby("source").agg(bn_H1=("v1", "sum"), bn_H5=("v5", "sum"), n=("flow_id", "size"),
@@ -894,8 +1028,11 @@ def main() -> None:
 
     # external anchors: the two labs' own declared totals against what the dataset sees
     a = anchors.set_index("key")
+    # What the dataset sees of each lab's purchases, mid and low readings, H = 1, billions of US dollars.
     led = {x: float(value(fcc[(fcc.kind == "purchase") & (fcc.source == x)], "mid", 1).sum()) for x in LABS}
     led_low = {x: float(value(fcc[(fcc.kind == "purchase") & (fcc.source == x)], "low", 1).sum()) for x in LABS}
+    # Value of one external anchor, in the unit of data/external_anchors.csv (billions of US dollars for every key read
+    # here).
     A = lambda k: float(a.loc[k, "value"])
     # OpenAI's "over $300bn" Stargate promise to Oracle, read from its flow (C183), not typed
     oa_oracle = float(fc.loc[fc.flow_id == "C183", "stock_mid"].iloc[0])
@@ -911,6 +1048,8 @@ def main() -> None:
             "dataset_share_of_declared": led["anthropic"] / A("anthropic_commitments_total"),
             "years_of_run_rate": A("anthropic_commitments_total") / A("anthropic_run_rate"),
             "due_12m_over_run_rate": A("anthropic_commitments_12m") / A("anthropic_run_rate"),
+            # 4.25 years: from the S-1 date (2026-09-30) to the end of 2030, the horizon of the commitments due before
+            # 2031.
             "before_2031_per_year_over_run_rate": (A("anthropic_commitments_before_2031") / 4.25) / A("anthropic_run_rate"),
             "liquidity_plus_ipo_over_commitments": (A("anthropic_cash") + A("anthropic_short_term") + A("anthropic_ipo_net"))
             / A("anthropic_commitments_total"),
@@ -921,15 +1060,20 @@ def main() -> None:
             "dataset_commitments_mid_bn": led["openai"], "dataset_commitments_low_bn": led_low["openai"],
             "dataset_share_of_declared": led["openai"] / A("openai_commitments_total"),
             "years_of_run_rate": A("openai_commitments_total") / A("openai_run_rate"),
+            # 8 years: Sam Altman's "about $1.4 trillion over the next eight years" (see the note of
+            # openai_commitments_total).
             "yearly_commitment_over_run_rate": (A("openai_commitments_total") / 8) / A("openai_run_rate"),
         },
         "oracle": {"rpo_bn": A("oracle_rpo"), "openai_floor_over_rpo": oa_oracle / A("oracle_rpo"),
                    "quarter_revenue_bn": A("oracle_q1fy27_revenue"),
+                   # Flow C183 runs over 5 years (4.5 GW over 5 years); four quarters of Oracle's revenue make a year.
                    "openai_floor_per_year_over_revenue": (oa_oracle / 5) / (4 * A("oracle_q1fy27_revenue"))},
     }
     out["labs_balance"] = {k: {kk: num(vv) for kk, vv in d.items()} for k, d in out["labs_balance"].items()}
 
     # states
+    # Exposed firms: the labs' promises reach half of the firm's own value or more. Nebius and CoreWeave are added by
+    # name to the list of state money to exposed firms.
     exposed = list(ex[(ex.labs_over_value_mid >= 0.5)].index)
     st = states(fs, nodes, exposed + ["nebius", "coreweave"])
     st["by_type"].to_csv(TAB / "states_by_type.csv")
@@ -947,6 +1091,8 @@ def main() -> None:
         "to_exposed_firms": st["to_exposed"][["vehicle_en", "company", "nature_en", "amount_text_en"]].to_dict("records"),
         "exposed_firms": exposed,
     }
+    # default=lambda o: None writes any value JSON cannot encode as null; ensure_ascii=False keeps « ≈ » and accented
+    # names readable.
     (RES / "measures.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: None))
     print(json.dumps({k: out[k] for k in ("inventory", "investment_links", "breakeven", "labs_balance")}, indent=1,
                      ensure_ascii=False))
