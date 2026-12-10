@@ -9,7 +9,7 @@ licensed under the Creative Commons Attribution 4.0 International License
 You may share and adapt them for any purpose, including commercially, provided you give appropriate credit, link to
 the license and say whether you made changes. Suggested credit:
 
-> Warith Harchaoui, *Does AI money go round in circles?* (*L'argent de l'IA tourne-t-il en rond ?*), deraison.ai,
+> Warith Harchaoui, *Does AI money go round in circles?* (*L'argent de l'IA tourne-t-il en rond ?*),
 > 2026, CC BY 4.0. https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles
 
 Third-party material keeps its own terms:

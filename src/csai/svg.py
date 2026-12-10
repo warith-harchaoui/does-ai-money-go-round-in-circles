@@ -903,7 +903,7 @@ def arrow_head(x, y, ang, size, fill):
 
 
 def save(svg: Svg, out: Path, png_width: int = 2200) -> None:
-    """Write the figure as SVG, PDF (fonts embedded) and PNG (for the eyeball loop and the blog).
+    """Write the figure as SVG, PDF (fonts embedded) and PNG (for the eyeball loop and the web).
 
     The PDF and PNG are made by rsvg-convert. SOURCE_DATE_EPOCH defaults to 1764547200 (1 December 2025, midnight
     UTC) so that the PDF's date, and hence its bytes, stay the same from one run to the next.

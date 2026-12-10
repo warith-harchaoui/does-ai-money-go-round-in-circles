@@ -1,7 +1,7 @@
-"""Phone variants of the blog figures (narrow canvas, 360 units wide, text at full size), one module per figure.
+"""Phone variants of the figures (narrow canvas, 360 units wide, text at full size), one module per figure.
 
 Run ``python -m csai.figmobile`` after ``make figures``: writes ``figures/<name>-<lang>-mobile.{svg,pdf,png}``.
-The blog serves them under 640 px wide (``<picture><source media="(max-width: 640px)">``).
+A web page serves them under 640 px wide (``<picture><source media="(max-width: 640px)">``).
 
 Author
 ------

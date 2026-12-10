@@ -61,7 +61,7 @@ tirages de chaque scénario de Monte-Carlo).
 ## Les figures
 
 [`figures/`](figures/) contient les onze figures de l'étude en français et en anglais, chacune en SVG, PDF et PNG, et
-une version téléphone (360 de large, `-mobile`) des neuf figures du billet. `make figures` les redessine toutes à
+une version téléphone (360 de large, `-mobile`) de neuf d'entre elles. `make figures` les redessine toutes à
 partir des tables, avec le code de ce dépôt et aucune bibliothèque de figures extérieure : le SVG est écrit à la
 main (`src/csai/svg.py`, `src/csai/figures.py`, `src/csai/figmobile/`), les logos sont posés à poids visuel égal,
 mesurés sur leur encre (`src/csai/marks.py`), et rsvg-convert tire de chaque SVG un PDF et un PNG. Les logos servent

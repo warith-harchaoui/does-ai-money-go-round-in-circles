@@ -61,7 +61,7 @@ scenario).
 ## The figures
 
 [`figures/`](figures/) holds the eleven figures of the study in French and in English, each as SVG, PDF and PNG, and a
-phone version (360 wide, `-mobile`) of the nine figures of the blog post. `make figures` redraws all of them from
+phone version (360 wide, `-mobile`) of nine of them. `make figures` redraws all of them from
 the tables, with the code of this repository and no outside figure library: the SVG is written by hand
 (`src/csai/svg.py`, `src/csai/figures.py`, `src/csai/figmobile/`), the logos are placed at equal visual weight,
 measured on their ink (`src/csai/marks.py`), and rsvg-convert turns each SVG into PDF and PNG. The logos name the
