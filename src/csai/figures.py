@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 from . import svg as S
+from .i18n import has, tr
 from .measures import net_of_tranches
 from .svg import BLUE, BROWN, GREEN, INK, LIGHT, NEUTRAL, ORANGE, PINK, PURPLE, RED, RULE, TURQUOISE, fmt, pct
 
@@ -39,20 +40,8 @@ DEBT_CLEAN = ROOT / "results" / "debt"           # the debt instruments, as csai
 W = 640                 # width of every desktop figure
 LABEL = 14.0            # font size of row labels and amounts on bars
 SMALL = 13.5            # font size of legends, axis numbers and notes
-
-# printed names that differ from the label of data/nodes.csv, per language
-NAMES = {"musk": {"fr": "Groupe Musk", "en": "Musk group"}, "alibaba": {"fr": "Alibaba", "en": "Alibaba"},
-         "bfl": {"fr": "Black Forest", "en": "Black Forest"}, "xai": {"fr": "xAI", "en": "xAI"}}
-# name of each layer of the AI chain, and its short subtitle
-LAYER = {"fr": {"hardware": "Matériel", "compute": "Calcul", "models": "Modèles", "uses": "Usages",
-                "public": "État ou projet public"},
-         "en": {"hardware": "Hardware", "compute": "Compute", "models": "Models", "uses": "Uses",
-                "public": "State or public project"}}
-LAYER_SUB = {"fr": {"hardware": "puces, mémoire, usines", "compute": "location de calcul",
-                    "models": "laboratoires d'IA", "uses": "logiciels, plateformes"},
-             "en": {"hardware": "chips, memory, fabs", "compute": "cloud, compute rental",
-                    "models": "AI labs", "uses": "software, platforms"}}
-BN = {"fr": "Md$", "en": "$bn"}     # unit of every amount: billions of US dollars
+# Every printed word (titles, legends, notes, layer names, the unit "Md$" / "$bn") comes from src/csai/i18n.yaml
+# through tr(key, lang); the shared ones sit under its `common` section.
 
 
 def M() -> dict:
@@ -80,8 +69,8 @@ def nodes() -> pd.DataFrame:
 def name(i: str, lang: str, nd: pd.DataFrame) -> str:
     """Return the name of an actor as the figures print it.
 
-    The NAMES table comes first (such as "Groupe Musk" or "Musk group"), then the ``label`` column of the nodes,
-    then the id itself.
+    The ``common.names`` texts of i18n.yaml come first (such as "Groupe Musk" or "Musk group"), then the ``label``
+    column of the nodes, then the id itself.
 
     Parameters
     ----------
@@ -97,7 +86,9 @@ def name(i: str, lang: str, nd: pd.DataFrame) -> str:
     str
         The printed name.
     """
-    return NAMES.get(i, {}).get(lang) or nd.label.get(i, i)
+    if has(f"common.names.{i}"):
+        return tr(f"common.names.{i}", lang)
+    return nd.label.get(i, i)
 
 
 def money(x: float, lang: str, nd: int | None = None, approx=False) -> str:
@@ -121,7 +112,8 @@ def money(x: float, lang: str, nd: int | None = None, approx=False) -> str:
     """
     if nd is None:
         nd = 0 if x >= 10 else 1        # no decimal from 10 up (121), one below (4.5)
-    return f"{fmt(x, lang, nd, approx)} {BN[lang]}"
+    unit = tr("common.bn", lang)        # "Md$" or "$bn", joined to the number by a no-break space
+    return f"{fmt(x, lang, nd, approx)} {unit}"
 
 
 # =========================================================================== 1. the open loop
@@ -156,39 +148,35 @@ def fig_boucle(lang: str) -> S.Svg:
     # current state subsidies; an undisclosed amount counts as zero
     subs = (fs[(fs.money_type == "subsidy") & fs.current].stock_mid.fillna(0)).sum()
     H = 548                             # height before the final 44-unit crop at the top
-    t = {"fr": ("La boucle de l'argent de l'IA est ouverte",
-                "Achats et participations entre 80 entreprises, regroupés en quatre couches, avec trois entrées d'argent extérieur."),
-         "en": ("The AI money loop is open",
-                "Purchases and stakes among 80 companies, grouped in four layers, with three inflows of outside money.")}[lang]
-    s = S.Svg(W, H, *t, lang)
+    s = S.Svg(W, H, tr("boucle.title", lang), tr("boucle.desc", lang), lang)
     k = 56.0 / P.loc["models", "compute"]          # arrow width per billion: the largest flow is 56 units wide
     X = {"models": (24, 160), "compute": (252, 388), "hardware": (480, 616)}     # left and right edge of each box
     y0, y1 = 170, 312                   # top and bottom of the three boxes
     # one logo size for the three boxes, the largest at which every row fits its box
     loop_size = min(S.row_size(LOOP_LOGOS[lay], (0, 0, b - a - 24, 20)) for lay, (a, b) in X.items())
-    count = lambda lay: {"fr": f"{int((nodes().layer == lay).sum())} entreprises, dont",
-                         "en": f"{int((nodes().layer == lay).sum())} companies, such as"}[lang]
+    # "12 entreprises, dont" / "12 companies, such as": the number of companies in the layer
+    count = lambda lay: tr("boucle.count", lang, n=int((nodes().layer == lay).sum()))
     # one text size for the three boxes, the largest that leaves 9 units on each side of every line
     box_size = min([SMALL] + [SMALL * (b - a - 18) / S.width(txt, SMALL) for lay, (a, b) in X.items()
-                              for txt in (LAYER_SUB[lang][lay], count(lay))])
+                              for txt in (tr(f"common.layer_sub.{lay}", lang), count(lay))])
     for lay, (a, b) in X.items():
         c = S.LAYER_COLOR[lay]
         # box in the layer's light color, outlined in its pure hue; inside, from top to bottom: name, subtitle,
         # count of companies, logos, then the amount the layer's companies pay one another
         s.rect(a, y0, b - a, y1 - y0, fill=LIGHT[c], stroke=c, sw=1.4, rx=6)
-        s.text((a + b) / 2, y0 + 22, LAYER[lang][lay], size=15, bold=True, anchor="middle")
-        s.text((a + b) / 2, y0 + 39, LAYER_SUB[lang][lay], size=round(box_size, 2), anchor="middle")
+        s.text((a + b) / 2, y0 + 22, tr(f"common.layer.{lay}", lang), size=15, bold=True, anchor="middle")
+        s.text((a + b) / 2, y0 + 39, tr(f"common.layer_sub.{lay}", lang), size=round(box_size, 2), anchor="middle")
         s.text((a + b) / 2, y0 + 62, count(lay), size=round(box_size, 2), anchor="middle")
         members = LOOP_LOGOS[lay]
         logo_row(s, members, a + 12, y0 + 76, b - a - 24, 20, nodes(), lang, justify="center", size=loop_size)
-        s.text((a + b) / 2, y1 - 28, {"fr": "entre elles :", "en": "among themselves:"}[lang], size=round(box_size, 2), anchor="middle")
+        s.text((a + b) / 2, y1 - 28, tr("boucle.among", lang), size=round(box_size, 2), anchor="middle")
         s.text((a + b) / 2, y1 - 11, money(P.loc[lay, lay], lang), size=SMALL, role="mono", anchor="middle")
     # uses box, below models, leaving a lane on its left for the end customers' money
     ux0, ux1, uy0, uy1 = 60, 196, 352, 400
     c = S.LAYER_COLOR["uses"]
     s.rect(ux0, uy0, ux1 - ux0, uy1 - uy0, fill=LIGHT[c], stroke=c, sw=1.4, rx=6)
-    s.text((ux0 + ux1) / 2, uy0 + 20, LAYER[lang]["uses"], size=15, bold=True, anchor="middle")
-    s.text((ux0 + ux1) / 2, uy0 + 37, LAYER_SUB[lang]["uses"], size=SMALL, anchor="middle")
+    s.text((ux0 + ux1) / 2, uy0 + 20, tr("common.layer.uses", lang), size=15, bold=True, anchor="middle")
+    s.text((ux0 + ux1) / 2, uy0 + 37, tr("common.layer_sub.uses", lang), size=SMALL, anchor="middle")
 
     def band(x1, x2, yc, v, colour, above=True):
         """Draw a straight horizontal band with an arrow tip, and its amount above or below it.
@@ -249,12 +237,9 @@ def fig_boucle(lang: str) -> S.Svg:
     rev = A["anthropic_run_rate"] + A["openai_run_rate"]       # the two labs' yearly revenue
     # each outside box: left edge, right edge, x of its arrow, two lines of text
     boxes = [
-        (18, 204, 38, {"fr": ["Clients des deux labos :", money(rev, lang) + " par an"],
-                       "en": ["The two labs' customers:", money(rev, lang) + " a year"]}[lang]),
-        (227, 413, 360, {"fr": ["Dette : " + money(A["hyperscalers_bonds_2026"], lang), "d'obligations en 2026"],
-                         "en": ["Debt: " + money(A["hyperscalers_bonds_2026"], lang), "of bonds in 2026"]}[lang]),
-        (436, 622, 548, {"fr": ["États : " + money(subs, lang), "de subventions en cours"],
-                         "en": ["States: " + money(subs, lang), "of current subsidies"]}[lang]),
+        (18, 204, 38, tr("boucle.customers", lang, amount=money(rev, lang))),
+        (227, 413, 360, tr("boucle.debt", lang, amount=money(A["hyperscalers_bonds_2026"], lang))),
+        (436, 622, 548, tr("boucle.states", lang, amount=money(subs, lang))),
     ]
     by = 452
     for a, b, ax, rows in boxes:
@@ -266,12 +251,12 @@ def fig_boucle(lang: str) -> S.Svg:
         s.add(S.arrow_head(ax, y1 + 2, -math.pi / 2, 10, NEUTRAL))
     ly = 528                            # baseline of the legend
     s.rect(18, ly - 9, 26, 8, fill=BLUE)
-    s.text(50, ly, {"fr": "achat", "en": "purchase"}[lang], size=SMALL)
+    s.text(50, ly, tr("boucle.legend_purchase", lang), size=SMALL)
     s.rect(110, ly - 6, 26, 3, fill=ORANGE)
-    s.text(142, ly, {"fr": "participation", "en": "stake"}[lang], size=SMALL)
+    s.text(142, ly, tr("boucle.legend_stake", lang), size=SMALL)
     s.line(242, ly - 4, 268, ly - 4, stroke=NEUTRAL, sw=1.3, dash="4 3")
-    s.text(274, ly, {"fr": "argent extérieur", "en": "outside money"}[lang], size=SMALL)
-    s.text(622, ly, {"fr": "largeur proportionnelle au montant", "en": "width proportional to amount"}[lang], size=SMALL, anchor="end")
+    s.text(274, ly, tr("boucle.legend_outside", lang), size=SMALL)
+    s.text(622, ly, tr("boucle.legend_width", lang), size=SMALL, anchor="end")
     # the top 44 units stay empty: shift everything up and crop the figure by as much
     s.parts = ['<g transform="translate(0,-44)">'] + s.parts + ["</g>"]
     s.h -= 44
@@ -304,22 +289,18 @@ def fig_aller_retour(lang: str) -> S.Svg:
     m = M()["deterministic"]["H1_mid"]  # network totals: yearly contracts counted one year, mid estimates
     row_h, top = 30, 54                 # row height, and y of the first row under the legend
     H = top + row_h * len(rt) + 104     # rows, then the axis and the two-line total
-    t = {"fr": ("Ce que chaque aller-retour rend au vendeur",
-                "Pour chaque paire où un vendeur détient une participation chez son client : l'achat du client au vendeur, et la part que la participation couvre."),
-         "en": ("What each round trip hands back to the seller",
-                "For each pair where a seller holds a stake in its customer: the customer's purchases from the seller, and the share the stake covers.")}[lang]
-    s = S.Svg(W, H, *t, lang)
+    s = S.Svg(W, H, tr("aller_retour.title", lang), tr("aller_retour.desc", lang), lang)
     x0, x1 = 226, 520                   # the bars' axis, left of the "covered / purchases" labels
     vmax = rt.purchases_back_bn.max()
     sc = (x1 - x0) / vmax               # user units per billion US dollars
     # legend: the two bar kinds, and the arrow "investor -> investee" over the logo columns
     s.rect(x0, 12, 22, 12, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
-    s.text(x0 + 30, 23, {"fr": "achats du client à l'investisseur", "en": "the investee's purchases from its investor"}[lang], size=SMALL)
+    s.text(x0 + 30, 23, tr("aller_retour.legend_purchases", lang), size=SMALL)
     s.rect(x0, 31, 22, 12, fill=ORANGE)
-    s.text(x0 + 30, 42, {"fr": "dont couverts par la participation reçue", "en": "of which covered by the stake received"}[lang], size=SMALL)
-    s.text(110, 42, {"fr": "investisseur", "en": "investor"}[lang], size=SMALL, anchor="end")
+    s.text(x0 + 30, 42, tr("aller_retour.legend_covered", lang), size=SMALL)
+    s.text(110, 42, tr("aller_retour.investor", lang), size=SMALL, anchor="end")
     s.text(122, 42, "→", size=SMALL, anchor="middle")
-    s.text(134, 42, {"fr": "client", "en": "investee"}[lang], size=SMALL)
+    s.text(134, 42, tr("aller_retour.investee", lang), size=SMALL)
     # vertical grid every 50 billion, up to the largest bar
     for gx in (0, 50, 100, 150, 200, 250):
         if gx <= vmax:
@@ -344,11 +325,10 @@ def fig_aller_retour(lang: str) -> S.Svg:
     for gx in (0, 50, 100, 150, 200, 250):
         if gx <= vmax:
             s.text(x0 + gx * sc, yb + 16, fmt(gx, lang), size=SMALL, role="mono", anchor="middle")
-    s.text(x1, yb + 34, BN[lang], size=SMALL, anchor="end")
-    tot = {"fr": [f"Sur tout le réseau, les participations des vendeurs couvrent {money(m['roundtrip_dollars'], lang)}",
-                  f"des {money(m['total_purchases'], lang)} d'achats en cours : {pct(m['roundtrip_share_of_purchases'], lang, 1)}."],
-           "en": [f"Across the whole network, sellers' stakes cover {money(m['roundtrip_dollars'], lang)}",
-                  f"of the {money(m['total_purchases'], lang)} of current purchases: {pct(m['roundtrip_share_of_purchases'], lang, 1)}."]}[lang]
+    s.text(x1, yb + 34, tr("common.bn", lang), size=SMALL, anchor="end")
+    # the closing sentence, on two lines: what the stakes cover, out of all current purchases, and the share
+    tot = tr("aller_retour.total", lang, covered=money(m["roundtrip_dollars"], lang),
+             purchases=money(m["total_purchases"], lang), share=pct(m["roundtrip_share_of_purchases"], lang, 1))
     s.lines(18, yb + 60, tot, size=LABEL, role="serif")
     return s
 
@@ -357,24 +337,11 @@ def fig_aller_retour(lang: str) -> S.Svg:
 # the four assumptions: a yearly contract counted 1 year (H1) or 5 years (H5); an undisclosed amount set to zero
 # or imputed. Each gets a marker shape and a color, so the figure reads without color too.
 SCEN = [("H1_zero", "circle"), ("H1_impute", "square"), ("H5_zero", "diamond"), ("H5_impute", "triangle")]
-SCEN_LAB = {"fr": {"H1_zero": "annuel compté 1 an, non publiés à zéro", "H1_impute": "annuel compté 1 an, non publiés imputés",
-                   "H5_zero": "annuel compté 5 ans, non publiés à zéro", "H5_impute": "annuel compté 5 ans, non publiés imputés"},
-            "en": {"H1_zero": "yearly counted 1 year, undisclosed at zero", "H1_impute": "yearly counted 1 year, undisclosed imputed",
-                   "H5_zero": "yearly counted 5 years, undisclosed at zero", "H5_impute": "yearly counted 5 years, undisclosed imputed"}}
+# Their legend labels are the robustesse.scen texts of i18n.yaml.
 SCEN_COL = {"H1_zero": BLUE, "H1_impute": TURQUOISE, "H5_zero": PURPLE, "H5_impute": BROWN}
-# (key in measures.json, unused slot, label per language), one block of the figure each
-METRICS = [
-    ("roundtrip_share_of_purchases", None,
-     {"fr": "Part des achats couverte par une participation du vendeur", "en": "Share of purchases covered by a stake of the seller"}),
-    ("fci_all_money", None,
-     {"fr": "Indice de recyclage de Finn (argent qui revient à sa source)", "en": "Finn cycling index (money that returns to its source)"}),
-    ("openai_coverage_all", None,
-     {"fr": "Promesses d'achat d'OpenAI couvertes par les participations reçues", "en": "OpenAI's purchase promises covered by stakes received"}),
-    ("anthropic_coverage_all", None,
-     {"fr": "Promesses d'achat d'Anthropic couvertes par les participations reçues", "en": "Anthropic's purchase promises covered by stakes received"}),
-    ("labs_share_of_purchases", None,
-     {"fr": "Part des deux laboratoires dans les achats (mesure fragile)", "en": "Share of the two labs in purchases (fragile measure)"}),
-]
+# the measures, keys of measures.json, one block of the figure each, labeled by the robustesse.metric texts
+METRICS = ["roundtrip_share_of_purchases", "fci_all_money", "openai_coverage_all", "anthropic_coverage_all",
+           "labs_share_of_purchases"]
 
 
 def marker(s, shape, x, y, c, r=4.6):
@@ -427,19 +394,15 @@ def fig_robustesse(lang: str) -> S.Svg:
     block = 84                          # height of one measure's block: label plus four interval lines
     top = 30
     H = top + block * len(METRICS) + 64
-    t = {"fr": ("Les mesures de la boucle bougent peu d'une hypothèse à l'autre, la concentration beaucoup",
-                "Médiane et intervalle à 90 % de 2 000 tirages par hypothèse."),
-         "en": ("The loop measures barely move across the four assumptions, concentration swings widely",
-                "Median and 90% interval of 2,000 draws per assumption.")}[lang]
-    s = S.Svg(W, H, *t, lang)
+    s = S.Svg(W, H, tr("robustesse.title", lang), tr("robustesse.desc", lang), lang)
     x0, x1 = 24, 616
     vmax = 0.8                          # the axis stops at 80 %, above every interval
     X = lambda v: x0 + (x1 - x0) * v / vmax     # share (0 to 0.8) to x in user units
-    for n, (key, _, lab) in enumerate(METRICS):
+    for n, key in enumerate(METRICS):
         y = top + n * block
         if n:
             s.line(x0, y - 22, x1, y - 22, stroke=S.RULE_SOFT, sw=0.8)
-        s.text(x0, y, lab[lang], size=LABEL)
+        s.text(x0, y, tr(f"robustesse.metric.{key}", lang), size=LABEL)
         base = y + 12
         for j, (sc, shape) in enumerate(SCEN):
             q = mc[sc][key]
@@ -459,7 +422,7 @@ def fig_robustesse(lang: str) -> S.Svg:
         cy = ly + (j // 2) * 20
         s.line(cx, cy - 4, cx + 22, cy - 4, stroke=SCEN_COL[sc], sw=2.0)
         marker(s, shape, cx + 11, cy - 4, SCEN_COL[sc])
-        s.text(cx + 30, cy, SCEN_LAB[lang][sc], size=SMALL)
+        s.text(cx + 30, cy, tr(f"robustesse.scen.{sc}", lang), size=SMALL)
     return s
 
 
@@ -487,28 +450,21 @@ def fig_promesses(lang: str) -> S.Svg:
     # each row: lab, what the promise covers, promises per year, yearly revenue (billions of US dollars).
     # From 30 September 2026 to the end of 2030 is 4.25 years; OpenAI's commitments run over eight years.
     rows = [
-        ("anthropic", {"fr": "dû dans les 12 mois suivant le 30 sept. 2026", "en": "due in the 12 months after Sept. 30, 2026"}[lang],
-         a["due_next_12m_bn"], a["run_rate_revenue_bn"]),
-        ("anthropic", {"fr": "moyenne annuelle jusqu'à fin 2030", "en": "yearly average until the end of 2030"}[lang],
-         a["due_before_2031_bn"] / 4.25, a["run_rate_revenue_bn"]),
-        ("openai", {"fr": "moyenne annuelle sur huit ans", "en": "yearly average over eight years"}[lang],
-         o["declared_commitments_bn"] / 8, o["run_rate_revenue_bn"]),
+        ("anthropic", tr("promesses.due_12m", lang), a["due_next_12m_bn"], a["run_rate_revenue_bn"]),
+        ("anthropic", tr("promesses.avg_2030", lang), a["due_before_2031_bn"] / 4.25, a["run_rate_revenue_bn"]),
+        ("openai", tr("promesses.avg_8y", lang), o["declared_commitments_bn"] / 8, o["run_rate_revenue_bn"]),
     ]
     row_h, top = 74, 70
     H = top + row_h * len(rows) + 116
-    t = {"fr": ("Ce que les deux laboratoires promettent de payer chaque année, face à ce qu'ils encaissent",
-                "Promesses d'achat de calcul déclarées, ramenées à l'année, et chiffre d'affaires en rythme annuel."),
-         "en": ("What the two labs promise to pay each year, against what they take in",
-                "Declared compute purchase commitments, per year, and annualized revenue.")}[lang]
-    s = S.Svg(W, H, *t, lang)
+    s = S.Svg(W, H, tr("promesses.title", lang), tr("promesses.desc", lang), lang)
     x0, x1 = 24, 470
     vmax = 180                          # axis maximum, billions of US dollars a year, above the longest bar
     sc = (x1 - x0) / vmax
-    s.text(616, top - 22, {"fr": "promesses / revenus", "en": "promises / revenue"}[lang], size=SMALL, anchor="end")
+    s.text(616, top - 22, tr("promesses.ratio_head", lang), size=SMALL, anchor="end")
     s.rect(x0, 14, 22, 12, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
-    s.text(x0 + 30, 25, {"fr": "promesses d'achat par an", "en": "purchase promises per year"}[lang], size=SMALL)
+    s.text(x0 + 30, 25, tr("promesses.legend_promises", lang), size=SMALL)
     s.rect(x0 + 250, 14, 22, 12, fill=LIGHT[GREEN], stroke=GREEN, sw=1.0)
-    s.text(x0 + 280, 25, {"fr": "chiffre d'affaires en rythme annuel", "en": "annualized revenue"}[lang], size=SMALL)
+    s.text(x0 + 280, 25, tr("promesses.legend_revenue", lang), size=SMALL)
     pcol = col_size([(r[0], r[0]) for r in rows], 110, 22, "start")   # one size for the labs' headings
     for n, (lab, what, prom, rev) in enumerate(rows):
         y = top + n * row_h             # baseline of the row's heading
@@ -528,14 +484,8 @@ def fig_promesses(lang: str) -> S.Svg:
     for v in range(0, vmax + 1, 30):    # a tick every 30 billion
         s.line(x0 + v * sc, yb, x0 + v * sc, yb + 4, stroke=NEUTRAL, sw=0.9)
         s.text(x0 + v * sc, yb + 18, fmt(v, lang), size=SMALL, role="mono", anchor="middle")
-    s.text(x1, yb + 36, BN[lang] + {"fr": " par an", "en": " a year"}[lang], size=SMALL, anchor="end")
-    note = {"fr": ["Anthropic : document déposé auprès du régulateur boursier américain (S-1/A du 10 nov. 2026).",
-                   "OpenAI : 1 400 Md$ sur huit ans annoncés par son patron (nov. 2025) ; rythme annuel",
-                   "de 40 Md$ rapporté par Bloomberg (août 2026). OpenAI ne publie aucun compte audité."],
-            "en": ["Anthropic: filing with the US securities regulator (Form S-1/A, Nov. 10, 2026).",
-                   "OpenAI: $1,400bn over eight years announced by its chief executive (Nov. 2025); annualized",
-                   "revenue of $40bn reported by Bloomberg (Aug. 2026). OpenAI publishes no audited accounts."]}[lang]
-    s.lines(x0, yb + 62, note, size=SMALL, role="serif")
+    s.text(x1, yb + 36, tr("common.bn_per_year", lang), size=SMALL, anchor="end")
+    s.lines(x0, yb + 62, tr("promesses.note", lang), size=SMALL, role="serif")
     return s
 
 
@@ -564,18 +514,14 @@ def fig_exposition(lang: str) -> S.Svg:
     nd = nodes()
     row_h, top = 28, 60
     H = top + row_h * len(ex) + 96
-    t = {"fr": ("Qui porte les promesses des deux laboratoires, rapportées à sa propre valeur",
-                "Promesses d'achat d'OpenAI et d'Anthropic reçues par chaque vendeur, divisées par sa capitalisation ou sa dernière valorisation. Échelle logarithmique."),
-         "en": ("Who carries the two labs' promises, relative to its own value",
-                "OpenAI's and Anthropic's purchase promises received by each seller, divided by its market value or last valuation. Logarithmic scale.")}[lang]
-    s = S.Svg(W, H, *t, lang)
+    s = S.Svg(W, H, tr("exposition.title", lang), tr("exposition.desc", lang), lang)
     x0, x1 = 140, 425
     lo, hi = math.log10(0.01), math.log10(10)  # logarithmic axis from 0.01 to 10
     # ratio to x in user units; a ratio under 0.01 is drawn at the axis' left end
     X = lambda v: x0 + (x1 - x0) * (math.log10(max(v, 0.01)) - lo) / (hi - lo)
     for v in (0.01, 0.1, 1, 10):
         s.line(X(v), top - 8, X(v), top + row_h * len(ex) - 6, stroke=S.RULE_SOFT, sw=0.8)
-    s.text(x1 + 12, top - 14, {"fr": "rapport", "en": "ratio"}[lang], size=SMALL)
+    s.text(x1 + 12, top - 14, tr("exposition.ratio_head", lang), size=SMALL)
     col = col_size([(i, name(i, lang, nd)) for i in ex.index], x0 - 28, 26)   # one size for the column of sellers
     for n, (i, r) in enumerate(ex.iterrows()):
         y = top + n * row_h
@@ -593,23 +539,22 @@ def fig_exposition(lang: str) -> S.Svg:
                size=SMALL, role="mono", anchor="end")
     yb = top + row_h * len(ex) - 2
     s.line(x0, yb, x1, yb, stroke=NEUTRAL, sw=0.9)
-    for v, lab in ((0.01, "0,01" if lang == "fr" else "0.01"), (0.1, "0,1" if lang == "fr" else "0.1"), (1, "1"), (10, "10")):
+    # tick labels in the language's number format: "0,01" in French, "0.01" in English
+    for v, lab in ((0.01, fmt(0.01, lang, 2)), (0.1, fmt(0.1, lang, 1)), (1, "1"), (10, "10")):
         s.text(X(v), yb + 16, lab, size=SMALL, role="mono", anchor="middle")
-    s.text(616, top - 32, {"fr": "promis / valeur", "en": "promised / value"}[lang], size=SMALL, anchor="end")
-    s.text(616, top - 14, BN[lang], size=SMALL, anchor="end")
+    s.text(616, top - 32, tr("exposition.value_head", lang), size=SMALL, anchor="end")
+    s.text(616, top - 14, tr("common.bn", lang), size=SMALL, anchor="end")
     ly = yb + 40
     xx = 24
     # legend on one line: each entry is placed after the measured width of the previous one
     for lay in ("compute", "hardware", "models"):
         c = S.LAYER_COLOR[lay]
         s.rect(xx, ly - 10, 20, 12, fill=LIGHT[c], stroke=c, sw=1.1)
-        s.text(xx + 26, ly, LAYER[lang][lay], size=SMALL)
-        xx += 26 + S.width(LAYER[lang][lay], SMALL) + 22
+        s.text(xx + 26, ly, tr(f"common.layer.{lay}", lang), size=SMALL)
+        xx += 26 + S.width(tr(f"common.layer.{lay}", lang), SMALL) + 22
     s.rect(xx, ly - 10, 20, 12, fill="#FFFFFF", stroke=NEUTRAL, sw=1.1, extra='stroke-dasharray="4 2"')
-    s.text(xx + 26, ly, {"fr": "plafond seul (« jusqu'à »), rien de ferme", "en": "ceiling only (“up to”), nothing firm"}[lang], size=SMALL)
-    s.text(24, ly + 24, {"fr": "Amazon, Microsoft et Google sont rangés au calcul ; le groupe Musk loue ses puces à Anthropic.",
-                         "en": "Amazon, Microsoft and Google sit in compute; the Musk group rents its chips to Anthropic."}[lang],
-           size=SMALL, role="serif")
+    s.text(xx + 26, ly, tr("exposition.ceiling", lang), size=SMALL)
+    s.text(24, ly + 24, tr("exposition.note", lang), size=SMALL, role="serif")
     return s
 
 
@@ -679,11 +624,12 @@ def priced_count(n: int, k: int, lang: str) -> str:
     str
         "priced" when every flow is, "none priced" when none is, else "k priced" (or their French forms).
     """
+    # the _one and _many texts differ in French only ("chiffré", "chiffrés")
     if k == n:
-        return {"fr": "chiffré" + ("s" if n > 1 else ""), "en": "priced"}[lang]
+        return tr("etats.priced_all_many" if n > 1 else "etats.priced_all_one", lang)
     if k == 0:
-        return {"fr": "aucun chiffré", "en": "none priced"}[lang]
-    return {"fr": f"{k} chiffré" + ("s" if k > 1 else ""), "en": f"{k} priced"}[lang]
+        return tr("etats.priced_none", lang)
+    return tr("etats.priced_some_many" if k > 1 else "etats.priced_some_one", lang, k=k)
 
 
 def fig_etats(lang: str) -> S.Svg:
@@ -721,27 +667,15 @@ def fig_etats(lang: str) -> S.Svg:
     # amount: stock plus one year of yearly money, billions of US dollars (NaN when either part is missing)
     fs["v"] = (fs.stock_mid + fs.yearly_mid)
     types = ["subsidy", "public_purchase", "equity_or_commitment", "portfolio", "national_purchases"]
-    TL = {"fr": {"subsidy": ["Subvention"], "public_purchase": ["Achat ou", "contrat public"],
-                 "equity_or_commitment": ["Participation", "ou engagement"], "portfolio": ["Portefeuille coté", "d'un fonds"],
-                 "national_purchases": ["Achats d'un pays", "(la Chine)"]},
-          "en": {"subsidy": ["Subsidy"], "public_purchase": ["Public purchase", "or contract"],
-                 "equity_or_commitment": ["Stake or", "commitment"], "portfolio": ["Listed holdings", "of a fund"],
-                 "national_purchases": ["A country's", "purchases (China)"]}}[lang]
+    # the row labels, one or two lines each, are the etats.kind texts of i18n.yaml
     TC = {"subsidy": PURPLE, "public_purchase": BLUE, "equity_or_commitment": ORANGE, "portfolio": BROWN,
           "national_purchases": TURQUOISE}
     cols = ["hardware", "compute", "renters", "models", "uses", "public"]
-    CL = {"fr": {"hardware": ["Matériel"], "compute": ["Autre", "calcul"], "renters": ["Loueurs", "de calcul"],
-                 "models": ["Modèles"], "uses": ["Usages"], "public": ["État", "à État"]},
-          "en": {"hardware": ["Hardware"], "compute": ["Other", "compute"], "renters": ["Compute", "renters"],
-                 "models": ["Models"], "uses": ["Uses"], "public": ["State", "to state"]}}[lang]
+    # the column heads, one or two lines each, are the etats.column texts of i18n.yaml
     x0, cw = 172, 74                    # x of the first column and column width
     top, rh = 96, 88                    # y of the first row and row height
     H = top + rh * len(types) + 78
-    t = {"fr": ("L'argent public de l'IA entre par les deux extrémités de la chaîne",
-                "Flux en cours d'un État ou d'un véhicule public vers une entreprise, par nature d'argent et par couche."),
-         "en": ("Public AI money enters at both ends of the chain",
-                "Current flows from a state or a public vehicle to a company, by kind of money and by layer.")}[lang]
-    s = S.Svg(W, H, *t, lang)
+    s = S.Svg(W, H, tr("etats.title", lang), tr("etats.desc", lang), lang)
     vmax = float(fs.groupby(["money_type", "col"]).v.sum().max())  # the largest cell gets the largest disc
     rmax = 20.0                         # radius of that disc, in user units
     j_r = cols.index("renters")
@@ -750,12 +684,12 @@ def fig_etats(lang: str) -> S.Svg:
            extra='stroke-dasharray="5 3"')
     for j, c in enumerate(cols):
         cx = x0 + cw * j + cw / 2
-        s.lines(cx, top - 44, CL[c], size=SMALL, bold=True, anchor="middle", lead=1.15)
+        s.lines(cx, top - 44, tr(f"etats.column.{c}", lang), size=SMALL, bold=True, anchor="middle", lead=1.15)
     for i, ty in enumerate(types):
         y = top + i * rh
         if i:
             s.line(24, y - 4, 616, y - 4, stroke=S.RULE_SOFT, sw=0.8)
-        rows = TL[ty]
+        rows = tr(f"etats.kind.{ty}", lang)
         s.lines(x0 - 10, y + rh / 2 - (len(rows) - 1) * 8 + 2, rows, size=LABEL, anchor="end", lead=1.15)
         for j, c in enumerate(cols):
             g = fs[(fs.money_type == ty) & (fs.col == c)]
@@ -771,15 +705,14 @@ def fig_etats(lang: str) -> S.Svg:
                 lab = money(tot, lang, 0 if tot >= 10 else 1)
                 s.text(cx, cy - r - 5, lab, size=12.5, role="mono", anchor="middle")   # above, as in every cell
             n, k = len(g), int(g.disclosed.sum())
-            s.text(cx, y + rh - 22, {"fr": f"{n} flux", "en": f"{n} flow" + ("s" if n > 1 else "")}[lang], size=12.5, anchor="middle")
+            s.text(cx, y + rh - 22, tr("etats.flows_many" if n > 1 else "etats.flows_one", lang, n=n), size=12.5,
+                   anchor="middle")
             s.text(cx, y + rh - 8, priced_count(n, k, lang), size=12.5, anchor="middle")
     yb = top + rh * len(types)
-    note = {"fr": "Aire du disque proportionnelle au montant publié. Les achats d'un pays ne sont pas de l'argent public : ils sont gardés à part.",
-            "en": "Disc area proportional to the published amount. A country's purchases are not public money: they are kept apart."}[lang]
+    note = tr("etats.note", lang)
     ny = s.lines(24, yb + 26, S.wrap(note, 592, SMALL, "serif"), size=SMALL, role="serif")
     # who sits in the two compute columns: their logos, not their names
-    groups = [({"fr": "Loueurs de calcul :", "en": "Compute renters:"}[lang], RENTERS),
-              ({"fr": "Autre calcul :", "en": "Other compute:"}[lang], OTHER_COMPUTE)]
+    groups = [(tr("etats.renters", lang), RENTERS), (tr("etats.other_compute", lang), OTHER_COMPUTE)]
     lab_w = max(S.width(g[0], SMALL, "serif") for g in groups) + 10    # logos start after the longer label
     row_sz = min(S.row_size(g[1], (0, 0, 616 - 24 - lab_w, 16)) for g in groups)   # one size for both rows
     for k, (lab, ids) in enumerate(groups):
@@ -799,10 +732,8 @@ def fig_etats(lang: str) -> S.Svg:
     # each country's vehicles, in order of first appearance and without repeats
     veh = al.groupby("country").vehicle.agg(lambda x: list(dict.fromkeys(x)))
     py = ny + 34
-    s.text(24, py, {"fr": "Qui paie : argent public en cours, par pays (hors achats de la Chine)",
-                    "en": "Who pays: current public money, by country (China's purchases left out)"}[lang],
-           size=SMALL, bold=True)
-    s.text(616, py, BN[lang], size=SMALL, anchor="end")
+    s.text(24, py, tr("etats.who_pays", lang), size=SMALL, bold=True)
+    s.text(616, py, tr("common.bn", lang), size=SMALL, anchor="end")
     cellw, ch, fh = 300, 24, 12.0       # cell width, row height, flag height
     rows_n = (len(byc) + 1) // 2        # two columns: the first one takes the extra row when the count is odd
     for k, (c, r) in enumerate(byc.iterrows()):
@@ -815,9 +746,10 @@ def fig_etats(lang: str) -> S.Svg:
         fx = cx + 50 - sum(fh * S.flag_ratio(f) for f in flags) - 3 * (len(flags) - 1)   # flags flush right
         for f in flags:
             # the flag's width plus a 3-unit gap
-            fx += s.flag(f, fx, cy + 6, fh, {"fr": "drapeau : ", "en": "flag: "}[lang] + r.label) + 3
+            fx += s.flag(f, fx, cy + 6, fh, tr("etats.flag", lang, country=r.label)) + 3
         tx = cx + 54                          # names aligned, whatever the flags' proportions
-        short = {"emirats": {"fr": "Émirats", "en": "UAE"}}.get(c, {}).get(lang, r.label)
+        # a short name where i18n.yaml gives one (etats.short), else the country's name from the data
+        short = tr(f"etats.short.{c}", lang) if has(f"etats.short.{c}") else r.label
         s.text(tx, cy + 16.5, short, size=SMALL)
         lx = tx + S.width(short, SMALL) + 8
         for v_ in veh[c]:
@@ -832,60 +764,22 @@ def fig_etats(lang: str) -> S.Svg:
         amt = fmt(r.v, lang, 0 if r.v >= 10 else 1) if r.v > 0 else "–"
         s.text(cx + cellw - 12, cy + 16.5, amt, size=SMALL, role="mono", anchor="end")
     s.h = py + 12 + rows_n * ch + 26    # the figure ends under the table and its one-line note
-    s.text(24, s.h - 10, {"fr": "– : flux en cours, aucun montant publié. Logos : fonds et véhicules publics de chaque pays.",
-                          "en": "–: current flows, no amount published. Logos: each country's funds and public vehicles."}[lang],
-           size=12.5, role="serif")
+    s.text(24, s.h - 10, tr("etats.foot", lang), size=12.5, role="serif")
     return s
 
 
 # =========================================================================== 7. two bubbles, two paths of the loss
-# the three columns: color and (year, kind of bubble) per language
-BUB_COLS = [
-    (BLUE, {"fr": ("2000", "bulle industrielle"), "en": ("2000", "industrial bubble")}),
-    (PURPLE, {"fr": ("2008", "bulle financière"), "en": ("2008", "financial bubble")}),
-    (ORANGE, {"fr": ("2026", "l'IA aujourd'hui"), "en": ("2026", "AI today")}),
-]
-BUB_ROWS = {"fr": ["Qui finance", "Qui porte la perte", "Par où la perte se propage", "Ce qui reste"],
-            "en": ["Who finances", "Who bears the loss", "How the loss spreads", "What remains"]}
-# BUB_TEXT[lang][column][row]: the text of each box, the rows in the order of BUB_ROWS
-BUB_TEXT = {
-    "fr": [
-        ["Des actionnaires et le capital-risque paient les jeunes pousses. Les opérateurs télécoms empruntent pour poser la fibre.",
-         "Les actionnaires, qui peuvent tout perdre sans rien devoir. Les créanciers des télécoms, qui récupèrent peu.",
-         "La Bourse chute, les ménages actionnaires dépensent moins. Les fournisseurs qui avaient prêté à leurs clients tombent avec eux.",
-         "La fibre, rachetée à bas prix et réutilisée par d'autres. Des survivants comme Amazon."],
-        ["Des banques prêtent aux ménages contre leur maison, puis revendent ces prêts en titres. Elles se financent à court terme.",
-         "Des banques et des véhicules très endettés. Une petite baisse des prix efface leurs fonds propres.",
-         "Ventes forcées, prêts entre banques gelés, crédit coupé aux entreprises saines, chômage, puis nouveaux défauts.",
-         "Des maisons saisies, un crédit abîmé pendant des années, des banques renflouées par l'État."],
-        ["La trésorerie des géants d'abord. Puis, de plus en plus, la dette : obligations, véhicules hors bilan, crédit privé.",
-         "Les actionnaires des géants et des laboratoires. Les obligataires, les fonds de crédit privé, les loueurs de calcul.",
-         "Les cours chutent. Les prêteurs des véhicules et des loueurs perdent. Les banques financent ces prêteurs par des lignes de crédit.",
-         "Des bâtiments, des raccordements électriques, des modèles. Des puces qui s'usent en quelques années."],
-    ],
-    "en": [
-        ["Shareholders and venture capital fund the start-ups. Telecom carriers borrow to lay fiber.",
-         "Shareholders, who can lose everything without owing anything. The carriers' creditors, who recover little.",
-         "Share prices fall and shareholding households spend less. Suppliers that lent to their customers fall with them.",
-         "The fiber, bought cheap and reused by others. Survivors such as Amazon."],
-        ["Banks lend to households against their homes, then sell the loans on as securities. They fund themselves short term.",
-         "Banks and vehicles running on borrowed money. A small fall in prices wipes out their capital.",
-         "Fire sales, frozen lending between banks, credit cut to healthy firms, job losses, then new defaults.",
-         "Repossessed homes, credit damaged for years, banks rescued by the state."],
-        ["The giants' cash first. Then, more and more, debt: bonds, off-balance-sheet vehicles, private credit.",
-         "Shareholders of the giants and the labs. Bondholders, private credit funds, compute renters.",
-         "Share prices fall. Lenders to the vehicles and to the renters lose money. Banks fund these lenders through credit lines.",
-         "Buildings, grid connections, models. Chips that wear out within a few years."],
-    ],
-}
+# the three columns: color and year. In i18n.yaml, bulles.kind.y<year> names the kind of bubble, bulles.rows the
+# four box headings and bulles.text.y<year> the four box texts of the column, in the order of bulles.rows.
+BUB_COLS = [(BLUE, "2000"), (PURPLE, "2008"), (ORANGE, "2026")]
 
 
 def fig_bulles(lang: str) -> S.Svg:
     """Draw figure 7, two bubbles and two paths of the loss, and where AI stands.
 
     Three columns (2000, the industrial bubble; 2008, the financial bubble; AI in 2026) of four boxes each, linked
-    by arrows: who finances, who bears the loss, how the loss spreads, what remains. The texts come from BUB_TEXT,
-    wrapped with the real font; each row of boxes is as tall as its longest text.
+    by arrows: who finances, who bears the loss, how the loss spreads, what remains. The texts (``bulles.text`` of
+    i18n.yaml) are wrapped with the real font; each row of boxes is as tall as its longest text.
 
     Parameters
     ----------
@@ -897,24 +791,22 @@ def fig_bulles(lang: str) -> S.Svg:
     S.Svg
         The figure, ready for ``S.save``.
     """
-    t = {"fr": ("Deux bulles, deux chemins de la perte : où se place l'IA",
-                "Pour 2000, 2008 et l'IA de 2026 : qui finance, qui porte la perte, par où elle se propage, ce qui reste."),
-         "en": ("Two bubbles, two paths of the loss: where AI stands",
-                "For 2000, 2008 and the AI of 2026: who finances, who bears the loss, how it spreads, what remains.")}[lang]
     x0, gap, n = 18, 12, len(BUB_COLS)
     cw = (W - 2 * x0 - gap * (n - 1)) / n       # three equal columns across the width, 12 units apart
     pad, lead, size = 9, 16.0, 13.0             # inner padding, distance between baselines, font size
     lab_h = 20                                  # height of a box's bold heading
-    wrapped = [[S.wrap(BUB_TEXT[lang][c][r], cw - 2 * pad, size, "serif") for r in range(4)] for c in range(n)]
+    texts = [tr(f"bulles.text.y{year}", lang) for _, year in BUB_COLS]    # texts[column][row]
+    wrapped = [[S.wrap(texts[c][r], cw - 2 * pad, size, "serif") for r in range(4)] for c in range(n)]
     # every box of one row is as tall as the row's longest text, so the three columns stay aligned
     row_h = [lab_h + pad + max(len(wrapped[c][r]) for c in range(n)) * lead + 2 for r in range(4)]
     head_h, arrow = 52, 22                      # height of the year box, and of the gap holding an arrow
     top = 14
     H = top + head_h + 10 + sum(row_h) + arrow * 3 + 16
-    s = S.Svg(W, H, *t, lang)
-    for c, (col, head) in enumerate(BUB_COLS):
+    s = S.Svg(W, H, tr("bulles.title", lang), tr("bulles.desc", lang), lang)
+    heads = tr("bulles.rows", lang)             # the four box headings
+    for c, (col, year) in enumerate(BUB_COLS):
         cx = x0 + c * (cw + gap)
-        year, kind = head[lang]
+        kind = tr(f"bulles.kind.y{year}", lang)
         s.rect(cx, top, cw, head_h, fill="#FFFFFF", stroke=col, sw=2.6, rx=6)
         s.text(cx + cw / 2, top + 22, year, size=17, bold=True, anchor="middle")
         s.text(cx + cw / 2, top + 41, kind, size=LABEL, anchor="middle")
@@ -925,7 +817,7 @@ def fig_bulles(lang: str) -> S.Svg:
                 s.line(cx + cw / 2, y - arrow + 2, cx + cw / 2, y - 7, stroke=col, sw=1.6)
                 s.add(S.arrow_head(cx + cw / 2, y - 1, math.pi / 2, 9, col))
             s.rect(cx, y, cw, row_h[r], fill=LIGHT[col], stroke=col, sw=1.1, rx=5)
-            s.text(cx + pad, y + 17, BUB_ROWS[lang][r], size=SMALL, bold=True)
+            s.text(cx + pad, y + 17, heads[r], size=SMALL, bold=True)
             # lines() takes the lead in multiples of the font size
             s.lines(cx + pad, y + lab_h + pad + 8, wrapped[c][r], size=size, lead=lead / size, role="serif")
             y += row_h[r] + arrow
@@ -935,14 +827,35 @@ def fig_bulles(lang: str) -> S.Svg:
 # kinds of lender, in the order the bars stack them from the left
 LENDER_TYPES = ["bond_market", "bank", "private_credit", "supplier", "undisclosed"]
 LENDER_COL = {"bond_market": BLUE, "bank": PURPLE, "private_credit": ORANGE, "supplier": BROWN, "undisclosed": NEUTRAL}
-LENDER_LAB = {"fr": {"bond_market": "marché obligataire", "bank": "banques", "private_credit": "crédit privé",
-                     "supplier": "fournisseurs", "undisclosed": "non publié"},
-              "en": {"bond_market": "bond market", "bank": "banks", "private_credit": "private credit",
-                     "supplier": "suppliers", "undisclosed": "not published"}}
+# their legend labels are the common.lender_type texts of i18n.yaml
 # lenders the sources name, whose logo may stand for them in the strip under the bars
 NAMED_LENDERS = ["jpmorgan", "pimco", "goldman_sachs", "citi", "valor", "macquarie", "morgan_stanley", "mufg",
                  "blackstone", "brookfield"]
-DEBT_NAMES = {"softbank": {"fr": "SoftBank", "en": "SoftBank"}}
+
+
+def debt_name(i: str, lang: str, nd: pd.DataFrame) -> str:
+    """Return the name of a borrower as the debt figure prints it.
+
+    The figure's own wording comes first (the ``dette.names`` texts of i18n.yaml, such as "SoftBank"), then
+    ``name()``.
+
+    Parameters
+    ----------
+    i : str
+        Identifier of the borrower, as in ``data/nodes.csv``.
+    lang : str
+        ``"fr"`` or ``"en"``.
+    nd : pd.DataFrame
+        The nodes, as ``nodes()`` returns them.
+
+    Returns
+    -------
+    str
+        The printed name.
+    """
+    if has(f"dette.names.{i}"):
+        return tr(f"dette.names.{i}", lang)
+    return name(i, lang, nd)
 
 
 def debt_rows() -> pd.DataFrame:
@@ -1051,6 +964,54 @@ def logo_or_name(s: S.Svg, nid: str, label: str, x: float, y: float, w: float, h
         s.text(tx, y + h / 2 + size * 0.35, label, size=size, anchor=anchor)
 
 
+def debt_total(tot: dict, sh: dict, lang: str) -> list[str]:
+    """Return the two lines of the debt figure's total: the amount, its range, and three shares.
+
+    Parameters
+    ----------
+    tot : dict
+        The ``low``, ``mid`` and ``high`` totals of the AI-linked debt, billions of US dollars
+        (``totals.ai_debt`` of ``results/debt.json``).
+    sh : dict
+        The mid shares of ``results/debt.json`` (``shares_mid``): by lender type, secured on chips or data
+        centers, off the balance sheet.
+    lang : str
+        ``"fr"`` or ``"en"``.
+
+    Returns
+    -------
+    list[str]
+        The two lines; the phone figure joins them with a space.
+    """
+    return tr("dette.total", lang, mid=money(tot["mid"], lang), low=money(tot["low"], lang),
+              high=money(tot["high"], lang), bond=pct(sh["by_lender_type"]["bond_market"], lang),
+              secured=pct(sh["gpu_or_data_center"], lang), off_balance=pct(sh["off_balance"], lang))
+
+
+def debt_note(ab: pd.DataFrame, lang: str, nd: pd.DataFrame) -> str:
+    """Return the note on the labs' borrowing: Anthropic and OpenAI borrow through vehicles, not in their own name.
+
+    Parameters
+    ----------
+    ab : pd.DataFrame
+        Every borrower of ``results/tables/debt_by_borrower.csv``, indexed by ``final_borrower``; the note reads
+        Anthropic's mid debt and both labs' undrawn lines.
+    lang : str
+        ``"fr"`` or ``"en"``.
+    nd : pd.DataFrame
+        The nodes, used to name the labs.
+
+    Returns
+    -------
+    str
+        The note, one paragraph.
+    """
+    return tr("dette.note", lang, anthropic=name("anthropic", lang, nd), openai=name("openai", lang, nd),
+              anthropic_debt=money(ab.loc["anthropic", "debt_mid"], lang),
+              anthropic_undrawn=money(ab.loc["anthropic", "undrawn_high"], lang),
+              openai_undrawn=money(ab.loc["openai", "undrawn_high"], lang))
+
+
 def fig_dette(lang: str) -> S.Svg:
     """Draw figure 8, who borrows for AI, how much, and from whom.
 
@@ -1085,49 +1046,43 @@ def fig_dette(lang: str) -> S.Svg:
     # the bars are rebuilt from the rows; they must add up to the published reading
     assert np.allclose(by_type.sum(axis=1).reindex(bb.index), bb.debt_mid, atol=1e-6)
     nd = nodes()
-    nm = lambda i: DEBT_NAMES.get(i, {}).get(lang) or name(i, lang, nd)
+    nm = lambda i: debt_name(i, lang, nd)
     row_h, top = 32, 92
     # the lenders named by the sources, by amount lent, largest first
     lt = pd.read_csv(TAB / "debt_by_lender.csv")
     lt = lt[lt.lender_id.isin(NAMED_LENDERS)].groupby("lender_id", sort=False).bn_mid.sum().sort_values(ascending=False)
     lenders_w_logo = [i for i in lt.index if S.has_logo(i)]
     H = top + row_h * len(bb) + 214
-    t = {"fr": ("Qui emprunte pour l'IA, combien, et auprès de qui",
-                "Dette liée à l'IA due aujourd'hui, par emprunteur final, découpée par type de prêteur ; trait de la lecture basse à la haute ; part gagée sur des puces ou des centres de données ; part hors bilan."),
-         "en": ("Who borrows for AI, how much, and from whom",
-                "AI-linked debt owed today, by final borrower, split by type of lender; line from the low to the high reading; share secured on chips or data centers; share off the balance sheet.")}[lang]
-    s = S.Svg(W, H, *t, lang)
+    s = S.Svg(W, H, tr("dette.title", lang), tr("dette.desc", lang), lang)
     x0, x1 = 128, 418
     vmax = 50 * math.ceil(bb.debt_high.max() / 50)     # axis maximum: the highest reading, rounded up to 50
     sc = (x1 - x0) / vmax
     # legend: lender types, then the interval
     lx, ly = 18, 20
-    s.text(lx, ly, {"fr": "Prêteur :", "en": "Lender:"}[lang], size=SMALL, bold=True)
-    lx += S.width({"fr": "Prêteur :", "en": "Lender:"}[lang], SMALL, "sans", True) + 10
+    s.text(lx, ly, tr("dette.lender_head", lang), size=SMALL, bold=True)
+    lx += S.width(tr("dette.lender_head", lang), SMALL, "sans", True) + 10
     for ty in LENDER_TYPES:
+        lab = tr(f"common.lender_type.{ty}", lang)
         s.rect(lx, ly - 10, 18, 11, fill=LENDER_COL[ty])
-        s.text(lx + 23, ly, LENDER_LAB[lang][ty], size=SMALL)
-        lx += 23 + S.width(LENDER_LAB[lang][ty], SMALL) + 14
+        s.text(lx + 23, ly, lab, size=SMALL)
+        lx += 23 + S.width(lab, SMALL) + 14
     ly2 = ly + 21
     # the interval's legend: a horizontal line with a short vertical tick at each end
     s.line(18, ly2 - 4, 44, ly2 - 4, stroke=INK, sw=1.1)
     s.line(18, ly2 - 9, 18, ly2 + 1, stroke=INK, sw=1.1)
     s.line(44, ly2 - 9, 44, ly2 + 1, stroke=INK, sw=1.1)
-    s.text(52, ly2, {"fr": "de la lecture basse (dette directement liée à l'IA, montants fermes) à la haute",
-                     "en": "from the low reading (debt tied directly to AI, firm amounts) to the high one"}[lang], size=SMALL)
-    s.text(52, ly2 + 17, {"fr": "(avec la dette plus ancienne des mêmes bilans et les lignes non tirées)",
-                          "en": "(with the older debt of the same balance sheets and undrawn lines)"}[lang], size=SMALL)
+    itv = tr("dette.interval", lang)    # two lines: what the low reading counts, what the high one adds
+    s.text(52, ly2, itv[0], size=SMALL)
+    s.text(52, ly2 + 17, itv[1], size=SMALL)
     # column heads
     cA, cB, cC = 442, 512, 598          # centers of the three right columns: amount, secured share, off-balance
     hy = top - 12
-    s.text(cA, hy, BN[lang], size=SMALL, anchor="middle")
-    s.lines(cB, hy - 15, {"fr": ["gagée puces", "ou centres"], "en": ["secured on", "chips or DCs"]}[lang], size=SMALL,
-            anchor="middle", lead=1.1)
-    s.lines(cC, hy - 15, {"fr": ["hors", "bilan"], "en": ["off balance", "sheet"]}[lang], size=SMALL, anchor="middle",
-            lead=1.1)
+    s.text(cA, hy, tr("common.bn", lang), size=SMALL, anchor="middle")
+    s.lines(cB, hy - 15, tr("dette.secured_head", lang), size=SMALL, anchor="middle", lead=1.1)
+    s.lines(cC, hy - 15, tr("dette.off_balance_head", lang), size=SMALL, anchor="middle", lead=1.1)
     for gx in range(0, int(vmax) + 1, 50):
         s.line(x0 + gx * sc, top - 4, x0 + gx * sc, top + row_h * len(bb) - 4, stroke=S.RULE_SOFT, sw=0.8)
-    dash = {"fr": "–", "en": "–"}[lang]
+    dash = "–"                          # an en dash, the same in every language
     col = col_size([(i, nm(i)) for i in bb.index], x0 - 30, 28)      # one size for the column of borrowers
     for n, (i, r) in enumerate(bb.iterrows()):
         y = top + n * row_h
@@ -1155,32 +1110,17 @@ def fig_dette(lang: str) -> S.Svg:
     for gx in range(0, int(vmax) + 1, 50):
         s.line(x0 + gx * sc, yb, x0 + gx * sc, yb + 4, stroke=NEUTRAL, sw=0.9)
         s.text(x0 + gx * sc, yb + 18, fmt(gx, lang), size=SMALL, role="mono", anchor="middle")
-    s.text(x1, yb + 34, BN[lang], size=SMALL, anchor="end")
+    s.text(x1, yb + 34, tr("common.bn", lang), size=SMALL, anchor="end")
     tot, sh = dj["totals"]["ai_debt"], dj["shares_mid"]        # totals (low, mid, high) and shares, results/debt.json
     ty = yb + 60
-    tot_txt = {"fr": [f"En tout : {money(tot['mid'], lang)} (de {money(tot['low'], lang)} à {money(tot['high'], lang)}). "
-                      f"{pct(sh['by_lender_type']['bond_market'], lang)} vient du marché obligataire,",
-                      f"{pct(sh['gpu_or_data_center'], lang)} est gagée sur des puces ou des centres de données, "
-                      f"{pct(sh['off_balance'], lang)} est hors bilan."],
-               "en": [f"In all: {money(tot['mid'], lang)} (from {money(tot['low'], lang)} to {money(tot['high'], lang)}). "
-                      f"{pct(sh['by_lender_type']['bond_market'], lang)} comes from the bond market,",
-                      f"{pct(sh['gpu_or_data_center'], lang)} is secured on chips or data centers, "
-                      f"{pct(sh['off_balance'], lang)} is off the balance sheet."]}[lang]
+    tot_txt = debt_total(tot, sh, lang)
     s.lines(18, ty, tot_txt, size=LABEL, role="serif")
     ab = pd.read_csv(TAB / "debt_by_borrower.csv").set_index("final_borrower")
-    note = {"fr": f"{name('anthropic', lang, nd)} et {name('openai', lang, nd)} n'empruntent pas en leur nom : les {money(ab.loc['anthropic', 'debt_mid'], lang)} "
-                  f"d'{name('anthropic', lang, nd)} sont empruntés par des véhicules qui achètent les puces et bâtissent le campus qu'il loue. Leurs lignes non tirées "
-                  f"({money(ab.loc['anthropic', 'undrawn_high'], lang)} et {money(ab.loc['openai', 'undrawn_high'], lang)}) "
-                  f"ne comptent que dans la lecture haute. SoftBank emprunte pour financer ses parts dans OpenAI ; le groupe Musk réunit SpaceX, xAI, X et Tesla.",
-            "en": f"{name('anthropic', lang, nd)} and {name('openai', lang, nd)} borrow nothing in their own name: {name('anthropic', lang, nd)}'s "
-                  f"{money(ab.loc['anthropic', 'debt_mid'], lang)} is borrowed by vehicles that buy the chips and build the campus it rents. Their undrawn lines "
-                  f"({money(ab.loc['anthropic', 'undrawn_high'], lang)} and {money(ab.loc['openai', 'undrawn_high'], lang)}) "
-                  f"count only in the high reading. SoftBank borrows to fund its OpenAI stake; the Musk group gathers SpaceX, xAI, X and Tesla."}[lang]
+    note = debt_note(ab, lang, nd)
     ny = s.lines(18, ty + 40, S.wrap(note, 604, SMALL, "serif"), size=SMALL, role="serif")
     # the named lenders, by amount lent (logo when one exists, else the name)
     sy = ny + 30
-    s.text(18, sy, {"fr": "Prêteurs nommés par les sources, par montant prêté :",
-                    "en": "Lenders named by the sources, by amount lent:"}[lang], size=SMALL, bold=True)
+    s.text(18, sy, tr("dette.lenders_head", lang), size=SMALL, bold=True)
     labels = pd.read_csv(TAB / "debt_by_lender.csv").drop_duplicates("lender_id").set_index("lender_id").lender_label
     labels = labels.str.replace(" Asset Management", "", regex=False)    # shorter names for narrow cells
     xx, yy, cellw = 18, sy + 12, 120    # five cells of 120 units per row
@@ -1248,7 +1188,8 @@ def chain_rows(lab: str = CHAIN_LAB) -> pd.DataFrame:
 def chain_text(lang: str, ch: pd.DataFrame, nd: pd.DataFrame) -> dict:
     """Return the texts of figure 9, shared by the desktop and phone figures.
 
-    These are the title, the description, the reading note and the last link (US growth).
+    These are the title, the description, the reading note and the last link (US growth), read from the ``chaine``
+    section of i18n.yaml with the lab's name and the computed amounts filled in.
 
     Parameters
     ----------
@@ -1275,44 +1216,21 @@ def chain_text(lang: str, ch: pd.DataFrame, nd: pd.DataFrame) -> dict:
     # points, third quarter of 2026
     it = a["us_ipe_contrib_q3_2026"] + a["us_software_contrib_q3_2026"]
     g = a["us_gdp_growth_q3_2026"]      # US GDP growth, percent at an annual rate
-    d = {"fr": {
-        "title": f"Si {lab} cessait de payer : qui attend son argent et ce que chacun doit déjà",
-        "desc": (f"Promesses d'achat en cours d'{lab} (un an pour les contrats annuels), vendeur par vendeur ; part "
-                 f"d'{lab} dans tout ce que les acheteurs du relevé promettent à ce vendeur ; promesse rapportée à la "
-                 f"valeur du vendeur en Bourse ou à sa dernière valorisation ; dette liée à l'IA que le vendeur doit "
-                 f"aujourd'hui, par type de prêteur ; part de l'informatique dans la croissance américaine."),
-        "heads": (["promis par", f"{lab}, {BN[lang]}"], ["part", f"d'{lab}"], ["promis", "/ valeur"],
-                  ["dette liée à l'IA", f"du vendeur, {BN[lang]}"]),
-        "lender": "Prêteur de la dette :",
-        "total": f"{money(tot, lang)} promis en tout",
-        "gdp_head": "Le dernier maillon, l'économie américaine (troisième trimestre 2026, rythme annuel)",
-        "gdp_bar": (f"croissance du PIB : {fmt(g, lang, 1)} %",
-                    f"dont matériel informatique et logiciel : {fmt(it, lang, 2)} point, {pct(it / g, lang)}"),
-        "note": (f"Lecture : {lab} a promis {money(o.promised_mid, lang)} à Oracle, {pct(o.share_of_seller_inflow, lang)} "
-                 f"de tout ce que les acheteurs du relevé lui promettent, l'équivalent de {fmt(o.promised_over_value, lang, 2)} "
-                 f"fois sa valeur en Bourse ; Oracle doit déjà {money(o.debt_mid, lang)} de dette liée à l'IA. Le relevé "
-                 f"ne prédit aucun défaut. Il montre qui attend l'argent d'{lab}, pour quel montant et ce que chacun "
-                 f"doit déjà. La part de l'informatique compte aussi le matériel et le logiciel sans lien avec l'IA. "
-                 f"Sources : relevé au 1er décembre 2026, base de la dette, Bureau of Economic Analysis.")},
-        "en": {
-        "title": f"If {lab} stopped paying: who is waiting for its money and what each one already owes",
-        "desc": (f"{lab}'s current purchase promises (one year for yearly contracts), seller by seller; {lab}'s share "
-                 f"of everything the buyers in the dataset promise that seller; the promise over the seller's market "
-                 f"value or last valuation; the AI-linked debt the seller owes today, by type of lender; the share of "
-                 f"information technology in US growth."),
-        "heads": (["promised by", f"{lab}, {BN[lang]}"], [f"{lab}'s", "share"], ["promised", "/ value"],
-                  ["seller's AI-linked", f"debt, {BN[lang]}"]),
-        "lender": "Lender of the debt:",
-        "total": f"{money(tot, lang)} promised in all",
-        "gdp_head": "The last link, the US economy (third quarter of 2026, annual rate)",
-        "gdp_bar": (f"GDP growth: {fmt(g, lang, 1)}%",
-                    f"of which IT equipment and software: {fmt(it, lang, 2)} points, {pct(it / g, lang)}"),
-        "note": (f"Reading: {lab} has promised {money(o.promised_mid, lang)} to Oracle, {pct(o.share_of_seller_inflow, lang)} "
-                 f"of everything the buyers in the dataset promise it, the equivalent of {fmt(o.promised_over_value, lang, 2)} "
-                 f"times its market value; Oracle already owes {money(o.debt_mid, lang)} of AI-linked debt. The dataset "
-                 f"predicts no default. It shows who is waiting for {lab}'s money, how much and what each one already "
-                 f"owes. The IT share also counts equipment and software unrelated to AI. Sources: dataset as of "
-                 f"1 December 2026, debt database, Bureau of Economic Analysis.")}}[lang]
+    bn = tr("common.bn", lang)
+    d = {
+        "title": tr("chaine.title", lang, lab=lab),
+        "desc": tr("chaine.desc", lang, lab=lab),
+        "heads": (tr("chaine.head_promised", lang, lab=lab, bn=bn), tr("chaine.head_share", lang, lab=lab),
+                  tr("chaine.head_ratio", lang), tr("chaine.head_debt", lang, bn=bn)),
+        "lender": tr("chaine.lender", lang),
+        "total": tr("chaine.total", lang, amount=money(tot, lang)),
+        "gdp_head": tr("chaine.gdp_head", lang),
+        "gdp_bar": tuple(tr("chaine.gdp_bar", lang, growth=fmt(g, lang, 1), it=fmt(it, lang, 2),
+                            share=pct(it / g, lang))),
+        "note": tr("chaine.note", lang, lab=lab, promised=money(o.promised_mid, lang),
+                   share=pct(o.share_of_seller_inflow, lang), ratio=fmt(o.promised_over_value, lang, 2),
+                   debt=money(o.debt_mid, lang)),
+    }
     d["g"], d["it"] = g, it
     return d
 
@@ -1347,12 +1265,13 @@ def fig_chaine(lang: str) -> S.Svg:
     s.text(lx, ly, tx["lender"], size=SMALL, bold=True)
     lx += S.width(tx["lender"], SMALL, "sans", True) + 10
     for ty in LENDER_TYPES:
+        lab = tr(f"common.lender_type.{ty}", lang)
         # the legend wraps to a new line when the next entry would pass the right margin
-        if lx + 23 + S.width(LENDER_LAB[lang][ty], SMALL) > W - 18:
+        if lx + 23 + S.width(lab, SMALL) > W - 18:
             lx, ly = 18, ly + 20
         s.rect(lx, ly - 10, 18, 11, fill=LENDER_COL[ty])
-        s.text(lx + 23, ly, LENDER_LAB[lang][ty], size=SMALL)
-        lx += 23 + S.width(LENDER_LAB[lang][ty], SMALL) + 14
+        s.text(lx + 23, ly, lab, size=SMALL)
+        lx += 23 + S.width(lab, SMALL) + 14
     # column heads
     xl0, xl1 = 236, 328                  # seller logos
     cA, cS, cR, xD = 376, 418, 484, 516  # amount (end), share (middle), ratio (middle), debt bar start
@@ -1456,6 +1375,8 @@ def cash_order(c: pd.DataFrame) -> list[str]:
 def cash_text(lang: str) -> dict:
     """Return the texts of figure 10, shared by the desktop and phone figures.
 
+    They are the ``tresorerie`` section of i18n.yaml, with the unit filled in.
+
     Parameters
     ----------
     lang : str
@@ -1466,37 +1387,9 @@ def cash_text(lang: str) -> dict:
     dict[str, object]
         The keys ``title``, ``desc``, ``legend`` (three entries), ``last`` (a two-line column head) and ``note``.
     """
-    return {"fr": {
-        "title": "Ce que les géants du cloud encaissent et ce qu'ils dépensent pour bâtir",
-        "desc": ("Chaque trimestre depuis 2024, pour Amazon, Alphabet, Oracle, Meta et Microsoft : l'argent que "
-                 "l'activité fait rentrer (barres) et l'argent dépensé en terrains, bâtiments et serveurs (trait), en "
-                 "milliards de dollars, d'après les comptes déposés auprès du gendarme boursier américain (SEC). En "
-                 "rouge, ce que la dépense dépasse."),
-        "legend": ("encaissé par l'activité", "dépensé pour bâtir", "dépense au-delà de l'encaissé"),
-        "last": ["écart du dernier", f"trimestre, {BN[lang]}"],
-        "note": ("Encaissé par l'activité : flux de trésorerie d'exploitation, ce que les ventes rapportent une fois "
-                 "payés salaires, fournisseurs et impôts. Dépensé pour bâtir : achats d'immobilisations (terrains, "
-                 "bâtiments, serveurs), hors contrats de location. Quand le trait passe au-dessus de la barre, "
-                 "l'entreprise bâtit plus que son activité ne lui rapporte et comble l'écart avec sa trésorerie, des "
-                 "emprunts ou des actions. Les trimestres d'Oracle finissent en février, mai, août et novembre, ceux "
-                 "de Microsoft suivent un exercice qui commence en juillet. Amazon publie un écart un peu moindre : "
-                 "il déduit aussi ce que lui rapportent les ventes de matériel et les aides reçues. Sources : 10-Q et "
-                 "10-K déposés à la SEC, lus au 3 décembre 2026. Google désigne sa maison mère, Alphabet.")},
-        "en": {
-        "title": "What the cloud giants take in and what they spend to build",
-        "desc": ("Every quarter since 2024, for Amazon, Alphabet, Oracle, Meta and Microsoft: the cash the business "
-                 "brings in (bars) and the cash spent on land, buildings and servers (line), in billions of dollars, "
-                 "from the accounts filed with the US Securities and Exchange Commission (SEC). In red, what the "
-                 "spending exceeds."),
-        "legend": ("taken in by the business", "spent to build", "spending beyond what came in"),
-        "last": ["gap in the last", f"quarter, {BN[lang]}"],
-        "note": ("Taken in by the business: operating cash flow, what sales bring in once wages, suppliers and taxes "
-                 "are paid. Spent to build: purchases of property and equipment (land, buildings, servers), leases "
-                 "left out. When the line rises above the bar, the company builds more than its business brings in "
-                 "and fills the gap with its cash, with loans or with shares. Oracle's quarters end in February, "
-                 "May, August and November; Microsoft's fiscal year starts in July. Amazon publishes a slightly "
-                 "smaller gap: it also deducts what equipment sales and incentives bring in. Sources: 10-Q and 10-K "
-                 "filings with the SEC, read on 3 December 2026. Google stands for its parent company, Alphabet.")}}[lang]
+    return {"title": tr("tresorerie.title", lang), "desc": tr("tresorerie.desc", lang),
+            "legend": tuple(tr("tresorerie.legend", lang)),
+            "last": tr("tresorerie.last", lang, bn=tr("common.bn", lang)), "note": tr("tresorerie.note", lang)}
 
 
 def fig_tresorerie(lang: str) -> S.Svg:
@@ -1620,6 +1513,8 @@ def asml_rows() -> tuple[pd.Series, pd.Series]:
 def asml_text(lang: str) -> dict:
     """Return the texts of figure 11, shared by the desktop and phone figures.
 
+    They are the ``asml`` section of i18n.yaml.
+
     Parameters
     ----------
     lang : str
@@ -1630,18 +1525,8 @@ def asml_text(lang: str) -> dict:
     dict[str, object]
         The keys ``title``, ``sub``, ``a`` and ``b`` (the two section heads), ``none`` and ``note`` (two lines).
     """
-    return {"fr": {"title": "Toutes les puces avancées passent par ASML, peu de leur argent",
-                   "sub": "Ce que reçoivent chaque année les fabricants de matériel, puis qui paie ASML (flux en cours, milieu des estimations).",
-                   "a": "Ce que chaque fabricant de matériel reçoit par an", "b": "Qui paie ASML, par an",
-                   "none": "OpenAI, Anthropic, Microsoft et Nvidia ne paient rien à ASML directement.",
-                   "note": ["ASML vend ses machines aux fondeurs, qui gravent pendant des années les puces des autres.",
-                            "Les dollars des laboratoires lui arrivent par TSMC, une machine à la fois."]},
-            "en": {"title": "Every advanced chip goes through ASML, little of its money does",
-                   "sub": "What the hardware makers receive each year, then who pays ASML (current flows, mid estimates).",
-                   "a": "What each hardware maker receives per year", "b": "Who pays ASML, per year",
-                   "none": "OpenAI, Anthropic, Microsoft and Nvidia pay ASML nothing directly.",
-                   "note": ["ASML sells its machines to the chipmakers, which print other firms' chips for years.",
-                            "The labs' dollars reach it through TSMC, one machine at a time."]}}[lang]
+    return {"title": tr("asml.title", lang), "sub": tr("asml.sub", lang), "a": tr("asml.head_a", lang),
+            "b": tr("asml.head_b", lang), "none": tr("asml.pays_nothing", lang), "note": tr("asml.note", lang)}
 
 
 def fig_asml(lang: str) -> S.Svg:

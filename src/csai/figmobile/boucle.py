@@ -25,7 +25,8 @@ import math
 import pandas as pd
 
 from .. import svg as S
-from ..figures import DATA_CLEAN, DATA_CUR, LABEL, LAYER, LAYER_SUB, LOOP_LOGOS, ROOT, SMALL, TAB, logo_row, money, nodes
+from ..figures import DATA_CLEAN, DATA_CUR, LABEL, LOOP_LOGOS, ROOT, SMALL, TAB, logo_row, money, nodes
+from ..i18n import tr
 from ..svg import BLUE, LIGHT, NEUTRAL, ORANGE
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
@@ -59,11 +60,6 @@ def figure(lang: str) -> S.Svg:
     fs = pd.read_csv(DATA_CLEAN / "flows_states.csv")
     subs = (fs[(fs.money_type == "subsidy") & fs.current].stock_mid.fillna(0)).sum()
     nd = nodes()
-    # Title and description, the same as the desktop figure's.
-    t = {"fr": ("La boucle de l'argent de l'IA est ouverte",
-                "Achats et participations entre 80 entreprises, regroupés en quatre couches, avec trois entrées d'argent extérieur."),
-         "en": ("The AI money loop is open",
-                "Purchases and stakes among 80 companies, grouped in four layers, with three inflows of outside money.")}[lang]
     k = 56.0 / P.loc["models", "compute"]          # same scale as the desktop figure: the largest flow is 56 wide
     # Width of an amount set in the monospace font at label size, used to keep labels clear of the bands.
     mono = lambda txt: S.width(txt, LABEL, "mono")
@@ -75,24 +71,24 @@ def figure(lang: str) -> S.Svg:
     lane_o, lane_b = 10, 36                         # left lane: stake (outer), purchase (inner)
     debt_x = 330                                    # right lane: debt line
     # Height 0 for now: it is set at the end, once the legend is placed.
-    s = S.Svg(W, 0, *t, lang)
+    # Title and description, the same as the desktop figure's.
+    s = S.Svg(W, 0, tr("boucle.title", lang), tr("boucle.desc", lang), lang)
 
     # ---- layer boxes
     # One logo size for the three rows of logos: the smallest size that fits every row.
     loop_size = min(S.row_size(LOOP_LOGOS[lay], (0, 0, bx1 - bx0 - 40, 22)) for lay in Y)
     # How many companies belong to a layer, as the lead-in to its row of logos.
-    count = lambda lay: {"fr": f"{int((nd.layer == lay).sum())} entreprises, dont",
-                         "en": f"{int((nd.layer == lay).sum())} companies, such as"}[lang]
+    count = lambda lay: tr("boucle.count", lang, n=int((nd.layer == lay).sum()))
     cx = (bx0 + bx1) / 2
     for lay, y0 in Y.items():
         c = S.LAYER_COLOR[lay]
         # Box, layer name, subtitle, count, logos, then what the layer's companies buy from one another.
         s.rect(bx0, y0, bx1 - bx0, bh, fill=LIGHT[c], stroke=c, sw=1.4, rx=6)
-        s.text(cx, y0 + 23, LAYER[lang][lay], size=15, bold=True, anchor="middle")
-        s.text(cx, y0 + 41, LAYER_SUB[lang][lay], size=SMALL, anchor="middle")
+        s.text(cx, y0 + 23, tr(f"common.layer.{lay}", lang), size=15, bold=True, anchor="middle")
+        s.text(cx, y0 + 41, tr(f"common.layer_sub.{lay}", lang), size=SMALL, anchor="middle")
         s.text(cx, y0 + 64, count(lay), size=SMALL, anchor="middle")
         logo_row(s, LOOP_LOGOS[lay], bx0 + 20, y0 + 84, bx1 - bx0 - 40, 22, nd, lang, justify="center", size=loop_size)
-        s.text(cx, y0 + 112, {"fr": "entre elles :", "en": "among themselves:"}[lang], size=SMALL, anchor="middle")
+        s.text(cx, y0 + 112, tr("boucle.among", lang), size=SMALL, anchor="middle")
         s.text(cx, y0 + 129, money(P.loc[lay, lay], lang), size=SMALL, role="mono", anchor="middle")
 
     def vband(x, ya, yb, v, colour):
@@ -178,8 +174,8 @@ def figure(lang: str) -> S.Svg:
     uy1 = uy0 + 48
     c = S.LAYER_COLOR["uses"]
     s.rect(ux0, uy0, ux1 - ux0, uy1 - uy0, fill=LIGHT[c], stroke=c, sw=1.4, rx=6)
-    s.text((ux0 + ux1) / 2, uy0 + 20, LAYER[lang]["uses"], size=15, bold=True, anchor="middle")
-    s.text((ux0 + ux1) / 2, uy0 + 37, LAYER_SUB[lang]["uses"], size=SMALL, anchor="middle")
+    s.text((ux0 + ux1) / 2, uy0 + 20, tr("common.layer.uses", lang), size=15, bold=True, anchor="middle")
+    s.text((ux0 + ux1) / 2, uy0 + 37, tr("common.layer_sub.uses", lang), size=SMALL, anchor="middle")
     vu1, vu2 = P.loc["uses", "compute"], P.loc["uses", "hardware"]
     # Both arrows out of uses share the vertical line x = 262: up into compute, down into hardware.
     xa = 262
@@ -213,20 +209,17 @@ def figure(lang: str) -> S.Svg:
         s.text((a + b) / 2, y + 35, rows[1], size=SMALL, anchor="middle")
 
     # the labs' customers, above models
-    dbox(bx0 + 20, bx1 - 20, 8, {"fr": ["Clients des deux labos :", money(rev, lang) + " par an"],
-                                 "en": ["The two labs' customers:", money(rev, lang) + " a year"]}[lang])
+    dbox(bx0 + 20, bx1 - 20, 8, tr("boucle.customers", lang, amount=money(rev, lang)))
     s.line(cx, 52, cx, Y["models"] - 10, stroke=NEUTRAL, sw=1.3, dash="4 3")
     s.add(S.arrow_head(cx, Y["models"] - 1, math.pi / 2, 10, NEUTRAL))
     # states (into hardware, from below) and debt (into compute, through the right lane)
     # Top of the two bottom boxes, 44 units under the hardware box.
     by = Y["hardware"] + bh + 44
-    dbox(14, 176, by, {"fr": ["États : " + money(subs, lang), "de subventions en cours"],
-                       "en": ["States: " + money(subs, lang), "of current subsidies"]}[lang])
+    dbox(14, 176, by, tr("boucle.states", lang, amount=money(subs, lang)))
     sx = 120
     s.line(sx, by, sx, Y["hardware"] + bh + 10, stroke=NEUTRAL, sw=1.3, dash="4 3")
     s.add(S.arrow_head(sx, Y["hardware"] + bh + 1, -math.pi / 2, 10, NEUTRAL))
-    dbox(188, 350, by, {"fr": ["Dette : " + money(A["hyperscalers_bonds_2026"], lang), "d'obligations en 2026"],
-                        "en": ["Debt: " + money(A["hyperscalers_bonds_2026"], lang), "of bonds in 2026"]}[lang])
+    dbox(188, 350, by, tr("boucle.debt", lang, amount=money(A["hyperscalers_bonds_2026"], lang)))
     # The debt line climbs the right lane, then turns left into the middle of the compute box.
     dy = Y["compute"] + bh / 2
     s.path(f"M{debt_x},{by} L{debt_x},{dy} L{bx1 + 10},{dy}", stroke=NEUTRAL, sw=1.3, extra='stroke-dasharray="4 3"')
@@ -236,9 +229,9 @@ def figure(lang: str) -> S.Svg:
     # First legend baseline: 34 units under the bottom boxes (44 units high).
     ly = by + 44 + 34
     x = 14
-    for kind, lab in (("buy", {"fr": "achat", "en": "purchase"}[lang]),
-                      ("stake", {"fr": "participation", "en": "stake"}[lang]),
-                      ("out", {"fr": "argent extérieur", "en": "outside money"}[lang])):
+    for kind, lab in (("buy", tr("boucle.legend_purchase", lang)),
+                      ("stake", tr("boucle.legend_stake", lang)),
+                      ("out", tr("boucle.legend_outside", lang))):
         # Each swatch copies its mark: a thick blue band, a thin orange band, a dashed grey line.
         if kind == "buy":
             s.rect(x, ly - 9, 26, 8, fill=BLUE)
@@ -249,7 +242,7 @@ def figure(lang: str) -> S.Svg:
         s.text(x + 32, ly, lab, size=SMALL)
         # Next entry: after the swatch, a 6-unit gap, the label and 20 units of space.
         x += 32 + S.width(lab, SMALL) + 20
-    s.text(14, ly + 22, {"fr": "largeur proportionnelle au montant", "en": "width proportional to amount"}[lang], size=SMALL)
+    s.text(14, ly + 22, tr("boucle.legend_width", lang), size=SMALL)
     # Final height: the width note plus a 14-unit bottom margin.
     s.h = ly + 22 + 14
     return s

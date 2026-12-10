@@ -36,7 +36,7 @@ shares within the horizon when open (a draw between 0 and 20 %), scaled by the s
 lends to a large group whose cushion falls short for a year, a closed one does not. ``v`` fails when ``cover < 0``; the
 failure is counted as caused by the shock only when the same draw, without the shock and with every maturity rolled
 over, does not fail. Companies with published accounts (``finances.csv``) take that test. The compute companies without
-published accounts (``LEDGER_ONLY``) fail when the failed buyers hold at least half of the yearly promises they receive
+published accounts (``DATASET_ONLY``) fail when the failed buyers hold at least half of the yearly promises they receive
 (a draw between 40 and 60 %): a rule on concentration, stated as such. Every other company (large groups that do not
 file with the SEC, users) loses revenue and is not tested.
 
@@ -94,7 +94,7 @@ SCENARIOS = {"openai": {"openai": 1.0}, "anthropic": {"anthropic": 1.0},
              "both": {"openai": 1.0, "anthropic": 1.0}, "openai_half": {"openai": 0.5}}
 CHIPMAKERS = ("nvidia", "amd", "broadcom")   # the chip designers that file with the SEC
 # compute companies without published accounts: tested by the concentration rule (``theta``), not by their cash
-LEDGER_ONLY = ("nscale", "fluidstack", "lambda", "crusoe", "tensorwave", "vultr", "together", "galaxy", "hut8",
+DATASET_ONLY = ("nscale", "fluidstack", "lambda", "crusoe", "tensorwave", "vultr", "together", "galaxy", "hut8",
                "cerebras")
 # the layers of the dataset, with their French and English labels
 GROUPS = {"hardware": "matériel / hardware", "compute": "calcul / compute", "models": "modèles / models",
@@ -394,7 +394,7 @@ def make_context(t: dict) -> dict:
     src, tgt = p["source"].to_numpy(), p["target"].to_numpy()
     # principal due for every company that is tested or a lab, at every horizon and for each maturity assumed for
     # undated instruments (3, 5 or 7 years), computed once; billions of US dollars
-    due = {(c, h, u): principal_due(t, c, h, u) for c in set(fin.index) | set(LEDGER_ONLY) | set(LABS)
+    due = {(c, h, u): principal_due(t, c, h, u) for c in set(fin.index) | set(DATASET_ONLY) | set(LABS)
            for h in HORIZONS for u in (3.0, 5.0, 7.0)}
     # active guarantees: (borrower, guarantor, high amount in billions of US dollars); a company guaranteeing itself is
     # left out
@@ -413,7 +413,7 @@ def make_context(t: dict) -> dict:
         """Test whether seller ``v`` fails, and say why.
 
         A company with published accounts fails when its cover is below zero (see the module docstring for the formula);
-        a compute company without published accounts (``LEDGER_ONLY``) fails when the failed buyers hold at least
+        a compute company without published accounts (``DATASET_ONLY``) fails when the failed buyers hold at least
         ``theta`` of the yearly promises it receives; every other company is not tested.
 
         Parameters
@@ -470,7 +470,7 @@ def make_context(t: dict) -> dict:
                 return f"cover {cover:.1f} bn < 0"
             return None
         # no published accounts: the concentration rule; any other company is not tested
-        if v in LEDGER_ONLY and share >= a["theta"]:
+        if v in DATASET_ONLY and share >= a["theta"]:
             return f"failed buyers hold {share:.0%} of its promises"
         return None
 
@@ -716,7 +716,7 @@ def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.D
                            share_failed=firms[c] / N_DRAWS, share_failed_without_shock=base_fail[c] / N_DRAWS,
                            lost_revenue_mean_bn_per_year=lost_tot[c] / N_DRAWS,
                            tested=("accounts" if c in t["fin"].index else "concentration rule"
-                                   if c in LEDGER_ONLY else "not tested"))
+                                   if c in DATASET_ONLY else "not tested"))
                       for c in sorted(set(lost_tot) | set(firms))])
     return d, f
 
@@ -755,7 +755,7 @@ def central_path(t: dict, ctx: dict, name: str, h: float, refi: float, a: dict |
         rows.append(dict(company=c, layer=layer_of(t, c), region=str(t["nodes"]["region"].get(c, "")),
                          lost_bn_per_year=round(l, 3), failed=c in res["failed"], round=r, reason=why,
                          tested=("accounts" if c in t["fin"].index else "concentration rule"
-                                 if c in LEDGER_ONLY else "not tested")))
+                                 if c in DATASET_ONLY else "not tested")))
     # failed companies that lose no revenue (the labs of the shock) go first
     for c, (r, why) in res["failed"].items():
         if c not in res["lost"]:
@@ -943,7 +943,7 @@ def main() -> None:
     tvm = time_vs_money(firms)
     tvm.to_csv(OUT / "time_vs_money_openai.csv", index=False)
     out = dict(seed=RNG_SEED, draws=N_DRAWS, t0="2026-12-01", horizons_years=list(HORIZONS), refi_levels=list(REFI),
-               assumptions={k: list(v) for k, v in ASSUME.items()}, ledger_only=list(LEDGER_ONLY),
+               assumptions={k: list(v) for k, v in ASSUME.items()}, dataset_only=list(DATASET_ONLY),
                tested_with_accounts=sorted(t["fin"].index),
                scenarios=json.loads(summary.to_json(orient="records")),
                unit_note="billions of US dollars; a concentration and debt measure, distinct from the dependence "

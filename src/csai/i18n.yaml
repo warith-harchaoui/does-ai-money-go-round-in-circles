@@ -1,0 +1,742 @@
+# The French and English texts of every figure, read by csai.i18n.tr(key, lang, **fields).
+#
+# Layout
+#   - One top-level section per figure (boucle, aller_retour, ..., cascade, dependence), plus `common` for the
+#     texts several figures share (the unit, the layer names, the lender types, printed company names).
+#     The desktop figure (csai.figures, csai.figcascade, csai.figdependence) and its phone variant
+#     (csai.figmobile.<name>) read the same section.
+#   - Inside a section, one key per text, or a sub-section grouping texts of one kind (layer.hardware, ...).
+#   - Each text has one child per language: `fr:` and `en:`. Its value is a string, or a list of strings when the
+#     figure draws it as several lines (a heading on two lines, a note line by line).
+#   - The code asks for a text by its dotted key: tr("boucle.title", lang), tr("common.layer.hardware", lang).
+#
+# Templates
+#   - Computed parts (amounts, counts, names) are str.format fields with a name: "{n} entreprises, dont".
+#     The code formats the numbers first (csai.svg.fmt, csai.figures.money) and passes the strings as fields.
+#   - A literal brace would have to be written {{ or }}; no text needs one today.
+#
+# Quoting
+#   - Every string is double-quoted: French puts a space before ':' and ';', and texts hold '«', '»', '%', '$'
+#     or start with '{', all of which unquoted YAML would misread.
+#   - Keep typographic characters as they are (’ “ ” « » – → ×, no-break spaces U+00A0 and U+202F): the figures
+#     are compared byte for byte, and a plain space in place of a no-break space would change a line break.
+#
+# Adding a language
+#   Add a third child (for instance `de:`) to every text, then loop over the new code where the figures are written
+#   (the `for lang in ("fr", "en")` of csai.figures.main, csai.figmobile.main, csai.figcascade.main and
+#   csai.figdependence.main). Number formatting (csai.svg.fmt and pct, figcascade._n, figdependence._num) and the
+#   `country_<lang>` column of data/flows_states.csv need the language too. tr() raises KeyError on any text that
+#   lacks it, so a missing translation shows at once.
+
+# =============================================================================== shared by several figures
+common:
+  # unit of every amount: billions of US dollars
+  bn:
+    fr: "Md$"
+    en: "$bn"
+  bn_per_year:
+    fr: "Md$ par an"
+    en: "$bn a year"
+  # printed names that differ from the label of data/nodes.csv
+  names:
+    musk:
+      fr: "Groupe Musk"
+      en: "Musk group"
+    alibaba:
+      fr: "Alibaba"
+      en: "Alibaba"
+    bfl:
+      fr: "Black Forest"
+      en: "Black Forest"
+    xai:
+      fr: "xAI"
+      en: "xAI"
+  # name of each layer of the AI chain
+  layer:
+    hardware:
+      fr: "Matériel"
+      en: "Hardware"
+    compute:
+      fr: "Calcul"
+      en: "Compute"
+    models:
+      fr: "Modèles"
+      en: "Models"
+    uses:
+      fr: "Usages"
+      en: "Uses"
+    public:
+      fr: "État ou projet public"
+      en: "State or public project"
+  # short subtitle of each layer
+  layer_sub:
+    hardware:
+      fr: "puces, mémoire, usines"
+      en: "chips, memory, fabs"
+    compute:
+      fr: "location de calcul"
+      en: "cloud, compute rental"
+    models:
+      fr: "laboratoires d'IA"
+      en: "AI labs"
+    uses:
+      fr: "logiciels, plateformes"
+      en: "software, platforms"
+  # kinds of lender (debt figure and chain figure)
+  lender_type:
+    bond_market:
+      fr: "marché obligataire"
+      en: "bond market"
+    bank:
+      fr: "banques"
+      en: "banks"
+    private_credit:
+      fr: "crédit privé"
+      en: "private credit"
+    supplier:
+      fr: "fournisseurs"
+      en: "suppliers"
+    undisclosed:
+      fr: "non publié"
+      en: "not published"
+
+# =============================================================================== 1. the open loop
+boucle:
+  title:
+    fr: "La boucle de l'argent de l'IA est ouverte"
+    en: "The AI money loop is open"
+  desc:
+    fr: "Achats et participations entre 80 entreprises, regroupés en quatre couches, avec trois entrées d'argent extérieur."
+    en: "Purchases and stakes among 80 companies, grouped in four layers, with three inflows of outside money."
+  # lead-in to a layer's row of logos; n is the number of companies in the layer
+  count:
+    fr: "{n} entreprises, dont"
+    en: "{n} companies, such as"
+  among:
+    fr: "entre elles :"
+    en: "among themselves:"
+  # the three boxes of outside money, two lines each; amount is formatted by money()
+  customers:
+    fr: ["Clients des deux labos :", "{amount} par an"]
+    en: ["The two labs' customers:", "{amount} a year"]
+  debt:
+    fr: ["Dette : {amount}", "d'obligations en 2026"]
+    en: ["Debt: {amount}", "of bonds in 2026"]
+  states:
+    fr: ["États : {amount}", "de subventions en cours"]
+    en: ["States: {amount}", "of current subsidies"]
+  legend_purchase:
+    fr: "achat"
+    en: "purchase"
+  legend_stake:
+    fr: "participation"
+    en: "stake"
+  legend_outside:
+    fr: "argent extérieur"
+    en: "outside money"
+  legend_width:
+    fr: "largeur proportionnelle au montant"
+    en: "width proportional to amount"
+
+# =============================================================================== 2. what each round trip gives back
+aller_retour:
+  title:
+    fr: "Ce que chaque aller-retour rend au vendeur"
+    en: "What each round trip hands back to the seller"
+  desc:
+    fr: "Pour chaque paire où un vendeur détient une participation chez son client : l'achat du client au vendeur, et la part que la participation couvre."
+    en: "For each pair where a seller holds a stake in its customer: the customer's purchases from the seller, and the share the stake covers."
+  legend_purchases:
+    fr: "achats du client à l'investisseur"
+    en: "the investee's purchases from its investor"
+  legend_covered:
+    fr: "dont couverts par la participation reçue"
+    en: "of which covered by the stake received"
+  # desktop: the two ends of the arrow over the logo columns
+  investor:
+    fr: "investisseur"
+    en: "investor"
+  investee:
+    fr: "client"
+    en: "investee"
+  # phone: the column heads
+  pair_head:
+    fr: "investisseur → client"
+    en: "investor → investee"
+  covered_head:
+    fr: "couvert / achats"
+    en: "covered / purchases"
+  # closing sentence, on two lines on the desktop figure (the phone joins them with a space)
+  total:
+    fr: ["Sur tout le réseau, les participations des vendeurs couvrent {covered}", "des {purchases} d'achats en cours : {share}."]
+    en: ["Across the whole network, sellers' stakes cover {covered}", "of the {purchases} of current purchases: {share}."]
+
+# =============================================================================== 3. robustness
+robustesse:
+  title:
+    fr: "Les mesures de la boucle bougent peu d'une hypothèse à l'autre, la concentration beaucoup"
+    en: "The loop measures barely move across the four assumptions, concentration swings widely"
+  desc:
+    fr: "Médiane et intervalle à 90 % de 2 000 tirages par hypothèse."
+    en: "Median and 90% interval of 2,000 draws per assumption."
+  # the four assumptions: a yearly contract counted 1 or 5 years; an undisclosed amount at zero or imputed
+  scen:
+    H1_zero:
+      fr: "annuel compté 1 an, non publiés à zéro"
+      en: "yearly counted 1 year, undisclosed at zero"
+    H1_impute:
+      fr: "annuel compté 1 an, non publiés imputés"
+      en: "yearly counted 1 year, undisclosed imputed"
+    H5_zero:
+      fr: "annuel compté 5 ans, non publiés à zéro"
+      en: "yearly counted 5 years, undisclosed at zero"
+    H5_impute:
+      fr: "annuel compté 5 ans, non publiés imputés"
+      en: "yearly counted 5 years, undisclosed imputed"
+  # one label per measure, keyed as in results/measures.json
+  metric:
+    roundtrip_share_of_purchases:
+      fr: "Part des achats couverte par une participation du vendeur"
+      en: "Share of purchases covered by a stake of the seller"
+    fci_all_money:
+      fr: "Indice de recyclage de Finn (argent qui revient à sa source)"
+      en: "Finn cycling index (money that returns to its source)"
+    openai_coverage_all:
+      fr: "Promesses d'achat d'OpenAI couvertes par les participations reçues"
+      en: "OpenAI's purchase promises covered by stakes received"
+    anthropic_coverage_all:
+      fr: "Promesses d'achat d'Anthropic couvertes par les participations reçues"
+      en: "Anthropic's purchase promises covered by stakes received"
+    labs_share_of_purchases:
+      fr: "Part des deux laboratoires dans les achats (mesure fragile)"
+      en: "Share of the two labs in purchases (fragile measure)"
+
+# =============================================================================== 4. promises against revenue
+promesses:
+  title:
+    fr: "Ce que les deux laboratoires promettent de payer chaque année, face à ce qu'ils encaissent"
+    en: "What the two labs promise to pay each year, against what they take in"
+  desc:
+    fr: "Promesses d'achat de calcul déclarées, ramenées à l'année, et chiffre d'affaires en rythme annuel."
+    en: "Declared compute purchase commitments, per year, and annualized revenue."
+  # what each of the three rows compares
+  due_12m:
+    fr: "dû dans les 12 mois suivant le 30 sept. 2026"
+    en: "due in the 12 months after Sept. 30, 2026"
+  avg_2030:
+    fr: "moyenne annuelle jusqu'à fin 2030"
+    en: "yearly average until the end of 2030"
+  avg_8y:
+    fr: "moyenne annuelle sur huit ans"
+    en: "yearly average over eight years"
+  ratio_head:
+    fr: "promesses / revenus"
+    en: "promises / revenue"
+  legend_promises:
+    fr: "promesses d'achat par an"
+    en: "purchase promises per year"
+  legend_revenue:
+    fr: "chiffre d'affaires en rythme annuel"
+    en: "annualized revenue"
+  # sources, three lines on the desktop figure (the phone joins the last two with a space)
+  note:
+    fr:
+      - "Anthropic : document déposé auprès du régulateur boursier américain (S-1/A du 10 nov. 2026)."
+      - "OpenAI : 1 400 Md$ sur huit ans annoncés par son patron (nov. 2025) ; rythme annuel"
+      - "de 40 Md$ rapporté par Bloomberg (août 2026). OpenAI ne publie aucun compte audité."
+    en:
+      - "Anthropic: filing with the US securities regulator (Form S-1/A, Nov. 10, 2026)."
+      - "OpenAI: $1,400bn over eight years announced by its chief executive (Nov. 2025); annualized"
+      - "revenue of $40bn reported by Bloomberg (Aug. 2026). OpenAI publishes no audited accounts."
+
+# =============================================================================== 5. who carries the promise
+exposition:
+  title:
+    fr: "Qui porte les promesses des deux laboratoires, rapportées à sa propre valeur"
+    en: "Who carries the two labs' promises, relative to its own value"
+  desc:
+    fr: "Promesses d'achat d'OpenAI et d'Anthropic reçues par chaque vendeur, divisées par sa capitalisation ou sa dernière valorisation. Échelle logarithmique."
+    en: "OpenAI's and Anthropic's purchase promises received by each seller, divided by its market value or last valuation. Logarithmic scale."
+  ratio_head:
+    fr: "rapport"
+    en: "ratio"
+  value_head:
+    fr: "promis / valeur"
+    en: "promised / value"
+  ceiling:
+    fr: "plafond seul (« jusqu'à »), rien de ferme"
+    en: "ceiling only (“up to”), nothing firm"
+  note:
+    fr: "Amazon, Microsoft et Google sont rangés au calcul ; le groupe Musk loue ses puces à Anthropic."
+    en: "Amazon, Microsoft and Google sit in compute; the Musk group rents its chips to Anthropic."
+
+# =============================================================================== 6. public money
+etats:
+  title:
+    fr: "L'argent public de l'IA entre par les deux extrémités de la chaîne"
+    en: "Public AI money enters at both ends of the chain"
+  desc:
+    fr: "Flux en cours d'un État ou d'un véhicule public vers une entreprise, par nature d'argent et par couche."
+    en: "Current flows from a state or a public vehicle to a company, by kind of money and by layer."
+  # kinds of public money, the rows of the desktop grid, one or two lines (the phone joins them with a space)
+  kind:
+    subsidy:
+      fr: ["Subvention"]
+      en: ["Subsidy"]
+    public_purchase:
+      fr: ["Achat ou", "contrat public"]
+      en: ["Public purchase", "or contract"]
+    equity_or_commitment:
+      fr: ["Participation", "ou engagement"]
+      en: ["Stake or", "commitment"]
+    portfolio:
+      fr: ["Portefeuille coté", "d'un fonds"]
+      en: ["Listed holdings", "of a fund"]
+    national_purchases:
+      fr: ["Achats d'un pays", "(la Chine)"]
+      en: ["A country's", "purchases (China)"]
+  # receiving layers, the columns of the desktop grid, one or two lines (the phone joins them with a space)
+  column:
+    hardware:
+      fr: ["Matériel"]
+      en: ["Hardware"]
+    compute:
+      fr: ["Autre", "calcul"]
+      en: ["Other", "compute"]
+    renters:
+      fr: ["Loueurs", "de calcul"]
+      en: ["Compute", "renters"]
+    models:
+      fr: ["Modèles"]
+      en: ["Models"]
+    uses:
+      fr: ["Usages"]
+      en: ["Uses"]
+    public:
+      fr: ["État", "à État"]
+      en: ["State", "to state"]
+  # number of flows in a cell, n = 1 and n > 1
+  flows_one:
+    fr: "{n} flux"
+    en: "{n} flow"
+  flows_many:
+    fr: "{n} flux"
+    en: "{n} flows"
+  # how many of a cell's n flows carry an amount (csai.figures.priced_count); k is that number
+  priced_all_one:
+    fr: "chiffré"
+    en: "priced"
+  priced_all_many:
+    fr: "chiffrés"
+    en: "priced"
+  priced_none:
+    fr: "aucun chiffré"
+    en: "none priced"
+  priced_some_one:
+    fr: "{k} chiffré"
+    en: "{k} priced"
+  priced_some_many:
+    fr: "{k} chiffrés"
+    en: "{k} priced"
+  note:
+    fr: "Aire du disque proportionnelle au montant publié. Les achats d'un pays ne sont pas de l'argent public : ils sont gardés à part."
+    en: "Disc area proportional to the published amount. A country's purchases are not public money: they are kept apart."
+  renters:
+    fr: "Loueurs de calcul :"
+    en: "Compute renters:"
+  other_compute:
+    fr: "Autre calcul :"
+    en: "Other compute:"
+  who_pays:
+    fr: "Qui paie : argent public en cours, par pays (hors achats de la Chine)"
+    en: "Who pays: current public money, by country (China's purchases left out)"
+  # title of a flag for screen readers; country is its name from data/flows_states.csv
+  flag:
+    fr: "drapeau : {country}"
+    en: "flag: {country}"
+  # short country names, where the name of data/flows_states.csv is too long for the table
+  short:
+    emirats:
+      fr: "Émirats"
+      en: "UAE"
+  foot:
+    fr: "– : flux en cours, aucun montant publié. Logos : fonds et véhicules publics de chaque pays."
+    en: "–: current flows, no amount published. Logos: each country's funds and public vehicles."
+
+# =============================================================================== 7. two bubbles, two paths of the loss
+bulles:
+  title:
+    fr: "Deux bulles, deux chemins de la perte : où se place l'IA"
+    en: "Two bubbles, two paths of the loss: where AI stands"
+  desc:
+    fr: "Pour 2000, 2008 et l'IA de 2026 : qui finance, qui porte la perte, par où elle se propage, ce qui reste."
+    en: "For 2000, 2008 and the AI of 2026: who finances, who bears the loss, how it spreads, what remains."
+  # kind of bubble under each year
+  kind:
+    y2000:
+      fr: "bulle industrielle"
+      en: "industrial bubble"
+    y2008:
+      fr: "bulle financière"
+      en: "financial bubble"
+    y2026:
+      fr: "l'IA aujourd'hui"
+      en: "AI today"
+  # bold heading of the four boxes of each column, top to bottom
+  rows:
+    fr: ["Qui finance", "Qui porte la perte", "Par où la perte se propage", "Ce qui reste"]
+    en: ["Who finances", "Who bears the loss", "How the loss spreads", "What remains"]
+  # text of the four boxes of each column, in the order of `rows`
+  text:
+    y2000:
+      fr:
+        - "Des actionnaires et le capital-risque paient les jeunes pousses. Les opérateurs télécoms empruntent pour poser la fibre."
+        - "Les actionnaires, qui peuvent tout perdre sans rien devoir. Les créanciers des télécoms, qui récupèrent peu."
+        - "La Bourse chute, les ménages actionnaires dépensent moins. Les fournisseurs qui avaient prêté à leurs clients tombent avec eux."
+        - "La fibre, rachetée à bas prix et réutilisée par d'autres. Des survivants comme Amazon."
+      en:
+        - "Shareholders and venture capital fund the start-ups. Telecom carriers borrow to lay fiber."
+        - "Shareholders, who can lose everything without owing anything. The carriers' creditors, who recover little."
+        - "Share prices fall and shareholding households spend less. Suppliers that lent to their customers fall with them."
+        - "The fiber, bought cheap and reused by others. Survivors such as Amazon."
+    y2008:
+      fr:
+        - "Des banques prêtent aux ménages contre leur maison, puis revendent ces prêts en titres. Elles se financent à court terme."
+        - "Des banques et des véhicules très endettés. Une petite baisse des prix efface leurs fonds propres."
+        - "Ventes forcées, prêts entre banques gelés, crédit coupé aux entreprises saines, chômage, puis nouveaux défauts."
+        - "Des maisons saisies, un crédit abîmé pendant des années, des banques renflouées par l'État."
+      en:
+        - "Banks lend to households against their homes, then sell the loans on as securities. They fund themselves short term."
+        - "Banks and vehicles running on borrowed money. A small fall in prices wipes out their capital."
+        - "Fire sales, frozen lending between banks, credit cut to healthy firms, job losses, then new defaults."
+        - "Repossessed homes, credit damaged for years, banks rescued by the state."
+    y2026:
+      fr:
+        - "La trésorerie des géants d'abord. Puis, de plus en plus, la dette : obligations, véhicules hors bilan, crédit privé."
+        - "Les actionnaires des géants et des laboratoires. Les obligataires, les fonds de crédit privé, les loueurs de calcul."
+        - "Les cours chutent. Les prêteurs des véhicules et des loueurs perdent. Les banques financent ces prêteurs par des lignes de crédit."
+        - "Des bâtiments, des raccordements électriques, des modèles. Des puces qui s'usent en quelques années."
+      en:
+        - "The giants' cash first. Then, more and more, debt: bonds, off-balance-sheet vehicles, private credit."
+        - "Shareholders of the giants and the labs. Bondholders, private credit funds, compute renters."
+        - "Share prices fall. Lenders to the vehicles and to the renters lose money. Banks fund these lenders through credit lines."
+        - "Buildings, grid connections, models. Chips that wear out within a few years."
+
+# =============================================================================== 8. who borrows for AI
+dette:
+  title:
+    fr: "Qui emprunte pour l'IA, combien, et auprès de qui"
+    en: "Who borrows for AI, how much, and from whom"
+  desc:
+    fr: "Dette liée à l'IA due aujourd'hui, par emprunteur final, découpée par type de prêteur ; trait de la lecture basse à la haute ; part gagée sur des puces ou des centres de données ; part hors bilan."
+    en: "AI-linked debt owed today, by final borrower, split by type of lender; line from the low to the high reading; share secured on chips or data centers; share off the balance sheet."
+  # printed names of the debt figure that differ from the usual ones (common.names, data/nodes.csv)
+  names:
+    softbank:
+      fr: "SoftBank"
+      en: "SoftBank"
+  lender_head:
+    fr: "Prêteur :"
+    en: "Lender:"
+  # legend of the low-to-high line, two lines on the desktop figure (the phone joins them with a space)
+  interval:
+    fr: ["de la lecture basse (dette directement liée à l'IA, montants fermes) à la haute", "(avec la dette plus ancienne des mêmes bilans et les lignes non tirées)"]
+    en: ["from the low reading (debt tied directly to AI, firm amounts) to the high one", "(with the older debt of the same balance sheets and undrawn lines)"]
+  # column heads: share secured on chips or data centers, share off the balance sheet (desktop, then phone)
+  secured_head:
+    fr: ["gagée puces", "ou centres"]
+    en: ["secured on", "chips or DCs"]
+  secured_head_mobile:
+    fr: ["gagée sur", "puces ou", "centres"]
+    en: ["secured", "on chips", "or DCs"]
+  off_balance_head:
+    fr: ["hors", "bilan"]
+    en: ["off balance", "sheet"]
+  off_balance_head_mobile:
+    fr: ["hors", "bilan"]
+    en: ["off", "balance", "sheet"]
+  # the totals, two lines on the desktop figure (the phone joins them with a space); amounts by money(), shares by pct()
+  total:
+    fr: ["En tout : {mid} (de {low} à {high}). {bond} vient du marché obligataire,", "{secured} est gagée sur des puces ou des centres de données, {off_balance} est hors bilan."]
+    en: ["In all: {mid} (from {low} to {high}). {bond} comes from the bond market,", "{secured} is secured on chips or data centers, {off_balance} is off the balance sheet."]
+  # the labs' borrowing through vehicles; anthropic and openai are the printed names
+  note:
+    fr: "{anthropic} et {openai} n'empruntent pas en leur nom : les {anthropic_debt} d'{anthropic} sont empruntés par des véhicules qui achètent les puces et bâtissent le campus qu'il loue. Leurs lignes non tirées ({anthropic_undrawn} et {openai_undrawn}) ne comptent que dans la lecture haute. SoftBank emprunte pour financer ses parts dans OpenAI ; le groupe Musk réunit SpaceX, xAI, X et Tesla."
+    en: "{anthropic} and {openai} borrow nothing in their own name: {anthropic}'s {anthropic_debt} is borrowed by vehicles that buy the chips and build the campus it rents. Their undrawn lines ({anthropic_undrawn} and {openai_undrawn}) count only in the high reading. SoftBank borrows to fund its OpenAI stake; the Musk group gathers SpaceX, xAI, X and Tesla."
+  lenders_head:
+    fr: "Prêteurs nommés par les sources, par montant prêté :"
+    en: "Lenders named by the sources, by amount lent:"
+
+# =============================================================================== 9. if a lab stopped paying
+# lab is the lab's printed name, bn the unit (common.bn)
+chaine:
+  title:
+    fr: "Si {lab} cessait de payer : qui attend son argent et ce que chacun doit déjà"
+    en: "If {lab} stopped paying: who is waiting for its money and what each one already owes"
+  desc:
+    fr: "Promesses d'achat en cours d'{lab} (un an pour les contrats annuels), vendeur par vendeur ; part d'{lab} dans tout ce que les acheteurs du relevé promettent à ce vendeur ; promesse rapportée à la valeur du vendeur en Bourse ou à sa dernière valorisation ; dette liée à l'IA que le vendeur doit aujourd'hui, par type de prêteur ; part de l'informatique dans la croissance américaine."
+    en: "{lab}'s current purchase promises (one year for yearly contracts), seller by seller; {lab}'s share of everything the buyers in the dataset promise that seller; the promise over the seller's market value or last valuation; the AI-linked debt the seller owes today, by type of lender; the share of information technology in US growth."
+  # the four column heads, two lines each
+  head_promised:
+    fr: ["promis par", "{lab}, {bn}"]
+    en: ["promised by", "{lab}, {bn}"]
+  head_share:
+    fr: ["part", "d'{lab}"]
+    en: ["{lab}'s", "share"]
+  head_ratio:
+    fr: ["promis", "/ valeur"]
+    en: ["promised", "/ value"]
+  head_debt:
+    fr: ["dette liée à l'IA", "du vendeur, {bn}"]
+    en: ["seller's AI-linked", "debt, {bn}"]
+  lender:
+    fr: "Prêteur de la dette :"
+    en: "Lender of the debt:"
+  total:
+    fr: "{amount} promis en tout"
+    en: "{amount} promised in all"
+  gdp_head:
+    fr: "Le dernier maillon, l'économie américaine (troisième trimestre 2026, rythme annuel)"
+    en: "The last link, the US economy (third quarter of 2026, annual rate)"
+  # growth formatted with one decimal, IT contribution with two, share by pct()
+  gdp_bar:
+    fr: ["croissance du PIB : {growth} %", "dont matériel informatique et logiciel : {it} point, {share}"]
+    en: ["GDP growth: {growth}%", "of which IT equipment and software: {it} points, {share}"]
+  # the reading note, on Oracle's row
+  note:
+    fr: "Lecture : {lab} a promis {promised} à Oracle, {share} de tout ce que les acheteurs du relevé lui promettent, l'équivalent de {ratio} fois sa valeur en Bourse ; Oracle doit déjà {debt} de dette liée à l'IA. Le relevé ne prédit aucun défaut. Il montre qui attend l'argent d'{lab}, pour quel montant et ce que chacun doit déjà. La part de l'informatique compte aussi le matériel et le logiciel sans lien avec l'IA. Sources : relevé au 1er décembre 2026, base de la dette, Bureau of Economic Analysis."
+    en: "Reading: {lab} has promised {promised} to Oracle, {share} of everything the buyers in the dataset promise it, the equivalent of {ratio} times its market value; Oracle already owes {debt} of AI-linked debt. The dataset predicts no default. It shows who is waiting for {lab}'s money, how much and what each one already owes. The IT share also counts equipment and software unrelated to AI. Sources: dataset as of 1 December 2026, debt database, Bureau of Economic Analysis."
+  # phone: what the bars are; head is the debt column head on one line
+  bars:
+    fr: "Barres : {head}, par prêteur"
+    en: "Bars: {head}, by lender"
+
+# =============================================================================== 10. the cloud giants' cash
+tresorerie:
+  title:
+    fr: "Ce que les géants du cloud encaissent et ce qu'ils dépensent pour bâtir"
+    en: "What the cloud giants take in and what they spend to build"
+  desc:
+    fr: "Chaque trimestre depuis 2024, pour Amazon, Alphabet, Oracle, Meta et Microsoft : l'argent que l'activité fait rentrer (barres) et l'argent dépensé en terrains, bâtiments et serveurs (trait), en milliards de dollars, d'après les comptes déposés auprès du gendarme boursier américain (SEC). En rouge, ce que la dépense dépasse."
+    en: "Every quarter since 2024, for Amazon, Alphabet, Oracle, Meta and Microsoft: the cash the business brings in (bars) and the cash spent on land, buildings and servers (line), in billions of dollars, from the accounts filed with the US Securities and Exchange Commission (SEC). In red, what the spending exceeds."
+  # the three legend entries: green swatch, black line, red swatch
+  legend:
+    fr: ["encaissé par l'activité", "dépensé pour bâtir", "dépense au-delà de l'encaissé"]
+    en: ["taken in by the business", "spent to build", "spending beyond what came in"]
+  # head of the right column, two lines; bn is the unit
+  last:
+    fr: ["écart du dernier", "trimestre, {bn}"]
+    en: ["gap in the last", "quarter, {bn}"]
+  note:
+    fr: "Encaissé par l'activité : flux de trésorerie d'exploitation, ce que les ventes rapportent une fois payés salaires, fournisseurs et impôts. Dépensé pour bâtir : achats d'immobilisations (terrains, bâtiments, serveurs), hors contrats de location. Quand le trait passe au-dessus de la barre, l'entreprise bâtit plus que son activité ne lui rapporte et comble l'écart avec sa trésorerie, des emprunts ou des actions. Les trimestres d'Oracle finissent en février, mai, août et novembre, ceux de Microsoft suivent un exercice qui commence en juillet. Amazon publie un écart un peu moindre : il déduit aussi ce que lui rapportent les ventes de matériel et les aides reçues. Sources : 10-Q et 10-K déposés à la SEC, lus au 3 décembre 2026. Google désigne sa maison mère, Alphabet."
+    en: "Taken in by the business: operating cash flow, what sales bring in once wages, suppliers and taxes are paid. Spent to build: purchases of property and equipment (land, buildings, servers), leases left out. When the line rises above the bar, the company builds more than its business brings in and fills the gap with its cash, with loans or with shares. Oracle's quarters end in February, May, August and November; Microsoft's fiscal year starts in July. Amazon publishes a slightly smaller gap: it also deducts what equipment sales and incentives bring in. Sources: 10-Q and 10-K filings with the SEC, read on 3 December 2026. Google stands for its parent company, Alphabet."
+
+# =============================================================================== 11. ASML
+asml:
+  title:
+    fr: "Toutes les puces avancées passent par ASML, peu de leur argent"
+    en: "Every advanced chip goes through ASML, little of its money does"
+  sub:
+    fr: "Ce que reçoivent chaque année les fabricants de matériel, puis qui paie ASML (flux en cours, milieu des estimations)."
+    en: "What the hardware makers receive each year, then who pays ASML (current flows, mid estimates)."
+  # the two section heads
+  head_a:
+    fr: "Ce que chaque fabricant de matériel reçoit par an"
+    en: "What each hardware maker receives per year"
+  head_b:
+    fr: "Qui paie ASML, par an"
+    en: "Who pays ASML, per year"
+  pays_nothing:
+    fr: "OpenAI, Anthropic, Microsoft et Nvidia ne paient rien à ASML directement."
+    en: "OpenAI, Anthropic, Microsoft and Nvidia pay ASML nothing directly."
+  # closing note, two lines on the desktop figure (the phone joins them with a space)
+  note:
+    fr: ["ASML vend ses machines aux fondeurs, qui gravent pendant des années les puces des autres.", "Les dollars des laboratoires lui arrivent par TSMC, une machine à la fois."]
+    en: ["ASML sells its machines to the chipmakers, which print other firms' chips for years.", "The labs' dollars reach it through TSMC, one machine at a time."]
+
+# =============================================================================== cascade (csai.figcascade)
+cascade:
+  a_title:
+    fr: "Quand OpenAI cesse de payer"
+    en: "When OpenAI stops paying"
+  a_sub:
+    fr: "Recettes annuelles perdues par chaque entreprise touchée, et part des tirages où elle fait défaut dans l'année, selon la part des échéances de dette que le marché accepte de refinancer"
+    en: "Yearly revenue lost by each company hit, and share of draws in which it fails within the year, by the share of the debt falling due that the market agrees to roll over"
+  lost:
+    fr: "recettes perdues, Md$ par an (échelle logarithmique)"
+    en: "revenue lost, $bn a year (logarithmic scale)"
+  fail:
+    fr: "défaut dans l'année"
+    en: "failure within the year"
+  # roll-over levels: share of the debt falling due that the market refinances (1, 0.5, 0)
+  refi:
+    open:
+      fr: "marché ouvert"
+      en: "market open"
+    half:
+      fr: "à moitié"
+      en: "half open"
+    closed:
+      fr: "fermé"
+      en: "closed"
+  # how a company's failure is tested, keyed as the `tested` column of results/cascade/firms.csv (spaces as _)
+  tested:
+    accounts:
+      fr: "comptes publiés"
+      en: "published accounts"
+    concentration_rule:
+      fr: "règle de concentration"
+      en: "concentration rule"
+    not_tested:
+      fr: "non testée"
+      en: "not tested"
+  # layer legend of the first figure
+  legend:
+    hardware:
+      fr: "matériel"
+      en: "hardware"
+    compute:
+      fr: "calcul"
+      en: "compute"
+    uses:
+      fr: "usages"
+      en: "uses"
+  a_note:
+    fr: "Recettes perdues : la part annuelle des promesses d'achat des clients défaillants, surtout des commandes futures, au plus fort des trois niveaux de marché (au second tour, seul un marché fermé fait tomber les clients des hébergeurs). Défaut : la trésorerie, les titres liquides et le flux de trésorerie d'exploitation ne couvrent plus, sur l'année, la marge perdue, les achats promis pour servir le client défaillant, la dette échue que le marché ne refinance pas et les garanties appelées. Une entreprise sans comptes publiés est en défaut quand les clients défaillants tiennent au moins la moitié de ses promesses reçues. Mille tirages, graine aléatoire fixe."
+    en: "Revenue lost: the yearly part of the failed clients' purchase promises, mostly future orders, at the highest of the three market levels (in the second round, only a closed market brings down the hosts' clients). Failure: cash, liquid securities and operating cash flow no longer cover, over the year, the margin lost, the purchases promised to serve the failed client, the debt falling due that the market does not roll over and the guarantees called. A company without published accounts fails when the failed clients hold at least half of the promises it receives. A thousand draws, fixed random seed."
+  b_title:
+    fr: "La dette en défaut, scénario par scénario"
+    en: "The debt in default, scenario by scenario"
+  b_sub:
+    fr: "Dette des entreprises que le choc fait tomber dans l'année, Md$, médiane des tirages et étendue de 5 à 95 % ; la dette propre du laboratoire défaillant est donnée à part"
+    en: "Debt of the companies the shock brings down within the year, $bn, median of the draws and 5 to 95 % range; the failing lab's own debt is given apart"
+  scen:
+    openai:
+      fr: "OpenAI cesse de payer"
+      en: "OpenAI stops paying"
+    anthropic:
+      fr: "Anthropic cesse de payer"
+      en: "Anthropic stops paying"
+    both:
+      fr: "les deux cessent de payer"
+      en: "both stop paying"
+    openai_half:
+      fr: "OpenAI paie la moitié"
+      en: "OpenAI pays half"
+  # x is the amount, formatted by figcascade._n
+  own:
+    fr: "dette propre du laboratoire défaillant : {x} Md$"
+    en: "failing lab's own debt: ${x} bn"
+  b_note:
+    fr: "Lecture centrale de la base de la dette (dette directe et dette émise depuis septembre 2025, au montant annoncé). Les porteurs de la plus grande part de cette dette ne sont pas publiés."
+    en: "Central reading of the debt base (direct debt and debt issued since September 2025, at the headline amount). The holders of most of this debt are not published."
+  unit:
+    fr: "Md$"
+    en: "$bn"
+
+# =============================================================================== dependence ratio (csai.figdependence)
+dependence:
+  # stages of the chain, from lithography at the bottom to applications at the top
+  stage:
+    lithography:
+      fr: "lithographie"
+      en: "lithography"
+    foundry:
+      fr: "fonderie"
+      en: "foundry"
+    memory:
+      fr: "mémoire"
+      en: "memory"
+    chip_design:
+      fr: "puces"
+      en: "chips"
+    systems:
+      fr: "serveurs et réseau"
+      en: "servers and network"
+    datacenter_host:
+      fr: "hébergeurs"
+      en: "data-center hosts"
+    cloud:
+      fr: "cloud"
+      en: "cloud"
+    model:
+      fr: "modèles"
+      en: "models"
+    data_services:
+      fr: "données"
+      en: "data"
+    application:
+      fr: "applications"
+      en: "applications"
+  r_title:
+    fr: "Le ratio de dépendance, relation par relation"
+    en: "The dependence ratio, relation by relation"
+  r_sub:
+    fr: "Temps de rétablissement divisé par temps de survie (médiane des tirages), échelle logarithmique ; plus il est bas, mieux c'est"
+    en: "Recovery time divided by survival time (median of the draws), logarithmic scale; the lower, the better"
+  buyer:
+    fr: "l'acheteur dépend de son vendeur"
+    en: "the buyer depends on its seller"
+  seller:
+    fr: "le vendeur dépend de son client"
+    en: "the seller depends on its client"
+  median:
+    fr: "médiane"
+    en: "median"
+  r_note:
+    fr: "Chaque point est une relation d'achat en cours du relevé, regroupée par l'étape du vendeur. Les deux durées sont en jours ; huit vendeurs ont une survie tirée de leurs comptes, trésorerie et carnet de commandes exprimés en mois."
+    en: "Each dot is a current purchase relation of the dataset, grouped by the seller's stage. Both durations are in days; eight sellers have a survival read from their accounts, cash and backlog expressed in months."
+  s_title:
+    fr: "Le test de résistance de Simchi-Levi, quatre scénarios"
+    en: "The Simchi-Levi stress test, four scenarios"
+  s_sub:
+    fr: "Temps de survie et temps de rétablissement des dépendants touchés, en jours (médianes, étendue entre dépendants), échelle logarithmique"
+    en: "Survival and recovery times of the dependants hit, in days (medians, range across dependants), logarithmic scale"
+  surv:
+    fr: "temps de survie"
+    en: "survival time"
+  rec:
+    fr: "temps de rétablissement"
+    en: "recovery time"
+  gap:
+    fr: "privation"
+    en: "deprivation"
+  s_note:
+    fr: "Un dépendant est exposé quand son temps de rétablissement dépasse son temps de survie (D. et E. Simchi-Levi, 2020)."
+    en: "A dependant is exposed when its recovery time exceeds its survival time (D. and E. Simchi-Levi, 2020)."
+  exposed:
+    fr: "exposés"
+    en: "exposed"
+  rel:
+    fr: "relations coupées"
+    en: "relations cut"
+  scen:
+    openai_default:
+      fr: "OpenAI cesse de payer"
+      en: "OpenAI stops paying"
+    tsmc_halt:
+      fr: "TSMC s'arrête"
+      en: "TSMC stops"
+    asml_refused:
+      fr: "licence ASML refusée"
+      en: "ASML license refused"
+    us_cloud_cut_eu:
+      fr: "cloud américain coupé pour l'Europe"
+      en: "US cloud cut for Europe"
+  # ticks of the duration axis, keyed by their number of days
+  days:
+    d1:
+      fr: "1 jour"
+      en: "1 day"
+    d7:
+      fr: "1 semaine"
+      en: "1 week"
+    d30:
+      fr: "1 mois"
+      en: "1 month"
+    d365:
+      fr: "1 an"
+      en: "1 year"
+    d3650:
+      fr: "10 ans"
+      en: "10 years"

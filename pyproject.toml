@@ -11,10 +11,14 @@ license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 authors = [{ name = "Warith Harchaoui", email = "warithmetics@deraison.ai" }]
 requires-python = ">=3.11"
-dependencies = ["numpy>=2.0", "pandas>=2.2", "networkx>=3.2", "pillow>=10", "fonttools>=4"]
+dependencies = ["numpy>=2.0", "pandas>=2.2", "networkx>=3.2", "pillow>=10", "fonttools>=4", "pyyaml>=6.0"]
 
 [project.urls]
 Homepage = "https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+# the French and English texts of the figures (csai.i18n), shipped inside the package
+[tool.setuptools.package-data]
+csai = ["i18n.yaml"]

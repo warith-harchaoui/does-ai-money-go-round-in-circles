@@ -26,8 +26,9 @@ import numpy as np
 import pandas as pd
 
 from .. import svg as S
-from ..figures import (BN, DEBT_NAMES, INK, LABEL, LENDER_COL, LENDER_LAB, LENDER_TYPES, NAMED_LENDERS, NEUTRAL, RES,
-                       SMALL, TAB, col_size, debt_rows, fmt, logo_or_name, money, name, nodes, pct)
+from ..figures import (INK, LABEL, LENDER_COL, LENDER_TYPES, NAMED_LENDERS, NEUTRAL, RES, SMALL, TAB, col_size,
+                       debt_name, debt_note, debt_rows, debt_total, fmt, logo_or_name, money, nodes, pct)
+from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
 # built to fit this width.
@@ -114,31 +115,28 @@ def figure(lang: str) -> S.Svg:
     assert np.allclose(by_type.sum(axis=1).reindex(bb.index), bb.debt_mid, atol=1e-6)
     nd = nodes()
     # Display name: the debt figure's own wording when it has one, the usual name otherwise.
-    nm = lambda i: DEBT_NAMES.get(i, {}).get(lang) or name(i, lang, nd)
+    nm = lambda i: debt_name(i, lang, nd)
     # Amount lent by each named lender, largest first.
     lt = pd.read_csv(TAB / "debt_by_lender.csv")
     lt = lt[lt.lender_id.isin(NAMED_LENDERS)].groupby("lender_id", sort=False).bn_mid.sum().sort_values(ascending=False)
 
-    t = {"fr": ("Qui emprunte pour l'IA, combien, et auprès de qui",
-                "Dette liée à l'IA due aujourd'hui, par emprunteur final, découpée par type de prêteur ; trait de la lecture basse à la haute ; part gagée sur des puces ou des centres de données ; part hors bilan."),
-         "en": ("Who borrows for AI, how much, and from whom",
-                "AI-linked debt owed today, by final borrower, split by type of lender; line from the low to the high reading; share secured on chips or data centers; share off the balance sheet.")}[lang]
     # Provisional height of 100: the real one is set at the end, once every block is placed.
-    s = S.Svg(W, 100, *t, lang)
+    s = S.Svg(W, 100, tr("dette.title", lang), tr("dette.desc", lang), lang)
 
     # ---- legend: lender types flowing over several lines, then the interval
     y = 20
-    head = {"fr": "Prêteur :", "en": "Lender:"}[lang]
+    head = tr("dette.lender_head", lang)
     s.text(L, y, head, size=SMALL, bold=True)
     x = L + S.width(head, SMALL, "sans", True) + 10
     for ty in LENDER_TYPES:
         # Each entry: an 18-unit swatch, 5 units of gap, its label. It moves to a new line, 20 units lower, when
         # it would run past R.
-        wd = 23 + S.width(LENDER_LAB[lang][ty], SMALL)
+        lab = tr(f"common.lender_type.{ty}", lang)
+        wd = 23 + S.width(lab, SMALL)
         if x + wd > R:
             x, y = L, y + 20
         s.rect(x, y - 10, 18, 11, fill=LENDER_COL[ty])
-        s.text(x + 23, y, LENDER_LAB[lang][ty], size=SMALL)
+        s.text(x + 23, y, lab, size=SMALL)
         x += wd + 14
     # Interval legend: a 26-unit line with end ticks, like the low-to-high line on each bar, then its wrapped
     # explanation to its right.
@@ -146,18 +144,17 @@ def figure(lang: str) -> S.Svg:
     s.line(L, y - 4, L + 26, y - 4, stroke=INK, sw=1.1)
     s.line(L, y - 9, L, y + 1, stroke=INK, sw=1.1)
     s.line(L + 26, y - 9, L + 26, y + 1, stroke=INK, sw=1.1)
-    itv = {"fr": "de la lecture basse (dette directement liée à l'IA, montants fermes) à la haute "
-                 "(avec la dette plus ancienne des mêmes bilans et les lignes non tirées)",
-           "en": "from the low reading (debt tied directly to AI, firm amounts) to the high one "
-                 "(with the older debt of the same balance sheets and undrawn lines)"}[lang]
+    # The desktop figure's two lines, joined by a space and wrapped to the narrow column.
+    itv = " ".join(tr("dette.interval", lang))
     y = s.lines(L + 34, y, S.wrap(itv, R - L - 34, SMALL, "sans"), size=SMALL, lead=1.22)
 
     # ---- column heads (amount, secured, off balance sheet), right of the logos
     cA, cB, cC = 194, 258, 318
     hb = y + 58                               # baseline of the heads' last line
-    s.text(cA, hb, BN[lang], size=SMALL, anchor="middle")
-    hB = {"fr": ["gagée sur", "puces ou", "centres"], "en": ["secured", "on chips", "or DCs"]}[lang]
-    hC = {"fr": ["hors", "bilan"], "en": ["off", "balance", "sheet"]}[lang]
+    s.text(cA, hb, tr("common.bn", lang), size=SMALL, anchor="middle")
+    # The phone's own line breaks, narrower than the desktop figure's.
+    hB = tr("dette.secured_head_mobile", lang)
+    hC = tr("dette.off_balance_head_mobile", lang)
     # Heads of several lines share their last baseline hb, so their first line moves up with the number of
     # lines.
     lead = 1.1
@@ -216,33 +213,19 @@ def figure(lang: str) -> S.Svg:
         s.line(x0 + gx * sc, yb, x0 + gx * sc, yb + 4, stroke=NEUTRAL, sw=0.9)
         s.text(x0 + gx * sc, yb + 18, fmt(gx, lang), size=SMALL, role="mono",
                anchor="start" if gx == 0 else "middle")
-    s.text(x1, yb + 34, BN[lang], size=SMALL, anchor="end")
+    s.text(x1, yb + 34, tr("common.bn", lang), size=SMALL, anchor="end")
 
     # ---- totals and note
     tot, sh = dj["totals"]["ai_debt"], dj["shares_mid"]
-    tot_txt = {"fr": f"En tout : {money(tot['mid'], lang)} (de {money(tot['low'], lang)} à {money(tot['high'], lang)}). "
-                     f"{pct(sh['by_lender_type']['bond_market'], lang)} vient du marché obligataire, "
-                     f"{pct(sh['gpu_or_data_center'], lang)} est gagée sur des puces ou des centres de données, "
-                     f"{pct(sh['off_balance'], lang)} est hors bilan.",
-               "en": f"In all: {money(tot['mid'], lang)} (from {money(tot['low'], lang)} to {money(tot['high'], lang)}). "
-                     f"{pct(sh['by_lender_type']['bond_market'], lang)} comes from the bond market, "
-                     f"{pct(sh['gpu_or_data_center'], lang)} is secured on chips or data centers, "
-                     f"{pct(sh['off_balance'], lang)} is off the balance sheet."}[lang]
+    # The desktop figure's two lines, joined by a space.
+    tot_txt = " ".join(debt_total(tot, sh, lang))
     # _nb glues each French colon or semicolon to the word before it, so neither starts a line.
     y = s.lines(L, yb + 64, S.wrap(_nb(tot_txt), R - L, LABEL, "serif"), size=LABEL, role="serif")
-    note = {"fr": f"{name('anthropic', lang, nd)} et {name('openai', lang, nd)} n'empruntent pas en leur nom : les {money(ab.loc['anthropic', 'debt_mid'], lang)} "
-                  f"d'{name('anthropic', lang, nd)} sont empruntés par des véhicules qui achètent les puces et bâtissent le campus qu'il loue. Leurs lignes non tirées "
-                  f"({money(ab.loc['anthropic', 'undrawn_high'], lang)} et {money(ab.loc['openai', 'undrawn_high'], lang)}) "
-                  f"ne comptent que dans la lecture haute. SoftBank emprunte pour financer ses parts dans OpenAI ; le groupe Musk réunit SpaceX, xAI, X et Tesla.",
-            "en": f"{name('anthropic', lang, nd)} and {name('openai', lang, nd)} borrow nothing in their own name: {name('anthropic', lang, nd)}'s "
-                  f"{money(ab.loc['anthropic', 'debt_mid'], lang)} is borrowed by vehicles that buy the chips and build the campus it rents. Their undrawn lines "
-                  f"({money(ab.loc['anthropic', 'undrawn_high'], lang)} and {money(ab.loc['openai', 'undrawn_high'], lang)}) "
-                  f"count only in the high reading. SoftBank borrows to fund its OpenAI stake; the Musk group gathers SpaceX, xAI, X and Tesla."}[lang]
+    note = debt_note(ab, lang, nd)
     y = s.lines(L, y + 28, S.wrap(_nb(note), R - L, SMALL, "serif"), size=SMALL, role="serif")
 
     # ---- the named lenders, by amount lent, two per row
-    hd = {"fr": "Prêteurs nommés par les sources, par montant prêté :",
-          "en": "Lenders named by the sources, by amount lent:"}[lang]
+    hd = tr("dette.lenders_head", lang)
     y = s.lines(L, y + 32, S.wrap(_nb(hd), R - L, SMALL, "sans", True), size=SMALL, bold=True)
     # Lender labels, shortened by dropping " Asset Management" so they fit the half-width cells.
     labels = pd.read_csv(TAB / "debt_by_lender.csv").drop_duplicates("lender_id").set_index("lender_id").lender_label

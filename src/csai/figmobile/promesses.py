@@ -18,7 +18,8 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 from .. import svg as S
-from ..figures import BLUE, BN, GREEN, LABEL, LIGHT, NEUTRAL, SMALL, M, col_size, fmt, money
+from ..figures import BLUE, GREEN, LABEL, LIGHT, NEUTRAL, SMALL, M, col_size, fmt, money
+from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
 # built to fit this width.
@@ -51,23 +52,13 @@ def figure(lang: str) -> S.Svg:
     # 2031 is spread over the 4.25 years from Sept. 30, 2026 to the end of 2030; OpenAI's declared total over
     # eight years.
     rows = [
-        ("anthropic", {"fr": "dû dans les 12 mois suivant le 30 sept. 2026", "en": "due in the 12 months after Sept. 30, 2026"}[lang],
-         a["due_next_12m_bn"], a["run_rate_revenue_bn"]),
-        ("anthropic", {"fr": "moyenne annuelle jusqu'à fin 2030", "en": "yearly average until the end of 2030"}[lang],
-         a["due_before_2031_bn"] / 4.25, a["run_rate_revenue_bn"]),
-        ("openai", {"fr": "moyenne annuelle sur huit ans", "en": "yearly average over eight years"}[lang],
-         o["declared_commitments_bn"] / 8, o["run_rate_revenue_bn"]),
+        ("anthropic", tr("promesses.due_12m", lang), a["due_next_12m_bn"], a["run_rate_revenue_bn"]),
+        ("anthropic", tr("promesses.avg_2030", lang), a["due_before_2031_bn"] / 4.25, a["run_rate_revenue_bn"]),
+        ("openai", tr("promesses.avg_8y", lang), o["declared_commitments_bn"] / 8, o["run_rate_revenue_bn"]),
     ]
-    t = {"fr": ("Ce que les deux laboratoires promettent de payer chaque année, face à ce qu'ils encaissent",
-                "Promesses d'achat de calcul déclarées, ramenées à l'année, et chiffre d'affaires en rythme annuel."),
-         "en": ("What the two labs promise to pay each year, against what they take in",
-                "Declared compute purchase commitments, per year, and annualized revenue.")}[lang]
-    note = {"fr": ["Anthropic : document déposé auprès du régulateur boursier américain (S-1/A du 10 nov. 2026).",
-                   "OpenAI : 1 400 Md$ sur huit ans annoncés par son patron (nov. 2025) ; rythme annuel "
-                   "de 40 Md$ rapporté par Bloomberg (août 2026). OpenAI ne publie aucun compte audité."],
-            "en": ["Anthropic: filing with the US securities regulator (Form S-1/A, Nov. 10, 2026).",
-                   "OpenAI: $1,400bn over eight years announced by its chief executive (Nov. 2025); annualized "
-                   "revenue of $40bn reported by Bloomberg (Aug. 2026). OpenAI publishes no audited accounts."]}[lang]
+    # Sources: the desktop figure's three lines, the last two joined into one paragraph (OpenAI's).
+    lines = tr("promesses.note", lang)
+    note = [lines[0], " ".join(lines[1:])]
 
     # Scale: 180 bn a year spans the bars' full length; ticks every 30 bn.
     vmax = 180
@@ -91,14 +82,13 @@ def figure(lang: str) -> S.Svg:
     # Canvas height: tick labels and unit under the axis, the note's lines at 1.25 spacing, a bottom margin.
     H = yb + 36 + 30 + (len(note_rows) - 1) * SMALL * 1.25 + 14
 
-    s = S.Svg(W, H, *t, lang)
+    s = S.Svg(W, H, tr("promesses.title", lang), tr("promesses.desc", lang), lang)
     # Legend over two lines: promises in blue, revenue in green; then the head of the ratio column.
     s.rect(X0, leg_y - 11, 22, 12, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
-    s.text(X0 + 30, leg_y, {"fr": "promesses d'achat par an", "en": "purchase promises per year"}[lang], size=SMALL)
+    s.text(X0 + 30, leg_y, tr("promesses.legend_promises", lang), size=SMALL)
     s.rect(X0, leg_y + 24 - 11, 22, 12, fill=LIGHT[GREEN], stroke=GREEN, sw=1.0)
-    s.text(X0 + 30, leg_y + 24, {"fr": "chiffre d'affaires en rythme annuel", "en": "annualized revenue"}[lang],
-           size=SMALL)
-    s.text(XR, head_y, {"fr": "promesses / revenus", "en": "promises / revenue"}[lang], size=SMALL, anchor="end")
+    s.text(X0 + 30, leg_y + 24, tr("promesses.legend_revenue", lang), size=SMALL)
+    s.text(XR, head_y, tr("promesses.ratio_head", lang), size=SMALL, anchor="end")
 
     # One logo size for both labs.
     pcol = col_size([(r[0], r[0]) for r in rows], 110, logo_h, "start")
@@ -125,6 +115,6 @@ def figure(lang: str) -> S.Svg:
     for v in range(0, vmax + 1, 30):
         s.line(X0 + v * sc, yb, X0 + v * sc, yb + 4, stroke=NEUTRAL, sw=0.9)
         s.text(X0 + v * sc, yb + 18, fmt(v, lang), size=SMALL, role="mono", anchor="middle")
-    s.text(x1, yb + 36, BN[lang] + {"fr": " par an", "en": " a year"}[lang], size=SMALL, anchor="end")
+    s.text(x1, yb + 36, tr("common.bn_per_year", lang), size=SMALL, anchor="end")
     s.lines(X0, yb + 66, note_rows, size=SMALL, role="serif")
     return s

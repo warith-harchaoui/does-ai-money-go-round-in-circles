@@ -125,6 +125,8 @@ make cascade                              # the default cascade in money: result
 - `src/csai/debt.py` computes the debt layer: totals, borrowers, lenders, collateral, maturities.
 - `src/csai/figures.py` and `src/csai/figmobile/` draw the figures from `results/` and `data/`; no number is typed
   in them.
+- `src/csai/i18n.yaml` holds every French and English text of the figures, one key per text; `src/csai/i18n.py`
+  reads it (`tr(key, lang)`). Adding a language means adding one entry under each key.
 - `tools/sec_cash.py` rebuilds `data/hyperscaler_cash.csv` from the SEC's XBRL facts kept in `data/sec/`.
 - `tools/vendor_survival.py` rebuilds `data/dependence/vendor_survival.csv`, eight sellers' cash and backlog in months, from the same `data/sec/`, and `data/dependence/backlog_allocation.csv`, the share of each seller's backlog held by each client.
 - `src/csai/dependence.py` and `src/csai/cascade.py` compute the dependence ratio in time and the default cascade

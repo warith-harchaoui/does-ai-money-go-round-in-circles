@@ -126,6 +126,8 @@ make cascade                              # la cascade de défaut en argent : re
 - `src/csai/debt.py` calcule la couche dette : totaux, emprunteurs, prêteurs, garanties, échéances.
 - `src/csai/figures.py` et `src/csai/figmobile/` dessinent les figures à partir de `results/` et de `data/` ; aucun
   nombre n'y est tapé.
+- `src/csai/i18n.yaml` réunit chaque texte français et anglais des figures, une clé par texte ; `src/csai/i18n.py`
+  le lit (`tr(clé, langue)`). Ajouter une langue revient à ajouter une entrée sous chaque clé.
 - `tools/sec_cash.py` refait `data/hyperscaler_cash.csv` à partir des données XBRL de la SEC gardées dans `data/sec/`.
 - `tools/vendor_survival.py` refait `data/dependence/vendor_survival.csv`, trésorerie et carnet de huit vendeurs en mois, à partir du même `data/sec/`, et `data/dependence/backlog_allocation.csv`, la part du carnet de chaque vendeur que tient chaque client.
 - `src/csai/dependence.py` et `src/csai/cascade.py` calculent le ratio de dépendance en temps et la cascade de

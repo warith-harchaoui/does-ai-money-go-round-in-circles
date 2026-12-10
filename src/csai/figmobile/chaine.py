@@ -20,8 +20,9 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 from .. import svg as S
-from ..figures import (BN, CHAIN_LAB, LABEL, LENDER_COL, LENDER_LAB, LENDER_TYPES, LIGHT, NEUTRAL, SMALL, chain_rows,
-                       chain_text, col_size, fmt, logo_or_name, name, nodes, pct)
+from ..figures import (CHAIN_LAB, LABEL, LENDER_COL, LENDER_TYPES, LIGHT, NEUTRAL, SMALL, chain_rows, chain_text,
+                       col_size, fmt, logo_or_name, name, nodes, pct)
+from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
 # built to fit this width.
@@ -66,17 +67,17 @@ def figure(lang: str) -> S.Svg:
     for ty in LENDER_TYPES:
         # Each entry: an 18-unit swatch, 5 units of gap, its label. It moves to a new line, 20 units lower, when
         # it would run past R.
-        w = 23 + S.width(LENDER_LAB[lang][ty], SMALL)
+        lab = tr(f"common.lender_type.{ty}", lang)
+        w = 23 + S.width(lab, SMALL)
         if x + w > R:
             x, y = L, y + 20
         s.rect(x, y - 10, 18, 11, fill=LENDER_COL[ty])
-        s.text(x + 23, y, LENDER_LAB[lang][ty], size=SMALL)
+        s.text(x + 23, y, lab, size=SMALL)
         x += w + 14
 
     # what the bars are, before the first bar
     debt_head = " ".join(tx["heads"][3])
-    y = s.lines(L, y + 24, S.wrap({"fr": "Barres : ", "en": "Bars: "}[lang] + debt_head + {"fr": ", par prêteur", "en": ", by lender"}[lang],
-                                  R - L, SMALL, "sans"), size=SMALL)
+    y = s.lines(L, y + 24, S.wrap(tr("chaine.bars", lang, head=debt_head), R - L, SMALL, "sans"), size=SMALL)
 
     # column heads
     # x of the three number columns: promised amount (right-aligned), the lab's share of the seller's inflow

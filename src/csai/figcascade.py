@@ -26,6 +26,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .i18n import tr
 from .svg import BLUE, INK, LAYER_COLOR, LIGHT, NEUTRAL, RED, RULE, RULE_SOFT, Svg, save, wrap
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,58 +35,9 @@ OUT = ROOT / "figures" / "cascade"
 # roll-over levels, as in csai.cascade: market open, half open, closed
 REFI = (1.0, 0.5, 0.0)
 
-# titles, labels and notes of both figures, in French and in English
-T = {
-    "fr": dict(
-        a_title="Quand OpenAI cesse de payer",
-        a_sub="Recettes annuelles perdues par chaque entreprise touchée, et part des tirages où elle fait défaut "
-              "dans l'année, selon la part des échéances de dette que le marché accepte de refinancer",
-        lost="recettes perdues, Md$ par an (échelle logarithmique)", fail="défaut dans l'année",
-        refi={1.0: "marché ouvert", 0.5: "à moitié", 0.0: "fermé"},
-        tested={"accounts": "comptes publiés", "concentration rule": "règle de concentration",
-                "not tested": "non testée"},
-        a_note="Recettes perdues : la part annuelle des promesses d'achat des clients défaillants, surtout des "
-               "commandes futures, au plus fort des trois niveaux de marché (au second tour, seul un marché fermé fait "
-               "tomber les clients des hébergeurs). Défaut : la trésorerie, les titres liquides et le flux de trésorerie d'exploitation ne couvrent plus, "
-               "sur l'année, la marge perdue, les achats promis pour servir le client défaillant, la dette échue que "
-               "le marché ne refinance pas et les garanties appelées. Une entreprise sans comptes publiés est en "
-               "défaut quand les clients défaillants tiennent au moins la moitié de ses promesses reçues. "
-               "Mille tirages, graine aléatoire fixe.",
-        b_title="La dette en défaut, scénario par scénario",
-        b_sub="Dette des entreprises que le choc fait tomber dans l'année, Md$, médiane des tirages et étendue de 5 à "
-              "95 % ; la dette propre du laboratoire défaillant est donnée à part",
-        scen={"openai": "OpenAI cesse de payer", "anthropic": "Anthropic cesse de payer",
-              "both": "les deux cessent de payer", "openai_half": "OpenAI paie la moitié"},
-        own="dette propre du laboratoire défaillant : {x} Md$",
-        b_note="Lecture centrale de la base de la dette (dette directe et dette émise depuis septembre 2025, au montant "
-               "annoncé). Les porteurs de la plus grande part de cette dette ne sont pas publiés.",
-        unit="Md$",
-    ),
-    "en": dict(
-        a_title="When OpenAI stops paying",
-        a_sub="Yearly revenue lost by each company hit, and share of draws in which it fails within the year, by "
-              "the share of the debt falling due that the market agrees to roll over",
-        lost="revenue lost, $bn a year (logarithmic scale)", fail="failure within the year",
-        refi={1.0: "market open", 0.5: "half open", 0.0: "closed"},
-        tested={"accounts": "published accounts", "concentration rule": "concentration rule",
-                "not tested": "not tested"},
-        a_note="Revenue lost: the yearly part of the failed clients' purchase promises, mostly future orders, at the "
-               "highest of the three market levels (in the second round, only a closed market brings down the hosts' "
-               "clients). Failure: cash, liquid securities and operating cash flow no longer cover, over the year, the margin "
-               "lost, the purchases promised to serve the failed client, the debt falling due that the market does "
-               "not roll over and the guarantees called. A company without published accounts fails when the failed "
-               "clients hold at least half of the promises it receives. A thousand draws, fixed random seed.",
-        b_title="The debt in default, scenario by scenario",
-        b_sub="Debt of the companies the shock brings down within the year, $bn, median of the draws and 5 to 95 % "
-              "range; the failing lab's own debt is given apart",
-        scen={"openai": "OpenAI stops paying", "anthropic": "Anthropic stops paying",
-              "both": "both stop paying", "openai_half": "OpenAI pays half"},
-        own="failing lab's own debt: ${x} bn",
-        b_note="Central reading of the debt base (direct debt and debt issued since September 2025, at the headline "
-               "amount). The holders of most of this debt are not published.",
-        unit="$bn",
-    ),
-}
+# The titles, labels and notes of both figures, in French and in English, are the `cascade` section of i18n.yaml.
+# Its keys for the roll-over levels of REFI, in the same order:
+REFI_KEY = {1.0: "open", 0.5: "half", 0.0: "closed"}
 
 
 def _n(x: float, lang: str, nd: int = 0) -> str:
@@ -123,9 +75,9 @@ def openai(lang: str) -> None:
     Parameters
     ----------
     lang : str
-        ``"fr"`` or ``"en"``, the language of the labels (a key of ``T``).
+        ``"fr"`` or ``"en"``, the language of the labels (``cascade`` texts of i18n.yaml).
     """
-    t = T[lang]
+    t = lambda key, **fields: tr(f"cascade.{key}", lang, **fields)    # noqa: E731
     nodes = pd.read_csv(ROOT / "data" / "nodes.csv").set_index("id")
     f = pd.read_csv(RES / "firms.csv")
     # OpenAI stops paying, over one year
@@ -144,9 +96,9 @@ def openai(lang: str) -> None:
     # canvas in pixels: width, top of the first row, row height; the height follows the number of rows
     W, top, row_h = 1200, 168, 30
     H = top + len(keep) * row_h + 150
-    s = Svg(W, H, t["a_title"], t["a_sub"], lang)
-    s.text(40, 48, t["a_title"], size=26, bold=True)
-    s.lines(40, 80, wrap(t["a_sub"], W - 80, 15), size=15, role="serif")
+    s = Svg(W, H, t("a_title"), t("a_sub"), lang)
+    s.text(40, 48, t("a_title"), size=26, bold=True)
+    s.lines(40, 80, wrap(t("a_sub"), W - 80, 15), size=15, role="serif")
     # horizontal extent of the lost revenue axis, in pixels
     x0, x1 = 360, 780
     # axis from 10**-1 to 10**2: 0.1 to 100 billion US dollars a year, logarithmic; values outside are drawn at its ends
@@ -155,10 +107,10 @@ def openai(lang: str) -> None:
     # x position of the failure column of each roll-over level, in pixels
     cols = {r: 870 + i * 115 for i, r in enumerate(REFI)}
     y1 = top + len(keep) * row_h
-    s.text(x0, top - 40, t["lost"], size=13.5, fill=NEUTRAL)
-    s.text((cols[1.0] + cols[0.0]) / 2, top - 40, t["fail"], size=13.5, fill=NEUTRAL, anchor="middle")
+    s.text(x0, top - 40, t("lost"), size=13.5, fill=NEUTRAL)
+    s.text((cols[1.0] + cols[0.0]) / 2, top - 40, t("fail"), size=13.5, fill=NEUTRAL, anchor="middle")
     for r, cx in cols.items():
-        s.text(cx, top - 14, t["refi"][r], size=13.5, bold=True, anchor="middle")
+        s.text(cx, top - 14, t(f"refi.{REFI_KEY[r]}"), size=13.5, bold=True, anchor="middle")
     # gridline and label at each power of ten
     for k in range(int(lo), int(hi) + 1):
         v = 10.0 ** k
@@ -176,7 +128,9 @@ def openai(lang: str) -> None:
         # the company's label, without its parenthesis
         name = str(nodes["label"].get(c, c)).split(" (")[0]
         s.text(54, cy + 5, name, size=14.5, bold=True)
-        s.text(x0 - 12, cy + 5, t["tested"][base.loc[c, "tested"]], size=12, anchor="end", fill=NEUTRAL)
+        # how the failure is tested; the YAML key writes the column's spaces as underscores
+        tested = t("tested." + base.loc[c, "tested"].replace(" ", "_"))
+        s.text(x0 - 12, cy + 5, tested, size=12, anchor="end", fill=NEUTRAL)
         v = float(lost[c])
         # bar of the lost revenue, with its value in billions of US dollars
         if v > 0:
@@ -196,15 +150,14 @@ def openai(lang: str) -> None:
     x = 40
     # legend: only the layers present in the figure
     shown = {base.loc[c, "layer"] for c in keep}
-    for lay, lab in (("hardware", "matériel" if lang == "fr" else "hardware"),
-                     ("compute", "calcul" if lang == "fr" else "compute"),
-                     ("uses", "usages" if lang == "fr" else "uses")):
+    for lay in ("hardware", "compute", "uses"):
         if lay not in shown:
             continue
+        lab = t(f"legend.{lay}")
         s.rect(x, ly - 12, 6, 14, fill=LAYER_COLOR[lay])
         s.text(x + 12, ly, lab, size=13.5)
         x += 30 + len(lab) * 8
-    s.lines(40, ly + 32, wrap(t["a_note"], W - 80, 13), size=13, role="serif", fill=NEUTRAL)
+    s.lines(40, ly + 32, wrap(t("a_note"), W - 80, 13), size=13, role="serif", fill=NEUTRAL)
     save(s, OUT / f"openai-{lang}")
 
 
@@ -219,9 +172,9 @@ def debt(lang: str) -> None:
     Parameters
     ----------
     lang : str
-        ``"fr"`` or ``"en"``, the language of the labels (a key of ``T``).
+        ``"fr"`` or ``"en"``, the language of the labels (``cascade`` texts of i18n.yaml).
     """
-    t = T[lang]
+    t = lambda key, **fields: tr(f"cascade.{key}", lang, **fields)    # noqa: E731
     d = pd.read_csv(RES / "scenarios.csv")
     # one-year horizon only
     d = d[d["horizon_years"] == 1]
@@ -230,9 +183,9 @@ def debt(lang: str) -> None:
     # height of a scenario block, in pixels: its title, three roll-over rows of 26 pixels, a gap
     block = 52 + 3 * 26 + 24
     H = top + len(scen) * block + 110
-    s = Svg(W, H, t["b_title"], t["b_sub"], lang)
-    s.text(40, 48, t["b_title"], size=26, bold=True)
-    s.lines(40, 80, wrap(t["b_sub"], W - 80, 15), size=15, role="serif")
+    s = Svg(W, H, t("b_title"), t("b_sub"), lang)
+    s.text(40, 48, t("b_title"), size=26, bold=True)
+    s.lines(40, 80, wrap(t("b_sub"), W - 80, 15), size=15, role="serif")
     # end of the axis, billions of US dollars; a longer bar is cut there
     vmax = 125.0
     X = lambda v: left + min(v, vmax) / vmax * (W - left - right)  # noqa: E731
@@ -242,18 +195,18 @@ def debt(lang: str) -> None:
             y = top + i * block
             s.line(X(v), y + 44, X(v), y + 60 + 2 * 26 + 14, stroke=RULE if v else INK)
         s.text(X(v), y1, _n(v, lang), size=13, role="mono", anchor="middle")
-    s.text(W - right, y1 + 22, t["unit"], size=13, anchor="end", fill=NEUTRAL)
+    s.text(W - right, y1 + 22, t("unit"), size=13, anchor="end", fill=NEUTRAL)
     for i, sc in enumerate(scen):
         y = top + i * block
-        s.text(40, y + 14, t["scen"][sc], size=15.5, bold=True)
+        s.text(40, y + 14, t(f"scen.{sc}"), size=15.5, bold=True)
         # own debt of the lab that stops paying; OpenAI paying half does not fail, so none is shown
         if sc != "openai_half":
             own = float(d[d["scenario"] == sc]["debt_of_failed_labs_mid"].iloc[0])
-            s.text(40, y + 34, t["own"].format(x=_n(own, lang)), size=12.5, fill=NEUTRAL)
+            s.text(40, y + 34, t("own", x=_n(own, lang)), size=12.5, fill=NEUTRAL)
         for j, r in enumerate(REFI):
             row = d[(d["scenario"] == sc) & (d["refi"] == r)].iloc[0]
             cy = y + 60 + j * 26
-            s.text(left - 12, cy + 5, t["refi"][r], size=13, anchor="end")
+            s.text(left - 12, cy + 5, t(f"refi.{REFI_KEY[r]}"), size=13, anchor="end")
             # mid debt in default: median bar, 5 to 95 % whisker across the draws
             p5, p50, p95 = row["debt_in_default_mid_p5"], row["debt_in_default_mid_p50"], row["debt_in_default_mid_p95"]
             s.rect(left, cy - 7, X(p50) - left, 14, fill=LIGHT[RED], stroke=RED, sw=0.8)
@@ -263,7 +216,7 @@ def debt(lang: str) -> None:
                 s.line(X(p5), cy - 5, X(p5), cy + 5, stroke=INK, sw=1.2)
                 s.line(X(p95), cy - 5, X(p95), cy + 5, stroke=INK, sw=1.2)
             s.text(max(X(p95), X(p50)) + 8, cy + 5, _n(p50, lang), size=13, role="mono")
-    s.lines(40, y1 + 44, wrap(t["b_note"], W - 80, 13), size=13, role="serif", fill=NEUTRAL)
+    s.lines(40, y1 + 44, wrap(t("b_note"), W - 80, 13), size=13, role="serif", fill=NEUTRAL)
     save(s, OUT / f"debt-{lang}")
 
 

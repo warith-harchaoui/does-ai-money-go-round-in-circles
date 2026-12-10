@@ -11,6 +11,8 @@ networkx==3.6.1
 # the figures (make figures): logos measured on their ink, text measured and drawn in the fonts of fonts/
 pillow==11.3.0
 fonttools==4.62.1
+# the texts of the figures, French and English, read from src/csai/i18n.yaml
+pyyaml==6.0.2
 
 # installed with pandas, pinned for exact reproducibility
 python-dateutil==2.9.0.post0

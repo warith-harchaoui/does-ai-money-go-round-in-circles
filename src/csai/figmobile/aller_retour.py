@@ -20,8 +20,9 @@ __license__ = "BSD-3-Clause"
 import pandas as pd
 
 from .. import svg as S
-from ..figures import (BLUE, BN, LABEL, LIGHT, M, NEUTRAL, ORANGE, SMALL, TAB, col_size, fmt, logo_or_name, money,
+from ..figures import (BLUE, LABEL, LIGHT, M, NEUTRAL, ORANGE, SMALL, TAB, col_size, fmt, logo_or_name, money,
                        name, nodes, pct)
+from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
 # built to fit this width.
@@ -52,37 +53,32 @@ def figure(lang: str) -> S.Svg:
     nd = nodes()
     # Network-wide totals for the closing sentence: the H1_mid reading of the deterministic measures.
     m = M()["deterministic"]["H1_mid"]
-    # Title and subtitle, in both languages.
-    t = {"fr": ("Ce que chaque aller-retour rend au vendeur",
-                "Pour chaque paire où un vendeur détient une participation chez son client : l'achat du client au vendeur, et la part que la participation couvre."),
-         "en": ("What each round trip hands back to the seller",
-                "For each pair where a seller holds a stake in its customer: the customer's purchases from the seller, and the share the stake covers.")}[lang]
     # Content band: 18-unit margins on each side of the 360-unit canvas.
     x0, x1 = 18, 342
     # Each pair takes 62 units (its logo line, then its bar); the first pair starts at y = 92, under the legend
     # and the column heads.
     row_h, top = 62, 92
     # Closing sentence: the share of all current purchases that the sellers' stakes cover. It is wrapped
-    # now, because its number of lines enters the canvas height.
-    tot = {"fr": f"Sur tout le réseau, les participations des vendeurs couvrent {money(m['roundtrip_dollars'], lang)} "
-                 f"des {money(m['total_purchases'], lang)} d'achats en cours : {pct(m['roundtrip_share_of_purchases'], lang, 1)}.",
-           "en": f"Across the whole network, sellers' stakes cover {money(m['roundtrip_dollars'], lang)} "
-                 f"of the {money(m['total_purchases'], lang)} of current purchases: {pct(m['roundtrip_share_of_purchases'], lang, 1)}."}[lang]
+    # now, because its number of lines enters the canvas height. The desktop figure's two lines, joined by a space.
+    tot = " ".join(tr("aller_retour.total", lang, covered=money(m["roundtrip_dollars"], lang),
+                      purchases=money(m["total_purchases"], lang),
+                      share=pct(m["roundtrip_share_of_purchases"], lang, 1)))
     tot_rows = S.wrap(tot, x1 - x0, LABEL, "serif")
     # yb is the axis line, just under the last bar. The canvas then adds room for the tick labels, the unit and
     # the wrapped sentence (line spacing 1.25).
     yb = top + row_h * len(rt) - 6
     H = yb + 58 + len(tot_rows) * LABEL * 1.25
-    s = S.Svg(W, H, *t, lang)
+    # Title and subtitle, the same as the desktop figure's.
+    s = S.Svg(W, H, tr("aller_retour.title", lang), tr("aller_retour.desc", lang), lang)
 
     # legend, one entry per line
     s.rect(x0, 12, 22, 12, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
-    s.text(x0 + 30, 23, {"fr": "achats du client à l'investisseur", "en": "the investee's purchases from its investor"}[lang], size=SMALL)
+    s.text(x0 + 30, 23, tr("aller_retour.legend_purchases", lang), size=SMALL)
     s.rect(x0, 32, 22, 12, fill=ORANGE)
-    s.text(x0 + 30, 43, {"fr": "dont couverts par la participation reçue", "en": "of which covered by the stake received"}[lang], size=SMALL)
+    s.text(x0 + 30, 43, tr("aller_retour.legend_covered", lang), size=SMALL)
     # Column heads: the pair on the left, covered amount over purchases on the right, then a thin rule.
-    s.text(x0, 68, {"fr": "investisseur → client", "en": "investor → investee"}[lang], size=SMALL)
-    s.text(x1, 68, {"fr": "couvert / achats", "en": "covered / purchases"}[lang], size=SMALL, anchor="end")
+    s.text(x0, 68, tr("aller_retour.pair_head", lang), size=SMALL)
+    s.text(x1, 68, tr("aller_retour.covered_head", lang), size=SMALL, anchor="end")
     s.line(x0, 76, x1, 76, stroke=S.RULE_SOFT, sw=0.8)
 
     # Horizontal scale: the largest purchase spans the whole content band. Gridlines every 50 bn up to that
@@ -117,6 +113,6 @@ def figure(lang: str) -> S.Svg:
     for gx in ticks:
         anchor = "start" if gx == 0 else "middle"
         s.text(x0 + gx * sc, yb + 16, fmt(gx, lang), size=SMALL, role="mono", anchor=anchor)
-    s.text(x1, yb + 34, BN[lang], size=SMALL, anchor="end")
+    s.text(x1, yb + 34, tr("common.bn", lang), size=SMALL, anchor="end")
     s.lines(x0, yb + 62, tot_rows, size=LABEL, role="serif")
     return s
