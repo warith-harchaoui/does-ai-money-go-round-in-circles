@@ -1,0 +1,83 @@
+{
+  "relations": 356,
+  "rows_both_directions": 712,
+  "exposed_buyers_on_sellers": 356,
+  "exposed_sellers_on_clients": 23,
+  "orders_of_magnitude": {
+    "buyer_on_seller": {
+      "-1": 0,
+      "0": 151,
+      "1": 197,
+      "2": 8
+    },
+    "seller_on_client": {
+      "-1": 333,
+      "0": 23,
+      "1": 0,
+      "2": 0
+    }
+  },
+  "stress_test": [
+    {
+      "scenario": "openai_default",
+      "description": "OpenAI stops paying: every seller of OpenAI loses it",
+      "relations_cut": 18,
+      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, coreweave, g42, google, meta, microsoft, nvidia, oracle, samsung, skhynix, softbank, tata, tensorwave",
+      "exposed_p50": 3,
+      "exposed_in_90pct_draws": 2,
+      "ratio_p50_median": 0.3717042317,
+      "ratio_p50_min": 0.2397451051,
+      "ratio_p50_max": 2.2898427167,
+      "deprivation_p50_median_days": 0.0
+    },
+    {
+      "scenario": "tsmc_halt",
+      "description": "TSMC stops: every buyer of TSMC loses it",
+      "relations_cut": 12,
+      "dependants": "amd, apple, arm, broadcom, cerebras, cisco, intel, micron, musk, nvidia, skhynix, xiaomi",
+      "exposed_p50": 12,
+      "exposed_in_90pct_draws": 12,
+      "ratio_p50_median": 15.6875546828,
+      "ratio_p50_min": 15.2964836313,
+      "ratio_p50_max": 16.1086278805,
+      "deprivation_p50_median_days": 1539.3293339377
+    },
+    {
+      "scenario": "asml_refused",
+      "description": "ASML license refused: every buyer of ASML loses it",
+      "relations_cut": 7,
+      "dependants": "intel, micron, samsung, skhynix, smic, tata, tsmc",
+      "exposed_p50": 7,
+      "exposed_in_90pct_draws": 7,
+      "ratio_p50_median": 8.0446439729,
+      "ratio_p50_min": 7.979546236,
+      "ratio_p50_max": 8.2903843752,
+      "deprivation_p50_median_days": 2614.6173201456
+    },
+    {
+      "scenario": "us_cloud_cut_eu",
+      "description": "US cloud cut for European clients",
+      "relations_cut": 14,
+      "dependants": "arm, asml, bfl, bosch, mistral, poolside, sap, synthesia",
+      "exposed_p50": 14,
+      "exposed_in_90pct_draws": 14,
+      "ratio_p50_median": 296.9190296252,
+      "ratio_p50_min": 82.435026444,
+      "ratio_p50_max": 305.0473278345,
+      "deprivation_p50_median_days": 295.9190296252
+    }
+  ],
+  "backlog_allocation": {
+    "contract": 21,
+    "equal": 9,
+    "revenue_share": 1
+  },
+  "allocation_sensitivity": {
+    "seller_relations": 31,
+    "above_1_hierarchy": 2,
+    "above_1_equal": 0
+  },
+  "seed": 20261209,
+  "draws": 2000,
+  "unit_note": "durations in days; no aggregate in dollars"
+}

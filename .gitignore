@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Retiré le 10 décembre 2026 : le rapport technique (sources, PDF, notes de méthode, nombres générés)
+# reste sur le Mac de l'auteur et ne se publie plus.
+report/

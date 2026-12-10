@@ -1,0 +1,178 @@
+# Does AI money go round in circles?
+
+[🇫🇷](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/LISEZMOI.md) · [🇬🇧](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/README.md)
+
+[![check](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml)
+
+<p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
+
+<p align="center"><em>The AI money loop is open: purchases (blue, $3,136 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
+
+Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
+data, the code and the figures behind the study that measures it, flow by flow, among 80 companies that make or buy
+AI and the governments that fund them.
+
+## Why this repository exists
+
+Every number of the study comes with its source, its proof status and its method. This repository is what it
+stands on:
+
+- **to check**: every number can be traced back to a row of a table, its source and its
+  calculation, without taking anyone's word for it;
+- **to recompute**: `make all` rebuilds every result from the tables, and changing an assumption shows at once what
+  moves and what does not;
+- **to reuse**: the tables are free to use under CC BY 4.0, for a thesis, an article, a newsroom or a regulator;
+- **to complete**: a flow that is missing, or an amount that has since been published, can be added and the whole
+  study recomputed.
+
+## What the data says, in one paragraph
+
+The dataset holds 552 money flows between companies, 471 of them current on 1 December 2026, and 142 flows between
+governments and these companies. Each flow has its source, its date (to the day when a source gives it), its status and its amount, or the mention "not
+disclosed". The sellers' stakes in their customers cover 6.4% of the $3,136 billion of current purchases: the loop
+exists, but it is small. Most of the money rests on promises made by two AI labs, OpenAI and Anthropic, and the
+compute renters in the middle borrow to build. Every number carries its proof status: reported, estimated or
+measured.
+
+## The tables
+
+GitHub shows every CSV file below as a searchable table: click one to browse it.
+
+| table | rows | what it holds |
+|---|---|---|
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 552 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_states.csv`](data/flows_states.csv) | 142 | every flow between a government (or a public fund) and a company |
+| [`data/nodes.csv`](data/nodes.csv) | 80 | the companies: region, layer (hardware, compute, models, uses), market value with its source |
+| [`data/external_anchors.csv`](data/external_anchors.csv) | 159 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 206 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
+| [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | bond tranches copied from the pricing term sheets and issue notices |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 38 | the lenders and their type |
+| [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | maturity schedules from the filings |
+| [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | equity raised on public markets |
+| [`data/hyperscaler_cash.csv`](data/hyperscaler_cash.csv) | 55 | operating cash flow and capital spending of Amazon, Alphabet, Microsoft, Meta and Oracle, quarter by quarter since 2024, from their SEC filings (rebuilt by `tools/sec_cash.py` from the XBRL facts saved in `data/sec/`) |
+
+The column-by-column description is in [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
+
+The results computed from these tables are in [`results/`](results/): `measures.json` and `debt.json` hold every
+headline number, `results/tables/` holds the tables the figures read (round-trip pairs, exposure of
+each seller, flows between layers and regions, debt by borrower and by lender, the 2,000 draws of each Monte Carlo
+scenario).
+
+## The figures
+
+[`figures/`](figures/) holds the eleven figures of the study in French and in English, each as SVG, PDF and PNG, and a
+phone version (360 wide, `-mobile`) of the nine figures of the blog post. `make figures` redraws all of them from
+the tables, with the code of this repository and no outside figure library: the SVG is written by hand
+(`src/csai/svg.py`, `src/csai/figures.py`, `src/csai/figmobile/`), the logos are placed at equal visual weight,
+measured on their ink (`src/csai/marks.py`), and rsvg-convert turns each SVG into PDF and PNG. The logos name the
+companies, as a newspaper does.
+
+| figure | file (English) |
+|---|---|
+| The AI money loop is open | [`figures/boucle-en.svg`](figures/boucle-en.svg) |
+| What each round trip hands back to the seller | [`figures/aller-retour-en.svg`](figures/aller-retour-en.svg) |
+| The loop measures barely move across the four assumptions, concentration swings widely | [`figures/robustesse-en.svg`](figures/robustesse-en.svg) |
+| What the two labs promise to pay each year, against what they take in | [`figures/promesses-en.svg`](figures/promesses-en.svg) |
+| Who carries the two labs' promises, relative to its own value | [`figures/exposition-en.svg`](figures/exposition-en.svg) |
+| Public AI money enters at both ends of the chain | [`figures/etats-en.svg`](figures/etats-en.svg) |
+| Two bubbles, two paths of the loss: where AI stands | [`figures/bulles-en.svg`](figures/bulles-en.svg) |
+| Who borrows for AI, how much, and from whom | [`figures/dette-en.svg`](figures/dette-en.svg) |
+| If OpenAI stopped paying: who is waiting for its money and what each one already owes | [`figures/chaine-en.svg`](figures/chaine-en.svg) |
+| What the cloud giants take in and what they spend to build | [`figures/tresorerie-en.svg`](figures/tresorerie-en.svg) |
+| Every advanced chip goes through ASML, little of its money does | [`figures/asml-en.svg`](figures/asml-en.svg) |
+
+## The dependence ratio, in time
+
+For each current purchase relation, in both directions, [`src/csai/dependence.py`](src/csai/dependence.py) computes
+the dependence ratio T_recovery / T_survival: the time the dependant needs to get the service back without the holder's help,
+over the time it keeps operating once the cut is decided. Both durations are in days and come from the supply-chain
+literature (Simchi-Levi, 2014 and 2020; ISO 22301). No aggregate is expressed or weighted in dollars. The sourced
+durations are in [`data/dependence/`](data/dependence/), the results in `results/dependence/`, the two figures in
+and `figures/dependence/`.
+Run `make dependence`.
+
+## The default cascade, in money
+
+[`src/csai/cascade.py`](src/csai/cascade.py) writes Steve Eisman's scenario as a simulation in dollars: a lab stops
+paying its purchase promises (OpenAI, Anthropic, both, or OpenAI paying half); each seller loses the yearly part of
+those promises; a seller whose cash, liquid securities and operating cash flow no longer cover, over one or two years,
+the margin it loses, the purchases promised to serve the failed client, the debt falling due that the market does not
+roll over and the guarantees called, defaults and stops paying its own suppliers, until no new default appears. The
+market's roll-over (100 %, 50 %, 0 %) is the lever of the scenarios. This is a measure of concentration and debt,
+distinct from the dependence ratio above. The sellers' accounts are in [`data/cascade/finances.csv`](data/cascade/finances.csv),
+the results in `results/cascade/` with the two figures in `figures/cascade/`.
+Run `make cascade`.
+
+## Recompute everything
+
+The measures and the debt layer are recomputed from `data/` by the code in
+`src/csai/`.
+
+```bash
+conda env create -f environment.yaml      # or: pip install -r requirements.txt
+conda activate does-ai-money-go-round-in-circles
+make all                                  # results/ and results/debt/
+make figures                              # every figure, SVG, PDF and PNG (needs rsvg-convert and the fonts of fonts/)
+make check                                # consistency checks on every table of data/
+make dependence                           # the dependence ratio in time: results/dependence/ and its figures
+make cascade                              # the default cascade in money: results/cascade/ and its figures
+```
+
+- `src/csai/amounts.py` reads the amounts as written in the tables (`13`, `≈ 41/yr`, `up to 40`, `at least 110`,
+  `≈ 5–10`, `n.d.`) into low, mid and high values with a proof status.
+- `src/csai/measures.py` computes the round-trip share, the Finn cycling index, the exposure of each seller, the
+  concentration of buyers and the Monte Carlo ranges.
+- `src/csai/debt.py` computes the debt layer: totals, borrowers, lenders, collateral, maturities.
+- `src/csai/figures.py` and `src/csai/figmobile/` draw the figures from `results/` and `data/`; no number is typed
+  in them.
+- `tools/sec_cash.py` rebuilds `data/hyperscaler_cash.csv` from the SEC's XBRL facts kept in `data/sec/`.
+- `tools/vendor_survival.py` rebuilds `data/dependence/vendor_survival.csv`, eight sellers' cash and backlog in months, from the same `data/sec/`, and `data/dependence/backlog_allocation.csv`, the share of each seller's backlog held by each client.
+- `src/csai/dependence.py` and `src/csai/cascade.py` compute the dependence ratio in time and the default cascade
+  in money; `src/csai/figdependence.py` and `src/csai/figcascade.py` draw their figures.
+- `tools/cascade_finances.py` rebuilds `data/cascade/finances.csv`, fifteen sellers' revenue, operating cash flow
+  and liquidity, from the same `data/sec/`.
+
+## How to read an amount
+
+Amounts are in billions of US dollars. A yearly amount (`/yr`) counts for one year in the headline results and for
+five years in the robustness checks. "Low" keeps firm money only (a ceiling counts zero), "mid" is the headline the
+source prints, "high" takes every ceiling at face value. An amount marked `≈` is an estimate: the `calculation_en`
+column says how it was obtained and which assumptions it rests on.
+
+## Licenses
+
+- Code (`src/`, `tools/`, `Makefile`): [BSD 3-Clause](LICENSE).
+- Data, results and figures: [CC BY 4.0](LICENSE-DATA.md). Credit: Warith Harchaoui, *Does AI money go round in
+  circles?*, 2026.
+- Logos (`data/logos/`) remain the trademarks of their owners; each file's origin and license is in
+  [`data/logos/SOURCES.csv`](data/logos/SOURCES.csv). Flags (`data/flags/`) are in the public domain
+  ([`data/flags/SOURCES.csv`](data/flags/SOURCES.csv)).
+- Fonts (`fonts/`): Latin Modern, by the GUST e-foundry, under the
+  [GUST Font License](fonts/GUST-FONT-LICENSE.TXT).
+
+## Cite
+
+See [CITATION.cff](CITATION.cff), or:
+
+> Warith Harchaoui (2026). *Does AI money go round in circles?* Data and code.
+> https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles
+
+In BibTeX:
+
+```bibtex
+@misc{harchaoui2026aimoney,
+  author       = {Harchaoui, Warith},
+  title        = {Does {AI} Money Go Round in Circles?},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles}},
+  note         = {Data and code. Data CC BY 4.0, code BSD 3-Clause}
+}
+```
+
+## A missing flow?
+
+This study is only too glad to grow. Open an issue for a [missing flow](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml) or
+a [correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml), with its source, or write to Warith Harchaoui at
+[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai). What makes a flow usable, and what happens next, is in
+[CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,0 +1,74 @@
+name: Missing flow / Flux manquant
+description: A sourced money flow between two companies, or between a government and a company, that the dataset lacks. / Un flux d'argent sourcé que les données n'ont pas.
+title: "Missing flow: <payer> → <paid>"
+labels: ["missing flow"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. One flow per issue, please. A flow without a public source cannot enter the dataset.
+        Merci. Un flux par ticket, s'il vous plaît. Un flux sans source publique ne peut pas entrer dans les données.
+  - type: input
+    id: payer
+    attributes:
+      label: Who pays / Qui paie
+      description: The buyer, the investor, the guarantor, or the government. / L'acheteur, l'investisseur, le garant ou l'État.
+      placeholder: Nvidia
+    validations:
+      required: true
+  - type: input
+    id: paid
+    attributes:
+      label: Who is paid / Qui est payé
+      placeholder: OpenAI
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind / Nature
+      options:
+        - Purchase (goods, services, compute, licenses) / Achat
+        - Investment (equity, convertible, committed stake) / Investissement
+        - Guarantee or backstop (rent, unused capacity, residual value) / Garantie ou rachat de capacité
+        - Loan or vendor credit / Prêt ou crédit fournisseur
+        - Public money (grant, contract, public fund) / Argent public
+        - Other / Autre
+    validations:
+      required: true
+  - type: input
+    id: amount
+    attributes:
+      label: Amount, as the source writes it / Montant, tel que la source l'écrit
+      description: Currency included. "Up to", "at least", "per year" matter. Leave "not disclosed" if the source gives none. / Devise comprise. « Jusqu'à », « au moins », « par an » comptent.
+      placeholder: up to $100 billion over 10 years
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date / Date
+      description: As precise as the source allows, and what it marks (announced, signed, closed, filed). / Aussi précise que la source le permet, et ce qu'elle marque.
+      placeholder: 2025-09-22, announced
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status / Statut
+      options:
+        - Active / En cours
+        - Announced, not yet closed / Annoncé, pas encore conclu
+        - In talks / En discussion
+        - Reduced / Réduit
+        - Ended / Terminé
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: A filing or the company's own release first, else reputable press. One URL per line, with the sentence that carries the amount. / Un document officiel ou le communiqué de l'entreprise d'abord, sinon la presse reconnue. Une URL par ligne, avec la phrase qui porte le montant.
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything else / Autre chose
+      description: How you read the amount, a doubt, a related flow. / Comment vous lisez le montant, un doute, un flux lié.

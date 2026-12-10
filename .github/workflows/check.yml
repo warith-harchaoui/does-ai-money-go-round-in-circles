@@ -1,0 +1,23 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: make check
+      - run: make all
+      - name: the dependence ratio and the default cascade are reproduced exactly
+        run: |
+          PYTHONPATH=src python -m csai.dependence > /dev/null
+          PYTHONPATH=src python -m csai.cascade > /dev/null
+          git diff --exit-code results/dependence results/dependence.json results/cascade results/cascade.json
+      - name: the figures are redrawn from the tables, with the fonts of fonts/
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
+          make figures

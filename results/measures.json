@@ -1,0 +1,1028 @@
+{
+ "conventions": {
+  "labs": [
+   "openai",
+   "anthropic"
+  ],
+  "current_status": [
+   "active",
+   "reduced",
+   "announced"
+  ],
+  "n_draws": 2000,
+  "seed": 20261122
+ },
+ "inventory": {
+  "flows": 552,
+  "current": 471,
+  "companies": 80,
+  "current_disclosed": 341,
+  "proof_counts_current": {
+   "estimated": 267,
+   "undisclosed": 130,
+   "reported": 74
+  },
+  "cross_border_current": 204
+ },
+ "deterministic": {
+  "H1_low": {
+   "total_purchases": 2575.101,
+   "total_investments": 240.578,
+   "seller_effective_buyers": {
+    "nvidia": 4.782,
+    "amd": 1.756,
+    "broadcom": 1.493,
+    "cerebras": 1.0,
+    "oracle": 1.062,
+    "coreweave": 2.672,
+    "nscale": 1.059,
+    "nebius": 1.115
+   },
+   "labs_share_of_purchases": 0.618,
+   "hhi_buyers": 0.261,
+   "effective_buyers": 3.837,
+   "hhi_sellers": 0.113,
+   "effective_sellers": 8.85,
+   "roundtrip_dollars": 132.55,
+   "roundtrip_share_of_purchases": 0.051,
+   "roundtrip_share_of_investments": 0.551,
+   "fci_all_money": 0.027,
+   "fci_purchases_only": 0.004,
+   "leontief_multiplier": 1.394,
+   "leontief_roundtrip_dollars": 26.004,
+   "leontief_roundtrip_share": 0.01,
+   "lab_coverage": {
+    "openai": {
+     "equity_from_suppliers": 157.6,
+     "purchases_from_investors": 602.0,
+     "purchases_all": 1227.9,
+     "equity_all": 157.6,
+     "coverage_same_firms": 0.262,
+     "coverage_all": 0.128
+    },
+    "anthropic": {
+     "equity_from_suppliers": 20.0,
+     "purchases_from_investors": 178.2,
+     "purchases_all": 364.1,
+     "equity_all": 23.75,
+     "coverage_same_firms": 0.112,
+     "coverage_all": 0.065
+    }
+   }
+  },
+  "H1_mid": {
+   "total_purchases": 3136.346,
+   "total_investments": 322.608,
+   "seller_effective_buyers": {
+    "nvidia": 5.579,
+    "amd": 3.101,
+    "broadcom": 1.278,
+    "cerebras": 1.046,
+    "oracle": 1.062,
+    "coreweave": 2.883,
+    "nscale": 2.051,
+    "nebius": 1.946
+   },
+   "labs_share_of_purchases": 0.626,
+   "hhi_buyers": 0.241,
+   "effective_buyers": 4.156,
+   "hhi_sellers": 0.1,
+   "effective_sellers": 10.012,
+   "roundtrip_dollars": 200.925,
+   "roundtrip_share_of_purchases": 0.064,
+   "roundtrip_share_of_investments": 0.623,
+   "fci_all_money": 0.032,
+   "fci_purchases_only": 0.003,
+   "leontief_multiplier": 1.379,
+   "leontief_roundtrip_dollars": 36.743,
+   "leontief_roundtrip_share": 0.012,
+   "lab_coverage": {
+    "openai": {
+     "equity_from_suppliers": 157.6,
+     "purchases_from_investors": 602.0,
+     "purchases_all": 1380.45,
+     "equity_all": 158.1,
+     "coverage_same_firms": 0.262,
+     "coverage_all": 0.115
+    },
+    "anthropic": {
+     "equity_from_suppliers": 85.0,
+     "purchases_from_investors": 319.5,
+     "purchases_all": 581.7,
+     "equity_all": 99.2,
+     "coverage_same_firms": 0.266,
+     "coverage_all": 0.171
+    }
+   }
+  },
+  "H1_high": {
+   "total_purchases": 3344.031,
+   "total_investments": 323.288,
+   "seller_effective_buyers": {
+    "nvidia": 5.735,
+    "amd": 3.174,
+    "broadcom": 1.193,
+    "cerebras": 1.023,
+    "oracle": 1.062,
+    "coreweave": 3.06,
+    "nscale": 2.051,
+    "nebius": 1.946
+   },
+   "labs_share_of_purchases": 0.636,
+   "hhi_buyers": 0.255,
+   "effective_buyers": 3.919,
+   "hhi_sellers": 0.104,
+   "effective_sellers": 9.639,
+   "roundtrip_dollars": 200.95,
+   "roundtrip_share_of_purchases": 0.06,
+   "roundtrip_share_of_investments": 0.622,
+   "fci_all_money": 0.029,
+   "fci_purchases_only": 0.003,
+   "leontief_multiplier": 1.364,
+   "leontief_roundtrip_dollars": 35.243,
+   "leontief_roundtrip_share": 0.011,
+   "lab_coverage": {
+    "openai": {
+     "equity_from_suppliers": 157.6,
+     "purchases_from_investors": 602.0,
+     "purchases_all": 1543.0,
+     "equity_all": 158.1,
+     "coverage_same_firms": 0.262,
+     "coverage_all": 0.102
+    },
+    "anthropic": {
+     "equity_from_suppliers": 85.0,
+     "purchases_from_investors": 319.5,
+     "purchases_all": 584.2,
+     "equity_all": 99.65,
+     "coverage_same_firms": 0.266,
+     "coverage_all": 0.171
+    }
+   }
+  },
+  "H5_low": {
+   "total_purchases": 3841.493,
+   "total_investments": 240.578,
+   "seller_effective_buyers": {
+    "nvidia": 5.824,
+    "amd": 2.06,
+    "broadcom": 1.783,
+    "cerebras": 1.0,
+    "oracle": 1.124,
+    "coreweave": 3.333,
+    "nscale": 1.059,
+    "nebius": 1.115
+   },
+   "labs_share_of_purchases": 0.438,
+   "hhi_buyers": 0.157,
+   "effective_buyers": 6.359,
+   "hhi_sellers": 0.093,
+   "effective_sellers": 10.701,
+   "roundtrip_dollars": 162.02,
+   "roundtrip_share_of_purchases": 0.042,
+   "roundtrip_share_of_investments": 0.673,
+   "fci_all_money": 0.028,
+   "fci_purchases_only": 0.008,
+   "leontief_multiplier": 1.748,
+   "leontief_roundtrip_dollars": 31.657,
+   "leontief_roundtrip_share": 0.008,
+   "lab_coverage": {
+    "openai": {
+     "equity_from_suppliers": 157.6,
+     "purchases_from_investors": 658.0,
+     "purchases_all": 1313.9,
+     "equity_all": 157.6,
+     "coverage_same_firms": 0.24,
+     "coverage_all": 0.12
+    },
+    "anthropic": {
+     "equity_from_suppliers": 20.0,
+     "purchases_from_investors": 178.2,
+     "purchases_all": 369.3,
+     "equity_all": 23.75,
+     "coverage_same_firms": 0.112,
+     "coverage_all": 0.064
+    }
+   }
+  },
+  "H5_mid": {
+   "total_purchases": 4486.438,
+   "total_investments": 322.608,
+   "seller_effective_buyers": {
+    "nvidia": 6.529,
+    "amd": 3.432,
+    "broadcom": 1.433,
+    "cerebras": 1.238,
+    "oracle": 1.124,
+    "coreweave": 3.544,
+    "nscale": 2.051,
+    "nebius": 1.946
+   },
+   "labs_share_of_purchases": 0.458,
+   "hhi_buyers": 0.151,
+   "effective_buyers": 6.601,
+   "hhi_sellers": 0.083,
+   "effective_sellers": 12.024,
+   "roundtrip_dollars": 230.395,
+   "roundtrip_share_of_purchases": 0.051,
+   "roundtrip_share_of_investments": 0.714,
+   "fci_all_money": 0.032,
+   "fci_purchases_only": 0.009,
+   "leontief_multiplier": 1.716,
+   "leontief_roundtrip_dollars": 42.798,
+   "leontief_roundtrip_share": 0.01,
+   "lab_coverage": {
+    "openai": {
+     "equity_from_suppliers": 157.6,
+     "purchases_from_investors": 658.0,
+     "purchases_all": 1468.65,
+     "equity_all": 158.1,
+     "coverage_same_firms": 0.24,
+     "coverage_all": 0.108
+    },
+    "anthropic": {
+     "equity_from_suppliers": 85.0,
+     "purchases_from_investors": 319.5,
+     "purchases_all": 586.9,
+     "equity_all": 99.2,
+     "coverage_same_firms": 0.266,
+     "coverage_all": 0.169
+    }
+   }
+  },
+  "H5_high": {
+   "total_purchases": 4721.183,
+   "total_investments": 323.288,
+   "seller_effective_buyers": {
+    "nvidia": 6.688,
+    "amd": 3.507,
+    "broadcom": 1.298,
+    "cerebras": 1.117,
+    "oracle": 1.124,
+    "coreweave": 3.721,
+    "nscale": 2.051,
+    "nebius": 1.946
+   },
+   "labs_share_of_purchases": 0.471,
+   "hhi_buyers": 0.161,
+   "effective_buyers": 6.214,
+   "hhi_sellers": 0.084,
+   "effective_sellers": 11.858,
+   "roundtrip_dollars": 230.42,
+   "roundtrip_share_of_purchases": 0.049,
+   "roundtrip_share_of_investments": 0.713,
+   "fci_all_money": 0.029,
+   "fci_purchases_only": 0.008,
+   "leontief_multiplier": 1.687,
+   "leontief_roundtrip_dollars": 40.96,
+   "leontief_roundtrip_share": 0.009,
+   "lab_coverage": {
+    "openai": {
+     "equity_from_suppliers": 157.6,
+     "purchases_from_investors": 658.0,
+     "purchases_all": 1633.4,
+     "equity_all": 158.1,
+     "coverage_same_firms": 0.24,
+     "coverage_all": 0.097
+    },
+    "anthropic": {
+     "equity_from_suppliers": 85.0,
+     "purchases_from_investors": 319.5,
+     "purchases_all": 589.4,
+     "equity_all": 99.65,
+     "coverage_same_firms": 0.266,
+     "coverage_all": 0.169
+    }
+   }
+  }
+ },
+ "proof_mix_current_purchases_H1": {
+  "reported_share": 0.367,
+  "estimated_share": 0.633
+ },
+ "proof_mix_current_investments": {
+  "reported_share": 0.889,
+  "estimated_share": 0.111
+ },
+ "proof_mix_lab_purchases": {
+  "reported_share": 0.488,
+  "estimated_share": 0.512
+ },
+ "investment_links": {
+  "investments_current": 107,
+  "linked_by_trade": 60,
+  "linked_share_count": 0.561,
+  "linked_share_dollars": 0.938
+ },
+ "montecarlo": {
+  "H1_zero": {
+   "labs_share_of_purchases": {
+    "p05": 0.562,
+    "median": 0.623,
+    "p95": 0.685
+   },
+   "roundtrip_share_of_purchases": {
+    "p05": 0.044,
+    "median": 0.054,
+    "p95": 0.064
+   },
+   "roundtrip_share_of_investments": {
+    "p05": 0.546,
+    "median": 0.591,
+    "p95": 0.63
+   },
+   "fci_all_money": {
+    "p05": 0.02,
+    "median": 0.026,
+    "p95": 0.033
+   },
+   "leontief_roundtrip_share": {
+    "p05": 0.007,
+    "median": 0.01,
+    "p95": 0.014
+   },
+   "leontief_multiplier": {
+    "p05": 1.302,
+    "median": 1.388,
+    "p95": 1.487
+   },
+   "effective_buyers": {
+    "p05": 3.062,
+    "median": 3.908,
+    "p95": 4.849
+   },
+   "openai_coverage_all": {
+    "p05": 0.08,
+    "median": 0.109,
+    "p95": 0.141
+   },
+   "anthropic_coverage_all": {
+    "p05": 0.083,
+    "median": 0.129,
+    "p95": 0.183
+   },
+   "openai_coverage_same_firms": {
+    "p05": 0.164,
+    "median": 0.249,
+    "p95": 0.362
+   },
+   "anthropic_coverage_same_firms": {
+    "p05": 0.1,
+    "median": 0.165,
+    "p95": 0.229
+   },
+   "effective_buyers_nvidia": {
+    "p05": 3.344,
+    "median": 4.93,
+    "p95": 6.885
+   },
+   "effective_buyers_amd": {
+    "p05": 1.71,
+    "median": 2.656,
+    "p95": 3.778
+   },
+   "effective_buyers_broadcom": {
+    "p05": 1.121,
+    "median": 1.294,
+    "p95": 1.717
+   },
+   "effective_buyers_cerebras": {
+    "p05": 1.011,
+    "median": 1.023,
+    "p95": 1.036
+   },
+   "effective_buyers_oracle": {
+    "p05": 1.039,
+    "median": 1.063,
+    "p95": 1.114
+   },
+   "effective_buyers_coreweave": {
+    "p05": 2.046,
+    "median": 2.89,
+    "p95": 3.66
+   },
+   "effective_buyers_nscale": {
+    "p05": 1.138,
+    "median": 1.832,
+    "p95": 2.072
+   },
+   "effective_buyers_nebius": {
+    "p05": 1.296,
+    "median": 2.022,
+    "p95": 2.171
+   }
+  },
+  "H1_impute": {
+   "labs_share_of_purchases": {
+    "p05": 0.376,
+    "median": 0.456,
+    "p95": 0.554
+   },
+   "roundtrip_share_of_purchases": {
+    "p05": 0.03,
+    "median": 0.04,
+    "p95": 0.05
+   },
+   "roundtrip_share_of_investments": {
+    "p05": 0.508,
+    "median": 0.581,
+    "p95": 0.63
+   },
+   "fci_all_money": {
+    "p05": 0.012,
+    "median": 0.018,
+    "p95": 0.026
+   },
+   "leontief_roundtrip_share": {
+    "p05": 0.005,
+    "median": 0.007,
+    "p95": 0.011
+   },
+   "leontief_multiplier": {
+    "p05": 1.266,
+    "median": 1.373,
+    "p95": 1.502
+   },
+   "effective_buyers": {
+    "p05": 4.521,
+    "median": 6.494,
+    "p95": 8.692
+   },
+   "openai_coverage_all": {
+    "p05": 0.074,
+    "median": 0.105,
+    "p95": 0.137
+   },
+   "anthropic_coverage_all": {
+    "p05": 0.083,
+    "median": 0.131,
+    "p95": 0.181
+   },
+   "openai_coverage_same_firms": {
+    "p05": 0.165,
+    "median": 0.255,
+    "p95": 0.36
+   },
+   "anthropic_coverage_same_firms": {
+    "p05": 0.102,
+    "median": 0.166,
+    "p95": 0.227
+   },
+   "effective_buyers_nvidia": {
+    "p05": 3.718,
+    "median": 5.692,
+    "p95": 7.981
+   },
+   "effective_buyers_amd": {
+    "p05": 1.836,
+    "median": 3.067,
+    "p95": 4.759
+   },
+   "effective_buyers_broadcom": {
+    "p05": 1.158,
+    "median": 1.398,
+    "p95": 2.115
+   },
+   "effective_buyers_cerebras": {
+    "p05": 1.079,
+    "median": 1.749,
+    "p95": 2.767
+   },
+   "effective_buyers_oracle": {
+    "p05": 1.056,
+    "median": 1.125,
+    "p95": 2.056
+   },
+   "effective_buyers_coreweave": {
+    "p05": 1.776,
+    "median": 3.115,
+    "p95": 4.364
+   },
+   "effective_buyers_nscale": {
+    "p05": 1.143,
+    "median": 1.829,
+    "p95": 2.075
+   },
+   "effective_buyers_nebius": {
+    "p05": 1.243,
+    "median": 2.1,
+    "p95": 2.949
+   }
+  },
+  "H5_zero": {
+   "labs_share_of_purchases": {
+    "p05": 0.391,
+    "median": 0.446,
+    "p95": 0.508
+   },
+   "roundtrip_share_of_purchases": {
+    "p05": 0.036,
+    "median": 0.044,
+    "p95": 0.053
+   },
+   "roundtrip_share_of_investments": {
+    "p05": 0.629,
+    "median": 0.696,
+    "p95": 0.787
+   },
+   "fci_all_money": {
+    "p05": 0.021,
+    "median": 0.027,
+    "p95": 0.034
+   },
+   "leontief_roundtrip_share": {
+    "p05": 0.006,
+    "median": 0.008,
+    "p95": 0.01
+   },
+   "leontief_multiplier": {
+    "p05": 1.565,
+    "median": 1.698,
+    "p95": 1.833
+   },
+   "effective_buyers": {
+    "p05": 4.978,
+    "median": 6.391,
+    "p95": 7.687
+   },
+   "openai_coverage_all": {
+    "p05": 0.077,
+    "median": 0.103,
+    "p95": 0.13
+   },
+   "anthropic_coverage_all": {
+    "p05": 0.083,
+    "median": 0.129,
+    "p95": 0.179
+   },
+   "openai_coverage_same_firms": {
+    "p05": 0.154,
+    "median": 0.232,
+    "p95": 0.323
+   },
+   "anthropic_coverage_same_firms": {
+    "p05": 0.101,
+    "median": 0.166,
+    "p95": 0.228
+   },
+   "effective_buyers_nvidia": {
+    "p05": 4.266,
+    "median": 5.68,
+    "p95": 7.131
+   },
+   "effective_buyers_amd": {
+    "p05": 1.918,
+    "median": 3.003,
+    "p95": 4.396
+   },
+   "effective_buyers_broadcom": {
+    "p05": 1.19,
+    "median": 1.479,
+    "p95": 2.142
+   },
+   "effective_buyers_cerebras": {
+    "p05": 1.052,
+    "median": 1.117,
+    "p95": 1.183
+   },
+   "effective_buyers_oracle": {
+    "p05": 1.091,
+    "median": 1.132,
+    "p95": 1.201
+   },
+   "effective_buyers_coreweave": {
+    "p05": 2.514,
+    "median": 3.471,
+    "p95": 4.122
+   },
+   "effective_buyers_nscale": {
+    "p05": 1.14,
+    "median": 1.83,
+    "p95": 2.075
+   },
+   "effective_buyers_nebius": {
+    "p05": 1.315,
+    "median": 2.029,
+    "p95": 2.171
+   }
+  },
+  "H5_impute": {
+   "labs_share_of_purchases": {
+    "p05": 0.266,
+    "median": 0.326,
+    "p95": 0.399
+   },
+   "roundtrip_share_of_purchases": {
+    "p05": 0.025,
+    "median": 0.032,
+    "p95": 0.04
+   },
+   "roundtrip_share_of_investments": {
+    "p05": 0.589,
+    "median": 0.686,
+    "p95": 0.783
+   },
+   "fci_all_money": {
+    "p05": 0.014,
+    "median": 0.02,
+    "p95": 0.027
+   },
+   "leontief_roundtrip_share": {
+    "p05": 0.004,
+    "median": 0.006,
+    "p95": 0.008
+   },
+   "leontief_multiplier": {
+    "p05": 1.483,
+    "median": 1.638,
+    "p95": 1.805
+   },
+   "effective_buyers": {
+    "p05": 7.542,
+    "median": 10.261,
+    "p95": 13.191
+   },
+   "openai_coverage_all": {
+    "p05": 0.072,
+    "median": 0.099,
+    "p95": 0.129
+   },
+   "anthropic_coverage_all": {
+    "p05": 0.083,
+    "median": 0.127,
+    "p95": 0.179
+   },
+   "openai_coverage_same_firms": {
+    "p05": 0.157,
+    "median": 0.23,
+    "p95": 0.328
+   },
+   "anthropic_coverage_same_firms": {
+    "p05": 0.101,
+    "median": 0.164,
+    "p95": 0.225
+   },
+   "effective_buyers_nvidia": {
+    "p05": 4.843,
+    "median": 6.967,
+    "p95": 9.094
+   },
+   "effective_buyers_amd": {
+    "p05": 2.029,
+    "median": 3.492,
+    "p95": 5.438
+   },
+   "effective_buyers_broadcom": {
+    "p05": 1.268,
+    "median": 1.74,
+    "p95": 3.051
+   },
+   "effective_buyers_cerebras": {
+    "p05": 1.093,
+    "median": 1.851,
+    "p95": 2.84
+   },
+   "effective_buyers_oracle": {
+    "p05": 1.135,
+    "median": 1.279,
+    "p95": 2.118
+   },
+   "effective_buyers_coreweave": {
+    "p05": 1.846,
+    "median": 3.913,
+    "p95": 5.189
+   },
+   "effective_buyers_nscale": {
+    "p05": 1.168,
+    "median": 1.827,
+    "p95": 2.074
+   },
+   "effective_buyers_nebius": {
+    "p05": 1.271,
+    "median": 2.2,
+    "p95": 3.04
+   }
+  }
+ },
+ "network": {
+  "nodes": 80,
+  "edges_distinct_pairs": 426,
+  "density": 0.06740506329113924,
+  "reciprocity": 0.29107981220657275,
+  "largest_scc_size": 60,
+  "largest_scc": [
+   "aleph",
+   "alibaba",
+   "amazon",
+   "amd",
+   "anthropic",
+   "apple",
+   "arista",
+   "arm",
+   "asml",
+   "baidu",
+   "bfl",
+   "broadcom",
+   "bytedance",
+   "cambricon",
+   "cerebras",
+   "cisco",
+   "cohere",
+   "coreweave",
+   "crusoe",
+   "databricks",
+   "dell",
+   "fluidstack",
+   "foxconn",
+   "g42",
+   "google",
+   "groq",
+   "hpe",
+   "huawei",
+   "humain",
+   "intel",
+   "iren",
+   "lenovo",
+   "meta",
+   "micron",
+   "microsoft",
+   "minimax",
+   "mistral",
+   "moonshot",
+   "musk",
+   "nebius",
+   "nscale",
+   "nvidia",
+   "openai",
+   "oracle",
+   "palantir",
+   "poolside",
+   "reliance",
+   "samsung",
+   "sap",
+   "schwarz",
+   "skhynix",
+   "smic",
+   "softbank",
+   "synthesia",
+   "tata",
+   "tensorwave",
+   "thinkingmachines",
+   "together",
+   "tsmc",
+   "zhipu"
+  ],
+  "components_undirected": 1,
+  "top_degree": {
+   "nvidia": 66,
+   "microsoft": 41,
+   "google": 36,
+   "amazon": 33,
+   "openai": 33,
+   "anthropic": 31,
+   "amd": 31,
+   "meta": 26
+  },
+  "top_betweenness": {
+   "nvidia": 0.273,
+   "openai": 0.079,
+   "amazon": 0.075,
+   "microsoft": 0.068,
+   "amd": 0.065,
+   "samsung": 0.056,
+   "google": 0.055,
+   "anthropic": 0.053
+  }
+ },
+ "exposure_top": {
+  "lambda": {
+   "inflow_labs_mid": 41.3,
+   "inflow_labs_low": 41.3,
+   "value_bn_usd": 5.9,
+   "labs_over_value_mid": 7.0,
+   "labs_over_value_low": 7.0,
+   "labs_share_of_inflow": 0.935,
+   "all_over_value_mid": 7.487
+  },
+  "tensorwave": {
+   "inflow_labs_mid": 4.85,
+   "inflow_labs_low": 4.4,
+   "value_bn_usd": 1.55,
+   "labs_over_value_mid": 3.129,
+   "labs_over_value_low": 2.839,
+   "labs_share_of_inflow": 1.0,
+   "all_over_value_mid": 3.129
+  },
+  "nscale": {
+   "inflow_labs_mid": 44.6,
+   "inflow_labs_low": 0.0,
+   "value_bn_usd": 14.6,
+   "labs_over_value_mid": 3.055,
+   "labs_over_value_low": 0.0,
+   "labs_share_of_inflow": 0.516,
+   "all_over_value_mid": 5.918
+  },
+  "fluidstack": {
+   "inflow_labs_mid": 50.0,
+   "inflow_labs_low": 0.0,
+   "value_bn_usd": 18.0,
+   "labs_over_value_mid": 2.778,
+   "labs_over_value_low": 0.0,
+   "labs_share_of_inflow": 0.999,
+   "all_over_value_mid": 2.78
+  },
+  "coreweave": {
+   "inflow_labs_mid": 24.9,
+   "inflow_labs_low": 20.4,
+   "value_bn_usd": 22.0,
+   "labs_over_value_mid": 1.132,
+   "labs_over_value_low": 0.927,
+   "labs_share_of_inflow": 0.353,
+   "all_over_value_mid": 3.209
+  },
+  "oracle": {
+   "inflow_labs_mid": 300.0,
+   "inflow_labs_low": 300.0,
+   "value_bn_usd": 315.5,
+   "labs_over_value_mid": 0.951,
+   "labs_over_value_low": 0.951,
+   "labs_share_of_inflow": 0.97,
+   "all_over_value_mid": 0.98
+  },
+  "cerebras": {
+   "inflow_labs_mid": 10.0,
+   "inflow_labs_low": 10.0,
+   "value_bn_usd": 20.1,
+   "labs_over_value_mid": 0.498,
+   "labs_over_value_low": 0.498,
+   "labs_share_of_inflow": 0.978,
+   "all_over_value_mid": 0.509
+  },
+  "broadcom": {
+   "inflow_labs_mid": 371.0,
+   "inflow_labs_low": 221.0,
+   "value_bn_usd": 1450.0,
+   "labs_over_value_mid": 0.256,
+   "labs_over_value_low": 0.152,
+   "labs_share_of_inflow": 0.935,
+   "all_over_value_mid": 0.274
+  },
+  "terawulf": {
+   "inflow_labs_mid": 0.95,
+   "inflow_labs_low": 0.95,
+   "value_bn_usd": 4.97,
+   "labs_over_value_mid": 0.191,
+   "labs_over_value_low": 0.191,
+   "labs_share_of_inflow": 0.44,
+   "all_over_value_mid": 0.435
+  },
+  "amd": {
+   "inflow_labs_mid": 110.0,
+   "inflow_labs_low": 110.0,
+   "value_bn_usd": 702.4,
+   "labs_over_value_mid": 0.157,
+   "labs_over_value_low": 0.157,
+   "labs_share_of_inflow": 0.564,
+   "all_over_value_mid": 0.278
+  },
+  "amazon": {
+   "inflow_labs_mid": 248.0,
+   "inflow_labs_low": 248.0,
+   "value_bn_usd": 2670.0,
+   "labs_over_value_mid": 0.093,
+   "labs_over_value_low": 0.093,
+   "labs_share_of_inflow": 0.96,
+   "all_over_value_mid": 0.097
+  },
+  "microsoft": {
+   "inflow_labs_mid": 304.2,
+   "inflow_labs_low": 304.2,
+   "value_bn_usd": 3600.0,
+   "labs_over_value_mid": 0.084,
+   "labs_over_value_low": 0.084,
+   "labs_share_of_inflow": 0.989,
+   "all_over_value_mid": 0.085
+  },
+  "nvidia": {
+   "inflow_labs_mid": 200.0,
+   "inflow_labs_low": 200.0,
+   "value_bn_usd": 3030.0,
+   "labs_over_value_mid": 0.066,
+   "labs_over_value_low": 0.066,
+   "labs_share_of_inflow": 0.301,
+   "all_over_value_mid": 0.219
+  },
+  "softbank": {
+   "inflow_labs_mid": 7.0,
+   "inflow_labs_low": 7.0,
+   "value_bn_usd": 108.7,
+   "labs_over_value_mid": 0.064,
+   "labs_over_value_low": 0.064,
+   "labs_share_of_inflow": 0.989,
+   "all_over_value_mid": 0.065
+  },
+  "google": {
+   "inflow_labs_mid": 123.3,
+   "inflow_labs_low": 123.3,
+   "value_bn_usd": 3260.0,
+   "labs_over_value_mid": 0.038,
+   "labs_over_value_low": 0.038,
+   "labs_share_of_inflow": 0.667,
+   "all_over_value_mid": 0.057
+  }
+ },
+ "breakeven": {
+  "H1": {
+   "H": 1.0,
+   "labs_bn": 1962.15,
+   "others_bn": 1174.196,
+   "undisclosed_nonlab_purchases": 117.0,
+   "mean_needed_per_undisclosed_bn": 6.735,
+   "median_disclosed_nonlab_bn": 1.0,
+   "p90_disclosed_nonlab_bn": 12.4
+  },
+  "H5": {
+   "H": 5.0,
+   "labs_bn": 2055.55,
+   "others_bn": 2430.888,
+   "undisclosed_nonlab_purchases": 117.0,
+   "mean_needed_per_undisclosed_bn": 0.0,
+   "median_disclosed_nonlab_bn": 2.5,
+   "p90_disclosed_nonlab_bn": 30.0
+  }
+ },
+ "labs_balance": {
+  "anthropic": {
+   "declared_commitments_bn": 900.9,
+   "due_next_12m_bn": 70.7,
+   "due_before_2031_bn": 451.6,
+   "run_rate_revenue_bn": 81.0,
+   "liquidity_bn": 131.9,
+   "ipo_net_proceeds_bn": 84.6,
+   "dataset_commitments_mid_bn": 581.7,
+   "dataset_commitments_low_bn": 364.1,
+   "dataset_share_of_declared": 0.646,
+   "years_of_run_rate": 11.122,
+   "due_12m_over_run_rate": 0.873,
+   "before_2031_per_year_over_run_rate": 1.312,
+   "liquidity_plus_ipo_over_commitments": 0.24
+  },
+  "openai": {
+   "declared_commitments_bn": 1400.0,
+   "run_rate_revenue_bn": 40.0,
+   "dataset_commitments_mid_bn": 1380.45,
+   "dataset_commitments_low_bn": 1227.9,
+   "dataset_share_of_declared": 0.986,
+   "years_of_run_rate": 35.0,
+   "yearly_commitment_over_run_rate": 4.375
+  },
+  "oracle": {
+   "rpo_bn": 664.0,
+   "openai_floor_over_rpo": 0.452,
+   "quarter_revenue_bn": 19.3,
+   "openai_floor_per_year_over_revenue": 0.777
+  }
+ },
+ "states": {
+  "flows": 142,
+  "current": 133,
+  "by_type_bn_mid": {
+   "equity_or_commitment": 732.899,
+   "national_purchases": 121.38,
+   "portfolio": 9.973,
+   "public_purchase": 10.081,
+   "subsidy": 54.15
+  },
+  "by_type_n": {
+   "equity_or_commitment": 49,
+   "national_purchases": 10,
+   "portfolio": 16,
+   "public_purchase": 41,
+   "subsidy": 17
+  },
+  "by_type_disclosed": {
+   "equity_or_commitment": 31,
+   "national_purchases": 10,
+   "portfolio": 13,
+   "public_purchase": 32,
+   "subsidy": 16
+  },
+  "to_exposed_firms_n": 1,
+  "to_exposed_firms": [
+   {
+    "vehicle_en": "Federal government",
+    "company": "oracle",
+    "nature_en": "government contract",
+    "amount_text_en": "≈ 0.10"
+   }
+  ],
+  "exposed_firms": [
+   "lambda",
+   "tensorwave",
+   "nscale",
+   "fluidstack",
+   "coreweave",
+   "oracle"
+  ]
+ }
+}

@@ -1,0 +1,842 @@
+{
+  "seed": 20261210,
+  "draws": 1000,
+  "t0": "2026-12-01",
+  "horizons_years": [
+    1,
+    2
+  ],
+  "refi_levels": [
+    1.0,
+    0.5,
+    0.0
+  ],
+  "assumptions": {
+    "years": [
+      3.0,
+      5.0,
+      7.0
+    ],
+    "relet": [
+      0.0,
+      0.25,
+      0.5
+    ],
+    "delay": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "k": [
+      0.5,
+      0.75,
+      1.0
+    ],
+    "cancel": [
+      0.0,
+      0.25,
+      0.5
+    ],
+    "current": [
+      0.0,
+      0.25,
+      0.5
+    ],
+    "payout": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "raise": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "theta": [
+      0.4,
+      0.5,
+      0.6
+    ],
+    "life": [
+      3.0,
+      4.5,
+      6.0
+    ]
+  },
+  "ledger_only": [
+    "nscale",
+    "fluidstack",
+    "lambda",
+    "crusoe",
+    "tensorwave",
+    "vultr",
+    "together",
+    "galaxy",
+    "hut8",
+    "cerebras"
+  ],
+  "tested_with_accounts": [
+    "amazon",
+    "amd",
+    "applied_digital",
+    "broadcom",
+    "cipher",
+    "core_scientific",
+    "coreweave",
+    "google",
+    "iren",
+    "meta",
+    "microsoft",
+    "nebius",
+    "nvidia",
+    "oracle",
+    "terawulf"
+  ],
+  "scenarios": [
+    {
+      "scenario": "openai",
+      "horizon_years": 1,
+      "refi": 1.0,
+      "n_failed_p5_p50_p95": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "debt_in_default_low_p50": 0.0,
+      "debt_in_default_high_p50": 0.0,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "lost_hardware_bn_per_year_p50": 156.923,
+      "lost_compute_bn_per_year_p50": 167.575,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.77
+    },
+    {
+      "scenario": "openai",
+      "horizon_years": 1,
+      "refi": 0.5,
+      "n_failed_p5_p50_p95": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "debt_in_default_low_p50": 0.0,
+      "debt_in_default_high_p50": 0.0,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "lost_hardware_bn_per_year_p50": 156.378,
+      "lost_compute_bn_per_year_p50": 168.946,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.785
+    },
+    {
+      "scenario": "openai",
+      "horizon_years": 1,
+      "refi": 0.0,
+      "n_failed_p5_p50_p95": [
+        4.0,
+        4.0,
+        5.0
+      ],
+      "rounds_p50": 2.0,
+      "share_draws_chipmaker_failed": 0.051,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        62.597,
+        62.597,
+        67.097
+      ],
+      "debt_in_default_low_p50": 62.597,
+      "debt_in_default_high_p50": 70.198,
+      "unpublished_holders_mid_p50": 46.332,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 14.167,
+      "gpu_secured_p50": 17.639,
+      "gpu_uncovered_p50": 10.365,
+      "lost_hardware_bn_per_year_p50": 162.982,
+      "lost_compute_bn_per_year_p50": 171.145,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.786
+    },
+    {
+      "scenario": "openai",
+      "horizon_years": 2,
+      "refi": 1.0,
+      "n_failed_p5_p50_p95": [
+        1.0,
+        1.0,
+        2.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "debt_in_default_low_p50": 0.0,
+      "debt_in_default_high_p50": 0.0,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "lost_hardware_bn_per_year_p50": 154.292,
+      "lost_compute_bn_per_year_p50": 168.339,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.79
+    },
+    {
+      "scenario": "openai",
+      "horizon_years": 2,
+      "refi": 0.5,
+      "n_failed_p5_p50_p95": [
+        1.0,
+        1.0,
+        4.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.008,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        0.0,
+        62.672
+      ],
+      "debt_in_default_low_p50": 0.0,
+      "debt_in_default_high_p50": 0.0,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "lost_hardware_bn_per_year_p50": 166.745,
+      "lost_compute_bn_per_year_p50": 168.581,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.783
+    },
+    {
+      "scenario": "openai",
+      "horizon_years": 2,
+      "refi": 0.0,
+      "n_failed_p5_p50_p95": [
+        3.0,
+        4.0,
+        6.0
+      ],
+      "rounds_p50": 2.0,
+      "share_draws_chipmaker_failed": 0.168,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        61.672,
+        62.597,
+        197.222
+      ],
+      "debt_in_default_low_p50": 62.597,
+      "debt_in_default_high_p50": 70.198,
+      "unpublished_holders_mid_p50": 46.332,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 14.167,
+      "gpu_secured_p50": 17.639,
+      "gpu_uncovered_p50": 13.75,
+      "lost_hardware_bn_per_year_p50": 167.496,
+      "lost_compute_bn_per_year_p50": 171.185,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.794
+    },
+    {
+      "scenario": "anthropic",
+      "horizon_years": 1,
+      "refi": 1.0,
+      "n_failed_p5_p50_p95": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        8.68,
+        33.863
+      ],
+      "debt_in_default_low_p50": 3.33,
+      "debt_in_default_high_p50": 8.68,
+      "unpublished_holders_mid_p50": 3.05,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 8.68,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 4.45,
+      "gpu_uncovered_p50": 2.735,
+      "lost_hardware_bn_per_year_p50": 10.066,
+      "lost_compute_bn_per_year_p50": 81.683,
+      "lost_models_bn_per_year_p50": 12.04,
+      "lost_uses_bn_per_year_p50": 0.0
+    },
+    {
+      "scenario": "anthropic",
+      "horizon_years": 1,
+      "refi": 0.5,
+      "n_failed_p5_p50_p95": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.001,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        8.68,
+        33.863
+      ],
+      "debt_in_default_low_p50": 3.33,
+      "debt_in_default_high_p50": 8.68,
+      "unpublished_holders_mid_p50": 3.05,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 8.68,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 4.45,
+      "gpu_uncovered_p50": 2.568,
+      "lost_hardware_bn_per_year_p50": 9.978,
+      "lost_compute_bn_per_year_p50": 81.008,
+      "lost_models_bn_per_year_p50": 11.837,
+      "lost_uses_bn_per_year_p50": 0.0
+    },
+    {
+      "scenario": "anthropic",
+      "horizon_years": 1,
+      "refi": 0.0,
+      "n_failed_p5_p50_p95": [
+        3.0,
+        5.0,
+        6.0
+      ],
+      "rounds_p50": 2.0,
+      "share_draws_chipmaker_failed": 0.1,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        61.672,
+        73.065,
+        96.46
+      ],
+      "debt_in_default_low_p50": 65.927,
+      "debt_in_default_high_p50": 95.381,
+      "unpublished_holders_mid_p50": 52.357,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 8.68,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 14.167,
+      "gpu_secured_p50": 22.089,
+      "gpu_uncovered_p50": 13.571,
+      "lost_hardware_bn_per_year_p50": 18.856,
+      "lost_compute_bn_per_year_p50": 83.764,
+      "lost_models_bn_per_year_p50": 11.829,
+      "lost_uses_bn_per_year_p50": 0.0
+    },
+    {
+      "scenario": "anthropic",
+      "horizon_years": 2,
+      "refi": 1.0,
+      "n_failed_p5_p50_p95": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        25.183,
+        33.863
+      ],
+      "debt_in_default_low_p50": 15.183,
+      "debt_in_default_high_p50": 25.183,
+      "unpublished_holders_mid_p50": 15.183,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 25.183,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 15.183,
+      "gpu_secured_p50": 10.0,
+      "gpu_uncovered_p50": 6.716,
+      "lost_hardware_bn_per_year_p50": 10.052,
+      "lost_compute_bn_per_year_p50": 80.921,
+      "lost_models_bn_per_year_p50": 12.219,
+      "lost_uses_bn_per_year_p50": 0.0
+    },
+    {
+      "scenario": "anthropic",
+      "horizon_years": 2,
+      "refi": 0.5,
+      "n_failed_p5_p50_p95": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        25.183,
+        33.863
+      ],
+      "debt_in_default_low_p50": 15.183,
+      "debt_in_default_high_p50": 25.183,
+      "unpublished_holders_mid_p50": 15.183,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 25.183,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 15.183,
+      "gpu_secured_p50": 10.0,
+      "gpu_uncovered_p50": 6.605,
+      "lost_hardware_bn_per_year_p50": 10.155,
+      "lost_compute_bn_per_year_p50": 81.541,
+      "lost_models_bn_per_year_p50": 12.109,
+      "lost_uses_bn_per_year_p50": 0.0
+    },
+    {
+      "scenario": "anthropic",
+      "horizon_years": 2,
+      "refi": 0.0,
+      "n_failed_p5_p50_p95": [
+        2.0,
+        5.0,
+        6.0
+      ],
+      "rounds_p50": 2.0,
+      "share_draws_chipmaker_failed": 0.026,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        8.68,
+        71.277,
+        96.46
+      ],
+      "debt_in_default_low_p50": 65.927,
+      "debt_in_default_high_p50": 78.878,
+      "unpublished_holders_mid_p50": 49.382,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 8.68,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 14.167,
+      "gpu_secured_p50": 22.089,
+      "gpu_uncovered_p50": 17.091,
+      "lost_hardware_bn_per_year_p50": 18.047,
+      "lost_compute_bn_per_year_p50": 84.215,
+      "lost_models_bn_per_year_p50": 11.707,
+      "lost_uses_bn_per_year_p50": 0.0
+    },
+    {
+      "scenario": "both",
+      "horizon_years": 1,
+      "refi": 1.0,
+      "n_failed_p5_p50_p95": [
+        2.0,
+        3.0,
+        5.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.017,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        9.68,
+        33.863
+      ],
+      "debt_in_default_low_p50": 4.33,
+      "debt_in_default_high_p50": 9.68,
+      "unpublished_holders_mid_p50": 3.05,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 8.68,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 4.45,
+      "gpu_uncovered_p50": 2.403,
+      "lost_hardware_bn_per_year_p50": 170.925,
+      "lost_compute_bn_per_year_p50": 250.927,
+      "lost_models_bn_per_year_p50": 12.092,
+      "lost_uses_bn_per_year_p50": 0.771
+    },
+    {
+      "scenario": "both",
+      "horizon_years": 1,
+      "refi": 0.5,
+      "n_failed_p5_p50_p95": [
+        2.0,
+        3.0,
+        5.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.032,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        25.183,
+        86.855
+      ],
+      "debt_in_default_low_p50": 15.183,
+      "debt_in_default_high_p50": 25.183,
+      "unpublished_holders_mid_p50": 15.183,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 8.68,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 14.167,
+      "gpu_secured_p50": 10.0,
+      "gpu_uncovered_p50": 5.088,
+      "lost_hardware_bn_per_year_p50": 168.141,
+      "lost_compute_bn_per_year_p50": 251.509,
+      "lost_models_bn_per_year_p50": 12.092,
+      "lost_uses_bn_per_year_p50": 0.779
+    },
+    {
+      "scenario": "both",
+      "horizon_years": 1,
+      "refi": 0.0,
+      "n_failed_p5_p50_p95": [
+        5.0,
+        7.0,
+        8.0
+      ],
+      "rounds_p50": 2.0,
+      "share_draws_chipmaker_failed": 0.546,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        62.597,
+        87.78,
+        100.96
+      ],
+      "debt_in_default_low_p50": 77.78,
+      "debt_in_default_high_p50": 129.698,
+      "unpublished_holders_mid_p50": 61.515,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 25.183,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 29.35,
+      "gpu_secured_p50": 27.639,
+      "gpu_uncovered_p50": 13.816,
+      "lost_hardware_bn_per_year_p50": 194.496,
+      "lost_compute_bn_per_year_p50": 253.074,
+      "lost_models_bn_per_year_p50": 12.303,
+      "lost_uses_bn_per_year_p50": 0.792
+    },
+    {
+      "scenario": "both",
+      "horizon_years": 2,
+      "refi": 1.0,
+      "n_failed_p5_p50_p95": [
+        2.0,
+        3.0,
+        5.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.019,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        25.183,
+        34.863
+      ],
+      "debt_in_default_low_p50": 15.183,
+      "debt_in_default_high_p50": 25.183,
+      "unpublished_holders_mid_p50": 15.183,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 25.183,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 15.183,
+      "gpu_secured_p50": 10.0,
+      "gpu_uncovered_p50": 6.863,
+      "lost_hardware_bn_per_year_p50": 169.183,
+      "lost_compute_bn_per_year_p50": 252.184,
+      "lost_models_bn_per_year_p50": 12.258,
+      "lost_uses_bn_per_year_p50": 0.773
+    },
+    {
+      "scenario": "both",
+      "horizon_years": 2,
+      "refi": 0.5,
+      "n_failed_p5_p50_p95": [
+        2.0,
+        4.0,
+        6.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.054,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        26.183,
+        95.535
+      ],
+      "debt_in_default_low_p50": 16.183,
+      "debt_in_default_high_p50": 26.183,
+      "unpublished_holders_mid_p50": 15.183,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 8.68,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 15.183,
+      "gpu_secured_p50": 10.0,
+      "gpu_uncovered_p50": 9.595,
+      "lost_hardware_bn_per_year_p50": 170.976,
+      "lost_compute_bn_per_year_p50": 251.647,
+      "lost_models_bn_per_year_p50": 12.115,
+      "lost_uses_bn_per_year_p50": 0.77
+    },
+    {
+      "scenario": "both",
+      "horizon_years": 2,
+      "refi": 0.0,
+      "n_failed_p5_p50_p95": [
+        5.0,
+        7.0,
+        9.0
+      ],
+      "rounds_p50": 2.0,
+      "share_draws_chipmaker_failed": 0.557,
+      "debt_of_failed_labs_mid": 113.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        62.597,
+        87.78,
+        210.327
+      ],
+      "debt_in_default_low_p50": 77.78,
+      "debt_in_default_high_p50": 129.698,
+      "unpublished_holders_mid_p50": 61.515,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 25.183,
+      "european_borrowers_mid_p95": 33.863,
+      "off_balance_mid_p50": 29.35,
+      "gpu_secured_p50": 27.639,
+      "gpu_uncovered_p50": 18.394,
+      "lost_hardware_bn_per_year_p50": 197.037,
+      "lost_compute_bn_per_year_p50": 255.728,
+      "lost_models_bn_per_year_p50": 11.689,
+      "lost_uses_bn_per_year_p50": 0.778
+    },
+    {
+      "scenario": "openai_half",
+      "horizon_years": 1,
+      "refi": 1.0,
+      "n_failed_p5_p50_p95": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rounds_p50": 0.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "debt_in_default_low_p50": 0.0,
+      "debt_in_default_high_p50": 0.0,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "lost_hardware_bn_per_year_p50": 78.022,
+      "lost_compute_bn_per_year_p50": 84.616,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.388
+    },
+    {
+      "scenario": "openai_half",
+      "horizon_years": 1,
+      "refi": 0.5,
+      "n_failed_p5_p50_p95": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "debt_in_default_low_p50": 0.0,
+      "debt_in_default_high_p50": 0.0,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "lost_hardware_bn_per_year_p50": 78.712,
+      "lost_compute_bn_per_year_p50": 83.949,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.393
+    },
+    {
+      "scenario": "openai_half",
+      "horizon_years": 1,
+      "refi": 0.0,
+      "n_failed_p5_p50_p95": [
+        3.0,
+        3.0,
+        4.0
+      ],
+      "rounds_p50": 2.0,
+      "share_draws_chipmaker_failed": 0.001,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        61.672,
+        62.597,
+        62.597
+      ],
+      "debt_in_default_low_p50": 62.597,
+      "debt_in_default_high_p50": 70.198,
+      "unpublished_holders_mid_p50": 46.332,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 14.167,
+      "gpu_secured_p50": 17.639,
+      "gpu_uncovered_p50": 10.439,
+      "lost_hardware_bn_per_year_p50": 85.992,
+      "lost_compute_bn_per_year_p50": 85.451,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.399
+    },
+    {
+      "scenario": "openai_half",
+      "horizon_years": 2,
+      "refi": 1.0,
+      "n_failed_p5_p50_p95": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rounds_p50": 0.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "debt_in_default_low_p50": 0.0,
+      "debt_in_default_high_p50": 0.0,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "lost_hardware_bn_per_year_p50": 76.736,
+      "lost_compute_bn_per_year_p50": 84.239,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.399
+    },
+    {
+      "scenario": "openai_half",
+      "horizon_years": 2,
+      "refi": 0.5,
+      "n_failed_p5_p50_p95": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rounds_p50": 0.0,
+      "share_draws_chipmaker_failed": 0.0,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "debt_in_default_low_p50": 0.0,
+      "debt_in_default_high_p50": 0.0,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "lost_hardware_bn_per_year_p50": 77.183,
+      "lost_compute_bn_per_year_p50": 84.317,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.394
+    },
+    {
+      "scenario": "openai_half",
+      "horizon_years": 2,
+      "refi": 0.0,
+      "n_failed_p5_p50_p95": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "rounds_p50": 2.0,
+      "share_draws_chipmaker_failed": 0.017,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        61.672,
+        62.597,
+        62.597
+      ],
+      "debt_in_default_low_p50": 62.597,
+      "debt_in_default_high_p50": 70.198,
+      "unpublished_holders_mid_p50": 46.332,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 14.167,
+      "gpu_secured_p50": 17.639,
+      "gpu_uncovered_p50": 13.657,
+      "lost_hardware_bn_per_year_p50": 85.007,
+      "lost_compute_bn_per_year_p50": 88.207,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 0.387
+    }
+  ],
+  "unit_note": "billions of US dollars; a concentration and debt measure, distinct from the dependence ratio in time"
+}

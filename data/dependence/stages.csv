@@ -1,0 +1,81 @@
+node,stage,note_en,note_fr
+asml,lithography,EUV lithography machines,machines de lithographie EUV
+tsmc,foundry,leading-edge foundry and advanced packaging,fonderie de pointe et encapsulation avancée
+smic,foundry,foundry,fonderie
+micron,memory,HBM memory,mémoire HBM
+skhynix,memory,HBM memory,mémoire HBM
+samsung,memory,HBM memory (also foundry),mémoire HBM (aussi fonderie)
+cxmt,memory,DRAM memory,mémoire DRAM
+nvidia,chip_design,accelerators,accélérateurs
+amd,chip_design,accelerators and CPUs,accélérateurs et processeurs
+broadcom,chip_design,custom accelerators and networking,accélérateurs sur mesure et réseau
+intel,chip_design,processors (its outside foundry revenue is small),processeurs (son activité de fonderie pour des tiers est faible)
+groq,chip_design,inference chips,puces d'inférence
+cerebras,chip_design,AI chips,puces d'IA
+huawei,chip_design,Ascend chips,puces Ascend
+cambricon,chip_design,AI chips,puces d'IA
+arm,chip_design,chip designs under licence,plans de puces sous licence
+supermicro,systems,AI servers,serveurs d'IA
+hpe,systems,servers and supercomputers,serveurs et supercalculateurs
+dell,systems,AI servers,serveurs d'IA
+lenovo,systems,PCs and AI servers,PC et serveurs d'IA
+foxconn,systems,server assembly,assemblage de serveurs
+arista,systems,cluster switches,commutateurs de grappes
+cisco,systems,cluster networking,réseau de grappes
+microsoft,cloud,cloud (Azure),cloud (Azure)
+amazon,cloud,cloud (AWS),cloud (AWS)
+oracle,cloud,cloud (OCI),cloud (OCI)
+google,cloud,cloud (and TPUs),cloud (et TPU)
+coreweave,cloud,GPU cloud,cloud de GPU
+crusoe,cloud,cloud and energy,cloud et énergie
+nscale,cloud,GPU cloud,cloud de GPU
+fluidstack,cloud,GPU cloud,cloud de GPU
+nebius,cloud,GPU cloud,cloud de GPU
+lambda,cloud,GPU cloud,cloud de GPU
+vultr,cloud,GPU cloud,cloud de GPU
+tensorwave,cloud,GPU cloud,cloud de GPU
+together,cloud,AI cloud,cloud d'IA
+iren,cloud,GPU cloud,cloud de GPU
+tencent,cloud,cloud,cloud
+alibaba,cloud,cloud,cloud
+g42,cloud,data centres and cloud,centres de données et cloud
+humain,cloud,data centres and cloud,centres de données et cloud
+core_scientific,datacenter_host,colocation campuses,campus d'hébergement
+cipher,datacenter_host,leased campuses,campus loués
+terawulf,datacenter_host,leased campuses,campus loués
+hut8,datacenter_host,leased campuses,campus loués
+applied_digital,datacenter_host,campus developer,promoteur de campus
+galaxy,datacenter_host,leased campus,campus loué
+softbank,datacenter_host,data-center sites (SB Energy),sites de centres de données (SB Energy)
+openai,model,frontier models,modèles de frontière
+anthropic,model,frontier models,modèles de frontière
+musk,model,xAI models,modèles de xAI
+thinkingmachines,model,models,modèles
+mistral,model,models,modèles
+deepseek,model,models,modèles
+moonshot,model,models,modèles
+minimax,model,models,modèles
+zhipu,model,models,modèles
+cohere,model,models,modèles
+poolside,model,coding models,modèles de code
+aleph,model,models,modèles
+bfl,model,image models,modèles d'image
+synthesia,model,video models,modèles vidéo
+scale,data_services,training data,données d'entraînement
+databricks,data_services,data platform,plateforme de données
+meta,application,social media,réseaux sociaux
+apple,application,devices,appareils
+salesforce,application,software,logiciels
+palantir,application,analytics software,logiciels d'analyse
+helsing,application,defence AI,IA de défense
+saab,application,defence,défense
+schwarz,application,retail,distribution
+sap,application,software,logiciels
+bosch,application,industry,industrie
+bytedance,application,TikTok,TikTok
+jd,application,e-commerce,commerce en ligne
+didi,application,ride-hailing,VTC
+baidu,application,search,recherche en ligne
+xiaomi,application,phones and cars,téléphones et voitures
+reliance,application,telecoms and retail,télécoms et distribution
+tata,application,conglomerate,conglomérat

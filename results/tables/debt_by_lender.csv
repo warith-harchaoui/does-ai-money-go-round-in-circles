@@ -1,0 +1,28 @@
+lender_id,lender_label,lender_type,bn_mid,n,share_mid
+bond_market,Bond market (holders not published),bond_market,565.1172121306149,80,0.570825344485943
+bank_syndicate_undisclosed,Bank syndicate (not published),bank,72.5,6,0.07323230754059148
+bank_of_america,"Bank of America (with Citi, Morgan Stanley; Blackstone second lien)",bank,63.0,1,0.06363635000078985
+jpmorgan,JPMorgan Chase,bank,50.855,7,0.05136867586174869
+pimco,Pimco,bond_market,42.247,3,0.04267372822989474
+goldman_sachs,Goldman Sachs,bank,40.3,3,0.04070706198463223
+apollo,Apollo Global Management,private_credit,34.5,1,0.03484847738138492
+undisclosed_lenders,Lenders not published,undisclosed,21.127,5,0.02134039946772519
+morgan_stanley,Morgan Stanley,bank,21.122999999999998,5,0.021336359064550538
+citi,Citibank,bank,21.0,2,0.02121211666692995
+valor,Valor Equity Partners,private_credit,12.897,1,0.013027269935875978
+macquarie,Macquarie,private_credit,10.0,1,0.01010100793663331
+oem_undisclosed,Equipment makers (not named),supplier,7.661,2,0.0077383821802547775
+mufg,MUFG,bank,5.3580000000000005,2,0.005412120052448128
+jpmorgan,JPMorgan Chase,bond_market,4.6,1,0.004646463650851322
+blackstone,Blackstone,private_credit,3.9349999999999996,2,0.0039747466230652066
+natixis,"Natixis, MUFG, Société Générale",bank,3.0,1,0.0030303023809899925
+dell,Dell Financial Services,supplier,2.54,1,0.0025656560159048607
+kdb,Korea Development Bank (Advanced Strategic Industry Fund) and five commercial banks,bank,1.75,1,0.001767676388910829
+pimco,Pimco,private_credit,1.4,1,0.0014141411111286632
+eagle_point,Eagle Point Credit Management,private_credit,1.3,1,0.0013131310317623301
+openai,OpenAI,supplier,1.0,1,0.001010100793663331
+bank_syndicate_fr,French-led bank syndicate,bank,0.83,1,0.0008383836587405646
+bank_syndicate_nordic,"Nordic bank syndicate (ABN AMRO, DNB, Nordea)",bank,0.79,1,0.0007979796269940314
+brookfield,Brookfield Asset Management,private_credit,0.75,1,0.0007575755952474981
+upper90,Upper90,private_credit,0.225,1,0.00022727267857424946
+magnetar,Magnetar,private_credit,0.195,1,0.00019696965476434953

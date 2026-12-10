@@ -1,0 +1,39 @@
+lender_id,label,lender_type,lender_type_fr,region,dataset_node,note_en,note_fr
+bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés
+money_market,Commercial paper buyers,bond_market,marché obligataire,world,,short-term commercial paper,papier commercial à court terme
+bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées
+bank_syndicate_fr,French-led bank syndicate,bank,banque,europe,,"Bpifrance (public), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB","Bpifrance (publique), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB"
+jpmorgan,JPMorgan Chase,bank,banque,usa,,,
+mufg,MUFG,bank,banque,japon,,,
+morgan_stanley,Morgan Stanley,bank,banque,usa,,,
+goldman_sachs,Goldman Sachs,bank,banque,usa,,,
+citi,Citibank,bank,banque,usa,,,
+blackstone,Blackstone,private_credit,crédit privé,usa,,,
+magnetar,Magnetar,private_credit,crédit privé,usa,,also an early CoreWeave shareholder,aussi actionnaire de la première heure de CoreWeave
+valor,Valor Equity Partners,private_credit,crédit privé,usa,,equipment lessor to SpaceX/xAI; its founder sits on SpaceX's board,bailleur d'équipement de SpaceX/xAI ; son fondateur siège au conseil de SpaceX
+apollo,Apollo Global Management,private_credit,crédit privé,usa,,,
+brookfield,Brookfield Asset Management,private_credit,crédit privé,canada,,infrastructure debt platform,plateforme de dette d'infrastructure
+upper90,Upper90,private_credit,crédit privé,usa,,,
+macquarie,Macquarie,private_credit,crédit privé,australie,,asset finance arm of the Macquarie group,branche de financement d'actifs du groupe Macquarie
+pimco,Pimco,private_credit,crédit privé,usa,,"asset manager; anchors 144A project bonds (typed bond_market on those rows, private_placement = True) and lends directly (Nscale)","gérant d'actifs ; ancre des obligations de projet 144A (typées marché obligataire sur ces lignes, private_placement = True) et prête en direct (Nscale)"
+oem_undisclosed,Equipment makers (not named),supplier,fournisseur,world,,original equipment manufacturers financing CoreWeave's servers,fabricants d'équipement finançant les serveurs de CoreWeave
+broadcom,Broadcom,supplier,fournisseur,usa,broadcom,lessor and note facility to Anthropic,bailleur et facilité de billets pour Anthropic
+google,Google,supplier,fournisseur,usa,google,convertible note facility to Anthropic; guarantor of Fluidstack's leases,facilité de billets convertibles pour Anthropic ; garant des loyers de Fluidstack
+amazon,Amazon,supplier,fournisseur,usa,amazon,rollover notes from its investment in Anthropic,billets issus de son investissement dans Anthropic
+undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,
+dc_lessors,Data-centre lessors,lessor,bailleur,world,,owners of leased data centres (lease commitments not yet commenced),propriétaires des centres de données loués (baux pas encore commencés)
+beignet_investor,Beignet Investor LLC (Hyperion),vehicle,véhicule,usa,,beneficiary of Meta's residual value guarantee,bénéficiaire de la garantie de valeur résiduelle de Meta
+wulf_compute,WULF Compute (TeraWulf),vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google
+cipher_mining,Cipher Mining,vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google
+sb_energy,SB Energy and other OpenAI lessors,vehicle,véhicule,usa,softbank,beneficiaries of Nvidia's guarantee of OpenAI's leases,bénéficiaires de la garantie de Nvidia sur les loyers d'OpenAI
+flash_compute,Flash Compute (TeraWulf joint venture),vehicle,véhicule,usa,,"lessor of the Abernathy site, beneficiary of the lease backstop","bailleur du site d'Abernathy, bénéficiaire de la garantie de loyers"
+hut8_dc,Hut 8 DC (River Bend),vehicle,véhicule,usa,,"lessor of the River Bend site, beneficiary of the lease backstop","bailleur du site de River Bend, bénéficiaire de la garantie de loyers"
+stingray_compute,Stingray Compute (Cipher),vehicle,véhicule,usa,,"lessor of the Stingray site, beneficiary of the lease guarantee","bailleur du site Stingray, bénéficiaire de la garantie de loyer"
+natixis,"Natixis, MUFG, Société Générale",bank,banque,world,,construction loans of the Prometheus cluster,prêts de construction du groupe Prometheus
+bank_syndicate_nordic,"Nordic bank syndicate (ABN AMRO, DNB, Nordea)",bank,banque,europe,,Narvik facility of Nscale,ligne de crédit de Nscale à Narvik
+bank_of_america,"Bank of America (with Citi, Morgan Stanley; Blackstone second lien)",bank,banque,usa,,first lien of the October 2026 Anthropic rack vehicle,premier rang du véhicule de baies d'Anthropic d'octobre 2026
+eagle_point,Eagle Point Credit Management,private_credit,crédit privé,usa,,mezzanine debt of the Nexus Hubbard campus,dette mezzanine du campus Nexus de Hubbard
+dell,Dell Financial Services,supplier,fournisseur,usa,dell,equipment lease financing of Nscale's US sites,financement d'équipement en crédit-bail des sites américains de Nscale
+kdb,Korea Development Bank (Advanced Strategic Industry Fund) and five commercial banks,bank,banque,coree,,concessional loan for Samsung's Pyeongtaek P5,prêt bonifié pour l'usine P5 de Samsung à Pyeongtaek
+us_doc,US Department of Commerce (CHIPS loans),public,public,usa,,CHIPS Act loan facility,ligne de prêt de la loi CHIPS
+openai,OpenAI,supplier,client,usa,openai,"customer lending to its supplier (working capital loan to Cerebras), typed with the commercial counterparties","client qui prête à son fournisseur (prêt de fonds de roulement à Cerebras), rangé avec les contreparties commerciales"
