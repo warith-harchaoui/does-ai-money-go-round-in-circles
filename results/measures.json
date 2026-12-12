@@ -965,16 +965,19 @@
    "years_of_run_rate": 11.122,
    "due_12m_over_run_rate": 0.873,
    "before_2031_per_year_over_run_rate": 1.312,
-   "liquidity_plus_ipo_over_commitments": 0.24
+   "liquidity_plus_ipo_over_commitments": 0.24,
+   "revenue_9m_bn": 33.242,
+   "revenue_9m_annualised_bn": 44.323,
+   "due_12m_over_revenue_9m_annualised": 1.595
   },
   "openai": {
    "declared_commitments_bn": 1400.0,
-   "run_rate_revenue_bn": 40.0,
+   "run_rate_revenue_bn": 50.0,
    "dataset_commitments_mid_bn": 1380.45,
    "dataset_commitments_low_bn": 1227.9,
    "dataset_share_of_declared": 0.986,
-   "years_of_run_rate": 35.0,
-   "yearly_commitment_over_run_rate": 4.375
+   "years_of_run_rate": 28.0,
+   "yearly_commitment_over_run_rate": 3.5
   },
   "oracle": {
    "rpo_bn": 664.0,
@@ -982,6 +985,33 @@
    "quarter_revenue_bn": 19.3,
    "openai_floor_per_year_over_revenue": 0.777
   }
+ },
+ "roundtrip_variants": {
+  "yearly": {
+   "published_duration_promises_bn": 469.3,
+   "roundtrip_share_default_3y": 0.163,
+   "roundtrip_share_default_5y": 0.166,
+   "receipts_per_year_bn": {
+    "nvidia": 183.784,
+    "broadcom": 84.2,
+    "tsmc": 70.8,
+    "microsoft": 69.76,
+    "oracle": 63.65,
+    "amazon": 59.49,
+    "skhynix": 42.55,
+    "google": 41.85,
+    "amd": 41.176,
+    "musk": 30.4,
+    "samsung": 21.835,
+    "asml": 21.35,
+    "nscale": 17.28,
+    "coreweave": 17.08,
+    "micron": 10.95
+   },
+   "roundtrip_share_default_8y": 0.158
+  },
+  "nvidia_guarantee_bn": 105.0,
+  "roundtrip_share_with_nvidia_guarantee": 0.098
  },
  "states": {
   "flows": 142,

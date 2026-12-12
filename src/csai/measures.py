@@ -1049,6 +1049,10 @@ def main() -> None:
             "before_2031_per_year_over_run_rate": (A("anthropic_commitments_before_2031") / 4.25) / A("anthropic_run_rate"),
             "liquidity_plus_ipo_over_commitments": (A("anthropic_cash") + A("anthropic_short_term") + A("anthropic_ipo_net"))
             / A("anthropic_commitments_total"),
+            # Revenue actually booked from January to September 2026, brought to a year (times 12 / 9).
+            "revenue_9m_bn": A("anthropic_revenue_9m_2026"),
+            "revenue_9m_annualised_bn": A("anthropic_revenue_9m_2026") * 12 / 9,
+            "due_12m_over_revenue_9m_annualised": A("anthropic_commitments_12m") / (A("anthropic_revenue_9m_2026") * 12 / 9),
         },
         "openai": {
             "declared_commitments_bn": A("openai_commitments_total"),
@@ -1066,6 +1070,35 @@ def main() -> None:
                    "openai_floor_per_year_over_revenue": (oa_oracle / 5) / (4 * A("oracle_q1fy27_revenue"))},
     }
     out["labs_balance"] = {k: {kk: num(vv) for kk, vv in d.items()} for k, d in out["labs_balance"].items()}
+
+    # Two readings of the round-trip share. A yearly one: each purchase promise spread over its duration, read in its
+    # calculation note as csai.cascade does, or over a default duration (3, 5 or 8 years), while stakes count in full.
+    # A guarantee one: Nvidia's guarantee of OpenAI's leases (debt row D086) counted as money Nvidia already paid in.
+    from .cascade import _YEARS
+    v1 = value(fcc, "mid", 1)
+    pur = fcc.index[fcc.kind == "purchase"]
+    found = fcc.loc[pur, "calculation_en"].fillna("").map(lambda s: _YEARS.search(s))
+    pub = found.map(lambda m: float(m.group(1) or m.group(2)) if m else np.nan)
+    yearly = {"published_duration_promises_bn": num(float(fcc.loc[pub[pub.notna()].index, "stock_mid"].fillna(0).sum()))}
+    for D in (3, 5, 8):
+        vy = v1.copy()
+        vy.loc[pur] = fcc.loc[pur, "stock_mid"] / pub.fillna(D) + fcc.loc[pur, "yearly_mid"]
+        yearly[f"roundtrip_share_default_{D}y"] = num(core(fcc, vy, ids)["roundtrip_share_of_purchases"])
+        if D == 5:
+            # What each seller receives in a year on that reading (five years when no duration is published, as in
+            # csai.cascade), the fifteen largest, billions of US dollars per year.
+            rec = vy.loc[pur].groupby(fcc.loc[pur, "target"]).sum().sort_values(ascending=False)
+            yearly["receipts_per_year_bn"] = {k: num(float(x)) for k, x in rec.head(15).items()}
+            yearly["receipts_per_year_bn"]["asml"] = num(float(rec.get("asml", 0.0)))
+    ins =pd.read_csv(CUR / "debt" / "instruments.csv").set_index("debt_id")
+    guarantee = float(str(ins.loc["D086", "amount_text"]).replace("up to", "").strip())
+    P, I = matrices(fcc, v1, ids)
+    I[ids.index("nvidia"), ids.index("openai")] += guarantee
+    out["roundtrip_variants"] = {
+        "yearly": yearly,
+        "nvidia_guarantee_bn": guarantee,
+        "roundtrip_share_with_nvidia_guarantee": num(float(round_trips(P, I).sum() / P.sum())),
+    }
 
     # states
     # Exposed firms: the labs' promises reach half of the firm's own value or more. Nebius and CoreWeave are added by
