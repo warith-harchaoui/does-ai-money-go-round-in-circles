@@ -19,6 +19,7 @@ The test, for a seller ``v`` over a horizon of ``h`` years (1 or 2), every amoun
             - due(h) * (1 - refi)                    # the principal falling due that the market does not roll over
             - guarantees                             # what it pays under a guarantee of a failed borrower
             + raise * value * refi                   # new money the market still lends it or buys from it
+            + prepay * (1 - share)                   # prepayments announced for the coming quarter, by the buyers still paying
 
 ``lost`` is the yearly value of the promises of the failed or half-paying buyers: a one-off promise spread over its
 published duration, five years otherwise (a draw between three and seven), plus its yearly amount. Most of it is future
@@ -33,7 +34,7 @@ the costs of delivering it go with it. ``s`` is the share of the seller's yearly
 buyers held: the part of its own firm purchases (status ``active``) made to serve them is left stranded. ``value`` is
 its market value or last valuation (``nodes.csv``) and ``raise`` the share of it the market would lend or buy in new
 shares within the horizon when open (a draw between 0 and 20 %), scaled by the same roll-over lever: an open market
-lends to a large group whose cushion falls short for a year, a closed one does not. ``v`` fails when ``cover < 0``; the
+lends to a large group whose cushion falls short for a year, a closed one does not. ``prepay`` is the amount of customer prepayments the company announced for the coming quarter (``finances.csv``, CoreWeave only), kept for the buyers that still pay. ``v`` fails when ``cover < 0``; the
 failure is counted as caused by the shock only when the same draw, without the shock and with every maturity rolled
 over, does not fail. Companies with published accounts (``finances.csv``) take that test. The compute companies without
 published accounts (``DATASET_ONLY``) fail when the failed buyers hold at least half of the yearly promises they receive
@@ -94,8 +95,7 @@ SCENARIOS = {"openai": {"openai": 1.0}, "anthropic": {"anthropic": 1.0},
              "both": {"openai": 1.0, "anthropic": 1.0}, "openai_half": {"openai": 0.5}}
 CHIPMAKERS = ("nvidia", "amd", "broadcom")   # the chip designers that file with the SEC
 # compute companies without published accounts: tested by the concentration rule (``theta``), not by their cash
-DATASET_ONLY = ("nscale", "fluidstack", "lambda", "crusoe", "tensorwave", "vultr", "together", "galaxy", "hut8",
-               "cerebras")
+DATASET_ONLY = ("nscale", "fluidstack", "lambda", "crusoe", "tensorwave", "vultr", "together", "hut8", "cerebras")
 # the layers of the dataset, with their French and English labels
 GROUPS = {"hardware": "matériel / hardware", "compute": "calcul / compute", "models": "modèles / models",
           "uses": "usages / uses"}
@@ -464,7 +464,10 @@ def make_context(t: dict) -> dict:
             # cash flow, ``unk`` the maturity assumed for undated debt
             cover = (f["liquidity_bn"] + h * a["k"] * f["ocf_bn"] - h * m * cur_net
                      - h * share * firm * (1 - a["cancel"]) - ctx["due"][(v, h, a["unk"])] * (1 - refi) - paid
-                     + a["raise"] * value.get(v, 0.0) * refi)
+                     + a["raise"] * value.get(v, 0.0) * refi
+                     # customer prepayments the company announced for the coming quarter, minus the failed buyers' share
+                     # (may overlap the recurring operating cash flow: counting both favours the seller)
+                     + (0.0 if pd.isna(f.get("prepay_next_bn")) else float(f["prepay_next_bn"])) * (1 - share))
             if cover < 0:
                 return f"cover {cover:.1f} bn < 0"
             return None
@@ -939,12 +942,24 @@ def main() -> None:
     pd.concat(paths, ignore_index=True).to_csv(OUT / "central_paths.csv", index=False)
     sens = sensitivity(t, ctx)
     sens.to_csv(OUT / "sensitivity.csv", index=False)
+    # the same draws without the announced customer prepayments, to show what the result owes them (one year, market
+    # closed, the two scenarios where it matters)
+    t0 = dict(t, fin=t["fin"].assign(prepay_next_bn=np.nan))
+    ctx0 = make_context(t0)
+    without = []
+    for name in ("openai", "both"):
+        d0, f0 = simulate(t0, ctx0, name, 1, 0.0)
+        s0 = summarize(d0)
+        without.append(dict(scenario=name, horizon_years=1, refi=0.0,
+                            share_failed=f0.set_index("company")["share_failed"].round(3).to_dict(),
+                            debt_in_default_mid_p5_p50_p95=s0["debt_in_default_mid_p5_p50_p95"]))
     tvm = time_vs_money(firms)
     tvm.to_csv(OUT / "time_vs_money_openai.csv", index=False)
     out = dict(seed=RNG_SEED, draws=N_DRAWS, t0="2026-12-01", horizons_years=list(HORIZONS), refi_levels=list(REFI),
                assumptions={k: list(v) for k, v in ASSUME.items()}, dataset_only=list(DATASET_ONLY),
                tested_with_accounts=sorted(t["fin"].index),
                scenarios=json.loads(summary.to_json(orient="records")),
+               without_prepayments=json.loads(json.dumps(without, default=float)),
                unit_note="billions of US dollars; a concentration and debt measure, distinct from the dependence "
                          "ratio in time")
     (ROOT / "results" / "cascade.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n",

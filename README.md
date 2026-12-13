@@ -98,7 +98,8 @@ paying its purchase promises (OpenAI, Anthropic, both, or OpenAI paying half); e
 those promises; a seller whose cash, liquid securities and operating cash flow no longer cover, over one or two years,
 the margin it loses, the purchases promised to serve the failed client, the debt falling due that the market does not
 roll over and the guarantees called, defaults and stops paying its own suppliers, until no new default appears. The
-market's roll-over (100 %, 50 %, 0 %) is the lever of the scenarios. This is a measure of concentration and debt,
+market's roll-over (100 %, 50 %, 0 %) is the lever of the scenarios. The customer prepayments CoreWeave announced for the coming quarter count as cash,
+minus the failed buyers' share; `results/cascade.json` also gives the result without them (`without_prepayments`). This is a measure of concentration and debt,
 distinct from the dependence ratio above. The sellers' accounts are in [`data/cascade/finances.csv`](data/cascade/finances.csv),
 the results in `results/cascade/` with the two figures in `figures/cascade/`.
 Run `make cascade`.

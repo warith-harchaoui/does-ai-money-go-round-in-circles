@@ -202,7 +202,7 @@ Une mesure de concentration et de dette, distincte du ratio de dépendance de `d
 
 | fichier | une ligne par | colonnes |
 |---|---|---|
-| `finances.csv` | vendeur qui dépose à la SEC | écrit par `tools/cascade_finances.py` à partir de `data/sec/` : `company` (nœud), `filer`, `period_end`, `span` (quatre derniers trimestres, ou dernier exercice), `revenue_bn`, `ocf_bn` (flux de trésorerie d'exploitation), `cash_bn` (trésorerie et équivalents), `liquidity_bn` (trésorerie plus placements à court terme ou titres négociables courants), `cash_date`, `form`, `accession`, `source_url` ; milliards de dollars |
+| `finances.csv` | vendeur qui dépose à la SEC | écrit par `tools/cascade_finances.py` à partir de `data/sec/` : `company` (nœud), `filer`, `period_end`, `span` (quatre derniers trimestres, ou dernier exercice), `revenue_bn`, `ocf_bn` (flux de trésorerie d'exploitation), `cash_bn` (trésorerie et équivalents), `liquidity_bn` (trésorerie plus placements à court terme ou titres négociables courants), `cash_date`, `form`, `accession`, `source_url`, `prepay_next_bn` (paiements anticipés et dépôts de clients annoncés pour le trimestre suivant, CoreWeave seulement), `prepay_source_url` ; milliards de dollars |
 
 `python -m csai.cascade` (ou `make cascade`) écrit `results/cascade/` et `results/cascade.json` :
 

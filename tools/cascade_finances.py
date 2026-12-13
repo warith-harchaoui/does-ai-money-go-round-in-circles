@@ -1,7 +1,7 @@
 """Yearly revenue, operating cash flow and cash of the sellers that file with the SEC, for the default cascade.
 
 Run from the repository root: ``python tools/cascade_finances.py``. Reads the XBRL company facts saved in data/sec/
-(https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json, fetched on 3, 9 and 10 December 2026) and writes
+(https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json, fetched on 3, 9 and 10 December 2026, Galaxy on 13 December) and writes
 data/cascade/finances.csv, one row per filer.
 
 Four figures, in billions of US dollars, from the last four filed quarters (the last fiscal year when fewer than
@@ -14,7 +14,9 @@ four quarters are filed, as for Nebius, which files a 20-F):
   cumulative from the start of the fiscal year);
 - ``cash_bn``: cash and cash equivalents at the last balance-sheet date (restricted cash left out);
 - ``liquidity_bn``: the same plus short-term investments or current marketable securities on that date, when filed
-  (the largest groups hold most of their cushion in them).
+  (the largest groups hold most of their cushion in them);
+- ``prepay_next_bn``: customer prepayments and deposits the company announced for the coming quarter, when it
+  announced an amount (``PREPAY``, with its source in ``prepay_source_url``); empty otherwise.
 
 Author
 ------
@@ -44,7 +46,9 @@ FILERS = {"nvidia": ("nvidia", 1045810), "amd": ("amd", 2488), "broadcom": ("bro
           "meta": ("meta", 1326801), "oracle": ("oracle", 1341439), "coreweave": ("coreweave", 1769628),
           "applied_digital": ("applied_digital", 1144879), "core_scientific": ("core_scientific", 1839341),
           "terawulf": ("terawulf", 1083301), "cipher": ("cipher", 1819989), "iren": ("iren", 1878848),
-          "nebius": ("nebius", 1513845)}
+          "nebius": ("nebius", 1513845), "galaxy": ("galaxy", 1859392)}
+# customer prepayments announced for the coming quarter: node -> (billions of US dollars, source)
+PREPAY = {"coreweave": (9.0, "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm")}
 # XBRL concepts read, by priority: revenue, operating cash flow, cash, cash plus short-term investments, and the
 # securities added to cash
 REVENUE = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]
@@ -256,7 +260,8 @@ def main() -> None:
                      "revenue_bn": round(rev / 1e9, 3), "ocf_bn": round(ocf / 1e9, 3),
                      "cash_bn": round(cash["val"] / 1e9, 3), "liquidity_bn": round(liq / 1e9, 3), "cash_date": cash["end"], "form": xo["form"],
                      "accession": accn,
-                     "source_url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/"})
+                     "source_url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/",
+                     "prepay_next_bn": PREPAY.get(node, ("", ""))[0], "prepay_source_url": PREPAY.get(node, ("", ""))[1]})
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))

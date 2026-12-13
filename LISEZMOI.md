@@ -99,7 +99,9 @@ vendeur perd la part annuelle de ces promesses. Un vendeur dont la trésorerie, 
 d'exploitation ne couvrent plus, sur un ou deux ans, la marge perdue, les achats promis pour servir le client
 défaillant, la dette échue que le marché ne refinance pas et les garanties appelées fait défaut. Il cesse alors de
 payer ses fournisseurs, jusqu'à ce qu'aucun nouveau défaut n'apparaisse. Le refinancement par le marché (100 %, 50 %,
-0 %) sert de levier aux scénarios. Cette mesure relève de la concentration et de la dette, distincte du ratio de
+0 %) sert de levier aux scénarios. Les paiements anticipés que CoreWeave annonce pour le trimestre suivant
+comptent comme trésorerie, moins la part des clients défaillants ; `results/cascade.json` donne aussi le résultat sans
+eux (`without_prepayments`). Cette mesure relève de la concentration et de la dette, distincte du ratio de
 dépendance ci-dessus. Les comptes des vendeurs sont dans [`data/cascade/finances.csv`](data/cascade/finances.csv), les
 résultats dans `results/cascade/`, les deux figures dans `figures/cascade/`.
 Lancer `make cascade`.
