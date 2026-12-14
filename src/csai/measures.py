@@ -992,7 +992,9 @@ def main() -> None:
             # to a CSV; the JSON keeps the 5th, 50th and 95th percentiles.
             mc = monte_carlo(fcc, ids, H, imp)
             key = f"H{H}_{'impute' if imp else 'zero'}"
-            mc.to_csv(TAB / f"montecarlo_{key}.csv", index=False)
+            # Twelve significant digits: the draws go through exp and log, whose last bit differs between the libm
+            # of macOS and of Linux, so the full precision would change the file from one machine to the next.
+            mc.to_csv(TAB / f"montecarlo_{key}.csv", index=False, float_format="%.12g")
             mcs[key] = summarize(mc)
     out["montecarlo"] = mcs
 

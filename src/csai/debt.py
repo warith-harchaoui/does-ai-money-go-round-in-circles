@@ -474,7 +474,8 @@ def main() -> None:
     r["debt_mid_over_labs_promises_mid"] = r.debt_mid / r.labs_promises_mid.replace(0, np.nan)
     r["debt_mid_over_all_promises_mid"] = r.debt_mid / r.all_promises_mid.replace(0, np.nan)
     r = r.sort_values("debt_mid", ascending=False, kind="stable")
-    r.to_csv(TAB / "debt_by_borrower.csv")
+    # Twelve significant digits, so that the last bit of a float does not change the file between macOS and Linux
+    r.to_csv(TAB / "debt_by_borrower.csv", float_format="%.12g")
 
     # splits of the AI-linked debt (mid, counted rows)
     by_type = split(m, "lender_type")
