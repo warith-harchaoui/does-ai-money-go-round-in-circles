@@ -3,10 +3,10 @@
   Nombres : results/tables/layers_purchase_H1_mid.csv, layers_investment_H1_mid.csv, data/external_anchors.csv.
   « L'argent de l'IA tourne-t-il en rond ? », Warith Harchaoui, 2026. Licence CC BY 4.0.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="504" viewBox="0 0 640 504" role="img" lang="fr">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="546" viewBox="0 0 640 546" role="img" lang="fr">
   <title>La boucle de l'argent de l'IA est ouverte</title>
   <desc>Achats et participations entre 80 entreprises, regroupés en quatre couches, avec trois entrées d'argent extérieur.</desc>
-  <rect x="0" y="0" width="640" height="504" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="640" height="546" fill="#FFFFFF"/>
   <g transform="translate(0,-44)">
     <rect x="24.00" y="170.00" width="136.00" height="142.00" rx="6" fill="#FFE6EB" stroke="#FF849B" stroke-width="1.4"/>
     <text x="92.00" y="192.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#261F1F">Modèles</text>
@@ -78,7 +78,7 @@
       <path d="M99.61,19.52h15.24l-8.05-13L92,30H85.27l18-28.17a4.29,4.29,0,0,1,7-.05L128.32,30h-6.73l-3.17-5.25H103l-3.36-5.23m69.93,5.23V0.28h-5.72V27.16a2.76,2.76,0,0,0,.85,2,2.89,2.89,0,0,0,2.08.87h26l3.39-5.25H169.54M75,20.38A10,10,0,0,0,75,.28H50V30h5.71V5.54H74.65a4.81,4.81,0,0,1,0,9.62H58.54L75.6,30h8.29L72.43,20.38H75M14.88,30H32.15a14.86,14.86,0,0,0,0-29.71H14.88a14.86,14.86,0,1,0,0,29.71m16.88-5.23H15.26a9.62,9.62,0,0,1,0-19.23h16.5a9.62,9.62,0,1,1,0,19.23M140.25,30h17.63l3.34-5.23H140.64a9.62,9.62,0,1,1,0-19.23h16.75l3.38-5.25H140.25a14.86,14.86,0,1,0,0,29.71m69.87-5.23a9.62,9.62,0,0,1-9.26-7h24.42l3.36-5.24H200.86a9.61,9.61,0,0,1,9.26-7h16.76l3.35-5.25h-20.5a14.86,14.86,0,0,0,0,29.71h17.63l3.35-5.23h-20.6" transform="translate(-0.02 0)" style="fill:#C74634"/>
     </svg>
     <text x="320.00" y="284.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.37" text-anchor="middle" fill="#261F1F">entre elles :</text>
-    <text x="320.00" y="301.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">134 Md$</text>
+    <text x="320.00" y="301.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">≈ 134 Md$</text>
     <rect x="480.00" y="170.00" width="136.00" height="142.00" rx="6" fill="#EEE2DB" stroke="#A8704D" stroke-width="1.4"/>
     <text x="548.00" y="192.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#261F1F">Matériel</text>
     <text x="548.00" y="209.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.37" text-anchor="middle" fill="#261F1F">puces, mémoire, usines</text>
@@ -103,31 +103,51 @@
       <path d="M 83.96758,36.803074 V 23.462 l -27.94927,0.262356 c -3.553898,0 -3.351084,-0.762878 -3.351084,-5.384807 L 52.964935,0.104888 38.844237,-0.137 C 34.508853,9.592494 29.124046,16.0137 26.061367,17.278962 L -0.137,28.833783 v 8.224204 l 9.80578,0.241888 c 4.35399,0 6.140242,-0.241888 6.140242,4.893588 v 54.09182 c 0,16.426077 8.955451,28.485147 32.078118,29.026607 17.378748,0.48377 27.928802,-7.2213 35.332447,-14.42027 l -2.028141,-6.92359 c -3.107335,2.08582 -5.621113,3.87021 -9.768569,3.87021 -19.730647,0 -19.200353,-15.404564 -19.200353,-28.989387 V 42.200906 c 0,-5.395971 0.444702,-5.395971 4.074888,-5.395971 H 83.96758 Z m 54.38581,87.211916 c 22.58865,-1.05314 44.3586,-5.91696 44.3586,-27.716683 0,-15.854851 -17.40666,-25.8988 -35.8646,-33.845763 C 135.01161,57.577563 117.858,50.413946 117.858,44.738873 c 0,-6.642627 13.06197,-19.488759 25.62156,-9.228971 l 21.82577,18.234661 10.0086,-2.083962 -5.62112,-27.147317 c -5.15408,0.241889 -8.74333,0.513548 -27.49154,-2.604951 -23.09103,-3.310149 -50.517451,8.248393 -50.517451,29.752268 0,14.420268 20.802401,24.393511 37.232201,31.052884 8.95545,3.838582 24.87729,9.502491 24.87729,18.210475 0,8.41213 -14.90591,10.77519 -23.35153,10.77519 -14.36631,0 -30.29187,-19.258032 -30.29187,-19.258032 h -9.452252 l 5.11687,28.764252 c 1.749039,-1.56298 8.224202,-1.33783 9.508072,-0.78149 4.58099,1.75276 21.23594,4.35399 33.03079,3.59111 z m 57.69967,-27.46363 c 0,15.91067 -4.08419,24.3563 -16.93218,25.10057 l 0.31631,2.59751 c 21.47039,-0.24375 43.35384,0 64.3237,-0.48378 l 0.24003,-1.34155 c -9.69228,0 -17.17221,-10.25234 -17.17221,-23.018468 V 56.55605 c 0,-10.550054 12.82752,-17.211288 21.54667,-16.429802 13.54761,1.272705 21.02568,9.973243 21.02568,17.702507 V 99.89128 c 0,12.82939 -3.84417,20.76518 -13.83974,21.5169 v 2.36306 h 58.96122 v -1.80672 c -8.72287,-1.06058 -14.85939,-9.03174 -14.85939,-21.04987 V 56.753282 c 0,-9.433646 8.19816,-15.854852 22.83985,-16.09488 12.82938,-0.260495 20.50655,9.247578 20.50655,18.234661 v 39.9674 c 0,13.603427 -4.09536,22.049057 -14.3291,23.109647 v 1.80672 c 21.52807,0.24002 39.20452,0.24002 60.47209,0 v -1.34155 c -11.25525,0 -15.08825,-7.40551 -15.08825,-23.014752 V 55.261017 c 0,-14.606336 -7.9544,-32.057651 -30.27326,-32.057651 -15.11058,0 -26.21697,7.386898 -32.54329,9.545287 -4.37259,1.711825 -7.46132,3.795786 -8.5033,3.795786 -2.00209,0 -4.30003,-1.283869 -7.16362,-4.35399 -5.39597,-5.699262 -15.11058,-8.987083 -25.39828,-8.987083 -13.08988,0 -26.17604,7.386898 -32.35722,9.545287 -0.72566,0.204675 -5.32154,2.511917 -5.87974,2.511917 -1.00477,0 -5.11687,0 -5.11687,-0.483776 0,-12.336307 0.78148,-6.196064 0.27724,-14.904045 h -8.49028 c -2.52309,0 -6.93848,4.633093 -12.05535,6.62402 -6.16443,2.623558 -18.47655,2.351899 -23.5562,3.646932 v 8.711703 l 13.28525,2.549131 V 58.347884 Z M 449.366,22.163246 c -37.95787,0 -66.94726,19.752976 -66.94726,54.156943 0,28.993111 26.40119,49.473611 61.80992,49.473611 26.94264,0 49.24289,-19.48318 55.63433,-31.799014 0,-3.816254 -3.83114,-5.388529 -7.40365,-5.388529 -6.17746,9.489467 -23.60458,16.707043 -30.7589,16.403753 -42.84959,-1.54436 -49.77318,-18.720299 -50.29231,-36.657251 -0.80009,-19.498063 20.26094,-36.450715 38.2165,-35.129633 10.47749,0.733108 14.10396,17.881132 23.29757,24.066031 2.8822,1.592742 9.51738,1.295034 13.89742,0.539598 3.33248,-0.539598 12.26188,-2.575181 12.26188,-10.272813 0,-6.397017 -7.94696,-13.601569 -15.59064,-18.216054 C 475.8044,25.78785 458.59311,22.163246 449.366,22.163246 Z" fill="#e60012" id="tsmc-path230" style="stroke-width:1"/>
     </svg>
     <text x="548.00" y="284.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.37" text-anchor="middle" fill="#261F1F">entre elles :</text>
-    <text x="548.00" y="301.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">178 Md$</text>
+    <text x="548.00" y="301.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">≈ 178 Md$</text>
     <rect x="60.00" y="352.00" width="136.00" height="48.00" rx="6" fill="#E6E7E9" stroke="#818690" stroke-width="1.4"/>
     <text x="128.00" y="372.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#261F1F">Usages</text>
     <text x="128.00" y="389.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="middle" fill="#261F1F">logiciels, plateformes</text>
-    <rect x="160.00" y="204.00" width="83.00" height="56.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
+    <path d="M160.0,204.03 L243.0,204.03" fill="none" stroke="#437DB5" stroke-width="0.067"/>
+    <path d="M160.0,229.72 L243.0,229.72" fill="none" stroke="#437DB5" stroke-width="51.305"/>
+    <path d="M160.0,229.72 L243.0,229.72" fill="none" stroke="#D9E5F0" stroke-width="49.105"/>
+    <path d="M160.0,257.69 L243.0,257.69" fill="none" stroke="#437DB5" stroke-width="4.628"/>
+    <path d="M160.0,257.69 L243.0,257.69" fill="none" stroke="#FFFFFF" stroke-width="2.428"/>
     <path d="M242.0,199.0 L252.0,232.0 L242.0,265.0 Z" fill="#437DB5"/>
     <text x="202.00" y="277.00" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="middle" fill="#261F1F">1 158 Md$</text>
-    <rect x="388.00" y="222.01" width="83.00" height="19.99" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
+    <path d="M388.0,224.25 L471.0,224.25" fill="none" stroke="#437DB5" stroke-width="4.482"/>
+    <path d="M388.0,232.47 L471.0,232.47" fill="none" stroke="#437DB5" stroke-width="11.967"/>
+    <path d="M388.0,232.47 L471.0,232.47" fill="none" stroke="#D9E5F0" stroke-width="9.767"/>
+    <path d="M388.0,240.22 L471.0,240.22" fill="none" stroke="#437DB5" stroke-width="3.538"/>
+    <path d="M388.0,240.22 L471.0,240.22" fill="none" stroke="#FFFFFF" stroke-width="1.338"/>
     <path d="M470.0,217.0 L480.0,232.0 L470.0,247.0 Z" fill="#437DB5"/>
-    <text x="430.00" y="214.01" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="middle" fill="#261F1F">413 Md$</text>
-    <path d="M160,186 C206,186 222,130 320,130 C418,130 432,186 470,186" fill="none" stroke="#437DB5" stroke-width="39.66654579987914"/>
+    <text x="430.00" y="214.01" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="middle" fill="#261F1F">≈ 413 Md$</text>
+    <path d="M160.00,166.59 C192.99,171.60 213.44,112.58 320.00,110.59 C426.68,112.64 446.22,172.79 470.00,166.59" fill="none" stroke="#437DB5" stroke-width="0.848"/>
+    <path d="M160.00,186.19 C206.13,186.14 222.08,130.17 320.00,130.19 C417.91,130.17 431.86,186.13 470.00,186.19" fill="none" stroke="#437DB5" stroke-width="38.353"/>
+    <path d="M160.00,186.19 C206.13,186.14 222.08,130.17 320.00,130.19 C417.91,130.17 431.86,186.13 470.00,186.19" fill="none" stroke="#D9E5F0" stroke-width="36.153"/>
+    <path d="M160.00,205.60 C219.14,200.55 230.64,147.59 320.00,149.60 C409.23,147.53 417.64,199.34 470.00,205.60" fill="none" stroke="#437DB5" stroke-width="0.465"/>
     <path d="M470,161.2 L480,186 L470,210.8 Z" fill="#437DB5"/>
-    <text x="320.00" y="102.17" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="middle" fill="#261F1F">820 Md$</text>
-    <rect x="170.00" y="289.79" width="82.00" height="10.42" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
+    <text x="320.00" y="102.17" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="middle" fill="#261F1F">≈ 820 Md$</text>
+    <path d="M171,293.08 L252,293.08" fill="none" stroke="#F88D38" stroke-width="6.579"/>
+    <path d="M171,296.83 L252,296.83" fill="none" stroke="#F88D38" stroke-width="0.919"/>
+    <path d="M171,298.75 L252,298.75" fill="none" stroke="#F88D38" stroke-width="2.92"/>
+    <path d="M171,298.75 L252,298.75" fill="none" stroke="#FFFFFF" stroke-width="0.72"/>
     <path d="M171,284.8 L160,295 L171,305.2 Z" fill="#F88D38"/>
     <text x="206.00" y="316.21" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="middle" fill="#261F1F">215 Md$</text>
-    <path d="M560,170 C560,52 92,52 92,160" fill="none" stroke="#F88D38" stroke-width="2.7661089527756197"/>
+    <path d="M560.00,170.00 C560.00,52.00 92.00,52.00 92.00,160.00" fill="none" stroke="#F88D38" stroke-width="2.766"/>
     <path d="M92.00,170.00 L87.11,159.04 L96.89,159.04 Z" fill="#F88D38"/>
     <text x="326.00" y="72.00" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="middle" fill="#261F1F">57 Md$</text>
-    <path d="M196,364 C232,364 246,346 268,320" fill="none" stroke="#437DB5" stroke-width="4.516550116550117"/>
+    <path d="M196.00,361.91 C231.29,362.03 244.38,344.68 266.40,318.65" fill="none" stroke="#437DB5" stroke-width="0.334"/>
+    <path d="M196.00,363.43 C231.81,363.46 245.56,345.64 267.56,319.63" fill="none" stroke="#437DB5" stroke-width="2.708"/>
+    <path d="M196.00,363.43 C231.81,363.46 245.56,345.64 267.56,319.63" fill="none" stroke="#D9E5F0" stroke-width="0.508"/>
+    <path d="M196.00,365.52 C232.52,365.43 247.18,346.96 269.16,320.98" fill="none" stroke="#437DB5" stroke-width="1.475"/>
     <path d="M274.00,313.00 L270.98,323.58 L264.11,317.81 Z" fill="#437DB5"/>
-    <text x="282.00" y="343.00" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="start" fill="#261F1F">93 Md$</text>
-    <path d="M196,388 C330,388 470,388 520,322" fill="none" stroke="#437DB5" stroke-width="6.657487697487698"/>
+    <text x="282.00" y="343.00" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="start" fill="#261F1F">≈ 93 Md$</text>
+    <path d="M196.00,385.79 C330.00,385.79 469.27,385.91 518.24,320.66" fill="none" stroke="#437DB5" stroke-width="2.233"/>
+    <path d="M196.00,387.19 C330.00,387.19 469.74,387.24 519.36,321.51" fill="none" stroke="#437DB5" stroke-width="0.581"/>
+    <path d="M196.00,389.41 C330.00,389.41 470.46,389.33 521.12,322.85" fill="none" stroke="#437DB5" stroke-width="3.844"/>
+    <path d="M196.00,389.41 C330.00,389.41 470.46,389.33 521.12,322.85" fill="none" stroke="#FFFFFF" stroke-width="1.644"/>
     <path d="M525.00,315.00 L522.54,325.72 L515.37,320.32 Z" fill="#437DB5"/>
-    <text x="420.00" y="360.00" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="middle" fill="#261F1F">138 Md$</text>
+    <text x="420.00" y="360.00" font-family="Latin Modern Mono, Courier, monospace" font-size="14.0" text-anchor="middle" fill="#261F1F">≈ 138 Md$</text>
     <rect x="18.00" y="452.00" width="186.00" height="44.00" rx="4" fill="#FFFFFF" stroke="#818690" stroke-width="1.1" stroke-dasharray="4 3"/>
     <text x="111.00" y="470.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="middle" fill="#261F1F">Clients des deux labos :</text>
     <text x="111.00" y="487.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="middle" fill="#261F1F">131 Md$ par an</text>
@@ -150,5 +170,12 @@
     <line x1="242.00" y1="524.00" x2="268.00" y2="524.00" stroke="#818690" stroke-width="1.3" stroke-dasharray="4 3"/>
     <text x="274.00" y="528.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">argent extérieur</text>
     <text x="622.00" y="528.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">largeur proportionnelle au montant</text>
+    <rect x="18.00" y="544.00" width="20.00" height="12.00" rx="0.0" fill="#437DB5" stroke="#437DB5" stroke-width="1.1"/>
+    <text x="44.00" y="554.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">versé</text>
+    <rect x="91.81" y="544.00" width="20.00" height="12.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
+    <text x="117.81" y="554.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">promis par contrat</text>
+    <rect x="242.70" y="544.00" width="20.00" height="12.00" rx="0.0" fill="#FFFFFF" stroke="#437DB5" stroke-width="1.1"/>
+    <text x="268.70" y="554.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">rien de ferme : plafond ou annonce</text>
+    <text x="18.00" y="575.60" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">≈ : estimé pour moitié au moins</text>
   </g>
 </svg>

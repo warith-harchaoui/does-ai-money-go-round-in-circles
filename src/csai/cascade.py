@@ -66,7 +66,6 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import json
-import re
 import zlib
 from collections import Counter
 from pathlib import Path
@@ -75,6 +74,7 @@ import numpy as np
 import pandas as pd
 
 from . import debt as dbt
+from . import nature
 
 # repository root: this file is src/csai/cascade.py, two levels below it
 ROOT = Path(__file__).resolve().parents[2]
@@ -112,8 +112,6 @@ ASSUME = {
     "theta": (0.4, 0.5, 0.6),        # share of promises held by failed buyers that sinks a company without accounts
     "life": (3.0, 4.5, 6.0),         # useful life of a GPU taken as collateral, years
 }
-# reads a published duration in a calculation note: "over 5 years", "for about 3 years", "for ≈ 4 years" or "10-year"
-_YEARS = re.compile(r"(?:over|for)\s+(?:about\s+|≈\s*)?(\d+(?:\.\d+)?)\s*years?|(\d+)-year", re.I)
 
 
 # --------------------------------------------------------------------------- inputs
@@ -124,7 +122,7 @@ def load() -> dict:
     -------
     dict
         ``p`` (pandas.DataFrame): the current purchase promises between two different companies, from
-        ``flows_companies.csv``, with ``years_published`` (the duration read from the calculation note, NaN when none is
+        ``flows_companies.csv``, with ``years_published`` (the published horizon of ``csai.nature``, NaN when none is
         published) and ``firm`` (true when the status is ``active``);
         ``nodes`` (pandas.DataFrame): ``nodes.csv`` indexed by company id;
         ``fin`` (pandas.DataFrame): ``data/cascade/finances.csv`` indexed by company, amounts in billions of US dollars;
@@ -142,9 +140,9 @@ def load() -> dict:
     fin = pd.read_csv(DATA / "cascade" / "finances.csv").set_index("company")
     # current purchase promises between two different companies: the source (buyer) pays the target (seller)
     p = fc[(fc["kind"] == "purchase") & fc["current"] & (fc["source"] != fc["target"])].copy()
-    # duration of a one-off promise when its note publishes it, in years; NaN otherwise
-    yrs = p["calculation_en"].fillna("").map(lambda s: _YEARS.search(s))
-    p["years_published"] = yrs.map(lambda m: float(m.group(1) or m.group(2)) if m else np.nan)
+    # duration of a one-off promise when its note publishes it, in years, read once by csai.nature (horizon_years of a
+    # published horizon); NaN otherwise
+    p["years_published"] = p["flow_id"].map(nature.cascade_years(nature.table(fc))).to_numpy(float)
     # firm promises (status active) are the purchases a supplier of a failed buyer stays bound to
     p["firm"] = p["status"].eq("active")
     p = p.reset_index(drop=True)

@@ -119,10 +119,13 @@ make figures                              # chaque figure, en SVG, PDF et PNG (i
 make check                                # contrôles de cohérence de chaque table de data/
 make dependence                           # le ratio de dépendance en temps : results/dependence/ et ses figures
 make cascade                              # la cascade de défaut en argent : results/cascade/ et ses figures
+make test                                 # tests de csai.nature ; chaque fichier de results/ contre son empreinte publiée
 ```
 
 - `src/csai/amounts.py` lit les montants tels qu'ils sont écrits dans les tables (`13`, `≈ 41/yr`, `up to 40`,
   `at least 110`, `≈ 5–10`, `n.d.`) et en tire une valeur basse, médiane et haute avec un statut de preuve.
+- `src/csai/nature.py` dit de quelle sorte d'argent relève chaque montant, sa périodicité et la durée d'un engagement
+  (voir [Nature et horizon des montants](#nature-et-horizon-des-montants)).
 - `src/csai/measures.py` calcule la part d'aller-retour, l'indice de recyclage de Finn, l'exposition de chaque
   vendeur, la concentration des acheteurs et les fourchettes de Monte-Carlo.
 - `src/csai/debt.py` calcule la couche dette : totaux, emprunteurs, prêteurs, garanties, échéances.
@@ -144,6 +147,43 @@ principaux et pour cinq ans dans les tests de robustesse. La valeur basse ne gar
 compte zéro), la médiane est le chiffre que la source affiche, la haute prend chaque plafond au pied de la lettre. Un
 montant marqué `≈` est une estimation : la colonne `calculation_fr` dit comment il a été obtenu et sur quelles
 hypothèses il repose.
+
+## Nature et horizon des montants
+
+Une somme en dollars désigne parfois de l'argent déjà versé, parfois un contrat à honorer, parfois un chiffre lancé sur
+une estrade. Le relevé les distingue. [`src/csai/nature.py`](src/csai/nature.py) lit le statut, le montant et la note
+de calcul de chaque flux. Il applique des règles écrites dans son code, dans un ordre fixe, puis les surcharges
+manuelles de [`data/flows_nature_overrides.csv`](data/flows_nature_overrides.csv). Chaque surcharge cite sa source et
+les mots qui tranchent. Le résultat, [`results/tables/flows_nature.csv`](results/tables/flows_nature.csv), se refait
+par `make results`.
+
+- `amount_nature` vaut `paid`, `committed` ou `announced`. Un versement est un investissement clos, un achat passé ou
+  livré, ou un achat annuel mesuré sur une période écoulée. Un engagement est un contrat signé, une promesse déposée
+  auprès d'un régulateur, un bail ou une tranche à venir. Une annonce n'a pas de contrat derrière elle : discussions,
+  lettre d'intention, protocole d'accord, objectif d'échelle, licence d'export, offre.
+- `periodicity` vaut `one_off` (ponctuel), `yearly` (annuel) ou `both` (les deux).
+- `horizon_years` donne la durée d'un engagement. `horizon_source` en donne l'origine : `published` quand une source
+  publie la durée, `end_date` quand elle donne la date de fin, `default` pour les cinq ans de l'étude quand aucune ne
+  les donne.
+
+Parmi les flux en cours, en lecture médiane, un montant annuel compté un an, 579 milliards de dollars sont versés,
+2 687 milliards promis par contrat et 193 milliards annoncés. Sur ces montants, 525 milliards reposent sur un
+plafond (« jusqu'à »), 2 020 milliards sur une estimation (« ≈ ») et 338 milliards sur des flux annuels.
+`results/measures.json` garde ces sommes sous la clé `amount_nature`.
+
+Les mesures et la cascade lisent seulement les durées écrites sous la forme que le code lisait déjà (« over 5 years »,
+« 10-year »). Leurs résultats restent donc ceux de l'étude publiée. Les autres durées et dates de fin figurent dans
+`measures.json` sous `amount_nature.horizon_not_used`. Avec elles, la part d'aller-retour sur une année passerait de
+16,6 % à 15,0 %.
+
+Les figures de montants (boucle, aller-retour, promesses, exposition, chaîne, ASML) partagent un code visuel, écrit
+dans `src/csai/svg.py` (`nature_style`, `nature_bar`, `nature_band`) et `src/csai/figures.py` (`amount_label`,
+`nature_legend`). Un aplat plein marque l'argent versé. Un aplat pâle bordé de la teinte marque la promesse sous
+contrat. Un fond blanc bordé de la teinte marque un montant sans rien de ferme : une annonce ou la part d'une
+promesse au-delà du minimum garanti, comme un plafond. Les étiquettes ajoutent « ≈ » quand les estimations font au
+moins la moitié d'un montant, « jusqu'à » pour un plafond, « /an » pour un flux annuel et « sur 5 ans » pour la durée
+d'un engagement. Aucun tireté ne marque ces nuances, car un tireté se lit comme une frontière et s'efface à
+l'impression. Les scripts de figures du livre importent ces fonctions ou les recopient.
 
 ## Licences
 

@@ -3,6 +3,8 @@
 The package holds three modules:
 
 - ``csai.amounts`` parses the amount strings of the dataset into numbers with bounds and a proof status;
+- ``csai.nature`` says what kind of money each amount is (paid, committed or announced), its periodicity and the
+  horizon of a commitment, and writes ``results/tables/flows_nature.csv``;
 - ``csai.measures`` computes every measure of the study and writes ``results/measures.json`` and
   ``results/tables/``;
 - ``csai.debt`` computes the debt layer and writes ``results/debt.json``, ``results/debt/`` and

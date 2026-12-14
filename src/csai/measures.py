@@ -44,6 +44,8 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
+from . import nature
+
 # Repository root (this file lives in src/csai/). The tables are read from data/ and every output goes under results/.
 ROOT = Path(__file__).resolve().parents[2]
 CLEAN = ROOT / "data"
@@ -931,6 +933,10 @@ def main() -> None:
         "cross_border_current": int(fcc.cross_border.sum()),
     }
 
+    # nature, periodicity and horizon of every amount (csai.nature), written once for the figures and the book
+    nat = nature.table(fc)
+    nat.to_csv(TAB / "flows_nature.csv", index=False)
+
     # deterministic measures at three valuations and two horizons
     det = {}
     # Deterministic measures at the low, mid and high readings, for H = 1 and H = 5; nested dictionaries (lab coverage,
@@ -1074,11 +1080,10 @@ def main() -> None:
     # Two readings of the round-trip share. A yearly one: each purchase promise spread over its duration, read in its
     # calculation note as csai.cascade does, or over a default duration (3, 5 or 8 years), while stakes count in full.
     # A guarantee one: Nvidia's guarantee of OpenAI's leases (debt row D086) counted as money Nvidia already paid in.
-    from .cascade import _YEARS
     v1 = value(fcc, "mid", 1)
     pur = fcc.index[fcc.kind == "purchase"]
-    found = fcc.loc[pur, "calculation_en"].fillna("").map(lambda s: _YEARS.search(s))
-    pub = found.map(lambda m: float(m.group(1) or m.group(2)) if m else np.nan)
+    # the published horizon of each purchase, read once by csai.nature; NaN when none is published
+    pub = fcc.loc[pur, "flow_id"].map(nature.cascade_years(nat)).astype(float)
     yearly = {"published_duration_promises_bn": num(float(fcc.loc[pub[pub.notna()].index, "stock_mid"].fillna(0).sum()))}
     for D in (3, 5, 8):
         vy = v1.copy()
@@ -1119,6 +1124,25 @@ def main() -> None:
         "to_exposed_firms_n": len(st["to_exposed"]),
         "to_exposed_firms": st["to_exposed"][["vehicle_en", "company", "nature_en", "amount_text_en"]].to_dict("records"),
         "exposed_firms": exposed,
+    }
+    # Nature of the current amounts: what is paid, promised or only announced; how much rests on a ceiling, an
+    # estimate or a yearly flow (mid reading, a yearly amount counted one year), billions of US dollars.
+    natc = nat[nat.current.astype(bool)].reset_index(drop=True)
+    summ = nature.summary(natc, value(fcc, "mid", 1))
+    rnd = lambda d: {k: (rnd(x) if isinstance(x, dict) else x if isinstance(x, int) else num(x)) for k, x in d.items()}
+    out["amount_nature"] = rnd(summ)
+    # Horizons read in a note but not used by the measures nor by csai.cascade, which keep the wording they have always
+    # read (csai.nature.LEGACY_YEARS): the purchases concerned, with the yearly round-trip share they would give.
+    extra = natc[natc.kind.eq("purchase") & natc.horizon_source.isin(["published", "end_date"])
+                 & ~natc.horizon_legacy.astype(bool) & (natc.stock_mid.fillna(0) > 0)]
+    alt = pub.copy()
+    alt.loc[extra.index] = extra.horizon_years.to_numpy(float)
+    vy = v1.copy()
+    vy.loc[pur] = fcc.loc[pur, "stock_mid"] / alt.fillna(5) + fcc.loc[pur, "yearly_mid"]
+    out["amount_nature"]["horizon_not_used"] = {
+        "flows": {r.flow_id: {"years": num(r.horizon_years), "source": r.horizon_source,
+                              "stock_mid_bn": num(r.stock_mid)} for r in extra.itertuples()},
+        "roundtrip_share_default_5y_if_used": num(core(fcc, vy, ids)["roundtrip_share_of_purchases"]),
     }
     # default=lambda o: None writes any value JSON cannot encode as null; ensure_ascii=False keeps « ≈ » and accented
     # names readable.

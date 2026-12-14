@@ -51,6 +51,41 @@ trois cas, puisque rien ne documente davantage.
 **Flux annuels.** Un montant annuel compte pour H années. La convention du relevé est H = 1. Tout résultat qui
 dépend de H est donné pour H = 1 et H = 5 (la durée des plus gros engagements pluriannuels).
 
+## `flows_nature_overrides.csv` (surcharges manuelles de la nature d'un montant)
+
+`csai.nature` tire de règles la nature, la périodicité et l'horizon de chaque flux entre entreprises ; cette table
+corrige les lignes que les règles classent mal, une ligne par flux. Une case vide garde la valeur des règles.
+
+| colonne | sens |
+|---|---|
+| `flow_id` | le flux de `flows_companies.csv` |
+| `amount_nature` | `paid`, `committed` ou `announced` |
+| `horizon_years`, `horizon_source` | l'horizon en années et son origine (`published`, `end_date`, `default`, ou `none` pour l'ôter) |
+| `source_url` | la source du flux |
+| `quote` | les mots qui tranchent, copiés de la note `calculation_en` du flux, qui cite ou lit la source (`make check` les y retrouve) |
+| `reason` | pourquoi les règles se trompent |
+
+## `results/tables/flows_nature.csv` (une ligne par flux entre entreprises, 552)
+
+Écrite par `make results` (`csai.nature`). Les colonnes reprises de `flows_companies.csv` gardent leur sens.
+
+| colonne | sens |
+|---|---|
+| `amount_nature` | `paid` (versement : investissement clos, achat passé ou livré, achat annuel mesuré sur une période écoulée), `committed` (engagement : contrat signé, engagement déposé, bail, tranche d'investissement à venir), `announced` (annonce sans contrat : discussions, lettre d'intention, protocole d'accord, objectif d'échelle, licence d'export, offre) |
+| `nature_rule` | la règle qui a donné la nature, de `r1` à `r6` (écrites dans `csai.nature.nature`), ou `override` |
+| `bound`, `proof` | comme dans `flows_companies.csv` : un plafond vaut `ceiling` (ou `mixed` avec une part « up to »), une estimation `estimated` |
+| `periodicity` | `one_off` (ponctuel), `yearly` (annuel), `both` (les deux), vide quand le montant n'est pas publié |
+| `horizon_years` | durée d'une promesse en années, vide quand elle ne s'applique pas (montant versé, flux annuel sans terme publié) |
+| `horizon_source` | `published` (une source publie la durée), `end_date` (une source donne la date de fin ; l'horizon court depuis la `date` du flux), `default` (aucune source ne donne l'une ou l'autre : les cinq ans de l'étude), vide |
+| `horizon_legacy` | vrai quand la durée est écrite sous la forme que lisent `csai.cascade` et `csai.measures` (« over N years », « N-year ») : elles seules nourrissent leurs résultats |
+
+`results/measures.json` somme les flux en cours sous la clé `amount_nature`, en lecture médiane, un montant annuel
+compté un an, en milliards de dollars. `by_nature_bn` et `by_nature_n` donnent les sommes et les nombres par nature,
+`by_nature_and_kind_bn` les répartit par sorte de flux. `ceiling_bn`, `estimated_bn` et `yearly_bn` donnent ce qui
+repose sur un plafond, sur une estimation et sur des flux annuels. Les trois se recouvrent parfois. `crosstab_bn`
+croise chacun avec la nature. `horizon_not_used` liste les horizons publiés ou datés que les résultats ne lisent pas,
+avec la part d'aller-retour sur une année qu'ils donneraient.
+
 ## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 142)
 
 | colonne | sens |

@@ -893,6 +893,155 @@ def arrow_head(x, y, ang, size, fill):
     return f'<path d="M{p[0][0]:.2f},{p[0][1]:.2f} L{p[1][0]:.2f},{p[1][1]:.2f} L{p[2][0]:.2f},{p[2][1]:.2f} Z" fill="{fill}"/>'
 
 
+# --------------------------------------------------------------------------- the nature of an amount
+# One visual code for every figure that draws an amount of the flows (see csai.nature for the data side). The fill
+# says how firm the money is, never a dash: a dashed line reads as a border and fades in print.
+#   paid       solid fill in the hue: money already paid or a closed investment;
+#   committed  light fill, outline in the hue: a promise to pay (contract, filed commitment, lease);
+#   open       white fill, outline in the hue: nothing firm, an announcement or the part of a promise above its firm
+#              floor (a ceiling « up to »).
+# The label carries the rest: « ≈ » for an estimate, « jusqu'à » / « up to » for a ceiling, « /an » / « /yr » for a
+# yearly flow and « sur N ans » / « over N yr » for the horizon of a commitment when one is known.
+NATURE_PARTS = ("paid", "committed", "open")
+
+
+def nature_style(part: str, colour: str, sw: float = 1.1) -> dict:
+    """Return the fill, outline and outline width that draw one part of an amount.
+
+    Parameters
+    ----------
+    part : {"paid", "committed", "open"}
+        The part, as ``csai.nature.firmness`` splits an amount.
+    colour : str
+        The hue of the shape (one of the print colours, such as ``BLUE``).
+    sw : float, optional
+        Outline width, in user units. Default 1.1.
+
+    Returns
+    -------
+    dict
+        ``fill``, ``stroke`` and ``sw``, ready for ``Svg.rect`` or ``Svg.path``.
+
+    Raises
+    ------
+    KeyError
+        When ``part`` is none of ``NATURE_PARTS``.
+    """
+    fills = {"paid": colour, "committed": LIGHT.get(colour, "#FFFFFF"), "open": "#FFFFFF"}
+    return {"fill": fills[part], "stroke": colour, "sw": sw}
+
+
+def dominant(parts: dict) -> str:
+    """Return the part that holds the largest amount.
+
+    Parameters
+    ----------
+    parts : dict
+        Part (``paid``, ``committed``, ``open``) to amount.
+
+    Returns
+    -------
+    str
+        The part with the largest amount; ``committed`` when every amount is zero.
+    """
+    best = max(NATURE_PARTS, key=lambda k: (parts.get(k, 0.0), k == "committed"))
+    return best if parts.get(best, 0.0) > 0 else "committed"
+
+
+def nature_bar(svg: "Svg", x: float, y: float, h: float, parts: dict, colour: str, sw: float = 1.1) -> float:
+    """Draw a horizontal bar split into its paid, committed and open parts, in that order from the left.
+
+    Parameters
+    ----------
+    svg : Svg
+        The figure.
+    x, y : float
+        Left end and top of the bar, in user units.
+    h : float
+        Height of the bar, in user units.
+    parts : dict
+        Part to length, in user units (an amount already multiplied by the scale).
+    colour : str
+        The hue of the bar.
+    sw : float, optional
+        Outline width. Default 1.1.
+
+    Returns
+    -------
+    float
+        The right end of the bar.
+    """
+    for part in NATURE_PARTS:
+        w = parts.get(part, 0.0)
+        if w > 0:
+            st = nature_style(part, colour, sw)
+            svg.rect(x, y, w, h, fill=st["fill"], stroke=st["stroke"], sw=st["sw"])
+            x += w
+    return x
+
+
+def nature_band(svg: "Svg", path_at, parts: dict, colour: str, sw: float = 1.1) -> None:
+    """Draw a band along a path as parallel strips: paid, then committed, then open, from one edge to the other.
+
+    Each strip is as wide as its part and drawn in its style (``nature_style``): a stroke in the hue, then, for a
+    committed or open strip, a narrower stroke in the light colour or in white, which leaves an outline in the hue. A
+    band too thin to show its strips (under four outlines) is one stroke in the hue, hollowed when most of it is
+    open.
+
+    Parameters
+    ----------
+    svg : Svg
+        The figure.
+    path_at : callable
+        ``path_at(dy)`` returns the path data of the center line moved ``dy`` user units across the band (down for a
+        horizontal band); the strips are drawn along ``path_at(offset)`` for the offset of each strip's center.
+    parts : dict
+        Part to width, in user units.
+    colour : str
+        The hue of the band.
+    sw : float, optional
+        Outline width of each strip. Default 1.1.
+    """
+    total = sum(parts.get(k, 0.0) for k in NATURE_PARTS)
+    if total <= 0:
+        return
+    if total < 4 * sw:
+        svg.path(path_at(0.0), stroke=colour, sw=round(total, 3))
+        if dominant(parts) == "open":
+            svg.path(path_at(0.0), stroke="#FFFFFF", sw=round(max(total - 2 * sw, 0.4), 3))
+        return
+    edge = -total / 2
+    for part in NATURE_PARTS:
+        w = parts.get(part, 0.0)
+        if w <= 0:
+            continue
+        d = path_at(round(edge + w / 2, 3))
+        svg.path(d, stroke=colour, sw=round(w, 3))
+        if part != "paid" and w > 2 * sw:
+            svg.path(d, stroke=nature_style(part, colour)["fill"], sw=round(w - 2 * sw, 3))
+        edge += w
+
+
+def nature_swatch(svg: "Svg", x: float, y: float, part: str, colour: str, w: float = 20, h: float = 12) -> None:
+    """Draw the legend swatch of one part: a small rectangle in the part's style.
+
+    Parameters
+    ----------
+    svg : Svg
+        The figure.
+    x, y : float
+        Left and top of the swatch, in user units.
+    part : {"paid", "committed", "open"}
+        The part it stands for.
+    colour : str
+        The hue.
+    w, h : float, optional
+        Width and height of the swatch. Default 20 by 12.
+    """
+    st = nature_style(part, colour)
+    svg.rect(x, y, w, h, fill=st["fill"], stroke=st["stroke"], sw=st["sw"])
+
+
 def save(svg: Svg, out: Path, png_width: int = 2200) -> None:
     """Write the figure as SVG, PDF (fonts embedded) and PNG (for the eyeball loop and the web).
 

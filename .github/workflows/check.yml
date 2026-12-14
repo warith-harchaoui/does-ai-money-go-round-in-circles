@@ -11,6 +11,10 @@ jobs:
       - run: pip install -r requirements.txt
       - run: make check
       - run: make all
+      - name: the nature of the amounts is classified as reviewed, and every result keeps its published hash
+        run: |
+          pip install pytest
+          make test
       - name: the dependence ratio and the default cascade are reproduced exactly
         run: |
           PYTHONPATH=src python -m csai.dependence > /dev/null

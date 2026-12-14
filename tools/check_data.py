@@ -38,6 +38,7 @@ import pandas as pd
 # the csai package.
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from csai import nature  # noqa: E402
 from csai.amounts import parse  # noqa: E402
 
 # Accepted values of the categorical columns. In a purchase a buyer pays a seller for goods or services; in an
@@ -165,6 +166,33 @@ def debt() -> None:
     print(f"debt/instruments.csv: {len(d)} rows checked")
 
 
+def overrides() -> None:
+    """Check the manual overrides of the nature of the amounts (``data/flows_nature_overrides.csv``).
+
+    Notes
+    -----
+    Each override names an existing flow, gives an http ``source_url`` with a ``reason`` and a ``quote`` found word for
+    word in the flow's ``calculation_en``, which quotes or reads the source; ``csai.nature.table`` must accept every
+    value. Problems go to ``problems``.
+    """
+    ov = pd.read_csv(nature.OVERRIDES)
+    fc = pd.read_csv(ROOT / "data" / "flows_companies.csv").set_index("flow_id")
+    check(ov.flow_id.is_unique, "flows_nature_overrides.csv: duplicate flow_id")
+    for r in ov.itertuples():
+        if r.flow_id not in fc.index:
+            problems.append(f"flows_nature_overrides.csv: unknown flow {r.flow_id}")
+            continue
+        check(str(r.source_url).startswith("http"), f"flows_nature_overrides.csv: {r.flow_id} has no source_url")
+        check(isinstance(r.reason, str) and r.reason.strip() != "", f"flows_nature_overrides.csv: {r.flow_id} has no reason")
+        check(str(r.quote) in str(fc.loc[r.flow_id, "calculation_en"]),
+              f"flows_nature_overrides.csv: {r.flow_id} quote not found in its calculation note")
+    try:
+        nature.table()
+    except ValueError as e:
+        problems.append(f"flows_nature_overrides.csv: {e}")
+    print(f"flows_nature_overrides.csv: {len(ov)} rows checked")
+
+
 if __name__ == "__main__":
     # Run every check, then print all problems at once and exit with status 1 when there is at least one, which makes
     # `make check` fail.
@@ -174,6 +202,7 @@ if __name__ == "__main__":
     flows("flows_companies.csv", ("source", "target"))
     flows("flows_states.csv", ("company",))
     debt()
+    overrides()
     if problems:
         print("\n".join(problems))
         sys.exit(1)

@@ -20,8 +20,8 @@ __license__ = "BSD-3-Clause"
 import pandas as pd
 
 from .. import svg as S
-from ..figures import (BLUE, LABEL, LIGHT, M, NEUTRAL, ORANGE, SMALL, TAB, col_size, fmt, logo_or_name, money,
-                       name, nodes, pct)
+from ..figures import (BLUE, LABEL, LIGHT, M, NEUTRAL, ORANGE, SMALL, TAB, col_size, current_flows, fmt,
+                       logo_or_name, money, mostly_estimated, name, nature_legend, nodes, parts_of, pct, scaled)
 from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
@@ -51,6 +51,7 @@ def figure(lang: str) -> S.Svg:
     rt = pd.read_csv(TAB / "roundtrip_pairs.csv")
     rt = rt[rt.roundtrip_bn >= 1].sort_values("purchases_back_bn", ascending=False).reset_index(drop=True)
     nd = nodes()
+    cf = current_flows(1.0)          # the flows behind each bar, for the parts of their amounts
     # Network-wide totals for the closing sentence: the H1_mid reading of the deterministic measures.
     m = M()["deterministic"]["H1_mid"]
     # Content band: 18-unit margins on each side of the 360-unit canvas.
@@ -74,7 +75,7 @@ def figure(lang: str) -> S.Svg:
     # legend, one entry per line
     s.rect(x0, 12, 22, 12, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
     s.text(x0 + 30, 23, tr("aller_retour.legend_purchases", lang), size=SMALL)
-    s.rect(x0, 32, 22, 12, fill=ORANGE)
+    s.rect(x0, 37, 22, 7, fill=ORANGE)
     s.text(x0 + 30, 43, tr("aller_retour.legend_covered", lang), size=SMALL)
     # Column heads: the pair on the left, covered amount over purchases on the right, then a thin rule.
     s.text(x0, 68, tr("aller_retour.pair_head", lang), size=SMALL)
@@ -88,7 +89,7 @@ def figure(lang: str) -> S.Svg:
     ticks = [g for g in (0, 50, 100, 150, 200, 250) if g <= vmax]
     for gx in ticks:
         s.line(x0 + gx * sc, top + 22, x0 + gx * sc, yb, stroke=S.RULE_SOFT, sw=0.8)
-    lw, aw = 96, 84             # investor slot (flush right), investee slot (flush left)
+    lw, aw = 96, 76             # investor slot (flush right), investee slot (flush left), clear of the « ≈ » labels
     # x of the arrow between the two logos; the investee's logo starts 12 units after it.
     ax = x0 + lw + 12
     # One logo size shared by both columns (the smaller of the two fits), so every logo reads at the same scale.
@@ -99,14 +100,20 @@ def figure(lang: str) -> S.Svg:
         logo_or_name(s, r.investor, name(r.investor, lang, nd), x0, y - 4, lw, 26, anchor="end", col=col)
         s.text(ax, y + 14, "→", size=LABEL, anchor="middle")
         logo_or_name(s, r.investee, name(r.investee, lang, nd), ax + 12, y - 4, aw, 26, anchor="start", col=col)
-        # Right-hand numbers: covered / purchases in bn, then the covered share; one decimal below 10 bn.
+        # The parts (paid, committed, open) of the purchases and of the stake, from the flows themselves.
+        back = parts_of(cf[(cf.kind == "purchase") & (cf.source == r.investee) & (cf.target == r.investor)])
+        stake = parts_of(cf[(cf.kind == "investment") & (cf.source == r.investor) & (cf.target == r.investee)])
+        # Right-hand numbers: covered / purchases in bn (« ≈ » when estimates make up at least half of them), then
+        # the covered share; one decimal below 10 bn.
         share = r.roundtrip_bn / r.purchases_back_bn
         s.text(x1, y + 14,
-               f"{fmt(r.roundtrip_bn, lang, 0 if r.roundtrip_bn >= 10 else 1)} / {fmt(r.purchases_back_bn, lang, 0)} ({pct(share, lang)})",
+               f"{fmt(r.roundtrip_bn, lang, 0 if r.roundtrip_bn >= 10 else 1)} / "
+               f"{fmt(r.purchases_back_bn, lang, 0, mostly_estimated(back))} ({pct(share, lang)})",
                size=SMALL, role="mono", anchor="end")
-        # The bar under the logo line: the purchases in light blue, the covered part in orange over them.
-        s.rect(x0, y + 26, r.purchases_back_bn * sc, 18, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
-        s.rect(x0, y + 26, r.roundtrip_bn * sc, 18, fill=ORANGE)
+        # The bar under the logo line: the purchases split by nature, the covered part over their lower half, in
+        # the composition of the stake.
+        S.nature_bar(s, x0, y + 26, 18, scaled(back, sc), BLUE, sw=1.0)
+        S.nature_bar(s, x0, y + 35, 9, scaled(stake, sc * r.roundtrip_bn / stake["total"]), ORANGE, sw=1.0)
     # Axis: the line, the tick labels (the 0 aligned left so it stays inside the margin), the unit, then the
     # closing sentence.
     s.line(x0, yb, x1, yb, stroke=NEUTRAL, sw=0.9)
@@ -114,5 +121,8 @@ def figure(lang: str) -> S.Svg:
         anchor = "start" if gx == 0 else "middle"
         s.text(x0 + gx * sc, yb + 16, fmt(gx, lang), size=SMALL, role="mono", anchor=anchor)
     s.text(x1, yb + 34, tr("common.bn", lang), size=SMALL, anchor="end")
-    s.lines(x0, yb + 62, tot_rows, size=LABEL, role="serif")
+    ny = s.lines(x0, yb + 62, tot_rows, size=LABEL, role="serif")
+    # the nature of the amounts: fill of the bars and « ≈ » of the labels
+    ny = nature_legend(s, x0, ny + 30, lang, BLUE, x1 - x0)
+    s.h = ny + 16
     return s

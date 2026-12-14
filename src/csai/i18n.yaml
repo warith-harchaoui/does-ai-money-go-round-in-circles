@@ -37,6 +37,51 @@ common:
   bn_per_year:
     fr: "Md$ par an"
     en: "$bn a year"
+  # the nature of an amount (csai.nature, csai.svg.nature_style): the legend shared by every figure of flows, with the
+  # motifs of the labels
+  nature:
+    paid:
+      fr: "versé"
+      en: "paid"
+    committed:
+      fr: "promis par contrat"
+      en: "promised under contract"
+    open:
+      fr: "rien de ferme : plafond ou annonce"
+      en: "nothing firm: ceiling or announcement"
+    # the motifs of the labels, each explained once in the legend of the figures that print it
+    motif:
+      approx:
+        fr: "≈ : estimé pour moitié au moins"
+        en: "≈: at least half estimated"
+      up_to:
+        fr: "jusqu'à : plafond"
+        en: "up to: ceiling"
+      at_least:
+        fr: "au moins : minimum publié"
+        en: "at least: published minimum"
+      per_year:
+        fr: "/an : flux annuel"
+        en: "/yr: yearly flow"
+      years:
+        fr: "sur 5 ans : durée de l'engagement"
+        en: "over 5 yr: length of the commitment"
+    # what joins two motifs on the line of the legend
+    joiner:
+      fr: " ; "
+      en: "; "
+    up_to:
+      fr: "jusqu'à"
+      en: "up to"
+    at_least:
+      fr: "au moins"
+      en: "at least"
+    per_year:
+      fr: "/an"
+      en: "/yr"
+    years:
+      fr: "sur {n} ans"
+      en: "over {n} yr"
   # printed names that differ from the label of data/nodes.csv
   names:
     musk:
@@ -243,11 +288,11 @@ promesses:
     fr:
       - "Anthropic : document déposé auprès du régulateur boursier américain (S-1/A du 10 nov. 2026)."
       - "OpenAI : 1 400 Md$ sur huit ans annoncés par son patron (nov. 2025) ; rythme annuel"
-      - "de 40 Md$ rapporté par Bloomberg (août 2026). OpenAI ne publie aucun compte audité."
+      - "d'environ 50 Md$ fin novembre 2026 (WSJ, repris par CNBC). Aucun compte audité publié."
     en:
       - "Anthropic: filing with the US securities regulator (Form S-1/A, Nov. 10, 2026)."
       - "OpenAI: $1,400bn over eight years announced by its chief executive (Nov. 2025); annualized"
-      - "revenue of $40bn reported by Bloomberg (Aug. 2026). OpenAI publishes no audited accounts."
+      - "revenue of about $50bn at the end of Nov. 2026 (WSJ via CNBC). No audited accounts published."
 
 # =============================================================================== 5. who carries the promise
 exposition:
@@ -263,9 +308,6 @@ exposition:
   value_head:
     fr: "promis / valeur"
     en: "promised / value"
-  ceiling:
-    fr: "plafond seul (« jusqu'à »), rien de ferme"
-    en: "ceiling only (“up to”), nothing firm"
   note:
     fr: "Amazon, Microsoft et Google sont rangés au calcul ; le groupe Musk loue ses puces à Anthropic."
     en: "Amazon, Microsoft and Google are counted in compute; the Musk group rents its chips to Anthropic."

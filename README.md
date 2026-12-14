@@ -117,10 +117,13 @@ make figures                              # every figure, SVG, PDF and PNG (need
 make check                                # consistency checks on every table of data/
 make dependence                           # the dependence ratio in time: results/dependence/ and its figures
 make cascade                              # the default cascade in money: results/cascade/ and its figures
+make test                                 # tests of csai.nature; every file of results/ against its published hash
 ```
 
 - `src/csai/amounts.py` reads the amounts as written in the tables (`13`, `≈ 41/yr`, `up to 40`, `at least 110`,
   `≈ 5–10`, `n.d.`) into low, mid and high values with a proof status.
+- `src/csai/nature.py` says what kind of money each amount is, its periodicity and the horizon of a commitment (see
+  [Nature and horizon of amounts](#nature-and-horizon-of-amounts)).
 - `src/csai/measures.py` computes the round-trip share, the Finn cycling index, the exposure of each seller, the
   concentration of buyers and the Monte Carlo ranges.
 - `src/csai/debt.py` computes the debt layer: totals, borrowers, lenders, collateral, maturities.
@@ -141,6 +144,42 @@ Amounts are in billions of US dollars. A yearly amount (`/yr`) counts for one ye
 five years in the robustness checks. "Low" keeps firm money only (a ceiling counts zero), "mid" is the headline the
 source prints, "high" takes every ceiling at face value. An amount marked `≈` is an estimate: the `calculation_en`
 column says how it was obtained and which assumptions it rests on.
+
+## Nature and horizon of amounts
+
+A sum of dollars sometimes means money already paid, sometimes a contract still to honor, sometimes a figure thrown
+out on a stage. The dataset keeps them apart. [`src/csai/nature.py`](src/csai/nature.py) reads each flow's status,
+amount and calculation note. It applies rules written in its code, in a fixed order, then the manual overrides of
+[`data/flows_nature_overrides.csv`](data/flows_nature_overrides.csv). Each override cites its source and the words
+that decide. The result, [`results/tables/flows_nature.csv`](results/tables/flows_nature.csv), is rebuilt by
+`make results`.
+
+- `amount_nature` is `paid`, `committed` or `announced`. A payment is a closed investment, a past or delivered purchase,
+  or a yearly purchase measured on a past period. A commitment is a signed contract, a promise filed with a regulator, a
+  lease or a tranche still to come. An announcement has no contract behind it: talks, letter of intent, memorandum of
+  understanding, scale target, export license, bid.
+- `periodicity` is `one_off`, `yearly` or `both`.
+- `horizon_years` is the length of a commitment. `horizon_source` says where it comes from: `published` when a source
+  states the duration, `end_date` when it gives the end date, `default` for the study's five years when neither is
+  known.
+
+Among the current flows, mid reading, a yearly amount counted one year, $579 billion is paid, $2,687 billion
+committed and $193 billion announced. A ceiling (“up to”) holds $525 billion of these amounts, an estimate (“≈”)
+$2,020 billion and yearly flows $338 billion. `results/measures.json` keeps these sums under `amount_nature`.
+
+The measures and the cascade read only the durations written in the form the code already read (“over 5 years”,
+“10-year”). Their results therefore stay those of the published study. The other durations and end dates are listed
+in `measures.json` under `amount_nature.horizon_not_used`. With them the yearly round-trip share would move from
+16.6% to 15.0%.
+
+The figures of amounts (loop, round trips, promises, exposure, chain, ASML) share one visual code, written in
+`src/csai/svg.py` (`nature_style`, `nature_bar`, `nature_band`) and `src/csai/figures.py` (`amount_label`,
+`nature_legend`). A solid fill marks money paid. A light fill edged in the hue marks a promise under contract. A white
+fill edged in the hue marks an amount with no firm money behind it: an announcement or the part of a promise above its
+guaranteed minimum, such as a ceiling. The labels add “≈” when estimates make up at least half of an amount, “up to”
+for a ceiling, “/yr” for a yearly flow and “over 5 yr” for the horizon of a commitment. No dashed line marks these
+nuances, because a dash reads as a border and fades in print. The book's figure scripts import these functions or copy
+them.
 
 ## Licenses
 

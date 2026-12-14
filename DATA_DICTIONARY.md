@@ -50,6 +50,41 @@ value. A floor stays at its floor in all three: nothing documents more.
 **Yearly flows.** A yearly amount counts for H years. The dataset's convention is H = 1. Every result that depends
 on H is given for H = 1 and H = 5 (the five-year span of the largest multi-year commitments).
 
+## `flows_nature_overrides.csv` (manual overrides of the nature of an amount)
+
+`csai.nature` derives the nature, periodicity and horizon of every company flow by rules; this table corrects the rows
+the rules classify badly, one row per flow. An empty cell keeps the value of the rules.
+
+| column | meaning |
+|---|---|
+| `flow_id` | the flow of `flows_companies.csv` |
+| `amount_nature` | `paid`, `committed` or `announced` |
+| `horizon_years`, `horizon_source` | the horizon in years and its origin (`published`, `end_date`, `default`, or `none` to remove it) |
+| `source_url` | the source of the flow |
+| `quote` | the words that decide, copied from the flow's `calculation_en`, which quotes or reads the source (`make check` finds them there) |
+| `reason` | why the rules got it wrong |
+
+## `results/tables/flows_nature.csv` (one row per company flow, 552)
+
+Written by `make results` (`csai.nature`). The columns copied from `flows_companies.csv` keep their meaning.
+
+| column | meaning |
+|---|---|
+| `amount_nature` | `paid` (money already paid: a closed investment, a past or delivered purchase, a yearly purchase measured on a past period), `committed` (a promise to pay: a signed contract, a filed commitment, a lease, an investment tranche still to come), `announced` (no contract: talks, letter of intent, memorandum, scale target, export license, bid) |
+| `nature_rule` | the rule that gave the nature, `r1` to `r6` (stated in `csai.nature.nature`), or `override` |
+| `bound`, `proof` | as in `flows_companies.csv`: a ceiling is `ceiling` (or `mixed` with an « up to » part), an estimate is `estimated` |
+| `periodicity` | `one_off`, `yearly`, `both`, empty when the amount is not disclosed |
+| `horizon_years` | length of a promise in years, empty when it does not apply (a paid amount, a yearly flow with no stated term) |
+| `horizon_source` | `published` (a source states the duration), `end_date` (a source gives the end date; the horizon runs from the flow's `date`), `default` (no source gives either: the study's five years), empty |
+| `horizon_legacy` | True when the duration is written in the form `csai.cascade` and `csai.measures` read (« over N years », « N-year »): only these feed their results |
+
+`results/measures.json` sums the current flows under `amount_nature`, mid reading, a yearly amount counted one year,
+in billions of US dollars. `by_nature_bn` and `by_nature_n` give the sums and counts by nature,
+`by_nature_and_kind_bn` splits them by kind of flow. `ceiling_bn`, `estimated_bn` and `yearly_bn` give what rests on a
+ceiling, on an estimate and on yearly flows. The three sometimes overlap. `crosstab_bn` crosses each of them with the
+nature. `horizon_not_used` lists the published or dated horizons the results do not read, with the yearly round-trip
+share they would give.
+
 ## `flows_states.csv` (one row per flow involving a state or a public vehicle, 142)
 
 | column | meaning |

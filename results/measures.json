@@ -1054,5 +1054,156 @@
    "coreweave",
    "oracle"
   ]
+ },
+ "amount_nature": {
+  "total_bn": 3458.954,
+  "by_nature_bn": {
+   "paid": 578.886,
+   "committed": 2686.758,
+   "announced": 193.31
+  },
+  "by_nature_n": {
+   "paid": 212,
+   "committed": 216,
+   "announced": 43
+  },
+  "by_nature_and_kind_bn": {
+   "purchase": {
+    "paid": 357.758,
+    "committed": 2587.728,
+    "announced": 190.86
+   },
+   "investment": {
+    "paid": 221.128,
+    "committed": 99.03,
+    "announced": 2.45
+   }
+  },
+  "ceiling_bn": 524.91,
+  "estimated_bn": 2020.423,
+  "yearly_bn": 337.523,
+  "undisclosed_n": 130,
+  "crosstab_bn": {
+   "paid": {
+    "ceiling": 15.48,
+    "estimated": 390.925,
+    "yearly": 274.768
+   },
+   "committed": {
+    "ceiling": 384.08,
+    "estimated": 1498.638,
+    "yearly": 45.48
+   },
+   "announced": {
+    "ceiling": 125.35,
+    "estimated": 130.86,
+    "yearly": 17.275
+   }
+  },
+  "horizon_not_used": {
+   "flows": {
+    "C106": {
+     "years": 8.0,
+     "source": "published",
+     "stock_mid_bn": 40.6
+    },
+    "C107": {
+     "years": 6.3,
+     "source": "end_date",
+     "stock_mid_bn": 17.4
+    },
+    "C154": {
+     "years": 2.75,
+     "source": "published",
+     "stock_mid_bn": 30.0
+    },
+    "C185": {
+     "years": 5.2,
+     "source": "end_date",
+     "stock_mid_bn": 20.4
+    },
+    "C204": {
+     "years": 10.0,
+     "source": "end_date",
+     "stock_mid_bn": 110.0
+    },
+    "C206": {
+     "years": 7.3,
+     "source": "end_date",
+     "stock_mid_bn": 121.3
+    },
+    "C211": {
+     "years": 7.4,
+     "source": "end_date",
+     "stock_mid_bn": 44.6
+    },
+    "C227": {
+     "years": 8.5,
+     "source": "end_date",
+     "stock_mid_bn": 16.5
+    },
+    "C243": {
+     "years": 6.0,
+     "source": "published",
+     "stock_mid_bn": 10.0
+    },
+    "C244": {
+     "years": 6.3,
+     "source": "end_date",
+     "stock_mid_bn": 35.2
+    },
+    "C254": {
+     "years": 2.0,
+     "source": "published",
+     "stock_mid_bn": 0.14
+    },
+    "C278": {
+     "years": 4.0,
+     "source": "published",
+     "stock_mid_bn": 0.4
+    },
+    "C279": {
+     "years": 7.0,
+     "source": "published",
+     "stock_mid_bn": 2.5
+    },
+    "C293": {
+     "years": 5.0,
+     "source": "published",
+     "stock_mid_bn": 0.1
+    },
+    "C323": {
+     "years": 3.0,
+     "source": "end_date",
+     "stock_mid_bn": 7.4
+    },
+    "C397": {
+     "years": 5.0,
+     "source": "published",
+     "stock_mid_bn": 7.0
+    },
+    "C403": {
+     "years": 5.0,
+     "source": "published",
+     "stock_mid_bn": 7.0
+    },
+    "C456": {
+     "years": 3.0,
+     "source": "published",
+     "stock_mid_bn": 3.1
+    },
+    "C457": {
+     "years": 5.0,
+     "source": "published",
+     "stock_mid_bn": 10.0
+    },
+    "A46": {
+     "years": 4.0,
+     "source": "published",
+     "stock_mid_bn": 1.2
+    }
+   },
+   "roundtrip_share_default_5y_if_used": 0.15
+  }
  }
 }

@@ -21,7 +21,8 @@ __license__ = "BSD-3-Clause"
 
 from .. import svg as S
 from ..figures import (CHAIN_LAB, LABEL, LENDER_COL, LENDER_TYPES, LIGHT, NEUTRAL, SMALL, chain_rows, chain_text,
-                       col_size, fmt, logo_or_name, name, nodes, pct)
+                       col_size, current_flows, fmt, logo_or_name, mostly_estimated, name, nature_legend, nodes,
+                       parts_of, pct)
 from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
@@ -52,6 +53,8 @@ def figure(lang: str) -> S.Svg:
     nd = nodes()
     ch = chain_rows()
     tx = chain_text(lang, ch, nd)
+    cf = current_flows(1.0)
+    cf = cf[(cf.kind == "purchase") & (cf.source == CHAIN_LAB)]   # the lab's promises, for the « ≈ » of each amount
     # Provisional height of 100: the real one is set at the end, once every block is placed.
     s = S.Svg(W, 100, tx["title"], tx["desc"], lang)
 
@@ -102,7 +105,8 @@ def figure(lang: str) -> S.Svg:
         # Baseline of the three numbers, level with the middle of the logo.
         base = y + 17
         v = r.promised_mid
-        s.text(cA, base, fmt(v, lang, 0 if v >= 10 else 1), size=SMALL, role="mono", anchor="end")
+        s.text(cA, base, fmt(v, lang, 0 if v >= 10 else 1, mostly_estimated(parts_of(cf[cf.target == i]))), size=SMALL,
+               role="mono", anchor="end")
         s.text(cS, base, pct(r.share_of_seller_inflow, lang), size=SMALL, role="mono", anchor="middle")
         # Ratio decimals: three below 0.1, two below 1, one above.
         rv = r.promised_over_value
@@ -134,6 +138,8 @@ def figure(lang: str) -> S.Svg:
     s.rect(L, y + 12, gw * tx["it"] / tx["g"], 16, fill=S.LAYER_COLOR["hardware"])
     y = s.lines(L, y + 48, S.wrap(tx["gdp_bar"][0] + ", " + tx["gdp_bar"][1], R - L, SMALL, "sans"), size=SMALL)
     ny = s.lines(L, y + 30, S.wrap(tx["note"], R - L, SMALL, "serif"), size=SMALL, role="serif")
+    # the « ≈ » of the promised amounts (the phone figure draws no band, so no swatch)
+    ny = nature_legend(s, L, ny + 30, lang, NEUTRAL, R - L, swatches=False)
     # Final height: 14 units under the note.
     s.h = ny + 14
     return s

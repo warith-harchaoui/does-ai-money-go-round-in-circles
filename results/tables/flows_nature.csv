@@ -1,0 +1,553 @@
+flow_id,source,target,kind,status,current,amount_text_en,amount_text_fr,amount_nature,nature_rule,bound,proof,periodicity,horizon_years,horizon_source,horizon_legacy,stock_mid,yearly_mid
+C001,nvidia,amd,purchase,past,False,≈ 0.1,"≈ 0,1",paid,r2,exact,estimated,one_off,,,False,0.1,0.0
+C002,nvidia,intel,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C003,nvidia,intel,investment,active,True,5,5,paid,r3,exact,reported,one_off,,,False,5.0,0.0
+C004,nvidia,micron,purchase,active,True,≈ 8/yr,≈ 8/an,paid,r5,exact,estimated,yearly,,,False,0.0,8.0
+C005,nvidia,groq,purchase,active,True,≈ 20,≈ 20,paid,r6,exact,estimated,one_off,,,False,20.0,0.0
+C006,nvidia,groq,investment,announced,True,up to 0.35,"jusqu'à 0,35",announced,r1,ceiling,reported,one_off,,,False,0.35,0.0
+C007,nvidia,microsoft,purchase,reduced,True,≈ 0.55/yr,"≈ 0,55/an",committed,r5,exact,estimated,yearly,,,False,0.0,0.55
+C008,nvidia,amazon,purchase,active,True,≈ 0.55/yr,"≈ 0,55/an",committed,r5,exact,estimated,yearly,,,False,0.0,0.55
+C009,nvidia,oracle,purchase,reduced,True,≈ 0.55/yr,"≈ 0,55/an",committed,r5,exact,estimated,yearly,,,False,0.0,0.55
+C010,nvidia,oracle,investment,mentioned,False,n.d.,n.p.,announced,r1,none,undisclosed,,,,False,,
+C011,nvidia,google,purchase,reduced,True,≈ 0.55/yr,"≈ 0,55/an",committed,r5,exact,estimated,yearly,,,False,0.0,0.55
+C012,nvidia,coreweave,purchase,active,True,6.3,"6,3",committed,r6,exact,reported,one_off,5.0,default,False,6.3,0.0
+C013,nvidia,coreweave,investment,active,True,≈ 2.35,"≈ 2,35",paid,r3,exact,estimated,one_off,,,False,2.35,0.0
+C014,nvidia,softbank,investment,active,True,1.5,"1,5",committed,r3,exact,reported,one_off,,,False,1.5,0.0
+C015,nvidia,crusoe,investment,active,True,≈ 0.09,"≈ 0,09",paid,r3,exact,estimated,one_off,,,False,0.09,0.0
+C016,nvidia,openai,purchase,active,True,≈ 0.12/yr,"≈ 0,12/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.12
+C017,nvidia,openai,investment,active,True,30‡,30‡,paid,r3,exact,reported,one_off,,,False,30.0,0.0
+C018,nvidia,anthropic,purchase,active,True,≈ 0.1/yr,"≈ 0,1/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.1
+C019,nvidia,anthropic,investment,active,True,up to 10,jusqu’à 10,committed,r3,ceiling,reported,one_off,,,False,10.0,0.0
+C020,nvidia,musk,investment,active,True,up to 2,jusqu’à 2,committed,r3,ceiling,reported,one_off,,,False,2.0,0.0
+C021,nvidia,scale,investment,active,True,≈ 0.05,"≈ 0,05",paid,r3,exact,estimated,one_off,,,False,0.05,0.0
+C022,nvidia,thinkingmachines,investment,active,True,at least ≈ 0.2,"au moins ≈ 0,2",paid,r3,floor,estimated,one_off,,,False,0.2,0.0
+C023,nvidia,meta,investment,active,True,3,3,paid,r3,exact,reported,one_off,,,False,3.0,0.0
+C024,nvidia,databricks,investment,active,True,≈ 0.04,"≈ 0,04",paid,r3,exact,estimated,one_off,,,False,0.04,0.0
+C025,nvidia,tsmc,purchase,active,True,≈ 23/yr,≈ 23/an,paid,r5,exact,estimated,yearly,,,False,0.0,23.0
+C026,nvidia,foxconn,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,4.0,published,False,,
+C027,nvidia,skhynix,purchase,active,True,≈ 33–37/yr,≈ 33–37/an,paid,r5,range,estimated,yearly,,,False,0.0,35.0
+C028,nvidia,samsung,purchase,active,True,≈ 10/yr,≈ 10/an,paid,r5,exact,estimated,yearly,,,False,0.0,10.0
+C029,nvidia,arm,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C031,nvidia,nscale,investment,active,True,≈ 0.8,"≈ 0,8",paid,r3,exact,estimated,one_off,,,False,0.8,0.0
+C032,nvidia,nebius,investment,active,True,≈ 2,≈ 2,paid,r3,exact,estimated,one_off,,,False,2.0,0.0
+C033,nvidia,poolside,purchase,active,True,6,6,committed,r6,exact,reported,one_off,5.0,default,False,6.0,0.0
+C034,nvidia,poolside,investment,active,True,up to 1,jusqu’à 1,committed,r3,ceiling,reported,one_off,,,False,1.0,0.0
+C035,nvidia,mistral,investment,active,True,≈ 0.07,"≈ 0,07",paid,r3,exact,estimated,one_off,,,False,0.07,0.0
+C036,nvidia,bfl,investment,active,True,≈ 0.02,"≈ 0,02",paid,r3,exact,estimated,one_off,,,False,0.02,0.0
+C037,nvidia,synthesia,investment,active,True,≈ 0.02,"≈ 0,02",paid,r3,exact,estimated,one_off,,,False,0.02,0.0
+C038,nvidia,cohere,investment,active,True,≈ 0.03,"≈ 0,03",paid,r3,exact,estimated,one_off,,,False,0.03,0.0
+C039,amd,micron,purchase,active,True,≈ 2/yr,≈ 2/an,paid,r5,exact,estimated,yearly,,,False,0.0,2.0
+C040,amd,cerebras,investment,active,True,≈ 0.08,"≈ 0,08",paid,r3,exact,estimated,one_off,,,False,0.08,0.0
+C041,amd,microsoft,purchase,active,True,≈ 0.05/yr,"≈ 0,05/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.05
+C042,amd,google,purchase,active,True,≈ 0.04/yr,"≈ 0,04/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.04
+C043,amd,anthropic,purchase,active,True,≈ 0.05/yr,"≈ 0,05/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.05
+C044,amd,anthropic,investment,active,True,up to 5,jusqu’à 5,committed,r3,ceiling,reported,one_off,,,False,5.0,0.0
+C045,amd,musk,investment,active,True,≈ 0.1,"≈ 0,1",paid,r3,exact,estimated,one_off,,,False,0.1,0.0
+C046,amd,scale,investment,active,True,≈ 0.05,"≈ 0,05",paid,r3,exact,estimated,one_off,,,False,0.05,0.0
+C047,amd,thinkingmachines,investment,active,True,≈ 0.2,"≈ 0,2",paid,r3,exact,estimated,one_off,,,False,0.2,0.0
+C048,amd,meta,investment,active,True,1,1,paid,r3,exact,reported,one_off,,,False,1.0,0.0
+C049,amd,tsmc,purchase,active,True,≈ 8.5/yr,"≈ 8,5/an",paid,r5,exact,estimated,yearly,,,False,0.0,8.5
+C050,amd,samsung,purchase,active,True,≈ 2.5/yr,"≈ 2,5/an",paid,r5,exact,estimated,yearly,,,False,0.0,2.5
+C052,amd,cohere,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C053,amd,cohere,investment,active,True,≈ 0.04,"≈ 0,04",paid,r3,exact,estimated,one_off,,,False,0.04,0.0
+C054,broadcom,anthropic,investment,active,True,≈ 1,≈ 1,paid,r3,exact,estimated,one_off,,,False,1.0,0.0
+C055,broadcom,tsmc,purchase,active,True,≈ 8.5/yr,"≈ 8,5/an",paid,r5,exact,estimated,yearly,,,False,0.0,8.5
+C056,broadcom,skhynix,purchase,active,True,≈ 6/yr,≈ 6/an,paid,override,exact,estimated,yearly,,,False,0.0,6.0
+C057,broadcom,samsung,purchase,active,True,≈ 6/yr,≈ 6/an,paid,r5,exact,estimated,yearly,,,False,0.0,6.0
+C058,intel,nvidia,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C059,intel,scale,investment,active,True,≈ 0.05,"≈ 0,05",paid,r3,exact,estimated,one_off,,,False,0.05,0.0
+C060,intel,tsmc,purchase,active,True,≈ 7/yr,≈ 7/an,paid,r5,exact,estimated,yearly,,,False,0.0,7.0
+C061,intel,asml,purchase,active,True,≈ 2.3/yr,"≈ 2,3/an",paid,r5,exact,estimated,yearly,,,False,0.0,2.3
+C062,intel,asml,investment,past,False,≈ 3.1,"≈ 3,1",paid,r2,exact,estimated,one_off,,,False,3.1,0.0
+C064,intel,reliance,investment,past,False,≈ 0.25,"≈ 0,25",paid,r2,exact,estimated,one_off,,,False,0.25,0.0
+C065,intel,tata,purchase,announced,True,n.d.,n.p.,announced,r1,none,undisclosed,,5.0,default,False,,
+C066,micron,anthropic,investment,active,True,≈ 1,≈ 1,paid,r3,exact,estimated,one_off,,,False,1.0,0.0
+C067,micron,tsmc,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C068,micron,asml,purchase,active,True,≈ 2/yr,≈ 2/an,paid,r5,exact,estimated,yearly,,,False,0.0,2.0
+C069,micron,tata,purchase,active,True,≈ 0.3–0.5,"≈ 0,3–0,5",committed,r6,range,estimated,one_off,5.0,default,False,0.4,0.0
+C070,groq,nvidia,purchase,active,True,≈ 5,≈ 5,committed,r6,exact,estimated,one_off,5.0,default,False,5.0,0.0
+C071,groq,samsung,purchase,active,True,≈ 0.15–0.2,"≈ 0,15–0,2",committed,r6,range,estimated,one_off,5.0,default,False,0.175,0.0
+C072,arista,broadcom,purchase,active,True,≈ 1/yr,≈ 1/an,paid,r5,exact,estimated,yearly,,,False,0.0,1.0
+C073,cerebras,tsmc,purchase,active,True,≈ 0.1–0.3/yr,"≈ 0,1–0,3/an",paid,override,range,estimated,yearly,,,False,0.0,0.2
+C074,cisco,groq,investment,active,True,≈ 0.1,"≈ 0,1",paid,r3,exact,estimated,one_off,,,False,0.1,0.0
+C076,cisco,openai,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C077,cisco,anthropic,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C078,cisco,anthropic,investment,active,True,≈ 0.1–0.3,"≈ 0,1–0,3",paid,r3,range,estimated,one_off,,,False,0.2,0.0
+C079,cisco,musk,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+C080,cisco,scale,investment,active,True,≈ 0.05,"≈ 0,05",paid,r3,exact,estimated,one_off,,,False,0.05,0.0
+C081,cisco,thinkingmachines,investment,active,True,≈ 0.1–0.2,"≈ 0,1–0,2",paid,r3,range,estimated,one_off,,,False,0.15,0.0
+C082,cisco,mistral,investment,active,True,≈ 0.05,"≈ 0,05",paid,r3,exact,estimated,one_off,,,False,0.05,0.0
+C083,cisco,cohere,investment,active,True,≈ 0.05,"≈ 0,05",paid,r3,exact,estimated,one_off,,,False,0.05,0.0
+C084,microsoft,nvidia,purchase,active,True,≈ 41/yr,≈ 41/an,paid,r5,exact,estimated,yearly,,,False,0.0,41.0
+C085,microsoft,amd,purchase,active,True,≈ 5–10,≈ 5 à 10,committed,r6,range,estimated,one_off,5.0,default,False,7.5,0.0
+C086,microsoft,intel,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C087,microsoft,arista,purchase,active,True,≈ 2.34/yr,"≈ 2,34/an",paid,r5,exact,estimated,yearly,,,False,0.0,2.34
+C088,microsoft,cisco,purchase,active,True,≈ 0.8/yr,"≈ 0,8/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.8
+C089,microsoft,amazon,purchase,active,True,≈ 0.3/yr,"≈ 0,3/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.3
+C090,microsoft,oracle,purchase,reduced,True,≈ 1.3/yr,"≈ 1,3/an",paid,r5,exact,estimated,yearly,,,False,0.0,1.3
+C091,microsoft,google,purchase,active,True,≈ 0.05/yr,"≈ 0,05/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.05
+C092,microsoft,coreweave,purchase,active,True,≈ 3.7/yr,"≈ 3,7/an",paid,r5,exact,estimated,yearly,,,False,0.0,3.7
+C093,microsoft,crusoe,purchase,active,True,≈ 1.1–1.5/yr,"≈ 1,1–1,5/an",committed,r5,range,estimated,yearly,,,False,0.0,1.3
+C094,microsoft,openai,purchase,past,False,≈ 1/yr,≈ 1/an,paid,r2,exact,estimated,yearly,,,False,0.0,1.0
+C095,microsoft,openai,investment,active,True,13,13,paid,r3,exact,reported,one_off,,,False,13.0,0.0
+C096,microsoft,anthropic,purchase,active,True,≈ 2/yr,≈ 2/an,paid,r5,exact,estimated,yearly,,,False,0.0,2.0
+C097,microsoft,anthropic,investment,active,True,up to 5 + 1,jusqu’à 5 + 1,committed,r3,mixed,reported,one_off,,,False,6.0,0.0
+C098,microsoft,musk,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C099,microsoft,scale,purchase,reduced,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C100,microsoft,meta,purchase,active,True,≈ 0.01/yr,"≈ 0,01/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.01
+C101,microsoft,meta,investment,past,False,0.24,"0,24",paid,r2,exact,reported,one_off,,,False,0.24,0.0
+C102,microsoft,databricks,investment,active,True,≈ 0.03–0.04,"≈ 0,03–0,04",paid,r3,range,estimated,one_off,,,False,0.035,0.0
+C103,microsoft,skhynix,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,published,False,,
+C104,microsoft,samsung,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C105,microsoft,arm,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C106,microsoft,nscale,purchase,active,True,≈ 40.6,"≈ 40,6",committed,r6,exact,estimated,one_off,8.0,published,False,40.6,0.0
+C107,microsoft,nebius,purchase,active,True,17.4,"17,4",committed,r6,exact,reported,one_off,6.3,end_date,False,17.4,0.0
+C108,microsoft,mistral,purchase,active,True,at least 2,au moins 2,committed,r6,floor,reported,one_off,5.0,default,False,2.0,0.0
+C109,microsoft,mistral,investment,active,True,0.016 + n.d.,"0,016 + n.p.",paid,r3,partial,reported,one_off,,,False,0.016,0.0
+C110,microsoft,bfl,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C111,microsoft,g42,purchase,announced,True,≈ 0.3–0.45/yr,"≈ 0,3–0,45/an",committed,r4,range,estimated,yearly,,,False,0.0,0.375
+C112,microsoft,g42,investment,active,True,1.5,"1,5",paid,r3,exact,reported,one_off,,,False,1.5,0.0
+C113,amazon,nvidia,purchase,active,True,≈ 165,≈ 165,committed,r6,exact,estimated,one_off,5.0,default,False,165.0,0.0
+C114,amazon,amd,purchase,active,True,≈ 1.5/yr,"≈ 1,5/an",paid,r5,exact,estimated,yearly,,,False,0.0,1.5
+C115,amazon,broadcom,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C116,amazon,intel,purchase,announced,True,at least 2,au moins 2,announced,r1,floor,reported,one_off,5.0,default,False,2.0,0.0
+C117,amazon,cerebras,purchase,announced,True,up to 0.08/yr,"jusqu'à 0,08/an",committed,r4,ceiling,reported,yearly,5.0,published,False,0.0,0.08
+C118,amazon,microsoft,purchase,active,True,≈ 0.2/yr,"≈ 0,2/an",committed,r5,exact,estimated,yearly,5.0,published,False,0.0,0.2
+C119,amazon,oracle,purchase,active,True,≈ 0.2/yr,"≈ 0,2/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.2
+C120,amazon,google,purchase,active,True,≈ 1.5/yr,"≈ 1,5/an",paid,r5,exact,estimated,yearly,,,False,0.0,1.5
+C121,amazon,openai,purchase,active,True,≈ 0.3/yr,"≈ 0,3/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.3
+C122,amazon,openai,investment,active,True,50,50,paid,r3,exact,reported,one_off,,,False,50.0,0.0
+C123,amazon,anthropic,purchase,active,True,≈ 1/yr,≈ 1/an,paid,r5,exact,estimated,yearly,,,False,0.0,1.0
+C124,amazon,anthropic,investment,active,True,18 + up to 15,18 + jusqu’à 15,committed,r3,mixed,reported,one_off,,,False,33.0,0.0
+C125,amazon,musk,purchase,active,True,≈ 1,≈ 1,committed,r6,exact,estimated,one_off,5.0,default,False,1.0,0.0
+C126,amazon,scale,investment,active,True,≈ 0.02–0.05,"≈ 0,02–0,05",paid,r3,range,estimated,one_off,,,False,0.035,0.0
+C127,amazon,meta,purchase,active,True,≈ 1/yr,≈ 1/an,paid,r5,exact,estimated,yearly,,,False,0.0,1.0
+C128,amazon,databricks,investment,active,True,≈ 0.05–0.1,"≈ 0,05–0,1",paid,r3,range,estimated,one_off,,,False,0.075,0.0
+C129,amazon,arm,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C130,oracle,nvidia,purchase,active,True,≈ 40,≈ 40,committed,r6,exact,estimated,one_off,5.0,default,False,40.0,0.0
+C131,oracle,amd,purchase,active,True,≈ 3.5,"≈ 3,5",committed,r6,exact,estimated,one_off,5.0,default,False,3.5,0.0
+C132,oracle,arista,purchase,active,True,up to 0.9/yr,"jusqu'à 0,9/an",paid,r5,ceiling,reported,yearly,,,False,0.0,0.9
+C133,oracle,google,purchase,announced,True,≈ 40,≈ 40,announced,r4,exact,estimated,one_off,5.0,default,False,40.0,0.0
+C134,oracle,supermicro,purchase,past,False,≈ 1.1–1.4,"≈ 1,1 à 1,4",paid,r2,range,estimated,one_off,,,False,1.25,0.0
+C135,oracle,hpe,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C137,oracle,crusoe,purchase,active,True,≈ 1.5–2/yr,"≈ 1,5–2/an",paid,r5,range,estimated,yearly,,,False,0.0,1.75
+C138,oracle,openai,purchase,active,True,≈ 0.3/yr,"≈ 0,3/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.3
+C139,oracle,musk,purchase,active,True,≈ 0.05/yr,"≈ 0,05/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.05
+C140,oracle,foxconn,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C141,oracle,g42,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C142,oracle,cohere,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C143,oracle,cohere,investment,active,True,≈ 0.03,"≈ 0,03",paid,r3,exact,estimated,one_off,,,False,0.03,0.0
+C144,google,nvidia,purchase,active,True,up to ≈ 55,jusqu’à ≈ 55,announced,r1,ceiling,estimated,one_off,5.0,default,False,55.0,0.0
+C145,google,amd,purchase,active,True,≈ 1/yr,≈ 1/an,paid,r5,exact,estimated,yearly,,,False,0.0,1.0
+C146,google,broadcom,purchase,active,True,≈ 20,≈ 20,paid,override,exact,estimated,one_off,,,False,20.0,0.0
+C147,google,intel,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C148,google,oracle,purchase,active,True,≈ 0.2/yr,"≈ 0,2/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.2
+C149,google,coreweave,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C150,google,softbank,purchase,active,True,≈ 0.08/yr,"≈ 0,08/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.08
+C151,google,openai,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C152,google,anthropic,purchase,active,True,≈ 0.8/yr,"≈ 0,8/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.8
+C153,google,anthropic,investment,active,True,up to 40,jusqu’à 40,committed,r3,ceiling,reported,one_off,,,False,40.0,0.0
+C154,google,musk,purchase,active,True,≈ 30,≈ 30,committed,r6,exact,estimated,one_off,2.75,published,False,30.0,0.0
+C155,google,musk,investment,active,True,0.9,"0,9",paid,r3,exact,reported,one_off,,,False,0.9,0.0
+C156,google,scale,purchase,past,False,≈ 0.2,"≈ 0,2",paid,r2,exact,estimated,one_off,,,False,0.2,0.0
+C157,google,databricks,investment,active,True,≈ 0.05–0.1,"≈ 0,05–0,1",paid,r3,range,estimated,one_off,,,False,0.075,0.0
+C158,google,foxconn,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C159,google,skhynix,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,published,False,,
+C160,google,samsung,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C161,google,arm,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C163,google,synthesia,investment,active,True,≈ 0.06–0.1,"≈ 0,06–0,1",paid,r3,range,estimated,one_off,,,False,0.08,0.0
+C164,google,jd,investment,past,False,0.55,"0,55",paid,r2,exact,reported,one_off,,,False,0.55,0.0
+C165,google,reliance,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C166,google,reliance,investment,past,False,4.55,"4,55",paid,r2,exact,reported,one_off,,,False,4.55,0.0
+C167,coreweave,nvidia,purchase,active,True,≈ 15,≈ 15,paid,r6,exact,estimated,one_off,,,False,15.0,0.0
+C168,coreweave,dell,purchase,active,True,≈ 3–6/yr,≈ 3–6/an,paid,r5,range,estimated,yearly,,,False,0.0,4.5
+C169,coreweave,poolside,purchase,past,False,n.d.,n.p.,announced,r1,none,undisclosed,,5.0,default,False,,
+C170,hpe,broadcom,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C171,hpe,aleph,investment,active,True,≈ 0.01–0.03,"≈ 0,01–0,03",paid,r3,range,estimated,one_off,,,False,0.02,0.0
+C172,crusoe,nvidia,purchase,active,True,n.d.,n.p.,paid,r6,none,undisclosed,,,,False,,
+C173,crusoe,amd,purchase,active,True,≈ 0.4,"≈ 0,4",paid,override,exact,estimated,one_off,,,False,0.4,0.0
+C174,dell,nscale,investment,active,True,≈ 0.2,"≈ 0,2",paid,r3,exact,estimated,one_off,,,False,0.2,0.0
+C175,openai,nvidia,purchase,active,True,≈ 200,≈ 200,committed,r6,exact,estimated,one_off,5.0,default,False,200.0,0.0
+C176,openai,amd,purchase,active,True,≈ 90†,≈ 90†,committed,r6,exact,estimated,one_off,5.0,published,True,90.0,0.0
+C178,openai,broadcom,purchase,active,True,≈ 200–500,≈ 200–500,committed,r6,range,estimated,one_off,5.0,default,False,350.0,0.0
+C179,openai,cerebras,purchase,active,True,over 10 (up to 20),plus de 10 (jusqu'à 20),committed,r6,with_high,reported,one_off,5.0,default,False,10.0,0.0
+C181,openai,microsoft,purchase,active,True,250 + ≈ 7/yr,250 + ≈ 7/an,committed,r6,exact,estimated,both,5.0,default,False,250.0,7.0
+C182,openai,amazon,purchase,active,True,138,138,committed,r6,exact,reported,one_off,5.0,default,False,138.0,0.0
+C183,openai,oracle,purchase,active,True,over 300,plus de 300,committed,r6,floor,reported,one_off,5.0,published,True,300.0,0.0
+C184,openai,google,purchase,active,True,≈ 2/yr,≈ 2/an,committed,r5,exact,estimated,yearly,,,False,0.0,2.0
+C185,openai,coreweave,purchase,active,True,18.4–22.4,"18,4 à 22,4",committed,r6,range,reported,one_off,5.2,end_date,False,20.4,0.0
+C186,openai,coreweave,investment,active,True,0.35,"0,35",paid,r3,exact,reported,one_off,,,False,0.35,0.0
+C187,openai,softbank,purchase,announced,True,≈ 2/yr,≈ 2/an,committed,r4,exact,estimated,yearly,,,False,0.0,2.0
+C188,openai,softbank,investment,active,True,0.5,"0,5",paid,r3,exact,reported,one_off,,,False,0.5,0.0
+C189,openai,anthropic,purchase,past,False,≈ 0.005/yr,"≈ 0,005/an",paid,r2,exact,estimated,yearly,,,False,0.0,0.005
+C190,openai,musk,purchase,past,False,≈ 0.002/yr,"≈ 0,002/an",paid,r2,exact,estimated,yearly,,,False,0.0,0.002
+C191,openai,scale,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C192,openai,meta,purchase,active,True,≈ 0.15/yr,"≈ 0,15/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.15
+C193,openai,apple,purchase,active,True,≈ 0.45/yr,"≈ 0,45/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.45
+C195,openai,skhynix,purchase,announced,True,n.d.,n.p.,announced,r1,none,undisclosed,,5.0,default,False,,
+C196,openai,samsung,purchase,announced,True,n.d.,n.p.,announced,r1,none,undisclosed,,5.0,default,False,,
+C197,openai,nscale,purchase,past,False,n.d.,n.p.,announced,r1,none,undisclosed,,5.0,default,False,,
+C198,openai,g42,purchase,announced,True,≈ 0.3–0.5/yr,"≈ 0,3–0,5/an",committed,r4,range,estimated,yearly,,,False,0.0,0.4
+C199,openai,tata,purchase,active,True,≈ 0.15/yr,"≈ 0,15/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.15
+C200,anthropic,amd,purchase,active,True,over 20,plus de 20,committed,r6,floor,reported,one_off,5.0,default,False,20.0,0.0
+C201,anthropic,broadcom,purchase,announced,True,21,21,committed,r4,exact,reported,one_off,5.0,default,False,21.0,0.0
+C202,anthropic,arista,purchase,active,True,≈ 0.35/yr,"≈ 0,35/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.35
+C203,anthropic,microsoft,purchase,active,True,at least 47.2,"au moins 47,2",committed,r6,floor,reported,one_off,5.0,default,False,47.2,0.0
+C204,anthropic,amazon,purchase,active,True,at least 110,au moins 110,committed,r6,floor,reported,one_off,10.0,end_date,False,110.0,0.0
+C206,anthropic,google,purchase,active,True,at least 121.3,"au moins 121,3",committed,r6,floor,reported,one_off,7.3,end_date,False,121.3,0.0
+C207,anthropic,coreweave,purchase,active,True,≈ 2–7,≈ 2–7,committed,r6,range,estimated,one_off,5.0,default,False,4.5,0.0
+C208,anthropic,openai,purchase,past,False,≈ 0.001,"≈ 0,001",paid,r2,exact,estimated,one_off,,,False,0.001,0.0
+C209,anthropic,musk,purchase,active,True,up to 120.5,"jusqu’à 120,5",committed,r6,ceiling,reported,one_off,5.0,default,False,120.5,0.0
+C210,anthropic,meta,purchase,talks,False,≈ 5/yr,≈ 5/an,announced,r1,exact,estimated,yearly,2.0,published,True,0.0,5.0
+C211,anthropic,nscale,purchase,active,True,up to ≈ 44.6,"jusqu’à ≈ 44,6",committed,r6,ceiling,estimated,one_off,7.4,end_date,False,44.6,0.0
+C212,anthropic,fluidstack,purchase,active,True,up to 50,jusqu’à 50,announced,override,ceiling,reported,one_off,5.0,default,False,50.0,0.0
+C213,musk,nvidia,purchase,active,True,≈ 14 (up to ≈ 36),≈ 14 (jusqu'à ≈ 36),paid,override,with_high,estimated,one_off,,,False,14.0,0.0
+C214,musk,amd,purchase,active,True,≈ 0.2/yr,"≈ 0,2/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.2
+C215,musk,intel,purchase,announced,True,n.d.,n.p.,committed,r4,none,undisclosed,,5.0,default,False,,
+C216,musk,microsoft,purchase,active,True,≈ 0.35/yr,"≈ 0,35/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.35
+C217,musk,amazon,purchase,active,True,≈ 0.09/yr,"≈ 0,09/an",committed,r5,exact,estimated,yearly,5.5,published,False,0.0,0.09
+C218,musk,oracle,purchase,past,False,≈ 0.5/yr,"≈ 0,5/an",paid,r2,exact,estimated,yearly,,,False,0.0,0.5
+C219,musk,google,purchase,active,True,≈ 0.2/yr,"≈ 0,2/an",committed,r5,exact,estimated,yearly,5.0,published,False,0.0,0.2
+C220,musk,supermicro,purchase,active,True,≈ 1.5,"≈ 1,5",paid,r6,exact,estimated,one_off,,,False,1.5,0.0
+C221,musk,hpe,purchase,active,True,over 1,plus de 1,committed,r6,floor,reported,one_off,5.0,default,False,1.0,0.0
+C222,musk,dell,purchase,active,True,over 5,plus de 5,announced,override,floor,reported,one_off,5.0,default,False,5.0,0.0
+C223,musk,openai,purchase,past,False,≈ 0.2/yr,"≈ 0,2/an",paid,r2,exact,estimated,yearly,,,False,0.0,0.2
+C224,musk,openai,investment,mentioned,False,97.4,"97,4",announced,r1,exact,reported,one_off,,,False,97.4,0.0
+C225,musk,anthropic,purchase,active,True,≈ 3/yr,≈ 3/an,paid,r5,exact,estimated,yearly,,,False,0.0,3.0
+C226,musk,tsmc,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C227,musk,samsung,purchase,active,True,16.5,"16,5",committed,r6,exact,reported,one_off,8.5,end_date,False,16.5,0.0
+C228,musk,bfl,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C229,thinkingmachines,nvidia,purchase,active,True,at least ≈ 40,au moins ≈ 40,committed,r6,floor,estimated,one_off,5.0,default,False,40.0,0.0
+C230,thinkingmachines,google,purchase,active,True,1–9,1–9,committed,r6,range,reported,one_off,5.0,default,False,5.0,0.0
+C231,thinkingmachines,crusoe,purchase,active,True,0.065/yr,"0,065/an",paid,r5,exact,reported,yearly,,,False,0.0,0.065
+C232,meta,nvidia,purchase,active,True,≈ 20/yr,≈ 20/an,paid,r5,exact,estimated,yearly,,,False,0.0,20.0
+C233,meta,amd,purchase,active,True,up to 60†,jusqu’à 60†,committed,r6,ceiling,reported,one_off,5.0,published,True,60.0,0.0
+C235,meta,broadcom,purchase,active,True,≈ 3/yr,≈ 3/an,committed,r5,exact,estimated,yearly,,,False,0.0,3.0
+C236,meta,groq,purchase,active,True,up to 0.03/yr,"jusqu'à 0,03/an",paid,r5,ceiling,reported,yearly,,,False,0.0,0.03
+C237,meta,arista,purchase,active,True,≈ 1.44/yr,"≈ 1,44/an",paid,r5,exact,estimated,yearly,,,False,0.0,1.44
+C238,meta,cerebras,purchase,active,True,up to 0.07/yr,"jusqu'à 0,07/an",paid,r5,ceiling,reported,yearly,,,False,0.0,0.07
+C239,meta,cisco,purchase,active,True,≈ 0.9/yr,"≈ 0,9/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.9
+C240,meta,microsoft,purchase,active,True,≈ 0.4/yr,"≈ 0,4/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.4
+C241,meta,amazon,purchase,active,True,≈ 4/yr,≈ 4/an,paid,r5,exact,estimated,yearly,5.0,published,False,0.0,4.0
+C242,meta,oracle,purchase,talks,False,≈ 20,≈ 20,announced,r1,exact,estimated,one_off,5.0,default,False,20.0,0.0
+C243,meta,google,purchase,active,True,over 10 (up to ≈ 15),plus de 10 (jusqu'à ≈ 15),committed,r6,with_high,reported,one_off,6.0,published,False,10.0,0.0
+C244,meta,coreweave,purchase,active,True,≈ 35.2,"≈ 35,2",committed,r6,exact,estimated,one_off,6.3,end_date,False,35.2,0.0
+C245,meta,openai,purchase,active,True,≈ 0.3/yr,"≈ 0,3/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.3
+C246,meta,anthropic,purchase,active,True,≈ 3/yr,≈ 3/an,paid,r5,exact,estimated,yearly,,,False,0.0,3.0
+C247,meta,musk,purchase,mentioned,False,≈ 0.2,"≈ 0,2",announced,r4,exact,estimated,one_off,5.0,default,False,0.2,0.0
+C248,meta,scale,purchase,active,True,≈ 0.45/yr,"≈ 0,45/an",paid,r5,exact,estimated,yearly,5.0,published,False,0.0,0.45
+C249,meta,scale,investment,active,True,≈ 14.3,"≈ 14,3",paid,r3,exact,estimated,one_off,,,False,14.3,0.0
+C250,meta,databricks,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+C251,meta,arm,purchase,active,True,≈ 0.6/yr,"≈ 0,6/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.6
+C252,meta,fluidstack,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C253,meta,nebius,purchase,active,True,up to 30,jusqu’à 30,committed,r6,ceiling,reported,one_off,5.0,default,False,30.0,0.0
+C254,meta,bfl,purchase,active,True,0.14,"0,14",committed,r6,exact,reported,one_off,2.0,published,False,0.14,0.0
+C255,meta,reliance,purchase,active,True,≈ 0.2–0.4/yr,"≈ 0,2–0,4/an",committed,r5,range,estimated,yearly,2.0,published,False,0.0,0.3
+C256,meta,reliance,investment,active,True,≈ 0.03,"≈ 0,03",committed,r3,exact,estimated,one_off,,,False,0.03,0.0
+C257,apple,nvidia,purchase,active,True,≈ 1,≈ 1,committed,r6,exact,estimated,one_off,5.0,default,False,1.0,0.0
+C258,apple,amd,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C259,apple,broadcom,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C260,apple,intel,purchase,announced,True,up to ≈ 10/yr,jusqu'à ≈ 10/an,announced,r1,ceiling,estimated,yearly,,,False,0.0,10.0
+C261,apple,arista,purchase,active,True,≈ 0.35/yr,"≈ 0,35/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.35
+C262,apple,microsoft,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C263,apple,amazon,purchase,past,False,≈ 0.36/yr,"≈ 0,36/an",paid,r2,exact,estimated,yearly,5.0,published,False,0.0,0.36
+C264,apple,google,purchase,active,True,≈ 1.3/yr,"≈ 1,3/an",committed,r5,exact,estimated,yearly,,,False,0.0,1.3
+C265,apple,supermicro,purchase,active,True,≈ 0.5,"≈ 0,5",committed,r6,exact,estimated,one_off,5.0,default,False,0.5,0.0
+C266,apple,dell,purchase,active,True,≈ 0.5,"≈ 0,5",committed,r6,exact,estimated,one_off,5.0,default,False,0.5,0.0
+C267,apple,openai,investment,mentioned,False,n.d.,n.p.,announced,r1,none,undisclosed,,,,False,,
+C268,apple,anthropic,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C269,apple,musk,purchase,active,True,≈ 0.05/yr,"≈ 0,05/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.05
+C270,apple,tsmc,purchase,active,True,≈ 20/yr,≈ 20/an,paid,r5,exact,estimated,yearly,,,False,0.0,20.0
+C271,apple,foxconn,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C272,apple,arm,purchase,active,True,≈ 0.1/yr,"≈ 0,1/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.1
+C274,apple,cxmt,purchase,mentioned,False,n.d.,n.p.,announced,r1,none,undisclosed,,5.0,default,False,,
+C275,apple,alibaba,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C276,apple,didi,investment,past,False,1,1,paid,r2,exact,reported,one_off,,,False,1.0,0.0
+C277,apple,baidu,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C278,salesforce,amazon,purchase,active,True,0.4 + ≈ 2–3/yr,"0,4 + ≈ 2–3/an",committed,r6,mixed,estimated,both,4.0,published,False,0.4,2.5
+C279,salesforce,google,purchase,active,True,at least 2.5,"au moins 2,5",committed,r6,floor,reported,one_off,7.0,published,False,2.5,0.0
+C280,salesforce,crusoe,investment,active,True,≈ 0.03,"≈ 0,03",paid,r3,exact,estimated,one_off,,,False,0.03,0.0
+C281,salesforce,openai,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C282,salesforce,anthropic,purchase,active,True,≈ 0.03/yr,"≈ 0,03/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.03
+C283,salesforce,anthropic,investment,active,True,≈ 0.05,"≈ 0,05",paid,r3,exact,estimated,one_off,,,False,0.05,0.0
+C284,salesforce,databricks,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+C285,salesforce,mistral,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+C286,salesforce,bfl,investment,active,True,≈ 0.06–0.09,"≈ 0,06–0,09",paid,r3,range,estimated,one_off,,,False,0.075,0.0
+C287,salesforce,cohere,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+C288,databricks,microsoft,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C289,databricks,amazon,purchase,active,True,≈ 1/yr,≈ 1/an,paid,r5,exact,estimated,yearly,,,False,0.0,1.0
+C290,databricks,google,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,4.0,published,False,,
+C291,databricks,crusoe,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C292,databricks,openai,purchase,active,True,0.1,"0,1",committed,r6,exact,reported,one_off,5.0,default,False,0.1,0.0
+C293,databricks,anthropic,purchase,active,True,0.1,"0,1",committed,r6,exact,reported,one_off,5.0,published,False,0.1,0.0
+C294,databricks,mistral,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+C295,palantir,nvidia,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C296,palantir,microsoft,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C297,palantir,amazon,purchase,active,True,≈ 0.17/yr,"≈ 0,17/an",committed,r5,exact,estimated,yearly,10.0,published,False,0.0,0.17
+C298,palantir,oracle,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C299,palantir,google,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C300,palantir,anthropic,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C301,palantir,cohere,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C302,tsmc,nvidia,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C303,tsmc,anthropic,investment,active,True,≈ 0.5,"≈ 0,5",paid,r3,exact,estimated,one_off,,,False,0.5,0.0
+C304,tsmc,asml,purchase,active,True,≈ 8.8/yr,"≈ 8,8/an",paid,r5,exact,estimated,yearly,,,False,0.0,8.8
+C305,tsmc,asml,investment,past,False,≈ 1.1,"≈ 1,1",paid,r2,exact,estimated,one_off,,,False,1.1,0.0
+C308,foxconn,nvidia,purchase,active,True,up to 1.4,"jusqu’à 1,4",committed,r6,ceiling,reported,one_off,5.0,default,False,1.4,0.0
+C309,skhynix,anthropic,investment,active,True,≈ 0.7–1.4,"≈ 0,7–1,4",paid,r3,range,estimated,one_off,,,False,1.0499999999999998,0.0
+C310,skhynix,tsmc,purchase,active,True,≈ 0.4–0.8/yr,"≈ 0,4–0,8/an",paid,r5,range,estimated,yearly,,,False,0.0,0.6000000000000001
+C311,skhynix,asml,purchase,active,True,≈ 8,≈ 8,paid,r6,exact,estimated,one_off,,,False,8.0,0.0
+C312,samsung,nvidia,purchase,announced,True,≈ 2,≈ 2,announced,r4,exact,estimated,one_off,5.0,default,False,2.0,0.0
+C313,samsung,groq,investment,active,True,≈ 0.1,"≈ 0,1",paid,r3,exact,estimated,one_off,,,False,0.1,0.0
+C314,samsung,anthropic,investment,active,True,at least ≈ 1.4,"au moins ≈ 1,4",paid,r3,floor,estimated,one_off,,,False,1.4,0.0
+C315,samsung,palantir,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C316,samsung,asml,purchase,active,True,≈ 5.2/yr,"≈ 5,2/an",paid,r5,exact,estimated,yearly,,,False,0.0,5.2
+C317,samsung,asml,investment,past,False,≈ 0.6,"≈ 0,6",paid,r2,exact,estimated,one_off,,,False,0.6,0.0
+C319,samsung,mistral,investment,active,True,≈ 1.1,"≈ 1,1",paid,r3,exact,estimated,one_off,,,False,1.1,0.0
+C320,samsung,baidu,purchase,active,True,n.d.,n.p.,paid,r6,none,undisclosed,,,,False,,
+C321,asml,mistral,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C322,asml,mistral,investment,active,True,1.5 + n.d.,"1,5 + n.p.",paid,r3,partial,reported,one_off,,,False,1.5,0.0
+C323,nscale,nvidia,purchase,active,True,≈ 7.4,"≈ 7,4",committed,r6,exact,estimated,one_off,3.0,end_date,False,7.4,0.0
+C324,nscale,amd,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C325,nscale,dell,purchase,active,True,≈ 2.5,"≈ 2,5",committed,r6,exact,estimated,one_off,5.0,default,False,2.5,0.0
+C326,nscale,lenovo,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C327,fluidstack,nvidia,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C328,fluidstack,dell,purchase,active,True,≈ 0.08,"≈ 0,08",committed,r6,exact,estimated,one_off,5.0,default,False,0.08,0.0
+C329,nebius,nvidia,purchase,active,True,≈ 2.5/yr,"≈ 2,5/an",paid,r5,exact,estimated,yearly,,,False,0.0,2.5
+C330,nebius,amd,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C331,poolside,amazon,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C332,poolside,coreweave,purchase,past,False,n.d.,n.p.,announced,r1,none,undisclosed,,5.0,default,False,,
+C333,poolside,fluidstack,purchase,active,True,≈ 0.04/yr,"≈ 0,04/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.04
+C334,mistral,nvidia,purchase,active,True,≈ 0.8,"≈ 0,8",committed,r6,exact,estimated,one_off,5.0,default,False,0.8,0.0
+C335,mistral,cerebras,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C336,mistral,microsoft,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C337,mistral,coreweave,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C338,mistral,dell,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C339,mistral,fluidstack,purchase,past,False,≈ 0.4–0.8/yr,"≈ 0,4–0,8/an",paid,r2,range,estimated,yearly,,,False,0.0,0.6000000000000001
+C340,mistral,bfl,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C341,helsing,mistral,purchase,active,True,n.d.,n.p.,paid,r6,none,undisclosed,,,,False,,
+C342,bfl,crusoe,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C343,bfl,fluidstack,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C344,bfl,nebius,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C345,aleph,nvidia,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C346,aleph,amd,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C347,aleph,cerebras,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C348,aleph,schwarz,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C349,synthesia,amazon,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C350,synthesia,google,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C351,saab,helsing,purchase,active,True,≈ 0.1–1,"≈ 0,1 à 1",committed,r6,range,estimated,one_off,5.0,default,False,0.55,0.0
+C352,saab,helsing,investment,active,True,≈ 0.08 + n.d.,"≈ 0,08 + n.p.",paid,r3,partial,estimated,one_off,,,False,0.08,0.0
+C353,schwarz,nvidia,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C354,schwarz,aleph,investment,active,True,≈ 0.04–0.06,"≈ 0,04–0,06",paid,override,range,estimated,one_off,,,False,0.05,0.0
+C355,schwarz,cohere,investment,active,True,0.6,"0,6",paid,r3,exact,reported,one_off,,,False,0.6,0.0
+C356,sap,nvidia,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C357,sap,microsoft,purchase,active,True,≈ 0.6–0.9/yr,"≈ 0,6–0,9/an",committed,r5,range,estimated,yearly,,,False,0.0,0.75
+C358,sap,amazon,purchase,active,True,≈ 0.5–0.7/yr,"≈ 0,5–0,7/an",committed,r5,range,estimated,yearly,,,False,0.0,0.6
+C359,sap,google,purchase,active,True,≈ 0.3–0.6/yr,"≈ 0,3–0,6/an",committed,r5,range,estimated,yearly,,,False,0.0,0.4499999999999999
+C360,sap,openai,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C361,sap,anthropic,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+C362,sap,databricks,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C363,sap,palantir,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C364,sap,mistral,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C365,sap,aleph,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C366,sap,aleph,investment,active,True,≈ 0.01–0.02,"≈ 0,01–0,02",paid,override,range,estimated,one_off,,,False,0.015,0.0
+C367,sap,alibaba,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C368,sap,cohere,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C369,sap,cohere,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+C370,bosch,nvidia,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C371,bosch,microsoft,purchase,announced,True,n.d.,n.p.,announced,r1,none,undisclosed,,5.0,default,False,,
+C372,bosch,google,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C373,bosch,aleph,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C374,bosch,aleph,investment,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C375,cxmt,asml,purchase,mentioned,False,≈ 2.5–4.6/yr,"≈ 2,5–4,6/an",announced,r4,range,estimated,yearly,3.0,published,False,0.0,3.55
+C376,huawei,intel,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C377,huawei,tsmc,purchase,past,False,≈ 0.5,"≈ 0,5",paid,r2,exact,estimated,one_off,,,False,0.5,0.0
+C378,huawei,samsung,purchase,past,False,≈ 0.7,"≈ 0,7",paid,r2,exact,estimated,one_off,,,False,0.7,0.0
+C379,huawei,cxmt,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C380,huawei,cambricon,purchase,past,False,≈ 0.02,"≈ 0,02",paid,r2,exact,estimated,one_off,2.0,published,False,0.02,0.0
+C381,huawei,smic,purchase,active,True,≈ 0.3/yr,"≈ 0,3/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.3
+C382,cambricon,smic,purchase,active,True,≈ 0.15/yr,"≈ 0,15/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.15
+C383,smic,asml,purchase,active,True,≈ 1.2/yr,"≈ 1,2/an",paid,r5,exact,estimated,yearly,,,False,0.0,1.2
+C384,lenovo,nscale,investment,active,True,≈ 0.1,"≈ 0,1",paid,r3,exact,estimated,one_off,,,False,0.1,0.0
+C385,lenovo,cxmt,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C386,lenovo,zhipu,investment,active,True,≈ 0.014,"≈ 0,014",paid,r3,exact,estimated,one_off,,,False,0.014,0.0
+C387,deepseek,nvidia,purchase,past,False,≈ 0.15,"≈ 0,15",paid,r2,exact,estimated,one_off,,,False,0.15,0.0
+C388,deepseek,huawei,purchase,announced,True,≈ 2.56,"≈ 2,56",announced,r4,exact,estimated,one_off,5.0,default,False,2.56,0.0
+C389,moonshot,alibaba,purchase,active,True,≈ 0.35/yr,"≈ 0,35/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.35
+C390,minimax,alibaba,purchase,active,True,≈ 0.08/yr,"≈ 0,08/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.08
+C391,zhipu,huawei,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C392,bytedance,nvidia,purchase,active,True,≈ 0.3,"≈ 0,3",paid,r6,exact,estimated,one_off,,,False,0.3,0.0
+C393,bytedance,broadcom,purchase,active,True,≈ 2/yr,≈ 2/an,paid,r5,exact,estimated,yearly,,,False,0.0,2.0
+C394,bytedance,microsoft,purchase,active,True,over 1/yr,plus de 1/an,paid,r5,floor,reported,yearly,,,False,0.0,1.0
+C395,bytedance,oracle,purchase,past,False,≈ 0.48–0.8/yr,"≈ 0,48–0,8/an",paid,r2,range,estimated,yearly,,,False,0.0,0.64
+C396,bytedance,tsmc,purchase,mentioned,False,n.d.,n.p.,committed,r4,none,undisclosed,,5.0,default,False,,
+C397,bytedance,cxmt,purchase,active,True,over 7,plus de 7,committed,r6,floor,reported,one_off,5.0,published,False,7.0,0.0
+C398,bytedance,huawei,purchase,announced,True,≈ 5.6,"≈ 5,6",announced,r1,exact,estimated,one_off,5.0,default,False,5.6,0.0
+C399,bytedance,cambricon,purchase,active,True,≈ 0.24,"≈ 0,24",paid,override,exact,estimated,one_off,,,False,0.24,0.0
+C400,bytedance,alibaba,purchase,past,False,≈ 1/yr,≈ 1/an,paid,r2,exact,estimated,yearly,,,False,0.0,1.0
+C401,bytedance,baidu,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C402,tencent,nvidia,purchase,active,True,≈ 0.3,"≈ 0,3",paid,r6,exact,estimated,one_off,,,False,0.3,0.0
+C403,tencent,oracle,purchase,active,True,≈ 7,≈ 7,committed,r6,exact,estimated,one_off,5.0,published,False,7.0,0.0
+C404,tencent,musk,investment,active,True,up to 0.4,"jusqu'à 0,4",paid,override,ceiling,reported,one_off,,,False,0.4,0.0
+C405,tencent,cxmt,purchase,active,True,over 3,plus de 3,committed,r6,floor,reported,one_off,5.0,default,False,3.0,0.0
+C406,tencent,cxmt,investment,active,True,≈ 0.31,"≈ 0,31",paid,r3,exact,estimated,one_off,,,False,0.31,0.0
+C407,tencent,huawei,purchase,active,True,≈ 1–2,≈ 1–2,committed,r6,range,estimated,one_off,5.0,default,False,1.5,0.0
+C408,tencent,lenovo,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C409,tencent,deepseek,investment,active,True,≈ 3,≈ 3,paid,r3,exact,estimated,one_off,,,False,3.0,0.0
+C410,tencent,moonshot,investment,active,True,≈ 0.1 + n.d.,"≈ 0,1 + n.p.",paid,r3,partial,estimated,one_off,,,False,0.1,0.0
+C411,tencent,minimax,investment,active,True,≈ 0.05,"≈ 0,05",paid,r3,exact,estimated,one_off,,,False,0.05,0.0
+C412,tencent,zhipu,investment,active,True,≈ 0.028,"≈ 0,028",paid,r3,exact,estimated,one_off,,,False,0.028,0.0
+C413,tencent,bytedance,investment,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C414,tencent,jd,investment,reduced,True,0.2,"0,2",paid,r3,exact,reported,one_off,,,False,0.2,0.0
+C415,tencent,didi,investment,active,True,≈ 0.3 + n.d.,"≈ 0,3 + n.p.",paid,r3,partial,estimated,one_off,,,False,0.3,0.0
+C416,tencent,baidu,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C417,alibaba,nvidia,purchase,past,False,≈ 1.5,"≈ 1,5",paid,r2,exact,estimated,one_off,,,False,1.5,0.0
+C418,alibaba,cisco,purchase,active,True,≈ 0.3/yr,"≈ 0,3/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.3
+C419,alibaba,tsmc,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C420,alibaba,sap,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C421,alibaba,cxmt,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C422,alibaba,cxmt,investment,active,True,≈ 1.07,"≈ 1,07",paid,r3,exact,estimated,one_off,,,False,1.07,0.0
+C423,alibaba,huawei,purchase,active,True,≈ 1–2,≈ 1–2,committed,r6,range,estimated,one_off,5.0,default,False,1.5,0.0
+C425,alibaba,cambricon,investment,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C426,alibaba,smic,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C427,alibaba,lenovo,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C428,alibaba,moonshot,investment,active,True,0.8 + n.d.,"0,8 + n.p.",paid,r3,partial,reported,one_off,,,False,0.8,0.0
+C429,alibaba,minimax,investment,active,True,≈ 0.4–0.5,"≈ 0,4–0,5",paid,r3,range,estimated,one_off,,,False,0.45,0.0
+C430,alibaba,zhipu,investment,active,True,≈ 0.03,"≈ 0,03",paid,r3,exact,estimated,one_off,,,False,0.03,0.0
+C431,alibaba,didi,investment,active,True,≈ 0.2 + n.d.,"≈ 0,2 + n.p.",paid,r3,partial,estimated,one_off,,,False,0.2,0.0
+C432,jd,huawei,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C433,jd,deepseek,investment,active,True,≈ 0.44,"≈ 0,44",paid,r3,exact,estimated,one_off,,,False,0.44,0.0
+C434,didi,nvidia,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C435,baidu,nvidia,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C436,baidu,tsmc,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C437,baidu,samsung,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C438,baidu,huawei,purchase,past,False,≈ 0.06,"≈ 0,06",paid,r2,exact,estimated,one_off,,,False,0.06,0.0
+C439,baidu,smic,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C440,baidu,lenovo,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C441,xiaomi,nvidia,purchase,active,True,≈ 0.25,"≈ 0,25",paid,r6,exact,estimated,one_off,,,False,0.25,0.0
+C442,xiaomi,tsmc,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C443,xiaomi,arm,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C444,xiaomi,cxmt,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C445,xiaomi,cxmt,investment,active,True,≈ 0.02,"≈ 0,02",paid,r3,exact,estimated,one_off,,,False,0.02,0.0
+C446,xiaomi,zhipu,investment,active,True,≈ 0.02,"≈ 0,02",paid,r3,exact,estimated,one_off,,,False,0.02,0.0
+C447,g42,nvidia,purchase,announced,True,up to ≈ 1.8,"jusqu’à ≈ 1,8",announced,r1,ceiling,estimated,one_off,5.0,default,False,1.8,0.0
+C448,g42,amd,purchase,announced,True,≈ 0.15–0.3,"≈ 0,15–0,3",announced,r4,range,estimated,one_off,5.0,default,False,0.2249999999999999,0.0
+C449,g42,cerebras,purchase,active,True,up to 0.08/yr,"jusqu'à 0,08/an",paid,r5,ceiling,reported,yearly,,,False,0.0,0.08
+C450,g42,cerebras,investment,past,False,≈ 0.04,"≈ 0,04",announced,r1,exact,estimated,one_off,,,False,0.04,0.0
+C451,g42,cisco,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C452,g42,microsoft,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C453,g42,dell,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C454,g42,huawei,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C456,humain,nvidia,purchase,announced,True,up to ≈ 3.1,"jusqu'à ≈ 3,1",announced,r1,ceiling,estimated,one_off,3.0,published,False,3.1,0.0
+C457,humain,amd,purchase,announced,True,up to 10,jusqu’à 10,committed,r4,ceiling,reported,one_off,5.0,published,False,10.0,0.0
+C458,humain,groq,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C459,humain,cisco,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C460,humain,amazon,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C461,humain,musk,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C462,humain,musk,investment,active,True,3,3,paid,r3,exact,reported,one_off,,,False,3.0,0.0
+C463,humain,mistral,purchase,announced,True,≈ 0.1–1.0,"≈ 0,1 à 1,0",announced,r4,range,estimated,one_off,5.0,default,False,0.55,0.0
+C464,humain,minimax,purchase,active,True,≈ 0.01–0.05,"≈ 0,01–0,05",committed,r6,range,estimated,one_off,5.0,default,False,0.03,0.0
+C465,cohere,oracle,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C466,cohere,google,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+C467,cohere,coreweave,purchase,active,True,≈ 0.5,"≈ 0,5",paid,r6,exact,estimated,one_off,,,False,0.5,0.0
+C468,cohere,nebius,purchase,active,True,≈ 1,≈ 1,committed,r6,exact,estimated,one_off,5.0,default,False,1.0,0.0
+C470,cohere,schwarz,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C471,cohere,humain,purchase,announced,True,≈ 1–1.25/yr,"≈ 1 à 1,25/an",announced,r4,range,estimated,yearly,,,False,0.0,1.125
+C472,reliance,nvidia,purchase,announced,True,≈ 2.5,"≈ 2,5",announced,r4,exact,estimated,one_off,5.0,default,False,2.5,0.0
+C473,reliance,amd,purchase,active,True,≈ 0.003,"≈ 0,003",committed,r6,exact,estimated,one_off,5.0,default,False,0.003,0.0
+C474,reliance,cisco,purchase,announced,True,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+C475,reliance,microsoft,purchase,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,10.0,published,False,,
+C476,reliance,google,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C477,reliance,openai,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+C478,tata,nvidia,purchase,active,True,≈ 0.02,"≈ 0,02",committed,r6,exact,estimated,one_off,5.0,default,False,0.02,0.0
+C479,tata,amd,purchase,announced,True,n.d.,n.p.,committed,r4,none,undisclosed,,5.0,default,False,,
+C480,tata,openai,purchase,active,True,≈ 0.08/yr,"≈ 0,08/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.08
+C481,tata,anthropic,purchase,active,True,≈ 0.01–0.02/yr,"≈ 0,01–0,02/an",paid,r5,range,estimated,yearly,,,False,0.0,0.015
+A01,softbank,openai,investment,active,True,64.6,"64,6",paid,r3,exact,reported,one_off,,,False,64.6,0.0
+A02,softbank,openai,purchase,announced,True,3/yr,3/an,announced,r4,exact,reported,yearly,,,False,0.0,3.0
+A03,softbank,intel,investment,active,True,2,2,paid,r3,exact,reported,one_off,,,False,2.0,0.0
+A06,softbank,nvidia,purchase,active,True,≈ 0.55,"≈ 0,55",paid,r6,exact,estimated,one_off,,,False,0.55,0.0
+A07,softbank,bytedance,investment,active,True,≈ 1.5,"≈ 1,5",paid,r3,exact,estimated,one_off,,,False,1.5,0.0
+A08,softbank,didi,investment,active,True,5,5,paid,r3,exact,reported,one_off,,,False,5.0,0.0
+A09,supermicro,nvidia,purchase,mentioned,False,≈ 22/yr,≈ 22/an,announced,r4,exact,estimated,yearly,,,False,0.0,22.0
+A10,dell,nvidia,purchase,mentioned,False,≈ 17/yr,≈ 17/an,announced,r4,exact,estimated,yearly,,,False,0.0,17.0
+A11,hpe,nvidia,purchase,mentioned,False,≈ 4.5/yr,"≈ 4,5/an",announced,r4,exact,estimated,yearly,,,False,0.0,4.5
+A12,lenovo,nvidia,purchase,mentioned,False,≈ 5/yr,≈ 5/an,announced,r4,exact,estimated,yearly,,,False,0.0,5.0
+A13,softbank,arm,purchase,active,True,≈ 0.7/yr,"≈ 0,7/an",committed,r5,exact,estimated,yearly,,,False,0.0,0.7
+A14,openai,arm,purchase,announced,True,≈ 0.05/yr,"≈ 0,05/an",announced,r1,exact,estimated,yearly,,,False,0.0,0.05
+A15,sap,arm,purchase,announced,True,≈ 0.05/yr,"≈ 0,05/an",announced,r1,exact,estimated,yearly,,,False,0.0,0.05
+A16,cerebras,arm,purchase,announced,True,≈ 0.05/yr,"≈ 0,05/an",announced,r1,exact,estimated,yearly,,,False,0.0,0.05
+A17,arm,tsmc,purchase,announced,True,up to ≈ 3/yr,jusqu'à ≈ 3/an,announced,r4,ceiling,estimated,yearly,5.0,published,False,0.0,3.0
+A18,softbank,foxconn,purchase,past,False,0.375,"0,375",paid,r2,exact,reported,one_off,,,False,0.375,0.0
+A19,tata,asml,purchase,announced,True,≈ 1–1.5,"≈ 1–1,5",announced,r1,range,estimated,one_off,5.0,default,False,1.25,0.0
+A20,huawei,arm,purchase,active,True,≈ 0.05/yr,"≈ 0,05/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.05
+A21,cambricon,tsmc,purchase,past,False,≈ 0.04/yr,"≈ 0,04/an",paid,r2,exact,estimated,yearly,,,False,0.0,0.04
+A22,cisco,tsmc,purchase,active,True,n.d.,n.p.,paid,r6,none,undisclosed,,,,False,,
+A23,samsung,openai,purchase,active,True,≈ 0.1/yr,"≈ 0,1/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.1
+A25,asml,google,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+A26,asml,microsoft,purchase,active,True,≈ 0.02/yr,"≈ 0,02/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.02
+A27,asml,nvidia,purchase,mentioned,False,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+A28,arm,amazon,purchase,active,True,≈ 0.1/yr,"≈ 0,1/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.1
+A29,microsoft,broadcom,purchase,talks,False,n.d.,n.p.,announced,r1,none,undisclosed,,5.0,default,False,,
+A30,google,fluidstack,investment,talks,False,0.1,"0,1",announced,r1,exact,reported,one_off,,,False,0.1,0.0
+A31,arista,foxconn,purchase,active,True,≈ 0.5/yr,"≈ 0,5/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.5
+A32,dell,cohere,purchase,active,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+A33,apple,intel,investment,talks,False,n.d.,n.p.,announced,r1,none,undisclosed,,,,False,,
+A34,meta,crusoe,purchase,active,True,≈ 2.3–3/yr,"≈ 2,3–3/an",committed,r5,range,estimated,yearly,15.0,published,True,0.0,2.65
+A35,musk,scale,purchase,reduced,True,n.d.,n.p.,committed,r6,none,undisclosed,,5.0,default,False,,
+A36,alibaba,arm,purchase,active,True,≈ 0.01–0.03/yr,"≈ 0,01–0,03/an",paid,r5,range,estimated,yearly,,,False,0.0,0.02
+A37,samsung,zhipu,purchase,active,True,≈ 0.002/yr,"≈ 0,002/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.002
+A38,samsung,bytedance,purchase,active,True,≈ 0.001/yr,"≈ 0,001/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.001
+A39,alibaba,amd,purchase,talks,False,≈ 0.48–0.6,"≈ 0,48–0,6",announced,r1,range,estimated,one_off,5.0,default,False,0.54,0.0
+A40,musk,bytedance,purchase,active,True,≈ 0.005/yr,"≈ 0,005/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.005
+A41,bytedance,amazon,purchase,active,True,≈ 0.5/yr,"≈ 0,5/an",paid,r5,exact,estimated,yearly,,,False,0.0,0.5
+A42,nvidia,nscale,investment,active,True,2,2,paid,r3,exact,reported,one_off,,,False,2.0,0.0
+A43,samsung,asml,purchase,talks,False,≈ 7.4,"≈ 7,4",announced,r1,exact,estimated,one_off,5.0,default,False,7.4,0.0
+A44,tencent,cxmt,investment,active,True,≈ 0.02,"≈ 0,02",paid,r3,exact,estimated,one_off,,,False,0.02,0.0
+A45,alibaba,cxmt,investment,active,True,≈ 0.02,"≈ 0,02",paid,r3,exact,estimated,one_off,,,False,0.02,0.0
+A46,nvidia,nscale,purchase,active,True,1.2,"1,2",committed,r6,exact,reported,one_off,4.0,published,False,1.2,0.0
+A47,musk,dell,purchase,active,True,≈ 1.5,"≈ 1,5",paid,override,exact,estimated,one_off,,,False,1.5,0.0
+A48,openai,softbank,purchase,announced,True,≈ 5/yr,≈ 5/an,committed,r4,exact,estimated,yearly,20.0,published,True,0.0,5.0
+A49,nvidia,thinkingmachines,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+A50,bytedance,nvidia,purchase,past,False,≈ 1.5,"≈ 1,5",paid,r2,exact,estimated,one_off,,,False,1.5,0.0
+A51,tencent,nvidia,purchase,past,False,≈ 1.5,"≈ 1,5",paid,r2,exact,estimated,one_off,,,False,1.5,0.0
+A52,mistral,nvidia,purchase,announced,True,≈ 2,≈ 2,announced,r1,exact,estimated,one_off,5.0,default,False,2.0,0.0
+A53,amd,crusoe,purchase,mentioned,False,n.d.,n.p.,committed,r4,none,undisclosed,,5.0,default,False,,
+A54,amd,oracle,purchase,mentioned,False,n.d.,n.p.,committed,r4,none,undisclosed,,5.0,default,False,,
+A55,amd,amazon,purchase,mentioned,False,n.d.,n.p.,announced,r4,none,undisclosed,,5.0,default,False,,
+A56,amazon,skhynix,purchase,active,True,≈ 1.3–1.8/yr,"≈ 1,3–1,8/an",paid,r5,range,estimated,yearly,,,False,0.0,1.55
+A57,amazon,micron,purchase,active,True,≈ 0.8–1.1/yr,"≈ 0,8–1,1/an",paid,r5,range,estimated,yearly,,,False,0.0,0.95
+A58,anthropic,lambda,purchase,active,True,≈ 6.4,"≈ 6,4",committed,r6,exact,estimated,one_off,5.0,default,False,6.4,0.0
+A59,anthropic,lambda,purchase,active,True,≈ 34.9,"≈ 34,9",committed,r6,exact,estimated,one_off,5.0,default,False,34.9,0.0
+A60,microsoft,lambda,purchase,active,True,≈ 2–3,≈ 2 à 3,committed,r6,range,estimated,one_off,5.0,default,False,2.5,0.0
+A61,nvidia,lambda,purchase,active,True,≈ 0.375/yr,"≈ 0,375/an",committed,r5,exact,estimated,yearly,4.0,published,False,0.0,0.375
+A62,nvidia,lambda,investment,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+A63,coreweave,core_scientific,purchase,active,True,≈ 9.3,"≈ 9,3",committed,r6,exact,estimated,one_off,12.0,published,True,9.3,0.0
+A64,amd,core_scientific,purchase,active,True,≈ 10,≈ 10,committed,r6,exact,estimated,one_off,15.0,published,True,10.0,0.0
+A65,amd,core_scientific,investment,mentioned,False,n.d.,n.p.,announced,r1,none,undisclosed,,,,False,,
+A66,microsoft,iren,purchase,active,True,≈ 1.9/yr,"≈ 1,9/an",paid,r5,exact,estimated,yearly,5.0,published,False,0.0,1.9
+A67,nvidia,iren,purchase,active,True,≈ 0.7/yr,"≈ 0,7/an",committed,r5,exact,estimated,yearly,5.0,published,False,0.0,0.7
+A68,nvidia,iren,investment,announced,True,up to 2.1,"jusqu'à 2,1",announced,r1,ceiling,reported,one_off,,,False,2.1,0.0
+A69,iren,dell,purchase,active,True,≈ 5.8,"≈ 5,8",committed,r6,exact,estimated,one_off,5.0,default,False,5.8,0.0
+A70,iren,dell,purchase,active,True,≈ 1.6,"≈ 1,6",committed,r6,exact,estimated,one_off,5.0,default,False,1.6,0.0
+A71,iren,dell,purchase,active,True,≈ 6.7,"≈ 6,7",committed,r6,exact,estimated,one_off,5.0,default,False,6.7,0.0
+A72,fluidstack,cipher,purchase,active,True,≈ 0.38/yr,"≈ 0,38/an",committed,r5,exact,estimated,yearly,10.0,published,True,0.0,0.38
+A73,amazon,cipher,purchase,active,True,≈ 0.37/yr,"≈ 0,37/an",committed,r5,exact,estimated,yearly,15.0,published,True,0.0,0.37
+A74,anthropic,terawulf,purchase,active,True,≈ 0.95/yr,"≈ 0,95/an",committed,r5,exact,estimated,yearly,20.0,published,True,0.0,0.95
+A75,g42,terawulf,purchase,active,True,≈ 0.09/yr,"≈ 0,09/an",committed,r5,exact,estimated,yearly,10.0,published,True,0.0,0.09
+A76,fluidstack,terawulf,purchase,active,True,≈ 0.67/yr,"≈ 0,67/an",committed,r5,exact,estimated,yearly,10.0,published,True,0.0,0.67
+A77,fluidstack,terawulf,purchase,active,True,more than 0.45,"plus de 0,45",paid,r6,floor,reported,one_off,,,False,0.45,0.0
+A78,fluidstack,hut8,purchase,active,True,≈ 0.47/yr,"≈ 0,47/an",committed,r5,exact,estimated,yearly,15.0,published,True,0.0,0.47
+A79,nvidia,hut8,purchase,active,True,≈ 1.3/yr,"≈ 1,3/an",committed,r5,exact,estimated,yearly,,,False,0.0,1.3
+A80,coreweave,applied_digital,purchase,active,True,≈ 0.73/yr,"≈ 0,73/an",committed,r5,exact,estimated,yearly,15.0,published,True,0.0,0.73
+A81,oracle,applied_digital,purchase,active,True,≈ 0.33/yr,"≈ 0,33/an",committed,r5,exact,estimated,yearly,,,False,0.0,0.33
+A82,coreweave,applied_digital,investment,mentioned,False,≈ 0.06,"≈ 0,06",announced,r1,exact,estimated,one_off,,,False,0.06,0.0
+A83,coreweave,galaxy,purchase,active,True,more than 1/yr,plus de 1/an,committed,r5,floor,reported,yearly,15.0,published,True,0.0,1.0
+A84,amd,vultr,investment,past,False,n.d.,n.p.,paid,r2,none,undisclosed,,,,False,,
+A85,vultr,amd,purchase,active,True,≈ 0.6,"≈ 0,6",committed,r6,exact,estimated,one_off,5.0,default,False,0.6,0.0
+A86,amd,tensorwave,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+A87,tensorwave,amd,purchase,active,True,≈ 0.1–0.2,"≈ 0,1 à 0,2",committed,r6,range,estimated,one_off,5.0,default,False,0.15,0.0
+A88,nvidia,together,investment,active,True,n.d.,n.p.,paid,r3,none,undisclosed,,,,False,,
+A89,together,humain,purchase,announced,True,n.d.,n.p.,committed,r4,none,undisclosed,,5.0,default,False,,
+A90,openai,tensorwave,purchase,announced,True,≈ 4.4–5.3/yr,"≈ 4,4–5,3/an",committed,r4,range,estimated,yearly,6.0,published,False,0.0,4.85
+A91,tsmc,openai,investment,announced,True,up to 0.5,"jusqu'à 0,5",committed,r3,ceiling,reported,one_off,,,False,0.5,0.0
+A92,musk,nvidia,purchase,announced,True,≈ 44,≈ 44,committed,r4,exact,estimated,one_off,5.0,default,False,44.0,0.0

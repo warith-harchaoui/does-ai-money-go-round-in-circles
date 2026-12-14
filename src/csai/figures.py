@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import nature as NAT
 from . import svg as S
 from .i18n import has, tr
 from .measures import net_of_tranches
@@ -115,6 +116,227 @@ def money(x: float, lang: str, nd: int | None = None, approx=False) -> str:
     return f"{fmt(x, lang, nd, approx)} {unit}"
 
 
+
+# --------------------------------------------------------------------------- nature of the amounts, shared code
+def curve(pts: tuple, dy: float) -> str:
+    """Return the path data of a chain of cubic curves moved ``dy`` units along the normal of the curve.
+
+    Each point is moved along the normal of the polygon of control points at that point, so a band made of curves
+    moved by different amounts keeps a nearly even width. The two ends are moved along the normal of their first and
+    last segment, so the band meets its box square.
+
+    Parameters
+    ----------
+    pts : tuple of (float, float)
+        The start point then three points per cubic curve, as in ``M p0 C p1 p2 p3 C p4 p5 p6``.
+    dy : float
+        The offset, in user units; positive to the right of the direction of travel (down for a band going right).
+
+    Returns
+    -------
+    str
+        The path data.
+    """
+    n = len(pts)
+    out = []
+    for i, (x, y) in enumerate(pts):
+        # the tangent at a point: from the point before to the point after (one side only at the ends)
+        x0, y0 = pts[max(i - 1, 0)]
+        x1, y1 = pts[min(i + 1, n - 1)]
+        tx, ty = x1 - x0, y1 - y0
+        L = math.hypot(tx, ty) or 1.0
+        # the normal to the right of the direction of travel, in SVG coordinates (y down)
+        out.append((x - ty / L * dy, y + tx / L * dy))
+    d = f"M{out[0][0]:.2f},{out[0][1]:.2f}"
+    for j in range(1, n, 3):
+        d += " C" + " ".join(f"{x:.2f},{y:.2f}" for x, y in out[j:j + 3])
+    return d
+
+
+# the two labs whose promises the exposure figure follows, as in csai.measures.LABS
+LABS_CHAIN = ("openai", "anthropic")
+
+
+def current_flows(H: float = 1.0) -> pd.DataFrame:
+    """Return the current company flows with the parts of their mid value: paid, committed, open.
+
+    Parameters
+    ----------
+    H : float, optional
+        Number of years a yearly amount counts for. Default 1.0, the dataset's convention.
+
+    Returns
+    -------
+    pd.DataFrame
+        The current rows of ``data/flows_companies.csv`` with ``amount_nature``, ``horizon_years`` and
+        ``horizon_source`` (from ``results/tables/flows_nature.csv``) and the columns of ``csai.nature.firmness``:
+        ``paid``, ``committed``, ``open``, ``estimated`` and ``yearly``, billions of US dollars.
+    """
+    fc = pd.read_csv(DATA_CLEAN / "flows_companies.csv")
+    nat = pd.read_csv(TAB / "flows_nature.csv").set_index("flow_id")
+    fc = fc[fc.current].reset_index(drop=True)
+    for col in ("amount_nature", "horizon_years", "horizon_source"):
+        fc[col] = fc.flow_id.map(nat[col]).to_numpy()
+    return pd.concat([fc, NAT.firmness(fc, H)], axis=1)
+
+
+def parts_of(flows: pd.DataFrame) -> dict:
+    """Sum the parts of a set of flows.
+
+    Parameters
+    ----------
+    flows : pd.DataFrame
+        Rows of ``current_flows()``.
+
+    Returns
+    -------
+    dict
+        ``paid``, ``committed``, ``open``, ``estimated``, ``yearly`` and ``total`` (paid + committed + open),
+        billions of US dollars.
+    """
+    d = {k: float(flows[k].sum()) for k in ("paid", "committed", "open", "estimated", "yearly")}
+    d["total"] = d["paid"] + d["committed"] + d["open"]
+    return d
+
+
+def mostly_estimated(parts: dict) -> bool:
+    """Tell whether estimates make up at least half of an amount: its label then carries « ≈ ».
+
+    Parameters
+    ----------
+    parts : dict
+        As ``parts_of`` returns it.
+
+    Returns
+    -------
+    bool
+        True when the estimated part is at least half of the total.
+    """
+    return parts["total"] > 0 and parts["estimated"] >= 0.5 * parts["total"]
+
+
+def scaled(parts: dict, k: float) -> dict:
+    """Return the paid, committed and open parts multiplied by a scale, for ``S.nature_bar`` and ``S.nature_band``.
+
+    Parameters
+    ----------
+    parts : dict
+        As ``parts_of`` returns it, billions of US dollars.
+    k : float
+        User units per billion.
+
+    Returns
+    -------
+    dict
+        Part to length or width, in user units.
+    """
+    return {p: parts[p] * k for p in S.NATURE_PARTS}
+
+
+def amount_label(v: float, lang: str, approx: bool = False, ceiling: bool = False, floor: bool = False,
+                 yearly: bool = False, years: float | None = None, nd: int | None = None, unit: bool = True) -> str:
+    """Write an amount with the motifs of its nature: « ≈ », « jusqu'à », « au moins », « /an », « sur N ans ».
+
+    Parameters
+    ----------
+    v : float
+        The amount, billions of US dollars (per year when ``yearly``).
+    lang : str
+        ``"fr"`` or ``"en"``.
+    approx : bool, optional
+        True for an estimate (or an amount made mostly of estimates): « ≈ » in front.
+    ceiling : bool, optional
+        True for a ceiling: « jusqu'à » / « up to » in front.
+    floor : bool, optional
+        True for a floor: « au moins » / « at least » in front.
+    yearly : bool, optional
+        True for a yearly flow: « /an » / « /yr » after the unit.
+    years : float, optional
+        The horizon of the commitment, in years: « sur N ans » / « over N yr » at the end.
+    nd : int, optional
+        Number of decimals, as in ``money``.
+    unit : bool, optional
+        False leaves the unit out (a column whose head gives it). Default True.
+
+    Returns
+    -------
+    str
+        The label.
+    """
+    if nd is None:
+        nd = 0 if v >= 10 else 1
+    txt = fmt(v, lang, nd, approx)
+    if unit:
+        txt += " " + tr("common.bn", lang)
+    if ceiling:
+        txt = tr("common.nature.up_to", lang) + " " + txt
+    elif floor:
+        txt = tr("common.nature.at_least", lang) + " " + txt
+    if yearly:
+        txt += tr("common.nature.per_year", lang)
+    if years:
+        # as many decimals as the horizon needs, up to two (4.25 years from the S-1 date to the end of 2030)
+        y = float(years)
+        yd = 0 if y.is_integer() else 1 if abs(y * 10 - round(y * 10)) < 1e-9 else 2
+        txt += " " + tr("common.nature.years", lang, n=fmt(y, lang, yd))
+    return txt
+
+
+def nature_legend(s: S.Svg, x: float, y: float, lang: str, colour: str, maxw: float, size: float = SMALL,
+                  motifs: tuple = ("approx",), gap: float = 20.0, swatches: bool = True) -> float:
+    """Draw the common legend of the nature of an amount: three swatches, then the motifs of the labels.
+
+    The entries follow one another on a line and wrap when the next one would pass ``x + maxw``; the motifs the
+    figure prints (« ≈ », « jusqu'à », « au moins », « /an », « sur N ans ») follow on their own line, wrapped to the
+    same width.
+
+    Parameters
+    ----------
+    s : S.Svg
+        The figure.
+    x, y : float
+        Left end and baseline of the first line, in user units.
+    lang : str
+        ``"fr"`` or ``"en"``.
+    colour : str
+        The hue of the swatches (the colour of the flows the figure draws).
+    maxw : float
+        Width available, in user units.
+    size : float, optional
+        Font size. Default SMALL.
+    motifs : tuple of str, optional
+        The motifs to explain, among ``approx``, ``up_to``, ``at_least``, ``per_year`` and ``years`` (keys of
+        ``common.nature.motif`` in i18n.yaml); an empty tuple leaves the line out. Default ``("approx",)``.
+    gap : float, optional
+        Space after each entry, in user units. Default 20.
+    swatches : bool, optional
+        False draws the motifs alone, at ``y``, for a figure whose shapes do not show the nature. Default True.
+
+    Returns
+    -------
+    float
+        The baseline of the last line drawn.
+    """
+    xx, yy = x, y
+    if not swatches:
+        rows = S.wrap(tr("common.nature.joiner", lang).join(tr(f"common.nature.motif.{m}", lang) for m in motifs),
+                      maxw, size, "sans")
+        return s.lines(x, y, rows, size=size, lead=1.3)
+    for part in S.NATURE_PARTS:
+        lab = tr(f"common.nature.{part}", lang)
+        w = 26 + S.width(lab, size)
+        if xx > x and xx + w > x + maxw:
+            xx, yy = x, yy + size * 1.6
+        S.nature_swatch(s, xx, yy - 10, part, colour)
+        s.text(xx + 26, yy, lab, size=size)
+        xx += w + gap
+    if motifs:
+        txt = tr("common.nature.joiner", lang).join(tr(f"common.nature.motif.{m}", lang) for m in motifs)
+        rows = S.wrap(txt, maxw, size, "sans")
+        yy = s.lines(x, yy + size * 1.6, rows, size=size, lead=1.3)
+    return yy
+
+
 # =========================================================================== 1. the open loop
 # three example companies shown as logos inside each layer's box
 LOOP_LOGOS = {"models": ["openai", "anthropic", "xai"], "compute": ["microsoft", "amazon", "oracle"],
@@ -158,6 +380,10 @@ def fig_boucle(lang: str) -> S.Svg:
     # one text size for the three boxes, the largest that leaves 9 units on each side of every line
     box_size = min([SMALL] + [SMALL * (b - a - 18) / S.width(txt, SMALL) for lay, (a, b) in X.items()
                               for txt in (tr(f"common.layer_sub.{lay}", lang), count(lay))])
+    # the purchases among the companies of one layer, split by nature for the « ≈ » of their amount
+    cf0 = current_flows(1.0)
+    diag = {lay: parts_of(cf0[(cf0.kind == "purchase") & (cf0.source_layer == lay) & (cf0.target_layer == lay)])
+            for lay in X}
     for lay, (a, b) in X.items():
         c = S.LAYER_COLOR[lay]
         # box in the layer's light color, outlined in its pure hue; inside, from top to bottom: name, subtitle,
@@ -169,7 +395,8 @@ def fig_boucle(lang: str) -> S.Svg:
         members = LOOP_LOGOS[lay]
         logo_row(s, members, a + 12, y0 + 76, b - a - 24, 20, nodes(), lang, justify="center", size=loop_size)
         s.text((a + b) / 2, y1 - 28, tr("boucle.among", lang), size=round(box_size, 2), anchor="middle")
-        s.text((a + b) / 2, y1 - 11, money(P.loc[lay, lay], lang), size=SMALL, role="mono", anchor="middle")
+        s.text((a + b) / 2, y1 - 11, money(P.loc[lay, lay], lang, approx=mostly_estimated(diag[lay])), size=SMALL,
+               role="mono", anchor="middle")
     # uses box, below models, leaving a lane on its left for the end customers' money
     ux0, ux1, uy0, uy1 = 60, 196, 352, 400
     c = S.LAYER_COLOR["uses"]
@@ -177,7 +404,35 @@ def fig_boucle(lang: str) -> S.Svg:
     s.text((ux0 + ux1) / 2, uy0 + 20, tr("common.layer.uses", lang), size=15, bold=True, anchor="middle")
     s.text((ux0 + ux1) / 2, uy0 + 37, tr("common.layer_sub.uses", lang), size=SMALL, anchor="middle")
 
-    def band(x1, x2, yc, v, colour, above=True):
+    # the parts of every flow between two layers (paid, committed, open), from the flows themselves; their sums
+    # are the amounts of the layer tables
+    cf = cf0
+
+    def parts(a: str, b: str, kind: str) -> dict:
+        """Return the parts of the current flows of one kind from layer ``a`` to layer ``b``.
+
+        Parameters
+        ----------
+        a, b : str
+            Layer of the payer and of the receiver.
+        kind : str
+            ``"purchase"`` or ``"investment"``.
+
+        Returns
+        -------
+        dict
+            As ``parts_of`` returns it; its total matches the layer table to a millionth of a billion.
+        """
+        d = parts_of(cf[(cf.kind == kind) & (cf.source_layer == a) & (cf.target_layer == b)])
+        ref = (P if kind == "purchase" else I).loc[a, b]
+        assert abs(d["total"] - ref) < 1e-6, (a, b, kind, d["total"], ref)
+        return d
+
+    def label(pp: dict) -> str:
+        """Return the amount of a band, with « ≈ » when estimates make up at least half of it."""
+        return money(pp["total"], lang, approx=mostly_estimated(pp))
+
+    def band(x1, x2, yc, pp, colour, above=True):
         """Draw a straight horizontal band with an arrow tip, and its amount above or below it.
 
         Parameters
@@ -188,50 +443,52 @@ def fig_boucle(lang: str) -> S.Svg:
             Right end, where the arrow tip points, in user units.
         yc : float
             Vertical center of the band, in user units.
-        v : float
-            The amount, in billions of US dollars; the band is ``k`` x v units thick.
+        pp : dict
+            The parts of the amount, billions of US dollars; the band is ``k`` x total units thick.
         colour : str
-            Fill color of the band and its tip.
+            Hue of the band and of its tip.
         above : bool, optional
             True writes the amount above the band, False below it. Default True.
         """
-        w = k * v                       # band thickness, in user units
+        w = k * pp["total"]             # band thickness, in user units
         # the body stops 9 units short of x2; the tip, 10 units long and 5 units wider on each side, ends at x2
-        s.rect(x1, yc - w / 2, x2 - x1 - 9, w, fill=colour)
+        S.nature_band(s, lambda dy: f"M{x1:.1f},{yc + dy:.2f} L{x2 - 9:.1f},{yc + dy:.2f}", scaled(pp, k), colour)
         s.add(f'<path d="M{x2 - 10:.1f},{yc - w / 2 - 5:.1f} L{x2:.1f},{yc:.1f} L{x2 - 10:.1f},{yc + w / 2 + 5:.1f} Z" fill="{colour}"/>')
         ly = yc - w / 2 - 8 if above else yc + w / 2 + 17       # baseline of the amount, clear of the band
-        s.text((x1 + x2) / 2 - 4, ly, money(v, lang), size=LABEL, role="mono", anchor="middle")
+        s.text((x1 + x2) / 2 - 4, ly, label(pp), size=LABEL, role="mono", anchor="middle")
 
     # purchases flow from the buyer to the seller: models -> compute, compute -> hardware
-    band(160, 252, 232, P.loc["models", "compute"], BLUE, above=False)
-    band(388, 480, 232, P.loc["compute", "hardware"], BLUE)
+    band(160, 252, 232, parts("models", "compute", "purchase"), BLUE, above=False)
+    band(388, 480, 232, parts("compute", "hardware", "purchase"), BLUE)
     # models -> hardware, arched over the compute box
-    v = P.loc["models", "hardware"]
-    w = k * v
-    # two cubic curves through the top point (320, 130), drawn as a stroke as thick as the band
-    s.path("M160,186 C206,186 222,130 320,130 C418,130 432,186 470,186", stroke=BLUE, sw=w)
+    pp = parts("models", "hardware", "purchase")
+    w = k * pp["total"]
+    # two cubic curves through the top point (320, 130), drawn as a band as thick as the amount
+    S.nature_band(s, lambda dy: curve(((160, 186), (206, 186), (222, 130), (320, 130), (418, 130), (432, 186), (470, 186)), dy),
+                  scaled(pp, k), BLUE)
     s.add(f'<path d="M470,{186 - w / 2 - 5:.1f} L480,186 L470,{186 + w / 2 + 5:.1f} Z" fill="{BLUE}"/>')
-    s.text(320, 130 - w / 2 - 8, money(v, lang), size=LABEL, role="mono", anchor="middle")
+    s.text(320, 130 - w / 2 - 8, label(pp), size=LABEL, role="mono", anchor="middle")
     # stakes go back: compute -> models straight, below the purchase band; hardware -> models over everything
-    v1 = I.loc["compute", "models"]
-    w1 = k * v1
-    s.rect(170, 295 - w1 / 2, 82, w1, fill=ORANGE)
+    p1 = parts("compute", "models", "investment")
+    w1 = k * p1["total"]
+    S.nature_band(s, lambda dy: f"M171,{295 + dy:.2f} L252,{295 + dy:.2f}", scaled(p1, k), ORANGE)
     s.add(f'<path d="M171,{295 - w1 / 2 - 5:.1f} L160,295 L171,{295 + w1 / 2 + 5:.1f} Z" fill="{ORANGE}"/>')
-    s.text(206, 295 + w1 / 2 + 16, money(v1, lang), size=LABEL, role="mono", anchor="middle")
-    v2 = I.loc["hardware", "models"]
-    w2 = max(k * v2, 1.6)              # a thin stake stays visible: never under 1.6 units
+    s.text(206, 295 + w1 / 2 + 16, label(p1), size=LABEL, role="mono", anchor="middle")
+    p2 = parts("hardware", "models", "investment")
+    # a thin stake stays visible: never under 1.6 units
+    k2 = max(k, 1.6 / p2["total"])
     # an arch from the top of the hardware box over the compute box down to the models box; the tip points down
-    s.path("M560,170 C560,52 92,52 92,160", stroke=ORANGE, sw=w2)
+    S.nature_band(s, lambda dy: curve(((560, 170), (560, 52), (92, 52), (92, 160)), dy), scaled(p2, k2), ORANGE)
     s.add(S.arrow_head(92, 170, math.pi / 2, 12, ORANGE))
-    s.text(326, 72, money(v2, lang), size=LABEL, role="mono", anchor="middle")
+    s.text(326, 72, label(p2), size=LABEL, role="mono", anchor="middle")
     # uses buy compute and hardware
-    vu1, vu2 = P.loc["uses", "compute"], P.loc["uses", "hardware"]
-    s.path("M196,364 C232,364 246,346 268,320", stroke=BLUE, sw=k * vu1)
+    pu1, pu2 = parts("uses", "compute", "purchase"), parts("uses", "hardware", "purchase")
+    S.nature_band(s, lambda dy: curve(((196, 364), (232, 364), (246, 346), (268, 320)), dy), scaled(pu1, k), BLUE)
     s.add(S.arrow_head(274, 313, math.radians(-50), 11, BLUE))
-    s.text(282, 343, money(vu1, lang), size=LABEL, role="mono", anchor="start")
-    s.path("M196,388 C330,388 470,388 520,322", stroke=BLUE, sw=k * vu2)
+    s.text(282, 343, label(pu1), size=LABEL, role="mono", anchor="start")
+    S.nature_band(s, lambda dy: curve(((196, 388), (330, 388), (470, 388), (520, 322)), dy), scaled(pu2, k), BLUE)
     s.add(S.arrow_head(525, 315, math.radians(-53), 11, BLUE))
-    s.text(420, 360, money(vu2, lang), size=LABEL, role="mono", anchor="middle")
+    s.text(420, 360, label(pu2), size=LABEL, role="mono", anchor="middle")
     # outside money (grey, dashed), each with its own unit
     rev = A["anthropic_run_rate"] + A["openai_run_rate"]       # the two labs' yearly revenue
     # each outside box: left edge, right edge, x of its arrow, two lines of text
@@ -256,6 +513,9 @@ def fig_boucle(lang: str) -> S.Svg:
     s.line(242, ly - 4, 268, ly - 4, stroke=NEUTRAL, sw=1.3, dash="4 3")
     s.text(274, ly, tr("boucle.legend_outside", lang), size=SMALL)
     s.text(622, ly, tr("boucle.legend_width", lang), size=SMALL, anchor="end")
+    # the nature of the amounts: fill of the bands and motifs of the labels
+    ly = nature_legend(s, 18, ly + 26, lang, BLUE, 604)
+    s.h = ly + 14
     # the top 44 units stay empty: shift everything up and crop the figure by as much
     s.parts = ['<g transform="translate(0,-44)">'] + s.parts + ["</g>"]
     s.h -= 44
@@ -285,17 +545,29 @@ def fig_aller_retour(lang: str) -> S.Svg:
     # pairs whose round trip reaches 1 billion US dollars, the largest purchases first
     rt = rt[rt.roundtrip_bn >= 1].sort_values("purchases_back_bn", ascending=False).reset_index(drop=True)
     nd = nodes()
+    cf = current_flows(1.0)             # the flows behind each bar, for the parts of their amounts
     m = M()["deterministic"]["H1_mid"]  # network totals: yearly contracts counted one year, mid estimates
     row_h, top = 30, 54                 # row height, and y of the first row under the legend
     H = top + row_h * len(rt) + 104     # rows, then the axis and the two-line total
     s = S.Svg(W, H, tr("aller_retour.title", lang), tr("aller_retour.desc", lang), lang)
     x0, x1 = 226, 520                   # the bars' axis, left of the "covered / purchases" labels
     vmax = rt.purchases_back_bn.max()
+
+    def row_label(r) -> tuple[dict, str]:
+        """Return the parts of a row's purchases and its label "covered / purchases (share)"."""
+        back = parts_of(cf[(cf.kind == "purchase") & (cf.source == r.investee) & (cf.target == r.investor)])
+        txt = (f"{fmt(r.roundtrip_bn, lang, 0 if r.roundtrip_bn >= 10 else 1)} / "
+               f"{fmt(r.purchases_back_bn, lang, 0, mostly_estimated(back))}  "
+               f"({pct(r.roundtrip_bn / r.purchases_back_bn, lang)})")
+        return back, txt
+
+    # the axis ends early enough for the label of the longest bar to stay 8 units inside the figure
+    x1 = min(x1, W - 8 - 8 - S.width(row_label(rt.iloc[0])[1], SMALL, "mono"))
     sc = (x1 - x0) / vmax               # user units per billion US dollars
     # legend: the two bar kinds, and the arrow "investor -> investee" over the logo columns
     s.rect(x0, 12, 22, 12, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
     s.text(x0 + 30, 23, tr("aller_retour.legend_purchases", lang), size=SMALL)
-    s.rect(x0, 31, 22, 12, fill=ORANGE)
+    s.rect(x0, 36, 22, 7, fill=ORANGE)
     s.text(x0 + 30, 42, tr("aller_retour.legend_covered", lang), size=SMALL)
     s.text(110, 42, tr("aller_retour.investor", lang), size=SMALL, anchor="end")
     s.text(122, 42, "→", size=SMALL, anchor="middle")
@@ -312,13 +584,14 @@ def fig_aller_retour(lang: str) -> S.Svg:
         logo_or_name(s, r.investor, name(r.investor, lang, nd), 18, y - 3, 92, 28, anchor="end", col=col)
         s.text(122, y + 15, "→", size=LABEL, anchor="middle")
         logo_or_name(s, r.investee, name(r.investee, lang, nd), 134, y - 3, 82, 28, anchor="start", col=col)
-        # the orange part is drawn over the light blue bar, from the same origin
-        s.rect(x0, y + 2, r.purchases_back_bn * sc, 18, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
-        s.rect(x0, y + 2, r.roundtrip_bn * sc, 18, fill=ORANGE)
-        share = r.roundtrip_bn / r.purchases_back_bn
-        s.text(x0 + r.purchases_back_bn * sc + 8, y + 15,
-               f"{fmt(r.roundtrip_bn, lang, 0 if r.roundtrip_bn >= 10 else 1)} / {fmt(r.purchases_back_bn, lang, 0)}  ({pct(share, lang)})",
-               size=SMALL, role="mono")
+        # the purchases, split by nature (paid, committed, open), then the part the stake covers drawn over their
+        # lower half, from the same origin, in the composition of the stake
+        back, txt = row_label(r)
+        stake = parts_of(cf[(cf.kind == "investment") & (cf.source == r.investor) & (cf.target == r.investee)])
+        assert abs(back["total"] - r.purchases_back_bn) < 1e-6 and abs(stake["total"] - r.investment_bn) < 1e-6
+        S.nature_bar(s, x0, y + 2, 18, scaled(back, sc), BLUE, sw=1.0)
+        S.nature_bar(s, x0, y + 11, 9, scaled(stake, sc * r.roundtrip_bn / stake["total"]), ORANGE, sw=1.0)
+        s.text(x0 + r.purchases_back_bn * sc + 8, y + 15, txt, size=SMALL, role="mono")
     yb = top + row_h * len(rt) + 2      # the horizontal axis under the last row
     s.line(x0, yb, x1, yb, stroke=NEUTRAL, sw=0.9)
     for gx in (0, 50, 100, 150, 200, 250):
@@ -328,7 +601,10 @@ def fig_aller_retour(lang: str) -> S.Svg:
     # the closing sentence, on two lines: what the stakes cover, out of all current purchases, and the share
     tot = tr("aller_retour.total", lang, covered=money(m["roundtrip_dollars"], lang),
              purchases=money(m["total_purchases"], lang), share=pct(m["roundtrip_share_of_purchases"], lang, 1))
-    s.lines(18, yb + 60, tot, size=LABEL, role="serif")
+    ny = s.lines(18, yb + 60, tot, size=LABEL, role="serif")
+    # the nature of the amounts: fill of the bars and « ≈ » of the labels
+    ny = nature_legend(s, 18, ny + 30, lang, BLUE, W - 36)
+    s.h = ny + 16
     return s
 
 
@@ -448,10 +724,13 @@ def fig_promesses(lang: str) -> S.Svg:
     a, o = lb["anthropic"], lb["openai"]
     # each row: lab, what the promise covers, promises per year, yearly revenue (billions of US dollars).
     # From 30 September 2026 to the end of 2030 is 4.25 years; OpenAI's commitments run over eight years.
+    # Each row also gives the nature of the promise: Anthropic's are filed commitments (Form S-1/A), OpenAI's a total
+    # its chief executive announced, with no contract behind the sum.
     rows = [
-        ("anthropic", tr("promesses.due_12m", lang), a["due_next_12m_bn"], a["run_rate_revenue_bn"]),
-        ("anthropic", tr("promesses.avg_2030", lang), a["due_before_2031_bn"] / 4.25, a["run_rate_revenue_bn"]),
-        ("openai", tr("promesses.avg_8y", lang), o["declared_commitments_bn"] / 8, o["run_rate_revenue_bn"]),
+        ("anthropic", tr("promesses.due_12m", lang), a["due_next_12m_bn"], a["run_rate_revenue_bn"], "committed"),
+        ("anthropic", tr("promesses.avg_2030", lang), a["due_before_2031_bn"] / 4.25, a["run_rate_revenue_bn"],
+         "committed"),
+        ("openai", tr("promesses.avg_8y", lang), o["declared_commitments_bn"] / 8, o["run_rate_revenue_bn"], "open"),
     ]
     row_h, top = 74, 70
     H = top + row_h * len(rows) + 116
@@ -462,19 +741,21 @@ def fig_promesses(lang: str) -> S.Svg:
     s.text(616, top - 22, tr("promesses.ratio_head", lang), size=SMALL, anchor="end")
     s.rect(x0, 14, 22, 12, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
     s.text(x0 + 30, 25, tr("promesses.legend_promises", lang), size=SMALL)
-    s.rect(x0 + 250, 14, 22, 12, fill=LIGHT[GREEN], stroke=GREEN, sw=1.0)
+    s.rect(x0 + 250, 14, 22, 12, fill=GREEN, stroke=GREEN, sw=1.0)
     s.text(x0 + 280, 25, tr("promesses.legend_revenue", lang), size=SMALL)
     pcol = col_size([(r[0], r[0]) for r in rows], 22, "start")   # one size for the labs' headings
-    for n, (lab, what, prom, rev) in enumerate(rows):
+    for n, (lab, what, prom, rev, part) in enumerate(rows):
         y = top + n * row_h             # baseline of the row's heading
         # the logo's slot is centered on the capitals of the heading text, then the text follows the logo
         lw = s.logo(lab, x0, y - LABEL * S.CAP / 2 - 11, 110, 22, {"anthropic": "Anthropic", "openai": "OpenAI"}[lab],
                     size=pcol)
         s.text(x0 + lw + 10, y, what, size=LABEL)
-        s.rect(x0, y + 8, prom * sc, 20, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
-        s.text(x0 + prom * sc + 8, y + 23, money(prom, lang, 0), size=SMALL, role="mono")
-        s.rect(x0, y + 32, rev * sc, 20, fill=LIGHT[GREEN], stroke=GREEN, sw=1.0)
-        s.text(x0 + rev * sc + 8, y + 47, money(rev, lang, 0), size=SMALL, role="mono")
+        # the promise in the style of its nature, the revenue solid: money received
+        S.nature_bar(s, x0, y + 8, 20, {part: prom * sc}, BLUE, sw=1.0)
+        # the horizon (four and a quarter or eight years) is in the row's heading, the label keeps « /an »
+        s.text(x0 + prom * sc + 8, y + 23, amount_label(prom, lang, yearly=True, nd=0), size=SMALL, role="mono")
+        S.nature_bar(s, x0, y + 32, 20, {"paid": rev * sc}, GREEN, sw=1.0)
+        s.text(x0 + rev * sc + 8, y + 47, amount_label(rev, lang, yearly=True, nd=0), size=SMALL, role="mono")
         ratio = prom / rev              # how many years of revenue one year of promises takes
         # two decimals under 1, one above
         s.text(616, y + 38, "× " + fmt(ratio, lang, 2 if ratio < 1 else 1), size=17, role="mono", bold=True, anchor="end")
@@ -484,7 +765,10 @@ def fig_promesses(lang: str) -> S.Svg:
         s.line(x0 + v * sc, yb, x0 + v * sc, yb + 4, stroke=NEUTRAL, sw=0.9)
         s.text(x0 + v * sc, yb + 18, fmt(v, lang), size=SMALL, role="mono", anchor="middle")
     s.text(x1, yb + 36, tr("common.bn_per_year", lang), size=SMALL, anchor="end")
-    s.lines(x0, yb + 62, tr("promesses.note", lang), size=SMALL, role="serif")
+    ny = s.lines(x0, yb + 62, tr("promesses.note", lang), size=SMALL, role="serif")
+    # the nature of the promises: fill of the blue bars, motifs of the labels
+    ny = nature_legend(s, x0, ny + 30, lang, BLUE, W - 2 * x0, motifs=("per_year",))
+    s.h = ny + 16
     return s
 
 
@@ -494,7 +778,8 @@ def fig_exposition(lang: str) -> S.Svg:
 
     One row per seller whose promises received from OpenAI and Anthropic reach at least 1 % of its market value
     or last valuation, sorted by that ratio. Bars stand on a logarithmic axis from 0.01 to 10 and take the color of
-    the seller's layer; a dashed outline marks a seller whose promise is only a ceiling ("up to"), with nothing firm.
+    the seller's layer; their fill is that of the part holding most of the promise (``csai.svg.nature_style``), hollow
+    when nothing firm holds most of it.
     The right column gives "promised / value" in billions of US dollars.
 
     Parameters
@@ -511,6 +796,8 @@ def fig_exposition(lang: str) -> S.Svg:
     # sellers whose promises from the two labs reach 1 % of their value, the most exposed first
     ex = ex[ex.labs_over_value_mid >= 0.01].sort_values("labs_over_value_mid", ascending=False)
     nd = nodes()
+    cf = current_flows(1.0)
+    cf = cf[cf.kind == "purchase"]      # the labs' purchase promises, for the nature of each bar
     row_h, top = 28, 60
     H = top + row_h * len(ex) + 96
     s = S.Svg(W, H, tr("exposition.title", lang), tr("exposition.desc", lang), lang)
@@ -526,15 +813,17 @@ def fig_exposition(lang: str) -> S.Svg:
         y = top + n * row_h
         c = S.LAYER_COLOR[r.layer]
         logo_or_name(s, i, name(i, lang, nd), 18, y - 2, x0 - 28, 26, anchor="end", col=col)
-        # a low reading of zero means the promise is only a ceiling ("up to"): its bar gets a dashed outline
-        ceiling_only = r.labs_over_value_low < 1e-9
-        extra = 'stroke-dasharray="4 2"' if ceiling_only else ""
-        s.rect(X(0.01), y + 2, X(r.labs_over_value_mid) - X(0.01), 17, fill=LIGHT[c], stroke=c, sw=1.1, extra=extra)
+        # on a logarithmic axis a bar cannot be split: it takes the style of the part that holds most of the promise
+        # (solid paid, light committed, hollow when nothing firm holds most of it, a ceiling « up to » for instance)
+        pp = parts_of(cf[cf.source.isin(LABS_CHAIN) & (cf.target == i)])
+        assert abs(pp["total"] - r.inflow_labs_mid) < 1e-6, (i, pp["total"], r.inflow_labs_mid)
+        st = S.nature_style(S.dominant(pp), c)
+        s.rect(X(0.01), y + 2, X(r.labs_over_value_mid) - X(0.01), 17, fill=st["fill"], stroke=c, sw=1.1)
         rv = r.labs_over_value_mid
         # more decimals for small ratios, so that each one keeps two significant figures
         txt = "× " + fmt(rv, lang, 3 if rv < 0.1 else 2 if rv < 1 else 1)
         s.text(x1 + 12, y + 15, txt, size=SMALL, role="mono")
-        s.text(616, y + 15, f"{fmt(r.inflow_labs_mid, lang, 0 if r.inflow_labs_mid >= 10 else 1)} / {fmt(r.value_bn_usd, lang, 0 if r.value_bn_usd >= 10 else 1)}",
+        s.text(616, y + 15, f"{fmt(r.inflow_labs_mid, lang, 0 if r.inflow_labs_mid >= 10 else 1, mostly_estimated(pp))} / {fmt(r.value_bn_usd, lang, 0 if r.value_bn_usd >= 10 else 1)}",
                size=SMALL, role="mono", anchor="end")
     yb = top + row_h * len(ex) - 2
     s.line(x0, yb, x1, yb, stroke=NEUTRAL, sw=0.9)
@@ -551,9 +840,11 @@ def fig_exposition(lang: str) -> S.Svg:
         s.rect(xx, ly - 10, 20, 12, fill=LIGHT[c], stroke=c, sw=1.1)
         s.text(xx + 26, ly, tr(f"common.layer.{lay}", lang), size=SMALL)
         xx += 26 + S.width(tr(f"common.layer.{lay}", lang), SMALL) + 22
-    s.rect(xx, ly - 10, 20, 12, fill="#FFFFFF", stroke=NEUTRAL, sw=1.1, extra='stroke-dasharray="4 2"')
-    s.text(xx + 26, ly, tr("exposition.ceiling", lang), size=SMALL)
-    s.text(24, ly + 24, tr("exposition.note", lang), size=SMALL, role="serif")
+    # the nature of the promises, in gray since the hue gives the layer: the fill of each bar is that of the part
+    # that holds most of the promise
+    ly = nature_legend(s, 24, ly + 24, lang, NEUTRAL, W - 48)
+    ny = s.lines(24, ly + 26, S.wrap(tr("exposition.note", lang), W - 48, SMALL, "serif"), size=SMALL, role="serif")
+    s.h = ny + 16
     return s
 
 
@@ -1254,6 +1545,8 @@ def fig_chaine(lang: str) -> S.Svg:
     nd = nodes()
     ch = chain_rows()
     tx = chain_text(lang, ch, nd)
+    cf = current_flows(1.0)
+    cf = cf[cf.kind == "purchase"]      # the lab's purchase promises, for the parts of each ribbon
     row_h, top = 34, 98
     n = len(ch)
     s = S.Svg(W, 100, tx["title"], tx["desc"], lang)  # height 100 for now, set at the end
@@ -1299,15 +1592,27 @@ def fig_chaine(lang: str) -> S.Svg:
         b0, b1 = ym - t / 2, ym + t / 2           # band edge at the seller
         xm = (xn + 7 + xl0 - 6) / 2
         # a ribbon: two cubic curves (control points at mid-distance xm, so each leaves and arrives horizontal)
-        # joined by vertical edges at the seller and at the node
-        s.path(f"M{xn + 7:.2f},{a0:.2f} C{xm:.2f},{a0:.2f} {xm:.2f},{b0:.2f} {xl0 - 6:.2f},{b0:.2f} "
-               f"L{xl0 - 6:.2f},{b1:.2f} C{xm:.2f},{b1:.2f} {xm:.2f},{a1:.2f} {xn + 7:.2f},{a1:.2f} Z",
-               fill=LIGHT[c], stroke=c, sw=0.6)
+        # joined by vertical edges at the seller and at the node; it is cut lengthwise into the parts of the promise
+        # (paid, committed, open), each as thick as its share and drawn in its style
+        pp = parts_of(cf[(cf.source == CHAIN_LAB) & (cf.target == i)])
+        assert abs(pp["total"] - r.promised_mid) < 1e-6, (i, pp["total"], r.promised_mid)
+        f0 = 0.0
+        for part in S.NATURE_PARTS:
+            f = pp[part] / pp["total"]
+            if f <= 0:
+                continue
+            p0, p1 = a0 + f0 * t, a0 + (f0 + f) * t
+            q0, q1 = b0 + f0 * t, b0 + (f0 + f) * t
+            s.path(f"M{xn + 7:.2f},{p0:.2f} C{xm:.2f},{p0:.2f} {xm:.2f},{q0:.2f} {xl0 - 6:.2f},{q0:.2f} "
+                   f"L{xl0 - 6:.2f},{q1:.2f} C{xm:.2f},{q1:.2f} {xm:.2f},{p1:.2f} {xn + 7:.2f},{p1:.2f} Z",
+                   fill=S.nature_style(part, c)["fill"], stroke=c, sw=0.6)
+            f0 += f
         y0 += t
         logo_or_name(s, i, name(i, lang, nd), xl0, y - 2, xl1 - xl0, 24, anchor="start", col=col)
         base = y + 15
         v = r.promised_mid
-        s.text(cA, base, fmt(v, lang, 0 if v >= 10 else 1), size=SMALL, role="mono", anchor="end")
+        s.text(cA, base, fmt(v, lang, 0 if v >= 10 else 1, mostly_estimated(pp)), size=SMALL, role="mono",
+               anchor="end")
         s.text(cS, base, pct(r.share_of_seller_inflow, lang), size=SMALL, role="mono", anchor="middle")
         rv = r.promised_over_value
         s.text(cR, base, "× " + fmt(rv, lang, 3 if rv < 0.1 else 2 if rv < 1 else 1), size=SMALL, role="mono",
@@ -1333,6 +1638,8 @@ def fig_chaine(lang: str) -> S.Svg:
     s.text(gx + gw * tx["it"] / tx["g"] + 6, yb + 30.5, tx["gdp_bar"][0], size=SMALL)
     s.text(gx, yb + 52, tx["gdp_bar"][1], size=SMALL)
     ny = s.lines(18, yb + 82, S.wrap(tx["note"], W - 36, SMALL, "serif"), size=SMALL, role="serif")
+    # the nature of the promises, in gray since the hue gives the seller's layer
+    ny = nature_legend(s, 18, ny + 30, lang, NEUTRAL, W - 36)
     s.h = ny + 14
     return s
 
@@ -1503,6 +1810,20 @@ def asml_rows() -> tuple[pd.Series, pd.Series]:
     return hw, payers[payers > 0].sort_values(ascending=False)
 
 
+def asml_flows() -> pd.DataFrame:
+    """Return the current flows with the parts of their yearly amount only, as figure 11 counts them.
+
+    Returns
+    -------
+    pd.DataFrame
+        As ``current_flows()``, the parts (paid, committed, open, estimated) computed on the yearly part alone, the
+        one-off parts being left out as in ``asml_rows``.
+    """
+    cf = current_flows(1.0)
+    return pd.concat([cf.drop(columns=list(NAT.PARTS) + ["estimated", "yearly"]),
+                      NAT.firmness(cf.assign(stock_low=0.0, stock_mid=0.0, stock_high=0.0), 1.0)], axis=1)
+
+
 def asml_text(lang: str) -> dict:
     """Return the texts of figure 11, shared by the desktop and phone figures.
 
@@ -1541,11 +1862,19 @@ def fig_asml(lang: str) -> S.Svg:
     hw, payers = asml_rows()
     nd = nodes()
     t = asml_text(lang)
+    cf = asml_flows()
+
+    def bar(y: float, pp: dict, c: str, sw: float, bold: bool = False) -> None:
+        """Draw one bar split by nature and its label, « ≈ » when estimates make up at least half of it."""
+        S.nature_bar(s, x0, y + 2, 18, scaled(pp, sc), c, sw=sw)
+        s.text(x0 + pp["total"] * sc + 8, y + 16, amount_label(pp["total"], lang, approx=mostly_estimated(pp),
+                                                               yearly=True, nd=1), size=SMALL, role="mono", bold=bold)
+
     row_h, top = 30, 74
     yb_top = top + row_h * len(hw) + 54        # top of the second chart, under the first and its heading
     H = yb_top + row_h * len(payers) + 92
     s = S.Svg(W, H, t["title"], t["sub"], lang)
-    x0, x1 = 150, 540
+    x0, x1 = 150, 515
     vmax = float(hw.max())
     sc = (x1 - x0) / vmax               # one scale for both charts, set by the best-paid hardware maker
     s.text(24, top - 26, t["a"], size=LABEL, bold=True)
@@ -1554,18 +1883,23 @@ def fig_asml(lang: str) -> S.Svg:
         y = top + n * row_h
         c = ORANGE if i == "asml" else BROWN      # ASML stands out in orange, with a thicker outline
         logo_or_name(s, i, name(i, lang, nd), 18, y - 2, x0 - 34, 24, anchor="end", col=col)
-        s.rect(x0, y + 2, v * sc, 18, fill=LIGHT[c], stroke=c, sw=1.4 if i == "asml" else 1.0)
-        s.text(x0 + v * sc + 8, y + 16, money(v, lang, 1), size=SMALL, role="mono", bold=i == "asml")
+        pp = parts_of(cf[cf.target == i])
+        assert abs(pp["total"] - v) < 1e-6, (i, pp["total"], v)
+        bar(y, pp, c, 1.4 if i == "asml" else 1.0, bold=i == "asml")
     y0 = yb_top
     s.text(24, y0 - 26, t["b"], size=LABEL, bold=True)
     for n, (i, v) in enumerate(payers.items()):
         y = y0 + n * row_h
         logo_or_name(s, i, name(i, lang, nd), 18, y - 2, x0 - 34, 24, anchor="end", col=col)
-        s.rect(x0, y + 2, v * sc, 18, fill=LIGHT[ORANGE], stroke=ORANGE, sw=1.0)
-        s.text(x0 + v * sc + 8, y + 16, money(v, lang, 1), size=SMALL, role="mono")
+        pp = parts_of(cf[(cf.target == "asml") & (cf.source == i)])
+        assert abs(pp["total"] - v) < 1e-6, (i, pp["total"], v)
+        bar(y, pp, ORANGE, 1.0)
     yn = y0 + row_h * len(payers) + 16
     s.text(24, yn, t["none"], size=SMALL)
-    s.lines(24, yn + 30, t["note"], size=SMALL, role="serif")
+    ny = s.lines(24, yn + 30, t["note"], size=SMALL, role="serif")
+    # the nature of the amounts, in gray since the hue picks ASML out
+    ny = nature_legend(s, 24, ny + 30, lang, NEUTRAL, W - 48, motifs=("approx", "per_year"))
+    s.h = ny + 16
     return s
 
 

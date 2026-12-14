@@ -24,7 +24,8 @@ import math
 import pandas as pd
 
 from .. import svg as S
-from ..figures import LIGHT, NEUTRAL, SMALL, TAB, col_size, fmt, logo_or_name, name, nodes
+from ..figures import (LABS_CHAIN, LIGHT, NEUTRAL, SMALL, TAB, col_size, current_flows, fmt, logo_or_name,
+                       mostly_estimated, name, nature_legend, nodes, parts_of)
 from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
@@ -37,8 +38,9 @@ def figure(lang: str) -> S.Svg:
     """Draw the phone variant of ``fig_exposition``: who carries the two labs' promises, relative to its own value.
 
     Only the sellers whose promises reach at least 0.01 of their value are drawn, largest ratio first, on a
-    logarithmic scale from 0.01 to 10. A bar is dashed when its lower reading is zero (a ceiling only, nothing
-    firm). The layer legend, the ceiling legend and the note close the column. The canvas height is set at the end.
+    logarithmic scale from 0.01 to 10. A bar takes the style of the part that holds most of the promise
+    (``csai.svg.nature_style``), hollow when nothing firm holds most of it. The layer legend, the legend of the
+    nature and the note close the column. The canvas height is set at the end.
 
     Parameters
     ----------
@@ -59,11 +61,13 @@ def figure(lang: str) -> S.Svg:
     # Keep the sellers whose promises reach 1% of their value (the left end of the axis), largest ratio first.
     ex = ex[ex.labs_over_value_mid >= 0.01].sort_values("labs_over_value_mid", ascending=False)
     nd = nodes()
+    cf = current_flows(1.0)
+    cf = cf[(cf.kind == "purchase") & cf.source.isin(LABS_CHAIN)]   # the labs' promises, for the nature of each bar
     # Provisional height of 100: the real one is set at the end, once every block is placed.
     s = S.Svg(W, 100, tr("exposition.title", lang), tr("exposition.desc", lang), lang)
 
     logo_w, logo_h = 128, 26          # logo slot of each row
-    xr = 186                          # ratio column (start)
+    xr = 172                          # ratio column (start), clear of the « ≈ » of the amounts
     head_h, bar_h, gap = 32, 17, 14   # logo line, bar, space before the next seller
     row_h = head_h + bar_h + gap
     top = 52
@@ -83,21 +87,23 @@ def figure(lang: str) -> S.Svg:
         c = S.LAYER_COLOR[r.layer]
         logo_or_name(s, i, name(i, lang, nd), L, y, logo_w, logo_h, anchor="start", col=col)
         rv = r.labs_over_value_mid
+        pp = parts_of(cf[cf.target == i])
+        assert abs(pp["total"] - r.inflow_labs_mid) < 1e-6, (i, pp["total"], r.inflow_labs_mid)
         # Ratio decimals: three below 0.1, two below 1, one above.
         txt = "× " + fmt(rv, lang, 3 if rv < 0.1 else 2 if rv < 1 else 1)
         # Baseline of the numbers, level with the middle of the logo.
         base = y + logo_h / 2 + SMALL * 0.35
         s.text(xr, base, txt, size=SMALL, role="mono")
-        s.text(R, base, f"{fmt(r.inflow_labs_mid, lang, 0 if r.inflow_labs_mid >= 10 else 1)} / "
+        s.text(R, base, f"{fmt(r.inflow_labs_mid, lang, 0 if r.inflow_labs_mid >= 10 else 1, mostly_estimated(pp))} / "
                         f"{fmt(r.value_bn_usd, lang, 0 if r.value_bn_usd >= 10 else 1)}",
                size=SMALL, role="mono", anchor="end")
         yb = y + head_h
         for v in (0.1, 1, 10):            # gridlines, only through the bar band
             s.line(X(v), yb - 3, X(v), yb + bar_h + 3, stroke=S.RULE_SOFT, sw=0.8)
-        # A bar is dashed when its low reading is zero: the promise is only a ceiling ("up to"), nothing firm.
-        ceiling_only = r.labs_over_value_low < 1e-9
-        extra = 'stroke-dasharray="4 2"' if ceiling_only else ""
-        s.rect(X(0.01), yb, X(rv) - X(0.01), bar_h, fill=LIGHT[c], stroke=c, sw=1.1, extra=extra)
+        # On a logarithmic axis a bar cannot be split: it takes the style of the part holding most of the promise
+        # (solid paid, light committed, hollow when nothing firm holds most of it).
+        st = S.nature_style(S.dominant(pp), c)
+        s.rect(X(0.01), yb, X(rv) - X(0.01), bar_h, fill=st["fill"], stroke=c, sw=1.1)
 
     # Axis 4 units under the last bar, ticks at 0.01, 0.1, 1 and 10, with a decimal comma in French; the end
     # labels are aligned inward so they stay inside the margins.
@@ -108,7 +114,7 @@ def figure(lang: str) -> S.Svg:
         anchor = "start" if v == 0.01 else "end" if v == 10 else "middle"
         s.text(X(v), ya + 18, lab, size=SMALL, role="mono", anchor=anchor)
 
-    # legend: the three layers on one line, the dashed ceiling on its own, then the note
+    # legend: the three layers on one line, the nature of the promises in gray, then the note
     ly = ya + 48
     xx = L
     for lay in ("compute", "hardware", "models"):
@@ -118,11 +124,7 @@ def figure(lang: str) -> S.Svg:
         xx += 26 + S.width(tr(f"common.layer.{lay}", lang), SMALL) + 20
     # The three layer entries fit on one line.
     assert xx - 20 <= R, xx
-    ly += 24
-    s.rect(L, ly - 10, 20, 12, fill="#FFFFFF", stroke=NEUTRAL, sw=1.1, extra='stroke-dasharray="4 2"')
-    ceil = tr("exposition.ceiling", lang)
-    rows = S.wrap(ceil, R - L - 26, SMALL, "sans")
-    ly = s.lines(L + 26, ly, rows, size=SMALL)
+    ly = nature_legend(s, L, ly + 24, lang, NEUTRAL, R - L)
     note = tr("exposition.note", lang)
     ny = s.lines(L, ly + 28, S.wrap(note, R - L, SMALL, "serif"), size=SMALL, role="serif")
     # Final height: 16 units under the note.
