@@ -171,10 +171,11 @@ Parmi les flux en cours, en lecture médiane, un montant annuel compté un an, 5
 plafond (« jusqu'à »), 2 020 milliards sur une estimation (« ≈ ») et 338 milliards sur des flux annuels.
 `results/measures.json` garde ces sommes sous la clé `amount_nature`.
 
-Les mesures et la cascade lisent seulement les durées écrites sous la forme que le code lisait déjà (« over 5 years »,
-« 10-year »). Leurs résultats restent donc ceux de l'étude publiée. Les autres durées et dates de fin figurent dans
-`measures.json` sous `amount_nature.horizon_not_used`. Avec elles, la part d'aller-retour sur une année passerait de
-16,6 % à 15,0 %.
+Depuis le 14 décembre 2026, les mesures et la cascade lisent chaque durée publiée et chaque date de fin publiée. Une
+promesse sans l'une ni l'autre retombe sur leur convention : cinq ans dans la cascade, trois, cinq ou huit dans les
+mesures. Avant cette date, elles ne lisaient une durée que si une note l'écrivait « over 5 years » ou « 10-year ».
+Vingt achats en cours à montant ponctuel y ont gagné un horizon, si bien que la part d'aller-retour sur une année est passée de 16,6 % à
+15,0 %.
 
 Les figures de montants (boucle, aller-retour, promesses, exposition, chaîne, ASML) partagent un code visuel, écrit
 dans `src/csai/svg.py` (`nature_style`, `nature_bar`, `nature_band`) et `src/csai/figures.py` (`amount_label`,

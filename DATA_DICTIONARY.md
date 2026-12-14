@@ -75,15 +75,13 @@ Written by `make results` (`csai.nature`). The columns copied from `flows_compan
 | `bound`, `proof` | as in `flows_companies.csv`: a ceiling is `ceiling` (or `mixed` with an « up to » part), an estimate is `estimated` |
 | `periodicity` | `one_off`, `yearly`, `both`, empty when the amount is not disclosed |
 | `horizon_years` | length of a promise in years, empty when it does not apply (a paid amount, a yearly flow with no stated term) |
-| `horizon_source` | `published` (a source states the duration), `end_date` (a source gives the end date; the horizon runs from the flow's `date`), `default` (no source gives either: the study's five years), empty |
-| `horizon_legacy` | True when the duration is written in the form `csai.cascade` and `csai.measures` read (« over N years », « N-year »): only these feed their results |
+| `horizon_source` | `published` (a source states the duration), `end_date` (a source gives the end date; the horizon runs from the flow's `date`), `default` (no source gives either: the study's five years), empty. `csai.cascade` and `csai.measures` read the `published` and `end_date` horizons, never the `default` one |
 
 `results/measures.json` sums the current flows under `amount_nature`, mid reading, a yearly amount counted one year,
 in billions of US dollars. `by_nature_bn` and `by_nature_n` give the sums and counts by nature,
 `by_nature_and_kind_bn` splits them by kind of flow. `ceiling_bn`, `estimated_bn` and `yearly_bn` give what rests on a
 ceiling, on an estimate and on yearly flows. The three sometimes overlap. `crosstab_bn` crosses each of them with the
-nature. `horizon_not_used` lists the published or dated horizons the results do not read, with the yearly round-trip
-share they would give.
+nature.
 
 ## `flows_states.csv` (one row per flow involving a state or a public vehicle, 142)
 

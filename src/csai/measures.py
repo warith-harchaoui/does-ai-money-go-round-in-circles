@@ -1077,12 +1077,13 @@ def main() -> None:
     }
     out["labs_balance"] = {k: {kk: num(vv) for kk, vv in d.items()} for k, d in out["labs_balance"].items()}
 
-    # Two readings of the round-trip share. A yearly one: each purchase promise spread over its duration, read in its
-    # calculation note as csai.cascade does, or over a default duration (3, 5 or 8 years), while stakes count in full.
+    # Two readings of the round-trip share. A yearly one: each purchase promise spread over its duration, published or
+    # up to an end date (csai.nature, read the same way by csai.cascade), or over a default duration (3, 5 or 8 years),
+    # while stakes count in full.
     # A guarantee one: Nvidia's guarantee of OpenAI's leases (debt row D086) counted as money Nvidia already paid in.
     v1 = value(fcc, "mid", 1)
     pur = fcc.index[fcc.kind == "purchase"]
-    # the published horizon of each purchase, read once by csai.nature; NaN when none is published
+    # the horizon of each purchase, published or up to an end date, read once by csai.nature; NaN when none is
     pub = fcc.loc[pur, "flow_id"].map(nature.cascade_years(nat)).astype(float)
     yearly = {"published_duration_promises_bn": num(float(fcc.loc[pub[pub.notna()].index, "stock_mid"].fillna(0).sum()))}
     for D in (3, 5, 8):
@@ -1131,19 +1132,6 @@ def main() -> None:
     summ = nature.summary(natc, value(fcc, "mid", 1))
     rnd = lambda d: {k: (rnd(x) if isinstance(x, dict) else x if isinstance(x, int) else num(x)) for k, x in d.items()}
     out["amount_nature"] = rnd(summ)
-    # Horizons read in a note but not used by the measures nor by csai.cascade, which keep the wording they have always
-    # read (csai.nature.LEGACY_YEARS): the purchases concerned, with the yearly round-trip share they would give.
-    extra = natc[natc.kind.eq("purchase") & natc.horizon_source.isin(["published", "end_date"])
-                 & ~natc.horizon_legacy.astype(bool) & (natc.stock_mid.fillna(0) > 0)]
-    alt = pub.copy()
-    alt.loc[extra.index] = extra.horizon_years.to_numpy(float)
-    vy = v1.copy()
-    vy.loc[pur] = fcc.loc[pur, "stock_mid"] / alt.fillna(5) + fcc.loc[pur, "yearly_mid"]
-    out["amount_nature"]["horizon_not_used"] = {
-        "flows": {r.flow_id: {"years": num(r.horizon_years), "source": r.horizon_source,
-                              "stock_mid_bn": num(r.stock_mid)} for r in extra.itertuples()},
-        "roundtrip_share_default_5y_if_used": num(core(fcc, vy, ids)["roundtrip_share_of_purchases"]),
-    }
     # default=lambda o: None writes any value JSON cannot encode as null; ensure_ascii=False keeps « ≈ » and accented
     # names readable.
     (RES / "measures.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: None))

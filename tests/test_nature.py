@@ -23,7 +23,6 @@ import pandas as pd
 import pytest
 
 from csai import nature
-from csai.nature import LEGACY_YEARS
 
 
 @pytest.fixture(scope="module")
@@ -73,20 +72,19 @@ def test_periodicity():
     assert nature.periodicity(row(disclosed=False, stock_mid=math.nan, yearly_mid=math.nan)) == ""
 
 
-@pytest.mark.parametrize("note, years, legacy", [
-    ("4.5 GW over 5 years", 5.0, True),
-    ("≈ 15-year lease", 15.0, True),
-    ("for about 3 years", 3.0, True),
-    ("five-year agreement", 5.0, False),
-    ("$510 M over five and a half years", 5.5, False),
-    ("$920M/month × 33 months", 2.75, False),
-    ("no duration", math.nan, False),
+@pytest.mark.parametrize("note, years", [
+    ("4.5 GW over 5 years", 5.0),
+    ("≈ 15-year lease", 15.0),
+    ("for about 3 years", 3.0),
+    ("five-year agreement", 5.0),
+    ("$510 M over five and a half years", 5.5),
+    ("$920M/month × 33 months", 2.75),
+    ("no duration", math.nan),
 ])
-def test_published_years(note, years, legacy):
-    """A published duration is read in every wording; the flag says whether csai.cascade reads it."""
-    y, lg = nature.published_years(note)
+def test_published_years(note, years):
+    """A published duration is read in every wording, in figures, in words or in months."""
+    y = nature.published_years(note)
     assert (math.isnan(y) and math.isnan(years)) or y == years
-    assert lg == legacy
 
 
 def test_end_date():
@@ -139,13 +137,14 @@ def test_every_flow_classified(nat):
     assert (per[fc.disclosed] != "").all() and (per[~fc.disclosed] == "").all()
 
 
-def test_cascade_years_unchanged(nat):
-    """The durations csai.cascade and csai.measures read are exactly those the historical wording gives."""
-    fc = pd.read_csv(nature.DATA / "flows_companies.csv")
-    m = fc.calculation_en.fillna("").map(LEGACY_YEARS.search)
-    old = m.map(lambda x: float(x.group(1) or x.group(2)) if x else np.nan)
-    new = nature.cascade_years(nature.table(fc)).reindex(fc.flow_id).to_numpy()
-    assert np.array_equal(old.to_numpy(), new, equal_nan=True)
+def test_cascade_years(nat):
+    """csai.cascade and csai.measures read every published or dated horizon, never the convention of five years."""
+    years = nature.cascade_years(nature.table())
+    read = nat.horizon_source.isin(["published", "end_date"])
+    assert np.array_equal(years[read.index[read]].to_numpy(), nat.horizon_years[read].to_numpy())
+    assert years[~read.to_numpy()].isna().all()
+    # Anthropic -> Google runs from April 2026 to July 2033 (S-1): read as 7.3 years, no longer as five
+    assert years["C206"] == 7.3
 
 
 def test_firmness_sums_to_mid():

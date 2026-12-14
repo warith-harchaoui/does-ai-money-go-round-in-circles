@@ -21,9 +21,10 @@ one row, with its source and its quotation.
 
 Notes
 -----
-Only the ``published`` horizons whose wording the code has always read (``LEGACY_YEARS``) feed ``csai.cascade`` and
-``csai.measures``, so that the results stay those of the published study; the other published or dated horizons are
-listed in the table and in ``measures.json`` (``amount_nature.horizon_not_used``) with the effect they would have.
+``csai.cascade`` and ``csai.measures`` read every ``published`` and ``end_date`` horizon (``cascade_years``); a
+``default`` horizon leaves them to their own convention (five years in the cascade, 3, 5 or 8 in the measures).
+Until 14 December 2026 they read only the wording « over N years » or « N-year »; Warith decided that day to read
+every published duration and end date.
 
 Run ``python -m csai.nature`` (part of ``make results``). Writes ``results/tables/flows_nature.csv``.
 
@@ -69,9 +70,8 @@ NATURES = ("paid", "committed", "announced")
 # The study's convention for a promise whose duration no source gives, in years (the central value of csai.cascade).
 DEFAULT_YEARS = 5.0
 
-# The wording of a published duration the code has always read. Only this wording feeds csai.cascade and
-# csai.measures: "over 5 years", "for about 3 years", "for ≈ 4 years" or "10-year".
-LEGACY_YEARS = re.compile(r"(?:over|for)\s+(?:about\s+|≈\s*)?(\d+(?:\.\d+)?)\s*years?|(\d+)-year", re.I)
+# A published duration written in figures: "over 5 years", "for about 3 years", "for ≈ 4 years" or "10-year".
+NUM_YEARS = re.compile(r"(?:over|for)\s+(?:about\s+|≈\s*)?(\d+(?:\.\d+)?)\s*years?|(\d+)-year", re.I)
 # Numbers written as words in a duration ("five-year agreement", "over seven years").
 _WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
           "twelve": 12, "fifteen": 15, "twenty": 20}
@@ -99,12 +99,12 @@ TALKS = re.compile(r"\btalks\b", re.I)
 CONTRACT_CUES = re.compile(
     r"\bcontract(?:s|ed)?\b(?!-)|agreement|\blease|leased|leases|commitment|\bcommit(?:s|ted)?\b|obligations|must spend|"
     r"\bordered\b|order of|\border\b|statements? of work|\bsigns?\b|signed|non-cancelable|notes priced|will invest|"
-    + LEGACY_YEARS.pattern, re.I)
+    + NUM_YEARS.pattern, re.I)
 # Rule 5, a yearly purchase is a promise only when the note names a contract or a lease running for years: an order
 # named in passing does not turn spending measured on a past period into a promise.
 YEARLY_CONTRACT_CUES = re.compile(
     r"\bcontract(?:s|ed)?\b(?!-)|agreement|\blease|leased|leases|commitment|obligations|must spend|"
-    + LEGACY_YEARS.pattern, re.I)
+    + NUM_YEARS.pattern, re.I)
 # Rule 5, a one-off purchase already paid: delivered, bought or booked in the accounts of a past period.
 PAID_CUES = re.compile(
     r"\d\s+\w+\s+delivered\b|purchase completed|capital purchases|cost of (?:revenue|sales)|\bbought\b|"
@@ -155,7 +155,7 @@ def _start(row: dict) -> float:
     return _decimal_year(int(m.group(1)), int(m.group(2)) if m.group(2) else None, end=False)
 
 
-def published_years(note: str) -> tuple[float, bool]:
+def published_years(note: str) -> float:
     """Read a published duration in a calculation note.
 
     Parameters
@@ -165,30 +165,28 @@ def published_years(note: str) -> tuple[float, bool]:
 
     Returns
     -------
-    years : float
+    float
         The duration in years, NaN when the note states none.
-    legacy : bool
-        True when the duration is written in the wording of ``LEGACY_YEARS``, the one ``csai.cascade`` reads.
 
     Examples
     --------
     >>> published_years("4.5 GW over 5 years")
-    (5.0, True)
+    5.0
     >>> published_years("five-year agreement")
-    (5.0, False)
+    5.0
     """
-    m = LEGACY_YEARS.search(note)
+    m = NUM_YEARS.search(note)
     if m:
-        return float(m.group(1) or m.group(2)), True
+        return float(m.group(1) or m.group(2))
     m = _WORD_YEARS.search(note)
     if m:
         # "five and a half years" adds the half
         half = 0.5 if "half" in m.group(0).lower() else 0.0
-        return _WORDS[m.group(1).lower()] + half, False
+        return _WORDS[m.group(1).lower()] + half
     m = _MONTHS.search(note)
     if m and int(m.group(1)) >= 12:
-        return round(int(m.group(1)) / 12, 2), False
-    return math.nan, False
+        return round(int(m.group(1)) / 12, 2)
+    return math.nan
 
 
 def end_date_years(note: str, row: dict) -> float:
@@ -301,8 +299,8 @@ def nature(row: dict) -> tuple[str, str]:
     return "committed", "r6"
 
 
-def horizon(row: dict, nat: str) -> tuple[float, str, bool]:
-    """Return the horizon of a flow in years, its origin and whether csai.cascade reads it.
+def horizon(row: dict, nat: str) -> tuple[float, str]:
+    """Return the horizon of a flow in years and its origin.
 
     Parameters
     ----------
@@ -317,22 +315,20 @@ def horizon(row: dict, nat: str) -> tuple[float, str, bool]:
         The horizon in years, NaN when it does not apply.
     source : str
         ``published``, ``end_date``, ``default`` or an empty string.
-    legacy : bool
-        True when the duration is written in the wording ``csai.cascade`` and ``csai.measures`` read.
     """
     note = str(row.get("calculation_en") or "")
-    yrs, legacy = published_years(note)
+    yrs = published_years(note)
     if not math.isnan(yrs):
-        return yrs, "published", legacy
+        return yrs, "published"
     # the end date matters only for a promise still running
     if nat != "paid":
         yrs = end_date_years(note, row)
         if not math.isnan(yrs):
-            return yrs, "end_date", False
+            return yrs, "end_date"
     # the convention applies to a promised one-off purchase (a yearly amount already says how much per year)
     if row["kind"] == "purchase" and nat != "paid" and periodicity(row) in ("one_off", "both", ""):
-        return DEFAULT_YEARS, "default", False
-    return math.nan, "", False
+        return DEFAULT_YEARS, "default"
+    return math.nan, ""
 
 
 def classify(row: dict) -> dict:
@@ -346,13 +342,12 @@ def classify(row: dict) -> dict:
     Returns
     -------
     dict
-        ``amount_nature``, ``nature_rule``, ``periodicity``, ``horizon_years``, ``horizon_source`` and
-        ``horizon_legacy`` (True when csai.cascade reads the horizon).
+        ``amount_nature``, ``nature_rule``, ``periodicity``, ``horizon_years`` and ``horizon_source``.
     """
     nat, rule = nature(row)
-    yrs, src, legacy = horizon(row, nat)
+    yrs, src = horizon(row, nat)
     return dict(amount_nature=nat, nature_rule=rule, periodicity=periodicity(row), horizon_years=yrs,
-                horizon_source=src, horizon_legacy=legacy)
+                horizon_source=src)
 
 
 def load_overrides() -> pd.DataFrame:
@@ -381,7 +376,7 @@ def table(fc: pd.DataFrame | None = None) -> pd.DataFrame:
         One row per flow, in the order of ``flows_companies.csv``: ``flow_id``, ``source``, ``target``, ``kind``,
         ``status``, ``current``, ``amount_text_en``, ``amount_text_fr``, ``amount_nature``, ``nature_rule``
         (``r1`` to ``r6``, or ``override``), ``bound``, ``proof``, ``periodicity``, ``horizon_years``,
-        ``horizon_source``, ``horizon_legacy``, ``stock_mid``, ``yearly_mid``.
+        ``horizon_source``, ``stock_mid``, ``yearly_mid``.
 
     Raises
     ------
@@ -410,20 +405,19 @@ def table(fc: pd.DataFrame | None = None) -> pd.DataFrame:
             none = o.horizon_source == "none"
             out.loc[fid, "horizon_years"] = math.nan if none else float(o.horizon_years)
             out.loc[fid, "horizon_source"] = "" if none else o.horizon_source
-            out.loc[fid, "horizon_legacy"] = False
     # a paid amount carries no horizon unless a source publishes it
     paid_default = (out.amount_nature == "paid") & out.horizon_source.isin(["default", "end_date"])
     out.loc[paid_default, ["horizon_years", "horizon_source"]] = [math.nan, ""]
     num = fc.set_index("flow_id")[["bound", "proof", "stock_mid", "yearly_mid"]]
     out = out.join(num)
     cols = ["source", "target", "kind", "status", "current", "amount_text_en", "amount_text_fr", "amount_nature",
-            "nature_rule", "bound", "proof", "periodicity", "horizon_years", "horizon_source", "horizon_legacy",
+            "nature_rule", "bound", "proof", "periodicity", "horizon_years", "horizon_source",
             "stock_mid", "yearly_mid"]
     return out[cols].reset_index()
 
 
 def cascade_years(nat: pd.DataFrame) -> pd.Series:
-    """Return the published duration that csai.cascade and csai.measures read for each flow.
+    """Return the duration that csai.cascade and csai.measures read for each flow: published or up to an end date.
 
     Parameters
     ----------
@@ -435,7 +429,7 @@ def cascade_years(nat: pd.DataFrame) -> pd.Series:
     pandas.Series
         Years indexed by ``flow_id``, NaN when no duration is read (the caller then applies its own default).
     """
-    keep = nat.horizon_legacy.astype(bool)
+    keep = nat.horizon_source.isin(["published", "end_date"])
     return nat.set_index("flow_id").horizon_years.where(keep.to_numpy())
 
 

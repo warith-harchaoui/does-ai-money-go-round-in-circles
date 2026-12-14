@@ -5,12 +5,12 @@ apple,0.522,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the 
 applied_digital,,,0.0,0.0,0.0,accounts,False,no direct relation with OpenAI: reached in money only through another failed buyer
 arista,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 arm,0.255,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
-broadcom,0.241,False,0.0,0.0,0.05,accounts,False,
-cerebras,0.246,False,0.31,0.322,0.333,concentration rule,False,
+broadcom,0.241,False,0.0,0.0,0.049,accounts,False,
+cerebras,0.246,False,0.327,0.338,0.35,concentration rule,False,
 cohere,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
-core_scientific,,,0.0,0.0,0.028,accounts,False,no direct relation with OpenAI: reached in money only through another failed buyer
-coreweave,0.754,False,0.0,0.0,0.028,accounts,False,
-crusoe,,,0.0,0.0,0.0,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
+core_scientific,,,0.0,0.0,0.017,accounts,False,no direct relation with OpenAI: reached in money only through another failed buyer
+coreweave,0.754,False,0.0,0.0,0.017,accounts,False,
+crusoe,,,0.0,0.001,0.0,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
 dell,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 foxconn,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 g42,1.117,True,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
@@ -18,7 +18,7 @@ galaxy,,,0.0,0.0,0.0,accounts,False,no direct relation with OpenAI: reached in m
 google,0.48,False,0.0,0.0,0.0,accounts,False,
 groq,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 hpe,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
-hut8,,,0.0,0.0,0.001,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
+hut8,,,0.0,0.0,0.002,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
 intel,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 iren,,,0.0,0.0,0.0,accounts,False,no direct relation with OpenAI: reached in money only through another failed buyer
 lambda,,,0.0,0.0,0.0,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
@@ -27,8 +27,8 @@ micron,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in
 microsoft,0.515,False,0.0,0.0,0.0,accounts,False,
 musk,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 nscale,,,0.0,0.0,0.0,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
-nvidia,0.248,False,0.0,0.0,0.001,accounts,False,
-oracle,0.548,False,0.007,0.005,0.023,accounts,False,
+nvidia,0.248,False,0.0,0.0,0.002,accounts,False,
+oracle,0.548,False,0.007,0.006,0.024,accounts,False,
 poolside,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 samsung,0.246,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 skhynix,0.244,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it

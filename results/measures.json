@@ -988,27 +988,27 @@
  },
  "roundtrip_variants": {
   "yearly": {
-   "published_duration_promises_bn": 469.3,
-   "roundtrip_share_default_3y": 0.163,
-   "roundtrip_share_default_5y": 0.166,
+   "published_duration_promises_bn": 954.14,
+   "roundtrip_share_default_3y": 0.135,
+   "roundtrip_share_default_5y": 0.15,
    "receipts_per_year_bn": {
-    "nvidia": 183.784,
+    "nvidia": 185.184,
     "broadcom": 84.2,
     "tsmc": 70.8,
     "microsoft": 69.76,
     "oracle": 63.65,
-    "amazon": 59.49,
+    "amazon": 48.51,
     "skhynix": 42.55,
-    "google": 41.85,
     "amd": 41.176,
-    "musk": 30.4,
-    "samsung": 21.835,
+    "musk": 35.309,
+    "google": 33.73,
     "asml": 21.35,
-    "nscale": 17.28,
-    "coreweave": 17.08,
+    "samsung": 20.476,
+    "coreweave": 15.47,
+    "nscale": 11.402,
     "micron": 10.95
    },
-   "roundtrip_share_default_8y": 0.158
+   "roundtrip_share_default_8y": 0.155
   },
   "nvidia_guarantee_bn": 105.0,
   "roundtrip_share_with_nvidia_guarantee": 0.098
@@ -1099,111 +1099,6 @@
     "estimated": 130.86,
     "yearly": 17.275
    }
-  },
-  "horizon_not_used": {
-   "flows": {
-    "C106": {
-     "years": 8.0,
-     "source": "published",
-     "stock_mid_bn": 40.6
-    },
-    "C107": {
-     "years": 6.3,
-     "source": "end_date",
-     "stock_mid_bn": 17.4
-    },
-    "C154": {
-     "years": 2.75,
-     "source": "published",
-     "stock_mid_bn": 30.0
-    },
-    "C185": {
-     "years": 5.2,
-     "source": "end_date",
-     "stock_mid_bn": 20.4
-    },
-    "C204": {
-     "years": 10.0,
-     "source": "end_date",
-     "stock_mid_bn": 110.0
-    },
-    "C206": {
-     "years": 7.3,
-     "source": "end_date",
-     "stock_mid_bn": 121.3
-    },
-    "C211": {
-     "years": 7.4,
-     "source": "end_date",
-     "stock_mid_bn": 44.6
-    },
-    "C227": {
-     "years": 8.5,
-     "source": "end_date",
-     "stock_mid_bn": 16.5
-    },
-    "C243": {
-     "years": 6.0,
-     "source": "published",
-     "stock_mid_bn": 10.0
-    },
-    "C244": {
-     "years": 6.3,
-     "source": "end_date",
-     "stock_mid_bn": 35.2
-    },
-    "C254": {
-     "years": 2.0,
-     "source": "published",
-     "stock_mid_bn": 0.14
-    },
-    "C278": {
-     "years": 4.0,
-     "source": "published",
-     "stock_mid_bn": 0.4
-    },
-    "C279": {
-     "years": 7.0,
-     "source": "published",
-     "stock_mid_bn": 2.5
-    },
-    "C293": {
-     "years": 5.0,
-     "source": "published",
-     "stock_mid_bn": 0.1
-    },
-    "C323": {
-     "years": 3.0,
-     "source": "end_date",
-     "stock_mid_bn": 7.4
-    },
-    "C397": {
-     "years": 5.0,
-     "source": "published",
-     "stock_mid_bn": 7.0
-    },
-    "C403": {
-     "years": 5.0,
-     "source": "published",
-     "stock_mid_bn": 7.0
-    },
-    "C456": {
-     "years": 3.0,
-     "source": "published",
-     "stock_mid_bn": 3.1
-    },
-    "C457": {
-     "years": 5.0,
-     "source": "published",
-     "stock_mid_bn": 10.0
-    },
-    "A46": {
-     "years": 4.0,
-     "source": "published",
-     "stock_mid_bn": 1.2
-    }
-   },
-   "roundtrip_share_default_5y_if_used": 0.15
   }
  }
 }

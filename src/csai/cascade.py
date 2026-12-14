@@ -22,7 +22,7 @@ The test, for a seller ``v`` over a horizon of ``h`` years (1 or 2), every amoun
             + prepay * (1 - share)                   # prepayments announced for the coming quarter, by the buyers still paying
 
 ``lost`` is the yearly value of the promises of the failed or half-paying buyers: a one-off promise spread over its
-published duration, five years otherwise (a draw between three and seven), plus its yearly amount. Most of it is future
+published duration or up to its published end date (``csai.nature``), five years otherwise (a draw between three and seven), plus its yearly amount. Most of it is future
 revenue, which the current cash flow does not hold: losing it hurts through the purchases already promised to serve it
 and through the market's refusal to roll the debt over, both counted below, not through today's cash. ``current_lost``
 is the part of today's revenue that leaves with the failed buyers: for a seller whose filed backlog is split client by

@@ -76,15 +76,13 @@ corrige les lignes que les règles classent mal, une ligne par flux. Une case vi
 | `bound`, `proof` | comme dans `flows_companies.csv` : un plafond vaut `ceiling` (ou `mixed` avec une part « up to »), une estimation `estimated` |
 | `periodicity` | `one_off` (ponctuel), `yearly` (annuel), `both` (les deux), vide quand le montant n'est pas publié |
 | `horizon_years` | durée d'une promesse en années, vide quand elle ne s'applique pas (montant versé, flux annuel sans terme publié) |
-| `horizon_source` | `published` (une source publie la durée), `end_date` (une source donne la date de fin ; l'horizon court depuis la `date` du flux), `default` (aucune source ne donne l'une ou l'autre : les cinq ans de l'étude), vide |
-| `horizon_legacy` | vrai quand la durée est écrite sous la forme que lisent `csai.cascade` et `csai.measures` (« over N years », « N-year ») : elles seules nourrissent leurs résultats |
+| `horizon_source` | `published` (une source publie la durée), `end_date` (une source donne la date de fin ; l'horizon court depuis la `date` du flux), `default` (aucune source ne donne l'une ou l'autre : les cinq ans de l'étude), vide. `csai.cascade` et `csai.measures` lisent les horizons `published` et `end_date`, jamais l'horizon `default` |
 
 `results/measures.json` somme les flux en cours sous la clé `amount_nature`, en lecture médiane, un montant annuel
 compté un an, en milliards de dollars. `by_nature_bn` et `by_nature_n` donnent les sommes et les nombres par nature,
 `by_nature_and_kind_bn` les répartit par sorte de flux. `ceiling_bn`, `estimated_bn` et `yearly_bn` donnent ce qui
 repose sur un plafond, sur une estimation et sur des flux annuels. Les trois se recouvrent parfois. `crosstab_bn`
-croise chacun avec la nature. `horizon_not_used` liste les horizons publiés ou datés que les résultats ne lisent pas,
-avec la part d'aller-retour sur une année qu'ils donneraient.
+croise chacun avec la nature.
 
 ## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 142)
 

@@ -167,10 +167,10 @@ Among the current flows, mid reading, a yearly amount counted one year, $579 bil
 committed and $193 billion announced. A ceiling (“up to”) holds $525 billion of these amounts, an estimate (“≈”)
 $2,020 billion and yearly flows $338 billion. `results/measures.json` keeps these sums under `amount_nature`.
 
-The measures and the cascade read only the durations written in the form the code already read (“over 5 years”,
-“10-year”). Their results therefore stay those of the published study. The other durations and end dates are listed
-in `measures.json` under `amount_nature.horizon_not_used`. With them the yearly round-trip share would move from
-16.6% to 15.0%.
+Since 14 December 2026 the measures and the cascade read every published duration and every published end date. A
+promise without either falls back on their convention: five years in the cascade, three, five or eight in the
+measures. Before that date they read a duration only when a note wrote it as “over 5 years” or “10-year”. Twenty
+current purchases with a one-off amount gained a horizon, so the yearly round-trip share went from 16.6% to 15.0%.
 
 The figures of amounts (loop, round trips, promises, exposure, chain, ASML) share one visual code, written in
 `src/csai/svg.py` (`nature_style`, `nature_bar`, `nature_band`) and `src/csai/figures.py` (`amount_label`,
