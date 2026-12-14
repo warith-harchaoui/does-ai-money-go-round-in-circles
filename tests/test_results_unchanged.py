@@ -77,11 +77,34 @@ def same_numbers(published: bytes, recomputed: bytes) -> bool:
     return bool(np.allclose(a[num].to_numpy(float), b[num].to_numpy(float), rtol=1e-9, atol=0.0, equal_nan=True))
 
 
+def published_bytes(path: str, digest: str) -> bytes | None:
+    """Return the published content of a file of results/: the file on disk, or its committed version in git.
+
+    ``make all`` run before the test rewrites the Monte Carlo draws, so the file on disk no longer holds the
+    published bytes on Linux; the committed version still does.
+
+    Parameters
+    ----------
+    path : str
+        The path relative to the repository.
+    digest : str
+        Its SHA-256 in the manifest.
+
+    Returns
+    -------
+    bytes or None
+        The first of the two whose hash is ``digest``, or None when neither is.
+    """
+    disk = (ROOT / path).read_bytes() if (ROOT / path).is_file() else b""
+    head = subprocess.run(["git", "show", f"HEAD:{path}"], cwd=ROOT, capture_output=True).stdout
+    return next((b for b in (disk, head) if hashlib.sha256(b).hexdigest() == digest), None)
+
+
 def test_results_unchanged():
     """Recompute every result from data/ and find each file of results/ with its published hash."""
     want = dict(line.split("  ", 1)[::-1] for line in MANIFEST.read_text().splitlines() if line.strip())
-    published = {p: (ROOT / p).read_bytes() for p in want if FLOAT_NOISE.fullmatch(p) and (ROOT / p).is_file()}
-    stale = sorted(p for p, b in published.items() if hashlib.sha256(b).hexdigest() != want[p])
+    published = {p: published_bytes(p, want[p]) for p in want if FLOAT_NOISE.fullmatch(p)}
+    stale = sorted(p for p, b in published.items() if b is None)
     assert not stale, f"differs from the manifest before recomputing: {stale}"
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for mod in ("csai.measures", "csai.debt", "csai.cascade", "csai.dependence"):
