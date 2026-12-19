@@ -3,21 +3,22 @@
 Chaque table de `data/` et de `results/`, colonne par colonne. Les montants sont en milliards de dollars. Les tables
 de `results/` sont calculées à partir de `data/` par `make all` ; rien n'y est modifié à la main.
 
-## `nodes.csv` (80 lignes, une par entreprise)
+## `nodes.csv` (553 lignes, une par entreprise)
 
 | colonne | sens |
 |---|---|
 | `id` | identifiant repris dans toutes les tables de flux |
 | `label` | nom affiché |
 | `role_en`, `role_fr` | le métier de l'entreprise, tel que le relevé l'écrit |
-| `region`, `region_en` | usa, canada, inde, europe, golfe, chine, taiwan ou coree |
+| `region`, `region_en` | zone de l'étude : usa, canada, inde, europe, golfe, chine, taiwan, coree, japon, singapour, israel ou australie |
+| `country`, `country_en` | pays du siège (le dépôt décide, sinon le lieu de fondation), mêmes identifiants que `data/flags/` |
 | `layer`, `layer_fr` | matériel, calcul, modèles ou usages  |
 | `layer_note` | la raison du choix de la couche |
-| `value_measure` | capitalisation, valorisation (dernier tour privé), actifs, aucune |
+| `value_measure` | capitalisation, valorisation (dernier tour privé), dernier tour (valorisation non publiée : le montant levé, un plancher), chiffre d'affaires, aucune |
 | `value_bn_usd` | valeur en milliards de dollars à la date `value_date` (clôture du 20 novembre 2026 pour les cotées) |
 | `value_source_url` | source de la valeur |
 
-## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 552)
+## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 1 067)
 
 | colonne | sens |
 |---|---|
@@ -65,7 +66,7 @@ corrige les lignes que les règles classent mal, une ligne par flux. Une case vi
 | `quote` | les mots qui tranchent, copiés de la note `calculation_en` du flux, qui cite ou lit la source (`make check` les y retrouve) |
 | `reason` | pourquoi les règles se trompent |
 
-## `results/tables/flows_nature.csv` (une ligne par flux entre entreprises, 552)
+## `results/tables/flows_nature.csv` (une ligne par flux entre entreprises, 1 067)
 
 Écrite par `make results` (`csai.nature`). Les colonnes reprises de `flows_companies.csv` gardent leur sens.
 
@@ -84,7 +85,7 @@ compté un an, en milliards de dollars. `by_nature_bn` et `by_nature_n` donnent 
 repose sur un plafond, sur une estimation et sur des flux annuels. Les trois se recouvrent parfois. `crosstab_bn`
 croise chacun avec la nature.
 
-## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 142)
+## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 306)
 
 | colonne | sens |
 |---|---|
@@ -144,12 +145,12 @@ les acheteurs du relevé promettent à ce vendeur (`share_of_seller_inflow`) et 
 vendeur (`promised_over_value`).
 
 
-## `debt/instruments.csv` (206 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
+## `debt/instruments.csv` (349 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
 
 | colonne | sens |
 |---|---|
 | `debt_id` | D001 à D100 |
-| `final_borrower` | l'entreprise dont l'argent construit la capacité d'IA et dont les paiements le remboursent : un identifiant de `data/nodes.csv`, ou `firmus`, `sharonai` (hors des 80 entreprises), ou `undisclosed` quand l'emprunteur n'est pas nommé |
+| `final_borrower` | l'entreprise dont l'argent construit la capacité d'IA et dont les paiements le remboursent : un identifiant de `data/nodes.csv`, ou `firmus`, `sharonai` (hors des 553 entreprises), ou `undisclosed` quand l'emprunteur n'est pas nommé |
 | `borrower_vehicle`, `vehicle_label` | l'emprunteur juridique quand c'est un véhicule (coentreprise, SPV, promoteur, mineur), sinon vide |
 | `instrument` | la nature de l'instrument, en code anglais : obligations (`bond`, `convertible_bond`, `exchangeable_bond`, `project_bond`, `abs`), prêts (`term_loan`, `project_loan`, `construction_loan`, `bridge_loan`, `mezzanine_loan`, `gpu_backed_loan`, `margin_loan`, `nav_loan`, `concessional_loan`, `government_loan`, `revolving_credit`, `credit_facility`, `commercial_paper`), crédit de fournisseur ou de client (`vendor_financing`, `vendor_convertible_note(_facility)`, `equipment_financing`, `equipment_lease_financing`, `customer_deposit_loan`, `sale_leaseback`), garanties (`lease_guarantee`, `lease_backstop`, `backstop_commitment`, `capacity_buyback_commitment`, `credit_support_guarantee`, `loan_guarantee`, `financial_guarantee`, `repurchase_guarantee`, `residual_value_guarantee`) et `lease` (bail) |
 | `layer` | `debt` (dû aujourd'hui : la seule couche jamais additionnée comme dette), `undrawn` (non tiré), `contingent` (garantie), `lease_commitment` (loyers de baux pas encore commencés), `repaid` (remboursé), `converted` (converti), `talks` (en discussion) |
@@ -158,7 +159,7 @@ vendeur (`promised_over_value`).
 | `private_placement` | vrai pour les obligations placées sous la règle 144A ou en privé (souvent ancrées par un gérant d'actifs) |
 | `lenders_named` | les banques ou investisseurs que la source nomme |
 | `amount_text`, `currency` | le montant tel que la source le donne, dans sa devise (dollar sauf mention) |
-| `as_of` | date du montant ; les devises sont converties au taux BCE de cette date |
+| `as_of` | date du montant ; les devises sont converties au taux BCE de cette date ; le riyal saoudien, le dirham émirien et le riyal qatarien, que la BCE ne publie pas, à leur parité fixe avec le dollar |
 | `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates publiées ; première et dernière année d'échéance |
 | `tranche_keys` | liens vers `tranches.csv` (séparés par `;`) quand la fiche de prix donne chaque tranche |
 | `coupon_or_margin` | coupon, marge ou taux effectif publiés |
@@ -176,7 +177,7 @@ vendeur (`promised_over_value`).
 
 | fichier | contenu |
 |---|---|
-| `lenders.csv` | 38 prêteurs : identifiant, nom, type par défaut, région, `dataset_node` quand le prêteur est l'une des 80 entreprises |
+| `lenders.csv` | 70 prêteurs : identifiant, nom, type par défaut, région, `dataset_node` quand le prêteur est l'une des 553 entreprises |
 | `tranches.csv` | 203 tranches obligataires copiées des fiches de prix et des avis d'émission : émetteur, date, devise, année d'échéance, taux variable, principal (Md, devise locale), coupon |
 | `maturities.csv` | échéanciers de remboursement des dépôts réglementaires (Oracle, CoreWeave, Meta, SpaceX) |
 | `equity_raises.csv` | capital levé en bourse par les mêmes entreprises (hors relevé), pour la comparaison dette-capital |
@@ -216,7 +217,7 @@ que ce dossier laisse intact.
 
 | fichier | une ligne par | colonnes |
 |---|---|---|
-| `stages.csv` | acteur de `nodes.csv` | `node`, `stage` (étape : lithography, foundry, memory, chip_design, systems, datacenter_host, cloud, model, data_services, application), `note_en`, `note_fr` |
+| `stages.csv` | acteur de `nodes.csv` | `node`, `stage` (étape : materials, lithography, equipment, foundry, memory, chip_design, systems, power_cooling, datacenter_host, cloud, model, data_services, application), `note_en`, `note_fr` |
 | `recovery_times.csv` | durée de rétablissement | `id`, `scope` (`stage` : valeur par défaut d'une étape ; `shift` : report des volumes sur un vendeur de la même étape déjà employé ; `case` : cas observé ou déclaré gardé comme repère), `stage`, `case_en`, `case_fr`, `t_recovery_low_days`, `t_recovery_mid_days`, `t_recovery_high_days`, `status` (observed, declared, estimated), `money_not_limiting` (True quand davantage d'argent ne raccourcirait pas la durée), `basis_en`, `basis_fr`, `source_url` |
 | `survival_factors.csv` | mécanisme de survie | `id`, `side` (buyer, seller, reference), `stage`, `mechanism_en`, `mechanism_fr`, `t_survival_low_days`, `t_survival_high_days`, `status`, `basis_en`, `basis_fr`, `source_url` |
 | `seller_recovery_times.csv` | étape du vendeur | temps pour remplacer la demande d'un client perdu ou réduire la capacité : `t_recovery_low_days`, `t_recovery_mid_days`, `t_recovery_high_days`, `status`, `basis_en`, `basis_fr` |
@@ -241,7 +242,7 @@ Une mesure de concentration et de dette, distincte du ratio de dépendance de `d
 
 | fichier | contenu |
 |---|---|
-| `scenarios.csv` | par scénario (`openai`, `anthropic`, `both`, `openai_half`), horizon (1, 2 ans) et niveau de refinancement (`refi` : 1, 0,5, 0) : entreprises qui tombent (`n_failed_p5`, `_p50`, `_p95`), tours, part des tirages où Nvidia, AMD ou Broadcom fait défaut, dette propre du laboratoire défaillant, dette en défaut (lectures basse, centrale, haute de `results/debt.json`), sa part sans porteurs publiés, hors bilan, due à des prêteurs européens, due par des emprunteurs européens, garantie par des GPU et laissée sans couverture par des GPU amortis sur 3 à 6 ans, recettes annuelles perdues par couche (milliards de dollars) |
+| `scenarios.csv` | par scénario (`openai`, `anthropic`, `both`, `openai_half`), horizon (1, 2 ans) et niveau de refinancement (`refi` : 1, 0,5, 0) : entreprises qui tombent (`n_failed_p5`, `_p50`, `_p95`), tours, part des tirages où Nvidia, AMD ou Broadcom fait défaut, dette propre du laboratoire défaillant, dette en défaut (lectures basse, centrale, haute de `results/debt.json`), sa part sans porteurs publiés, hors bilan, due à des prêteurs européens, due par des emprunteurs européens, garantie par des GPU et laissée sans couverture par des GPU amortis sur 3 à 6 ans (médiane, plus la moyenne, plus stable quand un emprunteur fait défaut dans environ la moitié des tirages), recettes annuelles perdues par couche (milliards de dollars) |
 | `firms.csv` | par scénario, horizon, niveau de refinancement et entreprise touchée : `share_failed` (part des tirages où le choc la fait tomber), `share_failed_without_shock`, `lost_revenue_mean_bn_per_year`, `tested` (`accounts`, `concentration rule`, `not tested`) |
 | `central_paths.csv` | la cascade aux valeurs centrales, tour par tour : recettes perdues, défaut, tour, raison |
 | `sensitivity.csv` | le défaut d'OpenAI aux valeurs centrales, chaque hypothèse portée seule à chaque borne : les entreprises qui tombent |

@@ -776,9 +776,9 @@ def summarize(d: pd.DataFrame) -> dict:
     -------
     dict
         The 5th, 50th and 95th percentiles of the failures caused and of the mid debt in default, the median number of
-        rounds, the share of draws in which a chip maker fails, the own debt of the failed labs, and the medians of the
-        other debt readings, of the GPU-secured and uncovered debt and of the yearly revenue lost by each layer; amounts
-        in billions of US dollars, rounded to three decimals.
+        rounds, the share of draws in which a chip maker fails, the own debt of the failed labs, the medians of the
+        other debt readings, of the GPU-secured and uncovered debt (with their means) and of the yearly revenue lost by
+        each layer; amounts in billions of US dollars, rounded to three decimals.
     """
     # 5th, 50th and 95th percentiles across the draws; the labs' own debt is the same in every draw, so the first row
     # gives it
@@ -794,6 +794,10 @@ def summarize(d: pd.DataFrame) -> dict:
                 european_borrowers_mid_p95=q(d["debt_european_borrowers_mid"])[2],
                 off_balance_mid_p50=q(d["debt_off_balance_mid"])[1],
                 gpu_secured_p50=q(d["gpu_secured"])[1], gpu_uncovered_p50=q(d["gpu_uncovered"])[1],
+                # a borrower that fails in about half the draws makes these two bimodal: their median jumps from one
+                # mode to the other on a small change, their mean does not
+                gpu_secured_mean=round(float(d["gpu_secured"].mean()), 3),
+                gpu_uncovered_mean=round(float(d["gpu_uncovered"].mean()), 3),
                 **{f"lost_{k}_bn_per_year_p50": q(d[f"lost_{k}"])[1] for k in GROUPS})
 
 

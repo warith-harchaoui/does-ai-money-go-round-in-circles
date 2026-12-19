@@ -1,39 +1,71 @@
 lender_id,label,lender_type,lender_type_fr,region,dataset_node,note_en,note_fr,bn_mid_counted,n_rows
-bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,565.1172121306149,94
-money_market,Commercial paper buyers,bond_market,marché obligataire,world,,short-term commercial paper,papier commercial à court terme,0.0,1
-bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées,72.5,10
-bank_syndicate_fr,French-led bank syndicate,bank,banque,europe,,"Bpifrance (public), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB","Bpifrance (publique), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB",0.83,1
-jpmorgan,JPMorgan Chase,bank,banque,usa,,,,55.455,12
-mufg,MUFG,bank,banque,japon,,,,5.3580000000000005,3
-morgan_stanley,Morgan Stanley,bank,banque,usa,,,,21.122999999999998,11
-goldman_sachs,Goldman Sachs,bank,banque,usa,,,,40.3,4
-citi,Citibank,bank,banque,usa,,,,21.0,2
-blackstone,Blackstone,private_credit,crédit privé,usa,,,,3.9349999999999996,2
-magnetar,Magnetar,private_credit,crédit privé,usa,,also an early CoreWeave shareholder,aussi actionnaire de la première heure de CoreWeave,0.195,1
-valor,Valor Equity Partners,private_credit,crédit privé,usa,,equipment lessor to SpaceX/xAI; its founder sits on SpaceX's board,bailleur d'équipement de SpaceX/xAI ; son fondateur siège au conseil de SpaceX,12.897,1
-apollo,Apollo Global Management,private_credit,crédit privé,usa,,,,34.5,3
-brookfield,Brookfield Asset Management,private_credit,crédit privé,canada,,infrastructure debt platform,plateforme de dette d'infrastructure,0.75,1
-upper90,Upper90,private_credit,crédit privé,usa,,,,0.225,1
-macquarie,Macquarie,private_credit,crédit privé,australie,,asset finance arm of the Macquarie group,branche de financement d'actifs du groupe Macquarie,10.0,1
-pimco,Pimco,private_credit,crédit privé,usa,,"asset manager; anchors 144A project bonds (typed bond_market on those rows, private_placement = True) and lends directly (Nscale)","gérant d'actifs ; ancre des obligations de projet 144A (typées marché obligataire sur ces lignes, private_placement = True) et prête en direct (Nscale)",43.647,4
-oem_undisclosed,Equipment makers (not named),supplier,fournisseur,world,,original equipment manufacturers financing CoreWeave's servers,fabricants d'équipement finançant les serveurs de CoreWeave,7.661,3
-broadcom,Broadcom,supplier,fournisseur,usa,broadcom,lessor and note facility to Anthropic,bailleur et facilité de billets pour Anthropic,0.0,2
-google,Google,supplier,fournisseur,usa,google,convertible note facility to Anthropic; guarantor of Fluidstack's leases,facilité de billets convertibles pour Anthropic ; garant des loyers de Fluidstack,0.0,1
-amazon,Amazon,supplier,fournisseur,usa,amazon,rollover notes from its investment in Anthropic,billets issus de son investissement dans Anthropic,0.0,2
-undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,21.127,18
-dc_lessors,Data-centre lessors,lessor,bailleur,world,,owners of leased data centres (lease commitments not yet commenced),propriétaires des centres de données loués (baux pas encore commencés),0.0,12
-beignet_investor,Beignet Investor LLC (Hyperion),vehicle,véhicule,usa,,beneficiary of Meta's residual value guarantee,bénéficiaire de la garantie de valeur résiduelle de Meta,0.0,1
-wulf_compute,WULF Compute (TeraWulf),vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google,0.0,1
-cipher_mining,Cipher Mining,vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google,0.0,1
-sb_energy,SB Energy and other OpenAI lessors,vehicle,véhicule,usa,softbank,beneficiaries of Nvidia's guarantee of OpenAI's leases,bénéficiaires de la garantie de Nvidia sur les loyers d'OpenAI,0.0,1
-flash_compute,Flash Compute (TeraWulf joint venture),vehicle,véhicule,usa,,"lessor of the Abernathy site, beneficiary of the lease backstop","bailleur du site d'Abernathy, bénéficiaire de la garantie de loyers",0.0,1
-hut8_dc,Hut 8 DC (River Bend),vehicle,véhicule,usa,,"lessor of the River Bend site, beneficiary of the lease backstop","bailleur du site de River Bend, bénéficiaire de la garantie de loyers",0.0,1
-stingray_compute,Stingray Compute (Cipher),vehicle,véhicule,usa,,"lessor of the Stingray site, beneficiary of the lease guarantee","bailleur du site Stingray, bénéficiaire de la garantie de loyer",0.0,1
-natixis,"Natixis, MUFG, Société Générale",bank,banque,world,,construction loans of the Prometheus cluster,prêts de construction du groupe Prometheus,3.0,1
-bank_syndicate_nordic,"Nordic bank syndicate (ABN AMRO, DNB, Nordea)",bank,banque,europe,,Narvik facility of Nscale,ligne de crédit de Nscale à Narvik,0.79,1
-bank_of_america,"Bank of America (with Citi, Morgan Stanley; Blackstone second lien)",bank,banque,usa,,first lien of the October 2026 Anthropic rack vehicle,premier rang du véhicule de baies d'Anthropic d'octobre 2026,63.0,2
-eagle_point,Eagle Point Credit Management,private_credit,crédit privé,usa,,mezzanine debt of the Nexus Hubbard campus,dette mezzanine du campus Nexus de Hubbard,1.3,1
-dell,Dell Financial Services,supplier,fournisseur,usa,dell,equipment lease financing of Nscale's US sites,financement d'équipement en crédit-bail des sites américains de Nscale,2.54,1
-kdb,Korea Development Bank (Advanced Strategic Industry Fund) and five commercial banks,bank,banque,coree,,concessional loan for Samsung's Pyeongtaek P5,prêt bonifié pour l'usine P5 de Samsung à Pyeongtaek,1.75,1
-us_doc,US Department of Commerce (CHIPS loans),public,public,usa,,CHIPS Act loan facility,ligne de prêt de la loi CHIPS,0.0,1
-openai,OpenAI,supplier,client,usa,openai,"customer lending to its supplier (working capital loan to Cerebras), typed with the commercial counterparties","client qui prête à son fournisseur (prêt de fonds de roulement à Cerebras), rangé avec les contreparties commerciales",1.0,1
+bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,580.2221439724121,128.0
+money_market,Commercial paper buyers,bond_market,marché obligataire,world,,short-term commercial paper,papier commercial à court terme,0.0,1.0
+bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées,89.35090548321217,37.0
+bank_syndicate_fr,French-led bank syndicate,bank,banque,europe,,"Bpifrance (public), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB","Bpifrance (publique), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB",0.83,1.0
+jpmorgan,JPMorgan Chase,bank,banque,usa,,,,56.455,16.0
+mufg,MUFG,bank,banque,japon,,,,5.803,6.0
+morgan_stanley,Morgan Stanley,bank,banque,usa,,,,21.144,14.0
+goldman_sachs,Goldman Sachs,bank,banque,usa,,,,44.5,7.0
+citi,Citibank,bank,banque,usa,,,,28.395240762971856,4.0
+blackstone,Blackstone,private_credit,crédit privé,usa,,,,3.9349999999999996,2.0
+magnetar,Magnetar,private_credit,crédit privé,usa,,also an early CoreWeave shareholder,aussi actionnaire de la première heure de CoreWeave,0.195,1.0
+valor,Valor Equity Partners,private_credit,crédit privé,usa,,equipment lessor to SpaceX/xAI; its founder sits on SpaceX's board,bailleur d'équipement de SpaceX/xAI ; son fondateur siège au conseil de SpaceX,12.897,1.0
+apollo,Apollo Global Management,private_credit,crédit privé,usa,,,,34.5,3.0
+brookfield,Brookfield Asset Management,private_credit,crédit privé,canada,,infrastructure debt platform,plateforme de dette d'infrastructure,0.75,1.0
+upper90,Upper90,private_credit,crédit privé,usa,,,,0.225,1.0
+macquarie,Macquarie,private_credit,crédit privé,australie,,asset finance arm of the Macquarie group,branche de financement d'actifs du groupe Macquarie,10.1367964,3.0
+pimco,Pimco,private_credit,crédit privé,usa,,"asset manager; anchors 144A project bonds (typed bond_market on those rows, private_placement = True) and lends directly (Nscale)","gérant d'actifs ; ancre des obligations de projet 144A (typées marché obligataire sur ces lignes, private_placement = True) et prête en direct (Nscale)",43.647,4.0
+oem_undisclosed,Equipment makers (not named),supplier,fournisseur,world,,original equipment manufacturers financing CoreWeave's servers,fabricants d'équipement finançant les serveurs de CoreWeave,7.661,3.0
+broadcom,Broadcom,supplier,fournisseur,usa,broadcom,lessor and note facility to Anthropic,bailleur et facilité de billets pour Anthropic,0.0,2.0
+google,Google,supplier,fournisseur,usa,google,convertible note facility to Anthropic; guarantor of Fluidstack's leases,facilité de billets convertibles pour Anthropic ; garant des loyers de Fluidstack,0.0,1.0
+amazon,Amazon,supplier,fournisseur,usa,amazon,rollover notes from its investment in Anthropic,billets issus de son investissement dans Anthropic,0.0,3.0
+undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,26.575858702466252,35.0
+dc_lessors,Data-centre lessors,lessor,bailleur,world,,owners of leased data centres (lease commitments not yet commenced),propriétaires des centres de données loués (baux pas encore commencés),0.0,13.0
+beignet_investor,Beignet Investor LLC (Hyperion),vehicle,véhicule,usa,,beneficiary of Meta's residual value guarantee,bénéficiaire de la garantie de valeur résiduelle de Meta,0.0,1.0
+wulf_compute,WULF Compute (TeraWulf),vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google,0.0,1.0
+cipher_mining,Cipher Mining,vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google,0.0,1.0
+sb_energy,SB Energy and other OpenAI lessors,vehicle,véhicule,usa,softbank,beneficiaries of Nvidia's guarantee of OpenAI's leases,bénéficiaires de la garantie de Nvidia sur les loyers d'OpenAI,0.0,1.0
+flash_compute,Flash Compute (TeraWulf joint venture),vehicle,véhicule,usa,,"lessor of the Abernathy site, beneficiary of the lease backstop","bailleur du site d'Abernathy, bénéficiaire de la garantie de loyers",0.0,1.0
+hut8_dc,Hut 8 DC (River Bend),vehicle,véhicule,usa,,"lessor of the River Bend site, beneficiary of the lease backstop","bailleur du site de River Bend, bénéficiaire de la garantie de loyers",0.0,1.0
+stingray_compute,Stingray Compute (Cipher),vehicle,véhicule,usa,,"lessor of the Stingray site, beneficiary of the lease guarantee","bailleur du site Stingray, bénéficiaire de la garantie de loyer",0.0,1.0
+natixis,"Natixis, MUFG, Société Générale",bank,banque,world,,construction loans of the Prometheus cluster,prêts de construction du groupe Prometheus,3.0,1.0
+bank_syndicate_nordic,"Nordic bank syndicate (ABN AMRO, DNB, Nordea)",bank,banque,europe,,Narvik facility of Nscale,ligne de crédit de Nscale à Narvik,0.79,1.0
+bank_of_america,"Bank of America (with Citi, Morgan Stanley; Blackstone second lien)",bank,banque,usa,,first lien of the October 2026 Anthropic rack vehicle,premier rang du véhicule de baies d'Anthropic d'octobre 2026,63.0,2.0
+eagle_point,Eagle Point Credit Management,private_credit,crédit privé,usa,,mezzanine debt of the Nexus Hubbard campus,dette mezzanine du campus Nexus de Hubbard,1.3,1.0
+dell,Dell Financial Services,supplier,fournisseur,usa,dell,equipment lease financing of Nscale's US sites,financement d'équipement en crédit-bail des sites américains de Nscale,2.54,1.0
+kdb,Korea Development Bank (Advanced Strategic Industry Fund) and five commercial banks,bank,banque,coree,,concessional loan for Samsung's Pyeongtaek P5,prêt bonifié pour l'usine P5 de Samsung à Pyeongtaek,1.75,1.0
+us_doc,US Department of Commerce (CHIPS loans),public,public,usa,,CHIPS Act loan facility,ligne de prêt de la loi CHIPS,0.0,1.0
+openai,OpenAI,supplier,client,usa,openai,"customer lending to its supplier (working capital loan to Cerebras), typed with the commercial counterparties","client qui prête à son fournisseur (prêt de fonds de roulement à Cerebras), rangé avec les contreparties commerciales",1.0,1.0
+amd,AMD,supplier,fournisseur,usa,amd,customer expected to lend to its landlord Riot (Rockdale),client qui doit prêter à son bailleur Riot (Rockdale),0.0,1.0
+ares,Ares Management,private_credit,crédit privé,usa,,arranger of Vantage's 2.4 facility,"arrangeur de la ligne de 2,4 de Vantage",2.4,1.0
+santander,Santander Corporate & Investment Banking,bank,banque,europe,,lead of Lancium's 0.6 financing,"chef de file du financement de 0,6 de Lancium",0.6,1.0
+tether,Tether,private_credit,crédit privé,world,,"main shareholder of RUM Group, holder of its euro exchangeable note","premier actionnaire de RUM Group, porteur de son billet échangeable en euros",0.361089,1.0
+keystone,Keystone National Group (Keystone Private Income Fund),private_credit,crédit privé,usa,,equipment lender to Fermi,prêteur sur équipement de Fermi,0.092,1.0
+beal_bank,"Beal Bank USA (CLMG Corp., agent)",bank,banque,usa,,turbine loan to Fermi,prêt sur turbines à Fermi,0.032,1.0
+apterra,"Apterra Infrastructure Capital (with GIP, ING Capital)",private_credit,crédit privé,world,,lead arranger of EdgeCore's 1.5 construction loans; region not checked,"arrangeur principal des prêts de chantier de 1,5 d'EdgeCore ; région non vérifiée",1.5,1.0
+smbc,SMBC (Sumitomo Mitsui Banking Corporation),bank,banque,japon,,named lender of Pure DC's facilities,prêteur nommé des lignes de Pure DC,4.18434,3.0
+abn_amro,ABN AMRO,bank,banque,europe,,mandated lead arranger for Bulk; lender to Pure DC,arrangeur mandaté pour Bulk ; prêteur de Pure DC,1.252074,2.0
+standard_chartered,"Standard Chartered (with BNP Paribas, Crédit Agricole CIB, Société Générale)",bank,banque,europe,,coordinator of Virtus's GBP 2.45 bn package; arranger of the Marienpark facility,"coordinateur du paquet de 2,45 Md£ de Virtus ; arrangeur de la ligne de Marienpark",3.494588147016097,2.0
+deutsche_bank,Deutsche Bank (incl. Private Credit and Infrastructure),bank,banque,europe,,lender to Kao Data and EcoDataCenter,prêteur de Kao Data puis d'EcoDataCenter,0.9665696933433059,2.0
+nib,Nordic Investment Bank,public,public,europe,,international financial institution of eight Nordic and Baltic states; InvestEU-backed loan to Verda,institution financière internationale de huit États nordiques ou baltes ; prêt à Verda soutenu par InvestEU,0.025145999999999998,1.0
+palistar,Palistar Capital,private_credit,crédit privé,usa,,development facility to Polar,ligne de développement de Polar,0.08418,1.0
+asml,ASML,supplier,client,europe,asml,"customer lending to its sole optics supplier (loans to Carl Zeiss SMT), typed with the commercial counterparties","client qui prête à son fournisseur unique d'optiques (prêts à Carl Zeiss SMT), rangé avec les contreparties commerciales",0.0,5.0
+xiaomi,Xiaomi Group,supplier,client,chine,xiaomi,client lending to its cloud supplier (Xiaomi Loans to Kingsoft Cloud),client qui prête à son fournisseur de cloud (prêts de Xiaomi à Kingsoft Cloud),0.0,1.0
+prc_banks,Mainland Chinese commercial banks (named row by row),bank,banque,chine,,"ICBC, CCB, China Merchants Bank, SPDB, China Minsheng Bank as named in each row","ICBC, CCB, China Merchants Bank, SPDB ou China Minsheng Bank, nommées ligne par ligne",0.0,2.0
+hk_banks,"Hong Kong bank group (BOCHK, HSBC, Standard Chartered, CCB Asia, Chong Hing)",bank,banque,chine,,principal bankers listed by SUNeVision; shares not published,banques principales citées par SUNeVision ; parts non publiées,0.0,1.0
+shkp,Sun Hung Kai Properties (parent of SUNeVision),vehicle,véhicule,chine,,parent company lending to its listed subsidiary,maison mère qui prête à sa filiale cotée,0.0,1.0
+cdb,China Development Bank,public,public,chine,,state policy bank,banque publique de développement,0.0,1.0
+china_exim,Export-Import Bank of China,public,public,chine,,state policy bank,banque publique de politique commerciale,0.0,1.0
+johor_banks,"Johor data-centre bank group (OCBC, Maybank, DBS, UOB, CIMB, Crédit Agricole CIB, Standard Chartered)",bank,banque,world,,lenders of DayOne's two Johor loans,prêteurs des deux prêts de DayOne à Johor,3.67,2.0
+uob_syndicate,"UOB-led syndicate (UOB Malaysia, OCBC, Standard Chartered Malaysia, CIMB)",bank,banque,world,,green loan for STT GDC's Johor campus,prêt vert du campus de STT GDC à Johor,1.37,1.0
+bit_group,BIT Group (Matrixport),private_credit,crédit privé,world,,"related party of Bitdeer, lender of collateralized loans","partie liée de Bitdeer, prêteur de crédits garantis",0.0,1.0
+nvidia,Nvidia,supplier,fournisseur,usa,nvidia,"supplier that buys a customer's convertible bonds (MediaTek, 2026)","fournisseur qui achète les obligations convertibles d'un client (MediaTek, 2026)",3.5,1.0
+adcb_fab,Abu Dhabi Commercial Bank and First Abu Dhabi Bank,bank,banque,golfe,,lenders of the USD 2.62 bn Khazna facility (Sept. 2025),"prêteurs de la ligne de 2,62 Md$ de Khazna (sept. 2025)",2.62,1.0
+infra,"National Infrastructure Fund (Infra), Saudi Arabia",public,public,golfe,,Saudi state fund; also the vehicle infra of flows_states (S137),fonds d'État saoudien ; aussi le véhicule infra de flows_states (S137),0.0,2.0
+ing,ING Bank (with seven other banks),bank,banque,europe,,"structuring bank of AdaniConneX's 2024 construction financing, with Intesa Sanpaolo, KfW IPEX, MUFG, Natixis, Standard Chartered, Société Générale, SMBC","banque structurante du financement de construction d'AdaniConneX de 2024, avec Intesa Sanpaolo, KfW IPEX, MUFG, Natixis, Standard Chartered, Société Générale, SMBC",0.0,2.0
+iifcl,India Infrastructure Finance Company (IIFCL),public,public,inde,,state-owned infrastructure lender of India,prêteur public indien aux infrastructures,0.3280317055963029,1.0
+sbi,State Bank of India,bank,banque,inde,,state-controlled commercial bank,banque commerciale contrôlée par l'État,0.0,1.0
+scotiabank_nbf,Scotiabank and National Bank Financial,bank,banque,canada,,underwriters of eStruxture's DevCo revolving facility (2025),preneurs fermes de la ligne DevCo d'eStruxture (2025),0.0,2.0
+desjardins_syndicate,"Desjardins Group (with Scotiabank, Export Development Canada)",bank,banque,canada,,syndicate of QScale's 2024 credit facility; EDC is a federal Crown corporation,syndicat de la ligne de crédit de QScale (2024) ; EDC est une société d'État fédérale,0.0,2.0
+bofa_syndicate,"Bank of America, N.A. (agent) and lender syndicate",bank,banque,usa,,administrative agent of Celestica's credit facility; other lenders not named in the 10-Q,agent administratif de la ligne de crédit de Celestica ; les autres prêteurs ne sont pas nommés dans le 10-Q,0.0,0.0

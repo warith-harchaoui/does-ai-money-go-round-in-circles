@@ -204,7 +204,8 @@ def finn_cycling_index(F: np.ndarray) -> float:
     Returns
     -------
     float
-        The share of all the money moving through the network that moves in a loop, between 0 and 1.
+        The share of all the money moving through the network that moves in a loop, between 0 and 1. A closed loop
+        (money that never leaves it) counts at its limit, a return share of 1.
 
     Notes
     -----
@@ -224,7 +225,13 @@ def finn_cycling_index(F: np.ndarray) -> float:
     # P[j, k]: share of j's throughflow passed to k. N = (I - P)^-1 counts every path; its diagonal n_jj gives the share
     # (n_jj - 1) / n_jj of a dollar leaving j that comes back to j.
     P = F / T[:, None]
-    N = np.linalg.inv(np.eye(len(T)) - P)
+    try:
+        N = np.linalg.inv(np.eye(len(T)) - P)
+    except np.linalg.LinAlgError:
+        # A closed loop (two firms paying each other the same sum, nothing else in or out) keeps a dollar forever and
+        # makes I - P singular. Its limit is a return share of 1: shrink P by 1e-12, which gives that limit and leaves
+        # every open part of the network as it was.
+        N = np.linalg.inv(np.eye(len(T)) - P * (1 - 1e-12))
     d = np.diag(N)
     # Weight each node's return share by its throughflow: the share of all the money moving through the network that
     # moves in a loop.

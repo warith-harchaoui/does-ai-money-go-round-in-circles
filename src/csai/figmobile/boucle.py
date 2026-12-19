@@ -87,7 +87,7 @@ def figure(lang: str) -> S.Svg:
     debt_x = 346                                    # right lane: debt line, clear of the « ≈ » labels of the uses
     # Height 0 for now: it is set at the end, once the legend is placed.
     # Title and description, the same as the desktop figure's.
-    s = S.Svg(W, 0, tr("boucle.title", lang), tr("boucle.desc", lang), lang)
+    s = S.Svg(W, 0, tr("boucle.title", lang), tr("boucle.desc", lang, n=len(nodes())), lang)
 
     # ---- layer boxes
     # One logo size for the three rows of logos: the smallest size that fits every row.

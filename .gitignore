@@ -5,3 +5,10 @@ __pycache__/
 # Retiré le 10 décembre 2026 : le rapport technique (sources, PDF, notes de méthode, nombres générés)
 # reste sur le Mac de l'auteur et ne se publie plus.
 report/
+
+# Notes de travail privées (reprise du recensement des entreprises d'IA, 14 décembre 2026)
+.private/
+
+# Réglages et sessions locales de unllm (chemins de la machine de l auteur)
+unllm.yaml
+.unllm/

@@ -6,11 +6,11 @@
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
-<p align="center"><em>The AI money loop is open: purchases (blue, $3,136 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
+<p align="center"><em>The AI money loop is open: purchases (blue, $3,263 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
-data, the code and the figures behind the study that measures it, flow by flow, among 80 companies that make or buy
-AI and the governments that fund them.
+data, the code and the figures behind the study that measures it, flow by flow, among 553 companies that make or buy
+AI in 29 countries, along with the governments that fund them.
 
 ## Why this repository exists
 
@@ -19,7 +19,7 @@ stands on:
 
 - **to check**: every number can be traced back to a row of a table, its source and its
   calculation, without taking anyone's word for it;
-- **to recompute**: `make all` rebuilds every result from the tables, and changing an assumption shows at once what
+- **to recompute**: `make all` rebuilds every result from the tables; changing an assumption shows at once what
   moves and what does not;
 - **to reuse**: the tables are free to use under CC BY 4.0, for a thesis, an article, a newsroom or a regulator;
 - **to complete**: a flow that is missing, or an amount that has since been published, can be added and the whole
@@ -27,12 +27,30 @@ stands on:
 
 ## What the data says, in one paragraph
 
-The dataset holds 552 money flows between companies, 471 of them current on 1 December 2026, and 142 flows between
-governments and these companies. Each flow has its source, its date (to the day when a source gives it), its status and its amount, or the mention "not
-disclosed". The sellers' stakes in their customers cover 6.4% of the $3,136 billion of current purchases: the loop
-exists, but it is small. Most of the money rests on promises made by two AI labs, OpenAI and Anthropic, and the
-compute renters in the middle borrow to build. Every number carries its proof status: reported, estimated or
-measured.
+The dataset holds 1,067 money flows between companies, 954 of them current on 15 December 2026. Another 306 flows
+run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
+status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 6.2% of the
+$3,263 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
+two AI labs, OpenAI and Anthropic, which account for 60% of these purchases. The compute renters in the middle
+borrow to build: $1,067 billion of AI-related debt, mid reading. Every number carries its proof status: reported,
+estimated or measured.
+
+## The census
+
+Until 14 December 2026 the study followed 80 companies. A census, merged on 15 December, raised that to 553, in 12
+study zones and 29 countries: the United States (161), China (105, Hong Kong included), Europe (92), Japan (51),
+Taiwan (50), South Korea (29), India (16), Israel (15), the Gulf (11), Canada (11), Singapore (11) and Australia (1).
+A company enters when it passes the written threshold of its layer:
+
+- **models**: it trains its own foundation models and has released one or raised at least $100 million;
+- **compute**: at least 100 MW of AI capacity announced, or at least $500 million raised for AI compute, a
+  colocation operator counting when a source names an AI tenant;
+- **hardware**: at least $1 billion of revenue or value, with AI data centers making at least 20% of its revenue or
+  $1 billion of it.
+
+The headquarters decide the country: a regulatory filing first, the place of founding otherwise. Every value has its
+source and its date; a value more than two years old says so. After the merge, a fresh reader reopened the
+sources of 25 new flows drawn at random. Six had an error. None changed who pays whom. All six are corrected.
 
 ## The tables
 
@@ -40,13 +58,13 @@ GitHub shows every CSV file below as a searchable table: click one to browse it.
 
 | table | rows | what it holds |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | 552 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
-| [`data/flows_states.csv`](data/flows_states.csv) | 142 | every flow between a government (or a public fund) and a company |
-| [`data/nodes.csv`](data/nodes.csv) | 80 | the companies: region, layer (hardware, compute, models, uses), market value with its source |
-| [`data/external_anchors.csv`](data/external_anchors.csv) | 159 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 206 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 1,067 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_states.csv`](data/flows_states.csv) | 306 | every flow between a government (or a public fund) and a company |
+| [`data/nodes.csv`](data/nodes.csv) | 553 | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
+| [`data/external_anchors.csv`](data/external_anchors.csv) | 174 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 349 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | bond tranches copied from the pricing term sheets and issue notices |
-| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 38 | the lenders and their type |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 70 | the lenders and their type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | maturity schedules from the filings |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | equity raised on public markets |
 | [`data/hyperscaler_cash.csv`](data/hyperscaler_cash.csv) | 55 | operating cash flow and capital spending of Amazon, Alphabet, Microsoft, Meta and Oracle, quarter by quarter since 2024, from their SEC filings (rebuilt by `tools/sec_cash.py` from the XBRL facts saved in `data/sec/`) |
@@ -60,12 +78,12 @@ scenario).
 
 ## The figures
 
-[`figures/`](figures/) holds the eleven figures of the study in French and in English, each as SVG, PDF and PNG, and a
-phone version (360 wide, `-mobile`) of nine of them. `make figures` redraws all of them from
-the tables, with the code of this repository and no outside figure library: the SVG is written by hand
-(`src/csai/svg.py`, `src/csai/figures.py`, `src/csai/figmobile/`), the logos are placed at equal visual weight,
-measured on their ink (`src/csai/marks.py`), and rsvg-convert turns each SVG into PDF and PNG. The logos name the
-companies, as a newspaper does.
+[`figures/`](figures/) holds the eleven figures of the study in French and in English, each as SVG, PDF and PNG. Nine
+of them also come in a phone version 360 wide (`-mobile`). `make figures` redraws them from the tables with this
+repository's own code, with no outside figure library. The SVG is written by hand (`src/csai/svg.py`,
+`src/csai/figures.py`, `src/csai/figmobile/`). The logos are placed at equal visual weight, measured on their ink
+(`src/csai/marks.py`), then rsvg-convert turns each SVG into a PDF and a PNG. As in a newspaper, a logo names the
+company.
 
 | figure | file (English) |
 |---|---|
@@ -76,7 +94,7 @@ companies, as a newspaper does.
 | Who carries the two labs' promises, relative to its own value | [`figures/exposition-en.svg`](figures/exposition-en.svg) |
 | Public AI money enters at both ends of the chain | [`figures/etats-en.svg`](figures/etats-en.svg) |
 | Two bubbles, two paths of the loss: where AI stands | [`figures/bulles-en.svg`](figures/bulles-en.svg) |
-| Who borrows for AI, how much, and from whom | [`figures/dette-en.svg`](figures/dette-en.svg) |
+| Who borrows for AI, how much and from whom | [`figures/dette-en.svg`](figures/dette-en.svg) |
 | If OpenAI stopped paying: who is waiting for its money and what each one already owes | [`figures/chaine-en.svg`](figures/chaine-en.svg) |
 | What the cloud giants take in and what they spend to build | [`figures/tresorerie-en.svg`](figures/tresorerie-en.svg) |
 | Every advanced chip goes through ASML, little of its money does | [`figures/asml-en.svg`](figures/asml-en.svg) |
@@ -86,23 +104,21 @@ companies, as a newspaper does.
 For each current purchase relation, in both directions, [`src/csai/dependence.py`](src/csai/dependence.py) computes
 the dependence ratio T_recovery / T_survival: the time the dependant needs to get the service back without the holder's help,
 over the time it keeps operating once the cut is decided. Both durations are in days and come from the supply-chain
-literature (Simchi-Levi, 2014 and 2020; ISO 22301). No aggregate is expressed or weighted in dollars. The sourced
-durations are in [`data/dependence/`](data/dependence/), the results in `results/dependence/`, the two figures in
-and `figures/dependence/`.
-Run `make dependence`.
+literature (Simchi-Levi, 2014 and 2020; ISO 22301). No aggregate is expressed or weighted in dollars. The chain has
+thirteen stages, from materials and lithography up to applications. The sourced durations are in
+[`data/dependence/`](data/dependence/), the results in `results/dependence/`, the two figures in
+`figures/dependence/`. Run `make dependence`.
 
 ## The default cascade, in money
 
-[`src/csai/cascade.py`](src/csai/cascade.py) writes Steve Eisman's scenario as a simulation in dollars: a lab stops
-paying its purchase promises (OpenAI, Anthropic, both, or OpenAI paying half); each seller loses the yearly part of
-those promises; a seller whose cash, liquid securities and operating cash flow no longer cover, over one or two years,
-the margin it loses, the purchases promised to serve the failed client, the debt falling due that the market does not
-roll over and the guarantees called, defaults and stops paying its own suppliers, until no new default appears. The
-market's roll-over (100 %, 50 %, 0 %) is the lever of the scenarios. The customer prepayments CoreWeave announced for the coming quarter count as cash,
-minus the failed buyers' share; `results/cascade.json` also gives the result without them (`without_prepayments`). This is a measure of concentration and debt,
-distinct from the dependence ratio above. The sellers' accounts are in [`data/cascade/finances.csv`](data/cascade/finances.csv),
-the results in `results/cascade/` with the two figures in `figures/cascade/`.
-Run `make cascade`.
+[`src/csai/cascade.py`](src/csai/cascade.py) writes Steve Eisman's scenario as a simulation in dollars. A lab stops paying its purchase promises (OpenAI,
+Anthropic, both, or OpenAI paying only half). Each seller loses the yearly part of those promises. It defaults when its cash, liquid securities and operating
+cash flow no longer cover what it owes over one or two years: the margin it loses, the purchases promised to serve the failed client, the debt falling due that
+the market does not roll over, the guarantees called. A seller in default stops paying its own suppliers in turn. The simulation stops when no new default
+appears. The market's roll-over (100 %, 50 %, 0 %) sets the scenarios apart. The customer prepayments CoreWeave announced for the coming quarter count as cash,
+minus the failed buyers' share; `results/cascade.json` also gives the result without them (`without_prepayments`). The cascade measures concentration and debt,
+not dependence in time. The sellers' accounts are in [`data/cascade/finances.csv`](data/cascade/finances.csv), the results in `results/cascade/`, the two
+figures in `figures/cascade/`. Run `make cascade` to recompute it.
 
 ## Recompute everything
 
@@ -120,8 +136,8 @@ make cascade                              # the default cascade in money: result
 make test                                 # tests of csai.nature; every file of results/ against its published hash
 ```
 
-- `src/csai/amounts.py` reads the amounts as written in the tables (`13`, `≈ 41/yr`, `up to 40`, `at least 110`,
-  `≈ 5–10`, `n.d.`) into low, mid and high values with a proof status.
+- `src/csai/amounts.py` reads the amounts as the tables write them (`13`, `≈ 41/yr`, `up to 40`, `at least 110`,
+  `≈ 5–10`, `n.d.`). It turns each into a low, a mid and a high value, with a proof status.
 - `src/csai/nature.py` says what kind of money each amount is, its periodicity and the horizon of a commitment (see
   [Nature and horizon of amounts](#nature-and-horizon-of-amounts)).
 - `src/csai/measures.py` computes the round-trip share, the Finn cycling index, the exposure of each seller, the
@@ -132,7 +148,7 @@ make test                                 # tests of csai.nature; every file of 
 - `src/csai/i18n.yaml` holds every French and English text of the figures, one key per text; `src/csai/i18n.py`
   reads it (`tr(key, lang)`). Adding a language means adding one entry under each key.
 - `tools/sec_cash.py` rebuilds `data/hyperscaler_cash.csv` from the SEC's XBRL facts kept in `data/sec/`.
-- `tools/vendor_survival.py` rebuilds `data/dependence/vendor_survival.csv`, eight sellers' cash and backlog in months, from the same `data/sec/`, and `data/dependence/backlog_allocation.csv`, the share of each seller's backlog held by each client.
+- `tools/vendor_survival.py` rebuilds `data/dependence/vendor_survival.csv`, eight sellers' cash and backlog in months, from the same `data/sec/`; it also rebuilds `data/dependence/backlog_allocation.csv`, the share of each seller's backlog held by each client.
 - `src/csai/dependence.py` and `src/csai/cascade.py` compute the dependence ratio in time and the default cascade
   in money; `src/csai/figdependence.py` and `src/csai/figcascade.py` draw their figures.
 - `tools/cascade_finances.py` rebuilds `data/cascade/finances.csv`, fifteen sellers' revenue, operating cash flow
@@ -163,14 +179,15 @@ that decide. The result, [`results/tables/flows_nature.csv`](results/tables/flow
   states the duration, `end_date` when it gives the end date, `default` for the study's five years when neither is
   known.
 
-Among the current flows, mid reading, a yearly amount counted one year, $579 billion is paid, $2,687 billion
-committed and $193 billion announced. A ceiling (“up to”) holds $525 billion of these amounts, an estimate (“≈”)
-$2,020 billion and yearly flows $338 billion. `results/measures.json` keeps these sums under `amount_nature`.
+Among the current flows, mid reading, a yearly amount counted one year, $634 billion is paid, $2,773 billion
+committed and $218 billion announced. A ceiling (“up to”) holds $545 billion of these amounts, an estimate (“≈”)
+$2,061 billion and yearly flows $381 billion. `results/measures.json` keeps these sums under `amount_nature`.
 
 Since 14 December 2026 the measures and the cascade read every published duration and every published end date. A
 promise without either falls back on their convention: five years in the cascade, three, five or eight in the
 measures. Before that date they read a duration only when a note wrote it as “over 5 years” or “10-year”. Twenty
 current purchases with a one-off amount gained a horizon, so the yearly round-trip share went from 16.6% to 15.0%.
+The census merged on 15 December 2026 then brought it to 14.1%.
 
 The figures of amounts (loop, round trips, promises, exposure, chain, ASML) share one visual code, written in
 `src/csai/svg.py` (`nature_style`, `nature_bar`, `nature_band`) and `src/csai/figures.py` (`amount_label`,
@@ -187,8 +204,8 @@ them.
 - Data, results and figures: [CC BY 4.0](LICENSE-DATA.md). Credit: Warith Harchaoui, *Does AI money go round in
   circles?*, 2026.
 - Logos (`data/logos/`) remain the trademarks of their owners; each file's origin and license is in
-  [`data/logos/SOURCES.csv`](data/logos/SOURCES.csv). Flags (`data/flags/`) are in the public domain
-  ([`data/flags/SOURCES.csv`](data/flags/SOURCES.csv)).
+  [`data/logos/SOURCES.csv`](data/logos/SOURCES.csv), from Wikimedia Commons or from the company's own site. Flags
+  (`data/flags/`) are in the public domain ([`data/flags/SOURCES.csv`](data/flags/SOURCES.csv)).
 - Fonts (`fonts/`): Latin Modern, by the GUST e-foundry, under the
   [GUST Font License](fonts/GUST-FONT-LICENSE.TXT).
 
@@ -214,7 +231,7 @@ In BibTeX:
 
 ## A missing flow?
 
-This study is only too glad to grow. Open an issue for a [missing flow](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml) or
+The study is only too glad to grow. Open an issue for a [missing flow](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml) or
 a [correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml), with its source, or write to Warith Harchaoui at
-[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai). What makes a flow usable, and what happens next, is in
+[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai). What makes a flow usable and what happens next are in
 [CONTRIBUTING.md](CONTRIBUTING.md).

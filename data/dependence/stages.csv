@@ -79,3 +79,476 @@ baidu,application,search,recherche en ligne
 xiaomi,application,phones and cars,téléphones et voitures
 reliance,application,telecoms and retail,télécoms et distribution
 tata,application,conglomerate,conglomérat
+equinix,datacenter_host,colocation and xScale hyperscale campuses,colocation et campus hyperscale xScale
+digital_realty,datacenter_host,colocation and hyperscale leasing,colocation et location hyperscale
+aligned,datacenter_host,campus developer,promoteur de campus
+baseten,cloud,inference cloud on rented GPUs,cloud d'inférence sur GPU loués
+fireworks,cloud,inference cloud on rented GPUs,cloud d'inférence sur GPU loués
+modal,cloud,serverless GPU cloud on rented hardware,cloud de GPU sans serveur sur matériel loué
+cyrusone,datacenter_host,campus developer,promoteur de campus
+switch,datacenter_host,campus operator,exploitant de campus
+qts,datacenter_host,campus developer,promoteur de campus
+vantage,datacenter_host,campus developer,promoteur de campus
+digitalocean,cloud,cloud with GPU instances,cloud avec instances GPU
+riot,datacenter_host,leased campuses,campus loués
+compass,datacenter_host,campus developer,promoteur de campus
+related_digital,datacenter_host,campus developer,promoteur de campus
+edgecore,datacenter_host,campus developer,promoteur de campus
+rum_group,cloud,GPU cloud (Northern Data),cloud de GPU (Northern Data)
+fermi,datacenter_host,powered land and campus developer,terrain alimenté et promoteur de campus
+cleanspark,datacenter_host,leased campus,campus loué
+tract,datacenter_host,campus developer,promoteur de campus
+lightning_ai,cloud,GPU cloud (Voltage Park),cloud de GPU (Voltage Park)
+novva,datacenter_host,campus developer,promoteur de campus
+databank,datacenter_host,campus developer,promoteur de campus
+lancium,datacenter_host,powered land and campus developer,terrain alimenté et promoteur de campus
+stack,datacenter_host,campus developer,promoteur de campus
+edgeconnex,datacenter_host,campus developer,promoteur de campus
+prometheus,model,physical-world AI models (industrial and physical AI lab (Bezos)),modèles d'IA du monde physique
+figure,model,humanoid robots and robotics models (builds its own VLA model (Helix) for its robots),robots humanoïdes avec modèles robotiques
+ssi,model,AI models (frontier research lab (Sutskever)),modèles d'IA
+reflection,model,open-weight models (open-weight frontier models),modèles ouverts
+skild,model,robotics models (omni-bodied robot foundation model),modèles robotiques
+typesafe,model,AI models (non-text model Jev),modèles d'IA
+flapping_airplanes,model,AI models (data-efficient AI research lab),modèles d'IA
+hark,model,multimodal AI and devices (personal multimodal AI: own foundation models with its own hardware (Brett Adcock)),IA multimodale avec appareils
+physical_intelligence,model,robotics models (open-weight robot policies),modèles robotiques
+suno,model,music models (music generation models),modèles musicaux
+runway,model,video models (video and world models),modèles vidéo
+recursive,model,AI models (self-improving AI lab (Socher)),modèles d'IA
+humans_and,model,AI models (human-centric models),modèles d'IA
+luma,model,video models (video and multimodal world models),modèles vidéo
+chai,model,bio models (molecular structure and antibody design models),modèles biologiques
+generalist,model,robotics models (cross-embodiment robot models),modèles robotiques
+fieldai,model,robotics models (field foundation models for robots),modèles robotiques
+writer,model,enterprise AI models (trains its Palmyra models),modèles d'IA pour entreprises
+odyssey,model,world models (real-time interactive video world models),modèles du monde
+harmonic,model,math reasoning models (formally verified math model),modèles de raisonnement mathématique
+generate_bio,model,protein models (trains generative protein models (Chroma)),modèles de protéines
+lila,model,AI for science (scientific superintelligence with autonomous labs),IA pour la science
+deepgram,model,speech models (trains its own speech models),modèles vocaux
+discovery_loop,model,AI models for science (lab founded by ex-Google researchers incl. Jeff Dean),modèles d'IA pour la science
+mirendil,model,AI models (self-improving AI for science (ex-Anthropic)),modèles d'IA
+arcee,model,open models (open-weight Trinity models trained from scratch),modèles ouverts
+reka,model,AI models (multimodal models),modèles d'IA
+imbue,model,AI models (reasoning models for coding agents),modèles d'IA
+xaira,model,bio models (AI-first drug discovery),modèles biologiques
+zyphra,model,open models (small open-weight state-space models),modèles ouverts
+dyna,model,robotics models (robot foundation model for manipulation),modèles robotiques
+krea,model,image models (image and video tools with its own models),modèles d'images
+pika,model,video models (video generation models),modèles vidéo
+core_automation,model,AI models (automated AI lab (Tworek)),modèles d'IA
+magic,model,AI models (long-context coding models),modèles d'IA
+fundamental,model,tabular models (large tabular model),modèles tabulaires
+liquid,model,AI models (liquid foundation models),modèles d'IA
+sesame,model,voice models (conversational speech models),modèles vocaux
+evolutionaryscale,model,protein models (protein language models),modèles de protéines
+profluent,model,protein models (protein language models),modèles de protéines
+cartesia,model,voice models (state-space voice models),modèles vocaux
+onex,model,humanoid robots and robotics models (humanoid maker with its own world model),robots humanoïdes avec modèles robotiques
+inceptive,model,RNA models (biological software for RNA design),modèles d'ARN
+hume,model,voice models (empathic speech models),modèles vocaux
+inception,model,AI models (diffusion language models),modèles d'IA
+assemblyai,model,speech models (speech recognition models),modèles vocaux
+hedra,model,video models (character video models),modèles vidéo
+genmo,model,video models (open video models),modèles vidéo
+udio,model,music models (music generation models),modèles musicaux
+midjourney,model,image models (image and video models),modèles d'images
+applied_materials,lithography,"wafer-fab equipment (deposition, etch, implant); tool makers share the lithography stage","équipements de fabrication de plaquettes (dépôt, gravure, implantation) ; les fabricants d'outils partagent l'étape de la lithographie"
+lam_research,lithography,etch plus deposition tools for logic and HBM; tool makers share the lithography stage,outils de gravure et de dépôt pour la logique ou la HBM ; les fabricants d'outils partagent l'étape de la lithographie
+kla,lithography,inspection plus metrology tools; tool makers share the lithography stage,outils d'inspection et de métrologie ; les fabricants d'outils partagent l'étape de la lithographie
+amphenol,systems,high-speed interconnect inside AI racks,interconnexion rapide dans les baies d'IA
+ge_vernova,systems,gas turbines plus grid equipment powering data centers,turbines à gaz et équipements de réseau pour centres de données
+marvell,chip_design,custom AI accelerators plus optical DSPs (fabless),accélérateurs d'IA sur mesure et DSP optiques (sans usine)
+western_digital,memory,hard drives for hyperscaler storage,disques durs pour le stockage des hyperscalers
+sandisk,memory,NAND flash plus enterprise SSDs,mémoire flash NAND et disques SSD d'entreprise
+corning,systems,optical fiber plus connectivity for data centers,fibre optique et connectique pour centres de données
+synopsys,chip_design,EDA tools plus interface IP used to design AI chips,outils de CAO électronique et IP d'interface pour concevoir les puces d'IA
+cadence,chip_design,EDA tools plus emulation systems for chip designers,outils de CAO électronique et systèmes d'émulation pour concepteurs de puces
+monolithic_power,chip_design,power-management chips on accelerator boards,puces de gestion de l'alimentation des cartes d'accélérateurs
+vertiv,systems,power distribution plus liquid cooling for AI racks,distribution électrique et refroidissement liquide des baies d'IA
+lumentum,systems,EML lasers plus transceivers for AI optics,lasers EML et émetteurs-récepteurs pour l'optique d'IA
+bloom_energy,systems,on-site fuel-cell power for AI data centers,électricité sur site par piles à combustible pour centres de données d'IA
+coherent,systems,datacom transceivers plus lasers,émetteurs-récepteurs et lasers pour les données
+teradyne,lithography,automated test equipment for accelerators plus HBM; equipment stage,équipements de test automatique des accélérateurs ou de la HBM ; étape des équipements
+ciena,systems,coherent optics linking data centers,optique cohérente reliant les centres de données
+astera_labs,chip_design,PCIe/CXL retimers plus fabric switches (fabless),retimers PCIe/CXL et commutateurs de liaison (sans usine)
+vast_data,systems,AI storage software sold on certified hardware,logiciel de stockage pour l'IA vendu sur matériel certifié
+flex,systems,"racks, power units plus liquid cooling built for hyperscalers","baies, alimentations et refroidissement liquide fabriqués pour les hyperscalers"
+jabil,systems,data center infrastructure built for hyperscalers,infrastructure de centres de données fabriquée pour les hyperscalers
+etched,chip_design,transformer inference ASICs (fabless),ASIC d'inférence de transformeurs (sans usine)
+macom,chip_design,"drivers, TIAs plus lasers for AI optics","pilotes, amplificateurs et lasers pour l'optique d'IA"
+credo,chip_design,"active electrical cables, retimers plus optical DSPs (fabless)","câbles électriques actifs, retimers et DSP optiques (sans usine)"
+modexus,systems,chillers plus coolant distribution units for AI campuses,refroidisseurs et unités de distribution de liquide pour campus d'IA
+sitime,chip_design,MEMS clocks for servers plus optical modules,horloges MEMS pour serveurs et modules optiques
+sambanova,chip_design,dataflow AI chips sold as systems plus a cloud,puces d'IA à flux de données vendues en systèmes ou en nuage
+semtech,chip_design,redrivers plus optical chips for AI clusters,redrivers et puces optiques pour grappes d'IA
+rambus,chip_design,DDR5 interface chips plus HBM controller IP,puces d'interface DDR5 et IP de contrôleur HBM
+advanced_energy,systems,power supplies for AI servers,alimentations de serveurs d'IA
+onto_innovation,lithography,inspection plus lithography for advanced packaging,inspection et lithographie pour l'encapsulation avancée
+sanmina,systems,AI rack manufacturing (ZT Systems since Oct. 2025),fabrication de baies d'IA (ZT Systems depuis octobre 2025)
+amkor,foundry,"outsourced packaging plus test, 2.5D packaging for AI chips","encapsulation et test sous-traités, encapsulation 2,5D des puces d'IA"
+formfactor,lithography,probe cards for HBM plus logic wafer test; equipment stage,cartes à pointes pour le test de plaquettes HBM ou logiques ; étape des équipements
+vicor,chip_design,power modules for high-current AI processors,modules d'alimentation pour processeurs d'IA à fort courant
+positron,chip_design,inference accelerators plus Titan systems,accélérateurs d'inférence et systèmes Titan
+ddn,systems,storage appliances for GPU clusters,baies de stockage pour grappes de GPU
+unconventional_ai,chip_design,"analog AI compute, pre-revenue","calcul d'IA analogique, sans revenu à ce jour"
+lightmatter,chip_design,photonic interconnect chips,puces d'interconnexion photonique
+sifive,chip_design,RISC-V CPU plus AI IP licensing,licences de processeurs RISC-V et d'IP d'IA
+applied_optoelectronics,systems,optical transceivers sold to hyperscalers,émetteurs-récepteurs optiques vendus aux hyperscalers
+penguin,systems,"designs, builds plus manages AI clusters","conçoit, construit puis gère des grappes d'IA"
+d_matrix,chip_design,in-memory compute inference accelerators,accélérateurs d'inférence à calcul en mémoire
+weka,systems,software-defined storage for GPU clusters,stockage logiciel pour grappes de GPU
+substrate,foundry,"plans its own fabs with X-ray lithography, volume targeted for 2028","prévoit ses propres usines à lithographie par rayons X, volume visé en 2028"
+ayar_labs,chip_design,co-packaged optical I/O chiplets,chiplets d'entrée-sortie optique co-encapsulés
+matx,chip_design,LLM training plus inference chips (fabless),puces d'entraînement et d'inférence de LLM (sans usine)
+deutsche_telekom,cloud,telecom group running the Industrial AI Cloud (Munich AI factory),groupe de télécoms qui exploite l'Industrial AI Cloud (usine d'IA de Munich)
+ppc,datacenter_host,power utility building a data center leased to AWS,électricien qui construit un centre de données loué à AWS
+merlin,datacenter_host,property company building data centers,foncière qui construit des centres de données
+atnorth,datacenter_host,Nordic data center operator,opérateur nordique de centres de données
+volta,cloud,GPU cloud for an AI lab in Norway,cloud de GPU pour un laboratoire d'IA en Norvège
+verda,cloud,GPU cloud,cloud de GPU
+evroc,cloud,sovereign cloud with GPU capacity,cloud souverain avec capacité GPU
+eclairion,datacenter_host,AI data center host,hébergeur de centres de données d'IA
+iliad,cloud,Scaleway GPU cloud; data centers through OpCore,cloud de GPU Scaleway ; centres de données via OpCore
+data4,datacenter_host,data center operator,opérateur de centres de données
+bulk,datacenter_host,data center operator,opérateur de centres de données
+ecodatacenter,datacenter_host,data center operator,opérateur de centres de données
+start_campus,datacenter_host,data center campus operator,opérateur de campus de centres de données
+ark,datacenter_host,data center operator,opérateur de centres de données
+kao_data,datacenter_host,data center operator,opérateur de centres de données
+sesterce,cloud,GPU cloud,cloud de GPU
+pure_dc,datacenter_host,data center operator,opérateur de centres de données
+polar,datacenter_host,AI data center host,hébergeur de centres de données d'IA
+polarise,datacenter_host,AI data center developer and host,promoteur et hébergeur de centres de données d'IA
+volt,datacenter_host,AI data center developer (project),promoteur de centres de données d'IA (projet)
+verne,datacenter_host,data center operator,opérateur de centres de données
+virtus,datacenter_host,data center operator,opérateur de centres de données
+elevenlabs,model,"voice models, UK","modèles vocaux, Royaume-Uni"
+wayve,model,"driving world models, UK","modèles de conduite, Royaume-Uni"
+ineffable,model,"AI models (reinforcement learning), UK","modèles IA (apprentissage par renforcement), Royaume-Uni"
+ami_labs,model,"world models, France","modèles du monde, France"
+genesis_ai,model,"robotics models, France","modèles robotiques, France"
+cuspai,model,"materials models, UK","modèles de matériaux, Royaume-Uni"
+physicsx,model,"physics AI models, UK","modèles IA de physique, Royaume-Uni"
+deepl,model,"translation models, Germany","modèles de traduction, Allemagne"
+domyn,model,"AI models, Italy","modèles IA, Italie"
+owkin,model,"biology AI models, France","modèles IA de biologie, France"
+polyai,model,"voice agent models, UK","modèles d'agents vocaux, Royaume-Uni"
+almawave,model,"AI models (Velvet), Italy","modèles IA (Velvet), Italie"
+basecamp_research,model,"biology foundation models, UK","modèles de fondation en biologie, Royaume-Uni"
+sereact,model,"robotics models, Germany","modèles robotiques, Allemagne"
+gradium,model,"voice models, France","modèles vocaux, France"
+stability,model,"image and audio models, UK","modèles d'image et d'audio, Royaume-Uni"
+bioptimus,model,"biology foundation models, France","modèles de fondation en biologie, France"
+speechmatics,model,"speech models, UK","modèles de parole, Royaume-Uni"
+orbital_industries,model,"materials models, UK","modèles de matériaux, Royaume-Uni"
+mirelo,model,"audio models, Germany","modèles audio, Allemagne"
+latent_labs,model,"protein design models, UK","modèles de conception de protéines, Royaume-Uni"
+photoroom,model,"image models, France","modèles d'image, France"
+jua,model,"weather models, Switzerland","modèles météo, Suisse"
+lighton,model,"AI models, France","modèles IA, France"
+pleias,model,"small language models, France","petits modèles de langue, France"
+tilde,model,"AI models, Latvia","modèles IA, Lettonie"
+nxai,model,"xLSTM models, Austria","modèles xLSTM, Autriche"
+general_intuition,model,world models,modèles du monde
+siemens,power_cooling,switchgear plus power distribution for data centres (also EDA software),"tableaux électriques, distribution d'énergie pour centres de données (aussi logiciels de conception de puces)"
+schneider,power_cooling,data-centre power plus cooling,énergie puis refroidissement des centres de données
+abb,power_cooling,low- and medium-voltage power for data centres,énergie basse et moyenne tension pour centres de données
+air_liquide,equipment,"process gases for chip fabs; no stage for materials, so fab inputs go with equipment","gaz de procédé pour usines de puces ; pas d'étape pour les matériaux, les intrants des usines vont avec l'équipement"
+siemens_energy,power_cooling,gas turbines plus grid equipment,"turbines à gaz, équipement de réseau"
+merck_kgaa,equipment,"semiconductor materials; no stage for materials, so fab inputs go with equipment","matériaux pour semi-conducteurs ; pas d'étape pour les matériaux, les intrants des usines vont avec l'équipement"
+infineon,chip_design,power chips made in its own fabs (rack power supplies),puces de puissance fabriquées dans ses usines (alimentation des baies)
+nokia,systems,"data-centre switching, routing plus optical networking","commutation, routage, réseau optique pour centres de données"
+legrand,power_cooling,data-centre power distribution plus racks,"distribution d'énergie, baies pour centres de données"
+stmicro,chip_design,"power, analog plus connectivity chips made in its own fabs","puces de puissance, analogiques, de connectivité fabriquées dans ses usines"
+prysmian,systems,fibre plus power cabling for data centres,câbles optiques ou d'énergie pour centres de données
+asmi,equipment,"deposition tools (ALD, epitaxy)","machines de dépôt (ALD, épitaxie)"
+vat,equipment,vacuum valves for fab tools,vannes à vide pour machines de fabrication
+technoprobe,equipment,probe cards for wafer test,cartes à pointes pour le test des plaquettes
+besi,equipment,packaging tools (hybrid bonding),machines d'encapsulation (collage hybride)
+fractile,chip_design,AI inference chips,puces d'inférence
+atandt_s,foundry,"IC substrates, a packaging input","substrats de circuits intégrés, intrant de l'encapsulation"
+inficon,equipment,vacuum sensors plus gas analysis for fabs,"capteurs de vide, analyse de gaz pour usines"
+soitec,equipment,engineered wafers (SOI); fab inputs go with equipment,plaquettes de silicium sur isolant ; les intrants des usines vont avec l'équipement
+aixtron,equipment,deposition tools (MOCVD),machines de dépôt (MOCVD)
+huber_suhner,systems,fibre connectivity plus optical circuit switches,"connectique optique, commutateurs optiques de circuits"
+olix,chip_design,optical AI inference chips,puces d'inférence optiques
+comet,equipment,RF plasma power for etch tools plus X-ray inspection,"alimentation RF du plasma des machines de gravure, inspection par rayons X"
+munters,power_cooling,data-centre cooling,refroidissement des centres de données
+jenoptik,equipment,"optics for fab tools; lithography stays for ASML, Canon, Nikon (decision 32)","optiques pour machines de fabrication ; la lithographie reste à ASML, Canon, Nikon (décision 32)"
+siltronic,equipment,silicon wafers; fab inputs go with equipment,plaquettes de silicium ; les intrants des usines vont avec l'équipement
+zeiss,equipment,"EUV optics, sole supplier to ASML; lithography stays for ASML, Canon, Nikon (decision 32)","optiques EUV, fournisseur unique d'ASML ; la lithographie reste à ASML, Canon, Nikon (décision 32)"
+china_mobile,cloud,Mobile Cloud plus AIDC: compute services sold to third parties,Mobile Cloud plus AIDC : calcul vendu à des tiers
+china_telecom,cloud,"Tianyi Cloud, second share of China's public IaaS","Tianyi Cloud, deuxième part du IaaS public chinois"
+china_unicom,cloud,Unicom Cloud with AIDC campuses,Unicom Cloud avec des campus AIDC
+range_intelligent,datacenter_host,wholesale AI data-centre campuses leased to ByteDance and other internet firms,campus de centres de données d'IA loués en gros à ByteDance ou à d'autres groupes internet
+sharetronic,cloud,GPU compute leasing on servers it buys,location de calcul GPU sur des serveurs qu'elle achète
+chindata,datacenter_host,hyperscale data centres built for ByteDance,centres de données hyperscale construits pour ByteDance
+litong,cloud,"GPU compute leasing, owned plus subleased capacity","location de calcul GPU, capacité propre plus sous-louée"
+gds,datacenter_host,colocation for cloud providers and internet firms,colocation pour les fournisseurs de cloud ou les groupes internet
+sinnet,datacenter_host,colocation plus operator of the AWS Beijing region,colocation plus opérateur de la région AWS de Pékin
+kingsoft_cloud,cloud,"public cloud with AI compute, Xiaomi its largest client","cloud public avec calcul d'IA, Xiaomi pour premier client"
+sunevision,datacenter_host,Hong Kong colocation (MEGA campuses),colocation à Hong Kong (campus MEGA)
+vnet,datacenter_host,wholesale and retail colocation; operator of Azure in China,colocation de gros ou de détail ; opérateur d'Azure en Chine
+infinigence,cloud,inference platform pooling heterogeneous Chinese chips,plateforme d'inférence qui regroupe des puces chinoises hétérogènes
+iflytek,model,"Spark models, voice and education AI","modèles Spark, IA vocale et éducative"
+agibot,model,robot foundation models and humanoids,modèles de fondation robotiques et humanoïdes
+sensetime,model,SenseNova models; also runs the Lingang AIDC,modèles SenseNova ; exploite aussi le centre AIDC de Lingang
+galbot,model,embodied AI models and mobile manipulators,modèles d'IA incarnée et robots manipulateurs
+spirit_ai,model,embodied AI foundation models,modèles de fondation d'IA incarnée
+modelbest,model,MiniCPM edge models,modèles embarqués MiniCPM
+x_square,model,embodied AI foundation models (WALL-OSS),modèles de fondation d'IA incarnée (WALL-OSS)
+ai2_robotics,model,embodied AI models and robots,modèles d'IA incarnée et robots
+galaxea,model,VLA model G0 and robots,modèle VLA G0 et robots
+baichuan,model,"Baichuan LLMs, medical focus","grands modèles Baichuan, orientés santé"
+pixverse,model,video generation models,modèles de génération vidéo
+tars,model,embodied AI models and robots,modèles d'IA incarnée et robots
+gigaai,model,world models for driving and robots,modèles du monde pour la conduite et les robots
+robotera,model,embodied AI models and humanoids,modèles d'IA incarnée et humanoïdes
+cloudwalk,model,vision and language models for government and finance,modèles de vision et de langage pour l'administration et la finance
+sand_ai,model,video generation models (MAGI),modèles de génération vidéo (MAGI)
+stepfun,model,Step multimodal models,modèles multimodaux Step
+vast,model,3D generation models (Tripo),modèles de génération 3D (Tripo)
+shengshu,model,Vidu video generation models,modèles de génération vidéo Vidu
+ant_group,application,"payments first, Ling models","paiement d'abord, modèles Ling"
+meituan,application,"delivery platform first, LongCat models","plateforme de livraison d'abord, modèles LongCat"
+unitree,application,"robots first, UnifoLM models","robots d'abord, modèles UnifoLM"
+xiaohongshu,application,"social network first, dots models","réseau social d'abord, modèles dots"
+kuaishou,application,"short video first, Kling models","vidéo courte d'abord, modèles Kling"
+qihoo360,application,"online advertising and security first, 360 Zhinao models","publicité en ligne et sécurité d'abord, modèles 360 Zhinao"
+kunlun,application,"online games and apps first, Skywork models","jeux et applications d'abord, modèles Skywork"
+innolight,systems,800G and 1.6T optical transceivers for AI clusters,"émetteurs-récepteurs optiques 800G ou 1,6T pour grappes d'IA"
+hygon,chip_design,x86 server CPUs plus DCU accelerators,processeurs x86 pour serveurs et accélérateurs DCU
+naura,equipment,"etch, deposition plus thermal tools for Chinese fabs","outils de gravure, de dépôt ou de traitement thermique pour les usines chinoises"
+luxshare,systems,"copper cables, optical modules plus power units for AI racks","câbles cuivre, modules optiques ou alimentations pour baies d'IA"
+sj_semi,foundry,2.5D chiplet packaging for Chinese AI chips,"encapsulation 2,5D de puces d'IA chinoises"
+eoptolink,systems,optical transceivers for AI clusters,émetteurs-récepteurs optiques pour grappes d'IA
+amec,equipment,plasma etch plus MOCVD tools,outils de gravure plasma ou de dépôt MOCVD
+piotech,equipment,deposition plus hybrid-bonding tools for HBM,outils de dépôt ou de collage hybride pour la HBM
+metax,chip_design,general-purpose GPUs (fabless),GPU généralistes (sans usine)
+enflame,chip_design,AI training plus inference chips (fabless),puces d'entraînement ou d'inférence (sans usine)
+montage,chip_design,memory interface chips for servers (fabless),puces d'interface mémoire pour serveurs (sans usine)
+shengyi,materials,high-speed copper clad laminates for AI boards,stratifiés cuivrés rapides pour cartes d'IA
+tfc,systems,optical engines plus passive optical parts,moteurs optiques ou composants optiques passifs
+moore_threads,chip_design,MTT GPUs (fabless),GPU MTT (sans usine)
+wus,materials,printed circuit boards for accelerators plus switches,circuits imprimés pour accélérateurs ou commutateurs
+changchuan,equipment,test equipment for chips; equipment stage,équipements de test de puces ; étape des équipements
+dongshan,systems,optical modules (Source Photonics) beside circuit boards,modules optiques (Source Photonics) à côté des circuits imprimés
+victory_giant,materials,printed circuit boards for GPU modules,circuits imprimés pour modules de GPU
+acm_shanghai,equipment,cleaning plus plating tools,outils de nettoyage ou de dépôt électrolytique
+sugon,systems,AI servers plus immersion-cooled clusters,serveurs d'IA ou grappes refroidies par immersion
+zte,systems,AI servers plus switches for telecom clouds,serveurs d'IA ou commutateurs pour clouds d'opérateurs
+skyverse,equipment,inspection plus metrology tools,outils d'inspection ou de métrologie
+hwatsing,equipment,CMP plus wafer thinning tools,outils de polissage CMP ou d'amincissement
+jcet,foundry,"outsourced packaging plus test, 2.5D packaging","encapsulation et test sous-traités, encapsulation 2,5D"
+huaqin,systems,AI servers built for Chinese hyperscalers,serveurs d'IA fabriqués pour les hyperscalers chinois
+yuanjie,systems,laser chips for optical transceivers,puces laser pour émetteurs-récepteurs optiques
+etown_semi,equipment,dry etch plus rapid thermal processing tools,outils de gravure sèche ou de recuit rapide
+accelink,systems,optical modules plus chips for data centers,modules et puces optiques pour centres de données
+ruijie,systems,400G or 800G switches for AI clusters,commutateurs 400G ou 800G pour grappes d'IA
+unisplendour,systems,AI servers plus switches through H3C,serveurs d'IA ou commutateurs via H3C
+inspur,systems,AI servers,serveurs d'IA
+huagong,systems,optical modules for data centers,modules optiques pour centres de données
+tongfu,foundry,outsourced packaging plus test of AMD accelerators,encapsulation et test sous-traités des accélérateurs d'AMD
+kingsemi,equipment,coater-developer plus bonding tools,outils de couchage-développement ou de collage
+xfusion,systems,servers spun out of Huawei,serveurs issus de Huawei
+envicool,power_cooling,liquid cooling for AI racks,refroidissement liquide des baies d'IA
+biren,chip_design,BR100-series GPGPUs (fabless),GPGPU de la série BR100 (sans usine)
+shijia,systems,fiber connectors plus optical chips,connecteurs de fibre ou puces optiques
+iluvatar,chip_design,GPGPUs for training plus inference (fabless),GPGPU pour l'entraînement ou l'inférence (sans usine)
+everprox,systems,optical devices plus modules,composants et modules optiques
+cambridge_tech,systems,optical modules for data centers,modules optiques pour centres de données
+ts_communications,systems,optical devices for transceivers,composants optiques pour émetteurs-récepteurs
+shenling,power_cooling,data center cooling incl. liquid cooling,"refroidissement de centres de données, liquide compris"
+kehua,power_cooling,UPS plus power systems for data centers,onduleurs ou systèmes électriques pour centres de données
+linktel,systems,400G-and-above optical modules,modules optiques de 400G et plus
+ligent,systems,optical modules (Hisense Broadband),modules optiques (Hisense Broadband)
+kstar,power_cooling,UPS plus modular data center equipment,onduleurs ou équipements modulaires de centres de données
+zhongheng,power_cooling,high-voltage DC power for data centers,alimentation en courant continu haute tension pour centres de données
+honor_electronic,power_cooling,server power supplies,alimentations de serveurs
+ymtc,memory,3D NAND flash,mémoire flash NAND 3D
+ntt,datacenter_host,"data centres (NTT DATA) with its own LLM, tsuzumi","centres de données (NTT DATA) avec son propre LLM, tsuzumi"
+kddi,cloud,AI data centre at Sakai with a GPU cloud,centre de données d'IA à Sakai avec un cloud de GPU
+datasection,cloud,"GPU cloud (neocloud) in Japan, Australia, Thailand","cloud de GPU (néocloud) au Japon, en Australie, en Thaïlande"
+hitachi,power_cooling,"grid equipment, transformers (Hitachi Energy)","équipements de réseau électrique, transformateurs (Hitachi Energy)"
+advantest,equipment,chip test systems,systèmes de test de puces
+tokyo_electron,equipment,"etch, deposition, coater-developer tools","outils de gravure, de dépôt, d'enduction-développement"
+kioxia,memory,NAND flash memory,mémoire flash NAND
+shin_etsu,materials,silicon wafers with photoresists,plaquettes de silicium avec résines photosensibles
+mitsubishi_electric,systems,power modules with optical devices for data centres,modules de puissance avec composants optiques pour centres de données
+murata,systems,passive components for servers,composants passifs pour serveurs
+hoya,materials,EUV mask blanks,masques vierges EUV
+fujitsu,systems,"servers, supercomputers, Arm CPUs (Monaka)","serveurs, supercalculateurs, processeurs Arm (Monaka)"
+renesas,chip_design,microcontrollers with power chips,microcontrôleurs avec puces de puissance
+disco,equipment,dicing with grinding tools,outils de découpe avec meulage
+tdk,systems,passive components with power supplies,composants passifs avec alimentations
+sumitomo_electric,systems,optical components with cables,composants optiques avec câbles
+canon,lithography,"lithography steppers (i-line, KrF) with nanoimprint","steppers de lithographie (i-line, KrF) avec nano-impression"
+fujikura,systems,optical fibre with cables for data centres,fibre optique avec câbles pour centres de données
+kyocera,materials,ceramic packages with substrates,boîtiers céramiques avec substrats
+lasertec,equipment,EUV mask inspection tools,outils d'inspection de masques EUV
+ibiden,materials,IC package substrates,substrats de boîtier de circuits intégrés
+resonac,materials,"semiconductor materials (films, slurries, packaging)","matériaux pour semi-conducteurs (films, suspensions, encapsulation)"
+nidec,power_cooling,cooling with power equipment for data centres,refroidissement avec équipements électriques pour centres de données
+ebara,equipment,CMP tools with dry vacuum pumps,outils de polissage CMP avec pompes à vide sèches
+jx_advanced_metals,materials,sputtering targets with InP substrates,cibles de pulvérisation avec substrats InP
+furukawa_electric,systems,optical fibre with data-centre cooling parts,fibre optique avec pièces de refroidissement pour centres de données
+screen,equipment,wafer cleaning tools,outils de nettoyage de plaquettes
+ngk,equipment,ceramic parts for chip equipment,pièces céramiques pour machines de fabrication de puces
+kokusai_electric,equipment,batch deposition tools,outils de dépôt par lots
+taiyo_yuden,systems,passive components (capacitors) for servers,composants passifs (condensateurs) pour serveurs
+tokyo_ohka,materials,photoresists,résines photosensibles
+sumco,materials,silicon wafers,plaquettes de silicium
+mitsui_kinzoku,materials,copper foil for substrates,feuille de cuivre pour substrats
+sumitomo_bakelite,materials,encapsulants for chip packages,résines d'encapsulation pour boîtiers de puces
+tokyo_seimitsu,equipment,wafer probers with grinders,testeurs sous pointes avec meuleuses
+rorze,equipment,wafer handling robots for fab tools,robots de manutention de plaquettes pour machines
+micronics_japan,equipment,probe cards for memory test,cartes à pointes pour le test de mémoire
+ulvac,equipment,deposition tools,outils de dépôt
+socionext,chip_design,custom chips (fabless),puces sur mesure (sans usine)
+ushio,equipment,light sources for lithography tools,sources lumineuses pour machines de lithographie
+towa,equipment,moulding tools for chip packaging (HBM),machines de moulage pour l'encapsulation de puces (HBM)
+rapidus,foundry,2 nm logic foundry (Chitose),fonderie logique 2 nm (Chitose)
+toshiba,memory,data-centre hard disks with power chips,disques durs pour centres de données avec puces de puissance
+jsr,materials,photoresists,résines photosensibles
+nec,application,IT services with its own models (cotomi),services informatiques avec ses propres modèles (cotomi)
+cyberagent,application,advertising with in-house Japanese LLMs,publicité avec LLM japonais maison
+sakana_ai,model,AI models (nature-inspired methods),modèles d'IA (méthodes inspirées de la nature)
+preferred_networks,model,AI models (PLaMo) with its own MN-Core chips,modèles d'IA (PLaMo) avec ses propres puces MN-Core
+stockmark,model,Japanese business LLMs trained from scratch,"LLM japonais pour l'entreprise, entraînés de zéro"
+turing,model,end-to-end driving models,modèles de conduite de bout en bout
+samsung_electro_mechanics,foundry,FC-BGA substrates for AI accelerators and servers,substrats FC-BGA pour accélérateurs et serveurs d’IA
+ls_electric,systems,power distribution equipment for data centers,équipements de distribution électrique pour centres de données
+hyosung_heavy,systems,grid transformers for data center connections,transformateurs de réseau pour le raccordement des centres de données
+hd_hyundai_electric,systems,grid transformers for data center connections,transformateurs de réseau pour le raccordement des centres de données
+hanmi_semiconductor,lithography,TC bonders for HBM stacking; tool makers share the lithography stage,TC bonders pour l’empilement de la HBM ; les fabricants d’outils partagent l’étape de la lithographie
+doosan,systems,copper clad laminates for accelerator boards,stratifiés cuivrés pour cartes d’accélérateurs
+jusung,lithography,deposition tools for DRAM and HBM; equipment stage,outils de dépôt pour la DRAM ou la HBM ; étape des équipements
+isu_petasys,systems,high-layer boards for AI accelerators and switches,cartes multicouches pour accélérateurs d’IA ou commutateurs
+furiosaai,chip_design,inference accelerators (RNGD),accélérateurs d’inférence (RNGD)
+eo_technics,lithography,laser tools for HBM production; equipment stage,outils laser pour la production de HBM ; étape des équipements
+hpsp,lithography,high-pressure annealing tools; equipment stage,outils de recuit haute pression ; étape des équipements
+wonik_ips,lithography,deposition tools for DRAM and HBM; equipment stage,outils de dépôt pour la DRAM ou la HBM ; étape des équipements
+rebellions,chip_design,"inference accelerators (ATOM, REBEL)","accélérateurs d’inférence (ATOM, REBEL)"
+isc,lithography,test sockets for accelerators and HBM; equipment stage,supports de test pour accélérateurs ou HBM ; étape des équipements
+psk,lithography,strip and packaging tools for advanced and HBM packaging; equipment stage,outils de décapage et d’encapsulation avancée ou HBM ; étape des équipements
+eugene_technology,lithography,deposition tools for DRAM and HBM; equipment stage,outils de dépôt pour la DRAM ou la HBM ; étape des équipements
+aem,lithography,test systems for HPC and AI processors; equipment stage,systèmes de test pour processeurs de calcul intensif ou d’IA ; étape des équipements
+silicon_box,foundry,chiplet advanced packaging,encapsulation avancée de chiplets
+singtel,datacenter_host,AI-ready data centers (Nxera); co-owner of STT GDC,centres de données prêts pour l’IA (Nxera) ; coactionnaire de STT GDC
+naver,cloud,cloud (Naver Cloud) with Nvidia GPUs,cloud (Naver Cloud) sur GPU Nvidia
+samsung_sds,cloud,cloud and AI data centers,cloud et centres de données d’IA
+sk_telecom,cloud,GPU cloud and AI data centers,cloud de GPU et centres de données d’IA
+keppel,datacenter_host,data center developer and owner,promoteur et propriétaire de centres de données
+kt,cloud,cloud (KT Cloud) and AI data centers,cloud (KT Cloud) et centres de données d’IA
+stt_gdc,datacenter_host,colocation and hyperscale campuses,colocation et campus hyperscale
+lg_uplus,datacenter_host,AI data center developer (Paju),promoteur de centre de données d’IA (Paju)
+dayone,datacenter_host,hyperscale campus developer,promoteur de campus hyperscale
+princeton_digital,datacenter_host,hyperscale campus developer,promoteur de campus hyperscale
+bitdeer,datacenter_host,leased AI campus (Tydal) and AI cloud,campus d’IA loué (Tydal) et cloud d’IA
+digital_edge,datacenter_host,hyperscale campus developer,promoteur de campus hyperscale
+bridge_dc,datacenter_host,hyperscale campus developer,promoteur de campus hyperscale
+upstage,model,models (Solar),modèles (Solar)
+sapient,model,models (HRM),modèles (HRM)
+motif_technologies,model,models,modèles
+trillion_labs,model,models,modèles
+lg_corp,application,conglomerate; models through LG AI Research (EXAONE),conglomérat ; modèles par LG AI Research (EXAONE)
+kakao,application,messaging and portal; models (Kanana),messagerie et portail ; modèles (Kanana)
+ncsoft,application,games; models through NC AI (VARCO),jeux ; modèles par NC AI (VARCO)
+mediatek,chip_design,"smartphone and custom AI chips (ASICs, TPU co-design)","puces de smartphones et puces d'IA sur mesure (ASIC, TPU en codéveloppement)"
+delta_electronics,power_cooling,"power supplies, power shelves and liquid cooling for AI racks","alimentations, étagères d'alimentation et refroidissement liquide des baies d'IA"
+ase_technology,foundry,"outsourced packaging and test (with SPIL), CoWoS-type back end","encapsulation et test sous-traités (avec SPIL), étapes finales de type CoWoS"
+elite_material,materials,copper-clad laminates for AI server and switch boards,stratifiés cuivrés pour les cartes des serveurs et commutateurs d'IA
+quanta,systems,AI server and rack assembly (QCT),assemblage de serveurs et de baies d'IA (QCT)
+unimicron,materials,ABF package substrates for GPUs and ASICs,substrats de boîtier ABF pour GPU et ASIC
+nanya_tech,memory,DRAM,mémoire DRAM
+accton,systems,"data-center switches (800G, 1.6T) for hyperscalers","commutateurs de centres de données (800G, 1,6T) pour les hyperscalers"
+avc,power_cooling,liquid and air cooling for AI servers,refroidissement liquide ou par air des serveurs d'IA
+wiwynn,systems,AI server and rack assembly for hyperscalers,assemblage de serveurs et de baies d'IA pour les hyperscalers
+guc,chip_design,ASIC design services on TSMC processes,conception d'ASIC sur les procédés de TSMC
+jentech,materials,lids and heat spreaders for chip packages,couvercles et dissipateurs des boîtiers de puces
+king_slide,systems,rails for server racks,glissières des baies de serveurs
+asus,systems,AI servers and supercomputer integration,serveurs d'IA et intégration de supercalculateurs
+wistron,systems,GPU baseboards and AI servers,cartes GPU et serveurs d'IA
+aspeed,chip_design,baseboard management controller chips,puces de contrôle de carte mère (BMC)
+liteon,power_cooling,power supplies for AI servers,alimentations des serveurs d'IA
+chroma,equipment,system-level test equipment for AI chips,équipements de test au niveau système des puces d'IA
+mpi,equipment,probe cards and wafer probers,cartes à pointes et testeurs sous pointes
+alchip,chip_design,ASIC design services for cloud AI accelerators,conception d'ASIC pour les accélérateurs d'IA du cloud
+nanya_pcb,materials,ABF and BT package substrates,substrats de boîtier ABF ou BT
+gold_circuit,materials,multilayer printed circuit boards for AI servers and switches,circuits imprimés multicouches des serveurs et commutateurs d'IA
+phison,memory,NAND controllers and enterprise SSDs,contrôleurs NAND et SSD d'entreprise
+bizlink,systems,high-speed cables for AI racks,câbles à haut débit des baies d'IA
+kinsus,materials,ABF and BT package substrates,substrats de boîtier ABF ou BT
+pegatron,systems,AI server assembly,assemblage de serveurs d'IA
+kyec,foundry,"outsourced chip test (wafer sort, final test)","test de puces sous-traité (tri des plaquettes, test final)"
+tuc,materials,copper-clad laminates,stratifiés cuivrés
+fortune_electric,power_cooling,power transformers for grids and data centers,transformateurs de puissance pour les réseaux ou les centres de données
+lotes,systems,CPU and GPU sockets and connectors,supports et connecteurs de CPU ou de GPU
+landmark,materials,InP epitaxial wafers for optical transceivers,plaquettes épitaxiées en InP pour émetteurs-récepteurs optiques
+inventec,systems,AI server boards and systems,cartes et systèmes de serveurs d'IA
+gigabyte,systems,AI servers (Giga Computing),serveurs d'IA (Giga Computing)
+winway,equipment,test sockets for chip test,supports de test des puces
+kaori,power_cooling,coolant distribution units for AI racks,unités de distribution de liquide de refroidissement des baies d'IA
+compal,systems,AI server assembly,assemblage de serveurs d'IA
+mitac,systems,"servers (Tyan, former Intel server line)","serveurs (Tyan, ancienne ligne serveurs d'Intel)"
+auras,power_cooling,liquid cooling for AI servers,refroidissement liquide des serveurs d'IA
+ezconn,systems,optical components for AI transceivers,composants optiques des émetteurs-récepteurs d'IA
+chpt,equipment,probe cards for AI and HPC chips,cartes à pointes pour les puces d'IA ou de HPC
+all_ring,equipment,equipment for CoWoS packaging lines,équipements des lignes d'encapsulation CoWoS
+cotech,materials,HVLP copper foil for laminates,feuillard de cuivre HVLP pour stratifiés
+aes,power_cooling,battery backup units for AI racks,batteries de secours des baies d'IA
+chenbro,systems,server chassis,châssis de serveurs
+csun,equipment,curing and pressure ovens for CoWoS,fours de cuisson sous pression pour CoWoS
+luxnet,systems,lasers and optical sub-assemblies for transceivers,lasers et sous-ensembles optiques des émetteurs-récepteurs
+gptc,equipment,wet process equipment for advanced packaging,équipements de procédés humides pour l'encapsulation avancée
+sunonwealth,power_cooling,fans and liquid cooling for AI servers,ventilateurs et refroidissement liquide des serveurs d'IA
+e_and,datacenter_host,telecom group with AI-ready data centres in the UAE; major tenant of Khazna (G42),groupe de télécoms aux centres de données prêts pour l'IA aux Émirats ; grand locataire de Khazna (G42)
+stc,datacenter_host,"data centres through center3, wholly owned","centres de données par center3, filiale à 100 %"
+du,datacenter_host,hyperscale data centre for Microsoft; Nvidia GPU clusters,centre hyperscale pour Microsoft ; grappes de GPU Nvidia
+ooredoo,cloud,Nvidia GPU cloud and data centres (Syntys),cloud de GPU Nvidia et centres de données (Syntys)
+al_moammar,datacenter_host,"designs, builds and colocates AI data centres for Humain","conçoit, construit puis héberge des centres de données d'IA pour Humain"
+qai,datacenter_host,AI infrastructure company of QIA (joint venture with Brookfield),société d'infrastructures d'IA de QIA (coentreprise avec Brookfield)
+datavolt,datacenter_host,"AI data-centre campuses (Oxagon, NEOM)","campus de centres de données d'IA (Oxagon, NEOM)"
+edgnex,datacenter_host,"data centres of the Damac group (Jakarta, Spain, United States)","centres de données du groupe Damac (Jakarta, Espagne, États-Unis)"
+moro_hub,cloud,"GPU as a service, inference and LLM hosting (Digital DEWA)","GPU à la demande, inférence et hébergement de LLM (Digital DEWA)"
+larsen_toubro,datacenter_host,"engineering group whose Vyoma arm hosts AI factories (Chennai, Together AI)","groupe d'ingénierie dont la branche Vyoma héberge des usines d'IA (Chennai, Together AI)"
+ctrls,datacenter_host,colocation data centres pre-leased to a hyperscaler,centres de données en colocation préloués à un hyperscaler
+yotta,cloud,"GPU cloud on its own data centres (Nvidia Blackwell Ultra, IndiaAI Mission)","cloud de GPU dans ses propres centres de données (Nvidia Blackwell Ultra, mission IndiaAI)"
+nxtra,datacenter_host,colocation data centres of Bharti Airtel (Google hub at Visakhapatnam),centres de données en colocation de Bharti Airtel (pôle de Google à Visakhapatnam)
+neysa,cloud,AI cloud on Nvidia GPUs,cloud d’IA sur GPU Nvidia
+sify,datacenter_host,colocation data centres with network services,centres de données en colocation avec services de réseau
+adaniconnex,datacenter_host,data centre joint venture building the Google hub at Visakhapatnam,coentreprise de centres de données qui construit le pôle de Google à Visakhapatnam
+rackbank,datacenter_host,"AI data centre parks (Raipur, Indore)","parcs de centres de données d'IA (Raipur, Indore)"
+netweb,systems,AI servers and supercomputers built on Nvidia boards,serveurs d’IA et supercalculateurs sur cartes Nvidia
+sarvam,model,"Indian foundation models (Sarvam 30B, 105B)","modèles de fondation indiens (Sarvam 30B, 105B)"
+soket_ai,model,foundation model EKA-1 (IndiaAI Mission),modèle de fondation EKA-1 (mission IndiaAI)
+zenteiq,model,foundation models Dhir 2B and 5B trained on Google TPUs,modèles de fondation Dhir 2B et 5B entraînés sur TPU Google
+tech_mahindra,application,IT services group with an in-house Hindi model (Project Indus),groupe de services informatiques avec un modèle hindi maison (Project Indus)
+zoho,application,business software group with its own Zia LLM,éditeur de logiciels de gestion avec son propre LLM Zia
+azrieli,datacenter_host,"data centers in Norway, the UK plus Frankfurt (Green Mountain); AI share not published","centres de données en Norvège, au Royaume-Uni puis à Francfort (Green Mountain) ; part d’IA non publiée"
+mega_or,datacenter_host,AI data centers in Israel leased to Nebius and Crusoe (Mega DC),centres de données d’IA en Israël loués à Nebius ainsi qu’à Crusoe (Mega DC)
+tower,foundry,specialty foundry: silicon photonics plus SiGe for optical transceivers,fonderie de spécialité : photonique sur silicium puis SiGe pour émetteurs-récepteurs optiques
+nova,equipment,process metrology for advanced logic plus HBM,métrologie de procédé pour la logique avancée puis la HBM
+camtek,equipment,inspection plus metrology for HBM and advanced packaging,inspection puis métrologie pour la HBM ainsi que l’encapsulation avancée
+drivenets,systems,Ethernet AI fabric software for GPU clusters,logiciel de réseau Ethernet pour grappes de GPU
+element_labs,chip_design,AI processors plus network chips (in stealth),processeurs d’IA puis puces de réseau (en discrétion)
+xsight_labs,chip_design,programmable Ethernet switch plus DPU chips,puces de commutateur Ethernet programmable puis de DPU
+nextsilicon,chip_design,Maverick-2 reconfigurable accelerator for HPC plus AI,accélérateur reconfigurable Maverick-2 pour le calcul intensif puis l’IA
+decart,model,"real-time video plus world models (Lucy, Oasis)","modèles vidéo en temps réel puis modèles du monde (Lucy, Oasis)"
+lightricks,model,"open video models (LTX-Video, LTX-2)","modèles vidéo ouverts (LTX-Video, LTX-2)"
+ai21,model,Jamba language models,modèles de langage Jamba
+corma,model,foundation models for cyber defense,modèles de fondation pour la cyberdéfense
+aidoc,model,CARE clinical foundation model,modèle de fondation clinique CARE
+bria,model,image models trained on licensed data,modèles d’image entraînés sur des données sous licence
+bce,datacenter_host,"Bell AI Fabric data centres hosting CoreWeave, Cerebras, Groq","centres de données Bell AI Fabric qui hébergent CoreWeave, Cerebras, Groq"
+telus,cloud,sovereign AI factories selling GPU compute (Nvidia cloud partner),usines d'IA souveraines qui vendent du calcul sur GPU (partenaire cloud de Nvidia)
+estruxture,datacenter_host,"colocation campuses, CoreWeave anchor tenant at CAL-3","campus de colocation, CoreWeave locataire principal de CAL-3"
+hypertec,datacenter_host,"data-centre builder and operator (5C), also servers and GPU cloud","constructeur et exploitant de centres de données (5C), aussi serveurs et cloud de GPU"
+qscale,datacenter_host,AI-ready colocation campus Q01 in Lévis,"campus de colocation Q01 à Lévis, prêt pour l'IA"
+everwind,datacenter_host,"data-centre campus developer, Anthropic lease at Point Tupper","promoteur de campus de centres de données, bail d'Anthropic à Point Tupper"
+celestica,systems,AI servers and network switches (Google TPU systems),serveurs d'IA et commutateurs réseau (systèmes TPU de Google)
+waabi,model,autonomous-driving world models,modèles de monde pour la conduite autonome
+deep_genomics,model,RNA foundation models,modèles de fondation pour l'ARN
+ideogram,model,image generation models,modèles de génération d'images

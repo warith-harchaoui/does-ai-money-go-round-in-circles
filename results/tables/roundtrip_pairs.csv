@@ -14,8 +14,10 @@ nvidia,musk,2.0,58.0,2.0
 nvidia,nebius,2.0,2.5,2.0
 amd,meta,1.0,60.0,1.0
 broadcom,anthropic,1.0,21.0,1.0
+nvidia,naver,1.0,2.4,1.0
 nvidia,softbank,1.5,0.55,0.55
 openai,softbank,0.5,3.0,0.5
+alibaba,minimax,0.45,0.4,0.4
 alibaba,moonshot,0.8,0.35,0.35
 nvidia,groq,0.35,5.0,0.35
 dell,nscale,0.2,2.5,0.2
@@ -23,6 +25,5 @@ google,musk,0.9,0.2,0.2
 nvidia,thinkingmachines,0.2,40.0,0.2
 amd,musk,0.1,0.2,0.1
 samsung,groq,0.1,0.175,0.1
-alibaba,minimax,0.45,0.08,0.08
 amazon,databricks,0.075,1.0,0.075
 nvidia,mistral,0.07,2.8,0.07

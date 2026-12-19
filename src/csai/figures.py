@@ -369,7 +369,7 @@ def fig_boucle(lang: str) -> S.Svg:
     # current state subsidies; an undisclosed amount counts as zero
     subs = (fs[(fs.money_type == "subsidy") & fs.current].stock_mid.fillna(0)).sum()
     H = 548                             # height before the final 44-unit crop at the top
-    s = S.Svg(W, H, tr("boucle.title", lang), tr("boucle.desc", lang), lang)
+    s = S.Svg(W, H, tr("boucle.title", lang), tr("boucle.desc", lang, n=len(nodes())), lang)
     k = 56.0 / P.loc["models", "compute"]          # arrow width per billion: the largest flow is 56 units wide
     X = {"models": (24, 160), "compute": (252, 388), "hardware": (480, 616)}     # left and right edge of each box
     y0, y1 = 170, 312                   # top and bottom of the three boxes
@@ -922,6 +922,10 @@ def priced_count(n: int, k: int, lang: str) -> str:
     return tr("etats.priced_some_many" if k > 1 else "etats.priced_some_one", lang, k=k)
 
 
+# the table of the paying states keeps two columns of at most ten rows
+MAX_STATES = 20
+
+
 def fig_etats(lang: str) -> S.Svg:
     """Draw figure 6, public money by kind and by layer, then who pays, country by country.
 
@@ -1022,6 +1026,12 @@ def fig_etats(lang: str) -> S.Svg:
                                     label=(f"country_{lang}", "first")).sort_values(["v", "n"], ascending=False)
     # each country's vehicles, in order of first appearance and without repeats
     veh = al.groupby("country").vehicle.agg(lambda x: list(dict.fromkeys(x)))
+    # beyond MAX_STATES countries the smallest are summed on one last row, so the table keeps its two columns
+    if len(byc) > MAX_STATES:
+        rest = byc.iloc[MAX_STATES - 1:]
+        byc = byc.iloc[:MAX_STATES - 1].copy()
+        byc.loc["_others"] = [rest.v.sum(), rest.n.sum(), tr("etats.others", lang, n=len(rest))]
+        veh["_others"] = []
     py = ny + 34
     s.text(24, py, tr("etats.who_pays", lang), size=SMALL, bold=True)
     s.text(616, py, tr("common.bn", lang), size=SMALL, anchor="end")
@@ -1033,7 +1043,8 @@ def fig_etats(lang: str) -> S.Svg:
         cy = py + 12 + (k % rows_n) * ch
         if k % rows_n:
             s.line(cx, cy, cx + cellw - 12, cy, stroke=S.RULE_SOFT, sw=0.6)
-        flags = c.split("_") if c == "france_emirats" else [c]     # a joint project shows both flags
+        # a joint project shows both flags; the row of the smaller countries shows none
+        flags = c.split("_") if c == "france_emirats" else [] if c == "_others" else [c]
         fx = cx + 50 - sum(fh * S.flag_ratio(f) for f in flags) - 3 * (len(flags) - 1)   # flags flush right
         for f in flags:
             # the flag's width plus a 3-unit gap
@@ -1041,15 +1052,26 @@ def fig_etats(lang: str) -> S.Svg:
         tx = cx + 54                          # names aligned, whatever the flags' proportions
         # a short name where i18n.yaml gives one (etats.short), else the country's name from the data
         short = tr(f"etats.short.{c}", lang) if has(f"etats.short.{c}") else r.label
-        s.text(tx, cy + 16.5, short, size=SMALL)
+        # a name too long for its cell is cut with an ellipsis: the amount's column stays free
+        while S.width(short, SMALL) > cx + cellw - 12 - 32 - 6 - tx and len(short) > 4:
+            short = short[:-2].rstrip() + "…"
+        s.text(tx if flags else cx, cy + 16.5, short, size=SMALL)
         lx = tx + S.width(short, SMALL) + 8
+        room = cx + cellw - 12 - 32 - 6       # the logos stop before the amount's column
+        hidden = 0
         for v_ in veh[c]:
+            if lx + 60 > room:                # no room for one more logo: count it instead
+                hidden += v_ != c and S.has_logo(v_)
+                continue
             # a vehicle named after its own country is the state itself: no logo for it
             if v_ != c and S.has_logo(v_):
                 # a fund's logo ranks below its country's name: a smaller shared size than a row label's
                 fsz, ffl = S.text_size(SMALL, emblem=1.6)        # 1.6 cap heights instead of 2.3
                 lx += s.logo(v_, lx, cy + 16.5 - SMALL * S.CAP / 2 - fsz / 2, 60, fsz, VEHICLE_NAMES.get(v_, v_),
                              size=fsz, min_height=ffl) + 6
+        if hidden:
+            s.text(lx, cy + 16.5, f"+{hidden}", size=SMALL, fill=S.NEUTRAL)
+            lx += S.width(f"+{hidden}", SMALL) + 6
         assert lx - 6 < cx + cellw - 12 - 32, (c, lx)  # the logos never reach the amount
         # an en dash stands for current flows whose amount is not published
         amt = fmt(r.v, lang, 0 if r.v >= 10 else 1) if r.v > 0 else "–"

@@ -3,10 +3,10 @@
   Phone version, 360 wide. Numbers: results/tables/roundtrip_pairs.csv.
   "Does AI money go round in circles?", Warith Harchaoui, 2026. License CC BY 4.0.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1185" viewBox="0 0 360 1185" role="img" lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1247" viewBox="0 0 360 1247" role="img" lang="en">
   <title>What each round trip hands back to the seller</title>
-  <desc>For each pair where a seller holds a stake in its customer: the customer's purchases from the seller, and the share the stake covers.</desc>
-  <rect x="0" y="0" width="360" height="1185" fill="#FFFFFF"/>
+  <desc>For each pair where a seller holds a stake in its customer: what the customer buys from it, then the share the stake covers.</desc>
+  <rect x="0" y="0" width="360" height="1247" fill="#FFFFFF"/>
   <rect x="18.00" y="12.00" width="22.00" height="12.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.0"/>
   <text x="48.00" y="23.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">the investee's purchases from its investor</text>
   <rect x="18.00" y="37.00" width="22.00" height="7.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
@@ -14,12 +14,12 @@
   <text x="18.00" y="68.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">investor → investee</text>
   <text x="342.00" y="68.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">covered / purchases</text>
   <line x1="18.00" y1="76.00" x2="342.00" y2="76.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <line x1="18.00" y1="114.00" x2="18.00" y2="1016.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <line x1="81.04" y1="114.00" x2="81.04" y2="1016.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <line x1="144.07" y1="114.00" x2="144.07" y2="1016.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <line x1="207.11" y1="114.00" x2="207.11" y2="1016.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <line x1="270.14" y1="114.00" x2="270.14" y2="1016.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <line x1="333.18" y1="114.00" x2="333.18" y2="1016.00" stroke="#E6E7E9" stroke-width="0.8"/>
+  <line x1="18.00" y1="114.00" x2="18.00" y2="1078.00" stroke="#E6E7E9" stroke-width="0.8"/>
+  <line x1="81.04" y1="114.00" x2="81.04" y2="1078.00" stroke="#E6E7E9" stroke-width="0.8"/>
+  <line x1="144.07" y1="114.00" x2="144.07" y2="1078.00" stroke="#E6E7E9" stroke-width="0.8"/>
+  <line x1="207.11" y1="114.00" x2="207.11" y2="1078.00" stroke="#E6E7E9" stroke-width="0.8"/>
+  <line x1="270.14" y1="114.00" x2="270.14" y2="1078.00" stroke="#E6E7E9" stroke-width="0.8"/>
+  <line x1="333.18" y1="114.00" x2="333.18" y2="1078.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <svg x="28.06" y="91.82" width="85.94" height="18.37" viewBox="-0.096 -0.095 337.793 72.189" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Microsoft">
     <title>Microsoft</title>
     <path fill="#737373" d="M140.4,14.4v43.2h-7.5V23.7h-0.1l-13.4,33.9h-5l-13.7-33.9h-0.1v33.9h-6.9V14.4h10.8l12.4,32h0.2l13.1-32H140.4 z M146.6,17.7c0-1.2,0.4-2.2,1.3-3c0.9-0.8,1.9-1.2,3.1-1.2c1.3,0,2.4,0.4,3.2,1.2s1.3,1.8,1.3,3c0,1.2-0.4,2.2-1.3,3 c-0.9,0.8-1.9,1.2-3.2,1.2s-2.3-0.4-3.1-1.2C147.1,19.8,146.6,18.8,146.6,17.7z M154.7,26.6v31h-7.3v-31H154.7z M176.8,52.3 c1.1,0,2.3-0.2,3.6-0.8c1.3-0.5,2.5-1.2,3.6-2v6.8c-1.2,0.7-2.5,1.2-4,1.5c-1.5,0.3-3.1,0.5-4.9,0.5c-4.6,0-8.3-1.4-11.1-4.3 c-2.9-2.9-4.3-6.6-4.3-11c0-5,1.5-9.1,4.4-12.3c2.9-3.2,7-4.8,12.4-4.8c1.4,0,2.8,0.2,4.1,0.5c1.4,0.3,2.5,0.8,3.3,1.2v7 c-1.1-0.8-2.3-1.5-3.4-1.9c-1.2-0.4-2.4-0.7-3.6-0.7c-2.9,0-5.2,0.9-7,2.8s-2.6,4.4-2.6,7.6c0,3.1,0.9,5.6,2.6,7.3 C171.6,51.4,173.9,52.3,176.8,52.3z M204.7,26.1c0.6,0,1.1,0,1.6,0.1s0.9,0.2,1.2,0.3v7.4c-0.4-0.3-0.9-0.6-1.7-0.8 s-1.6-0.4-2.7-0.4c-1.8,0-3.3,0.8-4.5,2.3s-1.9,3.8-1.9,7v15.6h-7.3v-31h7.3v4.9h0.1c0.7-1.7,1.7-3,3-4 C201.2,26.6,202.8,26.1,204.7,26.1z M207.9,42.6c0-5.1,1.5-9.2,4.3-12.2c2.9-3,6.9-4.5,12-4.5c4.8,0,8.6,1.4,11.3,4.3 s4.1,6.8,4.1,11.7c0,5-1.5,9-4.3,12c-2.9,3-6.8,4.5-11.8,4.5c-4.8,0-8.6-1.4-11.4-4.2C209.3,51.3,207.9,47.4,207.9,42.6z M215.5,42.3c0,3.2,0.7,5.7,2.2,7.4s3.6,2.6,6.3,2.6c2.6,0,4.7-0.8,6.1-2.6c1.4-1.7,2.1-4.2,2.1-7.6c0-3.3-0.7-5.8-2.1-7.6 c-1.4-1.7-3.5-2.6-6-2.6c-2.7,0-4.7,0.9-6.2,2.7C216.2,36.5,215.5,39,215.5,42.3z M250.5,34.8c0,1,0.3,1.9,1,2.5 c0.7,0.6,2.1,1.3,4.4,2.2c2.9,1.2,5,2.5,6.1,3.9c1.2,1.5,1.8,3.2,1.8,5.3c0,2.9-1.1,5.2-3.4,7c-2.2,1.8-5.3,2.6-9.1,2.6 c-1.3,0-2.7-0.2-4.3-0.5c-1.6-0.3-2.9-0.7-4-1.2v-7.2c1.3,0.9,2.8,1.7,4.3,2.2c1.5,0.5,2.9,0.8,4.2,0.8c1.6,0,2.9-0.2,3.6-0.7 c0.8-0.5,1.2-1.2,1.2-2.3c0-1-0.4-1.8-1.2-2.6c-0.8-0.7-2.4-1.5-4.6-2.4c-2.7-1.1-4.6-2.4-5.7-3.8s-1.7-3.2-1.7-5.4 c0-2.8,1.1-5.1,3.3-6.9c2.2-1.8,5.1-2.7,8.6-2.7c1.1,0,2.3,0.1,3.6,0.4s2.5,0.6,3.4,0.9V34c-1-0.6-2.1-1.2-3.4-1.7 c-1.3-0.5-2.6-0.7-3.8-0.7c-1.4,0-2.5,0.3-3.2,0.8C250.9,33.1,250.5,33.8,250.5,34.8z M266.9,42.6c0-5.1,1.5-9.2,4.3-12.2 c2.9-3,6.9-4.5,12-4.5c4.8,0,8.6,1.4,11.3,4.3s4.1,6.8,4.1,11.7c0,5-1.5,9-4.3,12c-2.9,3-6.8,4.5-11.8,4.5c-4.8,0-8.6-1.4-11.4-4.2 C268.4,51.3,266.9,47.4,266.9,42.6z M274.5,42.3c0,3.2,0.7,5.7,2.2,7.4s3.6,2.6,6.3,2.6c2.6,0,4.7-0.8,6.1-2.6 c1.4-1.7,2.1-4.2,2.1-7.6c0-3.3-0.7-5.8-2.1-7.6c-1.4-1.7-3.5-2.6-6-2.6c-2.7,0-4.7,0.9-6.2,2.7C275.3,36.5,274.5,39,274.5,42.3z M322.9,32.6h-10.9v25h-7.4v-25h-5.2v-6h5.2v-4.3c0-3.2,1.1-5.9,3.2-8s4.8-3.1,8.1-3.1c0.9,0,1.7,0.1,2.4,0.1s1.3,0.2,1.8,0.4v6.3 c-0.2-0.1-0.7-0.3-1.3-0.5c-0.6-0.2-1.3-0.3-2.1-0.3c-1.5,0-2.7,0.5-3.5,1.4c-0.8,0.9-1.2,2.4-1.2,4.2v3.7h10.9v-7l7.3-2.2v9.2h7.4 v6h-7.4v14.5c0,1.9,0.4,3.2,1,4c0.7,0.8,1.8,1.2,3.3,1.2c0.4,0,0.9-0.1,1.5-0.3c0.6-0.2,1.1-0.4,1.5-0.7v6c-0.5,0.3-1.2,0.5-2.3,0.7 c-1.1,0.2-2.1,0.3-3.2,0.3c-3.1,0-5.4-0.8-6.9-2.4c-1.5-1.6-2.3-4.1-2.3-7.4L322.9,32.6L322.9,32.6z"/>
@@ -465,21 +465,45 @@
   <text x="342.00" y="974.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">2.0 / ≈ 2 (80%)</text>
   <rect x="18.00" y="986.00" width="3.15" height="18.00" rx="0.0" fill="#437DB5" stroke="#437DB5" stroke-width="1.0"/>
   <rect x="18.00" y="995.00" width="2.52" height="9.00" rx="0.0" fill="#F88D38" stroke="#F88D38" stroke-width="1.0"/>
-  <line x1="18.00" y1="1016.00" x2="342.00" y2="1016.00" stroke="#818690" stroke-width="0.9"/>
-  <text x="18.00" y="1032.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">0</text>
-  <text x="81.04" y="1032.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">50</text>
-  <text x="144.07" y="1032.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100</text>
-  <text x="207.11" y="1032.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">150</text>
-  <text x="270.14" y="1032.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">200</text>
-  <text x="333.18" y="1032.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">250</text>
-  <text x="342.00" y="1050.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">$bn</text>
-  <text x="18.00" y="1078.00" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">Across the whole network, sellers' stakes cover</text>
-  <text x="18.00" y="1095.50" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">201 $bn of the 3,136 $bn of current purchases: 6.4%.</text>
-  <rect x="18.00" y="1115.50" width="20.00" height="12.00" rx="0.0" fill="#437DB5" stroke="#437DB5" stroke-width="1.1"/>
-  <text x="44.00" y="1125.50" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">paid</text>
-  <rect x="87.76" y="1115.50" width="20.00" height="12.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
-  <text x="113.76" y="1125.50" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">promised under contract</text>
-  <rect x="18.00" y="1137.10" width="20.00" height="12.00" rx="0.0" fill="#FFFFFF" stroke="#437DB5" stroke-width="1.1"/>
-  <text x="44.00" y="1147.10" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">nothing firm: ceiling or announcement</text>
-  <text x="18.00" y="1168.70" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">≈: at least half estimated</text>
+  <svg x="21.69" y="1022.45" width="92.31" height="17.10" viewBox="0.023 0.024 162.450 30.091" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Nvidia">
+    <title>Nvidia</title>
+    <g style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2">
+      <g>
+        <path d="M160.352,24.069L160.352,23.62L160.64,23.62C160.797,23.62 161.011,23.632 161.011,23.824C161.011,24.032 160.901,24.069 160.715,24.069L160.352,24.069M160.352,24.384L160.544,24.384L160.991,25.168L161.481,25.168L160.987,24.352C161.242,24.333 161.452,24.212 161.452,23.868C161.452,23.441 161.157,23.303 160.659,23.303L159.938,23.303L159.938,25.168L160.352,25.168L160.352,24.384M162.45,24.238C162.45,23.143 161.599,22.508 160.65,22.508C159.695,22.508 158.845,23.143 158.845,24.238C158.845,25.333 159.695,25.971 160.65,25.971C161.598,25.971 162.45,25.333 162.45,24.238M161.93,24.238C161.93,25.036 161.343,25.572 160.65,25.572L160.65,25.566C159.937,25.572 159.361,25.036 159.361,24.238C159.361,23.441 159.938,22.907 160.65,22.907C161.344,22.907 161.93,23.441 161.93,24.238" style="fill:black"/>
+        <path d="M96.374,5.707L96.376,25.367L101.928,25.367L101.928,5.707L96.374,5.707ZM52.697,5.681L52.697,25.367L58.3,25.367L58.3,10.086L62.67,10.1C64.107,10.1 65.1,10.445 65.793,11.184C66.672,12.12 67.03,13.628 67.03,16.389L67.03,25.367L72.457,25.367L72.457,14.49C72.457,6.727 67.509,5.68 62.668,5.68L52.698,5.68L52.697,5.681ZM105.314,5.708L105.314,25.367L114.32,25.367C119.118,25.367 120.684,24.569 122.377,22.78C123.575,21.524 124.348,18.766 124.348,15.753C124.348,12.99 123.693,10.525 122.551,8.99C120.494,6.245 117.531,5.708 113.106,5.708L105.314,5.708ZM110.822,9.988L113.209,9.988C116.672,9.988 118.912,11.544 118.912,15.579C118.912,19.616 116.672,21.171 113.209,21.171L110.822,21.171L110.822,9.988ZM88.369,5.708L83.735,21.288L79.295,5.709L73.302,5.708L79.642,25.367L87.645,25.367L94.036,5.708L88.369,5.708ZM126.932,25.367L132.485,25.367L132.485,5.709L126.93,5.708L126.932,25.367ZM142.496,5.715L134.743,25.36L140.218,25.36L141.445,21.888L150.62,21.888L151.781,25.36L157.725,25.36L149.913,5.714L142.496,5.715ZM146.1,9.3L149.464,18.504L142.631,18.504L146.101,9.3L146.1,9.3Z" style="fill:black"/>
+        <path d="M16.889,8.985L16.889,6.28C17.151,6.26 17.417,6.247 17.687,6.238C25.087,6.006 29.942,12.597 29.942,12.597C29.942,12.597 24.698,19.879 19.076,19.879C18.333,19.882 17.594,19.764 16.889,19.529L16.889,11.325C19.769,11.673 20.349,12.945 22.081,15.833L25.933,12.585C25.933,12.585 23.121,8.897 18.381,8.897C17.866,8.897 17.373,8.933 16.889,8.985ZM16.889,0.047L16.889,4.09C17.154,4.069 17.42,4.052 17.687,4.042C27.977,3.696 34.682,12.482 34.682,12.482C34.682,12.482 26.982,21.846 18.959,21.846C18.224,21.846 17.535,21.778 16.889,21.663L16.889,24.161C17.442,24.231 18.015,24.273 18.613,24.273C26.078,24.273 31.477,20.461 36.705,15.948C37.572,16.642 41.121,18.331 41.85,19.071C36.879,23.231 25.295,26.586 18.727,26.586C18.113,26.584 17.5,26.552 16.889,26.49L16.889,30L45.264,30L45.264,0.047L16.889,0.047ZM16.889,19.529L16.889,21.662C9.984,20.432 8.067,13.254 8.067,13.254C8.067,13.254 11.383,9.58 16.889,8.985L16.889,11.325L16.878,11.324C13.988,10.977 11.731,13.677 11.731,13.677C11.731,13.677 12.996,18.221 16.889,19.529ZM4.625,12.943C4.625,12.943 8.717,6.903 16.889,6.28L16.889,4.088C7.838,4.815 0,12.48 0,12.48C0,12.48 4.439,25.313 16.889,26.488L16.889,24.16C7.753,23.011 4.625,12.943 4.625,12.943Z" style="fill:rgb(118,185,0)"/>
+      </g>
+    </g>
+  </svg>
+  <text x="126.00" y="1036.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="middle" fill="#261F1F">→</text>
+  <svg x="138.00" y="1023.71" width="76.00" height="14.59" viewBox="0.000 0.000 521.078 100.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Naver">
+    <title>Naver</title>
+    <g>
+      <path d="M150,0l-39.2157059,100h33.3333054l4.7360992-13.2352982h37.5867004L191.1764984,100h33.3332977L185.2940979,0   H150z M156.4685974,62.7450981L167.64711,31.5069008l11.1783905,31.2381973H156.4685974z" style="fill:#03CF5D"/>
+      <polygon points="363.2352905,62.0098 408.8234863,62.0098 408.8234863,37.9902 363.2352905,37.9902    363.2352905,24.5098 409.3136902,24.5098 409.3136902,0 331.3724976,0 331.3724976,100 410.2940979,100 410.2940979,75.4901962    363.2352905,75.4901962  " style="fill:#03CF5D"/>
+      <polygon points="264.2156982,65.7534027 240.6862946,0 207.35289,0 246.5685883,100 281.8627014,100 321.0783997,0    287.7451172,0  " style="fill:#03CF5D"/>
+      <polygon points="68.1371994,53.5211983 30.8822994,0 0,0 0,100 32.3528976,100 32.3528976,46.4789009 69.6077957,100    100.4901962,100 100.4901962,0 68.1371994,0  " style="fill:#03CF5D"/>
+      <path d="M495.7964783,65.694397l3.0326233-1.2691956   c11.6220093-4.8646011,17.5325928-15.3901024,17.5325928-28.7482033c0-12.6320972-4.6071167-21.9770985-13.6939087-27.7756977   C494.2207947,2.5106001,483.2662964,0,468.1940002,0h-42.213623v100h31.3724976V72.0588989h11.2745056L487.7451172,100h33.333252   L495.7964783,65.694397z M474.0195923,46.5686989h-17.1568909V25.4902h17.1568909   c5.8205872,0,10.5391846,4.7185993,10.5391846,10.5391998C484.5587769,41.8501015,479.8401794,46.5686989,474.0195923,46.5686989z" style="fill:#03CF5D"/>
+    </g>
+  </svg>
+  <text x="342.00" y="1036.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">1.0 / ≈ 2 (42%)</text>
+  <rect x="18.00" y="1048.00" width="3.03" height="18.00" rx="0.0" fill="#FFFFFF" stroke="#437DB5" stroke-width="1.0"/>
+  <rect x="18.00" y="1057.00" width="1.26" height="9.00" rx="0.0" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.0"/>
+  <line x1="18.00" y1="1078.00" x2="342.00" y2="1078.00" stroke="#818690" stroke-width="0.9"/>
+  <text x="18.00" y="1094.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">0</text>
+  <text x="81.04" y="1094.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">50</text>
+  <text x="144.07" y="1094.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100</text>
+  <text x="207.11" y="1094.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">150</text>
+  <text x="270.14" y="1094.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">200</text>
+  <text x="333.18" y="1094.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">250</text>
+  <text x="342.00" y="1112.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">$bn</text>
+  <text x="18.00" y="1140.00" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">Across the whole network, sellers' stakes cover</text>
+  <text x="18.00" y="1157.50" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">202 $bn of the 3,263 $bn of current purchases: 6.2%.</text>
+  <rect x="18.00" y="1177.50" width="20.00" height="12.00" rx="0.0" fill="#437DB5" stroke="#437DB5" stroke-width="1.1"/>
+  <text x="44.00" y="1187.50" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">paid</text>
+  <rect x="87.76" y="1177.50" width="20.00" height="12.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
+  <text x="113.76" y="1187.50" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">promised under contract</text>
+  <rect x="18.00" y="1199.10" width="20.00" height="12.00" rx="0.0" fill="#FFFFFF" stroke="#437DB5" stroke-width="1.1"/>
+  <text x="44.00" y="1209.10" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">nothing firm: ceiling or announcement</text>
+  <text x="18.00" y="1230.70" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">≈: at least half estimated</text>
 </svg>

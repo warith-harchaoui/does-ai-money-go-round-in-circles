@@ -16,10 +16,10 @@
 #   - A literal brace would have to be written {{ or }}; no text needs one today.
 #
 # Quoting
-#   - Every string is double-quoted: French puts a space before ':' and ';', and texts hold '«', '»', '%', '$'
+#   - Every string is double-quoted: French puts a space before ':' and ';'; texts hold '«', '»', '%', '$'
 #     or start with '{', all of which unquoted YAML would misread.
 #   - Keep typographic characters as they are (’ “ ” « » – → ×, no-break spaces U+00A0 and U+202F): the figures
-#     are compared byte for byte, and a plain space in place of a no-break space would change a line break.
+#     are compared byte for byte; a plain space in place of a no-break space would change a line break.
 #
 # Adding a language
 #   Add a third child (for instance `de:`) to every text, then loop over the new code where the figures are written
@@ -150,9 +150,10 @@ boucle:
   title:
     fr: "La boucle de l'argent de l'IA est ouverte"
     en: "The AI money loop is open"
+  # description for screen readers; n is the number of companies in data/nodes.csv
   desc:
-    fr: "Achats et participations entre 80 entreprises, regroupés en quatre couches, avec trois entrées d'argent extérieur."
-    en: "Purchases and stakes among 80 companies, grouped in four layers, with three inflows of outside money."
+    fr: "Achats et participations entre {n} entreprises, regroupés en quatre couches, avec trois entrées d'argent extérieur."
+    en: "Purchases and stakes among {n} companies, grouped in four layers, with three inflows of outside money."
   # lead-in to a layer's row of logos; n is the number of companies in the layer
   count:
     fr: "{n} entreprises, dont"
@@ -189,8 +190,8 @@ aller_retour:
     fr: "Ce que chaque aller-retour rend au vendeur"
     en: "What each round trip hands back to the seller"
   desc:
-    fr: "Pour chaque paire où un vendeur détient une participation chez son client : l'achat du client au vendeur, et la part que la participation couvre."
-    en: "For each pair where a seller holds a stake in its customer: the customer's purchases from the seller, and the share the stake covers."
+    fr: "Pour chaque paire où un vendeur détient une participation chez son client : ce que le client lui achète, puis la part que la participation couvre."
+    en: "For each pair where a seller holds a stake in its customer: what the customer buys from it, then the share the stake covers."
   legend_purchases:
     fr: "achats du client à l'investisseur"
     en: "the investee's purchases from its investor"
@@ -262,8 +263,8 @@ promesses:
     fr: "Ce que les deux laboratoires promettent de payer chaque année, face à ce qu'ils encaissent"
     en: "What the two labs promise to pay each year, against what they take in"
   desc:
-    fr: "Promesses d'achat de calcul déclarées, ramenées à l'année, et chiffre d'affaires en rythme annuel."
-    en: "Declared compute purchase commitments, per year, and annualized revenue."
+    fr: "Promesses d'achat de calcul déclarées, ramenées à l'année, face au chiffre d'affaires en rythme annuel."
+    en: "Declared compute purchase commitments, per year, against annualized revenue."
   # what each of the three rows compares
   due_12m:
     fr: "dû dans les 12 mois suivant le 30 sept. 2026"
@@ -392,6 +393,10 @@ etats:
   who_pays:
     fr: "Qui paie : argent public en cours, par pays (hors achats de la Chine)"
     en: "Who pays: current public money, by country (China's purchases left out)"
+  # last row of the table when more countries pay than it holds; n is how many it sums
+  others:
+    fr: "{n} autres payeurs"
+    en: "{n} other payers"
   # title of a flag for screen readers; country is its name from data/flows_states.csv
   flag:
     fr: "drapeau : {country}"
@@ -401,6 +406,15 @@ etats:
     emirats:
       fr: "Émirats"
       en: "UAE"
+    otan:
+      fr: "OTAN"
+      en: "NATO"
+    pays_nordiques:
+      fr: "Pays nordiques"
+      en: "Nordic countries"
+    ue:
+      fr: "Union européenne"
+      en: "European Union"
   foot:
     fr: "– : flux en cours, aucun montant publié. Logos : fonds et véhicules publics de chaque pays."
     en: "–: current flows, no amount published. Logos: each country's funds and public vehicles."
@@ -467,8 +481,8 @@ bulles:
 # =============================================================================== 8. who borrows for AI
 dette:
   title:
-    fr: "Qui emprunte pour l'IA, combien, et auprès de qui"
-    en: "Who borrows for AI, how much, and from whom"
+    fr: "Qui emprunte pour l'IA, combien et auprès de qui"
+    en: "Who borrows for AI, how much and from whom"
   desc:
     fr: "Dette liée à l'IA due aujourd'hui, par emprunteur final, découpée par type de prêteur ; trait de la lecture basse à la haute ; part gagée sur des puces ou des centres de données ; part hors bilan."
     en: "AI-linked debt owed today, by final borrower, split by type of lender; line from the low to the high reading; share secured on chips or data centers; share off the balance sheet."
@@ -602,8 +616,8 @@ cascade:
     fr: "Quand OpenAI cesse de payer"
     en: "When OpenAI stops paying"
   a_sub:
-    fr: "Recettes annuelles perdues par chaque entreprise touchée, et part des tirages où elle fait défaut dans l'année, selon la part des échéances de dette que le marché accepte de refinancer"
-    en: "Yearly revenue lost by each company hit, and share of draws in which it fails within the year, by the share of the debt falling due that the market agrees to roll over"
+    fr: "Recettes annuelles perdues par chaque entreprise touchée avec la part des tirages où elle fait défaut dans l'année, selon la part des échéances de dette que le marché accepte de refinancer"
+    en: "Yearly revenue lost by each company hit with the share of draws in which it fails within the year, by the share of the debt falling due that the market agrees to roll over"
   lost:
     fr: "recettes perdues, Md$ par an (échelle logarithmique)"
     en: "revenue lost, $bn a year (logarithmic scale)"
@@ -680,9 +694,15 @@ cascade:
 dependence:
   # stages of the chain, from lithography at the bottom to applications at the top
   stage:
+    materials:
+      fr: "matériaux"
+      en: "materials"
     lithography:
       fr: "lithographie"
       en: "lithography"
+    equipment:
+      fr: "machines de fabrication"
+      en: "fab equipment"
     foundry:
       fr: "fonderie"
       en: "foundry"
@@ -695,6 +715,9 @@ dependence:
     systems:
       fr: "serveurs et réseau"
       en: "servers and network"
+    power_cooling:
+      fr: "énergie et refroidissement"
+      en: "power and cooling"
     datacenter_host:
       fr: "hébergeurs"
       en: "data-center hosts"

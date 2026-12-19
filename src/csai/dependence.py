@@ -76,7 +76,7 @@ BACKLOG_CAP_MONTHS = 120  # beyond ten years a backlog is future revenue, not pr
 # buyer-side survival mechanism by the seller's stage (rows of survival_factors.csv)
 BUYER_SURVIVAL = {"model": "S01", "cloud": "S03", "datacenter_host": "S04", "systems": "S05", "chip_design": "S06",
                   "memory": "S07", "foundry": "S08", "lithography": "S09", "data_services": "S10",
-                  "application": "S11"}
+                  "application": "S11", "equipment": "S16", "power_cooling": "S17", "materials": "S18"}
 # row of recovery_times.csv used when the buyer already buys from another seller of the same stage: it shifts volume to
 # that seller
 SHIFT = "R11"

@@ -33,8 +33,8 @@ RES = ROOT / "results" / "dependence"
 OUT = ROOT / "figures" / "dependence"
 
 # stages from the bottom of the chain (lithography) to the top (applications), in the order of the rows
-STAGES = ["lithography", "foundry", "memory", "chip_design", "systems", "datacenter_host", "cloud", "model",
-          "data_services", "application"]
+STAGES = ["materials", "lithography", "equipment", "foundry", "memory", "chip_design", "systems", "power_cooling",
+          "datacenter_host", "cloud", "model", "data_services", "application"]
 # The stage names, titles, labels and notes of both figures, in French and in English, are the `dependence`
 # section of i18n.yaml. Ticks of the duration axis, in days; their labels are its days.d<n> texts.
 DAY_TICKS = (1, 7, 30, 365, 3650)

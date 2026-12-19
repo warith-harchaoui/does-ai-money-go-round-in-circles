@@ -131,8 +131,13 @@ def fx_rates() -> pd.DataFrame:
     return r.sort_index()
 
 
+# Units per US dollar of the currencies pegged to it: Saudi riyal (SAMA, since 1986), UAE dirham (CBUAE, since 1997),
+# Qatari riyal (QCB, since 2001).
+USD_PEGS = {"SAR": 3.75, "AED": 3.6725, "QAR": 3.64}
+
+
 def usd_per_unit(fx: pd.DataFrame, ccy: str, date: str) -> float:
-    """Return the US dollars per unit of a currency at the last ECB rate on or before a date.
+    """Return the US dollars per unit of a currency at the last ECB rate on or before a date, or at its dollar peg.
 
     Parameters
     ----------
@@ -146,7 +151,8 @@ def usd_per_unit(fx: pd.DataFrame, ccy: str, date: str) -> float:
     Returns
     -------
     float
-        1.0 for ``"USD"``; else the USD per euro over the currency per euro of that day.
+        1.0 for ``"USD"``; the inverse of the peg for a currency of ``USD_PEGS`` (Gulf riyals and dirham, for which
+        the ECB publishes no rate); else the USD per euro over the currency per euro of that day.
 
     Raises
     ------
@@ -157,6 +163,9 @@ def usd_per_unit(fx: pd.DataFrame, ccy: str, date: str) -> float:
     """
     if ccy == "USD":
         return 1.0
+    # Gulf currencies are pegged to the dollar and the ECB publishes no rate for them.
+    if ccy in USD_PEGS:
+        return 1.0 / USD_PEGS[ccy]
     # Last rate on or before the date (no rate is published on weekends and holidays). Dollars per unit = (dollars per
     # euro) / (units per euro).
     row = fx.loc[: pd.Timestamp(date)].iloc[-1]
