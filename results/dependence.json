@@ -1,18 +1,18 @@
 {
-  "relations": 809,
-  "rows_both_directions": 1618,
-  "exposed_buyers_on_sellers": 690,
-  "exposed_sellers_on_clients": 156,
+  "relations": 828,
+  "rows_both_directions": 1656,
+  "exposed_buyers_on_sellers": 695,
+  "exposed_sellers_on_clients": 160,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 119,
-      "0": 414,
-      "1": 229,
+      "-1": 133,
+      "0": 418,
+      "1": 230,
       "2": 47
     },
     "seller_on_client": {
-      "-1": 655,
-      "0": 154,
+      "-1": 670,
+      "0": 158,
       "1": 0,
       "2": 0
     }
@@ -35,12 +35,12 @@
       "description": "TSMC stops: every buyer of TSMC loses it",
       "relations_cut": 19,
       "dependants": "alchip, amd, apple, arm, astera_labs, broadcom, cerebras, cisco, credo, guc, intel, mediatek, micron, musk, nvidia, sitime, skhynix, socionext, xiaomi",
-      "exposed_p50": 10,
-      "exposed_in_90pct_draws": 10,
-      "ratio_p50_median": 15.2154125467,
-      "ratio_p50_min": 0.8012581272,
+      "exposed_p50": 9,
+      "exposed_in_90pct_draws": 9,
+      "ratio_p50_median": 0.8432743396,
+      "ratio_p50_min": 0.8005436202,
       "ratio_p50_max": 15.8086560554,
-      "deprivation_p50_median_days": 1522.0265194669
+      "deprivation_p50_median_days": 0.0
     },
     {
       "scenario": "asml_refused",

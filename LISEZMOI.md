@@ -6,10 +6,10 @@
 
 <p align="center"><a href="figures/boucle-fr.svg"><img src="figures/boucle-fr.png" width="100%" alt="La boucle de l'argent de l'IA est ouverte : les achats (en bleu) écrasent les participations des vendeurs (en orange) entre modèles, calcul et matériel"></a></p>
 
-<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 337 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
+<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 432 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
 
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
-données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit 661 entreprises de 38
+données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit 724 entreprises de 40
 pays qui fabriquent ou achètent l'IA, ainsi que les États qui les financent.
 
 ## Pourquoi ce dépôt existe
@@ -27,24 +27,25 @@ repose :
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte 1 416 flux d'argent entre entreprises, dont 1 236 en cours au 19 décembre 2026. S'y ajoutent 361
+Le relevé compte 1 458 flux d'argent entre entreprises, dont 1 271 en cours au 19 décembre 2026. S'y ajoutent 369
 flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne),
 son statut et son montant, à défaut la mention « non publié ». Les participations des vendeurs chez leurs clients
-couvrent 6,0 % des 3 337 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite. Deux
-laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 59 % de ces achats. Les loueurs de calcul
-du milieu empruntent pour construire. La dette liée à l'IA atteint 1 076 milliards de dollars en lecture médiane.
+couvrent 5,9 % des 3 432 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite. Deux
+laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 58 % de ces achats. Les loueurs de calcul
+du milieu empruntent pour construire. La dette liée à l'IA atteint 1 079 milliards de dollars en lecture médiane.
 Chaque nombre dit s'il est rapporté, estimé ou mesuré.
 
 ## Le recensement
 
 Jusqu'au 14 décembre 2026, l'étude suivait 80 entreprises. Un recensement fusionné le 15 décembre fait passer ce
 nombre à 553, dans 29 pays. Le 19 décembre, les mêmes seuils s'appliquent à tous les pays. Chaque zone d'étude est
-ensuite fouillée de nouveau, à la recherche des entreprises que le premier passage avait manquées. L'étude suit
-désormais 661 entreprises dans 15 zones d'étude et 38 pays : les États-Unis (188), la Chine (116, Hong Kong compris),
-l'Europe (103), Taïwan (65), le Japon (62), la Corée du Sud (41), l'Inde (16), Israël (15), Singapour (12), le Canada
-(11), le Golfe (11), l'Australie (7), l'Asie du Sud-Est (7), l'Amérique latine (5, le Brésil seul) et la Russie (2).
-Aucune entreprise ne passe le seuil en Afrique, en Nouvelle-Zélande, en Asie centrale, en Turquie ni dans le reste de
-l'Amérique latine.
+ensuite fouillée de nouveau, à la recherche des entreprises que le premier passage avait manquées. Chaque entreprise
+laissée dehors a été réexaminée : le chiffre qui lui manquait a été cherché dans les dépôts, les présentations de
+résultats et la presse du pays, ou estimé par une méthode écrite quand rien n'était publié. L'étude suit désormais
+724 entreprises dans 16 zones d'étude et 40 pays, les États-Unis (206), la Chine (126, Hong Kong compris), l'Europe
+(112), le Japon (69), Taïwan (69), la Corée du Sud (47), l'Inde (16), Israël (15), le Canada (14), le Golfe (12),
+Singapour (12), l'Asie du Sud-Est (9), l'Australie (8), l'Amérique latine (6, le Brésil seul), la Russie (2) puis la
+Turquie (1). Aucune entreprise ne passe le seuil en Afrique, en Nouvelle-Zélande ni en Asie centrale.
 
 Une entreprise entre quand elle passe le seuil écrit de sa couche :
 
@@ -76,13 +77,13 @@ GitHub affiche chaque fichier CSV ci-dessous comme un tableau consultable, avec 
 
 | table | lignes | contenu |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | 1 416 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
-| [`data/flows_states.csv`](data/flows_states.csv) | 361 | chaque flux entre un État (ou un fonds public) et une entreprise |
-| [`data/nodes.csv`](data/nodes.csv) | 661 | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 1 458 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
+| [`data/flows_states.csv`](data/flows_states.csv) | 369 | chaque flux entre un État (ou un fonds public) et une entreprise |
+| [`data/nodes.csv`](data/nodes.csv) | 724 | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 174 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 387 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 403 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
-| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 74 | les prêteurs et leur type |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 78 | les prêteurs et leur type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | les échéanciers des comptes déposés |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | les capitaux levés en Bourse |
 | [`data/hyperscaler_cash.csv`](data/hyperscaler_cash.csv) | 55 | flux de trésorerie d'exploitation et dépenses d'investissement d'Amazon, Alphabet, Microsoft, Meta et Oracle, trimestre par trimestre depuis 2024, d'après leurs comptes déposés à la SEC (refait par `tools/sec_cash.py` à partir des données XBRL gardées dans `data/sec/`) |

@@ -1,7 +1,7 @@
 lender_id,label,lender_type,lender_type_fr,region,dataset_node,note_en,note_fr,bn_mid_counted,n_rows
-bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,592.863239423878,144.0
+bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,594.1632394238779,145.0
 money_market,Commercial paper buyers,bond_market,marché obligataire,world,,short-term commercial paper,papier commercial à court terme,0.0,1.0
-bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées,85.16735548321218,40.0
+bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées,85.16735548321218,42.0
 bank_syndicate_fr,French-led bank syndicate,bank,banque,europe,,"Bpifrance (public), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB","Bpifrance (publique), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB",0.83,1.0
 jpmorgan,JPMorgan Chase,bank,banque,usa,,,,63.617,17.0
 mufg,MUFG,bank,banque,japon,,,,5.803,6.0
@@ -12,7 +12,7 @@ blackstone,Blackstone,private_credit,crédit privé,usa,,,,3.9349999999999996,3.
 magnetar,Magnetar,private_credit,crédit privé,usa,,also an early CoreWeave shareholder,aussi actionnaire de la première heure de CoreWeave,0.195,1.0
 valor,Valor Equity Partners,private_credit,crédit privé,usa,,equipment lessor to SpaceX/xAI; its founder sits on SpaceX's board,bailleur d'équipement de SpaceX/xAI ; son fondateur siège au conseil de SpaceX,12.897,1.0
 apollo,Apollo Global Management,private_credit,crédit privé,usa,,,,43.5,4.0
-brookfield,Brookfield Asset Management,private_credit,crédit privé,canada,,infrastructure debt platform,plateforme de dette d'infrastructure,0.0,1.0
+brookfield,Brookfield Asset Management,private_credit,crédit privé,canada,,infrastructure debt platform,plateforme de dette d'infrastructure,0.0,2.0
 upper90,Upper90,private_credit,crédit privé,usa,,,,0.0,1.0
 macquarie,Macquarie,private_credit,crédit privé,australie,,asset finance arm of the Macquarie group,branche de financement d'actifs du groupe Macquarie,10.105,5.0
 pimco,Pimco,private_credit,crédit privé,usa,,"asset manager; anchors 144A project bonds (typed bond_market on those rows, private_placement = True) and lends directly (Nscale)","gérant d'actifs ; ancre des obligations de projet 144A (typées marché obligataire sur ces lignes, private_placement = True) et prête en direct (Nscale)",43.647,4.0
@@ -20,7 +20,7 @@ oem_undisclosed,Equipment makers (not named),supplier,fournisseur,world,,origina
 broadcom,Broadcom,supplier,fournisseur,usa,broadcom,lessor and note facility to Anthropic,bailleur et facilité de billets pour Anthropic,0.0,4.0
 google,Google,supplier,fournisseur,usa,google,convertible note facility to Anthropic; guarantor of Fluidstack's leases,facilité de billets convertibles pour Anthropic ; garant des loyers de Fluidstack,0.0,1.0
 amazon,Amazon,supplier,fournisseur,usa,amazon,rollover notes from its investment in Anthropic,billets issus de son investissement dans Anthropic,0.0,3.0
-undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,22.595858702466252,40.0
+undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,22.595858702466252,43.0
 dc_lessors,Data-centre lessors,lessor,bailleur,world,,owners of leased data centres (lease commitments not yet commenced),propriétaires des centres de données loués (baux pas encore commencés),0.0,13.0
 beignet_investor,Beignet Investor LLC (Hyperion),vehicle,véhicule,usa,,beneficiary of Meta's residual value guarantee,bénéficiaire de la garantie de valeur résiduelle de Meta,0.0,1.0
 wulf_compute,WULF Compute (TeraWulf),vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google,0.0,1.0
@@ -43,7 +43,7 @@ santander,Santander Corporate & Investment Banking,bank,banque,europe,,lead of L
 tether,Tether,private_credit,crédit privé,world,,"main shareholder of RUM Group, holder of its euro exchangeable note","premier actionnaire de RUM Group, porteur de son billet échangeable en euros",0.361089,1.0
 keystone,Keystone National Group (Keystone Private Income Fund),private_credit,crédit privé,usa,,equipment lender to Fermi,prêteur sur équipement de Fermi,0.092,1.0
 beal_bank,"Beal Bank USA (CLMG Corp., agent)",bank,banque,usa,,turbine loan to Fermi,prêt sur turbines à Fermi,0.032,1.0
-apterra,"Apterra Infrastructure Capital (with GIP, ING Capital)",private_credit,crédit privé,world,,lead arranger of EdgeCore's 1.5 construction loans; region not checked,"arrangeur principal des prêts de chantier de 1,5 d'EdgeCore ; région non vérifiée",1.5,1.0
+apterra,"Apterra Infrastructure Capital (with GIP, ING Capital)",private_credit,crédit privé,world,,lead arranger of EdgeCore's 1.5 construction loans; region not checked,"arrangeur principal des prêts de chantier de 1,5 d'EdgeCore ; région non vérifiée",1.5,2.0
 smbc,SMBC (Sumitomo Mitsui Banking Corporation),bank,banque,japon,,named lender of Pure DC's facilities,prêteur nommé des lignes de Pure DC,3.63434,3.0
 abn_amro,ABN AMRO,bank,banque,europe,,mandated lead arranger for Bulk; lender to Pure DC,arrangeur mandaté pour Bulk ; prêteur de Pure DC,0.47207399999999994,2.0
 standard_chartered,"Standard Chartered (with BNP Paribas, Crédit Agricole CIB, Société Générale)",bank,banque,europe,,coordinator of Virtus's GBP 2.45 bn package; arranger of the Marienpark facility,"coordinateur du paquet de 2,45 Md£ de Virtus ; arrangeur de la ligne de Marienpark",0.24775799999999998,2.0
@@ -65,11 +65,15 @@ adcb_fab,Abu Dhabi Commercial Bank and First Abu Dhabi Bank,bank,banque,golfe,,l
 infra,"National Infrastructure Fund (Infra), Saudi Arabia",public,public,golfe,,Saudi state fund; also the vehicle infra of flows_states (S137),fonds d'État saoudien ; aussi le véhicule infra de flows_states (S137),0.0,2.0
 ing,ING Bank (with seven other banks),bank,banque,europe,,"structuring bank of AdaniConneX's 2024 construction financing, with Intesa Sanpaolo, KfW IPEX, MUFG, Natixis, Standard Chartered, Société Générale, SMBC","banque structurante du financement de construction d'AdaniConneX de 2024, avec Intesa Sanpaolo, KfW IPEX, MUFG, Natixis, Standard Chartered, Société Générale, SMBC",0.0,2.0
 iifcl,India Infrastructure Finance Company (IIFCL),public,public,inde,,state-owned infrastructure lender of India,prêteur public indien aux infrastructures,0.3280317055963029,1.0
-sbi,State Bank of India,bank,banque,inde,,state-controlled commercial bank,banque commerciale contrôlée par l'État,0.0,1.0
+sbi,State Bank of India,bank,banque,inde,,state-controlled commercial bank,banque commerciale contrôlée par l'État,0.3570411202173255,4.0
 scotiabank_nbf,Scotiabank and National Bank Financial,bank,banque,canada,,underwriters of eStruxture's DevCo revolving facility (2025),preneurs fermes de la ligne DevCo d'eStruxture (2025),0.0,2.0
 desjardins_syndicate,"Desjardins Group (with Scotiabank, Export Development Canada)",bank,banque,canada,,syndicate of QScale's 2024 credit facility; EDC is a federal Crown corporation,syndicat de la ligne de crédit de QScale (2024) ; EDC est une société d'État fédérale,0.0,2.0
 bofa_syndicate,"Bank of America, N.A. (agent) and lender syndicate",bank,banque,usa,,administrative agent of Celestica's credit facility; other lenders not named in the 10-Q,agent administratif de la ligne de crédit de Celestica ; les autres prêteurs ne sont pas nommés dans le 10-Q,0.0,0.0
 ifc,International Finance Corporation (IFC),public,public,world,,"private-sector lending arm of the World Bank Group, owned by its member states","bras de prêt au secteur privé du groupe de la Banque mondiale, détenu par ses États membres",0.0,1.0
-bndes,BNDES (Brazilian Development Bank),public,public,amerique_latine,,state-owned development bank of Brazil; loans to Scala Data Centers,banque publique brésilienne de développement ; prêts à Scala Data Centers,0.07117307941443192,1.0
+bndes,BNDES (Brazilian Development Bank),public,public,amerique_latine,,state-owned development bank of Brazil; loans to Scala Data Centers,banque publique brésilienne de développement ; prêts à Scala Data Centers,0.07117307941443192,2.0
 zankore_banks,"Zankore lenders (Citi, ING, Natixis CIB, Qatar National Bank, UOB)",bank,banque,world,,senior mandated lead arrangers of the up to $3.1 bn term loan of Zankore (Sept. 2026),"arrangeurs principaux du prêt à terme d’au plus 3,1 Md$ de Zankore (sept. 2026)",0.0,1.0
 bank_syndicate_fr_ulis,"French bank syndicate (Mistral, Les Ulis)",bank,banque,europe,,"BNP Paribas, Crédit Agricole CIB, Natixis CIB, HSBC, La Banque Postale, Bpifrance (public)","BNP Paribas, Crédit Agricole CIB, Natixis CIB, HSBC, La Banque Postale, Bpifrance (publique)",0.2457857,1.0
+bca,Bank Central Asia (BCA),bank,banque,asie_sud_est,,"largest private bank of Indonesia, lender of the Rp17 tn investment credit of DCI Indonesia","première banque privée d'Indonésie, prêteuse du crédit d'investissement de 17 000 Md de roupies de DCI Indonesia",0.0,1.0
+axis_bank,Axis Bank,bank,banque,inde,,private-sector commercial bank of India,banque commerciale privée indienne,0.13613985738016357,1.0
+bank_of_maharashtra,Bank of Maharashtra,bank,banque,inde,,state-controlled commercial bank of India,banque commerciale indienne contrôlée par l'État,0.13770468332706198,1.0
+indian_bank,Indian Bank,bank,banque,inde,,state-controlled commercial bank of India,banque commerciale indienne contrôlée par l'État,0.27170594524646435,1.0

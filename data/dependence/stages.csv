@@ -600,6 +600,8 @@ hermes_testing,equipment,test interfaces and probe cards for AI chips,interfaces
 nuvoton,chip_design,baseboard management and security chips for servers,puces de gestion de carte mère et de sécurité des serveurs
 bellwether,systems,high-current connectors and busbars for AI racks,connecteurs à fort courant et barres de puissance des baies d'IA
 lg_cns,datacenter_host,data centers operated for customers and GPU cloud,centres de données exploités pour des clients et cloud de GPU
+samsung_sdi,power_cooling,BBU and UPS batteries for AI data centers,batteries de secours (BBU) et d'onduleurs pour centres de données d'IA
+lg_electronics,power_cooling,chillers and liquid-cooling CDUs for AI data centers,refroidisseurs et CDU de refroidissement liquide pour centres de données d'IA
 gaon_cable,power_cooling,busducts and power cables for AI data centers,gaines à barres et câbles électriques pour centres de données d'IA
 sanil_electric,power_cooling,transformers for data centers,transformateurs pour centres de données
 daeduck_electronics,materials,FC-BGA package substrates,substrats de boîtier FC-BGA
@@ -660,3 +662,64 @@ inflection,model,conversational and enterprise models,modèles conversationnels 
 periodic_labs,model,AI for science with autonomous labs,IA pour la science avec laboratoires autonomes
 twelvelabs,model,video understanding models,modèles de compréhension de la vidéo
 essential_ai,model,open language models,modèles de langage ouverts
+shennan,materials,printed circuit boards and package substrates for AI servers and switches,circuits imprimés et substrats de boîtier pour serveurs d'IA ou commutateurs
+centec,chip_design,Ethernet switch chips (fabless),puces de commutation Ethernet (sans usine)
+jinpan,power_cooling,dry-type transformers and power modules for data centers,transformateurs secs et modules d'alimentation pour centres de données
+intellifusion,chip_design,AI inference chips and accelerator cards,puces d'inférence et cartes d'accélération
+zhaolong,systems,high-speed cables and connectors for data centers,câbles rapides et connecteurs pour centres de données
+fengzhushou,cloud,GPU compute leasing on servers it buys,location de calcul GPU sur des serveurs qu'elle achète
+biomap,model,xTrimo life science foundation models,modèles de fondation xTrimo des sciences du vivant
+mobvoi,model,"Sequence Monkey models, speech AI","modèles Sequence Monkey, IA vocale"
+insilico,model,nach0 and Pharma.AI drug discovery models,modèles nach0 et Pharma.AI pour le médicament
+doosan_enerbility,power_cooling,gas turbines for on-site data center power,turbines à gaz pour l'électricité sur site des centres de données
+doosan_fuel_cell,power_cooling,fuel cells for on-site data center power,piles à combustible pour l'électricité sur site des centres de données
+seojin_system,power_cooling,"fuel cell modules, power conversion and enclosures","modules de piles à combustible, conversion d'énergie, enveloppes"
+konan,model,models (Konan LLM),modèles (Konan LLM)
+dci_indonesia,datacenter_host,colocation operator,exploitant de colocation
+aims_data_centre,datacenter_host,colocation and AI data center developer,promoteur de colocation ou de centres de données d'IA
+omantel,datacenter_host,AI data center developer (Salalah consortium),promoteur de centre de données d'IA (consortium de Salalah)
+tecto,datacenter_host,hyperscale and AI campus developer,promoteur de campus hyperscale ou d'IA
+digico_reit,datacenter_host,data center owner leasing to hyperscale tenants,propriétaire de centres de données loués à des locataires hyperscale
+zdata,datacenter_host,hyperscale AI campus developer in Johor,promoteur de campus hyperscale d'IA au Johor
+psmc,foundry,"memory and logic foundry, HBM back-end wafer work for Micron","fonderie de mémoire et de logique, traitement arrière des plaquettes de HBM pour Micron"
+elaser,systems,"laser packaging, silicon photonics and optical modules for AI links","encapsulation de lasers, photonique sur silicium et modules optiques des liaisons d'IA"
+ta_liang,equipment,back-drilling machines for AI server circuit boards,machines de perçage arrière des cartes de serveurs d'IA
+xintec,foundry,outsourced test of advanced-node chips,test sous-traité de puces des nœuds avancés
+moonvalley,model,video models trained on licensed footage,modèles vidéo entraînés sur des images sous licence
+nous,model,open models pretrained on a distributed network,modèles ouverts pré-entraînés sur un réseau distribué
+prime_intellect,model,open models trained on distributed compute,modèles ouverts entraînés sur du calcul distribué
+snowflake,model,Arctic open model,modèle ouvert Arctic
+servicenow,model,Apriel models,modèles Apriel
+river_ai,cloud,training and inference API for open models,API d'entraînement et d'inférence de modèles ouverts
+fal,cloud,inference cloud for generative media,cloud d'inférence pour les médias génératifs
+cloudflare,cloud,distributed compute for an AI customer,calcul distribué pour un client d'IA
+soar_ai,cloud,dedicated AMD GPU clusters,grappes de GPU AMD dédiées
+edged,datacenter_host,AI data center campuses,campus de centres de données d'IA
+rowan,datacenter_host,turnkey hyperscale campuses,campus hyperscale clés en main
+beacon_ai,datacenter_host,AI data center campuses in Alberta,campus de centres de données d'IA en Alberta
+texas_instruments,chip_design,analog and power chips for servers,puces analogiques et de puissance pour serveurs
+analog_devices,chip_design,"analog, optical and power chips","puces analogiques, optiques et de puissance"
+carrier,power_cooling,data center cooling,refroidissement des centres de données
+globalfoundries,foundry,mature-node foundry with silicon photonics,fonderie de nœuds matures avec photonique sur silicium
+nextera,power_cooling,electricity under long-term PPAs,électricité sous contrats d'achat de long terme
+terrapower,power_cooling,planned reactors for data centers,réacteurs prévus pour des centres de données
+ultra_clean,equipment,subsystems for chip tools,sous-systèmes des machines de fabrication
+ichor,equipment,fluid delivery subsystems for chip tools,sous-systèmes de distribution de fluides des machines
+hammond_power,power_cooling,transformers for data centers,transformateurs pour centres de données
+sakura_internet,cloud,GPU cloud (Koukaryoku) at Ishikari,cloud de GPU (Koukaryoku) à Ishikari
+mitsubishi_heavy,power_cooling,gas turbines powering data centres,turbines à gaz alimentant les centres de données
+daikin,power_cooling,chillers with rack and chip cooling for data centres,refroidisseurs avec refroidissement des baies ou des puces pour centres de données
+sanyo_denki,power_cooling,cooling fans with UPS for AI servers,ventilateurs avec onduleurs pour serveurs d'IA
+nippon_sanso,materials,electronic material gases for fabs,gaz pour l'électronique destinés aux usines de puces
+lintec,materials,back-grinding with dicing tapes,rubans de meulage arrière ou de découpe
+jeol,equipment,e-beam mask writers,graveurs de masques à faisceau d'électrons
+rolls_royce,power_cooling,mtu generator sets for data-centre backup plus prime power,groupes électrogènes mtu de secours puis d'alimentation principale des centres de données
+linde,materials,process gases for chip fabs,gaz de procédé pour usines de puces
+atlas_copco,equipment,vacuum pumps plus abatement for fab tools,pompes à vide puis traitement des effluents des machines de fabrication
+belimo,power_cooling,valves plus actuators for data-centre cooling,vannes puis servomoteurs du refroidissement des centres de données
+axelera,chip_design,AI inference chips,puces d'inférence d'IA
+neura,model,robotics models (Neuron AI robot foundation model),modèles robotiques (modèle de fondation Neuron AI)
+ovhcloud,model,cloud provider that pre-trains its Olala models,fournisseur de cloud qui pré-entraîne ses modèles Olala
+vngrs,model,Turkish LLM pre-trained from scratch (Kumru),grand modèle de langue turc pré-entraîné à partir de zéro (Kumru)
+global_switch,datacenter_host,colocation hosting a GPU cloud; AI share not published,colocation qui héberge un cloud de GPU ; part d'IA non publiée
+acs,datacenter_host,hyperscale campuses through Coravel; AI share not published,campus hyperscale via Coravel ; part d'IA non publiée

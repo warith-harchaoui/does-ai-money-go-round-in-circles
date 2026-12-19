@@ -6,11 +6,11 @@
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
-<p align="center"><em>The AI money loop is open: purchases (blue, $3,337 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
+<p align="center"><em>The AI money loop is open: purchases (blue, $3,432 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
-data, the code and the figures behind the study that measures it, flow by flow, among 661 companies that make or buy
-AI in 38 countries, along with the governments that fund them.
+data, the code and the figures behind the study that measures it, flow by flow, among 724 companies that make or buy
+AI in 40 countries, along with the governments that fund them.
 
 ## Why this repository exists
 
@@ -27,23 +27,24 @@ stands on:
 
 ## What the data says, in one paragraph
 
-The dataset holds 1,416 money flows between companies, 1,236 of them current on 19 December 2026. Another 361 flows
+The dataset holds 1,458 money flows between companies, 1,271 of them current on 19 December 2026. Another 369 flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
-status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 6.0% of the
-$3,337 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
-two AI labs, OpenAI and Anthropic, which account for 59% of these purchases. The compute renters in the middle
-borrow to build: $1,076 billion of AI-related debt, mid reading. Every number carries its proof status: reported,
+status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.9% of the
+$3,432 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
+two AI labs, OpenAI and Anthropic, which account for 58% of these purchases. The compute renters in the middle
+borrow to build: $1,079 billion of AI-related debt, mid reading. Every number carries its proof status: reported,
 estimated or measured.
 
 ## The census
 
 Until 14 December 2026 the study followed 80 companies. A census merged on 15 December raised that to 553 in 29
 countries. On 19 December the same thresholds were applied to every country. Each study zone was then searched again
-for the companies the first pass had missed. It now follows 661 companies in 15 study zones and 38 countries: the
-United States (188), China (116, Hong Kong included), Europe (103), Taiwan (65), Japan (62), South Korea (41), India
-(16), Israel (15), Singapore (12), Canada (11), the Gulf (11), Australia (7), Southeast Asia (7), Latin America (5,
-Brazil only) and Russia (2). No company passes the threshold in Africa, New Zealand, Central Asia, Turkey or the rest
-of Latin America.
+for the companies the first pass had missed. Every company left out was examined once more: its missing figure was
+sought in filings, results calls and the local press, or estimated by a written method when nothing was published.
+The study now follows 724 companies in 16 study zones and 40 countries, the United States (206), China (126, Hong
+Kong included), Europe (112), Japan (69), Taiwan (69), South Korea (47), India (16), Israel (15), Canada (14), the
+Gulf (12), Singapore (12), Southeast Asia (9), Australia (8), Latin America (6, Brazil only), Russia (2) and Turkey
+(1). No company passes the threshold in Africa, New Zealand or Central Asia.
 
 A company enters when it passes the written threshold of its layer:
 
@@ -73,13 +74,13 @@ GitHub shows every CSV file below as a searchable table: click one to browse it.
 
 | table | rows | what it holds |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | 1,416 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
-| [`data/flows_states.csv`](data/flows_states.csv) | 361 | every flow between a government (or a public fund) and a company |
-| [`data/nodes.csv`](data/nodes.csv) | 661 | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 1,458 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_states.csv`](data/flows_states.csv) | 369 | every flow between a government (or a public fund) and a company |
+| [`data/nodes.csv`](data/nodes.csv) | 724 | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 174 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 387 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 403 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | bond tranches copied from the pricing term sheets and issue notices |
-| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 74 | the lenders and their type |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 78 | the lenders and their type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | maturity schedules from the filings |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | equity raised on public markets |
 | [`data/hyperscaler_cash.csv`](data/hyperscaler_cash.csv) | 55 | operating cash flow and capital spending of Amazon, Alphabet, Microsoft, Meta and Oracle, quarter by quarter since 2024, from their SEC filings (rebuilt by `tools/sec_cash.py` from the XBRL facts saved in `data/sec/`) |

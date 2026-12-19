@@ -3,7 +3,7 @@
 Every table of `data/` and `results/`, column by column. Amounts are in billions of US dollars. The tables of
 `results/` are computed from `data/` by `make all`; nothing in `results/` is edited by hand.
 
-## `nodes.csv` (661 rows, one per company)
+## `nodes.csv` (724 rows, one per company)
 
 | column | meaning |
 |---|---|
@@ -18,7 +18,7 @@ Every table of `data/` and `results/`, column by column. Amounts are in billions
 | `value_bn_usd` | value in billions of US dollars, at `value_date` (closing prices of 2026-11-20 for listed firms) |
 | `value_source_url` | source of the value |
 
-## `flows_companies.csv` (one row per documented flow between two companies, 1,416)
+## `flows_companies.csv` (one row per documented flow between two companies, 1,458)
 
 | column | meaning |
 |---|---|
@@ -65,7 +65,7 @@ the rules classify badly, one row per flow. An empty cell keeps the value of the
 | `quote` | the words that decide, copied from the flow's `calculation_en`, which quotes or reads the source (`make check` finds them there) |
 | `reason` | why the rules got it wrong |
 
-## `results/tables/flows_nature.csv` (one row per company flow, 1,416)
+## `results/tables/flows_nature.csv` (one row per company flow, 1,458)
 
 Written by `make results` (`csai.nature`). The columns copied from `flows_companies.csv` keep their meaning.
 
@@ -84,7 +84,7 @@ in billions of US dollars. `by_nature_bn` and `by_nature_n` give the sums and co
 ceiling, on an estimate and on yearly flows. The three sometimes overlap. `crosstab_bn` crosses each of them with the
 nature.
 
-## `flows_states.csv` (one row per flow involving a state or a public vehicle, 361)
+## `flows_states.csv` (one row per flow involving a state or a public vehicle, 369)
 
 | column | meaning |
 |---|---|
@@ -141,7 +141,7 @@ contracts), the lab's share of everything the buyers in the dataset promise that
 and the promise over the seller's value (`promised_over_value`).
 
 
-## `debt/instruments.csv` (387 rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (403 rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|
@@ -173,7 +173,7 @@ and the promise over the seller's value (`promised_over_value`).
 
 | file | content |
 |---|---|
-| `lenders.csv` | 74 lenders: id, label, default type, region, `dataset_node` when the lender is one of the 661 companies |
+| `lenders.csv` | 78 lenders: id, label, default type, region, `dataset_node` when the lender is one of the 724 companies |
 | `tranches.csv` | 203 bond tranches copied from the term sheets and issue notices: issuer, offering date, currency, maturity year, floating, principal (bn, local currency), coupon |
 | `maturities.csv` | principal repayment schedules of the filings (Oracle, CoreWeave, Meta, SpaceX) |
 | `equity_raises.csv` | equity sold on public markets by the same companies (not in the dataset), for the debt-equity comparison |
