@@ -382,7 +382,7 @@ both,1,0.5,bce,compute,canada,0.0,False,,,not tested
 both,1,0.5,everwind,compute,canada,0.0,False,,,not tested
 both,1,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,1,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
-both,1,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.3 bn < 0,accounts
+both,1,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.2 bn < 0,accounts
 both,1,0.0,microsoft,compute,usa,66.64,False,,,accounts
 both,1,0.0,oracle,compute,usa,60.0,False,,,accounts
 both,1,0.0,nvidia,hardware,usa,42.167,False,,,accounts
@@ -507,7 +507,7 @@ both,2,0.5,bce,compute,canada,0.0,False,,,not tested
 both,2,0.5,everwind,compute,canada,0.0,False,,,not tested
 both,2,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,2,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
-both,2,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.7 bn < 0,accounts
+both,2,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.4 bn < 0,accounts
 both,2,0.0,microsoft,compute,usa,66.64,False,,,accounts
 both,2,0.0,oracle,compute,usa,60.0,False,,,accounts
 both,2,0.0,nvidia,hardware,usa,45.167,False,,,accounts

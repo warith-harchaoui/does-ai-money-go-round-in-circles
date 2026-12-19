@@ -132,8 +132,9 @@ def fx_rates() -> pd.DataFrame:
 
 
 # Units per US dollar of the currencies pegged to it: Saudi riyal (SAMA, since 1986), UAE dirham (CBUAE, since 1997),
-# Qatari riyal (QCB, since 2001).
-USD_PEGS = {"SAR": 3.75, "AED": 3.6725, "QAR": 3.64}
+# Qatari riyal (QCB, since 2001), Bahraini dinar (CBB, since 2001), Omani rial (CBO, since 1986). The Kuwaiti dinar
+# follows a basket, not the dollar alone, and stays out.
+USD_PEGS = {"SAR": 3.75, "AED": 3.6725, "QAR": 3.64, "BHD": 0.376, "OMR": 0.3845}
 
 
 def usd_per_unit(fx: pd.DataFrame, ccy: str, date: str) -> float:
@@ -151,8 +152,8 @@ def usd_per_unit(fx: pd.DataFrame, ccy: str, date: str) -> float:
     Returns
     -------
     float
-        1.0 for ``"USD"``; the inverse of the peg for a currency of ``USD_PEGS`` (Gulf riyals and dirham, for which
-        the ECB publishes no rate); else the USD per euro over the currency per euro of that day.
+        1.0 for ``"USD"``; the inverse of the peg for a currency of ``USD_PEGS`` (Gulf currencies, for which the ECB
+        publishes no rate); else the USD per euro over the currency per euro of that day.
 
     Raises
     ------

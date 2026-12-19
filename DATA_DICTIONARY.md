@@ -141,7 +141,7 @@ contracts), the lab's share of everything the buyers in the dataset promise that
 and the promise over the seller's value (`promised_over_value`).
 
 
-## `debt/instruments.csv` (366 rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (367 rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|
@@ -155,7 +155,7 @@ and the promise over the seller's value (`promised_over_value`).
 | `private_placement` | True for Rule 144A or privately placed bonds (often anchored by an asset manager) |
 | `lenders_named` | the banks or investors the source names |
 | `amount_text`, `currency` | the amount as the source gives it, in its currency (USD unless stated) |
-| `as_of` | date of the amount; foreign currencies are converted at the ECB rate of that date; the Saudi riyal, the UAE dirham and the Qatari riyal, which the ECB does not publish, at their fixed peg to the dollar |
+| `as_of` | date of the amount; foreign currencies are converted at the ECB rate of that date; the Gulf currencies pegged to the dollar (Saudi and Qatari riyals, UAE dirham, Bahraini dinar, Omani rial), which the ECB does not publish, at their fixed peg |
 | `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates as published; first and last maturity years |
 | `tranche_keys` | links to `tranches.csv` (`;`-separated) when the term sheet gives every tranche |
 | `coupon_or_margin` | coupon, spread or effective rate when published |

@@ -6,7 +6,7 @@
 
 <p align="center"><a href="figures/boucle-fr.svg"><img src="figures/boucle-fr.png" width="100%" alt="La boucle de l'argent de l'IA est ouverte : les achats (en bleu) écrasent les participations des vendeurs (en orange) entre modèles, calcul et matériel"></a></p>
 
-<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 331 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
+<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 329 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
 
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
 données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit 553 entreprises de 29
@@ -27,12 +27,12 @@ repose :
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte 1 340 flux d'argent entre entreprises, dont 1 167 en cours au 19 décembre 2026. S'y ajoutent 345
+Le relevé compte 1 340 flux d'argent entre entreprises, dont 1 165 en cours au 19 décembre 2026. S'y ajoutent 345
 flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne),
 son statut et son montant, à défaut la mention « non publié ». Les participations des vendeurs chez leurs clients
-couvrent 6,0 % des 3 331 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite. Deux
+couvrent 6,0 % des 3 329 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite. Deux
 laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 59 % de ces achats. Les loueurs de calcul
-du milieu empruntent pour construire. La dette liée à l'IA atteint 1 069 milliards de dollars en lecture médiane.
+du milieu empruntent pour construire. La dette liée à l'IA atteint 1 073 milliards de dollars en lecture médiane.
 Chaque nombre dit s'il est rapporté, estimé ou mesuré.
 
 ## Le recensement
@@ -73,7 +73,7 @@ GitHub affiche chaque fichier CSV ci-dessous comme un tableau consultable, avec 
 | [`data/flows_states.csv`](data/flows_states.csv) | 345 | chaque flux entre un État (ou un fonds public) et une entreprise |
 | [`data/nodes.csv`](data/nodes.csv) | 553 | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 174 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 366 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 367 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
 | [`data/debt/lenders.csv`](data/debt/lenders.csv) | 71 | les prêteurs et leur type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | les échéanciers des comptes déposés |

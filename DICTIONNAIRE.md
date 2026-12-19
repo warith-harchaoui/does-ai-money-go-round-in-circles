@@ -145,7 +145,7 @@ les acheteurs du relevé promettent à ce vendeur (`share_of_seller_inflow`) et 
 vendeur (`promised_over_value`).
 
 
-## `debt/instruments.csv` (366 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
+## `debt/instruments.csv` (367 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
 
 | colonne | sens |
 |---|---|
@@ -159,7 +159,7 @@ vendeur (`promised_over_value`).
 | `private_placement` | vrai pour les obligations placées sous la règle 144A ou en privé (souvent ancrées par un gérant d'actifs) |
 | `lenders_named` | les banques ou investisseurs que la source nomme |
 | `amount_text`, `currency` | le montant tel que la source le donne, dans sa devise (dollar sauf mention) |
-| `as_of` | date du montant ; les devises sont converties au taux BCE de cette date ; le riyal saoudien, le dirham émirien et le riyal qatarien, que la BCE ne publie pas, à leur parité fixe avec le dollar |
+| `as_of` | date du montant ; les devises sont converties au taux BCE de cette date ; les monnaies du Golfe arrimées au dollar (riyals saoudien et qatarien, dirham émirien, dinar de Bahreïn, rial omanais), que la BCE ne publie pas, à leur parité fixe |
 | `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates publiées ; première et dernière année d'échéance |
 | `tranche_keys` | liens vers `tranches.csv` (séparés par `;`) quand la fiche de prix donne chaque tranche |
 | `coupon_or_margin` | coupon, marge ou taux effectif publiés |

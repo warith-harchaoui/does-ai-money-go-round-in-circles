@@ -169,7 +169,7 @@
         3.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.158,
+      "share_draws_chipmaker_failed": 0.155,
       "debt_of_failed_labs_mid": 0.0,
       "debt_in_default_mid_p5_p50_p95": [
         0.0,
@@ -268,16 +268,16 @@
         5.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.398,
+      "share_draws_chipmaker_failed": 0.397,
       "debt_of_failed_labs_mid": 0.0,
       "debt_in_default_mid_p5_p50_p95": [
         0.0,
-        5.329,
-        147.727
+        8.448,
+        151.478
       ],
       "debt_in_default_low_p50": 0.829,
-      "debt_in_default_high_p50": 59.5,
-      "unpublished_holders_mid_p50": 4.5,
+      "debt_in_default_high_p50": 58.848,
+      "unpublished_holders_mid_p50": 8.448,
       "european_lenders_mid_p50": 0.0,
       "european_borrowers_mid_p50": 0.0,
       "european_borrowers_mid_p95": 0.0,
@@ -286,7 +286,7 @@
       "gpu_uncovered_p50": 0.0,
       "gpu_secured_mean": 5.567,
       "gpu_uncovered_mean": 4.485,
-      "lost_hardware_bn_per_year_p50": 186.977,
+      "lost_hardware_bn_per_year_p50": 186.688,
       "lost_compute_bn_per_year_p50": 161.193,
       "lost_models_bn_per_year_p50": 0.0,
       "lost_uses_bn_per_year_p50": 0.786
@@ -367,12 +367,12 @@
         4.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.493,
+      "share_draws_chipmaker_failed": 0.491,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         0.0,
         25.183,
-        36.778
+        40.726
       ],
       "debt_in_default_low_p50": 15.183,
       "debt_in_default_high_p50": 34.3,
@@ -385,7 +385,7 @@
       "gpu_uncovered_p50": 5.257,
       "gpu_secured_mean": 6.769,
       "gpu_uncovered_mean": 4.314,
-      "lost_hardware_bn_per_year_p50": 25.32,
+      "lost_hardware_bn_per_year_p50": 25.082,
       "lost_compute_bn_per_year_p50": 67.446,
       "lost_models_bn_per_year_p50": 11.488,
       "lost_uses_bn_per_year_p50": 0.0
@@ -466,12 +466,12 @@
         4.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.255,
+      "share_draws_chipmaker_failed": 0.248,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         0.0,
         25.183,
-        36.778
+        40.726
       ],
       "debt_in_default_low_p50": 15.183,
       "debt_in_default_high_p50": 25.183,
@@ -484,7 +484,7 @@
       "gpu_uncovered_p50": 7.247,
       "gpu_secured_mean": 7.356,
       "gpu_uncovered_mean": 6.16,
-      "lost_hardware_bn_per_year_p50": 10.788,
+      "lost_hardware_bn_per_year_p50": 10.73,
       "lost_compute_bn_per_year_p50": 67.787,
       "lost_models_bn_per_year_p50": 12.05,
       "lost_uses_bn_per_year_p50": 0.0
@@ -537,7 +537,7 @@
       "debt_in_default_mid_p5_p50_p95": [
         0.0,
         25.183,
-        33.107
+        34.46
       ],
       "debt_in_default_low_p50": 15.183,
       "debt_in_default_high_p50": 25.183,
@@ -565,16 +565,16 @@
         7.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.792,
+      "share_draws_chipmaker_failed": 0.79,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         0.829,
-        29.683,
-        100.275
+        33.631,
+        104.223
       ],
       "debt_in_default_low_p50": 15.183,
-      "debt_in_default_high_p50": 84.683,
-      "unpublished_holders_mid_p50": 19.683,
+      "debt_in_default_high_p50": 84.031,
+      "unpublished_holders_mid_p50": 23.631,
       "european_lenders_mid_p50": 0.0,
       "european_borrowers_mid_p50": 25.183,
       "european_borrowers_mid_p95": 32.278,
@@ -583,7 +583,7 @@
       "gpu_uncovered_p50": 6.438,
       "gpu_secured_mean": 10.41,
       "gpu_uncovered_mean": 6.57,
-      "lost_hardware_bn_per_year_p50": 199.864,
+      "lost_hardware_bn_per_year_p50": 199.71,
       "lost_compute_bn_per_year_p50": 226.683,
       "lost_models_bn_per_year_p50": 13.079,
       "lost_uses_bn_per_year_p50": 0.771
@@ -603,7 +603,7 @@
       "debt_in_default_mid_p5_p50_p95": [
         0.0,
         25.183,
-        33.107
+        33.631
       ],
       "debt_in_default_low_p50": 15.183,
       "debt_in_default_high_p50": 25.183,
@@ -631,7 +631,7 @@
         5.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.192,
+      "share_draws_chipmaker_failed": 0.191,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         0.0,
@@ -664,16 +664,16 @@
         8.0
       ],
       "rounds_p50": 2.0,
-      "share_draws_chipmaker_failed": 0.834,
+      "share_draws_chipmaker_failed": 0.833,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
-        4.5,
-        68.299,
-        215.621
+        8.448,
+        71.945,
+        219.372
       ],
       "debt_in_default_low_p50": 63.497,
-      "debt_in_default_high_p50": 116.87,
-      "unpublished_holders_mid_p50": 49.432,
+      "debt_in_default_high_p50": 113.947,
+      "unpublished_holders_mid_p50": 53.38,
       "european_lenders_mid_p50": 1.3,
       "european_borrowers_mid_p50": 25.183,
       "european_borrowers_mid_p95": 32.278,
@@ -763,7 +763,7 @@
         1.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.007,
+      "share_draws_chipmaker_failed": 0.005,
       "debt_of_failed_labs_mid": 0.0,
       "debt_in_default_mid_p5_p50_p95": [
         0.0,
@@ -906,7 +906,7 @@
         "atnorth": 0.0,
         "bce": 0.0,
         "bloom_energy": 0.0,
-        "broadcom": 0.112,
+        "broadcom": 0.109,
         "bulk": 0.0,
         "cerebras": 0.361,
         "chroma": 0.0,
@@ -976,7 +976,7 @@
       "debt_in_default_mid_p5_p50_p95": [
         63.401,
         63.497,
-        69.276
+        72.796
       ]
     },
     {
@@ -997,7 +997,7 @@
         "bce": 0.0,
         "bfl": 0.0,
         "bloom_energy": 0.0,
-        "broadcom": 0.777,
+        "broadcom": 0.775,
         "bulk": 0.0,
         "cerebras": 0.351,
         "cipher": 0.0,
@@ -1067,8 +1067,8 @@
       },
       "debt_in_default_mid_p5_p50_p95": [
         64.326,
-        93.18,
-        101.104
+        96.203,
+        105.052
       ]
     }
   ],
