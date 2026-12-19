@@ -3,20 +3,20 @@
   Phone version, 360 wide. Numbers: data/flows_states.csv, results/tables/states_by_type_layer.csv.
   "Does AI money go round in circles?", Warith Harchaoui, 2026. License CC BY 4.0.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1987" viewBox="0 0 360 1987" role="img" lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="2013" viewBox="0 0 360 2013" role="img" lang="en">
   <title>Public AI money enters at both ends of the chain</title>
   <desc>Current flows from a state or a public vehicle to a company, by kind of money and by layer.</desc>
-  <rect x="0" y="0" width="360" height="1987" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="360" height="2013" fill="#FFFFFF"/>
   <circle cx="30.00" cy="29.32" r="5.50" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
   <text x="42.00" y="34.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#261F1F">Subsidy</text>
   <line x1="24.00" y1="44.00" x2="336.00" y2="44.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="63.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Hardware</text>
-  <text x="24.00" y="80.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">45 flows, 42 priced</text>
-  <circle cx="312.00" cy="66.00" r="7.21" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
-  <text x="296.79" y="70.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">73 $bn</text>
+  <text x="24.00" y="80.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">58 flows, 53 priced</text>
+  <circle cx="312.00" cy="66.00" r="7.51" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
+  <text x="296.49" y="70.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">79 $bn</text>
   <line x1="24.00" y1="88.00" x2="336.00" y2="88.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="107.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Other compute</text>
-  <text x="24.00" y="124.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">7 flows, 6 priced</text>
+  <text x="24.00" y="124.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">7 flows, priced</text>
   <circle cx="312.00" cy="110.00" r="2.50" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
   <text x="300.00" y="114.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">1.4 $bn</text>
   <line x1="24.00" y1="132.00" x2="336.00" y2="132.00" stroke="#E6E7E9" stroke-width="0.8"/>
@@ -27,20 +27,20 @@
   <text x="300.00" y="158.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">0.0 $bn</text>
   <line x1="24.00" y1="176.00" x2="336.00" y2="176.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="195.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Models</text>
-  <text x="24.00" y="212.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">11 flows, 6 priced</text>
+  <text x="24.00" y="212.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">11 flows, 8 priced</text>
   <circle cx="312.00" cy="198.00" r="2.50" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
   <text x="300.00" y="202.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">1.5 $bn</text>
   <line x1="24.00" y1="220.00" x2="336.00" y2="220.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="239.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Uses</text>
-  <text x="24.00" y="256.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">7 flows, 4 priced</text>
+  <text x="24.00" y="256.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">7 flows, 6 priced</text>
   <circle cx="312.00" cy="242.00" r="2.50" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
-  <text x="300.00" y="246.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">7.1 $bn</text>
+  <text x="300.00" y="246.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">7.2 $bn</text>
   <line x1="24.00" y1="264.00" x2="336.00" y2="264.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <circle cx="30.00" cy="293.32" r="5.50" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
   <text x="42.00" y="298.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#261F1F">Public purchase or contract</text>
   <line x1="24.00" y1="308.00" x2="336.00" y2="308.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="327.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Hardware</text>
-  <text x="24.00" y="344.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">22 flows, 15 priced</text>
+  <text x="24.00" y="344.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">23 flows, 15 priced</text>
   <circle cx="312.00" cy="330.00" r="2.50" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
   <text x="300.00" y="334.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">3.6 $bn</text>
   <line x1="24.00" y1="352.00" x2="336.00" y2="352.00" stroke="#E6E7E9" stroke-width="0.8"/>
@@ -56,9 +56,9 @@
   <text x="300.00" y="422.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">0.1 $bn</text>
   <line x1="24.00" y1="440.00" x2="336.00" y2="440.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="459.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Models</text>
-  <text x="24.00" y="476.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">9 flows, 4 priced</text>
+  <text x="24.00" y="476.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">12 flows, 7 priced</text>
   <circle cx="312.00" cy="462.00" r="2.50" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
-  <text x="300.00" y="466.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">0.4 $bn</text>
+  <text x="300.00" y="466.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">0.5 $bn</text>
   <line x1="24.00" y1="484.00" x2="336.00" y2="484.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="503.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Uses</text>
   <text x="24.00" y="520.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">9 flows, priced</text>
@@ -69,12 +69,12 @@
   <text x="42.00" y="562.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#261F1F">Stake or commitment</text>
   <line x1="24.00" y1="572.00" x2="336.00" y2="572.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="591.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Hardware</text>
-  <text x="24.00" y="608.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">28 flows, 14 priced</text>
-  <circle cx="312.00" cy="594.00" r="4.66" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.1"/>
-  <text x="299.34" y="598.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">30 $bn</text>
+  <text x="24.00" y="608.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">35 flows, 18 priced</text>
+  <circle cx="312.00" cy="594.00" r="5.32" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.1"/>
+  <text x="298.68" y="598.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">40 $bn</text>
   <line x1="24.00" y1="616.00" x2="336.00" y2="616.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="635.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Other compute</text>
-  <text x="24.00" y="652.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">19 flows, 9 priced</text>
+  <text x="24.00" y="652.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">21 flows, 9 priced</text>
   <circle cx="312.00" cy="638.00" r="5.75" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.1"/>
   <text x="298.25" y="642.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">46 $bn</text>
   <line x1="24.00" y1="660.00" x2="336.00" y2="660.00" stroke="#E6E7E9" stroke-width="0.8"/>
@@ -85,14 +85,14 @@
   <text x="300.00" y="686.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">0.5 $bn</text>
   <line x1="24.00" y1="704.00" x2="336.00" y2="704.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="723.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Models</text>
-  <text x="24.00" y="740.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">70 flows, 12 priced</text>
+  <text x="24.00" y="740.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">74 flows, 13 priced</text>
   <circle cx="312.00" cy="726.00" r="2.91" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.1"/>
   <text x="300.00" y="730.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">12 $bn</text>
   <line x1="24.00" y1="748.00" x2="336.00" y2="748.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="767.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Uses</text>
-  <text x="24.00" y="784.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">5 flows, 4 priced</text>
+  <text x="24.00" y="784.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">8 flows, 6 priced</text>
   <circle cx="312.00" cy="770.00" r="2.50" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.1"/>
-  <text x="300.00" y="774.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">1.8 $bn</text>
+  <text x="300.00" y="774.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">1.9 $bn</text>
   <line x1="24.00" y1="792.00" x2="336.00" y2="792.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="815.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">State to state</text>
   <text x="24.00" y="832.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">3 flows, priced</text>
@@ -108,9 +108,9 @@
   <text x="293.38" y="914.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">158 $bn</text>
   <line x1="24.00" y1="932.00" x2="336.00" y2="932.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="951.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Other compute</text>
-  <text x="24.00" y="968.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">12 flows, 10 priced</text>
-  <circle cx="312.00" cy="954.00" r="10.57" fill="#EEE2DB" stroke="#A8704D" stroke-width="1.1"/>
-  <text x="293.43" y="958.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">156 $bn</text>
+  <text x="24.00" y="968.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">14 flows, 13 priced</text>
+  <circle cx="312.00" cy="954.00" r="10.97" fill="#EEE2DB" stroke="#A8704D" stroke-width="1.1"/>
+  <text x="293.03" y="958.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">168 $bn</text>
   <line x1="24.00" y1="976.00" x2="336.00" y2="976.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="995.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Uses</text>
   <text x="24.00" y="1012.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">3 flows, 2 priced</text>
@@ -122,8 +122,8 @@
   <line x1="24.00" y1="1064.00" x2="336.00" y2="1064.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="1083.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Hardware</text>
   <text x="24.00" y="1100.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">10 flows, priced</text>
-  <circle cx="312.00" cy="1086.00" r="9.32" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
-  <text x="294.68" y="1090.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">121 $bn</text>
+  <circle cx="312.00" cy="1086.00" r="9.30" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
+  <text x="294.70" y="1090.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">121 $bn</text>
   <line x1="24.00" y1="1108.00" x2="336.00" y2="1108.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="1132.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Disc area proportional to the published amount. A</text>
   <text x="24.00" y="1148.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">country's purchases are not public money: they are</text>
@@ -296,7 +296,7 @@
   </svg>
   <rect x="56.00" y="1394.30" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
   <text x="80.00" y="1404.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Japan</text>
-  <text x="336.00" y="1404.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">581</text>
+  <text x="336.00" y="1404.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">587</text>
   <line x1="24.00" y1="1413.30" x2="336.00" y2="1413.30" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="56.00" y="1420.30" width="18.00" height="12.00" viewBox="0 0 120 80" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Taiwan">
     <title>flag: Taiwan</title>
@@ -334,7 +334,7 @@
     </g>
   </svg>
   <text x="80.00" y="1456.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">China</text>
-  <text x="336.00" y="1456.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">79</text>
+  <text x="336.00" y="1456.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">83</text>
   <line x1="24.00" y1="1465.30" x2="336.00" y2="1465.30" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="50.00" y="1472.30" width="24.00" height="12.00" viewBox="0 0 12 6" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: United Arab Emirates">
     <title>flag: United Arab Emirates</title>
@@ -371,7 +371,7 @@
       </defs>
     </g>
   </svg>
-  <text x="336.00" y="1482.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">54</text>
+  <text x="336.00" y="1482.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">58</text>
   <line x1="24.00" y1="1491.30" x2="336.00" y2="1491.30" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="56.00" y="1498.30" width="18.00" height="12.00" viewBox="0 0 54 36" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Singapore">
     <title>flag: Singapore</title>
@@ -468,7 +468,7 @@
       </g>
     </g>
   </svg>
-  <text x="336.00" y="1508.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">48</text>
+  <text x="336.00" y="1508.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">49</text>
   <line x1="24.00" y1="1517.30" x2="336.00" y2="1517.30" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="54.00" y="1524.30" width="20.00" height="12.00" viewBox="0 0 5 3" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Germany">
     <title>flag: Germany</title>
@@ -932,7 +932,7 @@
     </g>
   </svg>
   <text x="80.00" y="1586.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">United States</text>
-  <text x="336.00" y="1586.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">34</text>
+  <text x="336.00" y="1586.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">40</text>
   <line x1="24.00" y1="1595.30" x2="336.00" y2="1595.30" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="56.00" y="1602.30" width="18.00" height="12.00" viewBox="-45 -30 90 60" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: India">
     <title>flag: India</title>
@@ -1132,152 +1132,14 @@
   <text x="80.00" y="1612.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">India</text>
   <text x="336.00" y="1612.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">9.4</text>
   <line x1="24.00" y1="1621.30" x2="336.00" y2="1621.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="56.00" y="1628.30" width="18.00" height="12.00" viewBox="-72 -48 144 96" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: South Korea">
-    <title>flag: South Korea</title>
-    <path fill="#fff" d="M-72-48v96H72v-96z"/>
-    <g stroke="#000" stroke-width="4">
-      <path transform="rotate(33.69006752598)" d="M-50-12v24m6 0v-24m6 0v24m76 0V1m0-2v-11m6 0v11m0 2v11m6 0V1m0-2v-11"/>
-      <path transform="rotate(-33.69006752598)" d="M-50-12v24m6 0V1m0-2v-11m6 0v24m76 0V1m0-2v-11m6 0v24m6 0V1m0-2v-11"/>
-    </g>
-    <g transform="rotate(33.69006752598)">
-      <path fill="#cd2e3a" d="M12 0a18 18 0 11-36 0 24 24 0 1148 0"/>
-      <path fill="#0047a0" d="M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0"/>
-    </g>
-  </svg>
-  <rect x="56.00" y="1628.30" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
-  <text x="80.00" y="1638.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">South Korea</text>
-  <text x="336.00" y="1638.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">7.7</text>
-  <line x1="24.00" y1="1647.30" x2="336.00" y2="1647.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="56.00" y="1654.30" width="18.00" height="12.00" viewBox="0 0 3 2" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Italy">
-    <title>flag: Italy</title>
-    <rect width="3" height="2" fill="#009246"/>
-    <rect width="2" height="2" x="1" fill="#fff"/>
-    <rect width="1" height="2" x="2" fill="#ce2b37"/>
-  </svg>
-  <text x="80.00" y="1664.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Italy</text>
-  <text x="336.00" y="1664.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">4.0</text>
-  <line x1="24.00" y1="1673.30" x2="336.00" y2="1673.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="50.00" y="1680.30" width="24.00" height="12.00" viewBox="0 0 9600 4800" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Canada">
-    <title>flag: Canada</title>
-    <path fill="#f00" d="m0 0h2400l99 99h4602l99-99h2400v4800h-2400l-99-99h-4602l-99 99H0z"/>
-    <path fill="#fff" d="m2400 0h4800v4800h-4800zm2490 4430-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z"/>
-  </svg>
-  <rect x="50.00" y="1680.30" width="24.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
-  <text x="80.00" y="1690.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Canada</text>
-  <text x="336.00" y="1690.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">3.4</text>
-  <line x1="24.00" y1="1699.30" x2="336.00" y2="1699.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="57.50" y="1706.30" width="16.50" height="12.00" viewBox="0 0 1100 800" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Israel">
-    <title>flag: Israel</title>
-    <path d="M 0,0 H 1100 V 800 H 0 Z" fill="#fff"/>
-    <path d="M 0,75 H 1100 V 200 H 0 Z" fill="#0038b8"/>
-    <path d="M 0,600 H 1100 V 725 H 0 Z" fill="#0038b8"/>
-    <path d="M 423.81566,472.85253 H 676.18435 L 550.00001,254.29492 Z m 126.18435,72.85255 126.1843,-218.55765 H 423.81566 Z" fill="none" stroke="#0038b8" stroke-width="27.5"/>
-  </svg>
-  <rect x="57.50" y="1706.30" width="16.50" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
-  <text x="80.00" y="1716.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Israel</text>
-  <text x="336.00" y="1716.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">3.2</text>
-  <line x1="24.00" y1="1725.30" x2="336.00" y2="1725.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="56.00" y="1732.30" width="18.00" height="12.00" viewBox="0 0 900 600" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France">
-    <title>flag: France</title>
-    <path fill="#CE1126" d="M0 0h900v600H0"/>
-    <path fill="#fff" d="M0 0h600v600H0"/>
-    <path fill="#002654" d="M0 0h300v600H0"/>
-  </svg>
-  <text x="80.00" y="1742.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">France</text>
-  <svg x="125.66" y="1733.48" width="32.08" height="9.27" viewBox="-0.081 -0.081 77.416 22.362" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Bpifrance">
-    <title>Bpifrance</title>
-    <path fill="#4b3c3c" d="M63.397 7.251c-1.018 0-1.515 1.813-1.192 4.519.372 3.278 3.3 3.278 5.289 2.434v1.614a11.761 11.761 0 01-3.079.422 5.1 5.1 0 01-5.513-5.339c0-2.086.745-4.966 4.693-4.966a3.847 3.847 0 014.147 4h-3.154c0-1.44-.3-2.682-1.192-2.682m13.956 3.773h-5.711v.05c.2 4.048 3.2 3.948 5.339 3.1v1.614a10.884 10.884 0 01-3 .422c-4.867 0-5.587-3.6-5.587-5.463 0-2.136.919-4.867 4.644-4.842a3.966 3.966 0 014.321 4.122zM74 9.611v-.2c-.05-.993-.248-2.136-1.093-2.136-.819 0-1.117.968-1.217 2.285v.075h2.309zm-27.514 6.332h-5.339c-1.962 0-3.377-.795-3.377-2.98a3 3 0 012.21-3.03 7.836 7.836 0 011.788-.348c.571-.05 1.043-.05 1.366-.05h.05v-.3c0-2.285-2.285-2.036-3.551-1.664a6.344 6.344 0 00-.646.223v-1.49a11.863 11.863 0 013.129-.348c2.856 0 4.4 1.341 4.4 3.576zm-3.3-1.366v-3.8h-.05a1.961 1.961 0 00-2.011 2.086c0 1.54.745 1.689 1.465 1.713zM24.109 6.258v9.685h-3.3V6.258zM37.695 7.35a1.884 1.884 0 00-1.987 2.136v6.432h-3.3V9.387c0-1.962 1.813-3.452 4.619-3.452h.67zm-5.338-5.165v1.391c-.323 0-.646 0-.968.025a2.759 2.759 0 00-.919.2 1.552 1.552 0 00-.919 1.639v.82h2.334v1.415h-2.337v8.244h-3.3V6.21c0-3.6 2.458-4.023 5.463-4.023zm25.08 13.757h-3.328v-5.809c0-2.285-.869-2.409-2.086-2.434h-.226v8.244h-3.3v-9.71c.273.025 1.167.05 4.147.05 4.793 0 4.817 2.235 4.817 4.023zM22.474 4.271a2.136 2.136 0 112.136-2.136 2.135 2.135 0 01-2.136 2.136"/>
-    <path fill="#ffcd00" d="M22.474 22.2a2.136 2.136 0 112.136-2.136 2.135 2.135 0 01-2.136 2.136"/>
-    <path fill="#4b3c3c" d="M0 15.942V2.185h3.328v4.073H4.37c2.309 0 3.452.894 4.023 1.937a5.828 5.828 0 01.571 2.806c0 1.54-.472 4.917-4.3 4.917H0zm5.612-4.966c0-2.111-.5-3.4-2.011-3.4h-.273v7.028h.323c1.465 0 1.962-1.415 1.962-3.625m13.756.221a5.829 5.829 0 01-.571 2.806c-.571 1.043-1.713 1.937-4.023 1.937h-1.042v4.072h-3.328V6.258h4.668c3.824 0 4.3 3.4 4.3 4.942m-5.637-3.626v7.028h.269c1.515 0 2.011-1.291 2.011-3.4 0-2.21-.5-3.626-1.962-3.626z"/>
-  </svg>
-  <text x="336.00" y="1742.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">2.7</text>
-  <line x1="24.00" y1="1751.30" x2="336.00" y2="1751.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="56.00" y="1758.30" width="18.00" height="12.00" viewBox="0 0 900 600" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: European Union">
-    <title>flag: European Union</title>
-    <rect width="900" height="600" fill="#039"/>
-    <g fill="#fc0" transform="translate(450,300)">
-      <path id="flag-ue-s" d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-      <g transform="translate(0.0,-400.0)">
-        <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-      </g>
-      <g id="flag-ue-s5">
-        <g transform="rotate(30) rotate(-30,0,200) translate(0.0,0.0)">
-          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-        </g>
-        <g transform="rotate(60) rotate(-60,0,200) translate(0.0,0.0)">
-          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-        </g>
-        <g transform="rotate(90) rotate(-90,0,200) translate(0.0,0.0)">
-          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-        </g>
-        <g transform="rotate(120) rotate(-120,0,200) translate(0.0,0.0)">
-          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-        </g>
-        <g transform="rotate(150) rotate(-150,0,200) translate(0.0,0.0)">
-          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-        </g>
-      </g>
-      <g transform="scale(-1,1) translate(0.0,0.0)">
-        <g>
-          <g transform="rotate(30) rotate(-30,0,200) translate(0.0,0.0)">
-            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-          </g>
-          <g transform="rotate(60) rotate(-60,0,200) translate(0.0,0.0)">
-            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-          </g>
-          <g transform="rotate(90) rotate(-90,0,200) translate(0.0,0.0)">
-            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-          </g>
-          <g transform="rotate(120) rotate(-120,0,200) translate(0.0,0.0)">
-            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-          </g>
-          <g transform="rotate(150) rotate(-150,0,200) translate(0.0,0.0)">
-            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
-          </g>
-        </g>
-      </g>
-    </g>
-  </svg>
-  <text x="80.00" y="1768.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">European Union</text>
-  <text x="336.00" y="1768.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">1.8</text>
-  <line x1="24.00" y1="1777.30" x2="336.00" y2="1777.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="54.00" y="1784.30" width="20.00" height="12.00" viewBox="0 0 50 30" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: United Kingdom">
-    <title>flag: United Kingdom</title>
-    <clipPath id="flag-royaume_uni-t">
-      <path d="M25,15h25v15zv15h-25zh-25v-15zv-15h25z"/>
-    </clipPath>
-    <path d="M0,0v30h50v-30z" fill="#012169"/>
-    <path d="M0,0 50,30M50,0 0,30" stroke="#fff" stroke-width="6"/>
-    <path d="M0,0 50,30M50,0 0,30" clip-path="url(#flag-royaume_uni-t)" stroke="#C8102E" stroke-width="4"/>
-    <path d="M-1 11h22v-12h8v12h22v8h-22v12h-8v-12h-22z" fill="#C8102E" stroke="#FFF" stroke-width="2"/>
-  </svg>
-  <text x="80.00" y="1794.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">United Kingdom</text>
-  <text x="336.00" y="1794.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.8</text>
-  <line x1="24.00" y1="1803.30" x2="336.00" y2="1803.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="29.00" y="1810.30" width="18.00" height="12.00" viewBox="0 0 900 600" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France and UAE">
-    <title>flag: France and UAE</title>
-    <path fill="#CE1126" d="M0 0h900v600H0"/>
-    <path fill="#fff" d="M0 0h600v600H0"/>
-    <path fill="#002654" d="M0 0h300v600H0"/>
-  </svg>
-  <svg x="50.00" y="1810.30" width="24.00" height="12.00" viewBox="0 0 12 6" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France and UAE">
-    <title>flag: France and UAE</title>
-    <rect width="12" height="6" fill="#00843d" id="flag-emirats-green"/>
-    <rect width="12" height="4" y="2" fill="#fff"/>
-    <rect width="12" height="2" y="4"/>
-    <rect width="3" height="6" fill="#c8102e" id="flag-emirats-red"/>
-  </svg>
-  <text x="80.00" y="1820.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">France and UAE</text>
-  <text x="336.00" y="1820.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.5</text>
-  <line x1="24.00" y1="1829.30" x2="336.00" y2="1829.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="24.00" y="1836.30" width="50.00" height="12.00" viewBox="0 0 75 18" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Qatar">
+  <svg x="24.00" y="1628.30" width="50.00" height="12.00" viewBox="0 0 75 18" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Qatar">
     <title>flag: Qatar</title>
     <path d="M0,0H75V18H0" fill="#8a1538"/>
     <path d="M22,18H0V0H22l6,1-6,1 6,1-6,1 6,1-6,1 6,1-6,1 6,1-6,1 6,1-6,1 6,1-6,1 6,1-6,1 6,1z" fill="#fff"/>
   </svg>
-  <rect x="24.00" y="1836.30" width="50.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
-  <text x="80.00" y="1846.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Qatar</text>
-  <svg x="120.40" y="1837.97" width="35.84" height="8.29" viewBox="-0.173 -0.171 278.057 64.343" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Qatar Investment Authority">
+  <rect x="24.00" y="1628.30" width="50.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
+  <text x="80.00" y="1638.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Qatar</text>
+  <svg x="120.40" y="1629.97" width="35.84" height="8.29" viewBox="-0.173 -0.171 278.057 64.343" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Qatar Investment Authority">
     <title>Qatar Investment Authority</title>
     <g style="fill:none">
       <g clip-path="url(#qia-clip0)">
@@ -1370,9 +1232,156 @@
       </defs>
     </g>
   </svg>
-  <text x="336.00" y="1846.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.2</text>
+  <text x="336.00" y="1638.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">8.2</text>
+  <line x1="24.00" y1="1647.30" x2="336.00" y2="1647.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="56.00" y="1654.30" width="18.00" height="12.00" viewBox="-72 -48 144 96" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: South Korea">
+    <title>flag: South Korea</title>
+    <path fill="#fff" d="M-72-48v96H72v-96z"/>
+    <g stroke="#000" stroke-width="4">
+      <path transform="rotate(33.69006752598)" d="M-50-12v24m6 0v-24m6 0v24m76 0V1m0-2v-11m6 0v11m0 2v11m6 0V1m0-2v-11"/>
+      <path transform="rotate(-33.69006752598)" d="M-50-12v24m6 0V1m0-2v-11m6 0v24m76 0V1m0-2v-11m6 0v24m6 0V1m0-2v-11"/>
+    </g>
+    <g transform="rotate(33.69006752598)">
+      <path fill="#cd2e3a" d="M12 0a18 18 0 11-36 0 24 24 0 1148 0"/>
+      <path fill="#0047a0" d="M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0"/>
+    </g>
+  </svg>
+  <rect x="56.00" y="1654.30" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
+  <text x="80.00" y="1664.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">South Korea</text>
+  <text x="336.00" y="1664.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">7.7</text>
+  <line x1="24.00" y1="1673.30" x2="336.00" y2="1673.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="56.00" y="1680.30" width="18.00" height="12.00" viewBox="0 0 3 2" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Italy">
+    <title>flag: Italy</title>
+    <rect width="3" height="2" fill="#009246"/>
+    <rect width="2" height="2" x="1" fill="#fff"/>
+    <rect width="1" height="2" x="2" fill="#ce2b37"/>
+  </svg>
+  <text x="80.00" y="1690.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Italy</text>
+  <text x="336.00" y="1690.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">4.0</text>
+  <line x1="24.00" y1="1699.30" x2="336.00" y2="1699.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="50.00" y="1706.30" width="24.00" height="12.00" viewBox="0 0 9600 4800" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Canada">
+    <title>flag: Canada</title>
+    <path fill="#f00" d="m0 0h2400l99 99h4602l99-99h2400v4800h-2400l-99-99h-4602l-99 99H0z"/>
+    <path fill="#fff" d="m2400 0h4800v4800h-4800zm2490 4430-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z"/>
+  </svg>
+  <rect x="50.00" y="1706.30" width="24.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
+  <text x="80.00" y="1716.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Canada</text>
+  <text x="336.00" y="1716.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">3.4</text>
+  <line x1="24.00" y1="1725.30" x2="336.00" y2="1725.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="57.50" y="1732.30" width="16.50" height="12.00" viewBox="0 0 1100 800" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Israel">
+    <title>flag: Israel</title>
+    <path d="M 0,0 H 1100 V 800 H 0 Z" fill="#fff"/>
+    <path d="M 0,75 H 1100 V 200 H 0 Z" fill="#0038b8"/>
+    <path d="M 0,600 H 1100 V 725 H 0 Z" fill="#0038b8"/>
+    <path d="M 423.81566,472.85253 H 676.18435 L 550.00001,254.29492 Z m 126.18435,72.85255 126.1843,-218.55765 H 423.81566 Z" fill="none" stroke="#0038b8" stroke-width="27.5"/>
+  </svg>
+  <rect x="57.50" y="1732.30" width="16.50" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
+  <text x="80.00" y="1742.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Israel</text>
+  <text x="336.00" y="1742.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">3.2</text>
+  <line x1="24.00" y1="1751.30" x2="336.00" y2="1751.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="56.00" y="1758.30" width="18.00" height="12.00" viewBox="0 0 900 600" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France">
+    <title>flag: France</title>
+    <path fill="#CE1126" d="M0 0h900v600H0"/>
+    <path fill="#fff" d="M0 0h600v600H0"/>
+    <path fill="#002654" d="M0 0h300v600H0"/>
+  </svg>
+  <text x="80.00" y="1768.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">France</text>
+  <svg x="125.66" y="1759.48" width="32.08" height="9.27" viewBox="-0.081 -0.081 77.416 22.362" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Bpifrance">
+    <title>Bpifrance</title>
+    <path fill="#4b3c3c" d="M63.397 7.251c-1.018 0-1.515 1.813-1.192 4.519.372 3.278 3.3 3.278 5.289 2.434v1.614a11.761 11.761 0 01-3.079.422 5.1 5.1 0 01-5.513-5.339c0-2.086.745-4.966 4.693-4.966a3.847 3.847 0 014.147 4h-3.154c0-1.44-.3-2.682-1.192-2.682m13.956 3.773h-5.711v.05c.2 4.048 3.2 3.948 5.339 3.1v1.614a10.884 10.884 0 01-3 .422c-4.867 0-5.587-3.6-5.587-5.463 0-2.136.919-4.867 4.644-4.842a3.966 3.966 0 014.321 4.122zM74 9.611v-.2c-.05-.993-.248-2.136-1.093-2.136-.819 0-1.117.968-1.217 2.285v.075h2.309zm-27.514 6.332h-5.339c-1.962 0-3.377-.795-3.377-2.98a3 3 0 012.21-3.03 7.836 7.836 0 011.788-.348c.571-.05 1.043-.05 1.366-.05h.05v-.3c0-2.285-2.285-2.036-3.551-1.664a6.344 6.344 0 00-.646.223v-1.49a11.863 11.863 0 013.129-.348c2.856 0 4.4 1.341 4.4 3.576zm-3.3-1.366v-3.8h-.05a1.961 1.961 0 00-2.011 2.086c0 1.54.745 1.689 1.465 1.713zM24.109 6.258v9.685h-3.3V6.258zM37.695 7.35a1.884 1.884 0 00-1.987 2.136v6.432h-3.3V9.387c0-1.962 1.813-3.452 4.619-3.452h.67zm-5.338-5.165v1.391c-.323 0-.646 0-.968.025a2.759 2.759 0 00-.919.2 1.552 1.552 0 00-.919 1.639v.82h2.334v1.415h-2.337v8.244h-3.3V6.21c0-3.6 2.458-4.023 5.463-4.023zm25.08 13.757h-3.328v-5.809c0-2.285-.869-2.409-2.086-2.434h-.226v8.244h-3.3v-9.71c.273.025 1.167.05 4.147.05 4.793 0 4.817 2.235 4.817 4.023zM22.474 4.271a2.136 2.136 0 112.136-2.136 2.135 2.135 0 01-2.136 2.136"/>
+    <path fill="#ffcd00" d="M22.474 22.2a2.136 2.136 0 112.136-2.136 2.135 2.135 0 01-2.136 2.136"/>
+    <path fill="#4b3c3c" d="M0 15.942V2.185h3.328v4.073H4.37c2.309 0 3.452.894 4.023 1.937a5.828 5.828 0 01.571 2.806c0 1.54-.472 4.917-4.3 4.917H0zm5.612-4.966c0-2.111-.5-3.4-2.011-3.4h-.273v7.028h.323c1.465 0 1.962-1.415 1.962-3.625m13.756.221a5.829 5.829 0 01-.571 2.806c-.571 1.043-1.713 1.937-4.023 1.937h-1.042v4.072h-3.328V6.258h4.668c3.824 0 4.3 3.4 4.3 4.942m-5.637-3.626v7.028h.269c1.515 0 2.011-1.291 2.011-3.4 0-2.21-.5-3.626-1.962-3.626z"/>
+  </svg>
+  <text x="336.00" y="1768.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">2.8</text>
+  <line x1="24.00" y1="1777.30" x2="336.00" y2="1777.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="56.00" y="1784.30" width="18.00" height="12.00" viewBox="0 0 900 600" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: European Union">
+    <title>flag: European Union</title>
+    <rect width="900" height="600" fill="#039"/>
+    <g fill="#fc0" transform="translate(450,300)">
+      <path id="flag-ue-s" d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+      <g transform="translate(0.0,-400.0)">
+        <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+      </g>
+      <g id="flag-ue-s5">
+        <g transform="rotate(30) rotate(-30,0,200) translate(0.0,0.0)">
+          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+        </g>
+        <g transform="rotate(60) rotate(-60,0,200) translate(0.0,0.0)">
+          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+        </g>
+        <g transform="rotate(90) rotate(-90,0,200) translate(0.0,0.0)">
+          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+        </g>
+        <g transform="rotate(120) rotate(-120,0,200) translate(0.0,0.0)">
+          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+        </g>
+        <g transform="rotate(150) rotate(-150,0,200) translate(0.0,0.0)">
+          <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+        </g>
+      </g>
+      <g transform="scale(-1,1) translate(0.0,0.0)">
+        <g>
+          <g transform="rotate(30) rotate(-30,0,200) translate(0.0,0.0)">
+            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+          </g>
+          <g transform="rotate(60) rotate(-60,0,200) translate(0.0,0.0)">
+            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+          </g>
+          <g transform="rotate(90) rotate(-90,0,200) translate(0.0,0.0)">
+            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+          </g>
+          <g transform="rotate(120) rotate(-120,0,200) translate(0.0,0.0)">
+            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+          </g>
+          <g transform="rotate(150) rotate(-150,0,200) translate(0.0,0.0)">
+            <path d="M0,162.5 22.041947,230.338137 -35.664619,188.411863H35.664619L-22.041947,230.338137z"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <text x="80.00" y="1794.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">European Union</text>
+  <text x="336.00" y="1794.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">1.8</text>
+  <line x1="24.00" y1="1803.30" x2="336.00" y2="1803.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="54.00" y="1810.30" width="20.00" height="12.00" viewBox="0 0 50 30" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: United Kingdom">
+    <title>flag: United Kingdom</title>
+    <clipPath id="flag-royaume_uni-t">
+      <path d="M25,15h25v15zv15h-25zh-25v-15zv-15h25z"/>
+    </clipPath>
+    <path d="M0,0v30h50v-30z" fill="#012169"/>
+    <path d="M0,0 50,30M50,0 0,30" stroke="#fff" stroke-width="6"/>
+    <path d="M0,0 50,30M50,0 0,30" clip-path="url(#flag-royaume_uni-t)" stroke="#C8102E" stroke-width="4"/>
+    <path d="M-1 11h22v-12h8v12h22v8h-22v12h-8v-12h-22z" fill="#C8102E" stroke="#FFF" stroke-width="2"/>
+  </svg>
+  <text x="80.00" y="1820.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">United Kingdom</text>
+  <text x="336.00" y="1820.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.8</text>
+  <line x1="24.00" y1="1829.30" x2="336.00" y2="1829.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="29.00" y="1836.30" width="18.00" height="12.00" viewBox="0 0 900 600" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France and UAE">
+    <title>flag: France and UAE</title>
+    <path fill="#CE1126" d="M0 0h900v600H0"/>
+    <path fill="#fff" d="M0 0h600v600H0"/>
+    <path fill="#002654" d="M0 0h300v600H0"/>
+  </svg>
+  <svg x="50.00" y="1836.30" width="24.00" height="12.00" viewBox="0 0 12 6" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France and UAE">
+    <title>flag: France and UAE</title>
+    <rect width="12" height="6" fill="#00843d" id="flag-emirats-green"/>
+    <rect width="12" height="4" y="2" fill="#fff"/>
+    <rect width="12" height="2" y="4"/>
+    <rect width="3" height="6" fill="#c8102e" id="flag-emirats-red"/>
+  </svg>
+  <text x="80.00" y="1846.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">France and UAE</text>
+  <text x="336.00" y="1846.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.5</text>
   <line x1="24.00" y1="1855.30" x2="336.00" y2="1855.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="56.00" y="1862.30" width="18.00" height="12.00" viewBox="0 0 82944 55296" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Malta">
+  <svg x="54.00" y="1862.30" width="20.00" height="12.00" viewBox="0 0 5 3" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Luxembourg">
+    <title>flag: Luxembourg</title>
+    <path fill="#ef3340" d="M0,0H5V1H0Z"/>
+    <path fill="#fff" d="M0,1H5V2H0Z"/>
+    <path fill="#00a3e0" d="M0,2H5V3H0Z"/>
+  </svg>
+  <text x="80.00" y="1872.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Luxembourg</text>
+  <text x="336.00" y="1872.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.1</text>
+  <line x1="24.00" y1="1881.30" x2="336.00" y2="1881.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="56.00" y="1888.30" width="18.00" height="12.00" viewBox="0 0 82944 55296" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Malta">
     <title>flag: Malta</title>
     <path fill="#fff" d="m0 0h82944v55296H0z"/>
     <path fill="#cf142b" d="m41472 0h41472v55296H41472z"/>
@@ -1460,11 +1469,11 @@
       </g>
     </g>
   </svg>
-  <rect x="56.00" y="1862.30" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
-  <text x="80.00" y="1872.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Malta</text>
-  <text x="336.00" y="1872.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.0</text>
-  <line x1="24.00" y1="1881.30" x2="336.00" y2="1881.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="56.00" y="1888.30" width="18.00" height="12.00" viewBox="0 0 600 400" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Nordic countries (NIB)">
+  <rect x="56.00" y="1888.30" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
+  <text x="80.00" y="1898.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Malta</text>
+  <text x="336.00" y="1898.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.0</text>
+  <line x1="24.00" y1="1907.30" x2="336.00" y2="1907.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="56.00" y="1914.30" width="18.00" height="12.00" viewBox="0 0 600 400" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Nordic countries (NIB)">
     <title>flag: Nordic countries (NIB)</title>
     <path fill="#fff" d="M0 400h600V0H0z"/>
     <path fill="#fff" d="M433.044 171.444c0 72.912-58.968 132.016-131.718 132.016s-131.724-59.104-131.724-132.016S228.576 39.428 301.326 39.428s131.718 59.104 131.718 132.016"/>
@@ -1474,17 +1483,17 @@
       <path d="m293.106 219.008 65.28-161.712c-1.26-.636-2.532-1.248-3.81-1.844l-69.402 171.836s5.424-2.056 7.932-8.28m15.024 0 62.454-154.704c-1.2-.784-2.406-1.544-3.636-2.288l-66.744 165.272s5.424-2.056 7.926-8.28m15.024 0 59.028-146.2c-1.134-.936-2.292-1.848-3.462-2.744l-63.486 157.224s5.418-2.056 7.92-8.28m15.03 0 54.93-136.06c-1.062-1.108-2.148-2.196-3.246-3.264l-59.61 147.604s5.418-2.056 7.926-8.28m15.024 0 50.088-124.064c-.978-1.308-1.986-2.592-3.006-3.856l-55.002 136.2s5.418-2.056 7.92-8.28m15.03 0 44.322-109.784c-.87-1.556-1.776-3.1-2.706-4.616l-49.548 122.68s5.43-2.056 7.932-8.28M209.58 340.46c-1.932-3.628-6.504-5.336-17.586-5.336h-.054c-11.082 0-15.654 1.708-17.586 5.336-.498.928-.402 3.952-.402 3.952v14.528h7.638v-14.528c0-2.268.096-5.008 10.38-5.008 10.278 0 10.374 2.74 10.374 5.008v14.528h7.638v-14.528s.096-3.024-.402-3.952m218.712 0c-1.932-3.628-6.504-5.336-17.586-5.336h-.054c-11.082 0-15.654 1.708-17.586 5.336-.498.928-.402 3.952-.402 3.952v14.528h7.632v-14.528c0-2.268.102-5.008 10.38-5.008 10.284 0 10.38 2.74 10.38 5.008v14.528h7.638v-14.528s.096-3.024-.402-3.952m-188.046 14.488c-10.284 0-10.38-2.74-10.38-5.008v-5.528c0-2.268.096-5.008 10.38-5.008 10.278 0 10.374 2.74 10.374 5.008v5.528c0 2.268-.096 5.008-10.374 5.008zm18.012-10.536s.096-3.024-.402-3.952c-1.932-3.628-6.504-5.336-17.586-5.336h-.054c-11.082 0-15.654 1.708-17.586 5.336-.498.928-.402 3.952-.402 3.952v5.528s-.096 3.02.402 3.952c1.932 3.628 6.504 5.34 17.586 5.34h.054c11.082 0 15.654-1.712 17.586-5.34.498-.932.402-3.952.402-3.952v-5.528m122.568 0s.096-3.024-.402-3.952c-1.932-3.628-6.504-5.336-17.586-5.336h-.054c-11.082 0-15.654 1.708-17.586 5.336-.498.928-.402 3.952-.402 3.952v5.528s-.096 3.02.402 3.952c1.932 3.628 6.57 5.34 17.586 5.34 13.788 0 17.532-5.34 17.532-5.34s-7.194 1.056-17.508 1.056c-10.308 0-10.374-2.74-10.374-5.008v-5.528c0-2.268.096-5.008 10.374-5.008 10.284 0 10.38 2.74 10.38 5.008 0 0 .474 2.688-2.034 3.772h7.608s2.064-.616 2.064-3.772m-55.992 5.528c0 2.268-.102 5.008-10.38 5.008s-10.374-2.74-10.374-5.008v-5.528c0-2.268.096-5.008 10.374-5.008s10.38 2.74 10.38 5.008v5.528zm7.638-20.632h-7.638v6.636c-2.592-.548-5.958-.82-10.35-.82h-.054c-11.082 0-15.654 1.708-17.586 5.336-.498.928-.402 3.952-.402 3.952v5.528s-.096 3.02.402 3.952c1.932 3.628 6.504 5.34 17.586 5.34h.054c11.076 0 15.648-1.712 17.586-5.34.498-.932.402-3.952.402-3.952v-20.632m-43.95 10.096c-10.284 0-10.38 2.74-10.38 5.008v14.528h-7.638v-14.528s-.096-3.024.402-3.952c1.938-3.628 6.504-5.336 17.592-5.336h.054l-.03 4.28"/>
     </g>
   </svg>
-  <rect x="56.00" y="1888.30" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
-  <text x="80.00" y="1898.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Nordic countries</text>
-  <text x="336.00" y="1898.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.0</text>
-  <line x1="24.00" y1="1907.30" x2="336.00" y2="1907.30" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="58.00" y="1914.30" width="16.00" height="12.00" viewBox="0 0 1024 768" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: NATO allies (NATO Innovation Fund)">
+  <rect x="56.00" y="1914.30" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
+  <text x="80.00" y="1924.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Nordic countries</text>
+  <text x="336.00" y="1924.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">0.0</text>
+  <line x1="24.00" y1="1933.30" x2="336.00" y2="1933.30" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="58.00" y="1940.30" width="16.00" height="12.00" viewBox="0 0 1024 768" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: NATO allies (NATO Innovation Fund)">
     <title>flag: NATO allies (NATO Innovation Fund)</title>
     <path d="M0 0h1024v768H0z" style="fill:#004990;fill-opacity:1"/>
     <path d="M730.1 387.8v-8.6h217.6v8.6H730.1zm-652.8 0v-8.6h217.6v8.6H77.3zm430.9 213.3h8.6v89.6h-8.6v-89.6zm0-524.8h8.6v89.6h-8.6V76.3zm195.4 306.9H512.3l34.5-36-30.2-135.5c0-1.5 1.4-1.5 1.4 0l40.3 126.8 145.3 44.7zm-46.1-25.9c-10-60.6-57.5-109.6-119.4-121.1l4.4 11.5c51.8 11.5 93.5 53.3 105 106.7l10 2.9zM512.3 573.5V383.2l34.5 33.2 136.6-28.9s1.5 1.5 0 1.5l-128 40.3-43.1 144.2zm24.4-44.7c61.9-10.1 110.8-59.1 120.8-119.6l-11.5 4.3c-11.5 51.9-53.2 93.7-105 103.8l-4.3 11.5zM320.9 383.2h191.4l-34.6 34.6 30.2 135.5c0 1.5-1.4 1.5-1.4 0l-40.3-126.8-145.3-43.3zm46.1 24.5c10 60.6 57.5 109.6 119.4 121.1l-4.4-11.5c-51.7-11.6-93.5-53.4-105-106.7l-10-2.9zm145.3-216.2v191.7l-34.6-34.6-136.6 28.8s-1.5-1.4 0-1.4l128-40.4 43.2-144.1zm-24.5 44.7C425.9 246.3 377 295.3 367 355.8l11.5-4.3c11.5-51.9 53.2-93.7 105-103.8l4.3-11.5z" fill="#fff"/>
   </svg>
-  <text x="80.00" y="1924.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">NATO</text>
-  <text x="336.00" y="1924.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">–</text>
-  <text x="24.00" y="1955.30" font-family="Latin Modern Roman, Georgia, serif" font-size="12.5" text-anchor="start" fill="#261F1F">–: current flows, no amount published. Logos: each</text>
-  <text x="24.00" y="1970.92" font-family="Latin Modern Roman, Georgia, serif" font-size="12.5" text-anchor="start" fill="#261F1F">country's funds and public vehicles.</text>
+  <text x="80.00" y="1950.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">NATO</text>
+  <text x="336.00" y="1950.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">–</text>
+  <text x="24.00" y="1981.30" font-family="Latin Modern Roman, Georgia, serif" font-size="12.5" text-anchor="start" fill="#261F1F">–: current flows, no amount published. Logos: each</text>
+  <text x="24.00" y="1996.92" font-family="Latin Modern Roman, Georgia, serif" font-size="12.5" text-anchor="start" fill="#261F1F">country's funds and public vehicles.</text>
 </svg>

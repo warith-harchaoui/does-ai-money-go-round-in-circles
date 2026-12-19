@@ -6,7 +6,7 @@
 
 <p align="center"><a href="figures/boucle-fr.svg"><img src="figures/boucle-fr.png" width="100%" alt="La boucle de l'argent de l'IA est ouverte : les achats (en bleu) écrasent les participations des vendeurs (en orange) entre modèles, calcul et matériel"></a></p>
 
-<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 263 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
+<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 331 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
 
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
 données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit 553 entreprises de 29
@@ -27,12 +27,12 @@ repose :
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte 1 067 flux d'argent entre entreprises, dont 954 en cours au 15 décembre 2026. S'y ajoutent 306
+Le relevé compte 1 340 flux d'argent entre entreprises, dont 1 167 en cours au 19 décembre 2026. S'y ajoutent 345
 flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne),
 son statut et son montant, à défaut la mention « non publié ». Les participations des vendeurs chez leurs clients
-couvrent 6,2 % des 3 263 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite. Deux
-laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 60 % de ces achats. Les loueurs de calcul
-du milieu empruntent pour construire. La dette liée à l'IA atteint 1 067 milliards de dollars en lecture médiane.
+couvrent 6,0 % des 3 331 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite. Deux
+laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 59 % de ces achats. Les loueurs de calcul
+du milieu empruntent pour construire. La dette liée à l'IA atteint 1 069 milliards de dollars en lecture médiane.
 Chaque nombre dit s'il est rapporté, estimé ou mesuré.
 
 ## Le recensement
@@ -54,19 +54,28 @@ date. Une valeur de plus de deux ans le signale. Après la fusion, un lecteur ne
 nouveaux tirés au hasard. Six d'entre eux portaient une erreur. Aucune ne touchait le sens d'un paiement. Les six
 sont corrigées.
 
+Le 19 décembre 2026, une vague de recherche a ajouté 275 flux entre entreprises, 39 lignes d'argent public et 17 de dette.
+Chacune des 2 003 lignes que comptait alors le relevé est retournée à sa source première : le dépôt réglementaire (SEC,
+cninfo, HKEXnews, EDINET, Companies House, bourses du Golfe), le texte officiel pour l'argent public, le dépôt de
+l'émetteur pour la dette. Parmi elles, 698 reposaient déjà sur une telle source. Il a fallu en corriger 70, en retirer 2
+qu'un dépôt listant tous les investisseurs contredit, puis en faire passer 159 d'un article de presse au dépôt. Les 972
+lignes qu'aucun dépôt ne mentionne, surtout des estimations ou des contrats trop petits pour être déclarés, gardent leur
+source. Pour 104, le dépôt est resté hors d'atteinte, parce que DART en Corée du Sud et MOPS à Taïwan refusent les robots
+tandis que Tadawul en Arabie saoudite répond 403.
+
 ## Les tables
 
 GitHub affiche chaque fichier CSV ci-dessous comme un tableau consultable, avec recherche : cliquez pour le parcourir.
 
 | table | lignes | contenu |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | 1 067 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
-| [`data/flows_states.csv`](data/flows_states.csv) | 306 | chaque flux entre un État (ou un fonds public) et une entreprise |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 1 340 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
+| [`data/flows_states.csv`](data/flows_states.csv) | 345 | chaque flux entre un État (ou un fonds public) et une entreprise |
 | [`data/nodes.csv`](data/nodes.csv) | 553 | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 174 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 349 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 366 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
-| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 70 | les prêteurs et leur type |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 71 | les prêteurs et leur type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | les échéanciers des comptes déposés |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | les capitaux levés en Bourse |
 | [`data/hyperscaler_cash.csv`](data/hyperscaler_cash.csv) | 55 | flux de trésorerie d'exploitation et dépenses d'investissement d'Amazon, Alphabet, Microsoft, Meta et Oracle, trimestre par trimestre depuis 2024, d'après leurs comptes déposés à la SEC (refait par `tools/sec_cash.py` à partir des données XBRL gardées dans `data/sec/`) |

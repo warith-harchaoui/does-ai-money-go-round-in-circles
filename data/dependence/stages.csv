@@ -154,11 +154,11 @@ hedra,model,video models (character video models),modèles vidéo
 genmo,model,video models (open video models),modèles vidéo
 udio,model,music models (music generation models),modèles musicaux
 midjourney,model,image models (image and video models),modèles d'images
-applied_materials,lithography,"wafer-fab equipment (deposition, etch, implant); tool makers share the lithography stage","équipements de fabrication de plaquettes (dépôt, gravure, implantation) ; les fabricants d'outils partagent l'étape de la lithographie"
-lam_research,lithography,etch plus deposition tools for logic and HBM; tool makers share the lithography stage,outils de gravure et de dépôt pour la logique ou la HBM ; les fabricants d'outils partagent l'étape de la lithographie
-kla,lithography,inspection plus metrology tools; tool makers share the lithography stage,outils d'inspection et de métrologie ; les fabricants d'outils partagent l'étape de la lithographie
+applied_materials,equipment,"wafer-fab equipment (deposition, etch, implant); equipment stage","équipements de fabrication de plaquettes (dépôt, gravure, implantation) ; étape des équipements"
+lam_research,equipment,etch plus deposition tools for logic and HBM; equipment stage,outils de gravure et de dépôt pour la logique ou la HBM ; étape des équipements
+kla,equipment,inspection plus metrology tools; equipment stage,outils d'inspection et de métrologie ; étape des équipements
 amphenol,systems,high-speed interconnect inside AI racks,interconnexion rapide dans les baies d'IA
-ge_vernova,systems,gas turbines plus grid equipment powering data centers,turbines à gaz et équipements de réseau pour centres de données
+ge_vernova,power_cooling,gas turbines plus grid equipment powering data centers,turbines à gaz et équipements de réseau pour centres de données
 marvell,chip_design,custom AI accelerators plus optical DSPs (fabless),accélérateurs d'IA sur mesure et DSP optiques (sans usine)
 western_digital,memory,hard drives for hyperscaler storage,disques durs pour le stockage des hyperscalers
 sandisk,memory,NAND flash plus enterprise SSDs,mémoire flash NAND et disques SSD d'entreprise
@@ -166,11 +166,11 @@ corning,systems,optical fiber plus connectivity for data centers,fibre optique e
 synopsys,chip_design,EDA tools plus interface IP used to design AI chips,outils de CAO électronique et IP d'interface pour concevoir les puces d'IA
 cadence,chip_design,EDA tools plus emulation systems for chip designers,outils de CAO électronique et systèmes d'émulation pour concepteurs de puces
 monolithic_power,chip_design,power-management chips on accelerator boards,puces de gestion de l'alimentation des cartes d'accélérateurs
-vertiv,systems,power distribution plus liquid cooling for AI racks,distribution électrique et refroidissement liquide des baies d'IA
+vertiv,power_cooling,power distribution plus liquid cooling for AI racks,distribution électrique et refroidissement liquide des baies d'IA
 lumentum,systems,EML lasers plus transceivers for AI optics,lasers EML et émetteurs-récepteurs pour l'optique d'IA
-bloom_energy,systems,on-site fuel-cell power for AI data centers,électricité sur site par piles à combustible pour centres de données d'IA
+bloom_energy,power_cooling,on-site fuel-cell power for AI data centers,électricité sur site par piles à combustible pour centres de données d'IA
 coherent,systems,datacom transceivers plus lasers,émetteurs-récepteurs et lasers pour les données
-teradyne,lithography,automated test equipment for accelerators plus HBM; equipment stage,équipements de test automatique des accélérateurs ou de la HBM ; étape des équipements
+teradyne,equipment,automated test equipment for accelerators plus HBM; equipment stage,équipements de test automatique des accélérateurs ou de la HBM ; étape des équipements
 ciena,systems,coherent optics linking data centers,optique cohérente reliant les centres de données
 astera_labs,chip_design,PCIe/CXL retimers plus fabric switches (fabless),retimers PCIe/CXL et commutateurs de liaison (sans usine)
 vast_data,systems,AI storage software sold on certified hardware,logiciel de stockage pour l'IA vendu sur matériel certifié
@@ -179,16 +179,16 @@ jabil,systems,data center infrastructure built for hyperscalers,infrastructure d
 etched,chip_design,transformer inference ASICs (fabless),ASIC d'inférence de transformeurs (sans usine)
 macom,chip_design,"drivers, TIAs plus lasers for AI optics","pilotes, amplificateurs et lasers pour l'optique d'IA"
 credo,chip_design,"active electrical cables, retimers plus optical DSPs (fabless)","câbles électriques actifs, retimers et DSP optiques (sans usine)"
-modexus,systems,chillers plus coolant distribution units for AI campuses,refroidisseurs et unités de distribution de liquide pour campus d'IA
+modexus,power_cooling,chillers plus coolant distribution units for AI campuses,refroidisseurs et unités de distribution de liquide pour campus d'IA
 sitime,chip_design,MEMS clocks for servers plus optical modules,horloges MEMS pour serveurs et modules optiques
 sambanova,chip_design,dataflow AI chips sold as systems plus a cloud,puces d'IA à flux de données vendues en systèmes ou en nuage
 semtech,chip_design,redrivers plus optical chips for AI clusters,redrivers et puces optiques pour grappes d'IA
 rambus,chip_design,DDR5 interface chips plus HBM controller IP,puces d'interface DDR5 et IP de contrôleur HBM
-advanced_energy,systems,power supplies for AI servers,alimentations de serveurs d'IA
-onto_innovation,lithography,inspection plus lithography for advanced packaging,inspection et lithographie pour l'encapsulation avancée
+advanced_energy,power_cooling,power supplies for AI servers,alimentations de serveurs d'IA
+onto_innovation,equipment,inspection plus lithography for advanced packaging,inspection et lithographie pour l'encapsulation avancée
 sanmina,systems,AI rack manufacturing (ZT Systems since Oct. 2025),fabrication de baies d'IA (ZT Systems depuis octobre 2025)
 amkor,foundry,"outsourced packaging plus test, 2.5D packaging for AI chips","encapsulation et test sous-traités, encapsulation 2,5D des puces d'IA"
-formfactor,lithography,probe cards for HBM plus logic wafer test; equipment stage,cartes à pointes pour le test de plaquettes HBM ou logiques ; étape des équipements
+formfactor,equipment,probe cards for HBM plus logic wafer test; equipment stage,cartes à pointes pour le test de plaquettes HBM ou logiques ; étape des équipements
 vicor,chip_design,power modules for high-current AI processors,modules d'alimentation pour processeurs d'IA à fort courant
 positron,chip_design,inference accelerators plus Titan systems,accélérateurs d'inférence et systèmes Titan
 ddn,systems,storage appliances for GPU clusters,baies de stockage pour grappes de GPU
@@ -384,7 +384,7 @@ renesas,chip_design,microcontrollers with power chips,microcontrôleurs avec puc
 disco,equipment,dicing with grinding tools,outils de découpe avec meulage
 tdk,systems,passive components with power supplies,composants passifs avec alimentations
 sumitomo_electric,systems,optical components with cables,composants optiques avec câbles
-canon,lithography,"lithography steppers (i-line, KrF) with nanoimprint","steppers de lithographie (i-line, KrF) avec nano-impression"
+canon,equipment,"lithography steppers (i-line, KrF) with nanoimprint; equipment stage, since i-line and KrF steppers have other makers (ASML, Nikon), unlike EUV","steppers de lithographie (i-line, KrF) avec nano-impression ; étape des équipements, car les steppers i-line et KrF ont d'autres fabricants (ASML, Nikon), à la différence de l'EUV"
 fujikura,systems,optical fibre with cables for data centres,fibre optique avec câbles pour centres de données
 kyocera,materials,ceramic packages with substrates,boîtiers céramiques avec substrats
 lasertec,equipment,EUV mask inspection tools,outils d'inspection de masques EUV
@@ -419,22 +419,22 @@ preferred_networks,model,AI models (PLaMo) with its own MN-Core chips,modèles d
 stockmark,model,Japanese business LLMs trained from scratch,"LLM japonais pour l'entreprise, entraînés de zéro"
 turing,model,end-to-end driving models,modèles de conduite de bout en bout
 samsung_electro_mechanics,foundry,FC-BGA substrates for AI accelerators and servers,substrats FC-BGA pour accélérateurs et serveurs d’IA
-ls_electric,systems,power distribution equipment for data centers,équipements de distribution électrique pour centres de données
-hyosung_heavy,systems,grid transformers for data center connections,transformateurs de réseau pour le raccordement des centres de données
-hd_hyundai_electric,systems,grid transformers for data center connections,transformateurs de réseau pour le raccordement des centres de données
-hanmi_semiconductor,lithography,TC bonders for HBM stacking; tool makers share the lithography stage,TC bonders pour l’empilement de la HBM ; les fabricants d’outils partagent l’étape de la lithographie
-doosan,systems,copper clad laminates for accelerator boards,stratifiés cuivrés pour cartes d’accélérateurs
-jusung,lithography,deposition tools for DRAM and HBM; equipment stage,outils de dépôt pour la DRAM ou la HBM ; étape des équipements
+ls_electric,power_cooling,power distribution equipment for data centers,équipements de distribution électrique pour centres de données
+hyosung_heavy,power_cooling,grid transformers for data center connections,transformateurs de réseau pour le raccordement des centres de données
+hd_hyundai_electric,power_cooling,grid transformers for data center connections,transformateurs de réseau pour le raccordement des centres de données
+hanmi_semiconductor,equipment,TC bonders for HBM stacking; equipment stage,TC bonders pour l’empilement de la HBM ; les fabricants d’outils partagent l’étape de la lithographie
+doosan,materials,copper clad laminates for accelerator boards,stratifiés cuivrés pour cartes d’accélérateurs
+jusung,equipment,deposition tools for DRAM and HBM; equipment stage,outils de dépôt pour la DRAM ou la HBM ; étape des équipements
 isu_petasys,systems,high-layer boards for AI accelerators and switches,cartes multicouches pour accélérateurs d’IA ou commutateurs
 furiosaai,chip_design,inference accelerators (RNGD),accélérateurs d’inférence (RNGD)
-eo_technics,lithography,laser tools for HBM production; equipment stage,outils laser pour la production de HBM ; étape des équipements
-hpsp,lithography,high-pressure annealing tools; equipment stage,outils de recuit haute pression ; étape des équipements
-wonik_ips,lithography,deposition tools for DRAM and HBM; equipment stage,outils de dépôt pour la DRAM ou la HBM ; étape des équipements
+eo_technics,equipment,laser tools for HBM production; equipment stage,outils laser pour la production de HBM ; étape des équipements
+hpsp,equipment,high-pressure annealing tools; equipment stage,outils de recuit haute pression ; étape des équipements
+wonik_ips,equipment,deposition tools for DRAM and HBM; equipment stage,outils de dépôt pour la DRAM ou la HBM ; étape des équipements
 rebellions,chip_design,"inference accelerators (ATOM, REBEL)","accélérateurs d’inférence (ATOM, REBEL)"
-isc,lithography,test sockets for accelerators and HBM; equipment stage,supports de test pour accélérateurs ou HBM ; étape des équipements
-psk,lithography,strip and packaging tools for advanced and HBM packaging; equipment stage,outils de décapage et d’encapsulation avancée ou HBM ; étape des équipements
-eugene_technology,lithography,deposition tools for DRAM and HBM; equipment stage,outils de dépôt pour la DRAM ou la HBM ; étape des équipements
-aem,lithography,test systems for HPC and AI processors; equipment stage,systèmes de test pour processeurs de calcul intensif ou d’IA ; étape des équipements
+isc,equipment,test sockets for accelerators and HBM; equipment stage,supports de test pour accélérateurs ou HBM ; étape des équipements
+psk,equipment,strip and packaging tools for advanced and HBM packaging; equipment stage,outils de décapage et d’encapsulation avancée ou HBM ; étape des équipements
+eugene_technology,equipment,deposition tools for DRAM and HBM; equipment stage,outils de dépôt pour la DRAM ou la HBM ; étape des équipements
+aem,equipment,test systems for HPC and AI processors; equipment stage,systèmes de test pour processeurs de calcul intensif ou d’IA ; étape des équipements
 silicon_box,foundry,chiplet advanced packaging,encapsulation avancée de chiplets
 singtel,datacenter_host,AI-ready data centers (Nxera); co-owner of STT GDC,centres de données prêts pour l’IA (Nxera) ; coactionnaire de STT GDC
 naver,cloud,cloud (Naver Cloud) with Nvidia GPUs,cloud (Naver Cloud) sur GPU Nvidia

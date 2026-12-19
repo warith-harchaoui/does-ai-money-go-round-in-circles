@@ -1,61 +1,78 @@
 debt_id,layer,final_borrower,guarantor,lender_id,instrument,amount_text,bn_low,bn_mid,bn_high,as_of,source_type,source_url
 D007,undrawn,oracle,,bank_syndicate_undisclosed,revolving_credit,10,10.0,10.0,10.0,2026-05-31,primary,https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
-D008,lease_commitment,oracle,,dc_lessors,lease,288,288.0,288.0,288.0,2026-08-31,primary,https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+D008,lease_commitment,oracle,,dc_lessors,lease,263,263.0,263.0,263.0,2026-11-30,primary,https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
 D020,undrawn,coreweave,,mufg,gpu_backed_loan,≈ 3.917,3.917,3.917,3.917,2026-09-30,primary,https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf
 D032,undrawn,coreweave,,bank_syndicate_undisclosed,revolving_credit,0.754,0.754,0.754,0.754,2026-09-30,primary,https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf
 D043,contingent,meta,meta,beignet_investor,residual_value_guarantee,41.493,41.493,41.493,41.493,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
 D044,lease_commitment,meta,,dc_lessors,lease,355.73,355.73,355.73,355.73,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm
 D067,lease_commitment,amazon,,dc_lessors,lease,164.922,164.922,164.922,164.922,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
-D083,contingent,fluidstack,google,wulf_compute,lease_backstop,3.2,3.2,3.2,3.2,2025-08-18,primary,https://www.citybiz.co/article/732661/terawulf-announces-fluidstack-expansion-with-160-mw-cb-5-lease-at-lake-mariner/
-D084,contingent,fluidstack,google,cipher_mining,lease_backstop,1.73,1.73,1.73,1.73,2025-11-20,primary,https://finviz.com/news/234782/cipher-mining-signs-additional-56-mw-10-year-ai-hosting-agreement-with-fluidstack
-D085,undrawn,openai,,jpmorgan,revolving_credit,≈ 4.7,4.7,4.7,4.7,2026-04-07,press,https://itbrief.com.au/story/openai-raises-usd-122-billion-in-record-ai-funding
-D086,contingent,openai,nvidia,sb_energy,lease_guarantee,up to 105,0.0,105.0,105.0,2026-08-17,press,https://www.thestar.com.my/tech/tech-news/2026/08/17/nvidia-to-invest-15-billion-in-sb-energy-under-openai-data-center-deal
+D075,undrawn,crusoe,,brookfield,credit_facility,up to 0.75,0.0,0.75,0.75,2025-06-11,primary,https://www.crusoe.ai/resources/newsroom/crusoe-secures-usd750-million-credit-facility-from-brookfield-to-accelerate
+D076,undrawn,crusoe,,upper90,credit_facility,up to 0.225,0.0,0.225,0.225,2025-03-27,primary,https://crusoe.ai/newsroom/upper90-closes-usd225m-credit-facility-to-crusoe-to-expand-ai-cloud
+D078,undrawn,nscale,,jpmorgan,revolving_credit,up to 0.9,0.0,0.9,0.9,2026-07-07,primary,https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm
+D083,contingent,fluidstack,google,wulf_compute,lease_backstop,3.2,3.2,3.2,3.2,2025-08-18,primary,https://www.sec.gov/Archives/edgar/data/1083301/000110465925079463/tm2523651d3_ex99-1.htm
+D084,contingent,fluidstack,google,cipher_mining,lease_backstop,1.73,1.73,1.73,1.73,2025-11-20,primary,https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm
+D085,undrawn,openai,,jpmorgan,revolving_credit,≈ 4.7,4.7,4.7,4.7,2026-03-31,primary,https://openai.com/index/accelerating-the-next-phase-ai/
+D086,contingent,openai,nvidia,sb_energy,lease_guarantee,up to 105,0.0,105.0,105.0,2026-08-17,primary,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
 D087,undrawn,anthropic,,morgan_stanley,revolving_credit,15,15.0,15.0,15.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
 D088,undrawn,anthropic,,broadcom,vendor_convertible_note_facility,up to 42,0.0,42.0,42.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
 D089,undrawn,anthropic,,google,vendor_convertible_note_facility,up to 10,0.0,10.0,10.0,2026-11-20,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
 D090,lease_commitment,anthropic,,broadcom,lease,161.2,161.2,161.2,161.2,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
 D103,undrawn,coreweave,,jpmorgan,gpu_backed_loan,≈ 1.045,1.045,1.045,1.045,2026-09-30,primary,https://s205.q4cdn.com/133937190/files/doc_financials/2026/q3/CoreWeave-Inc-10-Q-Q3-2026.pdf
-D105,contingent,fluidstack,google,flash_compute,lease_backstop,1.3,1.3,1.3,1.3,2025-10-28,press,https://www.theblock.co/amp/post/376561/terawulf-expands-ai-push-9-5-billion-usd-google-backed-fluidstack-joint-venture-stock-jumps
+D105,contingent,fluidstack,google,flash_compute,lease_backstop,1.3,1.3,1.3,1.3,2025-10-28,primary,https://www.sec.gov/Archives/edgar/data/1083301/000110465925102858/tm2529509d1_8k.htm
 D107,contingent,fluidstack,google,hut8_dc,lease_backstop,≈ 7.0,7.0,7.0,7.0,2025-12-17,primary,https://www.sec.gov/Archives/edgar/data/1964789/000110465925122052/hut-20251217xex99d1.htm
-D109,lease_commitment,musk,,apollo,lease,≈ 44,44.0,44.0,44.0,2026-11-20,primary,https://www.sec.gov/Archives/edgar/data/1181412/000110465926118614/tm2628247d1_8k.htm
+D109,lease_commitment,musk,,apollo,lease,≈ 43.6,43.6,43.6,43.6,2026-12-01,primary,https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm
 D125,undrawn,amazon,,oem_undisclosed,vendor_financing,up to ≈ 80,0.0,80.0,80.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
 D126,undrawn,anthropic,,amazon,vendor_convertible_note_facility,up to 15,0.0,15.0,15.0,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm
 D129,contingent,amazon,amazon,stingray_compute,lease_guarantee,≈ 2.0,2.0,2.0,2.0,2026-06-08,primary,https://www.sec.gov/Archives/edgar/data/1819989/000095010326008635/dp248110_ex9901.htm
+D130,undrawn,nscale,,bank_syndicate_nordic,credit_facility,0.79,0.79,0.79,0.79,2026-05-11,primary,https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm
 D133,lease_commitment,microsoft,,dc_lessors,lease,364.6,364.6,364.6,364.6,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm
 D134,lease_commitment,google,,dc_lessors,lease,130.5,130.5,130.5,130.5,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
 D135,lease_commitment,coreweave,,dc_lessors,lease,47.4 + up to 16.9,47.4,64.3,64.3,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
 D136,lease_commitment,nvidia,,dc_lessors,lease,74,74.0,74.0,74.0,2026-10-25,primary,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm
 D137,lease_commitment,amd,,dc_lessors,lease,13.3,13.3,13.3,13.3,2026-09-26,primary,https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
-D138,contingent,undisclosed,google,dc_lessors,lease_backstop,≈ 34.8,34.8,34.8,34.8,2026-09-30,press,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
-D139,contingent,undisclosed,google,undisclosed_lenders,financial_guarantee,up to 16.2,0.0,16.2,16.2,2026-09-30,press,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
-D140,contingent,undisclosed,google,undisclosed_lenders,repurchase_guarantee,up to 6.6,0.0,6.6,6.6,2026-09-30,press,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+D138,contingent,undisclosed,google,dc_lessors,lease_backstop,≈ 34.8,34.8,34.8,34.8,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+D139,contingent,undisclosed,google,undisclosed_lenders,financial_guarantee,up to 16.2,0.0,16.2,16.2,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
+D140,contingent,undisclosed,google,undisclosed_lenders,repurchase_guarantee,up to 6.6,0.0,6.6,6.6,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
 D141,contingent,undisclosed,google,undisclosed_lenders,backstop_commitment,up to 27.7,0.0,27.7,27.7,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm
 D142,contingent,undisclosed,nvidia,dc_lessors,lease_guarantee,up to 2.64,0.0,2.64,2.64,2026-10-25,primary,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm
 D143,contingent,undisclosed,nvidia,undisclosed_lenders,credit_support_guarantee,up to 9.5,0.0,9.5,9.5,2026-10-25,primary,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm
 D144,contingent,undisclosed,nvidia,undisclosed_lenders,capacity_buyback_commitment,up to 27.12,0.0,27.12,27.12,2026-10-25,primary,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm
-D145,contingent,undisclosed,amd,dc_lessors,lease_guarantee,up to 8.5,0.0,8.5,8.5,2026-09-26,primary,https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
+D145,contingent,undisclosed,amd,dc_lessors,lease_guarantee,up to 7.7,0.0,7.7,7.7,2026-09-26,primary,https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
 D146,contingent,undisclosed,amd,undisclosed_lenders,loan_guarantee,up to 0.75,0.0,0.75,0.75,2026-09-26,primary,https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
 D147,contingent,undisclosed,amd,undisclosed_lenders,capacity_buyback_commitment,up to 6.2,0.0,6.2,6.2,2026-09-26,primary,https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm
 D148,contingent,anthropic,broadcom,bank_of_america,residual_value_guarantee,up to ≈ 43,0.0,43.0,43.0,2026-10-26,primary,https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm
 D172,undrawn,tsmc,tsmc (parent guarantee),us_doc,government_loan,up to 5,0.0,5.0,5.0,2024-11,20-F,https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm
 D181,contingent,nscale,nvidia,dc_lessors,lease_guarantee,up to 0.86,0.0,0.86,0.86,2025-10-14,,https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm
-D182,contingent,sharonai,nvidia,undisclosed_lenders,capacity_buyback_commitment,up to 4.88,0.0,4.88,4.88,2026-06-08,,https://www.sec.gov/Archives/edgar/data/2068385/000149315226030362/form424b3.htm
+D182,contingent,sharonai,nvidia,undisclosed_lenders,capacity_buyback_commitment,up to 4.88,0.0,4.88,4.88,2026-06-08,primary,https://www.sec.gov/Archives/edgar/data/2068385/000149315226030362/form424b3.htm
 D183,contingent,firmus,nvidia,undisclosed_lenders,capacity_buyback_commitment,n.d.,,,,2026-06-29,,https://www.startupdaily.net/topic/business/firmus-lands-43-billion-indonesian-data-centre-deal-with-nvidia/
-D185,contingent,anthropic,google,undisclosed_lenders,lease_backstop,n.d.,,,,2026-11-04,,https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm
+D185,contingent,anthropic,google,undisclosed_lenders,lease_backstop,n.d.,,,,2026-11-04,primary,https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm
 D186,contingent,fluidstack,google,bond_market,lease_backstop,n.d.,,,,2026-04,,https://newprojectmedia.com/financingorigination-data-center-start-up-potentia-behind-2-1-gw-indiana-project-now-backed-by-fluidstack-and-google/
 D187,contingent,undisclosed,nvidia,undisclosed_lenders,residual_value_guarantee,up to ≈ 125,0.0,125.0,125.0,2026-08,,https://www.cnbc.com/2026/10/24/nvidias-role-as-ai-financier-faces-first-big-test-as-neoclouds-take-market-hit.html
 D191,undrawn,core_scientific,,jpmorgan,revolving_credit,up to 0.6,0.0,0.6,0.6,2026-08-25,primary,https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm
-D198,undrawn,cipher,,morgan_stanley,revolving_credit,up to 0.2,0.0,0.2,0.2,2026-03-23,,https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm
-D200,undrawn,terawulf,,morgan_stanley,revolving_credit,up to 0.4,0.0,0.4,0.4,2026-05-07,,https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/wulf-20260930.htm
+D198,undrawn,cipher,,morgan_stanley,revolving_credit,up to 0.2,0.0,0.2,0.2,2026-03-23,primary,https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm
+D200,undrawn,terawulf,,morgan_stanley,revolving_credit,up to 0.4,0.0,0.4,0.4,2026-05-07,primary,https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/wulf-20260930.htm
+D202,undrawn,vultr,,bank_syndicate_undisclosed,credit_facility,0.329,0.329,0.329,0.329,2025-06-23,primary,https://www.businesswire.com/news/home/20250623608954/en/Vultr-Secures-329-Million-in-Credit-Financing-to-Expand-Global-AI-Infrastructure-and-Cloud-Computing-Platform/
+D203,undrawn,coreweave,"CoreWeave, Inc. (limited guarantee for specified bad acts)",morgan_stanley,gpu_backed_loan,4.347,4.347,4.347,4.347,2026-12-11,primary,https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm
 D205,undrawn,core_scientific,,morgan_stanley,bridge_loan,0.2,0.2,0.2,0.2,2026-11-30,primary,https://www.sec.gov/Archives/edgar/data/0001839341/000183934126000033/novemberfinancingfacilit.htm
 D209,undrawn,riot,,morgan_stanley,term_loan,≈ 0.552,0.552,0.552,0.552,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm
 D216,undrawn,digitalocean,,mufg,equipment_lease_financing,up to 0.785,0.0,0.785,0.785,2026-10-06,primary,https://www.sec.gov/Archives/edgar/data/1582961/000162828026069141/docn-20260930.htm
 D217,undrawn,digitalocean,,morgan_stanley,revolving_credit,≈ 0.397,0.397,0.397,0.397,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1582961/000162828026069141/docn-20260930.htm
 D222,undrawn,equinix,,bank_syndicate_undisclosed,revolving_credit,≈ 5.5,5.5,5.5,5.5,2026-09-30,primary,https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm
+D234,undrawn,vantage,,ares,credit_facility,up to 2.4,0.0,2.4,2.4,2026-02-10,press,https://pulse2.com/ares-management-arranges-2-4-billion-debt-facility-for-hyperscale-data-center-provider-vantage-data-centers/
 D236,undrawn,cyrusone,,goldman_sachs,revolving_credit,up to 3.8,0.0,3.8,3.8,2026-03-24,primary,https://www.businesswire.com/news/home/20260324098429/en/
+D243,undrawn,aligned,,undisclosed_lenders,credit_facility,2.58,2.58,2.58,2.58,2026-03-26,press,https://www.bloomberg.com/news/articles/2026-03-26/aligned-data-centers-closes-on-2-58-billion-credit-facility
 D249,undrawn,databank,,bank_syndicate_undisclosed,revolving_credit,up to 0.8,0.0,0.8,0.8,2026-06-15,primary,https://www.prnewswire.com/news-releases/databank-closes-1-45-billion-in-new-financing-across-two-transactions-302800012.html
+D250,undrawn,lancium,,santander,credit_facility,0.6,0.6,0.6,0.6,2025-10-16,primary,https://www.prnewswire.com/news-releases/lancium-secures-600-million-debt-financing-to-advance-clean-campus-development-starting-with-1-2-gw-abilene-site-302585635.html
 D254,undrawn,sanmina,,bank_syndicate_undisclosed,term_loan,0.6,0.6,0.6,0.6,2026-10-03,primary,https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/sanm-20261003.htm
+D256,undrawn,polar,,palistar,credit_facility,0.075,0.08418,0.08418,0.08418,2026-11-05,press,https://dealroom.co/news/169947-polar-lands-75m-facility-crossing-1b-raised-for-european-ai-data-centres/
+D258,undrawn,pure_dc,,smbc,credit_facility,0.55,0.55,0.55,0.55,2026-05-27,primary,https://puredc.com/2026/05/27/pure-dc-secures-2-7-billion-to-accelerate-ai-infrastructure-growth-across-europe-and-the-middle-east
+D260,undrawn,pure_dc,,abn_amro,credit_facility,0.78,0.78,0.78,0.78,2026-11-04,press,https://baxtel.com/news/pure-dc-secures-1-9b-financing-framework-for-europe-and-middle-east
+D261,undrawn,virtus,,standard_chartered,credit_facility,up to 2.45,0.0,3.2468301470160967,3.2468301470160967,2026-09-25,primary,https://www.sc.com/uk/2026/09/25/standard-chartered-supports-virtus-data-centres-gbp2-45-billion-financing-package/
+D267,undrawn,ecodatacenter,,deutsche_bank,credit_facility,0.6,0.70464,0.70464,0.70464,2025-09-09,primary,https://www.mynewsdesk.com/se/ecodatacenter/pressreleases/ecodatacenter-raises-an-additional-eur-600-million-3402903
+D272,undrawn,data4,,bank_syndicate_undisclosed,credit_facility,up to 1.1,0.0,1.13355,1.13355,2025-01-09,primary,https://www.cliffordchance.com/news/news/2025/01/clifford-chance-advises-on-euro-3-3-billion-financing-of-data.html
+D274,undrawn,polarise,,macquarie,credit_facility,up to 0.117,0.0,0.1367964,0.1367964,2026-01-12,primary,https://www.macquarie.com/de/en/about/news/2026/polarise-and-macquarie-announce-up-to-117-million-euros-financing-deal-for-european-ai-ambitions.html
 D301,contingent,dayone,gds,bank_syndicate_undisclosed,loan_guarantee,1.289207,0.184145562349566,0.184145562349566,0.184145562349566,2025-12-31,primary,https://www.sec.gov/Archives/edgar/data/1526125/000110465926051006/gds-20251231x20f.htm
+D330,undrawn,g42,,adcb_fab,credit_facility,2.62,2.62,2.62,2.62,2025-09-03,primary,https://www.zawya.com/en/press-release/companies-news/khazna-data-centers-unlocks-262bln-facility-in-one-of-regions-largest-ever-financing-deals-ov9yxscq
 D331,undrawn,humain,,infra,government_loan,up to 1.1,0.0,0.29333333333333333,0.29333333333333333,2026-11-08,press,https://capacityglobal.com/news/sar-2-5bn-infra-humain-ai-deal-why-build-for/
 D332,undrawn,humain,,infra,government_loan,up to 1.4,0.0,0.3733333333333333,0.3733333333333333,2026-11-08,press,https://capacityglobal.com/news/sar-2-5bn-infra-humain-ai-deal-why-build-for/
 D334,undrawn,adaniconnex,,ing,construction_loan,up to 0.565,0.0,0.565,0.565,2024-04-28,primary,https://www.adanienterprises.com/newsroom/media-releases/AdaniConneX-sets-benchmark-with-construction-financing-framework-of-USD-144-billion
@@ -65,3 +82,11 @@ D345,undrawn,estruxture,,scotiabank_nbf,revolving_credit,0.3,0.21749056603773584
 D346,undrawn,estruxture,,scotiabank_nbf,revolving_credit,up to 0.3,0.0,0.21749056603773584,0.21749056603773584,2025-07-30,primary,https://www.estruxture.com/press-releases/estruxture-secures-1.35b-financing-to-expand-and-power-canadas-digital-infrastructure
 D348,undrawn,qscale,,desjardins_syndicate,credit_facility,0.17,0.12159138619895715,0.12159138619895715,0.12159138619895715,2024-11-20,primary,https://www.qscale.com/news/320m-financing-growth
 D349,undrawn,qscale,,desjardins_syndicate,credit_facility,up to 0.15,0.0,0.10728651723437395,0.10728651723437395,2024-11-20,primary,https://www.qscale.com/news/320m-financing-growth
+D350,undrawn,sify,,ifc,term_loan,6.75,0.07155472619559637,0.07155472619559637,0.07155472619559637,2026-06-18,primary,https://www.ifc.org/en/pressroom/2026/ifc-partners-with-sify-to-support-expansion-of-data-centers-and-strengthen-digital
+D351,undrawn,oracle,,broadcom,vendor_financing,up to 15.7,0.0,15.7,15.7,2026-11-30,primary,https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+D354,undrawn,g42,,undisclosed_lenders,project_loan,up to 4.25,0.0,1.1572498298162015,1.1572498298162015,2026-12-17,press,https://www.thenationalnews.com/future/technology/2026/12/17/khazna-secures-133bn-funding-for-ajman-and-abu-dhabi-data-centres-in-ai-push/
+D355,undrawn,g42,,undisclosed_lenders,project_loan,up to 0.65,0.0,0.1769911504424779,0.1769911504424779,2026-12-17,press,https://www.thenationalnews.com/future/technology/2026/12/17/khazna-secures-133bn-funding-for-ajman-and-abu-dhabi-data-centres-in-ai-push/
+D358,undrawn,nscale,,macquarie,gpu_backed_loan,up to 0.3319,0.0,0.3319,0.3319,2026-07-29,primary,https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm
+D362,contingent,anthropic,broadcom,apollo,residual_value_guarantee,up to 29,0.0,29.0,29.0,2026-11-01,primary,https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm
+D363,undrawn,anthropic,,broadcom,vendor_financing,up to 1.5,0.0,1.5,1.5,2026-11-01,primary,https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm
+D364,contingent,anthropic,broadcom,undisclosed_lenders,financial_guarantee,up to 5.5,0.0,5.5,5.5,2026-11-01,primary,https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm

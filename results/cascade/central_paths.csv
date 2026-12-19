@@ -4,12 +4,12 @@ openai,1,1.0,broadcom,hardware,usa,70.0,False,,,accounts
 openai,1,1.0,oracle,compute,usa,60.0,False,,,accounts
 openai,1,1.0,microsoft,compute,usa,57.0,False,,,accounts
 openai,1,1.0,nvidia,hardware,usa,40.0,False,,,accounts
-openai,1,1.0,amazon,compute,usa,27.6,False,,,accounts
 openai,1,1.0,amd,hardware,usa,18.03,False,,,accounts
+openai,1,1.0,amazon,compute,usa,17.25,False,,,accounts
 openai,1,1.0,softbank,compute,japon,7.0,False,,,not tested
 openai,1,1.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-openai,1,1.0,coreweave,compute,usa,3.923,False,,,accounts
-openai,1,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+openai,1,1.0,coreweave,compute,usa,4.308,False,,,accounts
+openai,1,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 openai,1,1.0,google,compute,usa,2.0,False,,,accounts
 openai,1,1.0,apple,uses,usa,0.45,False,,,not tested
 openai,1,1.0,g42,compute,golfe,0.4,False,,,not tested
@@ -25,12 +25,12 @@ openai,1,0.5,broadcom,hardware,usa,70.0,False,,,accounts
 openai,1,0.5,oracle,compute,usa,60.0,False,,,accounts
 openai,1,0.5,microsoft,compute,usa,57.0,False,,,accounts
 openai,1,0.5,nvidia,hardware,usa,40.0,False,,,accounts
-openai,1,0.5,amazon,compute,usa,27.6,False,,,accounts
 openai,1,0.5,amd,hardware,usa,18.03,False,,,accounts
+openai,1,0.5,amazon,compute,usa,17.25,False,,,accounts
 openai,1,0.5,softbank,compute,japon,7.0,False,,,not tested
 openai,1,0.5,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-openai,1,0.5,coreweave,compute,usa,3.923,False,,,accounts
-openai,1,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+openai,1,0.5,coreweave,compute,usa,4.308,False,,,accounts
+openai,1,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 openai,1,0.5,google,compute,usa,2.0,False,,,accounts
 openai,1,0.5,apple,uses,usa,0.45,False,,,not tested
 openai,1,0.5,g42,compute,golfe,0.4,False,,,not tested
@@ -46,12 +46,12 @@ openai,1,0.0,broadcom,hardware,usa,70.0,False,,,accounts
 openai,1,0.0,oracle,compute,usa,60.0,False,,,accounts
 openai,1,0.0,microsoft,compute,usa,57.0,False,,,accounts
 openai,1,0.0,nvidia,hardware,usa,40.0,False,,,accounts
-openai,1,0.0,amazon,compute,usa,27.6,False,,,accounts
 openai,1,0.0,amd,hardware,usa,18.03,False,,,accounts
+openai,1,0.0,amazon,compute,usa,17.25,False,,,accounts
 openai,1,0.0,softbank,compute,japon,7.0,False,,,not tested
 openai,1,0.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-openai,1,0.0,coreweave,compute,usa,3.923,False,,,accounts
-openai,1,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+openai,1,0.0,coreweave,compute,usa,4.308,False,,,accounts
+openai,1,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 openai,1,0.0,google,compute,usa,2.0,False,,,accounts
 openai,1,0.0,apple,uses,usa,0.45,False,,,not tested
 openai,1,0.0,g42,compute,golfe,0.4,False,,,not tested
@@ -67,12 +67,12 @@ openai,2,1.0,broadcom,hardware,usa,70.0,False,,,accounts
 openai,2,1.0,oracle,compute,usa,60.0,False,,,accounts
 openai,2,1.0,microsoft,compute,usa,57.0,False,,,accounts
 openai,2,1.0,nvidia,hardware,usa,40.0,False,,,accounts
-openai,2,1.0,amazon,compute,usa,27.6,False,,,accounts
 openai,2,1.0,amd,hardware,usa,18.03,False,,,accounts
+openai,2,1.0,amazon,compute,usa,17.25,False,,,accounts
 openai,2,1.0,softbank,compute,japon,7.0,False,,,not tested
 openai,2,1.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-openai,2,1.0,coreweave,compute,usa,3.923,False,,,accounts
-openai,2,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+openai,2,1.0,coreweave,compute,usa,4.308,False,,,accounts
+openai,2,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 openai,2,1.0,google,compute,usa,2.0,False,,,accounts
 openai,2,1.0,apple,uses,usa,0.45,False,,,not tested
 openai,2,1.0,g42,compute,golfe,0.4,False,,,not tested
@@ -88,12 +88,12 @@ openai,2,0.5,broadcom,hardware,usa,70.0,False,,,accounts
 openai,2,0.5,oracle,compute,usa,60.0,False,,,accounts
 openai,2,0.5,microsoft,compute,usa,57.0,False,,,accounts
 openai,2,0.5,nvidia,hardware,usa,40.0,False,,,accounts
-openai,2,0.5,amazon,compute,usa,27.6,False,,,accounts
 openai,2,0.5,amd,hardware,usa,18.03,False,,,accounts
+openai,2,0.5,amazon,compute,usa,17.25,False,,,accounts
 openai,2,0.5,softbank,compute,japon,7.0,False,,,not tested
 openai,2,0.5,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-openai,2,0.5,coreweave,compute,usa,3.923,False,,,accounts
-openai,2,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+openai,2,0.5,coreweave,compute,usa,4.308,False,,,accounts
+openai,2,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 openai,2,0.5,google,compute,usa,2.0,False,,,accounts
 openai,2,0.5,apple,uses,usa,0.45,False,,,not tested
 openai,2,0.5,g42,compute,golfe,0.4,False,,,not tested
@@ -109,13 +109,13 @@ openai,2,0.0,broadcom,hardware,usa,70.0,False,,,accounts
 openai,2,0.0,oracle,compute,usa,60.0,False,,,accounts
 openai,2,0.0,microsoft,compute,usa,57.0,False,,,accounts
 openai,2,0.0,nvidia,hardware,usa,43.0,False,,,accounts
-openai,2,0.0,amazon,compute,usa,27.6,False,,,accounts
 openai,2,0.0,amd,hardware,usa,18.03,False,,,accounts
+openai,2,0.0,amazon,compute,usa,17.25,False,,,accounts
 openai,2,0.0,softbank,compute,japon,7.0,False,,,not tested
 openai,2,0.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
 openai,2,0.0,dell,hardware,usa,4.5,False,,,not tested
-openai,2,0.0,coreweave,compute,usa,3.923,True,1.0,cover -0.9 bn < 0,accounts
-openai,2,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+openai,2,0.0,coreweave,compute,usa,4.308,True,1.0,cover -1.7 bn < 0,accounts
+openai,2,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 openai,2,0.0,google,compute,usa,2.0,False,,,accounts
 openai,2,0.0,galaxy,compute,usa,1.0,False,,,accounts
 openai,2,0.0,core_scientific,compute,usa,0.775,True,2.0,cover -0.2 bn < 0,accounts
@@ -134,26 +134,28 @@ openai,2,0.0,bulk,compute,europe,0.0,False,,,not tested
 openai,2,0.0,ecodatacenter,compute,europe,0.0,False,,,not tested
 openai,2,0.0,bce,compute,canada,0.0,False,,,not tested
 openai,2,0.0,estruxture,compute,canada,0.0,False,,,not tested
+openai,2,0.0,merlin,compute,europe,0.0,False,,,not tested
+openai,2,0.0,bloom_energy,hardware,usa,0.0,False,,,not tested
 anthropic,1,1.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 anthropic,1,1.0,musk,models,usa,24.1,False,,,not tested
 anthropic,1,1.0,google,compute,usa,16.616,False,,,accounts
 anthropic,1,1.0,amazon,compute,usa,11.0,False,,,accounts
 anthropic,1,1.0,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of its promises,concentration rule
-anthropic,1,1.0,microsoft,compute,usa,9.44,False,,,accounts
+anthropic,1,1.0,microsoft,compute,usa,9.64,False,,,accounts
 anthropic,1,1.0,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 anthropic,1,1.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
 anthropic,1,1.0,broadcom,hardware,usa,4.2,False,,,accounts
 anthropic,1,1.0,amd,hardware,usa,4.0,False,,,accounts
-anthropic,1,1.0,nvidia,hardware,usa,2.467,False,,,accounts
+anthropic,1,1.0,nvidia,hardware,usa,2.167,False,,,accounts
 anthropic,1,1.0,riot,compute,usa,1.88,False,,,not tested
-anthropic,1,1.0,terawulf,compute,usa,1.71,False,,,accounts
+anthropic,1,1.0,terawulf,compute,usa,1.724,False,,,accounts
 anthropic,1,1.0,volta,compute,europe,1.667,False,,,not tested
 anthropic,1,1.0,coreweave,compute,usa,0.9,False,,,accounts
 anthropic,1,1.0,dell,hardware,usa,0.516,False,,,not tested
 anthropic,1,1.0,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,1,1.0,cipher,compute,usa,0.38,False,,,accounts
 anthropic,1,1.0,arista,hardware,usa,0.35,False,,,not tested
-anthropic,1,1.0,start_campus,compute,europe,0.164,False,,,not tested
+anthropic,1,1.0,start_campus,compute,europe,0.11,False,,,not tested
 anthropic,1,1.0,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,1,1.0,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,1,1.0,verne,compute,europe,0.0,False,,,not tested
@@ -166,21 +168,21 @@ anthropic,1,0.5,musk,models,usa,24.1,False,,,not tested
 anthropic,1,0.5,google,compute,usa,16.616,False,,,accounts
 anthropic,1,0.5,amazon,compute,usa,11.0,False,,,accounts
 anthropic,1,0.5,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of its promises,concentration rule
-anthropic,1,0.5,microsoft,compute,usa,9.44,False,,,accounts
+anthropic,1,0.5,microsoft,compute,usa,9.64,False,,,accounts
 anthropic,1,0.5,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 anthropic,1,0.5,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
 anthropic,1,0.5,broadcom,hardware,usa,4.2,False,,,accounts
 anthropic,1,0.5,amd,hardware,usa,4.0,False,,,accounts
-anthropic,1,0.5,nvidia,hardware,usa,2.467,False,,,accounts
+anthropic,1,0.5,nvidia,hardware,usa,2.167,False,,,accounts
 anthropic,1,0.5,riot,compute,usa,1.88,False,,,not tested
-anthropic,1,0.5,terawulf,compute,usa,1.71,False,,,accounts
+anthropic,1,0.5,terawulf,compute,usa,1.724,False,,,accounts
 anthropic,1,0.5,volta,compute,europe,1.667,False,,,not tested
 anthropic,1,0.5,coreweave,compute,usa,0.9,False,,,accounts
 anthropic,1,0.5,dell,hardware,usa,0.516,False,,,not tested
 anthropic,1,0.5,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,1,0.5,cipher,compute,usa,0.38,False,,,accounts
 anthropic,1,0.5,arista,hardware,usa,0.35,False,,,not tested
-anthropic,1,0.5,start_campus,compute,europe,0.164,False,,,not tested
+anthropic,1,0.5,start_campus,compute,europe,0.11,False,,,not tested
 anthropic,1,0.5,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,1,0.5,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,1,0.5,verne,compute,europe,0.0,False,,,not tested
@@ -193,21 +195,21 @@ anthropic,1,0.0,musk,models,usa,24.1,False,,,not tested
 anthropic,1,0.0,google,compute,usa,16.616,False,,,accounts
 anthropic,1,0.0,amazon,compute,usa,11.0,False,,,accounts
 anthropic,1,0.0,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of its promises,concentration rule
-anthropic,1,0.0,microsoft,compute,usa,9.44,False,,,accounts
+anthropic,1,0.0,microsoft,compute,usa,9.64,False,,,accounts
 anthropic,1,0.0,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 anthropic,1,0.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
 anthropic,1,0.0,broadcom,hardware,usa,4.2,False,,,accounts
 anthropic,1,0.0,amd,hardware,usa,4.0,False,,,accounts
-anthropic,1,0.0,nvidia,hardware,usa,2.467,False,,,accounts
+anthropic,1,0.0,nvidia,hardware,usa,2.167,False,,,accounts
 anthropic,1,0.0,riot,compute,usa,1.88,False,,,not tested
-anthropic,1,0.0,terawulf,compute,usa,1.71,False,,,accounts
+anthropic,1,0.0,terawulf,compute,usa,1.724,False,,,accounts
 anthropic,1,0.0,volta,compute,europe,1.667,False,,,not tested
 anthropic,1,0.0,coreweave,compute,usa,0.9,False,,,accounts
 anthropic,1,0.0,dell,hardware,usa,0.516,False,,,not tested
 anthropic,1,0.0,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,1,0.0,cipher,compute,usa,0.38,False,,,accounts
 anthropic,1,0.0,arista,hardware,usa,0.35,False,,,not tested
-anthropic,1,0.0,start_campus,compute,europe,0.164,False,,,not tested
+anthropic,1,0.0,start_campus,compute,europe,0.11,False,,,not tested
 anthropic,1,0.0,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,1,0.0,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,1,0.0,verne,compute,europe,0.0,False,,,not tested
@@ -220,21 +222,21 @@ anthropic,2,1.0,musk,models,usa,24.1,False,,,not tested
 anthropic,2,1.0,google,compute,usa,16.616,False,,,accounts
 anthropic,2,1.0,amazon,compute,usa,11.0,False,,,accounts
 anthropic,2,1.0,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of its promises,concentration rule
-anthropic,2,1.0,microsoft,compute,usa,9.44,False,,,accounts
+anthropic,2,1.0,microsoft,compute,usa,9.64,False,,,accounts
 anthropic,2,1.0,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 anthropic,2,1.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
 anthropic,2,1.0,broadcom,hardware,usa,4.2,False,,,accounts
 anthropic,2,1.0,amd,hardware,usa,4.0,False,,,accounts
-anthropic,2,1.0,nvidia,hardware,usa,2.467,False,,,accounts
+anthropic,2,1.0,nvidia,hardware,usa,2.167,False,,,accounts
 anthropic,2,1.0,riot,compute,usa,1.88,False,,,not tested
-anthropic,2,1.0,terawulf,compute,usa,1.71,False,,,accounts
+anthropic,2,1.0,terawulf,compute,usa,1.724,False,,,accounts
 anthropic,2,1.0,volta,compute,europe,1.667,False,,,not tested
 anthropic,2,1.0,coreweave,compute,usa,0.9,False,,,accounts
 anthropic,2,1.0,dell,hardware,usa,0.516,False,,,not tested
 anthropic,2,1.0,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,2,1.0,cipher,compute,usa,0.38,False,,,accounts
 anthropic,2,1.0,arista,hardware,usa,0.35,False,,,not tested
-anthropic,2,1.0,start_campus,compute,europe,0.164,False,,,not tested
+anthropic,2,1.0,start_campus,compute,europe,0.11,False,,,not tested
 anthropic,2,1.0,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,2,1.0,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,2,1.0,verne,compute,europe,0.0,False,,,not tested
@@ -247,21 +249,21 @@ anthropic,2,0.5,musk,models,usa,24.1,False,,,not tested
 anthropic,2,0.5,google,compute,usa,16.616,False,,,accounts
 anthropic,2,0.5,amazon,compute,usa,11.0,False,,,accounts
 anthropic,2,0.5,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of its promises,concentration rule
-anthropic,2,0.5,microsoft,compute,usa,9.44,False,,,accounts
+anthropic,2,0.5,microsoft,compute,usa,9.64,False,,,accounts
 anthropic,2,0.5,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 anthropic,2,0.5,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
 anthropic,2,0.5,broadcom,hardware,usa,4.2,False,,,accounts
 anthropic,2,0.5,amd,hardware,usa,4.0,False,,,accounts
-anthropic,2,0.5,nvidia,hardware,usa,2.467,False,,,accounts
+anthropic,2,0.5,nvidia,hardware,usa,2.167,False,,,accounts
 anthropic,2,0.5,riot,compute,usa,1.88,False,,,not tested
-anthropic,2,0.5,terawulf,compute,usa,1.71,False,,,accounts
+anthropic,2,0.5,terawulf,compute,usa,1.724,False,,,accounts
 anthropic,2,0.5,volta,compute,europe,1.667,False,,,not tested
 anthropic,2,0.5,coreweave,compute,usa,0.9,False,,,accounts
 anthropic,2,0.5,dell,hardware,usa,0.516,False,,,not tested
 anthropic,2,0.5,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,2,0.5,cipher,compute,usa,0.38,False,,,accounts
 anthropic,2,0.5,arista,hardware,usa,0.35,False,,,not tested
-anthropic,2,0.5,start_campus,compute,europe,0.164,False,,,not tested
+anthropic,2,0.5,start_campus,compute,europe,0.11,False,,,not tested
 anthropic,2,0.5,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,2,0.5,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,2,0.5,verne,compute,europe,0.0,False,,,not tested
@@ -274,21 +276,21 @@ anthropic,2,0.0,musk,models,usa,24.1,False,,,not tested
 anthropic,2,0.0,google,compute,usa,16.616,False,,,accounts
 anthropic,2,0.0,amazon,compute,usa,11.0,False,,,accounts
 anthropic,2,0.0,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of its promises,concentration rule
-anthropic,2,0.0,microsoft,compute,usa,9.44,False,,,accounts
+anthropic,2,0.0,microsoft,compute,usa,9.64,False,,,accounts
 anthropic,2,0.0,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 anthropic,2,0.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
 anthropic,2,0.0,broadcom,hardware,usa,4.2,False,,,accounts
 anthropic,2,0.0,amd,hardware,usa,4.0,False,,,accounts
-anthropic,2,0.0,nvidia,hardware,usa,2.467,False,,,accounts
+anthropic,2,0.0,nvidia,hardware,usa,2.167,False,,,accounts
 anthropic,2,0.0,riot,compute,usa,1.88,False,,,not tested
-anthropic,2,0.0,terawulf,compute,usa,1.71,False,,,accounts
+anthropic,2,0.0,terawulf,compute,usa,1.724,False,,,accounts
 anthropic,2,0.0,volta,compute,europe,1.667,False,,,not tested
 anthropic,2,0.0,coreweave,compute,usa,0.9,False,,,accounts
 anthropic,2,0.0,dell,hardware,usa,0.516,False,,,not tested
 anthropic,2,0.0,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,2,0.0,cipher,compute,usa,0.38,False,,,accounts
 anthropic,2,0.0,arista,hardware,usa,0.35,False,,,not tested
-anthropic,2,0.0,start_campus,compute,europe,0.164,False,,,not tested
+anthropic,2,0.0,start_campus,compute,europe,0.11,False,,,not tested
 anthropic,2,0.0,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,2,0.0,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,2,0.0,verne,compute,europe,0.0,False,,,not tested
@@ -299,10 +301,10 @@ anthropic,2,0.0,everwind,compute,canada,0.0,False,,,not tested
 both,1,1.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,1,1.0,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,1,1.0,broadcom,hardware,usa,74.2,False,,,accounts
-both,1,1.0,microsoft,compute,usa,66.44,False,,,accounts
+both,1,1.0,microsoft,compute,usa,66.64,False,,,accounts
 both,1,1.0,oracle,compute,usa,60.0,False,,,accounts
-both,1,1.0,nvidia,hardware,usa,42.467,False,,,accounts
-both,1,1.0,amazon,compute,usa,38.6,False,,,accounts
+both,1,1.0,nvidia,hardware,usa,42.167,False,,,accounts
+both,1,1.0,amazon,compute,usa,28.25,False,,,accounts
 both,1,1.0,musk,models,usa,24.1,False,,,not tested
 both,1,1.0,amd,hardware,usa,22.03,False,,,accounts
 both,1,1.0,google,compute,usa,18.616,False,,,accounts
@@ -310,11 +312,11 @@ both,1,1.0,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of it
 both,1,1.0,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 both,1,1.0,softbank,compute,japon,7.0,False,,,not tested
 both,1,1.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
+both,1,1.0,coreweave,compute,usa,5.208,False,,,accounts
 both,1,1.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-both,1,1.0,coreweave,compute,usa,4.823,False,,,accounts
-both,1,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+both,1,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 both,1,1.0,riot,compute,usa,1.88,False,,,not tested
-both,1,1.0,terawulf,compute,usa,1.71,False,,,accounts
+both,1,1.0,terawulf,compute,usa,1.724,False,,,accounts
 both,1,1.0,volta,compute,europe,1.667,False,,,not tested
 both,1,1.0,dell,hardware,usa,0.516,False,,,not tested
 both,1,1.0,hut8,compute,usa,0.47,False,,,concentration rule
@@ -323,9 +325,9 @@ both,1,1.0,g42,compute,golfe,0.4,False,,,not tested
 both,1,1.0,cipher,compute,usa,0.38,False,,,accounts
 both,1,1.0,arista,hardware,usa,0.35,False,,,not tested
 both,1,1.0,tsmc,hardware,taiwan,0.2,False,,,not tested
-both,1,1.0,start_campus,compute,europe,0.164,False,,,not tested
 both,1,1.0,meta,uses,usa,0.15,False,,,accounts
 both,1,1.0,tata,uses,inde,0.15,False,,,not tested
+both,1,1.0,start_campus,compute,europe,0.11,False,,,not tested
 both,1,1.0,arm,hardware,europe,0.1,False,,,not tested
 both,1,1.0,fractile,hardware,europe,0.05,False,,,not tested
 both,1,1.0,skhynix,hardware,coree,0.0,False,,,not tested
@@ -340,10 +342,10 @@ both,1,1.0,everwind,compute,canada,0.0,False,,,not tested
 both,1,0.5,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,1,0.5,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,1,0.5,broadcom,hardware,usa,74.2,False,,,accounts
-both,1,0.5,microsoft,compute,usa,66.44,False,,,accounts
+both,1,0.5,microsoft,compute,usa,66.64,False,,,accounts
 both,1,0.5,oracle,compute,usa,60.0,False,,,accounts
-both,1,0.5,nvidia,hardware,usa,42.467,False,,,accounts
-both,1,0.5,amazon,compute,usa,38.6,False,,,accounts
+both,1,0.5,nvidia,hardware,usa,42.167,False,,,accounts
+both,1,0.5,amazon,compute,usa,28.25,False,,,accounts
 both,1,0.5,musk,models,usa,24.1,False,,,not tested
 both,1,0.5,amd,hardware,usa,22.03,False,,,accounts
 both,1,0.5,google,compute,usa,18.616,False,,,accounts
@@ -351,11 +353,11 @@ both,1,0.5,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of it
 both,1,0.5,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 both,1,0.5,softbank,compute,japon,7.0,False,,,not tested
 both,1,0.5,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
+both,1,0.5,coreweave,compute,usa,5.208,False,,,accounts
 both,1,0.5,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-both,1,0.5,coreweave,compute,usa,4.823,False,,,accounts
-both,1,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+both,1,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 both,1,0.5,riot,compute,usa,1.88,False,,,not tested
-both,1,0.5,terawulf,compute,usa,1.71,False,,,accounts
+both,1,0.5,terawulf,compute,usa,1.724,False,,,accounts
 both,1,0.5,volta,compute,europe,1.667,False,,,not tested
 both,1,0.5,dell,hardware,usa,0.516,False,,,not tested
 both,1,0.5,hut8,compute,usa,0.47,False,,,concentration rule
@@ -364,9 +366,9 @@ both,1,0.5,g42,compute,golfe,0.4,False,,,not tested
 both,1,0.5,cipher,compute,usa,0.38,False,,,accounts
 both,1,0.5,arista,hardware,usa,0.35,False,,,not tested
 both,1,0.5,tsmc,hardware,taiwan,0.2,False,,,not tested
-both,1,0.5,start_campus,compute,europe,0.164,False,,,not tested
 both,1,0.5,meta,uses,usa,0.15,False,,,accounts
 both,1,0.5,tata,uses,inde,0.15,False,,,not tested
+both,1,0.5,start_campus,compute,europe,0.11,False,,,not tested
 both,1,0.5,arm,hardware,europe,0.1,False,,,not tested
 both,1,0.5,fractile,hardware,europe,0.05,False,,,not tested
 both,1,0.5,skhynix,hardware,coree,0.0,False,,,not tested
@@ -380,11 +382,11 @@ both,1,0.5,bce,compute,canada,0.0,False,,,not tested
 both,1,0.5,everwind,compute,canada,0.0,False,,,not tested
 both,1,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,1,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
-both,1,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -0.0 bn < 0,accounts
-both,1,0.0,microsoft,compute,usa,66.44,False,,,accounts
+both,1,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.3 bn < 0,accounts
+both,1,0.0,microsoft,compute,usa,66.64,False,,,accounts
 both,1,0.0,oracle,compute,usa,60.0,False,,,accounts
-both,1,0.0,nvidia,hardware,usa,42.467,False,,,accounts
-both,1,0.0,amazon,compute,usa,38.6,False,,,accounts
+both,1,0.0,nvidia,hardware,usa,42.167,False,,,accounts
+both,1,0.0,amazon,compute,usa,28.25,False,,,accounts
 both,1,0.0,musk,models,usa,24.1,False,,,not tested
 both,1,0.0,amd,hardware,usa,22.03,False,,,accounts
 both,1,0.0,google,compute,usa,18.616,False,,,accounts
@@ -395,11 +397,11 @@ both,1,0.0,softbank,compute,japon,7.0,False,,,not tested
 both,1,0.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
 both,1,0.0,skhynix,hardware,coree,6.0,False,,,not tested
 both,1,0.0,samsung,hardware,coree,6.0,False,,,not tested
+both,1,0.0,coreweave,compute,usa,5.208,False,,,accounts
 both,1,0.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-both,1,0.0,coreweave,compute,usa,4.823,False,,,accounts
-both,1,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+both,1,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 both,1,0.0,riot,compute,usa,1.88,False,,,not tested
-both,1,0.0,terawulf,compute,usa,1.71,False,,,accounts
+both,1,0.0,terawulf,compute,usa,1.724,False,,,accounts
 both,1,0.0,volta,compute,europe,1.667,False,,,not tested
 both,1,0.0,dell,hardware,usa,0.516,False,,,not tested
 both,1,0.0,hut8,compute,usa,0.47,False,,,concentration rule
@@ -407,9 +409,9 @@ both,1,0.0,apple,uses,usa,0.45,False,,,not tested
 both,1,0.0,g42,compute,golfe,0.4,False,,,not tested
 both,1,0.0,cipher,compute,usa,0.38,False,,,accounts
 both,1,0.0,arista,hardware,usa,0.35,False,,,not tested
-both,1,0.0,start_campus,compute,europe,0.164,False,,,not tested
 both,1,0.0,meta,uses,usa,0.15,False,,,accounts
 both,1,0.0,tata,uses,inde,0.15,False,,,not tested
+both,1,0.0,start_campus,compute,europe,0.11,False,,,not tested
 both,1,0.0,arm,hardware,europe,0.1,False,,,not tested
 both,1,0.0,fractile,hardware,europe,0.05,False,,,not tested
 both,1,0.0,lenovo,hardware,chine,0.0,False,,,not tested
@@ -419,13 +421,15 @@ both,1,0.0,nokia,hardware,europe,0.0,False,,,not tested
 both,1,0.0,sk_telecom,compute,coree,0.0,False,,,not tested
 both,1,0.0,bce,compute,canada,0.0,False,,,not tested
 both,1,0.0,everwind,compute,canada,0.0,False,,,not tested
+both,1,0.0,samsung_electro_mechanics,hardware,coree,0.0,False,,,not tested
+both,1,0.0,nanya_pcb,hardware,taiwan,0.0,False,,,not tested
 both,2,1.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,2,1.0,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,2,1.0,broadcom,hardware,usa,74.2,False,,,accounts
-both,2,1.0,microsoft,compute,usa,66.44,False,,,accounts
+both,2,1.0,microsoft,compute,usa,66.64,False,,,accounts
 both,2,1.0,oracle,compute,usa,60.0,False,,,accounts
-both,2,1.0,nvidia,hardware,usa,42.467,False,,,accounts
-both,2,1.0,amazon,compute,usa,38.6,False,,,accounts
+both,2,1.0,nvidia,hardware,usa,42.167,False,,,accounts
+both,2,1.0,amazon,compute,usa,28.25,False,,,accounts
 both,2,1.0,musk,models,usa,24.1,False,,,not tested
 both,2,1.0,amd,hardware,usa,22.03,False,,,accounts
 both,2,1.0,google,compute,usa,18.616,False,,,accounts
@@ -433,11 +437,11 @@ both,2,1.0,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of it
 both,2,1.0,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 both,2,1.0,softbank,compute,japon,7.0,False,,,not tested
 both,2,1.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
+both,2,1.0,coreweave,compute,usa,5.208,False,,,accounts
 both,2,1.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-both,2,1.0,coreweave,compute,usa,4.823,False,,,accounts
-both,2,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+both,2,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 both,2,1.0,riot,compute,usa,1.88,False,,,not tested
-both,2,1.0,terawulf,compute,usa,1.71,False,,,accounts
+both,2,1.0,terawulf,compute,usa,1.724,False,,,accounts
 both,2,1.0,volta,compute,europe,1.667,False,,,not tested
 both,2,1.0,dell,hardware,usa,0.516,False,,,not tested
 both,2,1.0,hut8,compute,usa,0.47,False,,,concentration rule
@@ -446,9 +450,9 @@ both,2,1.0,g42,compute,golfe,0.4,False,,,not tested
 both,2,1.0,cipher,compute,usa,0.38,False,,,accounts
 both,2,1.0,arista,hardware,usa,0.35,False,,,not tested
 both,2,1.0,tsmc,hardware,taiwan,0.2,False,,,not tested
-both,2,1.0,start_campus,compute,europe,0.164,False,,,not tested
 both,2,1.0,meta,uses,usa,0.15,False,,,accounts
 both,2,1.0,tata,uses,inde,0.15,False,,,not tested
+both,2,1.0,start_campus,compute,europe,0.11,False,,,not tested
 both,2,1.0,arm,hardware,europe,0.1,False,,,not tested
 both,2,1.0,fractile,hardware,europe,0.05,False,,,not tested
 both,2,1.0,skhynix,hardware,coree,0.0,False,,,not tested
@@ -463,10 +467,10 @@ both,2,1.0,everwind,compute,canada,0.0,False,,,not tested
 both,2,0.5,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,2,0.5,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,2,0.5,broadcom,hardware,usa,74.2,False,,,accounts
-both,2,0.5,microsoft,compute,usa,66.44,False,,,accounts
+both,2,0.5,microsoft,compute,usa,66.64,False,,,accounts
 both,2,0.5,oracle,compute,usa,60.0,False,,,accounts
-both,2,0.5,nvidia,hardware,usa,42.467,False,,,accounts
-both,2,0.5,amazon,compute,usa,38.6,False,,,accounts
+both,2,0.5,nvidia,hardware,usa,42.167,False,,,accounts
+both,2,0.5,amazon,compute,usa,28.25,False,,,accounts
 both,2,0.5,musk,models,usa,24.1,False,,,not tested
 both,2,0.5,amd,hardware,usa,22.03,False,,,accounts
 both,2,0.5,google,compute,usa,18.616,False,,,accounts
@@ -474,11 +478,11 @@ both,2,0.5,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 100% of it
 both,2,0.5,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 both,2,0.5,softbank,compute,japon,7.0,False,,,not tested
 both,2,0.5,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
+both,2,0.5,coreweave,compute,usa,5.208,False,,,accounts
 both,2,0.5,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-both,2,0.5,coreweave,compute,usa,4.823,False,,,accounts
-both,2,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+both,2,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 both,2,0.5,riot,compute,usa,1.88,False,,,not tested
-both,2,0.5,terawulf,compute,usa,1.71,False,,,accounts
+both,2,0.5,terawulf,compute,usa,1.724,False,,,accounts
 both,2,0.5,volta,compute,europe,1.667,False,,,not tested
 both,2,0.5,dell,hardware,usa,0.516,False,,,not tested
 both,2,0.5,hut8,compute,usa,0.47,False,,,concentration rule
@@ -487,9 +491,9 @@ both,2,0.5,g42,compute,golfe,0.4,False,,,not tested
 both,2,0.5,cipher,compute,usa,0.38,False,,,accounts
 both,2,0.5,arista,hardware,usa,0.35,False,,,not tested
 both,2,0.5,tsmc,hardware,taiwan,0.2,False,,,not tested
-both,2,0.5,start_campus,compute,europe,0.164,False,,,not tested
 both,2,0.5,meta,uses,usa,0.15,False,,,accounts
 both,2,0.5,tata,uses,inde,0.15,False,,,not tested
+both,2,0.5,start_campus,compute,europe,0.11,False,,,not tested
 both,2,0.5,arm,hardware,europe,0.1,False,,,not tested
 both,2,0.5,fractile,hardware,europe,0.05,False,,,not tested
 both,2,0.5,skhynix,hardware,coree,0.0,False,,,not tested
@@ -503,11 +507,11 @@ both,2,0.5,bce,compute,canada,0.0,False,,,not tested
 both,2,0.5,everwind,compute,canada,0.0,False,,,not tested
 both,2,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,2,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
-both,2,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -0.5 bn < 0,accounts
-both,2,0.0,microsoft,compute,usa,66.44,False,,,accounts
+both,2,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.7 bn < 0,accounts
+both,2,0.0,microsoft,compute,usa,66.64,False,,,accounts
 both,2,0.0,oracle,compute,usa,60.0,False,,,accounts
-both,2,0.0,nvidia,hardware,usa,45.467,False,,,accounts
-both,2,0.0,amazon,compute,usa,38.6,False,,,accounts
+both,2,0.0,nvidia,hardware,usa,45.167,False,,,accounts
+both,2,0.0,amazon,compute,usa,28.25,False,,,accounts
 both,2,0.0,musk,models,usa,24.1,False,,,not tested
 both,2,0.0,amd,hardware,usa,22.03,False,,,accounts
 both,2,0.0,google,compute,usa,18.616,False,,,accounts
@@ -518,12 +522,12 @@ both,2,0.0,softbank,compute,japon,7.0,False,,,not tested
 both,2,0.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
 both,2,0.0,skhynix,hardware,coree,6.0,False,,,not tested
 both,2,0.0,samsung,hardware,coree,6.0,False,,,not tested
+both,2,0.0,coreweave,compute,usa,5.208,True,1.0,cover -3.6 bn < 0,accounts
 both,2,0.0,dell,hardware,usa,5.016,False,,,not tested
 both,2,0.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
-both,2,0.0,coreweave,compute,usa,4.823,True,1.0,cover -2.8 bn < 0,accounts
-both,2,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 90% of its promises,concentration rule
+both,2,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 88% of its promises,concentration rule
 both,2,0.0,riot,compute,usa,1.88,False,,,not tested
-both,2,0.0,terawulf,compute,usa,1.71,False,,,accounts
+both,2,0.0,terawulf,compute,usa,1.724,False,,,accounts
 both,2,0.0,volta,compute,europe,1.667,False,,,not tested
 both,2,0.0,galaxy,compute,usa,1.0,False,,,accounts
 both,2,0.0,core_scientific,compute,usa,0.775,True,2.0,cover -0.2 bn < 0,accounts
@@ -534,9 +538,9 @@ both,2,0.0,g42,compute,golfe,0.4,False,,,not tested
 both,2,0.0,cipher,compute,usa,0.38,False,,,accounts
 both,2,0.0,arista,hardware,usa,0.35,False,,,not tested
 both,2,0.0,vast_data,hardware,usa,0.234,False,,,not tested
-both,2,0.0,start_campus,compute,europe,0.164,False,,,not tested
 both,2,0.0,meta,uses,usa,0.15,False,,,accounts
 both,2,0.0,tata,uses,inde,0.15,False,,,not tested
+both,2,0.0,start_campus,compute,europe,0.11,False,,,not tested
 both,2,0.0,arm,hardware,europe,0.1,False,,,not tested
 both,2,0.0,fractile,hardware,europe,0.05,False,,,not tested
 both,2,0.0,lenovo,hardware,chine,0.0,False,,,not tested
@@ -550,15 +554,19 @@ both,2,0.0,sk_telecom,compute,coree,0.0,False,,,not tested
 both,2,0.0,bce,compute,canada,0.0,False,,,not tested
 both,2,0.0,estruxture,compute,canada,0.0,False,,,not tested
 both,2,0.0,everwind,compute,canada,0.0,False,,,not tested
+both,2,0.0,samsung_electro_mechanics,hardware,coree,0.0,False,,,not tested
+both,2,0.0,merlin,compute,europe,0.0,False,,,not tested
+both,2,0.0,bloom_energy,hardware,usa,0.0,False,,,not tested
+both,2,0.0,nanya_pcb,hardware,taiwan,0.0,False,,,not tested
 openai_half,1,1.0,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,1,1.0,oracle,compute,usa,30.0,False,,,accounts
 openai_half,1,1.0,microsoft,compute,usa,28.5,False,,,accounts
 openai_half,1,1.0,nvidia,hardware,usa,20.0,False,,,accounts
-openai_half,1,1.0,amazon,compute,usa,13.8,False,,,accounts
 openai_half,1,1.0,amd,hardware,usa,9.03,False,,,accounts
+openai_half,1,1.0,amazon,compute,usa,8.625,False,,,accounts
 openai_half,1,1.0,softbank,compute,japon,3.5,False,,,not tested
 openai_half,1,1.0,tensorwave,compute,usa,2.425,True,1.0,failed buyers hold 50% of its promises,concentration rule
-openai_half,1,1.0,coreweave,compute,usa,1.962,False,,,accounts
+openai_half,1,1.0,coreweave,compute,usa,2.154,False,,,accounts
 openai_half,1,1.0,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,1,1.0,google,compute,usa,1.0,False,,,accounts
 openai_half,1,1.0,apple,uses,usa,0.225,False,,,not tested
@@ -572,11 +580,11 @@ openai_half,1,0.5,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,1,0.5,oracle,compute,usa,30.0,False,,,accounts
 openai_half,1,0.5,microsoft,compute,usa,28.5,False,,,accounts
 openai_half,1,0.5,nvidia,hardware,usa,20.0,False,,,accounts
-openai_half,1,0.5,amazon,compute,usa,13.8,False,,,accounts
 openai_half,1,0.5,amd,hardware,usa,9.03,False,,,accounts
+openai_half,1,0.5,amazon,compute,usa,8.625,False,,,accounts
 openai_half,1,0.5,softbank,compute,japon,3.5,False,,,not tested
 openai_half,1,0.5,tensorwave,compute,usa,2.425,True,1.0,failed buyers hold 50% of its promises,concentration rule
-openai_half,1,0.5,coreweave,compute,usa,1.962,False,,,accounts
+openai_half,1,0.5,coreweave,compute,usa,2.154,False,,,accounts
 openai_half,1,0.5,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,1,0.5,google,compute,usa,1.0,False,,,accounts
 openai_half,1,0.5,apple,uses,usa,0.225,False,,,not tested
@@ -590,11 +598,11 @@ openai_half,1,0.0,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,1,0.0,oracle,compute,usa,30.0,False,,,accounts
 openai_half,1,0.0,microsoft,compute,usa,28.5,False,,,accounts
 openai_half,1,0.0,nvidia,hardware,usa,20.0,False,,,accounts
-openai_half,1,0.0,amazon,compute,usa,13.8,False,,,accounts
 openai_half,1,0.0,amd,hardware,usa,9.03,False,,,accounts
+openai_half,1,0.0,amazon,compute,usa,8.625,False,,,accounts
 openai_half,1,0.0,softbank,compute,japon,3.5,False,,,not tested
 openai_half,1,0.0,tensorwave,compute,usa,2.425,True,1.0,failed buyers hold 50% of its promises,concentration rule
-openai_half,1,0.0,coreweave,compute,usa,1.962,False,,,accounts
+openai_half,1,0.0,coreweave,compute,usa,2.154,False,,,accounts
 openai_half,1,0.0,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,1,0.0,google,compute,usa,1.0,False,,,accounts
 openai_half,1,0.0,apple,uses,usa,0.225,False,,,not tested
@@ -608,11 +616,11 @@ openai_half,2,1.0,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,2,1.0,oracle,compute,usa,30.0,False,,,accounts
 openai_half,2,1.0,microsoft,compute,usa,28.5,False,,,accounts
 openai_half,2,1.0,nvidia,hardware,usa,20.0,False,,,accounts
-openai_half,2,1.0,amazon,compute,usa,13.8,False,,,accounts
 openai_half,2,1.0,amd,hardware,usa,9.03,False,,,accounts
+openai_half,2,1.0,amazon,compute,usa,8.625,False,,,accounts
 openai_half,2,1.0,softbank,compute,japon,3.5,False,,,not tested
 openai_half,2,1.0,tensorwave,compute,usa,2.425,True,1.0,failed buyers hold 50% of its promises,concentration rule
-openai_half,2,1.0,coreweave,compute,usa,1.962,False,,,accounts
+openai_half,2,1.0,coreweave,compute,usa,2.154,False,,,accounts
 openai_half,2,1.0,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,2,1.0,google,compute,usa,1.0,False,,,accounts
 openai_half,2,1.0,apple,uses,usa,0.225,False,,,not tested
@@ -626,11 +634,11 @@ openai_half,2,0.5,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,2,0.5,oracle,compute,usa,30.0,False,,,accounts
 openai_half,2,0.5,microsoft,compute,usa,28.5,False,,,accounts
 openai_half,2,0.5,nvidia,hardware,usa,20.0,False,,,accounts
-openai_half,2,0.5,amazon,compute,usa,13.8,False,,,accounts
 openai_half,2,0.5,amd,hardware,usa,9.03,False,,,accounts
+openai_half,2,0.5,amazon,compute,usa,8.625,False,,,accounts
 openai_half,2,0.5,softbank,compute,japon,3.5,False,,,not tested
 openai_half,2,0.5,tensorwave,compute,usa,2.425,True,1.0,failed buyers hold 50% of its promises,concentration rule
-openai_half,2,0.5,coreweave,compute,usa,1.962,False,,,accounts
+openai_half,2,0.5,coreweave,compute,usa,2.154,False,,,accounts
 openai_half,2,0.5,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,2,0.5,google,compute,usa,1.0,False,,,accounts
 openai_half,2,0.5,apple,uses,usa,0.225,False,,,not tested
@@ -644,11 +652,11 @@ openai_half,2,0.0,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,2,0.0,oracle,compute,usa,30.0,False,,,accounts
 openai_half,2,0.0,microsoft,compute,usa,28.5,False,,,accounts
 openai_half,2,0.0,nvidia,hardware,usa,20.0,False,,,accounts
-openai_half,2,0.0,amazon,compute,usa,13.8,False,,,accounts
 openai_half,2,0.0,amd,hardware,usa,9.03,False,,,accounts
+openai_half,2,0.0,amazon,compute,usa,8.625,False,,,accounts
 openai_half,2,0.0,softbank,compute,japon,3.5,False,,,not tested
 openai_half,2,0.0,tensorwave,compute,usa,2.425,True,1.0,failed buyers hold 50% of its promises,concentration rule
-openai_half,2,0.0,coreweave,compute,usa,1.962,False,,,accounts
+openai_half,2,0.0,coreweave,compute,usa,2.154,False,,,accounts
 openai_half,2,0.0,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,2,0.0,google,compute,usa,1.0,False,,,accounts
 openai_half,2,0.0,apple,uses,usa,0.225,False,,,not tested
