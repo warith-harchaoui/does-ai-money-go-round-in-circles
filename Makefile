@@ -9,7 +9,8 @@ all: results debt
 results:  ; $(PY) -m csai.measures
 debt:     ; $(PY) -m csai.debt
 dependence: ; $(PY) -m csai.dependence && $(PY) -m csai.figdependence
-cascade:  ; $(PY) -m csai.cascade && $(PY) -m csai.figcascade
+# cascade reads results/dependence/stress_relations.csv (time against money): the dependence runs first
+cascade: dependence ; $(PY) -m csai.cascade && $(PY) -m csai.figcascade
 figures:  ; $(PY) -m csai.figures && $(PY) -m csai.figmobile && $(PY) tools/tidy_svg.py
 check:    ; $(PY) tools/check_data.py
 test:     ; $(PY) -m pytest -q tests

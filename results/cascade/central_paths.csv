@@ -20,6 +20,7 @@ openai,1,1.0,arm,hardware,europe,0.1,False,,,not tested
 openai,1,1.0,skhynix,hardware,coree,0.0,False,,,not tested
 openai,1,1.0,samsung,hardware,coree,0.0,False,,,not tested
 openai,1,1.0,bce,compute,canada,0.0,False,,,not tested
+openai,1,1.0,nextdc,compute,australie,0.0,False,,,not tested
 openai,1,0.5,openai,models,usa,0.0,True,0.0,initial shock,shock
 openai,1,0.5,broadcom,hardware,usa,70.0,False,,,accounts
 openai,1,0.5,oracle,compute,usa,60.0,False,,,accounts
@@ -41,6 +42,7 @@ openai,1,0.5,arm,hardware,europe,0.1,False,,,not tested
 openai,1,0.5,skhynix,hardware,coree,0.0,False,,,not tested
 openai,1,0.5,samsung,hardware,coree,0.0,False,,,not tested
 openai,1,0.5,bce,compute,canada,0.0,False,,,not tested
+openai,1,0.5,nextdc,compute,australie,0.0,False,,,not tested
 openai,1,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
 openai,1,0.0,broadcom,hardware,usa,70.0,False,,,accounts
 openai,1,0.0,oracle,compute,usa,60.0,False,,,accounts
@@ -62,6 +64,7 @@ openai,1,0.0,arm,hardware,europe,0.1,False,,,not tested
 openai,1,0.0,skhynix,hardware,coree,0.0,False,,,not tested
 openai,1,0.0,samsung,hardware,coree,0.0,False,,,not tested
 openai,1,0.0,bce,compute,canada,0.0,False,,,not tested
+openai,1,0.0,nextdc,compute,australie,0.0,False,,,not tested
 openai,2,1.0,openai,models,usa,0.0,True,0.0,initial shock,shock
 openai,2,1.0,broadcom,hardware,usa,70.0,False,,,accounts
 openai,2,1.0,oracle,compute,usa,60.0,False,,,accounts
@@ -83,6 +86,7 @@ openai,2,1.0,arm,hardware,europe,0.1,False,,,not tested
 openai,2,1.0,skhynix,hardware,coree,0.0,False,,,not tested
 openai,2,1.0,samsung,hardware,coree,0.0,False,,,not tested
 openai,2,1.0,bce,compute,canada,0.0,False,,,not tested
+openai,2,1.0,nextdc,compute,australie,0.0,False,,,not tested
 openai,2,0.5,openai,models,usa,0.0,True,0.0,initial shock,shock
 openai,2,0.5,broadcom,hardware,usa,70.0,False,,,accounts
 openai,2,0.5,oracle,compute,usa,60.0,False,,,accounts
@@ -104,6 +108,7 @@ openai,2,0.5,arm,hardware,europe,0.1,False,,,not tested
 openai,2,0.5,skhynix,hardware,coree,0.0,False,,,not tested
 openai,2,0.5,samsung,hardware,coree,0.0,False,,,not tested
 openai,2,0.5,bce,compute,canada,0.0,False,,,not tested
+openai,2,0.5,nextdc,compute,australie,0.0,False,,,not tested
 openai,2,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
 openai,2,0.0,broadcom,hardware,usa,70.0,False,,,accounts
 openai,2,0.0,oracle,compute,usa,60.0,False,,,accounts
@@ -136,6 +141,8 @@ openai,2,0.0,bce,compute,canada,0.0,False,,,not tested
 openai,2,0.0,estruxture,compute,canada,0.0,False,,,not tested
 openai,2,0.0,merlin,compute,europe,0.0,False,,,not tested
 openai,2,0.0,bloom_energy,hardware,usa,0.0,False,,,not tested
+openai,2,0.0,nextdc,compute,australie,0.0,False,,,not tested
+openai,2,0.0,prime_dc,compute,usa,0.0,False,,,not tested
 anthropic,1,1.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 anthropic,1,1.0,musk,models,usa,24.1,False,,,not tested
 anthropic,1,1.0,google,compute,usa,16.616,False,,,accounts
@@ -155,7 +162,9 @@ anthropic,1,1.0,dell,hardware,usa,0.516,False,,,not tested
 anthropic,1,1.0,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,1,1.0,cipher,compute,usa,0.38,False,,,accounts
 anthropic,1,1.0,arista,hardware,usa,0.35,False,,,not tested
+anthropic,1,1.0,macquarie_technology,compute,australie,0.12,False,,,not tested
 anthropic,1,1.0,start_campus,compute,europe,0.11,False,,,not tested
+anthropic,1,1.0,whitefiber,compute,usa,0.087,False,,,not tested
 anthropic,1,1.0,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,1,1.0,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,1,1.0,verne,compute,europe,0.0,False,,,not tested
@@ -163,6 +172,7 @@ anthropic,1,1.0,eclairion,compute,europe,0.0,False,,,not tested
 anthropic,1,1.0,nokia,hardware,europe,0.0,False,,,not tested
 anthropic,1,1.0,sk_telecom,compute,coree,0.0,False,,,not tested
 anthropic,1,1.0,everwind,compute,canada,0.0,False,,,not tested
+anthropic,1,1.0,nexus_dc,compute,usa,0.0,False,,,not tested
 anthropic,1,0.5,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 anthropic,1,0.5,musk,models,usa,24.1,False,,,not tested
 anthropic,1,0.5,google,compute,usa,16.616,False,,,accounts
@@ -182,7 +192,9 @@ anthropic,1,0.5,dell,hardware,usa,0.516,False,,,not tested
 anthropic,1,0.5,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,1,0.5,cipher,compute,usa,0.38,False,,,accounts
 anthropic,1,0.5,arista,hardware,usa,0.35,False,,,not tested
+anthropic,1,0.5,macquarie_technology,compute,australie,0.12,False,,,not tested
 anthropic,1,0.5,start_campus,compute,europe,0.11,False,,,not tested
+anthropic,1,0.5,whitefiber,compute,usa,0.087,False,,,not tested
 anthropic,1,0.5,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,1,0.5,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,1,0.5,verne,compute,europe,0.0,False,,,not tested
@@ -190,6 +202,7 @@ anthropic,1,0.5,eclairion,compute,europe,0.0,False,,,not tested
 anthropic,1,0.5,nokia,hardware,europe,0.0,False,,,not tested
 anthropic,1,0.5,sk_telecom,compute,coree,0.0,False,,,not tested
 anthropic,1,0.5,everwind,compute,canada,0.0,False,,,not tested
+anthropic,1,0.5,nexus_dc,compute,usa,0.0,False,,,not tested
 anthropic,1,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 anthropic,1,0.0,musk,models,usa,24.1,False,,,not tested
 anthropic,1,0.0,google,compute,usa,16.616,False,,,accounts
@@ -209,7 +222,9 @@ anthropic,1,0.0,dell,hardware,usa,0.516,False,,,not tested
 anthropic,1,0.0,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,1,0.0,cipher,compute,usa,0.38,False,,,accounts
 anthropic,1,0.0,arista,hardware,usa,0.35,False,,,not tested
+anthropic,1,0.0,macquarie_technology,compute,australie,0.12,False,,,not tested
 anthropic,1,0.0,start_campus,compute,europe,0.11,False,,,not tested
+anthropic,1,0.0,whitefiber,compute,usa,0.087,False,,,not tested
 anthropic,1,0.0,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,1,0.0,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,1,0.0,verne,compute,europe,0.0,False,,,not tested
@@ -217,6 +232,7 @@ anthropic,1,0.0,eclairion,compute,europe,0.0,False,,,not tested
 anthropic,1,0.0,nokia,hardware,europe,0.0,False,,,not tested
 anthropic,1,0.0,sk_telecom,compute,coree,0.0,False,,,not tested
 anthropic,1,0.0,everwind,compute,canada,0.0,False,,,not tested
+anthropic,1,0.0,nexus_dc,compute,usa,0.0,False,,,not tested
 anthropic,2,1.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 anthropic,2,1.0,musk,models,usa,24.1,False,,,not tested
 anthropic,2,1.0,google,compute,usa,16.616,False,,,accounts
@@ -236,7 +252,9 @@ anthropic,2,1.0,dell,hardware,usa,0.516,False,,,not tested
 anthropic,2,1.0,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,2,1.0,cipher,compute,usa,0.38,False,,,accounts
 anthropic,2,1.0,arista,hardware,usa,0.35,False,,,not tested
+anthropic,2,1.0,macquarie_technology,compute,australie,0.12,False,,,not tested
 anthropic,2,1.0,start_campus,compute,europe,0.11,False,,,not tested
+anthropic,2,1.0,whitefiber,compute,usa,0.087,False,,,not tested
 anthropic,2,1.0,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,2,1.0,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,2,1.0,verne,compute,europe,0.0,False,,,not tested
@@ -244,6 +262,7 @@ anthropic,2,1.0,eclairion,compute,europe,0.0,False,,,not tested
 anthropic,2,1.0,nokia,hardware,europe,0.0,False,,,not tested
 anthropic,2,1.0,sk_telecom,compute,coree,0.0,False,,,not tested
 anthropic,2,1.0,everwind,compute,canada,0.0,False,,,not tested
+anthropic,2,1.0,nexus_dc,compute,usa,0.0,False,,,not tested
 anthropic,2,0.5,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 anthropic,2,0.5,musk,models,usa,24.1,False,,,not tested
 anthropic,2,0.5,google,compute,usa,16.616,False,,,accounts
@@ -263,7 +282,9 @@ anthropic,2,0.5,dell,hardware,usa,0.516,False,,,not tested
 anthropic,2,0.5,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,2,0.5,cipher,compute,usa,0.38,False,,,accounts
 anthropic,2,0.5,arista,hardware,usa,0.35,False,,,not tested
+anthropic,2,0.5,macquarie_technology,compute,australie,0.12,False,,,not tested
 anthropic,2,0.5,start_campus,compute,europe,0.11,False,,,not tested
+anthropic,2,0.5,whitefiber,compute,usa,0.087,False,,,not tested
 anthropic,2,0.5,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,2,0.5,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,2,0.5,verne,compute,europe,0.0,False,,,not tested
@@ -271,6 +292,7 @@ anthropic,2,0.5,eclairion,compute,europe,0.0,False,,,not tested
 anthropic,2,0.5,nokia,hardware,europe,0.0,False,,,not tested
 anthropic,2,0.5,sk_telecom,compute,coree,0.0,False,,,not tested
 anthropic,2,0.5,everwind,compute,canada,0.0,False,,,not tested
+anthropic,2,0.5,nexus_dc,compute,usa,0.0,False,,,not tested
 anthropic,2,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 anthropic,2,0.0,musk,models,usa,24.1,False,,,not tested
 anthropic,2,0.0,google,compute,usa,16.616,False,,,accounts
@@ -290,7 +312,9 @@ anthropic,2,0.0,dell,hardware,usa,0.516,False,,,not tested
 anthropic,2,0.0,hut8,compute,usa,0.47,False,,,concentration rule
 anthropic,2,0.0,cipher,compute,usa,0.38,False,,,accounts
 anthropic,2,0.0,arista,hardware,usa,0.35,False,,,not tested
+anthropic,2,0.0,macquarie_technology,compute,australie,0.12,False,,,not tested
 anthropic,2,0.0,start_campus,compute,europe,0.11,False,,,not tested
+anthropic,2,0.0,whitefiber,compute,usa,0.087,False,,,not tested
 anthropic,2,0.0,fractile,hardware,europe,0.05,False,,,not tested
 anthropic,2,0.0,lenovo,hardware,chine,0.0,False,,,not tested
 anthropic,2,0.0,verne,compute,europe,0.0,False,,,not tested
@@ -298,6 +322,7 @@ anthropic,2,0.0,eclairion,compute,europe,0.0,False,,,not tested
 anthropic,2,0.0,nokia,hardware,europe,0.0,False,,,not tested
 anthropic,2,0.0,sk_telecom,compute,coree,0.0,False,,,not tested
 anthropic,2,0.0,everwind,compute,canada,0.0,False,,,not tested
+anthropic,2,0.0,nexus_dc,compute,usa,0.0,False,,,not tested
 both,1,1.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,1,1.0,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,1,1.0,broadcom,hardware,usa,74.2,False,,,accounts
@@ -327,8 +352,10 @@ both,1,1.0,arista,hardware,usa,0.35,False,,,not tested
 both,1,1.0,tsmc,hardware,taiwan,0.2,False,,,not tested
 both,1,1.0,meta,uses,usa,0.15,False,,,accounts
 both,1,1.0,tata,uses,inde,0.15,False,,,not tested
+both,1,1.0,macquarie_technology,compute,australie,0.12,False,,,not tested
 both,1,1.0,start_campus,compute,europe,0.11,False,,,not tested
 both,1,1.0,arm,hardware,europe,0.1,False,,,not tested
+both,1,1.0,whitefiber,compute,usa,0.087,False,,,not tested
 both,1,1.0,fractile,hardware,europe,0.05,False,,,not tested
 both,1,1.0,skhynix,hardware,coree,0.0,False,,,not tested
 both,1,1.0,samsung,hardware,coree,0.0,False,,,not tested
@@ -339,6 +366,8 @@ both,1,1.0,nokia,hardware,europe,0.0,False,,,not tested
 both,1,1.0,sk_telecom,compute,coree,0.0,False,,,not tested
 both,1,1.0,bce,compute,canada,0.0,False,,,not tested
 both,1,1.0,everwind,compute,canada,0.0,False,,,not tested
+both,1,1.0,nextdc,compute,australie,0.0,False,,,not tested
+both,1,1.0,nexus_dc,compute,usa,0.0,False,,,not tested
 both,1,0.5,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,1,0.5,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,1,0.5,broadcom,hardware,usa,74.2,False,,,accounts
@@ -368,8 +397,10 @@ both,1,0.5,arista,hardware,usa,0.35,False,,,not tested
 both,1,0.5,tsmc,hardware,taiwan,0.2,False,,,not tested
 both,1,0.5,meta,uses,usa,0.15,False,,,accounts
 both,1,0.5,tata,uses,inde,0.15,False,,,not tested
+both,1,0.5,macquarie_technology,compute,australie,0.12,False,,,not tested
 both,1,0.5,start_campus,compute,europe,0.11,False,,,not tested
 both,1,0.5,arm,hardware,europe,0.1,False,,,not tested
+both,1,0.5,whitefiber,compute,usa,0.087,False,,,not tested
 both,1,0.5,fractile,hardware,europe,0.05,False,,,not tested
 both,1,0.5,skhynix,hardware,coree,0.0,False,,,not tested
 both,1,0.5,samsung,hardware,coree,0.0,False,,,not tested
@@ -380,6 +411,8 @@ both,1,0.5,nokia,hardware,europe,0.0,False,,,not tested
 both,1,0.5,sk_telecom,compute,coree,0.0,False,,,not tested
 both,1,0.5,bce,compute,canada,0.0,False,,,not tested
 both,1,0.5,everwind,compute,canada,0.0,False,,,not tested
+both,1,0.5,nextdc,compute,australie,0.0,False,,,not tested
+both,1,0.5,nexus_dc,compute,usa,0.0,False,,,not tested
 both,1,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,1,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,1,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.2 bn < 0,accounts
@@ -411,8 +444,10 @@ both,1,0.0,cipher,compute,usa,0.38,False,,,accounts
 both,1,0.0,arista,hardware,usa,0.35,False,,,not tested
 both,1,0.0,meta,uses,usa,0.15,False,,,accounts
 both,1,0.0,tata,uses,inde,0.15,False,,,not tested
+both,1,0.0,macquarie_technology,compute,australie,0.12,False,,,not tested
 both,1,0.0,start_campus,compute,europe,0.11,False,,,not tested
 both,1,0.0,arm,hardware,europe,0.1,False,,,not tested
+both,1,0.0,whitefiber,compute,usa,0.087,False,,,not tested
 both,1,0.0,fractile,hardware,europe,0.05,False,,,not tested
 both,1,0.0,lenovo,hardware,chine,0.0,False,,,not tested
 both,1,0.0,verne,compute,europe,0.0,False,,,not tested
@@ -423,6 +458,8 @@ both,1,0.0,bce,compute,canada,0.0,False,,,not tested
 both,1,0.0,everwind,compute,canada,0.0,False,,,not tested
 both,1,0.0,samsung_electro_mechanics,hardware,coree,0.0,False,,,not tested
 both,1,0.0,nanya_pcb,hardware,taiwan,0.0,False,,,not tested
+both,1,0.0,nextdc,compute,australie,0.0,False,,,not tested
+both,1,0.0,nexus_dc,compute,usa,0.0,False,,,not tested
 both,2,1.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,2,1.0,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,2,1.0,broadcom,hardware,usa,74.2,False,,,accounts
@@ -452,8 +489,10 @@ both,2,1.0,arista,hardware,usa,0.35,False,,,not tested
 both,2,1.0,tsmc,hardware,taiwan,0.2,False,,,not tested
 both,2,1.0,meta,uses,usa,0.15,False,,,accounts
 both,2,1.0,tata,uses,inde,0.15,False,,,not tested
+both,2,1.0,macquarie_technology,compute,australie,0.12,False,,,not tested
 both,2,1.0,start_campus,compute,europe,0.11,False,,,not tested
 both,2,1.0,arm,hardware,europe,0.1,False,,,not tested
+both,2,1.0,whitefiber,compute,usa,0.087,False,,,not tested
 both,2,1.0,fractile,hardware,europe,0.05,False,,,not tested
 both,2,1.0,skhynix,hardware,coree,0.0,False,,,not tested
 both,2,1.0,samsung,hardware,coree,0.0,False,,,not tested
@@ -464,6 +503,8 @@ both,2,1.0,nokia,hardware,europe,0.0,False,,,not tested
 both,2,1.0,sk_telecom,compute,coree,0.0,False,,,not tested
 both,2,1.0,bce,compute,canada,0.0,False,,,not tested
 both,2,1.0,everwind,compute,canada,0.0,False,,,not tested
+both,2,1.0,nextdc,compute,australie,0.0,False,,,not tested
+both,2,1.0,nexus_dc,compute,usa,0.0,False,,,not tested
 both,2,0.5,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,2,0.5,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,2,0.5,broadcom,hardware,usa,74.2,False,,,accounts
@@ -493,8 +534,10 @@ both,2,0.5,arista,hardware,usa,0.35,False,,,not tested
 both,2,0.5,tsmc,hardware,taiwan,0.2,False,,,not tested
 both,2,0.5,meta,uses,usa,0.15,False,,,accounts
 both,2,0.5,tata,uses,inde,0.15,False,,,not tested
+both,2,0.5,macquarie_technology,compute,australie,0.12,False,,,not tested
 both,2,0.5,start_campus,compute,europe,0.11,False,,,not tested
 both,2,0.5,arm,hardware,europe,0.1,False,,,not tested
+both,2,0.5,whitefiber,compute,usa,0.087,False,,,not tested
 both,2,0.5,fractile,hardware,europe,0.05,False,,,not tested
 both,2,0.5,skhynix,hardware,coree,0.0,False,,,not tested
 both,2,0.5,samsung,hardware,coree,0.0,False,,,not tested
@@ -505,6 +548,8 @@ both,2,0.5,nokia,hardware,europe,0.0,False,,,not tested
 both,2,0.5,sk_telecom,compute,coree,0.0,False,,,not tested
 both,2,0.5,bce,compute,canada,0.0,False,,,not tested
 both,2,0.5,everwind,compute,canada,0.0,False,,,not tested
+both,2,0.5,nextdc,compute,australie,0.0,False,,,not tested
+both,2,0.5,nexus_dc,compute,usa,0.0,False,,,not tested
 both,2,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,2,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
 both,2,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.4 bn < 0,accounts
@@ -540,8 +585,10 @@ both,2,0.0,arista,hardware,usa,0.35,False,,,not tested
 both,2,0.0,vast_data,hardware,usa,0.234,False,,,not tested
 both,2,0.0,meta,uses,usa,0.15,False,,,accounts
 both,2,0.0,tata,uses,inde,0.15,False,,,not tested
+both,2,0.0,macquarie_technology,compute,australie,0.12,False,,,not tested
 both,2,0.0,start_campus,compute,europe,0.11,False,,,not tested
 both,2,0.0,arm,hardware,europe,0.1,False,,,not tested
+both,2,0.0,whitefiber,compute,usa,0.087,False,,,not tested
 both,2,0.0,fractile,hardware,europe,0.05,False,,,not tested
 both,2,0.0,lenovo,hardware,chine,0.0,False,,,not tested
 both,2,0.0,edgeconnex,compute,usa,0.0,False,,,not tested
@@ -558,6 +605,9 @@ both,2,0.0,samsung_electro_mechanics,hardware,coree,0.0,False,,,not tested
 both,2,0.0,merlin,compute,europe,0.0,False,,,not tested
 both,2,0.0,bloom_energy,hardware,usa,0.0,False,,,not tested
 both,2,0.0,nanya_pcb,hardware,taiwan,0.0,False,,,not tested
+both,2,0.0,nextdc,compute,australie,0.0,False,,,not tested
+both,2,0.0,nexus_dc,compute,usa,0.0,False,,,not tested
+both,2,0.0,prime_dc,compute,usa,0.0,False,,,not tested
 openai_half,1,1.0,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,1,1.0,oracle,compute,usa,30.0,False,,,accounts
 openai_half,1,1.0,microsoft,compute,usa,28.5,False,,,accounts
@@ -576,6 +626,7 @@ openai_half,1,1.0,tata,uses,inde,0.075,False,,,not tested
 openai_half,1,1.0,arm,hardware,europe,0.025,False,,,not tested
 openai_half,1,1.0,skhynix,hardware,coree,0.0,False,,,not tested
 openai_half,1,1.0,samsung,hardware,coree,0.0,False,,,not tested
+openai_half,1,1.0,nextdc,compute,australie,0.0,False,,,not tested
 openai_half,1,0.5,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,1,0.5,oracle,compute,usa,30.0,False,,,accounts
 openai_half,1,0.5,microsoft,compute,usa,28.5,False,,,accounts
@@ -594,6 +645,7 @@ openai_half,1,0.5,tata,uses,inde,0.075,False,,,not tested
 openai_half,1,0.5,arm,hardware,europe,0.025,False,,,not tested
 openai_half,1,0.5,skhynix,hardware,coree,0.0,False,,,not tested
 openai_half,1,0.5,samsung,hardware,coree,0.0,False,,,not tested
+openai_half,1,0.5,nextdc,compute,australie,0.0,False,,,not tested
 openai_half,1,0.0,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,1,0.0,oracle,compute,usa,30.0,False,,,accounts
 openai_half,1,0.0,microsoft,compute,usa,28.5,False,,,accounts
@@ -612,6 +664,7 @@ openai_half,1,0.0,tata,uses,inde,0.075,False,,,not tested
 openai_half,1,0.0,arm,hardware,europe,0.025,False,,,not tested
 openai_half,1,0.0,skhynix,hardware,coree,0.0,False,,,not tested
 openai_half,1,0.0,samsung,hardware,coree,0.0,False,,,not tested
+openai_half,1,0.0,nextdc,compute,australie,0.0,False,,,not tested
 openai_half,2,1.0,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,2,1.0,oracle,compute,usa,30.0,False,,,accounts
 openai_half,2,1.0,microsoft,compute,usa,28.5,False,,,accounts
@@ -630,6 +683,7 @@ openai_half,2,1.0,tata,uses,inde,0.075,False,,,not tested
 openai_half,2,1.0,arm,hardware,europe,0.025,False,,,not tested
 openai_half,2,1.0,skhynix,hardware,coree,0.0,False,,,not tested
 openai_half,2,1.0,samsung,hardware,coree,0.0,False,,,not tested
+openai_half,2,1.0,nextdc,compute,australie,0.0,False,,,not tested
 openai_half,2,0.5,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,2,0.5,oracle,compute,usa,30.0,False,,,accounts
 openai_half,2,0.5,microsoft,compute,usa,28.5,False,,,accounts
@@ -648,6 +702,7 @@ openai_half,2,0.5,tata,uses,inde,0.075,False,,,not tested
 openai_half,2,0.5,arm,hardware,europe,0.025,False,,,not tested
 openai_half,2,0.5,skhynix,hardware,coree,0.0,False,,,not tested
 openai_half,2,0.5,samsung,hardware,coree,0.0,False,,,not tested
+openai_half,2,0.5,nextdc,compute,australie,0.0,False,,,not tested
 openai_half,2,0.0,broadcom,hardware,usa,35.0,False,,,accounts
 openai_half,2,0.0,oracle,compute,usa,30.0,False,,,accounts
 openai_half,2,0.0,microsoft,compute,usa,28.5,False,,,accounts
@@ -666,3 +721,4 @@ openai_half,2,0.0,tata,uses,inde,0.075,False,,,not tested
 openai_half,2,0.0,arm,hardware,europe,0.025,False,,,not tested
 openai_half,2,0.0,skhynix,hardware,coree,0.0,False,,,not tested
 openai_half,2,0.0,samsung,hardware,coree,0.0,False,,,not tested
+openai_half,2,0.0,nextdc,compute,australie,0.0,False,,,not tested

@@ -1,14 +1,14 @@
 lender_id,label,lender_type,lender_type_fr,region,dataset_node,note_en,note_fr,bn_mid_counted,n_rows
-bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,589.8761439724121,134.0
+bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,592.863239423878,144.0
 money_market,Commercial paper buyers,bond_market,marché obligataire,world,,short-term commercial paper,papier commercial à court terme,0.0,1.0
-bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées,85.16735548321218,37.0
+bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées,85.16735548321218,40.0
 bank_syndicate_fr,French-led bank syndicate,bank,banque,europe,,"Bpifrance (public), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB","Bpifrance (publique), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB",0.83,1.0
 jpmorgan,JPMorgan Chase,bank,banque,usa,,,,63.617,17.0
 mufg,MUFG,bank,banque,japon,,,,5.803,6.0
 morgan_stanley,Morgan Stanley,bank,banque,usa,,,,21.144,14.0
 goldman_sachs,Goldman Sachs,bank,banque,usa,,,,44.5,8.0
 citi,Citibank,bank,banque,usa,,,,28.395240762971856,4.0
-blackstone,Blackstone,private_credit,crédit privé,usa,,,,3.9349999999999996,2.0
+blackstone,Blackstone,private_credit,crédit privé,usa,,,,3.9349999999999996,3.0
 magnetar,Magnetar,private_credit,crédit privé,usa,,also an early CoreWeave shareholder,aussi actionnaire de la première heure de CoreWeave,0.195,1.0
 valor,Valor Equity Partners,private_credit,crédit privé,usa,,equipment lessor to SpaceX/xAI; its founder sits on SpaceX's board,bailleur d'équipement de SpaceX/xAI ; son fondateur siège au conseil de SpaceX,12.897,1.0
 apollo,Apollo Global Management,private_credit,crédit privé,usa,,,,43.5,4.0
@@ -20,7 +20,7 @@ oem_undisclosed,Equipment makers (not named),supplier,fournisseur,world,,origina
 broadcom,Broadcom,supplier,fournisseur,usa,broadcom,lessor and note facility to Anthropic,bailleur et facilité de billets pour Anthropic,0.0,4.0
 google,Google,supplier,fournisseur,usa,google,convertible note facility to Anthropic; guarantor of Fluidstack's leases,facilité de billets convertibles pour Anthropic ; garant des loyers de Fluidstack,0.0,1.0
 amazon,Amazon,supplier,fournisseur,usa,amazon,rollover notes from its investment in Anthropic,billets issus de son investissement dans Anthropic,0.0,3.0
-undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,22.595858702466252,38.0
+undisclosed_lenders,Lenders not published,undisclosed,non publié,world,,,,22.595858702466252,40.0
 dc_lessors,Data-centre lessors,lessor,bailleur,world,,owners of leased data centres (lease commitments not yet commenced),propriétaires des centres de données loués (baux pas encore commencés),0.0,13.0
 beignet_investor,Beignet Investor LLC (Hyperion),vehicle,véhicule,usa,,beneficiary of Meta's residual value guarantee,bénéficiaire de la garantie de valeur résiduelle de Meta,0.0,1.0
 wulf_compute,WULF Compute (TeraWulf),vehicle,véhicule,usa,,beneficiary of Google's backstop,bénéficiaire de la garantie de Google,0.0,1.0
@@ -57,7 +57,7 @@ hk_banks,"Hong Kong bank group (BOCHK, HSBC, Standard Chartered, CCB Asia, Chong
 shkp,Sun Hung Kai Properties (parent of SUNeVision),vehicle,véhicule,chine,,parent company lending to its listed subsidiary,maison mère qui prête à sa filiale cotée,0.0,1.0
 cdb,China Development Bank,public,public,chine,,state policy bank,banque publique de développement,0.0,1.0
 china_exim,Export-Import Bank of China,public,public,chine,,state policy bank,banque publique de politique commerciale,0.0,1.0
-johor_banks,"Johor data-centre bank group (OCBC, Maybank, DBS, UOB, CIMB, Crédit Agricole CIB, Standard Chartered)",bank,banque,world,,lenders of DayOne's two Johor loans,prêteurs des deux prêts de DayOne à Johor,3.67,2.0
+johor_banks,"Johor data-centre bank group (OCBC, Maybank, DBS, UOB, CIMB, Crédit Agricole CIB, Standard Chartered)",bank,banque,world,,lenders of DayOne's two Johor loans,prêteurs des deux prêts de DayOne à Johor,3.67,3.0
 uob_syndicate,"UOB-led syndicate (UOB Malaysia, OCBC, Standard Chartered Malaysia, CIMB)",bank,banque,world,,green loan for STT GDC's Johor campus,prêt vert du campus de STT GDC à Johor,1.37,1.0
 bit_group,BIT Group (Matrixport),private_credit,crédit privé,world,,"related party of Bitdeer, lender of collateralized loans","partie liée de Bitdeer, prêteur de crédits garantis",0.0,1.0
 nvidia,Nvidia,supplier,fournisseur,usa,nvidia,"supplier that buys a customer's convertible bonds (MediaTek, 2026)","fournisseur qui achète les obligations convertibles d'un client (MediaTek, 2026)",3.5,1.0
@@ -70,3 +70,6 @@ scotiabank_nbf,Scotiabank and National Bank Financial,bank,banque,canada,,underw
 desjardins_syndicate,"Desjardins Group (with Scotiabank, Export Development Canada)",bank,banque,canada,,syndicate of QScale's 2024 credit facility; EDC is a federal Crown corporation,syndicat de la ligne de crédit de QScale (2024) ; EDC est une société d'État fédérale,0.0,2.0
 bofa_syndicate,"Bank of America, N.A. (agent) and lender syndicate",bank,banque,usa,,administrative agent of Celestica's credit facility; other lenders not named in the 10-Q,agent administratif de la ligne de crédit de Celestica ; les autres prêteurs ne sont pas nommés dans le 10-Q,0.0,0.0
 ifc,International Finance Corporation (IFC),public,public,world,,"private-sector lending arm of the World Bank Group, owned by its member states","bras de prêt au secteur privé du groupe de la Banque mondiale, détenu par ses États membres",0.0,1.0
+bndes,BNDES (Brazilian Development Bank),public,public,amerique_latine,,state-owned development bank of Brazil; loans to Scala Data Centers,banque publique brésilienne de développement ; prêts à Scala Data Centers,0.07117307941443192,1.0
+zankore_banks,"Zankore lenders (Citi, ING, Natixis CIB, Qatar National Bank, UOB)",bank,banque,world,,senior mandated lead arrangers of the up to $3.1 bn term loan of Zankore (Sept. 2026),"arrangeurs principaux du prêt à terme d’au plus 3,1 Md$ de Zankore (sept. 2026)",0.0,1.0
+bank_syndicate_fr_ulis,"French bank syndicate (Mistral, Les Ulis)",bank,banque,europe,,"BNP Paribas, Crédit Agricole CIB, Natixis CIB, HSBC, La Banque Postale, Bpifrance (public)","BNP Paribas, Crédit Agricole CIB, Natixis CIB, HSBC, La Banque Postale, Bpifrance (publique)",0.2457857,1.0

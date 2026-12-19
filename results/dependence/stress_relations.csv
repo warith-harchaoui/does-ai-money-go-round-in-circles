@@ -10,7 +10,8 @@ openai_default,g42,openai,seller_on_client,cloud,3,835.988,415.369,0.491,0.0
 openai_default,google,openai,seller_on_client,cloud,23,832.73,406.496,0.48,0.0
 openai_default,meta,openai,seller_on_client,application,2,364.489,98.789,0.262,0.0
 openai_default,microsoft,openai,seller_on_client,cloud,19,792.683,412.796,0.515,0.0
-openai_default,nvidia,openai,seller_on_client,chip_design,47,841.27,206.51,0.248,0.0
+openai_default,nextdc,openai,seller_on_client,datacenter_host,0,180.335,843.968,4.629,663.633
+openai_default,nvidia,openai,seller_on_client,chip_design,54,841.27,206.51,0.248,0.0
 openai_default,oracle,openai,seller_on_client,cloud,9,742.347,406.201,0.548,0.0
 openai_default,samsung,openai,seller_on_client,memory,9,822.632,207.11,0.246,0.0
 openai_default,skhynix,openai,seller_on_client,memory,5,836.64,203.875,0.244,0.0

@@ -1,7 +1,7 @@
 """The results stay those of the published study: every file of results/ is recomputed and compared with its hash.
 
 ``tests/results.sha256`` holds the SHA-256 of every file of ``results/`` as published. The test recomputes them all
-(``make all``, ``make cascade``, ``make dependence`` without their figures) and compares. The Monte Carlo draws,
+(``make all``, ``make dependence``, ``make cascade`` without their figures) and compares. The Monte Carlo draws,
 recomputed, must match the published files to a relative 1e-9 instead of to the byte. A change of a result that is
 meant becomes a new line of that file, written by ``make manifest``; review reads it like any other change.
 
@@ -107,7 +107,8 @@ def test_results_unchanged():
     stale = sorted(p for p, b in published.items() if b is None)
     assert not stale, f"differs from the manifest before recomputing: {stale}"
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
-    for mod in ("csai.measures", "csai.debt", "csai.cascade", "csai.dependence"):
+    # csai.cascade reads the stress test that csai.dependence writes, so the dependence runs first
+    for mod in ("csai.measures", "csai.debt", "csai.dependence", "csai.cascade"):
         subprocess.run([sys.executable, "-m", mod], cwd=ROOT, env=env, check=True, capture_output=True)
     got = digests()
     changed = sorted(k for k in want if got.get(k) != want[k]

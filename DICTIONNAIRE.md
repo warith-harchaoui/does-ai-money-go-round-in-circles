@@ -3,7 +3,7 @@
 Chaque table de `data/` et de `results/`, colonne par colonne. Les montants sont en milliards de dollars. Les tables
 de `results/` sont calculées à partir de `data/` par `make all` ; rien n'y est modifié à la main.
 
-## `nodes.csv` (553 lignes, une par entreprise)
+## `nodes.csv` (661 lignes, une par entreprise)
 
 | colonne | sens |
 |---|---|
@@ -18,7 +18,7 @@ de `results/` sont calculées à partir de `data/` par `make all` ; rien n'y est
 | `value_bn_usd` | valeur en milliards de dollars à la date `value_date` (clôture du 20 novembre 2026 pour les cotées) |
 | `value_source_url` | source de la valeur |
 
-## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 1 340)
+## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, 1 416)
 
 | colonne | sens |
 |---|---|
@@ -66,7 +66,7 @@ corrige les lignes que les règles classent mal, une ligne par flux. Une case vi
 | `quote` | les mots qui tranchent, copiés de la note `calculation_en` du flux, qui cite ou lit la source (`make check` les y retrouve) |
 | `reason` | pourquoi les règles se trompent |
 
-## `results/tables/flows_nature.csv` (une ligne par flux entre entreprises, 1 340)
+## `results/tables/flows_nature.csv` (une ligne par flux entre entreprises, 1 416)
 
 Écrite par `make results` (`csai.nature`). Les colonnes reprises de `flows_companies.csv` gardent leur sens.
 
@@ -85,7 +85,7 @@ compté un an, en milliards de dollars. `by_nature_bn` et `by_nature_n` donnent 
 repose sur un plafond, sur une estimation et sur des flux annuels. Les trois se recouvrent parfois. `crosstab_bn`
 croise chacun avec la nature.
 
-## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 345)
+## `flows_states.csv` (un flux impliquant un État ou un véhicule public par ligne, 361)
 
 | colonne | sens |
 |---|---|
@@ -145,12 +145,12 @@ les acheteurs du relevé promettent à ce vendeur (`share_of_seller_inflow`) et 
 vendeur (`promised_over_value`).
 
 
-## `debt/instruments.csv` (367 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
+## `debt/instruments.csv` (387 lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
 
 | colonne | sens |
 |---|---|
 | `debt_id` | D001 à D100 |
-| `final_borrower` | l'entreprise dont l'argent construit la capacité d'IA et dont les paiements le remboursent : un identifiant de `data/nodes.csv`, ou `firmus`, `sharonai` (hors des 553 entreprises), ou `undisclosed` quand l'emprunteur n'est pas nommé |
+| `final_borrower` | l'entreprise dont l'argent construit la capacité d'IA et dont les paiements le remboursent : un identifiant de `data/nodes.csv`, ou `undisclosed` quand l'emprunteur n'est pas nommé |
 | `borrower_vehicle`, `vehicle_label` | l'emprunteur juridique quand c'est un véhicule (coentreprise, SPV, promoteur, mineur), sinon vide |
 | `instrument` | la nature de l'instrument, en code anglais : obligations (`bond`, `convertible_bond`, `exchangeable_bond`, `project_bond`, `abs`), prêts (`term_loan`, `project_loan`, `construction_loan`, `bridge_loan`, `mezzanine_loan`, `gpu_backed_loan`, `margin_loan`, `nav_loan`, `concessional_loan`, `government_loan`, `revolving_credit`, `credit_facility`, `commercial_paper`), crédit de fournisseur ou de client (`vendor_financing`, `vendor_convertible_note(_facility)`, `equipment_financing`, `equipment_lease_financing`, `customer_deposit_loan`, `sale_leaseback`), garanties (`lease_guarantee`, `lease_backstop`, `backstop_commitment`, `capacity_buyback_commitment`, `credit_support_guarantee`, `loan_guarantee`, `financial_guarantee`, `repurchase_guarantee`, `residual_value_guarantee`) et `lease` (bail) |
 | `layer` | `debt` (dû aujourd'hui : la seule couche jamais additionnée comme dette), `undrawn` (non tiré), `contingent` (garantie), `lease_commitment` (loyers de baux pas encore commencés), `repaid` (remboursé), `converted` (converti), `talks` (en discussion) |
@@ -177,7 +177,7 @@ vendeur (`promised_over_value`).
 
 | fichier | contenu |
 |---|---|
-| `lenders.csv` | 71 prêteurs : identifiant, nom, type par défaut, région, `dataset_node` quand le prêteur est l'une des 553 entreprises |
+| `lenders.csv` | 74 prêteurs : identifiant, nom, type par défaut, région, `dataset_node` quand le prêteur est l'une des 661 entreprises |
 | `tranches.csv` | 203 tranches obligataires copiées des fiches de prix et des avis d'émission : émetteur, date, devise, année d'échéance, taux variable, principal (Md, devise locale), coupon |
 | `maturities.csv` | échéanciers de remboursement des dépôts réglementaires (Oracle, CoreWeave, Meta, SpaceX) |
 | `equity_raises.csv` | capital levé en bourse par les mêmes entreprises (hors relevé), pour la comparaison dette-capital |
