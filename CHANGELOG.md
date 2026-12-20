@@ -7,10 +7,10 @@ A version is frozen on one date, the date its tables reflect. The counting rules
 ## 2.0.0, frozen on 20 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
-that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->732<!-- /n --> companies in 16 study zones
-and 40 countries, <!-- n:flows_companies -->1,502<!-- /n --> flows between companies
-(<!-- n:flows_companies_current -->1,315<!-- /n --> current), <!-- n:flows_states -->362<!-- /n --> rows of public
-money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->742<!-- /n --> companies in 16 study zones
+and 40 countries, <!-- n:flows_companies -->1,569<!-- /n --> flows between companies
+(<!-- n:flows_companies_current -->1,369<!-- /n --> current), <!-- n:flows_states -->363<!-- /n --> rows of public
+money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
 
 ### Data
 
@@ -60,9 +60,9 @@ money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
-`results/debt.json`. The run at the freeze, on 20 December 2026 with 732 companies, gives $3,441 billion of
-current purchases, a round-trip share of 5.9%, 57.6% of purchases by the two labs and $1,079 billion of AI-related
-debt at the mid reading (on 19 December, with 724 companies: $3,432 billion and 57.7%). On 1 December 2026, with 80 companies, the yearly round-trip share stood at
+`results/debt.json`. The run at the freeze, on 20 December 2026 with 742 companies, gives $3,543 billion of
+current purchases, a round-trip share of 5.8%, 56.0% of purchases by the two labs and $1,079 billion of AI-related
+debt at the mid reading (earlier that day, with 732 companies: $3,441 billion, 5.9% and 57.6%; on 19 December, with 724 companies: $3,432 billion and 57.7%). On 1 December 2026, with 80 companies, the yearly round-trip share stood at
 16.6%.
 
 ### Documentation
