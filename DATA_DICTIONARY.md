@@ -241,7 +241,8 @@ A measure of concentration and debt, distinct from the dependence ratio of `depe
 
 | file | one row per | columns |
 |---|---|---|
-| `finances.csv` | seller filing with the SEC | written by `tools/cascade_finances.py` from `data/sec/`: `company` (node), `filer`, `period_end`, `span` (last four quarters, or last fiscal year), `revenue_bn`, `ocf_bn` (net cash from operating activities), `cash_bn` (cash and cash equivalents), `liquidity_bn` (cash plus short-term investments or current marketable securities), `cash_date`, `form`, `accession`, `source_url`, `prepay_next_bn` (customer prepayments and deposits announced for the coming quarter, CoreWeave only), `prepay_source_url`; billions of USD |
+| `finances.csv` | seller with filed accounts | written by `tools/cascade_finances.py` from `data/sec/` and from `finances_filed.csv` (converted at the ECB rate of the period end): `company` (node), `filer`, `period_end`, `span` (last four quarters, or last fiscal year), `revenue_bn`, `ocf_bn` (net cash from operating activities), `cash_bn` (cash and cash equivalents), `liquidity_bn` (cash plus short-term investments or current marketable securities), `cash_date`, `form`, `accession`, `source_url`, `prepay_next_bn` (customer prepayments and deposits announced for the coming quarter, CoreWeave only), `prepay_source_url`; billions of USD |
+| `finances_filed.csv` | seller filing outside the SEC (Al Moammar, Larsen & Toubro, Datasection) | entered by hand from the filed accounts: `company`, `filer`, `period_end`, `span`, `currency`, `revenue_m`, `ocf_m`, `cash_m`, `liquidity_m` (millions of the filing's currency), `cash_date`, `form`, `source_url`, `quote` |
 
 `python -m csai.cascade` (or `make cascade`) writes `results/cascade/` and `results/cascade.json`:
 

@@ -36,10 +36,10 @@ its market value or last valuation (``nodes.csv``) and ``raise`` the share of it
 shares within the horizon when open (a draw between 0 and 20 %), scaled by the same roll-over lever: an open market
 lends to a large group whose cushion falls short for a year, a closed one does not. ``prepay`` is the amount of customer prepayments the company announced for the coming quarter (``finances.csv``, CoreWeave only), kept for the buyers that still pay. ``v`` fails when ``cover < 0``; the
 failure is counted as caused by the shock only when the same draw, without the shock and with every maturity rolled
-over, does not fail. Companies with published accounts (``finances.csv``) take that test. The compute companies without
-published accounts (``DATASET_ONLY``) fail when the failed buyers hold at least half of the yearly promises they receive
-(a draw between 40 and 60 %): a rule on concentration, stated as such. Every other company (large groups that do not
-file with the SEC, users) loses revenue and is not tested.
+over, does not fail. Companies with published accounts (``finances.csv``: filed with the SEC, or elsewhere for Al
+Moammar, Larsen & Toubro and Datasection) take that test. The compute companies without published accounts (``DATASET_ONLY``) fail when the failed buyers hold at least half of the yearly promises they receive
+(a draw between 40 and 60 %): a rule on concentration, stated as such. Every other company (large groups whose
+accounts are not in ``finances.csv``, users) loses revenue and is not tested.
 
 Assumptions without a source, each drawn in a range and each also run at its ends (``sensitivity.csv``): the duration of
 a promise whose duration is not published, the share of a lost promise already in today's revenue (sellers without a
@@ -96,7 +96,7 @@ SCENARIOS = {"openai": {"openai": 1.0}, "anthropic": {"anthropic": 1.0},
 CHIPMAKERS = ("nvidia", "amd", "broadcom")   # the chip designers that file with the SEC
 # compute companies without published accounts: tested by the concentration rule (``theta``), not by their cash
 DATASET_ONLY = ("nscale", "fluidstack", "lambda", "crusoe", "tensorwave", "vultr", "together", "hut8", "cerebras",
-                "volta")
+                "volta", "start_campus", "yotta")
 # the layers of the dataset, with their French and English labels
 GROUPS = {"hardware": "matériel / hardware", "compute": "calcul / compute", "models": "modèles / models",
           "uses": "usages / uses"}

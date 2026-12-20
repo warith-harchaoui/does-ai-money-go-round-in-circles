@@ -2,7 +2,10 @@
 
 Run from the repository root: ``python tools/cascade_finances.py``. Reads the XBRL company facts saved in data/sec/
 (https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json, fetched on 3, 9 and 10 December 2026, Galaxy on 13 December) and writes
-data/cascade/finances.csv, one row per filer.
+data/cascade/finances.csv, one row per filer. The sellers that file
+elsewhere (Tadawul, the Indian exchanges, EDINET) are read from data/cascade/finances_filed.csv, written by hand from
+their filed accounts (amounts in millions of the filing's currency, with the document and a quote) and converted to
+US dollars at the ECB reference rate of the period end (``csai.debt.usd_per_unit``, the dollar peg for the riyal).
 
 Four figures, in billions of US dollars, from the last four filed quarters (the last fiscal year when fewer than
 four quarters are filed, as for Nebius, which files a 20-F):
@@ -40,6 +43,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "sec"
 OUT = ROOT / "data" / "cascade" / "finances.csv"
+# accounts filed outside the SEC, entered by hand from the filing, millions of the filing's currency
+FILED = ROOT / "data" / "cascade" / "finances_filed.csv"
 # node of the study -> (file in data/sec, CIK)
 FILERS = {"nvidia": ("nvidia", 1045810), "amd": ("amd", 2488), "broadcom": ("broadcom", 1730168),
           "microsoft": ("microsoft", 789019), "amazon": ("amazon", 1018724), "google": ("alphabet", 1652044),
@@ -209,6 +214,36 @@ def total_revenue(g: dict) -> tuple[float, dict, str]:
     return best
 
 
+def filed_elsewhere() -> list[dict]:
+    """Read the accounts filed outside the SEC from ``FILED`` and convert them to billions of US dollars.
+
+    Returns
+    -------
+    list[dict]
+        One row per company in the columns of ``finances.csv``; ``accession`` stays empty, ``source_url`` is the filed
+        document; an empty list when ``FILED`` does not exist.
+    """
+    if not FILED.exists():
+        return []
+    # imported here: the SEC rows need neither pandas nor the ECB rates
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from csai import debt as dbt
+    fx = dbt.fx_rates()
+    rows = []
+    with FILED.open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            # US dollars per unit at the period end, then millions to billions
+            k = dbt.usd_per_unit(fx, r["currency"], r["period_end"]) / 1e3
+            bn = lambda col: round(float(r[col]) * k, 3)
+            rows.append({"company": r["company"], "filer": r["filer"], "period_end": r["period_end"], "span": r["span"],
+                         "revenue_bn": bn("revenue_m"), "ocf_bn": bn("ocf_m"), "cash_bn": bn("cash_m"),
+                         "liquidity_bn": bn("liquidity_m") if r["liquidity_m"] else bn("cash_m"),
+                         "cash_date": r["cash_date"], "form": r["form"], "accession": "", "source_url": r["source_url"],
+                         "prepay_next_bn": "", "prepay_source_url": ""})
+    return rows
+
+
 def main() -> None:
     """Read the revenue, operating cash flow, cash and liquidity of every filer and write ``data/cascade/finances.csv``.
 
@@ -262,6 +297,7 @@ def main() -> None:
                      "accession": accn,
                      "source_url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/",
                      "prepay_next_bn": PREPAY.get(node, ("", ""))[0], "prepay_source_url": PREPAY.get(node, ("", ""))[1]})
+    rows += filed_elsewhere()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))

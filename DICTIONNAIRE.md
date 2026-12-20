@@ -236,7 +236,8 @@ Une mesure de concentration et de dette, distincte du ratio de dépendance de `d
 
 | fichier | une ligne par | colonnes |
 |---|---|---|
-| `finances.csv` | vendeur qui dépose à la SEC | écrit par `tools/cascade_finances.py` à partir de `data/sec/` : `company` (nœud), `filer`, `period_end`, `span` (quatre derniers trimestres, ou dernier exercice), `revenue_bn`, `ocf_bn` (flux de trésorerie d'exploitation), `cash_bn` (trésorerie et équivalents), `liquidity_bn` (trésorerie plus placements à court terme ou titres négociables courants), `cash_date`, `form`, `accession`, `source_url`, `prepay_next_bn` (paiements anticipés et dépôts de clients annoncés pour le trimestre suivant, CoreWeave seulement), `prepay_source_url` ; milliards de dollars |
+| `finances.csv` | vendeur aux comptes déposés | écrit par `tools/cascade_finances.py` à partir de `data/sec/` et de `finances_filed.csv` (converti au taux BCE de la fin de période) : `company` (nœud), `filer`, `period_end`, `span` (quatre derniers trimestres, ou dernier exercice), `revenue_bn`, `ocf_bn` (flux de trésorerie d'exploitation), `cash_bn` (trésorerie et équivalents), `liquidity_bn` (trésorerie plus placements à court terme ou titres négociables courants), `cash_date`, `form`, `accession`, `source_url`, `prepay_next_bn` (paiements anticipés et dépôts de clients annoncés pour le trimestre suivant, CoreWeave seulement), `prepay_source_url` ; milliards de dollars |
+| `finances_filed.csv` | vendeur qui dépose hors de la SEC (Al Moammar, Larsen & Toubro, Datasection) | relevé à la main dans les comptes déposés : `company`, `filer`, `period_end`, `span`, `currency`, `revenue_m`, `ocf_m`, `cash_m`, `liquidity_m` (millions de la devise du dépôt), `cash_date`, `form`, `source_url`, `quote` |
 
 `python -m csai.cascade` (ou `make cascade`) écrit `results/cascade/` et `results/cascade.json` :
 
