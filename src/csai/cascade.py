@@ -95,7 +95,8 @@ SCENARIOS = {"openai": {"openai": 1.0}, "anthropic": {"anthropic": 1.0},
              "both": {"openai": 1.0, "anthropic": 1.0}, "openai_half": {"openai": 0.5}}
 CHIPMAKERS = ("nvidia", "amd", "broadcom")   # the chip designers that file with the SEC
 # compute companies without published accounts: tested by the concentration rule (``theta``), not by their cash
-DATASET_ONLY = ("nscale", "fluidstack", "lambda", "crusoe", "tensorwave", "vultr", "together", "hut8", "cerebras")
+DATASET_ONLY = ("nscale", "fluidstack", "lambda", "crusoe", "tensorwave", "vultr", "together", "hut8", "cerebras",
+                "volta")
 # the layers of the dataset, with their French and English labels
 GROUPS = {"hardware": "matériel / hardware", "compute": "calcul / compute", "models": "modèles / models",
           "uses": "usages / uses"}
