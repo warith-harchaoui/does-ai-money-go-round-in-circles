@@ -63,6 +63,10 @@ LAYERS = ["hardware", "compute", "models", "uses"]
 # per setting, enough for stable 5th and 95th percentiles.
 RNG_SEED = 20261122
 N_DRAWS = 2000
+# Date at which the study's tables are frozen; a company value dated more than STALE_YEARS before it is flagged
+# ``value_stale`` in results/tables/inventory_nodes.csv (decision 7 of the census: an old value is said to be old).
+STUDY_DATE = "2026-12-20"
+STALE_YEARS = 2
 
 
 # --------------------------------------------------------------------------- loading and valuing
@@ -577,6 +581,49 @@ def summarize(mc: pd.DataFrame) -> dict:
 
 
 # --------------------------------------------------------------------------- the descriptive tables
+def node_inventory(nodes: pd.DataFrame, fc: pd.DataFrame, as_of: str = STUDY_DATE) -> pd.DataFrame:
+    """Tabulate, for each company of ``nodes.csv``, how many flows between companies name it and how old its value is.
+
+    Parameters
+    ----------
+    nodes : pandas.DataFrame
+        The companies, with ``id``, ``label``, ``layer``, ``region``, ``country``, ``value_measure``,
+        ``value_bn_usd`` and ``value_date``.
+    fc : pandas.DataFrame
+        Flows between companies, with ``source``, ``target`` and ``current``.
+    as_of : str, default STUDY_DATE
+        The date the age of each value is measured at, ``YYYY-MM-DD``.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per company, in the order of ``nodes``: ``id``, ``label``, ``layer``, ``region``, ``country``,
+        ``value_measure``, ``value_bn_usd``, ``value_date``, ``value_stale`` (True when ``value_date`` is more
+        than ``STALE_YEARS`` years before ``as_of``; False when the value has no date), ``n_flows`` (flows of
+        ``fc``, any status, in which the company pays or is paid) and ``n_flows_current`` (the current ones).
+
+    Notes
+    -----
+    A flow from a company to itself counts once for that company. A company with ``n_flows`` at 0 passed the
+    census threshold, yet no sourced flow links it to another company of the dataset: its money, if any, goes
+    through ``flows_states.csv`` or the debt layer.
+    """
+    # Each flow counted once per company it names: the source, plus the target when it differs from the source.
+    named = pd.concat([fc[["source", "current"]].rename(columns={"source": "id"}),
+                       fc.loc[fc.source != fc.target, ["target", "current"]].rename(columns={"target": "id"})])
+    n_all = named.groupby("id").size()
+    n_cur = named[named.current.astype(bool)].groupby("id").size()
+    t = nodes[["id", "label", "layer", "region", "country", "value_measure", "value_bn_usd", "value_date"]].copy()
+    t["n_flows"] = t.id.map(n_all).fillna(0).astype(int)
+    t["n_flows_current"] = t.id.map(n_cur).fillna(0).astype(int)
+    # Stale: the value is dated before as_of minus STALE_YEARS years; a missing or unreadable date gives NaT, which
+    # compares False.
+    limit = pd.Timestamp(as_of) - pd.DateOffset(years=STALE_YEARS)
+    t["value_stale"] = pd.to_datetime(t.value_date, errors="coerce") < limit
+    return t[["id", "label", "layer", "region", "country", "value_measure", "value_bn_usd", "value_date",
+              "value_stale", "n_flows", "n_flows_current"]]
+
+
 def layer_matrix(fc: pd.DataFrame, v: pd.Series, layers: list[str], kind: str) -> pd.DataFrame:
     """Sum the flows of one kind from each layer to each layer.
 
@@ -916,8 +963,10 @@ def main() -> None:
 
     Notes
     -----
-    Also prints the headline sections of ``measures.json`` (inventory, investment links, break-even, labs'
-    balance), the Monte Carlo summaries and the deterministic measures.
+    ``results/tables/inventory_nodes.csv`` (:func:`node_inventory`) gives one row per company of ``nodes.csv``
+    with its number of flows and whether its value is stale. Also prints the headline sections of
+    ``measures.json`` (inventory, investment links, break-even, labs' balance), the Monte Carlo summaries and the
+    deterministic measures.
     """
     TAB.mkdir(parents=True, exist_ok=True)
     nodes, fc, fs, anchors = load()
@@ -933,6 +982,8 @@ def main() -> None:
     inv = fc.assign(v=value(fc, "mid", 1)).groupby(["kind", "status"]).agg(
         n=("flow_id", "size"), disclosed=("disclosed", "sum"), bn_mid_H1=("v", "sum"))
     inv.to_csv(TAB / "inventory_companies.csv")
+    # One row per company of nodes.csv: its number of flows between companies and whether its value is stale.
+    node_inventory(nodes, fc).to_csv(TAB / "inventory_nodes.csv", index=False)
     out["inventory"] = {
         "flows": len(fc), "current": int(cur.sum()), "companies": len(ids),
         "current_disclosed": int((cur & fc.disclosed).sum()),

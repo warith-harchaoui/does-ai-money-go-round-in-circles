@@ -2,8 +2,12 @@
 PY ?= python3
 export PYTHONPATH := src
 
-.PHONY: all results debt dependence cascade figures check test manifest
+.PHONY: all everything results debt dependence cascade figures check counts test manifest
 all: results debt
+# everything recomputes every result, redraws every figure, rewrites the manifest, then runs the tests (20 to 60
+# minutes). The order matters: results before debt (debt reads exposure_sellers_H1.csv), dependence before cascade
+# (cascade reads stress_relations.csv), figures after both. Run it serially (no -j).
+everything: all dependence cascade figures manifest test
 
 # results also writes results/tables/flows_nature.csv, the nature of every amount (csai.nature)
 results:  ; $(PY) -m csai.measures
@@ -13,6 +17,8 @@ dependence: ; $(PY) -m csai.dependence && $(PY) -m csai.figdependence
 cascade: dependence ; $(PY) -m csai.cascade && $(PY) -m csai.figcascade
 figures:  ; $(PY) -m csai.figures && $(PY) -m csai.figmobile && $(PY) tools/tidy_svg.py
 check:    ; $(PY) tools/check_data.py
+# counts rewrites the row counts marked <!-- n:KEY -->…<!-- /n --> in the Markdown documents, from data/
+counts:   ; $(PY) tools/doc_counts.py $(wildcard *.md)
 test:     ; $(PY) -m pytest -q tests
 # manifest rewrites tests/results.sha256, after a change of results that is meant
 manifest: ; $(PY) tests/test_results_unchanged.py
