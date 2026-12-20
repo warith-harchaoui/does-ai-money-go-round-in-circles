@@ -9,7 +9,7 @@
 <p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 432 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
 
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
-données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit 724 entreprises de 40
+données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit 732 entreprises de 40
 pays qui fabriquent ou achètent l'IA, ainsi que les États qui les financent.
 
 ## Pourquoi ce dépôt existe
@@ -27,7 +27,7 @@ repose :
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte 1 458 flux d'argent entre entreprises, dont 1 271 en cours au 19 décembre 2026. S'y ajoutent 369
+Le relevé compte 1 503 flux d'argent entre entreprises, dont 1 316 en cours au 20 décembre 2026. S'y ajoutent 371
 flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne),
 son statut et son montant, à défaut la mention « non publié ». Les participations des vendeurs chez leurs clients
 couvrent 5,9 % des 3 432 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite. Deux
@@ -42,10 +42,10 @@ nombre à 553, dans 29 pays. Le 19 décembre, les mêmes seuils s'appliquent à 
 ensuite fouillée de nouveau, à la recherche des entreprises que le premier passage avait manquées. Chaque entreprise
 laissée dehors a été réexaminée : le chiffre qui lui manquait a été cherché dans les dépôts, les présentations de
 résultats et la presse du pays, ou estimé par une méthode écrite quand rien n'était publié. L'étude suit désormais
-724 entreprises dans 16 zones d'étude et 40 pays, les États-Unis (206), la Chine (126, Hong Kong compris), l'Europe
-(112), le Japon (69), Taïwan (69), la Corée du Sud (47), l'Inde (16), Israël (15), le Canada (14), le Golfe (12),
-Singapour (12), l'Asie du Sud-Est (9), l'Australie (8), l'Amérique latine (6, le Brésil seul), la Russie (2) puis la
-Turquie (1). Aucune entreprise ne passe le seuil en Afrique, en Nouvelle-Zélande ni en Asie centrale.
+732 entreprises dans 16 zones d'étude et 40 pays. Les États-Unis en comptent 210, la Chine 130 (Hong Kong compris),
+l'Europe 112, le Japon 69, Taïwan 69, la Corée du Sud 47, l'Inde 16, Israël 15, le Canada 14, le Golfe 12, Singapour
+12, l'Asie du Sud-Est 9, l'Australie 8, l'Amérique latine 6 (le Brésil seul), la Russie 2 puis la Turquie 1. Aucune
+entreprise ne passe le seuil en Afrique, en Nouvelle-Zélande ni en Asie centrale.
 
 Une entreprise entre quand elle passe le seuil écrit de sa couche :
 
@@ -71,15 +71,23 @@ ne s'ouvrent que dans un navigateur (MOPS à Taïwan, KIND en Corée du Sud, Tad
 lus à un rythme humain. Pour 62, le dépôt est resté hors d'atteinte, surtout derrière DART en Corée du Sud, dont le
 robots.txt interdit la visionneuse, ou derrière des registres qui demandent un compte.
 
+Le 20 décembre, les cas que la recherche n'avait pas encore rouverts l'ont été : 36 entreprises ou flux en Chine, en
+Corée du Sud, à Taïwan, en Europe, au Japon et aux États-Unis. Huit entreprises entrent, dont Cognition et Perplexity
+dans les usages, parce qu'elles achètent du calcul et des modèles aux entreprises suivies. Les autres restent dehors,
+chacune avec la recherche qui l'a écartée. DART bloquait 36 lignes. Elles ont été relues sans clé : par KIND dans un
+navigateur, par les rapports que SK Telecom et KT déposent aussi à la SEC, par la recherche d'EDINET qui n'en demande
+pas. Dix-neuf reposent désormais sur un dépôt, cinq y ont été corrigées. Un rachat payé en actions se compte une
+seule fois, dans l'investissement que les actionnaires de la cible y avaient mis.
+
 ## Les tables
 
 GitHub affiche chaque fichier CSV ci-dessous comme un tableau consultable, avec recherche : cliquez pour le parcourir.
 
 | table | lignes | contenu |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | 1 458 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
-| [`data/flows_states.csv`](data/flows_states.csv) | 369 | chaque flux entre un État (ou un fonds public) et une entreprise |
-| [`data/nodes.csv`](data/nodes.csv) | 724 | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 1 503 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
+| [`data/flows_states.csv`](data/flows_states.csv) | 371 | chaque flux entre un État (ou un fonds public) et une entreprise |
+| [`data/nodes.csv`](data/nodes.csv) | 732 | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 174 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | 403 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
@@ -131,18 +139,21 @@ dans [`data/dependence/`](data/dependence/), les résultats dans `results/depend
 
 ## La cascade de défaut, en argent
 
-[`src/csai/cascade.py`](src/csai/cascade.py) écrit le scénario de Steve Eisman comme une simulation en dollars. Un
-laboratoire cesse de payer ses promesses d'achat (OpenAI, Anthropic, les deux, ou OpenAI qui n'en paie que la moitié).
-Chaque vendeur perd la part annuelle de ces promesses. Il fait défaut quand sa trésorerie, ses titres liquides et son
-flux d'exploitation ne couvrent plus ce qu'il doit sur un ou deux ans : la marge perdue, les achats promis pour servir
-le client défaillant, la dette échue que le marché ne refinance pas, les garanties appelées. Un vendeur en défaut
-cesse à son tour de payer ses fournisseurs. La simulation s'arrête quand plus aucun défaut n'apparaît. Le
-refinancement par le marché (100 %, 50 %, 0 %) distingue les scénarios. Les paiements anticipés que CoreWeave annonce
-pour le trimestre suivant comptent comme trésorerie, moins la part des clients défaillants ; `results/cascade.json`
-donne aussi le résultat sans eux (`without_prepayments`). La cascade mesure la concentration et la dette, pas la
-dépendance dans le temps. Les comptes des vendeurs sont dans [`data/cascade/finances.csv`](data/cascade/finances.csv),
-les résultats dans `results/cascade/`, les deux figures dans `figures/cascade/`. Lancer `make cascade` pour la
-recalculer.
+[`src/csai/cascade.py`](src/csai/cascade.py) écrit le scénario de Steve Eisman comme une simulation en dollars. Un laboratoire cesse de payer ses
+promesses d'achat (OpenAI, Anthropic, les deux, ou OpenAI qui n'en paie que la moitié). Chaque vendeur perd la part annuelle de ces promesses. Il
+fait défaut quand sa trésorerie, ses titres liquides et son flux d'exploitation ne couvrent plus ce qu'il doit sur un ou deux ans. Cette somme
+réunit la marge perdue, les achats promis pour servir le client défaillant, la dette échue que le marché ne refinance pas, les garanties
+appelées. Un vendeur en défaut cesse à son tour de payer ses fournisseurs. La simulation s'arrête quand plus aucun défaut n'apparaît. Le
+refinancement par le marché (100 %, 50 %, 0 %) distingue les scénarios. Les paiements anticipés que CoreWeave annonce pour le trimestre suivant
+comptent comme trésorerie, moins la part des clients défaillants. Les vendeurs qui déposent hors de la SEC (Al Moammar à Riyad, Larsen & Toubro
+en Inde, Datasection à Tokyo) passent le même test sur leurs comptes déposés, dans
+[`data/cascade/finances_filed.csv`](data/cascade/finances_filed.csv). Larsen & Toubro y répond par les comptes de tout le groupe, sa filiale de
+centres de données n'en publiant pas. Chez Datasection, les revenus encaissés d'avance pour des centres pas encore ouverts sortent du flux
+d'exploitation, dont ils faisaient 89 %. Les loueurs de calcul sans comptes publiés, Volta, Start Campus et Yotta compris, tombent quand leurs
+acheteurs défaillants détiennent au moins la moitié des promesses qu'ils reçoivent. `results/cascade.json` donne aussi le résultat sans les
+paiements anticipés de CoreWeave (`without_prepayments`). La simulation mesure la concentration et la dette, pas la dépendance dans le temps. Les
+comptes des vendeurs sont dans [`data/cascade/finances.csv`](data/cascade/finances.csv), les résultats dans `results/cascade/`, les deux
+graphiques dans `figures/cascade/`. Lancer `make cascade` pour la recalculer.
 
 ## Tout recalculer
 
@@ -177,7 +188,8 @@ make test                                 # tests de csai.nature ; chaque fichie
 - `src/csai/dependence.py` et `src/csai/cascade.py` calculent le ratio de dépendance en temps et la cascade de
   défaut en argent ; `src/csai/figdependence.py` et `src/csai/figcascade.py` en dessinent les figures.
 - `tools/cascade_finances.py` refait `data/cascade/finances.csv`, chiffre d'affaires, flux d'exploitation et
-  liquidités de quinze vendeurs, à partir du même `data/sec/`.
+  liquidités des vendeurs, à partir du même `data/sec/` et de `data/cascade/finances_filed.csv` pour les vendeurs qui
+  déposent ailleurs.
 
 ## Lire un montant
 

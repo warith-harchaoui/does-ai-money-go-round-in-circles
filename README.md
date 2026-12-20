@@ -9,7 +9,7 @@
 <p align="center"><em>The AI money loop is open: purchases (blue, $3,432 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
-data, the code and the figures behind the study that measures it, flow by flow, among 724 companies that make or buy
+data, the code and the figures behind the study that measures it, flow by flow, among 732 companies that make or buy
 AI in 40 countries, along with the governments that fund them.
 
 ## Why this repository exists
@@ -27,7 +27,7 @@ stands on:
 
 ## What the data says, in one paragraph
 
-The dataset holds 1,458 money flows between companies, 1,271 of them current on 19 December 2026. Another 369 flows
+The dataset holds 1,503 money flows between companies, 1,316 of them current on 20 December 2026. Another 371 flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.9% of the
 $3,432 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
@@ -41,10 +41,10 @@ Until 14 December 2026 the study followed 80 companies. A census merged on 15 De
 countries. On 19 December the same thresholds were applied to every country. Each study zone was then searched again
 for the companies the first pass had missed. Every company left out was examined once more: its missing figure was
 sought in filings, results calls and the local press, or estimated by a written method when nothing was published.
-The study now follows 724 companies in 16 study zones and 40 countries, the United States (206), China (126, Hong
-Kong included), Europe (112), Japan (69), Taiwan (69), South Korea (47), India (16), Israel (15), Canada (14), the
-Gulf (12), Singapore (12), Southeast Asia (9), Australia (8), Latin America (6, Brazil only), Russia (2) and Turkey
-(1). No company passes the threshold in Africa, New Zealand or Central Asia.
+The dataset now holds 732 companies in 16 study zones and 40 countries. The United States counts 210, China 130
+(Hong Kong included), Europe 112, Japan 69, Taiwan 69, South Korea 47, India 16, Israel 15, Canada 14, the Gulf 12,
+Singapore 12, Southeast Asia 9, Australia 8, Latin America 6 (Brazil only), Russia 2, Turkey 1. No company passes
+the threshold in Africa, New Zealand or Central Asia.
 
 A company enters when it passes the written threshold of its layer:
 
@@ -68,15 +68,23 @@ South Korea's KIND, Tadawul, Tel Aviv's MAYA, SGXNet) were read there at a human
 of reach, mostly behind South Korea's DART, whose robots.txt forbids its viewer, or behind registers that ask for an
 account.
 
+On 20 December the search went back to the cases it had not yet reopened: 36 companies or flows in China, South
+Korea, Taiwan, Europe, Japan and the United States. Eight companies enter, Cognition and Perplexity among the users
+because they buy compute and models from the companies followed. The others stay out, each with the search that left
+it out. DART blocked 36 rows. They were read again without a key, in KIND through a browser, in the reports that SK
+Telecom and KT also file with the SEC, in the EDINET search that asks for no key. Nineteen now rest on a filing,
+five were corrected there. An acquisition paid in shares counts once, in the investment the target's shareholders
+had made in it.
+
 ## The tables
 
 GitHub shows every CSV file below as a searchable table: click one to browse it.
 
 | table | rows | what it holds |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | 1,458 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
-| [`data/flows_states.csv`](data/flows_states.csv) | 369 | every flow between a government (or a public fund) and a company |
-| [`data/nodes.csv`](data/nodes.csv) | 724 | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | 1,503 | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_states.csv`](data/flows_states.csv) | 371 | every flow between a government (or a public fund) and a company |
+| [`data/nodes.csv`](data/nodes.csv) | 732 | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | 174 | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | 403 | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | bond tranches copied from the pricing term sheets and issue notices |
@@ -127,14 +135,7 @@ thirteen stages, from materials and lithography up to applications. The sourced 
 
 ## The default cascade, in money
 
-[`src/csai/cascade.py`](src/csai/cascade.py) writes Steve Eisman's scenario as a simulation in dollars. A lab stops paying its purchase promises (OpenAI,
-Anthropic, both, or OpenAI paying only half). Each seller loses the yearly part of those promises. It defaults when its cash, liquid securities and operating
-cash flow no longer cover what it owes over one or two years: the margin it loses, the purchases promised to serve the failed client, the debt falling due that
-the market does not roll over, the guarantees called. A seller in default stops paying its own suppliers in turn. The simulation stops when no new default
-appears. The market's roll-over (100 %, 50 %, 0 %) sets the scenarios apart. The customer prepayments CoreWeave announced for the coming quarter count as cash,
-minus the failed buyers' share; `results/cascade.json` also gives the result without them (`without_prepayments`). The cascade measures concentration and debt,
-not dependence in time. The sellers' accounts are in [`data/cascade/finances.csv`](data/cascade/finances.csv), the results in `results/cascade/`, the two
-figures in `figures/cascade/`. Run `make cascade` to recompute it.
+[`src/csai/cascade.py`](src/csai/cascade.py) writes Steve Eisman's scenario as a simulation in dollars. A lab stops paying its purchase promises (OpenAI, Anthropic, both, or OpenAI paying only half). Each seller loses the yearly part of those promises. It defaults when its cash, liquid securities and operating cash flow no longer cover what it owes over one or two years. That sum gathers the margin it loses, the purchases promised to serve the failed client, the debt falling due that the market does not roll over, the guarantees called. A seller in default stops paying its own suppliers in turn. The simulation stops when no new default appears. The market's roll-over (100 %, 50 %, 0 %) sets the scenarios apart. The customer prepayments CoreWeave announced for the coming quarter count as cash, minus the failed buyers' share. The sellers that file outside the SEC (Al Moammar in Riyadh, Larsen & Toubro in India, Datasection in Tokyo) take the same test on their filed accounts, in [`data/cascade/finances_filed.csv`](data/cascade/finances_filed.csv). Larsen & Toubro answers with the accounts of the whole group, since its data-center subsidiary publishes no accounts of its own. At Datasection, the revenue received in advance for data centers not yet open leaves the operating cash flow, of which it made 89%. The compute renters without published accounts, Volta, Start Campus and Yotta among them, fail when their failed buyers hold at least half of the promises they receive. `results/cascade.json` also gives the result with CoreWeave's announced advances left out (`without_prepayments`). The simulation measures concentration and debt, not dependence in time. The sellers' accounts are in [`data/cascade/finances.csv`](data/cascade/finances.csv), the results in `results/cascade/`, the two charts in `figures/cascade/`. `make cascade` recomputes it.
 
 ## Recompute everything
 
@@ -167,8 +168,9 @@ make test                                 # tests of csai.nature; every file of 
 - `tools/vendor_survival.py` rebuilds `data/dependence/vendor_survival.csv`, eight sellers' cash and backlog in months, from the same `data/sec/`; it also rebuilds `data/dependence/backlog_allocation.csv`, the share of each seller's backlog held by each client.
 - `src/csai/dependence.py` and `src/csai/cascade.py` compute the dependence ratio in time and the default cascade
   in money; `src/csai/figdependence.py` and `src/csai/figcascade.py` draw their figures.
-- `tools/cascade_finances.py` rebuilds `data/cascade/finances.csv`, fifteen sellers' revenue, operating cash flow
-  and liquidity, from the same `data/sec/`.
+- `tools/cascade_finances.py` rebuilds `data/cascade/finances.csv`, the sellers' revenue, operating cash flow
+  and liquidity, from the same `data/sec/` and from `data/cascade/finances_filed.csv` for the sellers that file
+  elsewhere.
 
 ## How to read an amount
 
