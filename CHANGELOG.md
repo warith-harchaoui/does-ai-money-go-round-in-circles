@@ -38,6 +38,13 @@ money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
 - **20 December 2026, consistency.** The region and layer columns copied into the flows agree again with
   `nodes.csv` on 16 flows (Groq in compute, IREN in Australia, ByteDance in uses). cninfo sources move to https.
   Nine more logos. `logos.py` moves from `data/logos/` to `tools/`, under the code's license.
+- **20 December 2026, completeness.** Twelve research batches reopen the current flows still without an amount, one
+  country at a time (United States, China, Taiwan, Japan, South Korea, the rest of the world), then the investments
+  and the public money. Most of these flows now hold an estimate with its range and its written method (rule 58): 13%
+  of the flows between companies have a published amount, 70% an estimate, 17% none. Ten companies enter (ASMPT, TTM,
+  Helion, X-energy, CFS, Fervo, Firebird, Recursion, Eni, Jiechuang). A sale that is not AI hardware keeps no amount
+  rather than its full total (rule 70). The proof of each flow (rule 69) now says whether its amount is estimated; an
+  estimate no longer lowers the confidence of a sourced link.
 
 ### Measures
 
@@ -74,12 +81,13 @@ date.
 ### Résumé en français
 
 Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
-passe le seuil écrit de sa couche. Elle en compte 732 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
+passe le seuil écrit de sa couche. Elle en compte 742 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
 reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
 consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
 Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La
 cascade teste les vendeurs qui déposent hors de la SEC sur leurs comptes. Les avances de clients de Datasection sortent de son flux
-d'exploitation. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
+d'exploitation. Le même jour, douze lots de recherche estiment, pays par pays, la plupart des montants qui manquaient. Désormais 13 % des flux
+entre entreprises ont un montant publié, 70 % une estimation, 17 % aucun montant. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
 nombres phares sont recalculés au gel.
 
 ## 1.1, 1 December 2026
