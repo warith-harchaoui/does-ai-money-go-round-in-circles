@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "does-ai-money-go-round-in-circles"
-version = "1.0.0"
-description = "Who pays whom in AI: a sourced dataset of money flows among 69 companies and governments, and the measures drawn from it"
+version = "2.0.0"
+description = "Who pays whom in AI: a sourced census of the money flows among 732 companies in 40 countries and the governments funding them, with the measures drawn from it"
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]

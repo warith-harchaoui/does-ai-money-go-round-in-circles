@@ -1,0 +1,101 @@
+# Changelog
+
+Each version gives what changed in the data, in the measures and in the headline numbers, then a summary in French.
+A version is frozen on one date, the date its tables reflect. The counting rules cited by number are in
+[RULES.md](RULES.md), the measures in [METHODS.md](METHODS.md).
+
+## 2.0.0, frozen on 20 December 2026
+
+The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->732<!-- /n --> companies in 16 study zones
+and 40 countries, <!-- n:flows_companies -->1,502<!-- /n --> flows between companies
+(<!-- n:flows_companies_current -->1,315<!-- /n --> current), <!-- n:flows_states -->362<!-- /n --> rows of public
+money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
+
+### Data
+
+- **15 December 2026, census merged.** The study grows from 80 to 553 companies in 29 countries, with logos and
+  flags. A fresh reader reopened the sources of 25 new flows drawn at random: six had an error, none on who pays
+  whom, all six corrected. ECB rates cover 2023 to 2026 with the rupee, the Swedish krona and the Singapore dollar,
+  plus the fixed pegs of the Saudi riyal, the UAE dirham and the Qatari riyal.
+- **19 December 2026, every row against its primary source.** A search wave adds 275 flows between companies, 39 rows
+  of public money and 17 rows of debt. Each of the 2,003 rows then in the dataset is reopened against its primary
+  source (SEC, cninfo, HKEXnews, EDINET, Companies House, the Gulf exchanges, official texts for public money, the
+  issuers' filings for debt). 699 already rested on such a source, 86 are corrected, 3 removed (two contradicted by a
+  filing, one duplicate), 196 move from a press article to the filing. 960 rows that no filing mentions keep their
+  source. MOPS, KIND, Tadawul, MAYA and SGXNet are read in a browser at a human pace. 62 stay out of reach, mostly
+  behind DART.
+- **19 December 2026, same thresholds in every country.** Each study zone is searched again for missed companies:
+  661 companies in 15 zones and 38 countries. Southeast Asia, Brazil, Russia, Ireland and Australia join.
+- **19 December 2026, exclusions reopened** (rules 56 to 63). 357 cases reexamined: 35 enter on a source, 104 on
+  an estimate with a written method, 218 stay out with their search. Turkey enters with one company. The 60 largest
+  flows without a published figure receive an estimate. 724 companies in 16 zones and 40 countries.
+- **20 December 2026, pending cases and South Korean filings.** Eight companies enter, Cognition and Perplexity among
+  the users (rule 65). The 36 rows that DART blocked are read again without a key, in KIND, in the reports SK Telecom
+  and KT file with the SEC, in EDINET's free search. Nineteen now rest on a filing, five are corrected there. An
+  acquisition paid in shares counts once (rule 66). Google's $2.4 billion for Windsurf leaves Cognition (rule 68).
+  Xiaomi → Zhipu returns through Xiaomi's fund Hanxing, estimated (C1397).
+- **20 December 2026, consistency.** The region and layer columns copied into the flows agree again with
+  `nodes.csv` on 16 flows (Groq in compute, IREN in Australia, ByteDance in uses). cninfo sources move to https.
+  Nine more logos. `logos.py` moves from `data/logos/` to `tools/`, under the code's license.
+
+### Measures
+
+- **Default cascade.** Sellers that file outside the SEC take the test on their filed accounts
+  (`data/cascade/finances_filed.csv`): Al Moammar, Larsen & Toubro, Datasection. Datasection's customer advances
+  leave its operating cash flow (rule 67). Volta, Start Campus and Yotta, without published accounts, take the
+  concentration rule. The lender of Prometheus's construction loans moves to Europe (rule 64).
+- **Dependence in time.** The stages `equipment`, `power_cooling` and `materials` join the chain. The stage
+  `lithography` keeps ASML alone (rules 32, 34, 48, 49).
+- **Finn cycling index.** It is now defined for a closed loop, counted at its limit of 1.
+- **14 December 2026, nature and horizon of every amount.** `csai.nature` labels each amount as paid, committed or
+  announced, with its periodicity and its horizon. The measures and the cascade read every published duration and
+  every published end date. Twenty current purchases with a one-off amount gained a horizon. The yearly round-trip
+  share went from 16.6% to 15.0%, then to 14.1% with the census of 15 December.
+- **12 and 13 December 2026.** The yearly round-trip share, the share with Nvidia's guarantee (D086), the yearly
+  receipts of each seller and Anthropic's nine-month revenue brought to a year are computed in the repository.
+  CoreWeave's announced prepayments enter its cash in the cascade, minus the failed buyers' share. Galaxy Digital
+  takes the test on its SEC accounts.
+
+### Headline numbers
+
+The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
+`results/debt.json`. The last full run before the freeze, on 19 December 2026 with 724 companies, gave $3,432
+billion of current purchases, a round-trip share of 5.9%, 57.7% of purchases by the two labs and $1,079 billion of
+AI-related debt at the mid reading. On 1 December 2026, with 80 companies, the yearly round-trip share stood at
+16.6%.
+
+### Documentation
+
+[METHODS.md](METHODS.md) defines every measure with a worked example. [RULES.md](RULES.md) gives the counting rules,
+each with a row of `data/`. The README states the study's limits, the proof mix by study zone and a single freeze
+date.
+
+### Résumé en français
+
+Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
+passe le seuil écrit de sa couche. Elle en compte 732 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
+reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
+consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
+Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La
+cascade teste les vendeurs qui déposent hors de la SEC sur leurs comptes. Les avances de clients de Datasection sortent de son flux
+d'exploitation. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
+nombres phares sont recalculés au gel.
+
+## 1.1, 1 December 2026
+
+The study follows 80 companies that make or buy AI, the governments that fund them and their AI-related debt. The
+repository opens on 10 December 2026 with the data, the code and the eleven figures in French and English.
+
+### Résumé en français
+
+L'étude suit 80 entreprises qui fabriquent ou achètent l'IA, les États qui les financent et leur dette liée à l'IA.
+Le dépôt ouvre le 10 décembre 2026 avec les données, le code et les onze figures en français et en anglais.
+
+## 1.0.0
+
+First version of the dataset, with 69 companies.
+
+### Résumé en français
+
+Première version du relevé, avec 69 entreprises.

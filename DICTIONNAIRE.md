@@ -46,10 +46,10 @@ colonne que ce dictionnaire ou son jumeau anglais, `DATA_DICTIONARY.md`, oublie.
 | `source_url` | la source primaire ou de presse |
 | `calculation_en`, `calculation_fr` | comment le montant a été obtenu |
 
-**Bas, central, haut.** Le bas ne garde que l'argent ferme : un plafond compte zéro, un plancher son plancher,
-une fourchette son bas. Le central est le chiffre que la source met en avant (le plafond pour « jusqu'à », le
-milieu d'une fourchette). Le haut prend chaque plafond à sa valeur. Un plancher reste à son plancher dans les
-trois cas, puisque rien ne documente davantage.
+**Bas, central, haut.** Le bas ne garde que l'argent ferme : un plafond compte zéro, un minimum écrit son
+minimum, une fourchette son bas. Le central est le chiffre que la source affiche (le plafond pour « jusqu'à »,
+le milieu d'une fourchette). Le haut prend chaque plafond à sa valeur. Un minimum écrit garde sa valeur dans
+les trois cas, puisque rien ne documente davantage.
 
 **Flux annuels.** Un montant annuel compte pour H années. La convention du relevé est H = 1. Tout résultat qui
 dépend de H est donné pour H = 1 et H = 5 (la durée des plus gros engagements pluriannuels).
@@ -173,7 +173,7 @@ publié compte zéro dans une somme ou une matrice.
 | `states_by_country.csv` | pays qui paie (`country_en`), le plus gros d'abord | `n`, `bn_mid` ; une tranche notée sur sa propre ligne au sein d'un engagement plus large (S061 dans S057) compte une fois |
 | `states_to_exposed.csv` | flux public en cours vers un vendeur exposé (les laboratoires lui promettent au moins la moitié de sa valeur), vers CoreWeave ou vers Nebius | les colonnes de `flows_states.csv`, plus `v_mid`, `v_low` (sa valeur à H = 1) avec `target_layer` |
 
-`results/measures.json` contient chaque nombre clé, avec les conventions ci-dessus.
+`results/measures.json` contient chaque nombre clé, selon les conventions des tables de résultats.
 
 ## `debt/instruments.csv` (<!-- n:debt_instruments -->410<!-- /n --> lignes, une par instrument de dette, ligne de crédit, garantie ou engagement de loyer)
 
@@ -245,14 +245,7 @@ non tirées.
 
 ## `dependence/` (le ratio de dépendance, en temps)
 
-Le ratio de dépendance d'un dépendant envers un détenteur vaut `T_recovery / T_survival` (temps de rétablissement sur
-temps de survie). Les deux durées sont en jours, toutes deux comptées du côté du dépendant. Le
-numérateur mesure le délai dont le dépendant a besoin pour retrouver le service sans aide du détenteur (un autre
-vendeur, sa propre capacité, ou le renoncement au service). Le dénominateur mesure combien de jours son activité se
-poursuit après la décision de coupure (stock, parc installé, préavis, contrats en cours), un jour au moins. Les noms viennent de Simchi-Levi, Schmidt et Wei (*time to recover*,
-HBR, 2014), de David et Edith Simchi-Levi (*time to survive* et test de résistance, HBR, 2020) et de la norme
-ISO 22301:2019 (objectif de temps de rétablissement, durée maximale d'interruption admissible). Le ratio n'a pas de
-seuil. Il se lit par son ordre de grandeur. Un ratio faible est préférable.
+Le ratio de dépendance d'un dépendant envers un détenteur vaut `T_recovery / T_survival` (temps de rétablissement sur temps de survie). Les deux durées sont en jours, toutes deux comptées du côté du dépendant. Le numérateur mesure le délai dont le dépendant a besoin pour retrouver le service sans aide du détenteur (un autre vendeur, sa propre capacité ou le renoncement au service). Le dénominateur mesure combien de jours son activité se poursuit après la décision de coupure (stock, parc installé, préavis, contrats en cours), un jour au moins. Les noms viennent de Simchi-Levi, Schmidt et Wei (*time to recover*, HBR, 2014), de David et Edith Simchi-Levi (*time to survive* et test de résistance, HBR, 2020) et de la norme ISO 22301:2019 (objectif de temps de rétablissement, durée maximale d'interruption admissible). Le ratio n'a pas de seuil. Il se lit par son ordre de grandeur. Un ratio faible est préférable.
 
 **Aucun indicateur, agrégat ni classement de ce dossier n'est exprimé ni pondéré en dollars.** Les montants de
 `flows_companies.csv` servent seulement à repérer les relations d'achat en cours. Les agrégats comptent des relations

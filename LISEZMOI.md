@@ -9,165 +9,204 @@
 <p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 432 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
 
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
-données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit 732 entreprises de 40
-pays qui fabriquent ou achètent l'IA, ainsi que les États qui les financent.
+données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit
+<!-- n:nodes -->732<!-- /n --> entreprises de 40 pays qui fabriquent ou achètent l'IA, ainsi que les États qui les
+financent. Les tables sont gelées au 20 décembre 2026 (version 2.0.0).
+
+- [METHODE.md](METHODE.md) définit chaque mesure par sa formule, ses hypothèses et un exemple chiffré.
+- [REGLES.md](REGLES.md) donne les règles de comptage, chacune avec une ligne de `data/` qui l'applique.
+- [CHANGELOG.md](CHANGELOG.md) retrace les changements d'une version à l'autre, avec un résumé en français.
 
 ## Pourquoi ce dépôt existe
 
-Chaque nombre de l'étude vient avec sa source, son statut de preuve et sa méthode. Ce dépôt est ce sur quoi elle
-repose :
+Chaque nombre de l'étude vient avec sa source, son statut de preuve et sa méthode. Ce dépôt sert à :
 
 - **vérifier** : chaque nombre remonte à une ligne de table, à sa source et à son calcul, sans
   avoir à croire qui que ce soit sur parole ;
-- **recalculer** : `make all` refait chaque résultat à partir des tables ; changer une hypothèse montre aussitôt ce
-  qui bouge et ce qui ne bouge pas ;
+- **recalculer** : `make everything` refait chaque résultat et chaque figure à partir des tables ; un changement
+  d'hypothèse montre aussitôt quels résultats bougent ;
 - **réutiliser** : les tables sont libres d'usage sous licence CC BY 4.0, pour une thèse, un article, une rédaction ou
   un régulateur ;
-- **compléter** : un flux qui manque, ou un montant publié depuis, peut être ajouté et toute l'étude recalculée.
+- **compléter** : un flux qui manque, ou un montant publié depuis, entre dans les tables, puis toute l'étude se
+  recalcule.
 
 ## Ce que disent les données, en un paragraphe
 
 Le relevé compte 1 503 flux d'argent entre entreprises, dont 1 316 en cours au 20 décembre 2026. S'y ajoutent 371
 flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne),
-son statut et son montant, à défaut la mention « non publié ». Les participations des vendeurs chez leurs clients
-couvrent 5,9 % des 3 432 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite. Deux
-laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 58 % de ces achats. Les loueurs de calcul
-du milieu empruntent pour construire. La dette liée à l'IA atteint 1 079 milliards de dollars en lecture médiane.
-Chaque nombre dit s'il est publié, estimé ou non communiqué.
+son statut et son montant, à défaut la mention « non communiqué ». Les participations des vendeurs chez leurs
+clients couvrent 5,9 % des 3 432 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite.
+Deux laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 58 % de ces achats. Les loueurs de
+calcul du milieu empruntent pour construire. La dette liée à l'IA atteint 1 079 milliards de dollars en lecture
+médiane. Chaque nombre dit s'il est publié, estimé ou non communiqué.
 
 ## Le recensement
 
-Jusqu'au 14 décembre 2026, l'étude suivait 80 entreprises. Un recensement fusionné le 15 décembre fait passer ce
-nombre à 553, dans 29 pays. Le 19 décembre, les mêmes seuils s'appliquent à tous les pays. Chaque zone d'étude est
-ensuite fouillée de nouveau, à la recherche des entreprises que le premier passage avait manquées. Chaque entreprise
-laissée dehors a été réexaminée : le chiffre qui lui manquait a été cherché dans les dépôts, les présentations de
-résultats et la presse du pays, ou estimé par une méthode écrite quand rien n'était publié. L'étude suit désormais
-732 entreprises dans 16 zones d'étude et 40 pays. Les États-Unis en comptent 210, la Chine 130 (Hong Kong compris),
-l'Europe 112, le Japon 69, Taïwan 69, la Corée du Sud 47, l'Inde 16, Israël 15, le Canada 14, le Golfe 12, Singapour
-12, l'Asie du Sud-Est 9, l'Australie 8, l'Amérique latine 6 (le Brésil seul), la Russie 2 puis la Turquie 1. Aucune
-entreprise ne passe le seuil en Afrique, en Nouvelle-Zélande ni en Asie centrale.
+L'étude suit <!-- n:nodes -->732<!-- /n --> entreprises dans 16 zones d'étude et 40 pays. Les États-Unis en
+comptent 210, la Chine 130 (Hong Kong compris), l'Europe 112, le Japon 69, Taïwan 69, la Corée du Sud 47, l'Inde 16,
+Israël 15, le Canada 14, le Golfe 12, Singapour 12, l'Asie du Sud-Est 9, l'Australie 8, l'Amérique latine 6 (le
+Brésil seul), la Russie 2 puis la Turquie 1. Aucune entreprise ne passe le seuil en Afrique, en Nouvelle-Zélande ni
+en Asie centrale. Chaque entreprise garde à la fois son pays et sa zone d'étude. Une zone d'étude est un pays ou un
+groupe de pays que la recherche a parcouru d'un seul tenant.
 
 Une entreprise entre quand elle passe le seuil écrit de sa couche :
 
 - **modèles** : elle entraîne ses propres modèles de fondation, en a publié un ou a levé au moins 100 millions de
   dollars ;
-- **calcul** : au moins 100 MW de capacité d'IA annoncés, ou au moins 500 millions de dollars levés pour le calcul
-  d'IA ; un colocataire compte quand une source nomme un locataire d'IA ;
+- **calcul** : au moins 100 MW de capacité d'IA liés à un engagement (financement, chantier commencé ou client
+  signé), ou au moins 500 millions de dollars levés pour le calcul d'IA ; un colocataire compte quand une source
+  nomme un locataire d'IA ;
 - **matériel** : au moins 1 milliard de dollars de revenu ou de valeur, dont les centres de données d'IA font au
-  moins 20 % du revenu ou 1 milliard.
+  moins 20 % du revenu ou 1 milliard ;
+- **usages** : une application ou une plateforme d'IA valant au moins 1 milliard de dollars qui achète, sur source,
+  du calcul ou des modèles à une entreprise déjà suivie (par exemple Palantir, Databricks, Cognition, Perplexity).
 
+Quand une entreprise ne publie pas sa part d'IA, une estimation à méthode écrite tranche, recoupée par des sources.
 Le siège décide du pays : un dépôt réglementaire d'abord, le lieu de fondation sinon. Chaque valeur a sa source et sa
-date. Une valeur de plus de deux ans le signale. Après la fusion, un lecteur neuf a rouvert les sources de 25 flux
-nouveaux tirés au hasard. Six d'entre eux portaient une erreur. Aucune ne touchait le sens d'un paiement. Les six
-sont corrigées.
+date. Une valeur vieille de plus de deux ans est signalée comme ancienne. La raison d'entrée de chaque entreprise est
+dans [`data/inclusion.csv`](data/inclusion.csv), les entreprises restées dehors dans
+[`data/excluded.csv`](data/excluded.csv).
 
-Le 19 décembre 2026, une vague de recherche a ajouté 275 flux entre entreprises, 39 lignes d'argent public et 17 de dette.
-Chacune des 2 003 lignes que comptait alors le relevé est retournée à sa source première : le dépôt réglementaire (SEC,
-cninfo, HKEXnews, EDINET, Companies House, bourses du Golfe), le texte officiel pour l'argent public, le dépôt de
-l'émetteur pour la dette. Parmi elles, 699 reposaient déjà sur une telle source. Il a fallu en corriger 86, en retirer 3 (deux contredites par
-un dépôt, un doublon), puis en faire passer 196 d'un article de presse au dépôt. Les 960 lignes qu'aucun dépôt ne
-mentionne, surtout des estimations ou des contrats trop petits pour être déclarés, gardent leur source. Les dépôts qui
-ne s'ouvrent que dans un navigateur (MOPS à Taïwan, KIND en Corée du Sud, Tadawul, MAYA à Tel-Aviv, SGXNet) y ont été
-lus à un rythme humain. Pour 62, le dépôt est resté hors d'atteinte, surtout derrière DART en Corée du Sud, dont le
-robots.txt interdit la visionneuse, ou derrière des registres qui demandent un compte.
+<!-- n:nodes_without_flows -->214<!-- /n --> de ces entreprises n'apparaissent encore dans aucun flux entre
+entreprises. Elles passent le seuil de leur couche, mais aucun flux sourcé ne les relie pour l'instant à une autre
+entreprise du relevé. La plupart fabriquent du matériel (Daikin, Eaton, Texas Instruments, GlobalFoundries) ;
+d'autres vendent du logiciel ou des services de cloud (Adobe, IBM, Cloudflare). Certaines entrent dans l'étude par
+l'argent public ou la dette : 55 d'entre elles ont une ligne dans `flows_states.csv` ou dans `debt/instruments.csv`.
+Elles restent au recensement, car les retirer cacherait les endroits où la recherche n'a rien trouvé.
 
-Le 20 décembre, les cas que la recherche n'avait pas encore rouverts l'ont été : 36 entreprises ou flux en Chine, en
-Corée du Sud, à Taïwan, en Europe, au Japon et aux États-Unis. Huit entreprises entrent, dont Cognition et Perplexity
-dans les usages, parce qu'elles achètent du calcul et des modèles aux entreprises suivies. Les autres restent dehors,
-chacune avec la recherche qui l'a écartée. DART bloquait 36 lignes. Elles ont été relues sans clé : par KIND dans un
-navigateur, par les rapports que SK Telecom et KT déposent aussi à la SEC, par la recherche d'EDINET qui n'en demande
-pas. Dix-neuf reposent désormais sur un dépôt, cinq y ont été corrigées. Un rachat payé en actions se compte une
-seule fois, dans l'investissement que les actionnaires de la cible y avaient mis.
+Le recensement est passé de 80 entreprises le 14 décembre 2026 à sa taille actuelle vague après vague, comme le
+raconte [CHANGELOG.md](CHANGELOG.md).
 
 ## Comment les données ont été réunies
 
 L'étude relève chaque transfert d'argent connu entre les entreprises qu'elle suit : un achat, une prise de
 participation, un prêt, une subvention. Chaque transfert est un **flux**, une ligne de tableau.
 
-**D'où viennent les flux.** Pour chaque entreprise, la recherche a porté sur ses contrats, ses clients, ses
+**D'où viennent les flux.** Pour chaque entreprise, la recherche a examiné ses contrats, ses clients, ses
 investisseurs et ses prêteurs, dans la langue de son pays. Les sources se classent par confiance. Viennent d'abord
-les documents qu'une entreprise cotée remet au régulateur de sa bourse, car elle répond de ce qu'elle y écrit. Ces
-régulateurs sont la SEC aux États-Unis, cninfo en Chine, EDINET au Japon, DART et KIND en Corée du Sud, MOPS à
-Taïwan. Le communiqué de l'entreprise vient ensuite, puis la presse reconnue quand rien d'officiel n'existe. Un
-chiffre lu dans la presse est ensuite cherché dans le document officiel, qui remplace l'article une fois trouvé. Un
-client ou un sens de paiement nommé par un seul témoin fragile demande une seconde source, indépendante.
+les documents qu'une entreprise cotée remet au régulateur de sa bourse (la SEC aux États-Unis, cninfo en Chine,
+EDINET au Japon, DART et KIND en Corée du Sud, MOPS à Taïwan), car elle répond de ce qu'elle y écrit. Le communiqué
+de l'entreprise vient ensuite, puis la presse reconnue quand rien d'officiel n'existe. Un chiffre lu dans la presse
+est alors cherché dans le document officiel, qui remplace l'article une fois trouvé. Un client ou un sens de
+paiement nommé par une seule source fragile demande une seconde source, indépendante.
 
-**Ce que dit un flux.** Chaque ligne nomme qui paie et qui est payé. Elle donne la nature du flux (achat ou
-investissement), son statut (payé, signé, annoncé, en discussion, terminé), sa date, au jour près quand la source la
-donne, avec l'adresse de la source. Le montant s'écrit comme la source l'écrit, car « jusqu'à 40 », « 4 par an » ou
+**Ce que dit un flux.** Chaque ligne donne qui paie et qui est payé, s'il s'agit d'un achat ou d'un investissement,
+la date (au jour près quand la source la donne), le statut (payé, signé, annoncé, en discussion, terminé) puis
+l'adresse de la source. Le montant s'écrit comme la source l'écrit, car « jusqu'à 40 », « 4 par an » ou
 « au moins 1 » ne pèsent pas pareil.
 
-**Quand aucun montant n'est publié.** Une ligne dont le montant échappe à toute méthode garde « non communiqué » : le
-lien existe, son montant reste inconnu. Quand une méthode raisonnable existe, le montant devient une estimation, tirée par exemple d'un prix unitaire multiplié par un volume, ou de la part d'un tour de table au prorata des investisseurs connus. La ligne écrit alors son calcul, donne une fourchette plutôt qu'un chiffre exact, avec `proof` = estimated et
+**Quand aucun montant n'est publié.** Une ligne dont aucune méthode n'approche le montant garde « non communiqué » :
+le lien existe, son montant reste inconnu. Quand une méthode raisonnable existe, elle donne une estimation, par
+exemple un prix unitaire multiplié par un volume ou la part d'un tour de table au prorata des investisseurs connus.
+La ligne écrit alors son calcul et donne une fourchette plutôt qu'un chiffre exact, avec `proof` = estimated et
 `confidence` = low. Une estimation cède sa place dès qu'un chiffre publié paraît.
 
 **Ne jamais compter deux fois le même argent.** L'argent qui circule à l'intérieur d'un groupe ne compte pas. Un prêt
-d'une banque publique va dans la dette, sans figurer aussi dans les subventions. Un rachat payé en actions ne crée pas de flux
-nouveau, car l'investissement des actionnaires dans la cible porte déjà cette valeur. L'argent va à l'entreprise qui
-l'a reçu, pas à celle qui l'a rachetée plus tard.
+d'une banque publique va dans la dette, jamais aussi dans les subventions. Un rachat payé en actions ne crée aucun
+flux, car l'investissement des actionnaires dans la cible compte déjà cette valeur. Un flux reste attribué à
+l'entreprise qui a reçu l'argent, même quand une autre la rachète plus tard. [REGLES.md](REGLES.md) donne chacune de
+ces règles avec une ligne en exemple.
 
 **L'argent public et la dette.** Deux tableaux à part complètent les flux entre entreprises. L'un relève l'argent
 des États et des fonds publics, lu dans les textes officiels. L'autre relève la dette liée à l'IA (obligations,
 prêts, garanties, loyers promis), avec la phrase de la source recopiée mot pour mot.
 
-**Relire.** Après chaque vague de recherche, chaque ligne est rouverte face à sa source première. Un relecteur qui ne
-les a pas écrites tire des flux au hasard pour mesurer le taux d'erreur. `make check` vérifie enfin que chaque
+**Relire.** Après chaque vague de recherche, chaque ligne est rouverte face à sa source première. Un relecteur qui
+n'a pas écrit les lignes tire des flux au hasard pour mesurer le taux d'erreur. `make check` vérifie enfin que chaque
 entreprise citée existe, que chaque montant écrit correspond aux nombres rangés à côté, que chaque ligne a une source
-et une date.
+et une date. La façon dont chaque flux a été vérifié est dans [`data/flows_evidence.csv`](data/flows_evidence.csv),
+chaque correction faite à une ligne déjà publiée dans [`data/errata.csv`](data/errata.csv). [METHODE.md](METHODE.md)
+décrit la méthode en entier.
 
-**Limites.** Faute de montant publié pour une moitié environ des flux, les mesures donnent des fourchettes. Les
-tirages de Monte Carlo comptent ces montants pour zéro dans une lecture. Dans l'autre, chacun prend le montant publié
-d'un flux semblable, de même nature entre les mêmes couches. Les entreprises américaines publient davantage : leurs
-flux reposent plus souvent sur un document officiel. Certains registres restent fermés sans compte ou sans clé, comme
-DART en Corée du Sud ou une partie d'EDINET au Japon. Leurs chiffres passent par d'autres voies, notées flux par
-flux. L'étude ne voit que l'argent qui a laissé une trace publique.
+## Publié, estimé, non communiqué : par zone d'étude
+
+La moitié des flux entre entreprises n'a pas de montant publié. Le tableau donne, pour chaque zone d'étude, la part
+de ses flux dont le montant est publié, estimé ou non communiqué. La dernière colonne donne la part dont la source
+est un document remis à un régulateur de marché ou à une bourse (SEC, cninfo, HKEXnews, EDINET, KIND, MOPS, Tadawul
+et leurs semblables). Un flux compte dans la zone de son payeur comme dans celle de son payé, lues dans `nodes.csv`.
+Un flux entre deux zones compte donc dans les deux. Les parts se calculent sur le nombre de flux, pas sur les
+dollars.
+
+| zone d'étude | flux | publié | estimé | non communiqué | source déposée |
+|---|---|---|---|---|---|
+| États-Unis | 1 028 | 15 % | 39 % | 46 % | 25 % |
+| Chine | 300 | 7 % | 39 % | 53 % | 44 % |
+| Europe | 271 | 10 % | 31 % | 59 % | 23 % |
+| Japon | 133 | 29 % | 20 % | 51 % | 29 % |
+| Taïwan | 145 | 18 % | 28 % | 54 % | 30 % |
+| Corée du Sud | 138 | 12 % | 53 % | 36 % | 36 % |
+| Inde | 36 | 6 % | 58 % | 36 % | 0 % |
+| Israël | 22 | 5 % | 18 % | 77 % | 18 % |
+| Canada | 49 | 2 % | 14 % | 84 % | 35 % |
+| Golfe | 43 | 19 % | 30 % | 51 % | 16 % |
+| Singapour | 6 | 17 % | 17 % | 67 % | 83 % |
+| Asie du Sud-Est | 11 | 9 % | 36 % | 55 % | 36 % |
+| Australie | 15 | 7 % | 40 % | 53 % | 47 % |
+| Amérique latine | 3 | 0 % | 0 % | 100 % | 33 % |
+| Russie, Turquie | 0 | | | | |
+| **tous les flux** | **1 502** | **13 %** | **37 %** | **49 %** | **30 %** |
+
+Lu le 20 décembre 2026 dans `data/flows_companies.csv` et `data/nodes.csv`. En nombre de lignes, les dépôts à la SEC
+forment le plus gros groupe de sources (258 flux). En part, les flux qui touchent les États-Unis reposent moins
+souvent sur un dépôt que ceux de la Chine ou de la Corée du Sud. Toute comparaison entre zones hérite de ce biais.
 
 ## Les tables
 
-GitHub affiche chaque fichier CSV ci-dessous comme un tableau consultable, avec recherche : cliquez pour le parcourir.
+GitHub affiche chaque fichier CSV du tableau suivant comme un tableau consultable, avec recherche : cliquez sur son nom pour le parcourir.
 
 | table | lignes | contenu |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | 1 503 | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
-| [`data/flows_states.csv`](data/flows_states.csv) | 371 | chaque flux entre un État (ou un fonds public) et une entreprise |
-| [`data/nodes.csv`](data/nodes.csv) | 732 | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
-| [`data/external_anchors.csv`](data/external_anchors.csv) | 174 | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | 403 | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
-| [`data/debt/tranches.csv`](data/debt/tranches.csv) | 203 | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
-| [`data/debt/lenders.csv`](data/debt/lenders.csv) | 78 | les prêteurs et leur type |
-| [`data/debt/maturities.csv`](data/debt/maturities.csv) | 24 | les échéanciers des comptes déposés |
-| [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | 7 | les capitaux levés en Bourse |
-| [`data/hyperscaler_cash.csv`](data/hyperscaler_cash.csv) | 55 | flux de trésorerie d'exploitation et dépenses d'investissement d'Amazon, Alphabet, Microsoft, Meta et Oracle, trimestre par trimestre depuis 2024, d'après leurs comptes déposés à la SEC (refait par `tools/sec_cash.py` à partir des données XBRL gardées dans `data/sec/`) |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->1 502<!-- /n --> | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
+| [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->362<!-- /n --> | chaque flux entre un État (ou un fonds public) et une entreprise |
+| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->732<!-- /n --> | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
+| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->732<!-- /n --> | la raison d'entrée de chaque entreprise : la règle de seuil qu'elle passe, le chiffre qui la passe, sa source, s'il est estimé |
+| [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->255<!-- /n --> | les entreprises examinées et laissées dehors : le seuil manqué, le chiffre trouvé, les sources cherchées, le motif, la date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->1 864<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->484<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
+| [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->506<!-- /n --> | les copies archivées des sources (Wayback Machine), remplies une requête à la fois |
+| [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->410<!-- /n --> | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
+| [`data/debt/tranches.csv`](data/debt/tranches.csv) | <!-- n:debt_tranches -->203<!-- /n --> | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
+| [`data/debt/lenders.csv`](data/debt/lenders.csv) | <!-- n:debt_lenders -->81<!-- /n --> | les prêteurs et leur type |
+| [`data/debt/maturities.csv`](data/debt/maturities.csv) | <!-- n:data/debt/maturities.csv -->24<!-- /n --> | les échéanciers des comptes déposés |
+| [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | <!-- n:data/debt/equity_raises.csv -->7<!-- /n --> | les capitaux levés en Bourse |
+| [`data/hyperscaler_cash.csv`](data/hyperscaler_cash.csv) | <!-- n:hyperscaler_cash -->55<!-- /n --> | flux de trésorerie d'exploitation et dépenses d'investissement d'Amazon, Alphabet, Microsoft, Meta et Oracle, trimestre par trimestre depuis 2024, d'après leurs comptes déposés à la SEC (refait par `tools/sec_cash.py` à partir des données XBRL gardées dans `data/sec/`) |
 
-La description colonne par colonne est dans [DICTIONNAIRE.md](DICTIONNAIRE.md).
+La description colonne par colonne est dans [DICTIONNAIRE.md](DICTIONNAIRE.md). `make counts` réécrit les nombres
+de lignes de ce document à partir de `data/`.
 
-Les résultats calculés à partir de ces tables sont dans [`results/`](results/) : `measures.json` et `debt.json`
-portent chaque nombre clé, `results/tables/` les tables que lisent les figures (paires d'aller-retour,
-exposition de chaque vendeur, flux entre couches et entre zones, dette par emprunteur et par prêteur, les 2 000
-tirages de chaque scénario de Monte-Carlo).
+Les résultats calculés à partir de ces tables sont dans [`results/`](results/). Chaque nombre clé est dans
+`measures.json` et `debt.json`. Les tables que lisent les figures sont dans `results/tables/` (paires
+d'aller-retour, exposition de chaque vendeur, flux entre couches et entre zones, dette par emprunteur et par
+prêteur, les 2 000 tirages de chaque scénario de Monte-Carlo).
 
 ## Les figures
 
 [`figures/`](figures/) contient les onze figures de l'étude en français et en anglais, chacune en SVG, PDF et PNG.
-Neuf d'entre elles ont aussi une version téléphone de 360 de large (`-mobile`). `make figures` les redessine à partir
-des tables avec le seul code de ce dépôt, sans bibliothèque de figures extérieure. Le SVG est écrit à la main
-(`src/csai/svg.py`, `src/csai/figures.py`, `src/csai/figmobile/`). Les logos sont posés à poids visuel égal, mesuré
-sur leur encre (`src/csai/marks.py`), puis rsvg-convert tire de chaque SVG un PDF et un PNG. Comme dans un journal,
-un logo nomme l'entreprise.
+Dix d'entre elles, toutes sauf la figure de robustesse, ont aussi une version téléphone de 360 de large (`-mobile`).
+La dépendance et la cascade en ajoutent deux chacune, dans `figures/dependence/` et `figures/cascade/`.
+`make figures` redessine les onze à partir des tables avec le code de ce dépôt, sans bibliothèque de dessin
+extérieure. Le SVG est écrit à la main (`src/csai/svg.py`, `src/csai/figures.py`, `src/csai/figmobile/`). Les logos
+sont posés à poids visuel égal, mesuré sur leur encre (`src/csai/marks.py`). rsvg-convert tire ensuite de chaque SVG
+un PDF et un PNG. Comme dans un journal, un logo nomme l'entreprise.
 
-| figure | fichier (français) |
-|---|---|
-| La boucle de l'argent de l'IA est ouverte | [`figures/boucle-fr.svg`](figures/boucle-fr.svg) |
-| Ce que chaque aller-retour rend au vendeur | [`figures/aller-retour-fr.svg`](figures/aller-retour-fr.svg) |
-| Les mesures de la boucle bougent peu d'une hypothèse à l'autre, la concentration beaucoup | [`figures/robustesse-fr.svg`](figures/robustesse-fr.svg) |
-| Ce que les deux laboratoires promettent de payer chaque année, face à ce qu'ils encaissent | [`figures/promesses-fr.svg`](figures/promesses-fr.svg) |
-| Qui porte les promesses des deux laboratoires, rapportées à sa propre valeur | [`figures/exposition-fr.svg`](figures/exposition-fr.svg) |
-| L'argent public de l'IA entre par les deux extrémités de la chaîne | [`figures/etats-fr.svg`](figures/etats-fr.svg) |
-| Deux bulles, deux chemins de la perte : où se place l'IA | [`figures/bulles-fr.svg`](figures/bulles-fr.svg) |
-| Qui emprunte pour l'IA, combien et auprès de qui | [`figures/dette-fr.svg`](figures/dette-fr.svg) |
-| Si OpenAI cessait de payer : qui attend son argent et ce que chacun doit déjà | [`figures/chaine-fr.svg`](figures/chaine-fr.svg) |
-| Ce que les géants du cloud encaissent et ce qu'ils dépensent pour bâtir | [`figures/tresorerie-fr.svg`](figures/tresorerie-fr.svg) |
-| Toutes les puces avancées passent par ASML, peu de leur argent | [`figures/asml-fr.svg`](figures/asml-fr.svg) |
+| figure | ce qu'elle montre, en mots | fichier (français) |
+|---|---|---|
+| La boucle de l'argent de l'IA est ouverte | Achats et participations entre les entreprises, regroupés en quatre couches (matériel, calcul, modèles, usages), avec l'argent extérieur qui entre. Les achats écrasent les participations des vendeurs chez leurs clients. | [`figures/boucle-fr.svg`](figures/boucle-fr.svg) |
+| Ce que chaque aller-retour rend au vendeur | Pour chaque paire où un vendeur détient une participation chez son client, ce que le client lui achète, puis la part de ces achats que la participation couvre. | [`figures/aller-retour-fr.svg`](figures/aller-retour-fr.svg) |
+| Les mesures de la boucle bougent peu d'une hypothèse à l'autre, la concentration beaucoup | Médiane et intervalle à 90 % de 2 000 tirages pour chacune des quatre hypothèses (un ou cinq ans pour un flux annuel, montants non communiqués à zéro ou imputés). | [`figures/robustesse-fr.svg`](figures/robustesse-fr.svg) |
+| Ce que les deux laboratoires promettent de payer chaque année, face à ce qu'ils encaissent | Les promesses d'achat de calcul déclarées par OpenAI et Anthropic, ramenées à l'année, à côté de leur chiffre d'affaires en rythme annuel. | [`figures/promesses-fr.svg`](figures/promesses-fr.svg) |
+| Les vendeurs qui ont reçu le plus de promesses des deux laboratoires, rapportées à leur propre valeur | Pour chaque vendeur, les promesses d'achat reçues d'OpenAI et d'Anthropic divisées par sa capitalisation ou sa dernière valorisation, sur une échelle logarithmique. | [`figures/exposition-fr.svg`](figures/exposition-fr.svg) |
+| L'argent public de l'IA entre par les deux extrémités de la chaîne | Flux en cours d'un État ou d'un véhicule public vers une entreprise, par nature d'argent (subvention, fonds propres, prêt, contrat) et par couche. | [`figures/etats-fr.svg`](figures/etats-fr.svg) |
+| Deux bulles, deux chemins de la perte : où se place l'IA | Pour la bulle internet de 2000, la crise de 2008 et l'IA de 2026 : qui finance, qui porte la perte, par où elle se propage, ce qui reste. | [`figures/bulles-fr.svg`](figures/bulles-fr.svg) |
+| Qui emprunte pour l'IA, combien et auprès de qui | La dette liée à l'IA due aujourd'hui par chaque emprunteur final, découpée par type de prêteur, avec un trait de la lecture basse à la haute, la part gagée sur des puces ou des centres de données puis la part hors bilan. | [`figures/dette-fr.svg`](figures/dette-fr.svg) |
+| Si OpenAI cessait de payer : qui attend son argent et ce que chacun doit déjà | Vendeur par vendeur, les promesses d'achat en cours d'OpenAI, la part d'OpenAI dans tout ce qu'on promet à ce vendeur, la promesse rapportée à la valeur du vendeur, puis la dette liée à l'IA qu'il doit, par type de prêteur. | [`figures/chaine-fr.svg`](figures/chaine-fr.svg) |
+| Ce que les géants du cloud encaissent et ce qu'ils dépensent pour bâtir | Chaque trimestre depuis 2024, pour Amazon, Alphabet, Oracle, Meta et Microsoft, le flux de trésorerie d'exploitation (barres) face aux dépenses en terrains, bâtiments et serveurs (trait), d'après leurs comptes déposés à la SEC. | [`figures/tresorerie-fr.svg`](figures/tresorerie-fr.svg) |
+| Toutes les puces avancées passent par ASML, peu de leur argent | Ce que reçoivent chaque année les fabricants de matériel, puis qui paie ASML, d'après les flux en cours pris au milieu des estimations. | [`figures/asml-fr.svg`](figures/asml-fr.svg) |
+| Le ratio de dépendance, relation par relation | Pour chaque achat en cours, dans les deux sens, le temps de rétablissement divisé par le temps de survie (médiane des tirages), sur une échelle logarithmique. Sous 1, le dépendant se rétablit avant d'être à sec. | [`figures/dependence/ratios-fr.svg`](figures/dependence/ratios-fr.svg) |
+| Le test de résistance de Simchi-Levi, quatre scénarios | Quand OpenAI cesse de payer, quand TSMC s'arrête, quand la licence d'ASML est refusée, quand le cloud américain est coupé pour les clients européens : temps de survie et temps de rétablissement des dépendants touchés, en jours. | [`figures/dependence/stress-fr.svg`](figures/dependence/stress-fr.svg) |
+| Quand OpenAI cesse de payer | Recettes annuelles perdues par chaque entreprise touchée, avec la part des tirages où elle fait défaut dans l'année, selon la part des échéances de dette que le marché accepte de refinancer. | [`figures/cascade/openai-fr.svg`](figures/cascade/openai-fr.svg) |
+| La dette en défaut, scénario par scénario | Dette des entreprises que le choc fait tomber dans l'année, médiane des tirages avec l'étendue du 5e au 95e centile ; la dette propre du laboratoire défaillant est donnée à part. | [`figures/cascade/debt-fr.svg`](figures/cascade/debt-fr.svg) |
 
 ## Le ratio de dépendance, en temps
 
@@ -178,7 +217,8 @@ la décision de coupure. Les deux durées sont en jours et viennent de la litté
 (Simchi-Levi, 2014 et 2020 ; ISO 22301). Aucun agrégat n'est exprimé ni pondéré en dollars. La chaîne compte treize étapes, des
 matériaux et de la lithographie jusqu'aux applications. Les durées sourcées sont
 dans [`data/dependence/`](data/dependence/), les résultats dans `results/dependence/`, les deux figures dans
-`figures/dependence/`. Lancer `make dependence`.
+`figures/dependence/`. Lancer `make dependence`. [METHODE.md](METHODE.md#la-dépendance-dans-le-temps) en déroule un
+exemple.
 
 ## La cascade de défaut, en argent
 
@@ -196,29 +236,73 @@ d'exploitation, dont ils faisaient 89 %. Les loueurs de calcul sans comptes publ
 acheteurs défaillants détiennent au moins la moitié des promesses qu'ils reçoivent. `results/cascade.json` donne aussi le résultat sans les
 paiements anticipés de CoreWeave (`without_prepayments`). La simulation mesure la concentration et la dette, pas la dépendance dans le temps. Les
 comptes des vendeurs sont dans [`data/cascade/finances.csv`](data/cascade/finances.csv), les résultats dans `results/cascade/`, les deux
-graphiques dans `figures/cascade/`. Lancer `make cascade` pour la recalculer.
+graphiques dans `figures/cascade/`. Lancer `make cascade` pour la recalculer. [METHODE.md](METHODE.md#la-cascade-de-défauts)
+en donne le test complet.
+
+## Limites
+
+Pour chacune des limites connues de l'étude, le paragraphe précise ce qui a été cherché.
+
+- **La moitié des montants manque.** 49 % des flux entre entreprises n'ont pas de montant publié, 37 % sont
+  estimés, 13 % publiés (tableau plus haut). Les mesures donnent donc des fourchettes. Les tirages de Monte-Carlo
+  comptent les montants manquants pour zéro dans une lecture ; dans l'autre, chacun prend le montant publié d'un flux
+  semblable (même nature, mêmes couches).
+- **La Corée du Sud sans DART.** DART, le registre sud-coréen, interdit sa visionneuse aux robots par son
+  robots.txt. Son interface de programmation demande une clé liée à un compte. Les dépôts sud-coréens ont été lus
+  sans clé, dans KIND par un navigateur à un rythme humain, puis dans les rapports que SK Telecom et KT déposent aussi
+  à la SEC (EDGAR). Au 20 décembre 2026, 19 des 36 lignes que DART bloquait reposent sur un dépôt ; les autres
+  gardent leur source de presse ou d'entreprise.
+- **Le Japon avec une partie d'EDINET.** L'interface de programmation d'EDINET demande une clé. Sa recherche de
+  documents, gratuite, a servi à la place, notamment pour lire le rapport semestriel de Datasection.
+- **Taïwan à la main.** MOPS ne s'ouvre que dans un navigateur. Ses dépôts y ont été lus, une requête à la fois.
+- **L'Afrique.** Aucune entreprise ne passe le seuil. Cassava Technologies (Le Cap) n'a bouclé ni 500 millions de
+  dollars de financement ni 100 MW ; Igoudar Dakhla (Maroc, 500 MW) n'a ni financement bouclé ni client signé. Le
+  Kenya, l'Égypte, le Nigeria et le Rwanda n'ont donné aucune entreprise au seuil. Teraco compte sous sa maison mère,
+  Digital Realty.
+- **L'Asie centrale.** Aucune entreprise ne passe le seuil. Kazakhtelecom a déployé environ 880 GPU ; l'Ouzbékistan
+  compte deux grappes d'environ 1 MW chacune. Firebird, partenaire de Nvidia pour la vallée de centres de données
+  prévue au Kazakhstan, se présente comme américaine et relève du lot des États-Unis.
+- **La Turquie, une entreprise.** VNGRS y passe le seuil : elle a préentraîné le modèle de langue Kumru depuis
+  zéro. Turkcell reste dehors (50 MW, part d'IA non publiée) ; le modèle BİLGE vient de TÜBİTAK, un organisme
+  public.
+- **L'Amérique latine réduite au Brésil.** Six entreprises y passent le seuil, toutes brésiliennes. Au Mexique,
+  au Chili, en Argentine, en Colombie et en Uruguay, la capacité d'IA appartient à des opérateurs étrangers. Les
+  projets locaux y manquent d'engagement (QRO3 de KIO, campus de Fermaca, Stargate Argentine, encore à l'état de
+  lettre d'intention).
+- **Des entreprises sans flux.** <!-- n:nodes_without_flows -->214<!-- /n --> entreprises passent le seuil sans
+  aucun flux sourcé vers une autre entreprise du relevé (voir [Le recensement](#le-recensement)).
+- **Des avances de clients traitées de deux façons.** Les avances de Datasection sortent de son flux d'exploitation
+  dans la cascade, celles de CoreWeave y restent, car elles suivent des livraisons en cours ([REGLES.md](REGLES.md),
+  règle 67).
+- **Les logos.** Sept entreprises n'ont pas de logo à portée sans contourner une protection : Kinsus, Eugene
+  Technology, Powerleader, TARS, DataVolt, Qai, Element Labs. Soixante-dix autres, entrées pour la plupart après le
+  15 décembre 2026, n'ont pas encore de fichier de logo.
+- **Les contrats secrets.** Un contrat tenu secret échappe au relevé, qui ne voit que l'argent ayant laissé une trace
+  publique.
 
 ## Tout recalculer
 
-Les mesures et la couche dette se recalculent à partir de `data/` avec le code de
+Les mesures, la couche dette, la dépendance et la cascade se recalculent à partir de `data/` avec le code de
 `src/csai/`.
 
 ```bash
 conda env create -f environment.yaml      # ou : pip install -r requirements.txt
 conda activate does-ai-money-go-round-in-circles
-make all                                  # results/ et results/debt/
+make everything                           # chaque résultat, chaque figure, le manifeste, puis les tests (20 à 60 minutes)
+make all                                  # results/ et results/debt/ seulement
 make figures                              # chaque figure, en SVG, PDF et PNG (il faut rsvg-convert et les polices de fonts/)
 make check                                # contrôles de cohérence de chaque table de data/
 make dependence                           # le ratio de dépendance en temps : results/dependence/ et ses figures
 make cascade                              # la cascade de défaut en argent : results/cascade/ et ses figures
-make test                                 # tests de csai.nature ; chaque fichier de results/ contre son empreinte publiée
+make counts                               # réécrit les nombres de lignes écrits dans les fichiers Markdown, à partir de data/
+make test                                 # les tests ; chaque fichier de results/ contre son empreinte publiée
 ```
 
 - `src/csai/amounts.py` lit les montants tels que les tables les écrivent (`13`, `≈ 41/yr`, `up to 40`,
   `at least 110`, `≈ 5–10`, `n.d.`). Il en tire une valeur basse, une médiane et une haute, avec un statut de
   preuve.
-- `src/csai/nature.py` dit de quelle sorte d'argent relève chaque montant, sa périodicité et la durée d'un engagement
-  (voir [Nature et horizon des montants](#nature-et-horizon-des-montants)).
+- `src/csai/nature.py` classe chaque montant selon la sorte d'argent, la périodicité et la durée d'un engagement (voir
+  [Nature et horizon des montants](#nature-et-horizon-des-montants)).
 - `src/csai/measures.py` calcule la part d'aller-retour, l'indice de recyclage de Finn, l'exposition de chaque
   vendeur, la concentration des acheteurs et les fourchettes de Monte-Carlo.
 - `src/csai/debt.py` calcule la couche dette : totaux, emprunteurs, prêteurs, garanties, échéances.
@@ -227,20 +311,19 @@ make test                                 # tests de csai.nature ; chaque fichie
 - `src/csai/i18n.yaml` réunit chaque texte français et anglais des figures, une clé par texte ; `src/csai/i18n.py`
   le lit (`tr(clé, langue)`). Ajouter une langue revient à ajouter une entrée sous chaque clé.
 - `tools/sec_cash.py` refait `data/hyperscaler_cash.csv` à partir des données XBRL de la SEC gardées dans `data/sec/`.
-- `tools/vendor_survival.py` refait `data/dependence/vendor_survival.csv`, trésorerie et carnet de huit vendeurs en mois, à partir du même `data/sec/` ; il refait aussi `data/dependence/backlog_allocation.csv`, la part du carnet de chaque vendeur que tient chaque client.
+- `tools/vendor_survival.py` refait `data/dependence/vendor_survival.csv` (trésorerie et carnet de commandes de huit vendeurs, comptés en mois) à partir du même `data/sec/`. Il refait aussi `data/dependence/backlog_allocation.csv`, la part du carnet de chaque vendeur que tient chaque client.
 - `src/csai/dependence.py` et `src/csai/cascade.py` calculent le ratio de dépendance en temps et la cascade de
   défaut en argent ; `src/csai/figdependence.py` et `src/csai/figcascade.py` en dessinent les figures.
-- `tools/cascade_finances.py` refait `data/cascade/finances.csv`, chiffre d'affaires, flux d'exploitation et
-  liquidités des vendeurs, à partir du même `data/sec/` et de `data/cascade/finances_filed.csv` pour les vendeurs qui
-  déposent ailleurs.
+- `tools/cascade_finances.py` refait `data/cascade/finances.csv` (chiffre d'affaires, flux d'exploitation et liquidités
+  des vendeurs) à partir du même `data/sec/`. Pour les vendeurs qui déposent ailleurs qu'à la SEC, il part de
+  `data/cascade/finances_filed.csv`.
 
 ## Lire un montant
 
 Les montants sont en milliards de dollars. Un montant annuel (`/yr`, `/an`) compte pour un an dans les résultats
 principaux et pour cinq ans dans les tests de robustesse. La valeur basse ne garde que l'argent ferme (un plafond
 compte zéro), la médiane est le chiffre que la source affiche, la haute prend chaque plafond au pied de la lettre. Un
-montant marqué `≈` est une estimation : la colonne `calculation_fr` dit comment il a été obtenu et sur quelles
-hypothèses il repose.
+montant marqué `≈` est une estimation dont la colonne `calculation_fr` donne le calcul et les hypothèses.
 
 ## Nature et horizon des montants
 
@@ -265,11 +348,9 @@ Parmi les flux en cours, en lecture médiane, un montant annuel compté un an, 6
 plafond (« jusqu'à »), 2 061 milliards sur une estimation (« ≈ ») et 381 milliards sur des flux annuels.
 `results/measures.json` garde ces sommes sous la clé `amount_nature`.
 
-Depuis le 14 décembre 2026, les mesures et la cascade lisent chaque durée publiée et chaque date de fin publiée. Une
-promesse sans l'une ni l'autre retombe sur leur convention : cinq ans dans la cascade, trois, cinq ou huit dans les
-mesures. Avant cette date, elles ne lisaient une durée que si une note l'écrivait « over 5 years » ou « 10-year ».
-Vingt achats en cours à montant ponctuel y ont gagné un horizon, si bien que la part d'aller-retour sur une année est passée de 16,6 % à
-15,0 %. Le recensement fusionné le 15 décembre 2026 l'a ensuite portée à 14,1 %.
+Les mesures et la cascade lisent chaque durée publiée et chaque date de fin publiée. Une promesse sans durée ni
+date de fin prend la convention de chaque calcul : cinq ans dans la cascade, trois, cinq ou huit dans les
+mesures.
 
 Les figures de montants (boucle, aller-retour, promesses, exposition, chaîne, ASML) partagent un code visuel, écrit
 dans `src/csai/svg.py` (`nature_style`, `nature_bar`, `nature_band`) et `src/csai/figures.py` (`amount_label`,
@@ -283,7 +364,7 @@ l'impression. Les scripts de figures du livre importent ces fonctions ou les rec
 ## Licences
 
 - Code (`src/`, `tools/`, `Makefile`) : [BSD 3-Clause](LICENSE).
-- Données, résultats et figures : [CC BY 4.0](LICENSE-DATA.md). Crédit : Warith Harchaoui, *L'argent de l'IA
+- Données, résultats et figures : [CC BY 4.0](LICENSE-DATA.md), au crédit de Warith Harchaoui, *L'argent de l'IA
   tourne-t-il en rond ?*, 2026.
 - Les logos (`data/logos/`) restent les marques de leurs propriétaires ; l'origine et la licence de chaque fichier
   sont dans [`data/logos/SOURCES.csv`](data/logos/SOURCES.csv), tirés de Wikimedia Commons ou du site de la
@@ -296,7 +377,7 @@ l'impression. Les scripts de figures du livre importent ces fonctions ou les rec
 
 Voir [CITATION.cff](CITATION.cff), ou :
 
-> Warith Harchaoui (2026). *L'argent de l'IA tourne-t-il en rond ?* Données et code.
+> Warith Harchaoui (2026). *L'argent de l'IA tourne-t-il en rond ?* Données et code, version 2.0.0.
 > https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles
 
 En BibTeX :
@@ -307,6 +388,7 @@ En BibTeX :
   title        = {L'argent de l'{IA} tourne-t-il en rond~?},
   year         = {2026},
   month        = dec,
+  version      = {2.0.0},
   howpublished = {\url{https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles}},
   note         = {Données et code. Données CC BY 4.0, code BSD 3-Clause},
   language     = {french}
@@ -315,7 +397,4 @@ En BibTeX :
 
 ## Un flux manque ?
 
-L'étude ne demande qu'à s'agrandir. Ouvrez un ticket pour un [flux manquant](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml)
-ou une [correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml), avec sa source, ou écrivez à Warith Harchaoui à
-[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai). Ce qui rend un flux utilisable et ce qui se passe ensuite sont dans
-[CONTRIBUTING.md](CONTRIBUTING.md#français).
+Ouvrez un ticket pour un [flux manquant](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml) ou une [correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml), avec sa source, ou écrivez à Warith Harchaoui à [warithmetics@deraison.ai](mailto:warithmetics@deraison.ai). [CONTRIBUTING.md](CONTRIBUTING.md#français) décrit ce qui rend un flux utilisable et ce qui se passe ensuite.

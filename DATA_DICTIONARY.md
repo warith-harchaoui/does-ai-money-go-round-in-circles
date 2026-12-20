@@ -46,9 +46,9 @@ twin, `DICTIONNAIRE.md`, leaves out.
 | `source_url` | the primary or press source |
 | `calculation_en`, `calculation_fr` | how the amount was obtained |
 
-**Low, mid, high.** Low keeps firm money only: a ceiling counts 0, a floor its floor, a range its bottom. Mid is the
-headline the source prints (the ceiling for « up to », the middle of a range). High takes every ceiling at face
-value. A floor stays at its floor in the three readings, since no source documents more.
+**Low, mid, high.** Low keeps firm money only: a ceiling counts 0, a written minimum its minimum, a range its
+bottom. Mid is the headline the source prints (the ceiling for « up to », the middle of a range). High takes every
+ceiling at face value. A written minimum keeps its value in the three readings, since no source documents more.
 
 **Yearly flows.** A yearly amount counts for H years. The dataset's convention is H = 1. Every result that depends
 on H is given for H = 1 and H = 5 (the five-year span of the largest multi-year commitments).
@@ -170,7 +170,7 @@ in a sum or a matrix.
 | `states_by_country.csv` | country that pays (`country_en`), largest first | `n`, `bn_mid`; a tranche recorded on its own row inside a larger pledge (S061 inside S057) counts once |
 | `states_to_exposed.csv` | current state flow to an exposed seller (the labs promise it at least half its value) or to CoreWeave or Nebius | the columns of `flows_states.csv`, plus `v_mid`, `v_low` (its value at H = 1) and `target_layer` |
 
-`results/measures.json` holds every headline number, with the conventions above.
+`results/measures.json` holds every headline number, under the conventions of the result tables.
 
 ## `debt/instruments.csv` (<!-- n:debt_instruments -->410<!-- /n --> rows, one per debt instrument, facility, guarantee or lease commitment)
 
@@ -243,7 +243,7 @@ each counted row at its high value, plus the undrawn commitments.
 
 The dependence ratio of a dependant on a holder is `T_recovery / T_survival`. Both durations are in days and both are
 counted on the dependant's side. `T_recovery` is the time the dependant needs to get the service back without the
-holder's help (another seller, its own capacity, or giving the service up), without counting on the holder's return.
+holder's help (another seller, its own capacity or giving the service up), without counting on the holder's return.
 `T_survival` is the time it keeps operating once the cut is decided (stock, installed base, notice, contracts in
 force), one day at least. The names come from Simchi-Levi, Schmidt and Wei (time to recover, HBR, 2014), from David
 and Edith Simchi-Levi (time to survive and the stress test, HBR, 2020) and from ISO 22301:2019 (recovery time
