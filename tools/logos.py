@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The logos of the AI players, shared by every figure of the flows.
 
-One folder, ``data/logos/`` (this file's folder): one SVG per player, named after its
+One folder, ``data/logos/``: one SVG per player, named after its
 identifier in the CSV files (``nvidia.svg``, ``tencent.svg``...), and
 ``SOURCES.csv``, which gives for each one the source page, the file's URL,
 the author and the license or trademark status.
@@ -11,10 +11,10 @@ attributes get through, with no script, no external link and no embedded
 image. Internal ids are prefixed with the player's identifier, so that two
 logos placed in the same document never mix.
 
-``python3 logos.py nettoie <brut.svg> <id>`` rewrites a downloaded file
+``python3 tools/logos.py nettoie <brut.svg> <id>`` rewrites a downloaded file
 into its clean form (``<id>.svg``), cropped tight around the drawing.
-``python3 logos.py nettoie_png <brut.png> <id>`` does the same for a bitmap.
-``python3 logos.py planche`` draws the contact sheet of all the logos.
+``python3 tools/logos.py nettoie_png <brut.png> <id>`` does the same for a bitmap.
+``python3 tools/logos.py planche`` draws the contact sheet of all the logos.
 
 The Musk group has no logo of its own: ``musk`` puts SpaceX on top, with
 xAI, X and Tesla below, as in the US matrix.
@@ -42,7 +42,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape as esc
 
 # The folder of this file, which holds the logos and SOURCES.csv.
-ICI = Path(__file__).resolve().parent
+# the logo files: this script lives in tools/, the files in data/logos/
+ICI = Path(__file__).resolve().parents[1] / "data" / "logos"
 
 # The players with no logo of their own keep their name as text.
 SANS_LOGO = {"japon", "campus", "chine", "etats_unis"}

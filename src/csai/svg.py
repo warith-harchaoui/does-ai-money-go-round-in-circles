@@ -42,10 +42,10 @@ FLAG_DIR = ROOT / "data" / "flags"
 
 @lru_cache(maxsize=1)
 def _logos():
-    """Load the logo module ``data/logos/logos.py`` from its file, once.
+    """Load the logo module ``tools/logos.py`` from its file, once.
 
-    The module sanitizes, crops and embeds the logos. It lives with the logo files rather than in the package, so
-    it is loaded from its path.
+    The module sanitizes, crops and embeds the logos. It is a tool of the repository (BSD 3-Clause) rather than a
+    module of the package, so it is loaded from its path.
 
     Returns
     -------
@@ -53,8 +53,8 @@ def _logos():
         The loaded module.
     """
     import importlib.util
-    # import by path: data/logos is not a package, and its module is registered under the name csai_logos
-    spec = importlib.util.spec_from_file_location("csai_logos", LOGO_DIR / "logos.py")
+    # import by path: tools is not a package, and the module is registered under the name csai_logos
+    spec = importlib.util.spec_from_file_location("csai_logos", ROOT / "tools" / "logos.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
