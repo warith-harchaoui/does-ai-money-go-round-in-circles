@@ -723,3 +723,11 @@ ovhcloud,model,cloud provider that pre-trains its Olala models,fournisseur de cl
 vngrs,model,Turkish LLM pre-trained from scratch (Kumru),grand modèle de langue turc pré-entraîné à partir de zéro (Kumru)
 global_switch,datacenter_host,colocation hosting a GPU cloud; AI share not published,colocation qui héberge un cloud de GPU ; part d'IA non publiée
 acs,datacenter_host,hyperscale campuses through Coravel; AI share not published,campus hyperscale via Coravel ; part d'IA non publiée
+baixin,systems,Kunpeng and Ascend servers and super-nodes,serveurs et supernœuds Kunpeng ou Ascend
+gaole,cloud,AI compute leasing on equipment it buys,location de calcul d'IA sur du matériel qu'elle achète
+siliconflow,cloud,inference and token supply on rented compute,inférence et fourniture de jetons sur du calcul loué
+engine_ai,model,embodied AI models and humanoids,modèles d'IA incarnée et humanoïdes
+rlwrld,model,robotics models (RLDX-1 for dexterous hands),modèles robotiques (RLDX-1 pour mains habiles)
+dream_labs,model,robotics models (Dream-1 through an API),modèles robotiques (Dream-1 par une API)
+perplexity,application,AI answer engine,moteur de réponses par IA
+cognition,application,"AI coding agents (Devin, Windsurf)","agents de programmation par IA (Devin, Windsurf)"
