@@ -239,7 +239,9 @@ def filed_elsewhere() -> list[dict]:
             rows.append({"company": r["company"], "filer": r["filer"], "period_end": r["period_end"], "span": r["span"],
                          "revenue_bn": bn("revenue_m"), "ocf_bn": bn("ocf_m"), "cash_bn": bn("cash_m"),
                          "liquidity_bn": bn("liquidity_m") if r["liquidity_m"] else bn("cash_m"),
-                         "cash_date": r["cash_date"], "form": r["form"], "accession": "", "source_url": r["source_url"],
+                         "cash_date": r["cash_date"], "form": r["form"], "accession": "",
+                         # the main document; the earlier ones that close the four quarters stay in FILED
+                         "source_url": r["source_url"].split()[0],
                          "prepay_next_bn": "", "prepay_source_url": ""})
     return rows
 
