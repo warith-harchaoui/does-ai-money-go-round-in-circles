@@ -1056,7 +1056,8 @@ def save(svg: Svg, out: Path, png_width: int = 2200) -> None:
         Path of the output files without extension; ``.svg``, ``.pdf`` and ``.png`` are added. Missing folders
         are created.
     png_width : int, optional
-        Width of the PNG, in pixels, on a white background. Default 2200.
+        Width of the PNG, in pixels, on a white background. Default 2200, narrowed for a figure so tall that its
+        PNG would pass the 32,767 pixels rsvg-convert can render.
 
     Raises
     ------
@@ -1069,6 +1070,8 @@ def save(svg: Svg, out: Path, png_width: int = 2200) -> None:
     env = dict(os.environ, SOURCE_DATE_EPOCH=os.environ.get("SOURCE_DATE_EPOCH", "1764547200"))
     subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(out.with_suffix(".pdf")), str(out.with_suffix(".svg"))],
                    check=True, env=env)
-    # the PNG on a white background, png_width pixels wide (2200 by default, sharp on high-density screens)
+    # the PNG on a white background, png_width pixels wide (2200 by default, sharp on high-density screens); a very
+    # tall figure is narrowed so that its height stays under the 32,767 pixels rsvg-convert can render
+    png_width = min(png_width, int(32000 * svg.w / svg.h)) if svg.h else png_width
     subprocess.run(["rsvg-convert", "-w", str(png_width), "-b", "#FFFFFF", "-o", str(out.with_suffix(".png")),
                     str(out.with_suffix(".svg"))], check=True, env=env)

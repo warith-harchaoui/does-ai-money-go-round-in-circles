@@ -60,9 +60,9 @@ money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
-`results/debt.json`. The last full run before the freeze, on 19 December 2026 with 724 companies, gave $3,432
-billion of current purchases, a round-trip share of 5.9%, 57.7% of purchases by the two labs and $1,079 billion of
-AI-related debt at the mid reading. On 1 December 2026, with 80 companies, the yearly round-trip share stood at
+`results/debt.json`. The run at the freeze, on 20 December 2026 with 732 companies, gives $3,441 billion of
+current purchases, a round-trip share of 5.9%, 57.6% of purchases by the two labs and $1,079 billion of AI-related
+debt at the mid reading (on 19 December, with 724 companies: $3,432 billion and 57.7%). On 1 December 2026, with 80 companies, the yearly round-trip share stood at
 16.6%.
 
 ### Documentation

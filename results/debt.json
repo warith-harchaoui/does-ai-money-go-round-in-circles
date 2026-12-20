@@ -16,47 +16,47 @@
   "fx": "ECB reference rate on or before each row's as_of date"
  },
  "inventory": {
-  "rows": 403,
-  "rows_counted_as_debt": 278,
+  "rows": 410,
+  "rows_counted_as_debt": 281,
   "rows_by_layer": {
-   "debt": 279,
-   "undrawn": 69,
+   "debt": 282,
+   "undrawn": 70,
    "contingent": 27,
-   "talks": 11,
+   "talks": 13,
    "lease_commitment": 10,
-   "repaid": 6,
+   "repaid": 7,
    "converted": 1
   },
-  "final_borrowers": 111,
-  "final_borrowers_in_dataset": 110,
-  "vehicles": 78,
-  "lenders": 78,
+  "final_borrowers": 116,
+  "final_borrowers_in_dataset": 115,
+  "vehicles": 79,
+  "lenders": 81,
   "lenders_by_type": {
    "bank": 33,
    "private_credit": 15,
+   "public": 11,
    "supplier": 10,
    "vehicle": 8,
-   "public": 8,
    "bond_market": 2,
    "undisclosed": 1,
    "lessor": 1
   },
-  "rows_primary_source": 336,
-  "rows_press": 62,
+  "rows_primary_source": 341,
+  "rows_press": 64,
   "tranches": 203
  },
  "totals": {
   "ai_debt": {
-   "low": 542.182,
-   "mid": 1078.589,
-   "high": 1736.211
+   "low": 542.52,
+   "mid": 1078.927,
+   "high": 1737.854
   },
-  "ai_debt_direct_mid": 556.743,
+  "ai_debt_direct_mid": 557.081,
   "ai_debt_ai_era_mid": 521.846,
-  "legacy_mid": 381.317,
-  "undrawn_high": 275.685,
+  "legacy_mid": 382.434,
+  "undrawn_high": 275.873,
   "proof_mix_mid": {
-   "reported": 0.863,
+   "reported": 0.862,
    "reported_converted": 0.055,
    "estimated": 0.083
   },
@@ -125,12 +125,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 248.0,
    "labs_promises_low": 248.0,
-   "all_promises_mid": 258.738,
+   "all_promises_mid": 259.343,
    "debt_low_over_value": 0.001,
    "debt_mid_over_value": 0.05,
    "debt_high_over_value": 0.099,
    "debt_mid_over_labs_promises_mid": 0.535,
-   "debt_mid_over_all_promises_mid": 0.512
+   "debt_mid_over_all_promises_mid": 0.511
   },
   "meta": {
    "debt_low": 46.616,
@@ -171,12 +171,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 0.0,
    "labs_promises_low": 0.0,
-   "all_promises_mid": 25.952,
+   "all_promises_mid": 26.378,
    "debt_low_over_value": 0.097,
    "debt_mid_over_value": 0.097,
    "debt_high_over_value": 0.168,
    "debt_mid_over_labs_promises_mid": null,
-   "debt_mid_over_all_promises_mid": 4.354
+   "debt_mid_over_all_promises_mid": 4.284
   },
   "softbank": {
    "debt_low": 43.006,
@@ -263,7 +263,7 @@
    "value_measure": "market cap",
    "labs_promises_mid": 305.2,
    "labs_promises_low": 304.2,
-   "all_promises_mid": 309.385,
+   "all_promises_mid": 309.635,
    "debt_low_over_value": 0.004,
    "debt_mid_over_value": 0.011,
    "debt_high_over_value": 0.022,
@@ -650,14 +650,14 @@
    "reported_share_mid": 1.0,
    "primary_source_share_mid": null,
    "in_dataset": true,
-   "value_bn_usd": 2.0,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 12.0,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
    "debt_low_over_value": 0.0,
-   "debt_mid_over_value": 1.835,
-   "debt_high_over_value": 3.635,
+   "debt_mid_over_value": 0.306,
+   "debt_high_over_value": 0.606,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -765,14 +765,14 @@
    "reported_share_mid": 1.0,
    "primary_source_share_mid": 1.0,
    "in_dataset": true,
-   "value_bn_usd": 0.25,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 0.805,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
    "debt_low_over_value": 0.0,
-   "debt_mid_over_value": 10.6,
-   "debt_high_over_value": 13.8,
+   "debt_mid_over_value": 3.292,
+   "debt_high_over_value": 4.286,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -926,14 +926,14 @@
    "reported_share_mid": null,
    "primary_source_share_mid": null,
    "in_dataset": true,
-   "value_bn_usd": 1.1,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 2.0,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
-   "debt_low_over_value": 1.553,
-   "debt_mid_over_value": 1.553,
-   "debt_high_over_value": 1.553,
+   "debt_low_over_value": 0.854,
+   "debt_mid_over_value": 0.854,
+   "debt_high_over_value": 0.854,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -972,14 +972,14 @@
    "reported_share_mid": 1.0,
    "primary_source_share_mid": 1.0,
    "in_dataset": true,
-   "value_bn_usd": 1.9,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 6.12,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
    "debt_low_over_value": 0.0,
-   "debt_mid_over_value": 0.789,
-   "debt_high_over_value": 0.789,
+   "debt_mid_over_value": 0.245,
+   "debt_high_over_value": 0.245,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -1298,12 +1298,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 10.0,
    "labs_promises_low": 10.0,
-   "all_promises_mid": 10.27,
+   "all_promises_mid": 10.36,
    "debt_low_over_value": 0.041,
    "debt_mid_over_value": 0.041,
    "debt_high_over_value": 0.041,
    "debt_mid_over_labs_promises_mid": 0.083,
-   "debt_mid_over_all_promises_mid": 0.081
+   "debt_mid_over_all_promises_mid": 0.08
   },
   "bitdeer": {
    "debt_low": 0.0,
@@ -1466,6 +1466,29 @@
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": 3.931
   },
+  "skhynix": {
+   "debt_low": 0.338,
+   "debt_mid": 0.338,
+   "debt_high": 0.338,
+   "balance_sheet_mid": 0.338,
+   "off_balance_mid": 0.0,
+   "legacy_mid": 0.0,
+   "undrawn_high": 0.0,
+   "n_rows_counted": 1.0,
+   "reported_share_mid": 1.0,
+   "primary_source_share_mid": null,
+   "in_dataset": true,
+   "value_bn_usd": 590.9,
+   "value_measure": "market cap",
+   "labs_promises_mid": 1.5,
+   "labs_promises_low": 0.5,
+   "all_promises_mid": 65.05,
+   "debt_low_over_value": 0.001,
+   "debt_mid_over_value": 0.001,
+   "debt_high_over_value": 0.001,
+   "debt_mid_over_labs_promises_mid": 0.225,
+   "debt_mid_over_all_promises_mid": 0.005
+  },
   "scala_data_centers": {
    "debt_low": 0.321,
    "debt_mid": 0.321,
@@ -1478,14 +1501,14 @@
    "reported_share_mid": 1.0,
    "primary_source_share_mid": 0.222,
    "in_dataset": true,
-   "value_bn_usd": 0.5,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 1.61,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
-   "debt_low_over_value": 0.642,
-   "debt_mid_over_value": 0.642,
-   "debt_high_over_value": 2.256,
+   "debt_low_over_value": 0.199,
+   "debt_mid_over_value": 0.199,
+   "debt_high_over_value": 0.701,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -1639,14 +1662,14 @@
    "reported_share_mid": 1.0,
    "primary_source_share_mid": null,
    "in_dataset": true,
-   "value_bn_usd": 0.55,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 1.78,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
    "debt_low_over_value": 0.0,
-   "debt_mid_over_value": 0.262,
-   "debt_high_over_value": 0.262,
+   "debt_mid_over_value": 0.081,
+   "debt_high_over_value": 0.081,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -1869,14 +1892,14 @@
    "reported_share_mid": null,
    "primary_source_share_mid": null,
    "in_dataset": true,
-   "value_bn_usd": 0.64,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 2.06,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.0,
-   "debt_high_over_value": 1.562,
+   "debt_high_over_value": 0.485,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -2041,6 +2064,29 @@
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": 0.0
   },
+  "kokusai_electric": {
+   "debt_low": 0.0,
+   "debt_mid": 0.0,
+   "debt_high": 0.489,
+   "balance_sheet_mid": 0.0,
+   "off_balance_mid": 0.0,
+   "legacy_mid": 0.301,
+   "undrawn_high": 0.188,
+   "n_rows_counted": 1.0,
+   "reported_share_mid": null,
+   "primary_source_share_mid": null,
+   "in_dataset": true,
+   "value_bn_usd": 6.9,
+   "value_measure": "market cap",
+   "labs_promises_mid": 0.0,
+   "labs_promises_low": 0.0,
+   "all_promises_mid": 0.518,
+   "debt_low_over_value": 0.0,
+   "debt_mid_over_value": 0.0,
+   "debt_high_over_value": 0.071,
+   "debt_mid_over_labs_promises_mid": null,
+   "debt_mid_over_all_promises_mid": 0.0
+  },
   "lancium": {
    "debt_low": 0.0,
    "debt_mid": 0.0,
@@ -2053,14 +2099,14 @@
    "reported_share_mid": null,
    "primary_source_share_mid": null,
    "in_dataset": true,
-   "value_bn_usd": 0.15,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 0.484,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.0,
-   "debt_high_over_value": 4.0,
+   "debt_high_over_value": 1.24,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -2122,14 +2168,14 @@
    "reported_share_mid": null,
    "primary_source_share_mid": null,
    "in_dataset": true,
-   "value_bn_usd": 0.355,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 1.14,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.0,
-   "debt_high_over_value": 5.634,
+   "debt_high_over_value": 1.754,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -2172,7 +2218,7 @@
    "value_measure": "valuation",
    "labs_promises_mid": 0.0,
    "labs_promises_low": 0.0,
-   "all_promises_mid": 4.662,
+   "all_promises_mid": 4.888,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.0,
    "debt_high_over_value": 0.006,
@@ -2222,6 +2268,29 @@
    "debt_low_over_value": null,
    "debt_mid_over_value": null,
    "debt_high_over_value": null,
+   "debt_mid_over_labs_promises_mid": null,
+   "debt_mid_over_all_promises_mid": null
+  },
+  "renesas": {
+   "debt_low": 0.0,
+   "debt_mid": 0.0,
+   "debt_high": 0.816,
+   "balance_sheet_mid": 0.0,
+   "off_balance_mid": 0.0,
+   "legacy_mid": 0.816,
+   "undrawn_high": 0.0,
+   "n_rows_counted": 1.0,
+   "reported_share_mid": null,
+   "primary_source_share_mid": null,
+   "in_dataset": true,
+   "value_bn_usd": 31.6,
+   "value_measure": "market cap",
+   "labs_promises_mid": null,
+   "labs_promises_low": null,
+   "all_promises_mid": null,
+   "debt_low_over_value": 0.0,
+   "debt_mid_over_value": 0.0,
+   "debt_high_over_value": 0.026,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -2421,14 +2490,14 @@
    "reported_share_mid": null,
    "primary_source_share_mid": null,
    "in_dataset": true,
-   "value_bn_usd": 9.2,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 70.0,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": 0.0,
    "labs_promises_low": 0.0,
    "all_promises_mid": null,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.0,
-   "debt_high_over_value": 0.261,
+   "debt_high_over_value": 0.034,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -2468,7 +2537,7 @@
    "primary_source_share_mid": null,
    "in_dataset": true,
    "value_bn_usd": 3.5,
-   "value_measure": "last round",
+   "value_measure": "valuation",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
@@ -2513,14 +2582,14 @@
    "reported_share_mid": null,
    "primary_source_share_mid": null,
    "in_dataset": true,
-   "value_bn_usd": 0.8,
-   "value_measure": "last round (valuation not published)",
+   "value_bn_usd": 1.2,
+   "value_measure": "valuation estimated from the round size",
    "labs_promises_mid": null,
    "labs_promises_low": null,
    "all_promises_mid": null,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.0,
-   "debt_high_over_value": 3.875,
+   "debt_high_over_value": 2.583,
    "debt_mid_over_labs_promises_mid": null,
    "debt_mid_over_all_promises_mid": null
   },
@@ -2557,13 +2626,13 @@
   "private_credit_strict": 0.07,
   "private_credit_incl_private_placements": 0.218,
   "by_lender_type": {
-   "bond_market": 0.598,
+   "bond_market": 0.597,
    "bank": 0.298,
    "private_credit": 0.07,
    "undisclosed": 0.02,
    "supplier": 0.013,
    "lessor": 0.001,
-   "public": 0.0
+   "public": 0.001
   },
   "by_instrument": {
    "bond": 0.443,
@@ -2590,13 +2659,13 @@
    "customer_deposit_loan": 0.0
   },
   "direct_only": {
-   "gpu_or_data_center": 0.51,
+   "gpu_or_data_center": 0.509,
    "off_balance": 0.581,
-   "private_credit_strict": 0.133,
+   "private_credit_strict": 0.132,
    "by_lender_type": {
-    "bank": 0.427,
+    "bank": 0.426,
     "bond_market": 0.375,
-    "private_credit": 0.133,
+    "private_credit": 0.132,
     "undisclosed": 0.039,
     "supplier": 0.026,
     "public": 0.001,
@@ -2680,7 +2749,7 @@
  },
  "maturities": {
   "due_before_2031_mid": 202.031,
-  "unknown_maturity_mid": 350.185,
+  "unknown_maturity_mid": 350.523,
   "share_due_before_2031_of_known": 0.277,
   "by_borrower": {
    "alibaba": {
@@ -2992,6 +3061,11 @@
     "debt_mid": 1.05,
     "due_before_2031_mid": 0.0,
     "unknown_maturity_mid": 0.0
+   },
+   "skhynix": {
+    "debt_mid": 0.338,
+    "due_before_2031_mid": 0.0,
+    "unknown_maturity_mid": 0.338
    },
    "softbank": {
     "debt_mid": 71.568,
@@ -3744,6 +3818,11 @@
    "final_borrower": "rowan",
    "lender": "undisclosed_lenders",
    "bn_high": 2.215
+  },
+  "D409": {
+   "final_borrower": "kokusai_electric",
+   "lender": "smbc",
+   "bn_high": 0.188
   }
  },
  "debt_vs_equity": {
@@ -3849,11 +3928,11 @@
   "musk": {
    "debt_mid": 17.897,
    "debt_low": 17.897,
-   "equity_dataset_companies_mid": 6.7,
+   "equity_dataset_companies_mid": 7.13,
    "equity_dataset_states_mid": 1.2,
    "equity_markets_mid": 85.675,
-   "debt_share_vs_dataset_equity": 0.694,
-   "debt_share_vs_all_equity": 0.161
+   "debt_share_vs_dataset_equity": 0.682,
+   "debt_share_vs_all_equity": 0.16
   },
   "nebius": {
    "debt_mid": 14.565,
@@ -4075,10 +4154,10 @@
    "debt_mid": 1.75,
    "debt_low": 1.75,
    "equity_dataset_companies_mid": 0.0,
-   "equity_dataset_states_mid": 8.945,
+   "equity_dataset_states_mid": 7.545,
    "equity_markets_mid": 0.0,
-   "debt_share_vs_dataset_equity": 0.164,
-   "debt_share_vs_all_equity": 0.164
+   "debt_share_vs_dataset_equity": 0.188,
+   "debt_share_vs_all_equity": 0.188
   },
   "domyn": {
    "debt_mid": 1.708,
@@ -4129,10 +4208,10 @@
    "debt_mid": 1.231,
    "debt_low": 1.12,
    "equity_dataset_companies_mid": 0.0,
-   "equity_dataset_states_mid": 0.315,
+   "equity_dataset_states_mid": 0.0,
    "equity_markets_mid": 0.0,
-   "debt_share_vs_dataset_equity": 0.796,
-   "debt_share_vs_all_equity": 0.796
+   "debt_share_vs_dataset_equity": 1.0,
+   "debt_share_vs_all_equity": 1.0
   },
   "sharetronic": {
    "debt_mid": 1.198,
@@ -4156,10 +4235,10 @@
    "debt_mid": 1.076,
    "debt_low": 1.076,
    "equity_dataset_companies_mid": 2.736,
-   "equity_dataset_states_mid": 1.2,
+   "equity_dataset_states_mid": 0.0,
    "equity_markets_mid": 0.0,
-   "debt_share_vs_dataset_equity": 0.215,
-   "debt_share_vs_all_equity": 0.215
+   "debt_share_vs_dataset_equity": 0.282,
+   "debt_share_vs_all_equity": 0.282
   },
   "sharonai": {
    "debt_mid": 1.05,
@@ -4296,6 +4375,15 @@
    "debt_share_vs_dataset_equity": 1.0,
    "debt_share_vs_all_equity": 1.0
   },
+  "skhynix": {
+   "debt_mid": 0.338,
+   "debt_low": 0.338,
+   "equity_dataset_companies_mid": 0.0,
+   "equity_dataset_states_mid": 1.758,
+   "equity_markets_mid": 0.0,
+   "debt_share_vs_dataset_equity": 0.161,
+   "debt_share_vs_all_equity": 0.161
+  },
   "scala_data_centers": {
    "debt_mid": 0.321,
    "debt_low": 0.321,
@@ -4381,10 +4469,10 @@
    "debt_mid": 0.025,
    "debt_low": 0.025,
    "equity_dataset_companies_mid": 0.0,
-   "equity_dataset_states_mid": 0.025,
+   "equity_dataset_states_mid": 0.0,
    "equity_markets_mid": 0.0,
-   "debt_share_vs_dataset_equity": 0.501,
-   "debt_share_vs_all_equity": 0.501
+   "debt_share_vs_dataset_equity": 1.0,
+   "debt_share_vs_all_equity": 1.0
   },
   "riot": {
    "debt_mid": 0.021,
@@ -4498,7 +4586,7 @@
    "debt_mid": 0.0,
    "debt_low": 0.0,
    "equity_dataset_companies_mid": 0.0,
-   "equity_dataset_states_mid": 5.967,
+   "equity_dataset_states_mid": 5.3,
    "equity_markets_mid": 0.0,
    "debt_share_vs_dataset_equity": 0.0,
    "debt_share_vs_all_equity": 0.0
@@ -4513,6 +4601,15 @@
    "debt_share_vs_all_equity": null
   },
   "kingsoft_cloud": {
+   "debt_mid": 0.0,
+   "debt_low": 0.0,
+   "equity_dataset_companies_mid": 0.0,
+   "equity_dataset_states_mid": 0.0,
+   "equity_markets_mid": 0.0,
+   "debt_share_vs_dataset_equity": null,
+   "debt_share_vs_all_equity": null
+  },
+  "kokusai_electric": {
    "debt_mid": 0.0,
    "debt_low": 0.0,
    "equity_dataset_companies_mid": 0.0,
@@ -4585,6 +4682,15 @@
    "debt_share_vs_all_equity": null
   },
   "qscale": {
+   "debt_mid": 0.0,
+   "debt_low": 0.0,
+   "equity_dataset_companies_mid": 0.0,
+   "equity_dataset_states_mid": 0.0,
+   "equity_markets_mid": 0.0,
+   "debt_share_vs_dataset_equity": null,
+   "debt_share_vs_all_equity": null
+  },
+  "renesas": {
    "debt_mid": 0.0,
    "debt_low": 0.0,
    "equity_dataset_companies_mid": 0.0,

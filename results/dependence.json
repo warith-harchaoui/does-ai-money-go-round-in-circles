@@ -1,18 +1,18 @@
 {
-  "relations": 828,
-  "rows_both_directions": 1656,
-  "exposed_buyers_on_sellers": 695,
-  "exposed_sellers_on_clients": 160,
+  "relations": 848,
+  "rows_both_directions": 1696,
+  "exposed_buyers_on_sellers": 712,
+  "exposed_sellers_on_clients": 161,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 133,
-      "0": 418,
-      "1": 230,
-      "2": 47
+      "-1": 136,
+      "0": 425,
+      "1": 238,
+      "2": 49
     },
     "seller_on_client": {
-      "-1": 670,
-      "0": 158,
+      "-1": 689,
+      "0": 159,
       "1": 0,
       "2": 0
     }
@@ -21,11 +21,11 @@
     {
       "scenario": "openai_default",
       "description": "OpenAI stops paying: every seller of OpenAI loses it",
-      "relations_cut": 19,
-      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, coreweave, g42, google, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, tata, tensorwave",
+      "relations_cut": 20,
+      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, coreweave, g42, gaon_cable, google, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, tata, tensorwave",
       "exposed_p50": 3,
       "exposed_in_90pct_draws": 3,
-      "ratio_p50_median": 0.4804262237,
+      "ratio_p50_median": 0.4423624986,
       "ratio_p50_min": 0.2397451051,
       "ratio_p50_max": 4.6287179161,
       "deprivation_p50_median_days": 0.0

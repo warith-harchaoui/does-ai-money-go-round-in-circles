@@ -6,7 +6,7 @@
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
-<p align="center"><em>The AI money loop is open: purchases (blue, $3,432 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
+<p align="center"><em>The AI money loop is open: purchases (blue, $3,441 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
 data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->732<!-- /n -->
@@ -35,7 +35,7 @@ repository:
 The dataset holds 1,503 money flows between companies, 1,316 of them current on 20 December 2026. Another 371 flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.9% of the
-$3,432 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
+$3,441 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
 two AI labs, OpenAI and Anthropic, which account for 58% of these purchases. The compute renters in the middle
 borrow to build, $1,079 billion of AI-related debt at the mid reading. Every number says whether it is published,
 estimated or not disclosed.

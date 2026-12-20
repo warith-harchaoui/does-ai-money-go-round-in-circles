@@ -44,7 +44,7 @@ tether,Tether,private_credit,crédit privé,world,,"main shareholder of RUM Grou
 keystone,Keystone National Group (Keystone Private Income Fund),private_credit,crédit privé,usa,,equipment lender to Fermi,prêteur sur équipement de Fermi,0.092,1.0
 beal_bank,"Beal Bank USA (CLMG Corp., agent)",bank,banque,usa,,turbine loan to Fermi,prêt sur turbines à Fermi,0.032,1.0
 apterra,"Apterra Infrastructure Capital (with GIP, ING Capital)",private_credit,crédit privé,world,,lead arranger of EdgeCore's 1.5 construction loans; region not checked,"arrangeur principal des prêts de chantier de 1,5 d'EdgeCore ; région non vérifiée",1.5,2.0
-smbc,SMBC (Sumitomo Mitsui Banking Corporation),bank,banque,japon,,named lender of Pure DC's facilities,prêteur nommé des lignes de Pure DC,3.63434,3.0
+smbc,SMBC (Sumitomo Mitsui Banking Corporation),bank,banque,japon,,named lender of Pure DC's facilities,prêteur nommé des lignes de Pure DC,3.63434,6.0
 abn_amro,ABN AMRO,bank,banque,europe,,mandated lead arranger for Bulk; lender to Pure DC,arrangeur mandaté pour Bulk ; prêteur de Pure DC,0.47207399999999994,2.0
 standard_chartered,"Standard Chartered (with BNP Paribas, Crédit Agricole CIB, Société Générale)",bank,banque,europe,,coordinator of Virtus's GBP 2.45 bn package; arranger of the Marienpark facility,"coordinateur du paquet de 2,45 Md£ de Virtus ; arrangeur de la ligne de Marienpark",0.24775799999999998,2.0
 deutsche_bank,Deutsche Bank (incl. Private Credit and Infrastructure),bank,banque,europe,,lender to Kao Data and EcoDataCenter,prêteur de Kao Data puis d'EcoDataCenter,1.561929693343306,3.0
@@ -62,7 +62,7 @@ uob_syndicate,"UOB-led syndicate (UOB Malaysia, OCBC, Standard Chartered Malaysi
 bit_group,BIT Group (Matrixport),private_credit,crédit privé,world,,"related party of Bitdeer, lender of collateralized loans","partie liée de Bitdeer, prêteur de crédits garantis",0.0,1.0
 nvidia,Nvidia,supplier,fournisseur,usa,nvidia,"supplier that buys a customer's convertible bonds (MediaTek, 2026)","fournisseur qui achète les obligations convertibles d'un client (MediaTek, 2026)",3.5,1.0
 adcb_fab,Abu Dhabi Commercial Bank and First Abu Dhabi Bank,bank,banque,golfe,,lenders of the USD 2.62 bn Khazna facility (Sept. 2025),"prêteurs de la ligne de 2,62 Md$ de Khazna (sept. 2025)",0.0,1.0
-infra,"National Infrastructure Fund (Infra), Saudi Arabia",public,public,golfe,,Saudi state fund; also the vehicle infra of flows_states (S137),fonds d'État saoudien ; aussi le véhicule infra de flows_states (S137),0.0,2.0
+infra,"National Infrastructure Fund (Infra), Saudi Arabia",public,public,golfe,,Saudi state fund; also the vehicle infra of flows_states (S137),fonds d'État saoudien ; aussi le véhicule infra de flows_states (S137),0.0,3.0
 ing,ING Bank (with seven other banks),bank,banque,europe,,"structuring bank of AdaniConneX's 2024 construction financing, with Intesa Sanpaolo, KfW IPEX, MUFG, Natixis, Standard Chartered, Société Générale, SMBC","banque structurante du financement de construction d'AdaniConneX de 2024, avec Intesa Sanpaolo, KfW IPEX, MUFG, Natixis, Standard Chartered, Société Générale, SMBC",0.0,2.0
 iifcl,India Infrastructure Finance Company (IIFCL),public,public,inde,,state-owned infrastructure lender of India,prêteur public indien aux infrastructures,0.3280317055963029,1.0
 sbi,State Bank of India,bank,banque,inde,,state-controlled commercial bank,banque commerciale contrôlée par l'État,0.3570411202173255,4.0
@@ -77,3 +77,6 @@ bca,Bank Central Asia (BCA),bank,banque,asie_sud_est,,"largest private bank of I
 axis_bank,Axis Bank,bank,banque,inde,,private-sector commercial bank of India,banque commerciale privée indienne,0.13613985738016357,1.0
 bank_of_maharashtra,Bank of Maharashtra,bank,banque,inde,,state-controlled commercial bank of India,banque commerciale indienne contrôlée par l'État,0.13770468332706198,1.0
 indian_bank,Indian Bank,bank,banque,inde,,state-controlled commercial bank of India,banque commerciale indienne contrôlée par l'État,0.27170594524646435,1.0
+korea_development_bank,Korea Development Bank (KDB),public,public,coree,,state-run policy bank of South Korea; lends to SK hynix for HBM,banque publique de politique industrielle de Corée du Sud ; prête à SK hynix pour la HBM,0.3379792749101855,1.0
+eib,European Investment Bank (EIB),public,public,europe,,"lending arm of the European Union, owned by its member states","banque de l'Union européenne, détenue par ses États membres",0.0,1.0
+jbic,Japan Bank for International Cooperation (JBIC),public,public,japon,,state-owned policy bank of Japan; lender to Renesas,banque publique japonaise de politique industrielle ; prêteur de Renesas,0.0,1.0
