@@ -33,7 +33,7 @@ son statut et son montant, à défaut la mention « non publié ». Les particip
 couvrent 5,9 % des 3 432 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite. Deux
 laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 58 % de ces achats. Les loueurs de calcul
 du milieu empruntent pour construire. La dette liée à l'IA atteint 1 079 milliards de dollars en lecture médiane.
-Chaque nombre dit s'il est rapporté, estimé ou mesuré.
+Chaque nombre dit s'il est publié, estimé ou non communiqué.
 
 ## Le recensement
 
@@ -78,6 +78,49 @@ chacune avec la recherche qui l'a écartée. DART bloquait 36 lignes. Elles ont 
 navigateur, par les rapports que SK Telecom et KT déposent aussi à la SEC, par la recherche d'EDINET qui n'en demande
 pas. Dix-neuf reposent désormais sur un dépôt, cinq y ont été corrigées. Un rachat payé en actions se compte une
 seule fois, dans l'investissement que les actionnaires de la cible y avaient mis.
+
+## Comment les données ont été réunies
+
+L'étude relève chaque transfert d'argent connu entre les entreprises qu'elle suit : un achat, une prise de
+participation, un prêt, une subvention. Chaque transfert est un **flux**, une ligne de tableau.
+
+**D'où viennent les flux.** Pour chaque entreprise, la recherche a porté sur ses contrats, ses clients, ses
+investisseurs et ses prêteurs, dans la langue de son pays. Les sources se classent par confiance. Viennent d'abord
+les documents qu'une entreprise cotée remet au régulateur de sa bourse, car elle répond de ce qu'elle y écrit. Ces
+régulateurs sont la SEC aux États-Unis, cninfo en Chine, EDINET au Japon, DART et KIND en Corée du Sud, MOPS à
+Taïwan. Le communiqué de l'entreprise vient ensuite, puis la presse reconnue quand rien d'officiel n'existe. Un
+chiffre lu dans la presse est ensuite cherché dans le document officiel, qui remplace l'article une fois trouvé. Un
+client ou un sens de paiement nommé par un seul témoin fragile demande une seconde source, indépendante.
+
+**Ce que dit un flux.** Chaque ligne nomme qui paie et qui est payé. Elle donne la nature du flux (achat ou
+investissement), son statut (payé, signé, annoncé, en discussion, terminé), sa date, au jour près quand la source la
+donne, avec l'adresse de la source. Le montant s'écrit comme la source l'écrit, car « jusqu'à 40 », « 4 par an » ou
+« au moins 1 » ne pèsent pas pareil.
+
+**Quand aucun montant n'est publié.** Une ligne dont le montant échappe à toute méthode garde « non communiqué » : le
+lien existe, son montant reste inconnu. Quand une méthode raisonnable existe, le montant devient une estimation, tirée par exemple d'un prix unitaire multiplié par un volume, ou de la part d'un tour de table au prorata des investisseurs connus. La ligne écrit alors son calcul, donne une fourchette plutôt qu'un chiffre exact, avec `proof` = estimated et
+`confidence` = low. Une estimation cède sa place dès qu'un chiffre publié paraît.
+
+**Ne jamais compter deux fois le même argent.** L'argent qui circule à l'intérieur d'un groupe ne compte pas. Un prêt
+d'une banque publique va dans la dette, sans figurer aussi dans les subventions. Un rachat payé en actions ne crée pas de flux
+nouveau, car l'investissement des actionnaires dans la cible porte déjà cette valeur. L'argent va à l'entreprise qui
+l'a reçu, pas à celle qui l'a rachetée plus tard.
+
+**L'argent public et la dette.** Deux tableaux à part complètent les flux entre entreprises. L'un relève l'argent
+des États et des fonds publics, lu dans les textes officiels. L'autre relève la dette liée à l'IA (obligations,
+prêts, garanties, loyers promis), avec la phrase de la source recopiée mot pour mot.
+
+**Relire.** Après chaque vague de recherche, chaque ligne est rouverte face à sa source première. Un relecteur qui ne
+les a pas écrites tire des flux au hasard pour mesurer le taux d'erreur. `make check` vérifie enfin que chaque
+entreprise citée existe, que chaque montant écrit correspond aux nombres rangés à côté, que chaque ligne a une source
+et une date.
+
+**Limites.** Faute de montant publié pour une moitié environ des flux, les mesures donnent des fourchettes. Les
+tirages de Monte Carlo comptent ces montants pour zéro dans une lecture. Dans l'autre, chacun prend le montant publié
+d'un flux semblable, de même nature entre les mêmes couches. Les entreprises américaines publient davantage : leurs
+flux reposent plus souvent sur un document officiel. Certains registres restent fermés sans compte ou sans clé, comme
+DART en Corée du Sud ou une partie d'EDINET au Japon. Leurs chiffres passent par d'autres voies, notées flux par
+flux. L'étude ne voit que l'argent qui a laissé une trace publique.
 
 ## Les tables
 

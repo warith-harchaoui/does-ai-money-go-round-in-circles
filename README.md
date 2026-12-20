@@ -32,8 +32,8 @@ run between governments and these companies. Each flow has its source, its date 
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.9% of the
 $3,432 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
 two AI labs, OpenAI and Anthropic, which account for 58% of these purchases. The compute renters in the middle
-borrow to build: $1,079 billion of AI-related debt, mid reading. Every number carries its proof status: reported,
-estimated or measured.
+borrow to build: $1,079 billion of AI-related debt, mid reading. Every number carries its proof status: published,
+estimated or not disclosed.
 
 ## The census
 
@@ -75,6 +75,49 @@ it out. DART blocked 36 rows. They were read again without a key, in KIND throug
 Telecom and KT also file with the SEC, in the EDINET search that asks for no key. Nineteen now rest on a filing,
 five were corrected there. An acquisition paid in shares counts once, in the investment the target's shareholders
 had made in it.
+
+## How the data was gathered
+
+The study records each known transfer of money between the companies it follows: a purchase, a stake, a loan, a
+grant. Each transfer is a **flow**, one row of a table.
+
+**Where the flows come from.** For each company, the search covered its contracts, clients, investors and lenders,
+in the language of its country. Sources rank by trust. The filings a listed company makes to its market regulator
+come first, because the company answers for what it files. These regulators are the SEC in the United States,
+cninfo in China, EDINET in Japan, DART and KIND in South Korea, MOPS in Taiwan. The company's own release comes
+next, then reputable press when nothing official exists. A figure read in the press is then sought in the filing,
+which replaces the article once found. A client or a direction of payment named by a single weak source needs a
+second, independent one.
+
+**What a flow records.** Each row names who pays and who is paid. It gives the kind of flow (purchase or
+investment), its status (paid, signed, announced, in talks, ended), its date (to the day when the source gives it)
+and the address of the source. The amount is written as the source writes it, because "up to 40", "4 per year" or
+"at least 1" do not weigh the same.
+
+**When no amount is published.** A row whose amount no method can approach keeps "not disclosed": the link exists,
+its amount stays unknown. Where a reasonable method exists, the amount becomes an estimate, such as a unit price
+times a volume, or a share of a funding round prorated among the known investors. The row then writes its
+calculation, gives a range rather than an exact figure, with `proof` = estimated and `confidence` = low. An estimate
+gives way as soon as a published figure appears.
+
+**Never counting the same money twice.** Money moving inside one group does not count. A loan from a public bank goes
+into the debt, not also into the grants. An acquisition paid in shares creates no flow, because the shareholders'
+investment in the target already holds that value. Money goes to the company that received it, not to the company that later bought the recipient.
+
+**Public money and debt.** Two separate tables complete the flows between companies. One records the money of
+governments and public funds, read in official texts. The other records AI-related debt (bonds, loans, guarantees,
+promised rents) with the sentence of the source copied word for word.
+
+**Checking.** After each search wave, the rows are reopened against their primary source. A reader who did not
+write them draws flows at random to measure the error rate. `make check` then verifies that each company named
+exists, that each amount text matches the numbers stored beside it, that each row has a source and a date.
+
+**Limits.** About half the flows have no published amount, so the measures give ranges. The Monte Carlo draws count
+these amounts as zero in one reading. In the other, each takes the published amount of a similar flow, of the same
+kind between the same two layers. American companies disclose more, so their flows rest more often on a filing.
+Some registers stay closed without an account or a key, such as DART in South Korea or part of EDINET in Japan.
+Their figures come through other routes, noted row by row. The study sees only the money that left a public trace:
+a contract kept secret appears nowhere.
 
 ## The tables
 
