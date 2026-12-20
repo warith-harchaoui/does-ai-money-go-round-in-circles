@@ -40,7 +40,7 @@ body:
     id: amount
     attributes:
       label: Amount, as the source writes it / Montant, tel que la source l'écrit
-      description: Currency included. "Up to", "at least", "per year" matter. Leave "not disclosed" if the source gives none. / Devise comprise. « Jusqu'à », « au moins », « par an » comptent.
+      description: Currency included. "Up to", "at least", "per year" matter. Leave "not disclosed" if the source gives none. / Devise comprise. « Jusqu'à », « au moins », « par an » comptent. Laisser « non communiqué » si la source n'en donne pas.
       placeholder: up to $100 billion over 10 years
     validations:
       required: true
@@ -48,7 +48,7 @@ body:
     id: date
     attributes:
       label: Date / Date
-      description: As precise as the source allows, and what it marks (announced, signed, closed, filed). / Aussi précise que la source le permet, et ce qu'elle marque.
+      description: As precise as the source allows, with what it marks (announced, signed, closed, filed). / Aussi précise que la source le permet, avec ce qu'elle marque (annonce, signature, clôture, dépôt).
       placeholder: 2025-09-22, announced
   - type: dropdown
     id: status
@@ -64,7 +64,7 @@ body:
     id: sources
     attributes:
       label: Sources
-      description: A filing or the company's own release first, else reputable press. One URL per line, with the sentence that carries the amount. / Un document officiel ou le communiqué de l'entreprise d'abord, sinon la presse reconnue. Une URL par ligne, avec la phrase qui porte le montant.
+      description: A filing or the company's own release first, else reputable press. One URL per line, with the sentence that gives the amount. / Un document officiel ou le communiqué de l'entreprise d'abord, sinon la presse reconnue. Une URL par ligne, avec la phrase qui donne le montant.
     validations:
       required: true
   - type: textarea

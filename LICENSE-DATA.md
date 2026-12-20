@@ -2,9 +2,9 @@
 
 Copyright (c) 2026, Warith Harchaoui.
 
-The contents of `data/` (except `data/logos/` and `data/flags/`, see below), `results/` and `figures/` are
-licensed under the Creative Commons Attribution 4.0 International License
-(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+The contents of `data/` (except `data/logos/` and `data/flags/`, whose terms follow), `results/` and
+`figures/` are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
 
 You may share and adapt them for any purpose, including commercially, provided you give appropriate credit, link to
 the license and say whether you made changes. Suggested credit:

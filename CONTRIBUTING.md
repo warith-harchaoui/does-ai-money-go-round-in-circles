@@ -22,11 +22,11 @@ to [warithmetics@deraison.ai](mailto:warithmetics@deraison.ai).
 - The date, as precise as the source allows.
 - No amount is fine: "not disclosed" is a value the dataset keeps.
 
-**What happens next.** Each source is read before anything enters the dataset. The flow is then added, every measure
-and figure is recomputed, and the issue is closed with the commit that brings it in.
+**What happens next.** Each source is read before anything enters the dataset. The flow is then added, then every measure
+and figure recomputed. The issue is closed with the commit that brings the flow in.
 
 **Pull requests.** The tables of `data/` are exported from the study's working files, so a pull request on them is
-read as a proposal and carried over by hand. Fixes to the code, the docs or the figures' text are welcome as pull
+read as a proposal and copied in by hand. Fixes to the code, the docs or the figures' text are welcome as pull
 requests. Please run `make check` first.
 
 ## Français
@@ -37,20 +37,18 @@ Les données s'enrichissent de ce que trouvent les lecteurs. Deux aides comptent
   suivies par l'étude, ou avec une entreprise qu'elle devrait suivre ;
 - **une correction** : un montant, une date ou un statut qu'une source plus récente contredit.
 
-**Comment.** Ouvrez un ticket avec le formulaire adapté : [flux manquant](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml) ou
-[correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml). Un flux par ticket. Si vous préférez ne pas publier, écrivez à
-[warithmetics@deraison.ai](mailto:warithmetics@deraison.ai).
+**Comment.** Ouvrez un ticket avec le formulaire adapté : [flux manquant](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=missing-flow.yml) ou [correction](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/issues/new?template=correction.yml). Chaque ticket traite un seul flux. Si vous préférez ne pas publier, écrivez à [warithmetics@deraison.ai](mailto:warithmetics@deraison.ai).
 
 **Ce qui rend un flux utilisable.**
 
 - Une source publique : de préférence un document officiel ou le communiqué de l'entreprise, sinon la presse
-  reconnue. La phrase qui porte le montant, citée.
+  reconnue. Citez la phrase qui donne le montant.
 - Le montant tel que la source l'écrit : « jusqu'à », « au moins » et « par an » changent la façon de le compter.
 - La date, aussi précise que la source le permet.
 - Pas de montant, ce n'est pas grave : « non communiqué » est une valeur que les données gardent.
 
 **La suite.** Chaque source est lue avant que quoi que ce soit n'entre dans les données. Le flux est alors ajouté,
-toutes les mesures et figures sont recalculées, et le ticket est fermé par le commit qui l'apporte.
+puis les mesures et les figures sont recalculées. Le ticket est fermé par le commit qui apporte le flux.
 
 **Pull requests.** Les tables de `data/` sont exportées des fichiers de travail de l'étude : une pull request qui
 les modifie est lue comme une proposition et reportée à la main. Les corrections du code, de la documentation ou des

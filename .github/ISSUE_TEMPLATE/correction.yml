@@ -14,7 +14,7 @@ body:
   - type: textarea
     id: what
     attributes:
-      label: What is wrong, and what it should say / Ce qui est faux, et ce qu'il faudrait
+      label: What is wrong and what it should say / Ce qui est faux, ce qu'il faudrait écrire
       description: Amount, date, status, direction, a source that no longer says it. / Montant, date, statut, sens, une source qui ne le dit plus.
     validations:
       required: true
