@@ -107,14 +107,14 @@
     <path id="meta-Logo2" d="m82.35,31.23c-12.27,0-22.69,8.61-31.41,21.78-12.33,18.61-19.88,46.33-19.88,72.95 0,10.98 2.41,19.41 5.56,24.51l-26.48,17.44c-6.8-11.31-10.14-26.15-10.14-43.06 0-30.75 8.44-62.8 24.49-87.55 14.24-21.95 34.79-37.3 58.36-37.3z" style="fill:url(#meta-Grad_Logo2)"/>
     <path id="meta-Text" d="m347.94,6.04h35.93l61.09,110.52 61.1-110.52h35.15v181.6h-29.31v-139.18l-53.58,96.38h-27.5l-53.57-96.38v139.18h-29.31z m285.11,67.71c-21.02,0-33.68,15.82-36.71,35.41h71.34c-1.47-20.18-13.11-35.41-34.63-35.41z m-65.77,46.57c0-41.22 26.64-71.22 66.28-71.22 38.99,0 62.27,29.62 62.27,73.42v8.05h-99.49c3.53,21.31 17.67,35.67 40.47,35.67 18.19,0 29.56-5.55 40.34-15.7l15.57,19.07c-14.67,13.49-33.33,21.27-56.95,21.27-42.91,0-68.49-31.29-68.49-70.56z m164.09-43.97h-26.98v-24h26.98v-39.69h28.28v39.69h40.99v24h-40.99v60.83c0,20.77 6.64,28.15 22.96,28.15 7.45,0 11.72-.64 18.03-1.69v23.74c-7.86,2.22-15.36,3.24-23.48,3.24-30.53,0-45.79-16.68-45.79-50.07z m188.35,23.34c-5.68-14.34-18.35-24.9-36.97-24.9-24.2,0-39.69,17.17-39.69,45.14 0,27.27 14.26,45.27 38.53,45.27 19.08,0 32.7-11.1 38.13-24.91z m28.28,87.95h-27.76v-18.94c-7.76,11.15-21.88,22.18-44.75,22.18-36.78,0-61.36-30.79-61.36-70.95 0-40.54 25.17-70.83 62.92-70.83 18.66,0 33.3,7.46 43.19,20.63v-17.38h27.76z" style="fill:#192830"/>
   </svg>
-  <rect x="128.00" y="192.00" width="119.47" height="16.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <rect x="247.47" y="192.00" width="2.90" height="16.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <line x1="173.06" y1="200.00" x2="278.90" y2="200.00" stroke="#261F1F" stroke-width="1.1"/>
-  <line x1="173.06" y1="194.00" x2="173.06" y2="206.00" stroke="#261F1F" stroke-width="1.1"/>
-  <line x1="278.90" y1="194.00" x2="278.90" y2="206.00" stroke="#261F1F" stroke-width="1.1"/>
-  <text x="442.00" y="204.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">127</text>
-  <text x="512.00" y="204.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">37 %</text>
-  <text x="598.00" y="204.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">37 %</text>
+  <rect x="128.00" y="192.00" width="117.27" height="16.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
+  <rect x="245.27" y="192.00" width="2.90" height="16.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
+  <line x1="170.86" y1="200.00" x2="276.70" y2="200.00" stroke="#261F1F" stroke-width="1.1"/>
+  <line x1="170.86" y1="194.00" x2="170.86" y2="206.00" stroke="#261F1F" stroke-width="1.1"/>
+  <line x1="276.70" y1="194.00" x2="276.70" y2="206.00" stroke="#261F1F" stroke-width="1.1"/>
+  <text x="442.00" y="204.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">124</text>
+  <text x="512.00" y="204.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">36 %</text>
+  <text x="598.00" y="204.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">36 %</text>
   <svg x="18.00" y="226.49" width="98.00" height="11.02" viewBox="-0.083 -0.081 1024.362 115.161" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Anthropic">
     <title>Anthropic</title>
     <defs/>
@@ -1922,7 +1922,7 @@
   <line x1="418.00" y1="2458.00" x2="418.00" y2="2462.00" stroke="#818690" stroke-width="0.9"/>
   <text x="418.00" y="2476.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">300</text>
   <text x="418.00" y="2492.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">Md$</text>
-  <text x="18.00" y="2518.00" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">En tout : 1 079 Md$ (de 543 Md$ à 1 743 Md$). 60 % vient du marché obligataire,</text>
+  <text x="18.00" y="2518.00" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">En tout : 1 077 Md$ (de 540 Md$ à 1 740 Md$). 60 % vient du marché obligataire,</text>
   <text x="18.00" y="2535.50" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">27 % est gagée sur des puces ou des centres de données, 30 % est hors bilan.</text>
   <text x="18.00" y="2558.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Anthropic et OpenAI n'empruntent pas en leur nom : les 113 Md$ d'Anthropic sont empruntés par</text>
   <text x="18.00" y="2574.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">des véhicules qui achètent les puces et bâtissent le campus qu'il loue. Leurs lignes non tirées (84 Md$</text>

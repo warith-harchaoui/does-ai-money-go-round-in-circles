@@ -38,7 +38,7 @@ flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au j
 son statut et son montant, à défaut la mention « non communiqué ». Les participations des vendeurs chez leurs
 clients couvrent 5,7 % des 3 612 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite.
 Deux laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 56 % de ces achats. Les loueurs de
-calcul du milieu empruntent pour construire. La dette liée à l'IA atteint 1 079 milliards de dollars en lecture
+calcul du milieu empruntent pour construire. La dette liée à l'IA atteint 1 077 milliards de dollars en lecture
 médiane. Chaque nombre est marqué publié, estimé ou non communiqué.
 
 ## Le recensement
@@ -164,11 +164,11 @@ GitHub affiche chaque fichier CSV du tableau suivant comme un tableau consultabl
 | [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->801<!-- /n --> | la raison d'entrée de chaque entreprise : la règle de seuil qu'elle passe, le chiffre qui la passe, sa source, s'il est estimé |
 | [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->493<!-- /n --> | les entreprises examinées et laissées dehors : le seuil manqué, le chiffre trouvé, les sources cherchées, le motif, la date |
 | [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2 208<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->578<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->579<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->1 598<!-- /n --> | les copies archivées des sources (Wayback Machine), remplies une requête à la fois |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->411<!-- /n --> | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
-| [`data/debt/tranches.csv`](data/debt/tranches.csv) | <!-- n:debt_tranches -->203<!-- /n --> | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->410<!-- /n --> | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
+| [`data/debt/tranches.csv`](data/debt/tranches.csv) | <!-- n:debt_tranches -->407<!-- /n --> | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
 | [`data/debt/lenders.csv`](data/debt/lenders.csv) | <!-- n:debt_lenders -->82<!-- /n --> | les prêteurs et leur type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | <!-- n:data/debt/maturities.csv -->24<!-- /n --> | les échéanciers des comptes déposés |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | <!-- n:data/debt/equity_raises.csv -->7<!-- /n --> | les capitaux levés en Bourse |

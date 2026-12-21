@@ -1,5 +1,5 @@
 lender_id,label,lender_type,lender_type_fr,region,dataset_node,note_en,note_fr,bn_mid_counted,n_rows
-bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,594.1632394238779,145.0
+bond_market,Bond market (holders not published),bond_market,marché obligataire,world,,public or Rule 144A bonds whose holders are not published,obligations publiques ou 144A dont les porteurs ne sont pas publiés,591.887239423878,144.0
 money_market,Commercial paper buyers,bond_market,marché obligataire,world,,short-term commercial paper,papier commercial à court terme,0.0,1.0
 bank_syndicate_undisclosed,Bank syndicate (not published),bank,banque,world,,syndicated loan whose banks are not named,prêt syndiqué dont les banques ne sont pas nommées,85.16735548321218,42.0
 bank_syndicate_fr,French-led bank syndicate,bank,banque,europe,,"Bpifrance (public), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB","Bpifrance (publique), BNP Paribas, Crédit Agricole CIB, HSBC, La Banque Postale, MUFG, Natixis CIB",0.83,1.0

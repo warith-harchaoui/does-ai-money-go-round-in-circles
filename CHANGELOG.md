@@ -10,7 +10,7 @@ The census changes the object of the study: it followed 80 companies chosen by h
 that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->801<!-- /n --> companies in 16 study zones
 and 40 countries, <!-- n:flows_companies -->1,841<!-- /n --> flows between companies
 (<!-- n:flows_companies_current -->1,601<!-- /n --> current), <!-- n:flows_states -->367<!-- /n --> rows of public
-money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
+money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
 
 ### Data
 
@@ -84,6 +84,10 @@ money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
   `finance` is ready for the funds (rule 82), still empty. In the dependence test, an estimated yearly purchase now
   takes its amount over five years of the seller's backlog instead of an equal share of it (rule 83). Seven company
   values that were the size of a round, not a valuation, are removed.
+- **21 December 2026, eighth pass.** The debt rows gain 204 bond tranches read in the filings (`debt/tranches.csv`)
+  and their lenders where a filing names them. The project notes of CleanSpark's Sandersville site were written twice,
+  under Meta and under CleanSpark; they now count once, with their issuer, so the AI-related debt at the mid reading
+  falls by 2.3 bn USD. Every company left out now has its reason in English as well as in French.
 
 ### Measures
 
@@ -107,7 +111,7 @@ money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
 
 The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
 `results/debt.json`. The run of 21 December 2026 with 801 companies gives $3,612 billion of current purchases, a
-round-trip share of 5.7%, 55.0% of purchases by the two labs and $1,079 billion of AI-related debt at the mid
+round-trip share of 5.7%, 55.0% of purchases by the two labs and $1,077 billion of AI-related debt at the mid
 reading. Earlier runs gave $3,603 billion, 5.7% and 55.1% with 798 companies earlier that day; $3,594 billion, 5.7% and 55.2% with 792 companies earlier that day; $3,585 billion, 5.7% and 55.4% with 765 companies earlier that day; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
 56.0% with 742 companies that same day; $3,441
 billion, 5.9% and 57.6% with 732 companies; $3,432 billion and 57.7% with 724 companies on 19 December. On 1 December

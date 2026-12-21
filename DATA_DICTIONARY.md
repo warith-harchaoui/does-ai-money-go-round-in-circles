@@ -172,7 +172,7 @@ in a sum or a matrix.
 
 `results/measures.json` holds every headline number, under the conventions of the result tables. Its `finance` block counts the funds of `nodes.csv` (`nodes`) and their current investments in the other companies (`investments_current`, `investments_disclosed`, `bn_mid_H1`). The core measures (purchases, round trips, Finn, Leontief, the labs' coverage) leave those investments out: a fund's money enters the system from outside.
 
-## `debt/instruments.csv` (<!-- n:debt_instruments -->411<!-- /n --> rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (<!-- n:debt_instruments -->410<!-- /n --> rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|
@@ -184,10 +184,10 @@ in a sum or a matrix.
 | `ai_link` | `direct` (GPU loan, data-center vehicle, neocloud or lab debt, or a bond its issuer tied to AI capacity), `ai_era` (general-purpose debt of a large spender issued since Sept. 2025), `legacy` (older debt of the same balance sheet) |
 | `lender_id`, `lender_type` | the lender (see `data/debt/lenders.csv`) and its role on this row: bank, private_credit, bond_market, supplier, lessor, vehicle, undisclosed |
 | `private_placement` | True for Rule 144A or privately placed bonds (often anchored by an asset manager) |
-| `lenders_named` | the banks or investors the source names |
+| `lenders_named` | the banks or investors the source names; empty by construction for an aggregate of several bond issues (D001, D058, D068, D179, D218, D223), which has no single underwriting syndicate |
 | `amount_text`, `currency` | the amount as the source gives it, in its currency (USD unless stated) |
 | `as_of` | date of the amount; foreign currencies are converted at the ECB rate of that date; the Gulf currencies pegged to the dollar (Saudi and Qatari riyals, UAE dirham, Bahraini dinar, Omani rial), which the ECB does not publish, at their fixed peg |
-| `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates as published; first and last maturity years; `issue_date` stays empty by construction for a lease not yet commenced, for a loan still in talks (not yet issued), for an outstanding balance of commercial paper (rolled over continuously) and for the aggregates of older bonds (D001, D045, D058, D068, D179, D218, D223) and the balances of bank borrowings read in annual or half-year reports (D285, D286, D288 to D291, D308, D310, D312, D315, D339, D341), which have no single issue date |
+| `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates as published; first and last maturity years; `issue_date` stays empty by construction for a lease not yet commenced, for a loan still in talks (not yet issued), for an outstanding balance of commercial paper (rolled over continuously) and for the aggregates of older bonds (D001, D045, D058, D068, D179, D218, D223) and the balances of bank borrowings read in annual or half-year reports (D285, D286, D288 to D296, D300, D302 to D304, D308, D310, D312, D315, D339, D341), which have no single issue date |
 | `tranche_keys` | links to `data/debt/tranches.csv` (`;`-separated) when the term sheet gives every tranche |
 | `coupon_or_margin` | coupon, spread or effective rate when published; empty by construction for a guarantee, a backstop or a buyback commitment (no interest is paid on them) and for a lease not yet commenced |
 | `collateral` | none, gpu, data_center, equipment, leases, shares, cash, all_assets, undisclosed, or a short description when the security is specific (for instance the chips and the leases they serve) |
@@ -205,7 +205,7 @@ in a sum or a matrix.
 | file | one row per | columns |
 |---|---|---|
 | `data/debt/lenders.csv` | lender (<!-- n:debt_lenders -->82<!-- /n -->) | `lender_id`, `label`, `lender_type` (its default role, as in `instruments.csv`), `lender_type_fr` (the same in French), `region` (a zone of `nodes.csv`, or `world`), `dataset_node` (its id in `nodes.csv` when the lender is a company of the dataset, funds of the finance layer included. A fund's loan stays in the debt files, never written again as a flow), `note_en`, `note_fr` |
-| `data/debt/tranches.csv` | bond tranche (<!-- n:debt_tranches -->203<!-- /n -->), copied from the term sheets and issue notices | `offering_key` (issuer, offering date and currency, the key `tranche_keys` points to), `issuer`, `offering_date`, `currency`, `maturity_year`, `floating` (True for a floating rate), `principal_ccy_bn` (principal, billions of the currency of issue), `coupon_pct` (empty for a floating rate), `source_url` |
+| `data/debt/tranches.csv` | bond tranche (<!-- n:debt_tranches -->407<!-- /n -->), copied from the term sheets and issue notices | `offering_key` (issuer, pricing date and currency, the key `tranche_keys` points to; when two issues of one issuer share that key, the second takes a suffix such as `_cv` for a convertible), `issuer`, `offering_date`, `currency`, `maturity_year`, `floating` (True for a floating rate), `principal_ccy_bn` (principal, billions of the currency of issue), `coupon_pct` (empty for a floating rate), `source_url` |
 | `data/debt/maturities.csv` | period of a filed schedule of principal repayments (Oracle, CoreWeave, Meta, SpaceX) | `borrower`, `as_of` (date of the schedule), `period` (as the filing names it), `period_end` (empty for « thereafter »), `principal_bn_usd` (principal due in the period), `total_bn_usd` (the schedule's total), `source_url`, `quote` (on the first row of each schedule) |
 | `data/debt/equity_raises.csv` | sale of shares on public markets by a borrower (not in the dataset), for the debt-equity comparison | `raise_id` (E01, E02…), `company`, `instrument`, `amount_text`, `date`, `source_type`, `source_url`, `quote`, `note_en`, `note_fr` |
 

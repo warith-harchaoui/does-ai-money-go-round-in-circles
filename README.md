@@ -38,7 +38,7 @@ run between governments and these companies. Each flow has its source, its date 
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.7% of the
 $3,612 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
 two AI labs, OpenAI and Anthropic, which account for 56% of these purchases. The compute renters in the middle
-borrow to build, $1,079 billion of AI-related debt at the mid reading. Each number is marked as published,
+borrow to build, $1,077 billion of AI-related debt at the mid reading. Each number is marked as published,
 estimated or not disclosed.
 
 ## The census
@@ -155,11 +155,11 @@ GitHub shows every CSV file listed next as a searchable table: click its name to
 | [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->801<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
 | [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->493<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
 | [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2,208<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->578<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->579<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->1,598<!-- /n --> | archived copies of the sources (Wayback Machine), filled one request at a time |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->411<!-- /n --> | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
-| [`data/debt/tranches.csv`](data/debt/tranches.csv) | <!-- n:debt_tranches -->203<!-- /n --> | bond tranches copied from the pricing term sheets and issue notices |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->410<!-- /n --> | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
+| [`data/debt/tranches.csv`](data/debt/tranches.csv) | <!-- n:debt_tranches -->407<!-- /n --> | bond tranches copied from the pricing term sheets and issue notices |
 | [`data/debt/lenders.csv`](data/debt/lenders.csv) | <!-- n:debt_lenders -->82<!-- /n --> | the lenders and their type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | <!-- n:data/debt/maturities.csv -->24<!-- /n --> | maturity schedules from the filings |
 | [`data/debt/equity_raises.csv`](data/debt/equity_raises.csv) | <!-- n:data/debt/equity_raises.csv -->7<!-- /n --> | equity raised on public markets |
