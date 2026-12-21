@@ -90,8 +90,8 @@ def openai(lang: str) -> None:
     # show a company that loses at least 0.5 billion US dollars a year or fails in at least 2 % of the draws at some
     # level
     keep = [c for c in base.index if lost[c] >= 0.5 or wide.loc[c].max() >= 0.02]
-    order = {"hardware": 0, "compute": 1, "models": 2, "uses": 3}
-    # by layer, from hardware to uses, then by decreasing lost revenue
+    order = {"hardware": 0, "compute": 1, "models": 2, "uses": 3, "finance": 4}
+    # by layer, from hardware to uses then finance, then by decreasing lost revenue
     keep.sort(key=lambda c: (order.get(base.loc[c, "layer"], 4), -lost[c]))
     # canvas in pixels: width, top of the first row, row height; the height follows the number of rows
     W, top, row_h = 1200, 168, 30
@@ -150,7 +150,7 @@ def openai(lang: str) -> None:
     x = 40
     # legend: only the layers present in the figure
     shown = {base.loc[c, "layer"] for c in keep}
-    for lay in ("hardware", "compute", "uses"):
+    for lay in ("hardware", "compute", "models", "uses", "finance"):
         if lay not in shown:
             continue
         lab = t(f"legend.{lay}")

@@ -969,8 +969,11 @@ def fig_etats(lang: str) -> S.Svg:
     TC = {"subsidy": PURPLE, "public_purchase": BLUE, "equity_or_commitment": ORANGE, "portfolio": BROWN,
           "national_purchases": TURQUOISE}
     cols = ["hardware", "compute", "renters", "models", "uses", "public"]
+    # a fund (finance layer) gets its column only when a state pays one, before the state-to-state column
+    if (fs.col == "finance").any():
+        cols.insert(-1, "finance")
     # the column heads, one or two lines each, are the etats.column texts of i18n.yaml
-    x0, cw = 172, 74                    # x of the first column and column width
+    x0, cw = 172, 444 / len(cols)       # x of the first column and column width: six columns of 74 fill 444
     top, rh = 96, 88                    # y of the first row and row height
     H = top + rh * len(types) + 78
     s = S.Svg(W, H, tr("etats.title", lang), tr("etats.desc", lang), lang)

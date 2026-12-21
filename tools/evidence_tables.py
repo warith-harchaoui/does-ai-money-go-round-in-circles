@@ -81,7 +81,8 @@ DAY_20 = {"reg_sans_cle", "rx2_chine", "rx2_coree_du_sud", "rx2_taiwan", "rx2_oc
 
 RULES = ("legacy_80", "models_release", "models_raise", "compute_mw", "compute_funding", "compute_tenant",
          "compute_telecom",
-         "hardware_share", "hardware_value", "hardware_exposure", "uses_buyer", "uses_seller", "uses_own_model", "unknown")
+         "hardware_share", "hardware_value", "hardware_exposure", "uses_buyer", "uses_seller", "uses_own_model",
+         "finance_commitment", "unknown")
 
 VERDICTS = {
     "confirme_primaire": "confirmed_filing",
@@ -467,6 +468,9 @@ def rule_from_text(layer: str, text: str) -> str:
             return "uses_buyer"
         if re.search(r"own|propre|trains|entraîn|règle de meta|meta rule", t):
             return "uses_own_model"
+    if layer == "finance":
+        # decision 81: a fund enters on at least 1 bn USD committed to tracked companies, equity or debt, on source
+        return "finance_commitment"
     return "unknown"
 
 

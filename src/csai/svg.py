@@ -434,8 +434,9 @@ LIGHT = {RED: "#FCDADB", ORANGE: "#FEE8D7", YELLOW: "#FDF8E1", GREEN: "#B8EAD9",
          TURQUOISE: "#DCF2F1", PURPLE: "#F2E1EE", PINK: "#FFE6EB", BROWN: "#EEE2DB", NEUTRAL: "#E6E7E9"}
 RULE, RULE_SOFT = "#D4D2D2", "#E6E7E9"           # gray of rules and of the softer grid lines
 
-# one color per layer of the AI chain, and one per kind of money: purchases in blue, stakes in orange
-LAYER_COLOR = {"hardware": BROWN, "compute": TURQUOISE, "models": PINK, "uses": NEUTRAL}
+# one color per layer of the AI chain, and one per kind of money: purchases in blue, stakes in orange; the funds
+# (finance layer) in yellow, the hue farthest from the five others under the three colour blindnesses (sprezzature-colors)
+LAYER_COLOR = {"hardware": BROWN, "compute": TURQUOISE, "models": PINK, "uses": NEUTRAL, "finance": YELLOW}
 KIND_COLOR = {"purchase": BLUE, "investment": ORANGE}
 
 

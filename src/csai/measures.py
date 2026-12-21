@@ -57,8 +57,12 @@ TAB = RES / "tables"
 LABS = ["openai", "anthropic"]
 # sellers whose customer concentration the results read: the chip makers and the compute renters
 CONCENTRATION_SELLERS = ["nvidia", "amd", "broadcom", "cerebras", "oracle", "coreweave", "nscale", "nebius"]
-# Layers of the AI stack, from chips to applications, in the order of the rows and columns of the layer matrices.
-LAYERS = ["hardware", "compute", "models", "uses"]
+# Layers of the AI stack, from chips to applications, in the order of the rows and columns of the layer matrices, then
+# the finance layer (decision 82 of the census): funds and asset managers, whose money comes from their own investors.
+LAYERS = ["hardware", "compute", "models", "uses", "finance"]
+# The layer whose money enters the system from outside: its investments are read in the layer matrices and in the
+# ``finance`` block of measures.json, never in the core measures (see :func:`in_system`).
+FINANCE = "finance"
 # Seed of the Monte Carlo draws (a date, 2026-11-22), so that two runs write the same files; N_DRAWS random valuations
 # per setting, enough for stable 5th and 95th percentiles.
 RNG_SEED = 20261122
@@ -158,6 +162,34 @@ def num(x, nd=3):
 
 
 # --------------------------------------------------------------------------- core measures on one valuation
+def in_system(fc: pd.DataFrame) -> pd.Series:
+    """Say which flows run between two companies of the four layers of the AI stack.
+
+    Parameters
+    ----------
+    fc : pandas.DataFrame
+        Flows between companies; ``source_layer`` and ``target_layer`` are read when present.
+
+    Returns
+    -------
+    pandas.Series of bool
+        True for a flow whose source and target are both outside the ``finance`` layer, aligned on ``fc``; all True
+        when ``fc`` has no layer columns.
+
+    Notes
+    -----
+    A fund invests the money of its own investors, so its money enters the system from outside, like the money of
+    end customers or of the bond market. The core measures (purchases, round trips, Finn's index, Leontief's tracing,
+    the labs' coverage) therefore leave its flows out; ``tools/check_data.py`` refuses a purchase that touches a
+    fund; its investments are read in the layer matrices and in the ``finance`` block of measures.json.
+    """
+    keep = pd.Series(True, index=fc.index)
+    for col in ("source_layer", "target_layer"):
+        if col in fc:
+            keep &= fc[col] != FINANCE
+    return keep
+
+
 def matrices(fc: pd.DataFrame, v: pd.Series, ids: list[str]):
     """Build the purchase matrix P[i,j] (i pays j for goods or services) and investment matrix I[i,j].
 
@@ -350,9 +382,11 @@ def core(fc: pd.DataFrame, v: pd.Series, ids: list[str]) -> dict:
     -----
     ``coverage_same_firms`` divides the equity received from the lab's suppliers by its purchases from
     its investors; ``coverage_all`` divides all equity received by all purchases. Both are NaN when the
-    denominator is zero.
+    denominator is zero. Only the flows of :func:`in_system` count: the investments of a fund enter from outside.
     """
-    P, I = matrices(fc, v, ids)
+    # The flows of the funds (finance layer) are left out, their money counted with the rest of the outside money.
+    keep = in_system(fc).to_numpy()
+    P, I = matrices(fc[keep], np.asarray(v, dtype=float)[keep], ids)
     idx = {k: n for n, k in enumerate(ids)}
     # Positions of the two labs in the matrices.
     lab = [idx[x] for x in LABS]
@@ -1033,8 +1067,9 @@ def main() -> None:
     lt = lt[lt.sales_bn > 0].assign(share=lambda d: d.own_money_back_bn / d.sales_bn)
     lt.sort_values("own_money_back_bn", ascending=False, kind="stable").round(6).to_csv(
         TAB / "leontief_sellers_H1.csv", index=False)
-    # count-based circularity (comparable with the BIS ratio): investments whose investee also trades with investor
-    inv_e = fcc[fcc.kind == "investment"]
+    # count-based circularity (comparable with the BIS ratio): investments whose investee also trades with investor;
+    # the investments of the funds (finance layer) are given apart, since a fund sells nothing to its investee
+    inv_e = fcc[(fcc.kind == "investment") & in_system(fcc)]
     # BIS here is the Bank for International Settlements, whose ratio counts deals; a pair is linked when a purchase
     # runs between the two companies in either direction.
     trade_pairs = set(zip(fcc[fcc.kind == "purchase"].source, fcc[fcc.kind == "purchase"].target))
@@ -1043,6 +1078,11 @@ def main() -> None:
     out["investment_links"] = {"investments_current": len(inv_e), "linked_by_trade": int(linked.sum()),
                                "linked_share_count": num(linked.mean()),
                                "linked_share_dollars": num(vi[linked].sum() / vi.sum())}
+    # the funds and asset managers (decision 82): their current investments in the companies of the four layers
+    inv_f = fcc[(fcc.kind == "investment") & (fcc.source_layer == FINANCE)]
+    out["finance"] = {"nodes": int((nodes.layer == FINANCE).sum()), "investments_current": len(inv_f),
+                      "investments_disclosed": int(inv_f.disclosed.sum()),
+                      "bn_mid_H1": num(value(inv_f, "mid", 1).sum())}
 
     # Monte Carlo
     mcs = {}

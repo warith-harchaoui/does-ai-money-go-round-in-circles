@@ -110,6 +110,9 @@ common:
     uses:
       fr: "Usages"
       en: "Uses"
+    finance:
+      fr: "Finance"
+      en: "Finance"
     public:
       fr: "État ou projet public"
       en: "State or public project"
@@ -127,6 +130,9 @@ common:
     uses:
       fr: "logiciels, plateformes"
       en: "software, platforms"
+    finance:
+      fr: "fonds, gestionnaires d'actifs"
+      en: "funds, asset managers"
   # kinds of lender (debt figure and chain figure)
   lender_type:
     bond_market:
@@ -355,6 +361,9 @@ etats:
     uses:
       fr: ["Usages"]
       en: ["Uses"]
+    finance:
+      fr: ["Fonds"]
+      en: ["Funds"]
     public:
       fr: ["État", "à État"]
       en: ["State", "to state"]
@@ -654,9 +663,15 @@ cascade:
     compute:
       fr: "calcul"
       en: "compute"
+    models:
+      fr: "modèles"
+      en: "models"
     uses:
       fr: "usages"
       en: "uses"
+    finance:
+      fr: "finance"
+      en: "finance"
   a_note:
     fr: "Recettes perdues : la part annuelle des promesses d'achat des clients défaillants, surtout des commandes futures, au plus fort des trois niveaux de marché (au second tour, seul un marché fermé fait tomber les clients des hébergeurs). Défaut : la trésorerie, les titres liquides et le flux de trésorerie d'exploitation ne couvrent plus, sur l'année, la marge perdue, les achats promis pour servir le client défaillant, la dette échue que le marché ne refinance pas et les garanties appelées. Une entreprise sans comptes publiés est en défaut quand les clients défaillants tiennent au moins la moitié de ses promesses reçues. Mille tirages, graine aléatoire fixe."
     en: "Revenue lost: the yearly part of the failed clients' purchase promises, mostly future orders, at the highest of the three market levels (in the second round, only a closed market brings down the hosts' clients). Failure: cash, liquid securities and operating cash flow no longer cover, over the year, the margin lost, the purchases promised to serve the failed client, the debt falling due that the market does not roll over and the guarantees called. A company without published accounts fails when the failed clients hold at least half of the promises it receives. A thousand draws, fixed random seed."
