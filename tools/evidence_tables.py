@@ -9,7 +9,9 @@ Run from the repository root: ``python tools/evidence_tables.py``. Writes four t
   estimated, the sources searched, the reason, the date of the last examination and its status (``out``, or
   ``to_reopen`` when the last search says the case must be taken up again);
 - ``flows_evidence.csv``: one row per flow of ``flows_companies.csv`` and ``flows_states.csv``, with the kind of its
-  source, the sentence of the source when a check quotes it, the last verdict of the line-by-line check and its date;
+  source, the sentence of the source when a check quotes it, what that sentence proves (``quote_of``: the amount,
+  the link between the two parties, or the input of an estimate), the last verdict of the line-by-line check and its
+  date;
 - ``errata.csv``: one row per substantive cell (amount, status, date, source, direction, counterparty, layer, value)
   that the checking batches changed on a row already published, with the old and the new value.
 
@@ -94,6 +96,10 @@ VERDICTS = {
     "juste": "confirmed_second_reader",
     "a_corriger": "corrected",
 }
+
+# What the quotation of a check proves (column ``citation_porte_sur`` of verification.csv): the amount of the flow,
+# the link between its two parties, or the input of an estimate (a price, a volume, a share of revenue).
+QUOTE_SCOPES = {"montant": "amount", "lien": "link", "donnee_entree": "input"}
 
 # Substantive columns of each published table, grouped by what they say; a reworded note is not an erratum.
 TABLES = {
@@ -534,6 +540,9 @@ def inclusion() -> list[dict]:
 # --- excluded ----------------------------------------------------------------------------------------------------
 
 
+FLOW_OR_DEBT_ID = re.compile(r"^(?:[CDSA]\d+|E[SD]?-)")
+
+
 def excluded_dossiers() -> list[dict]:
     """Every company examined and left out, with each decision taken on it, the last one last.
 
@@ -570,7 +579,8 @@ def excluded_dossiers() -> list[dict]:
     for i in (x.strip() for x in (rp.read_text().splitlines() if rp.exists() else []) if x.strip()):
         add(i, {"lot": "controle", "date": "2026-12-19", "verdict": "refused_at_review"})
     for r in reexamined():
-        if r["_id"]:
+        # a batch also reopens flows and debt lines (C…, S…, A…, D…, E-…) in its reexamen.csv: not companies
+        if r["_id"] and not FLOW_OR_DEBT_ID.match(r["_id"]):
             add(r["_id"], {"lot": r["_lot"], "date": lot_date(r["_lot"]), "verdict": r["verdict"] or "reste_dehors",
                            "motif_origine": r["motif_origine"], "sources": r["sources"],
                            "estimation": r["estimation"], "explication": r["explication"]})
@@ -626,7 +636,9 @@ def verifications() -> dict[str, list[dict]]:
     Returns
     -------
     dict
-        Final flow id to its checks (``lot``, ``verdict``, ``citation``, ``url``, ``date``: the ``checked_on`` of the check when the batch writes it, else the day of the batch).
+        Final flow id to its checks (``lot``, ``verdict``, ``citation``, ``scope``: ``citation_porte_sur`` of the
+        check when the batch writes it, ``url``, ``date``: the ``checked_on`` of the check when the batch writes it,
+        else the day of the batch).
     """
     order = lot_order()
     ren = renumbering()
@@ -636,14 +648,17 @@ def verifications() -> dict[str, list[dict]]:
     for lot in order:
         for r in read(ENR / lot / "verification.csv"):
             if r["fichier"] in ("flows_companies.csv", "flows_states.csv"):
-                checks.append((rank[lot], lot, r["id"], r["verdict"], r["citation"], r["source_premiere_url"],
+                checks.append((rank[lot], lot, r["id"], r["verdict"], r["citation"],
+                               (r.get("citation_porte_sur") or "").strip(), r["source_premiere_url"],
                                r.get("checked_on", "").strip() or lot_date(lot)))
     # the second reading of a sample (controle_croise.csv) came before the checks against the filings
     for r in read(ENR / "controle_croise.csv"):
         if r["_fichier"].endswith(("flows_companies.csv", "flows_states.csv")):
-            checks.append((-1, "controle", r["flow_id"], r["verdict"], "", r["source_verifiee"], lot_date("controle")))
-    for _, lot, i, v, cit, url, day in sorted(checks, key=lambda x: x[0]):
-        out.setdefault(ren.get(i, i), []).append({"lot": lot, "verdict": v, "citation": cit, "url": url, "date": day})
+            checks.append((-1, "controle", r["flow_id"], r["verdict"], "", "", r["source_verifiee"],
+                           lot_date("controle")))
+    for _, lot, i, v, cit, scope, url, day in sorted(checks, key=lambda x: x[0]):
+        out.setdefault(ren.get(i, i), []).append({"lot": lot, "verdict": v, "citation": cit, "scope": scope,
+                                                  "url": url, "date": day})
     return out
 
 
@@ -685,11 +700,25 @@ def source_type(url: str, proof: str, keys: set[str]) -> str:
 QUOTE = re.compile(r"“([^”]{12,})”|\"([^\"]{12,})\"|«\s*([^»]{12,}?)\s*»")
 
 
-def quote_of(row: dict, checks: list[dict]) -> str:
-    """The sentence of the source: the latest check's quotation, else the longest quotation of the calculation."""
+def quote_of(row: dict, checks: list[dict]) -> tuple[str, str]:
+    """The sentence of the source and what it proves.
+
+    Parameters
+    ----------
+    row : dict
+        A row of ``flows_companies.csv`` or ``flows_states.csv``.
+    checks : list of dict
+        Its checks, from ``verifications``, oldest first.
+
+    Returns
+    -------
+    tuple of str
+        The latest check's quotation with its scope (``amount``, ``link`` or ``input`` from ``QUOTE_SCOPES``, empty
+        when the check does not say), else the longest quotation of the calculation with an empty scope.
+    """
     for c in reversed(checks):
         if c["citation"].strip():
-            return re.sub(r"\s+", " ", c["citation"]).strip()
+            return re.sub(r"\s+", " ", c["citation"]).strip(), QUOTE_SCOPES.get(c.get("scope", ""), "")
     best = ""
     for col in ("calculation_en", "note_en", "calculation_fr", "note_fr"):
         for m in QUOTE.finditer(row.get(col, "")):
@@ -698,7 +727,7 @@ def quote_of(row: dict, checks: list[dict]) -> str:
                 best = q
         if best:
             break
-    return re.sub(r"\s+", " ", best).strip()
+    return re.sub(r"\s+", " ", best).strip(), ""
 
 
 def flows_evidence() -> list[dict]:
@@ -709,8 +738,9 @@ def flows_evidence() -> list[dict]:
         for r in read(DATA / name):
             ch = ver.get(r["flow_id"], [])
             last = ch[-1] if ch else None
+            quote, scope = quote_of(r, ch)
             rows.append({"flow_id": r["flow_id"], "source_type": source_type(r["source_url"], r["proof"], keys),
-                         "quote": quote_of(r, ch),
+                         "quote": quote, "quote_of": scope,
                          "verification": VERDICTS.get(last["verdict"], last["verdict"]) if last else "not_checked",
                          "checked_on": last["date"] if last else ""})
     return rows
@@ -764,6 +794,10 @@ def errata() -> list[dict]:
     order = lot_order()
     lots = [lot for lot in order if (ENR / lot / "verification.csv").exists()] + ["controle"]
     ren = renumbering()
+    lender_source: dict[str, str] = {}
+    for r in read(DATA / "debt" / "instruments.csv"):
+        if r.get("lender_id") and r.get("source_url"):
+            lender_source.setdefault(r["lender_id"], r["source_url"])
     verdict = {}
     for lot in lots:
         for r in read(ENR / lot / "verification.csv"):
@@ -816,8 +850,10 @@ def errata() -> list[dict]:
             if key in seen or ov.strip() == nv.strip():
                 continue
             seen.add(key)
+            # lenders.csv has no source: a lender's change rests on the source of its first instrument
             src = (new or {}).get("source_url") or (new or {}).get("value_source_url") or vurl or old.get(
-                "source_url", "")
+                "source_url", "") or old.get("value_source_url", "") or (
+                lender_source.get(i, "") if rel == "debt/lenders.csv" else "")
             rows.append({"table": rel, "row_id": i, "column": column, "old_value": ov, "new_value": nv,
                          "reason_en": clean(reason_en, "en"), "reason_fr": clean(reason_fr, "fr"),
                          "source_url": src, "date": snaps[k_new][1]})
@@ -839,7 +875,8 @@ def main() -> None:
                             "source_url"], inclusion())
     write("excluded.csv", ["id", "name", "country", "layer", "threshold_missed", "value_found", "sources_searched",
                            "reason_en", "reason_fr", "examined_on", "status"], excluded())
-    write("flows_evidence.csv", ["flow_id", "source_type", "quote", "verification", "checked_on"], flows_evidence())
+    write("flows_evidence.csv", ["flow_id", "source_type", "quote", "quote_of", "verification",
+                                    "checked_on"], flows_evidence())
     write("errata.csv", ["table", "row_id", "column", "old_value", "new_value", "reason_en", "reason_fr", "source_url",
                          "date"], errata())
 
