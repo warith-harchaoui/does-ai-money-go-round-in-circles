@@ -50,7 +50,7 @@ C049,estimate,"TSMC 20-F 2025 : premier client 19 %, deuxième 17 % du revenu ; 
 C050,estimate,AMD said on Thursday that its newest MI350 Series accelerators are powered by 288GB HBM3E chips from Samsung Electronics,,not_in_filings,2026-12-19
 C052,estimate,will be using Cohere internally as a customer,,not_in_filings,2026-12-19
 C053,estimate,"$500 million in new cash from investors including Cisco, AMD and Fujitsu",input,confirmed_second_reader,2026-12-21
-C054,filing,"Broadcom Inc. (“Broadcom”) would purchase 13,513,513 shares of our Class N common stock for approximately $1.0 billion",,confirmed_filing,2026-12-19
+C054,estimate,"Broadcom Inc. (“Broadcom”) would purchase 13,513,513 shares of our Class N common stock for approximately $1.0 billion",,confirmed_filing,2026-12-19
 C055,estimate,"TSMC 20-F 2025 : premier client 19 %, deuxième 17 % du revenu ; les autres ne sont pas nommés.",,not_in_filings,2026-12-19
 C056,estimate,"Meanwhile, Google's share is anticipated to surge from 19% in 2026 to 27% in 2027.",input,corrected,2026-12-21
 C057,estimate,"As Newsis reports, the two Korean chipmakers reportedly share Google’s HBM3E orders nearly evenly, each accounting for roughly 50% of supply.",input,confirmed_second_reader,2026-12-21
@@ -61,7 +61,7 @@ C061,estimate,"United States | 3,151.4 | 1,134.9 | 4,521.8 | 1,361.0 | 4,089.1 |
 C062,estimate,"Intel [...] has committed to acquire up to a 15% equity ownership interest at a subscription price of EUR 39.91 per share [...] ASML will first issue new shares equivalent to 9.99% of ASML's issued share capital (the First Issuance), to Intel in exchange for EUR 1.7 billion in cash.",,source_upgraded,2026-12-19
 C064,estimate,"Intel will inject $253.5 million into the company, which is valued at $65 billion, in exchange for 0.39% stake.",amount,confirmed_second_reader,2026-12-21
 C065,press,"As part of the Memorandum of Understanding (“MoU”), Intel and Tata intend to explore manufacturing and packaging of Intel products for local markets at Tata Electronics’ upcoming Fab and OSAT (Outsourced Semiconductor Assembly and Test) facilities, as well as a collaboration for advanced packaging in India.",link,confirmed_filing,2026-12-21
-C066,filing,"the Company completed the private placement of an aggregate of 313,253,007 shares of its Class N common stock [...] to Advanced Micro Devices, Inc., Broadcom Inc., Google LLC, Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd.",,confirmed_filing,2026-12-19
+C066,estimate,"the Company completed the private placement of an aggregate of 313,253,007 shares of its Class N common stock [...] to Advanced Micro Devices, Inc., Broadcom Inc., Google LLC, Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd.",,confirmed_filing,2026-12-19
 C067,estimate,"Q3 HBM revenue estimates have risen to $3.7 billion, up from $3.1 billion prior to the results, while full-year projections have increased to $13.2 billion from $11.7 billion.",input,corrected,2026-12-21
 C068,estimate,"Investments in capital expenditures, net(2) were $4.93 billion for the fourth quarter of 2025 and $13.80 billion for the full year of 2025.",input,confirmed_filing,2026-12-21
 C069,estimate,The combined investment by Micron and the 2 government entities over the course of both phases will be up to $2.75 billion.,input,confirmed_filing,2026-12-21
@@ -1512,7 +1512,7 @@ C1455,filing,"The primary foundry suppliers for our various digital, analog/mixe
 C1456,estimate,we have historically relied on Taiwan Semiconductor Manufacturing Company Limited (“TSMC”) as our sole supplier of gallium nitride (“GaN”) wafers,,not_checked,
 C1457,estimate,"Cost of revenues (exclusive of amortization of intangible assets included below) 8,486 6,281 20,299 27,154",input,confirmed_filing,2026-12-21
 C1458,estimate,"Cost of revenues (exclusive of amortization of intangible assets included below) 8,486 6,281 20,299 27,154",input,confirmed_filing,2026-12-21
-C1459,estimate,bulk orders against a multi-gigawatt development pipeline,,not_checked,
+C1459,estimate,to place bulk orders against a multi-gigawatt development pipeline,,not_checked,
 C1460,estimate,"Our top customers across both of our segments, listed alphabetically, include […] Carrier; Caterpillar; Deere; Stellantis […]; Trane; Volkswagen […]; and Volvo",,not_checked,
 C1461,estimate,"Our top customers across both of our segments, listed alphabetically, include […] Carrier; Caterpillar; Deere; Stellantis […]; Trane; Volkswagen […]; and Volvo",,not_checked,
 C1462,estimate,"Our top customers across both of our segments, listed alphabetically, include […] Carrier; Caterpillar; Deere; Stellantis […]; Trane; Volkswagen […]; and Volvo",,not_checked,
@@ -1551,7 +1551,7 @@ C1495,estimate,同社は北海道・石狩のデータセンターでGPUサー�
 C1496,estimate,Northern Data will deploy a complete setup of 2032 NVIDIA H200 GPUs,input,confirmed_second_reader,2026-12-21
 C1497,estimate,"The company closed a $50 million Series A round in March 2026, led by Alibaba Group and Hengxu Capital,",input,confirmed_second_reader,2026-12-21
 C1498,estimate,"The company closed a $50 million Series A round in March 2026, led by Alibaba Group and Hengxu Capital,",input,confirmed_second_reader,2026-12-21
-C1499,estimate,"The offering attracted 15 cornerstone investors, with a total subscription amount of US$115 million, including Eli Lilly and Company, Tencent, Temasek and Schroders, earning broad recognition in the biopharma and technology investment sectors.",input,source_upgraded,2026-12-21
+C1499,press,"The offering attracted 15 cornerstone investors, with a total subscription amount of US$115 million, including Eli Lilly and Company, Tencent, Temasek and Schroders, earning broad recognition in the biopharma and technology investment sectors.",input,source_upgraded,2026-12-21
 C1500,estimate,星尘智能此前已先后获得云启资本、经纬创投、字节系锦秋基金、蚂蚁集团、国科投资等机构投资,link,confirmed_second_reader,2026-12-21
 C1501,estimate,"Since Mobvoi previously raised $10 million Series B and $1.6 million Series A rounds, Google’s investment is just shy of $65 million.",input,confirmed_second_reader,2026-12-21
 C1502,estimate,"The unit price per system is approximately 4 billion KRW, bringing the total contract value to around 30 billion KRW (about 150 million RMB).",input,confirmed_second_reader,2026-12-21
@@ -1989,7 +1989,7 @@ C1937,estimate,,,not_checked,
 C1938,estimate,,,not_checked,
 C1939,estimate,,,not_checked,
 C1940,estimate,,,not_checked,
-C1941,estimate,,,not_checked,
+C1941,estimate,"from zero to 60,000 users in two years",,not_checked,
 C1942,estimate,,,not_checked,
 C1943,estimate,,,not_checked,
 C1944,estimate,,,not_checked,
@@ -2001,7 +2001,6 @@ C1949,estimate,,,not_checked,
 C1950,estimate,,,not_checked,
 C1951,estimate,,,not_checked,
 C1952,estimate,,,not_checked,
-C1953,estimate,,,not_checked,
 C1954,estimate,,,not_checked,
 C1955,estimate,,,not_checked,
 C1956,estimate,,,not_checked,

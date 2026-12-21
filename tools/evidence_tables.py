@@ -589,6 +589,9 @@ def excluded_dossiers() -> list[dict]:
         add(i, {"lot": "controle", "date": "2026-12-19", "verdict": "refused_at_review"})
     for r in reexamined():
         # a batch also reopens flows and debt lines (C…, S…, A…, D…, E-…) in its reexamen.csv: not companies
+        # a lender's note written from the debt table (motif "lenders.csv, …") is not a company left out either
+        if r["motif_origine"].startswith("lenders.csv"):
+            continue
         if r["_id"] and not FLOW_OR_DEBT_ID.match(r["_id"]):
             add(r["_id"], {"lot": r["_lot"], "date": lot_date(r["_lot"]), "verdict": r["verdict"] or "reste_dehors",
                            "motif_origine": r["motif_origine"], "sources": r["sources"],

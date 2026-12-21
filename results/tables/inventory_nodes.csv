@@ -19,7 +19,7 @@ hpe,HPE,hardware,usa,usa,market cap,54.31,2026-11-20,False,18,14
 crusoe,Crusoe,compute,usa,usa,valuation,30.9,2026-09-17,False,18,16
 dell,Dell,hardware,usa,usa,market cap,176.8,2026-11-20,False,25,20
 openai,OpenAI,models,usa,usa,valuation,852.0,2026-03-31,False,138,128
-anthropic,Anthropic,models,usa,usa,market cap,1170.0,2026-11-23,False,151,145
+anthropic,Anthropic,models,usa,usa,market cap,1170.0,2026-11-23,False,150,144
 musk,Musk group,models,usa,usa,market cap,3330.0,2026-11-23,False,45,41
 scale,Scale AI,uses,usa,usa,valuation,29.0,2025-06-12,False,11,9
 thinkingmachines,Thinking Machines,models,usa,usa,valuation,12.0,2025-07-15,False,8,8
@@ -30,7 +30,7 @@ databricks,Databricks,uses,usa,usa,valuation,190.0,2026-08-13,False,19,18
 palantir,Palantir,uses,usa,usa,market cap,345.74,2026-11-20,False,11,11
 tsmc,TSMC,hardware,taiwan,taiwan,market cap,1570.0,2026-11-20,False,81,72
 foxconn,Foxconn,hardware,taiwan,taiwan,market cap,89.7,2026-11-20,False,12,10
-skhynix,SK hynix,hardware,coree,coree,market cap,590.9,2026-11-20,False,32,27
+skhynix,SK hynix,hardware,coree,coree,market cap,590.9,2026-11-20,False,32,28
 samsung,Samsung,hardware,coree,coree,market cap,868.2,2026-11-20,False,58,53
 asml,ASML,hardware,europe,pays_bas,market cap,490.4,2026-11-20,False,20,14
 arm,Arm,hardware,europe,royaume_uni,market cap,162.9,2026-11-20,False,19,18
@@ -476,7 +476,7 @@ astera_labs,Astera Labs,hardware,usa,usa,market cap,32.7,2026-12-11,False,4,4
 vast_data,VAST Data,hardware,usa,usa,valuation,30.0,2026-04-22,False,4,3
 flex,Flex,hardware,usa,usa,market cap,26.2,2026-12-11,False,2,1
 jabil,Jabil,hardware,usa,usa,market cap,23.92,2026-12-11,False,4,3
-etched,Etched,hardware,usa,usa,valuation,21.0,2026-08-18,False,1,0
+etched,Etched,hardware,usa,usa,valuation,21.0,2026-08-18,False,1,1
 macom,MACOM,hardware,usa,usa,market cap,17.54,2026-12-11,False,0,0
 credo,Credo,hardware,usa,usa,market cap,16.71,2026-12-11,False,6,5
 modexus,Modexus (Modine),hardware,usa,usa,market cap,13.46,2026-12-11,False,3,3
@@ -936,7 +936,6 @@ sharpa,Sharpa,models,singapour,singapour,valuation,3.3,2026-09-03,False,4,4
 cyera,Cyera,uses,usa,usa,valuation,12.0,2026-12-21,False,1,1
 emergent,Emergent,uses,usa,usa,valuation,1.5,2026-12-21,False,1,1
 evenup,EvenUp,uses,usa,usa,valuation,2.0,2026-12-21,False,1,1
-genspark,Genspark,uses,usa,usa,valuation,2.6,2026-06-17,False,1,1
 sourcegraph,Sourcegraph,uses,usa,usa,valuation,2.62,2026-12-21,False,1,1
 zapier,Zapier,uses,usa,usa,valuation,4.0,2026-12-21,False,1,1
 appfolio,AppFolio,uses,usa,usa,market cap,7.53,2026-12-21,False,1,1
