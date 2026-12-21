@@ -1,18 +1,18 @@
 {
-  "relations": 1272,
-  "rows_both_directions": 2544,
-  "exposed_buyers_on_sellers": 1054,
-  "exposed_sellers_on_clients": 209,
+  "relations": 1348,
+  "rows_both_directions": 2696,
+  "exposed_buyers_on_sellers": 1108,
+  "exposed_sellers_on_clients": 214,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 218,
-      "0": 513,
-      "1": 425,
-      "2": 116
+      "-1": 240,
+      "0": 530,
+      "1": 439,
+      "2": 139
     },
     "seller_on_client": {
-      "-1": 1065,
-      "0": 206,
+      "-1": 1136,
+      "0": 211,
       "1": 0,
       "2": 1
     }
@@ -21,11 +21,11 @@
     {
       "scenario": "openai_default",
       "description": "OpenAI stops paying: every seller of OpenAI loses it",
-      "relations_cut": 25,
-      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, cloudflare, coreweave, g42, gaon_cable, google, irregular, mercor, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, southern_company, surge_ai, tata, tensorwave",
+      "relations_cut": 26,
+      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, cloudflare, coreweave, g42, gaon_cable, google, irregular, livekit, mercor, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, southern_company, surge_ai, tata, tensorwave",
       "exposed_p50": 4,
       "exposed_in_90pct_draws": 4,
-      "ratio_p50_median": 0.4804262237,
+      "ratio_p50_median": 0.4845587119,
       "ratio_p50_min": 0.2397451051,
       "ratio_p50_max": 4.6287179161,
       "deprivation_p50_median_days": 0.0
@@ -57,14 +57,14 @@
     {
       "scenario": "us_cloud_cut_eu",
       "description": "US cloud cut for European clients",
-      "relations_cut": 24,
-      "dependants": "almawave, arm, asml, bfl, bosch, datasnipper, general_intuition, latent_labs, lovable, mistral, novartis, parloa, poolside, sap, synthesia, tractable, visma, wayve",
-      "exposed_p50": 24,
-      "exposed_in_90pct_draws": 24,
-      "ratio_p50_median": 298.7356647463,
+      "relations_cut": 31,
+      "dependants": "almawave, arm, asml, bfl, bosch, browserstack, datasnipper, devoteam, ecovadis, elastic, experian, general_intuition, globant, latent_labs, lovable, mistral, novartis, parloa, poolside, sap, synthesia, temenos, tractable, visma, wayve",
+      "exposed_p50": 31,
+      "exposed_in_90pct_draws": 31,
+      "ratio_p50_median": 299.0896153583,
       "ratio_p50_min": 82.435026444,
-      "ratio_p50_max": 305.0473278345,
-      "deprivation_p50_median_days": 297.7356647463
+      "ratio_p50_max": 307.2317290674,
+      "deprivation_p50_median_days": 298.0896153583
     }
   ],
   "backlog_allocation": {

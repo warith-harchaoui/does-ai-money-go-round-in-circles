@@ -904,7 +904,6 @@ wix,application,website builder with the Base44 AI app builder,"création de sit
 booking_holdings,application,online travel (Booking.com),voyage en ligne (Booking.com)
 check_point,application,cybersecurity software,logiciels de cybersécurité
 delivery_hero,application,food delivery,livraison de repas
-endava,application,IT services,services informatiques
 etoro,application,online brokerage,courtage en ligne
 grab,application,ride-hailing and delivery app,application de transport et de livraison
 klarna,application,payments and shopping app,application de paiement et d'achats
@@ -997,3 +996,73 @@ virtusa,application,IT services,services informatiques
 visma,application,business software,logiciels de gestion
 wns,application,business process services,externalisation de processus métier
 trellix,application,cybersecurity software,logiciels de cybersécurité
+koacc,cloud,national GPU cloud for research and industry,cloud de GPU national pour la recherche et l'industrie
+palebluedot_ai,cloud,GPU cloud in colocation,cloud de GPU hébergé en colocation
+athub,datacenter_host,wholesale data centers built to order for Alibaba,centres de données en gros bâtis sur commande pour Alibaba
+cdxj,datacenter_host,data centers built and run for China Mobile and China Telecom,centres de données bâtis et exploités pour China Mobile ou China Telecom
+meeza,datacenter_host,"data centres in Qatar, host of Qai's GPUs","centres de données au Qatar, hôte des GPU de Qai"
+chirisa,datacenter_host,campuses leased to CoreWeave,campus loués à CoreWeave
+dataone,datacenter_host,build-to-suit campus for Nebius,campus construit sur mesure pour Nebius
+comcast,application,broadband and media,haut débit et médias
+afterquery,data_services,expert training data,données d'entraînement d'experts
+exa,application,web search for AI,recherche web pour l'IA
+datarobot,application,enterprise AI platform,plateforme d'IA d'entreprise
+ecl,datacenter_host,hydrogen-powered campus leased to Lambda,campus à hydrogène loué à Lambda
+labelbox,data_services,training data and model evaluation,données d'entraînement et évaluation de modèles
+hitt,power_cooling,general contractor of data centers,entrepreneur général de centres de données
+holder_construction,power_cooling,general contractor of data centers,entrepreneur général de centres de données
+dpr_construction,power_cooling,general contractor of data centers,entrepreneur général de centres de données
+mortenson,power_cooling,general contractor of data centers,entrepreneur général de centres de données
+clayco,power_cooling,general contractor of data centers,entrepreneur général de centres de données
+whiting_turner,power_cooling,general contractor of data centers,entrepreneur général de centres de données
+engie,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+iberdrola,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+rwe,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+edp_renewables,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+orsted,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+statkraft,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+fortum,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+vattenfall,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+tepco,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+sembcorp,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+shell,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+eneco,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+enbw,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+erg,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+adani_green_energy,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+edf,power_cooling,electricity under PPAs for data centers,électricité sous contrats d'achat pour centres de données
+axon_enterprise,application,public-safety technology,technologies de sécurité publique
+avepoint,application,data management software,logiciels de gestion des données
+coforge,application,IT services,services informatiques
+costar_group,application,real-estate data and marketplaces,données et annonces immobilières
+cyient,application,engineering and IT services,services d'ingénierie et informatiques
+browserstack,application,software testing platform,plateforme de test de logiciels
+ecovadis,application,supplier sustainability ratings,notation de la durabilité des fournisseurs
+amdocs,application,software and services for telecom operators,logiciels et services pour opérateurs de télécommunications
+cognizant,application,IT services,services informatiques
+elastic,application,search and observability software,logiciels de recherche et d'observabilité
+cohesity,application,data security and backup software,logiciels de sauvegarde et de sécurité des données
+exabeam,application,security operations software,logiciels d'opérations de sécurité
+devoteam,application,IT consulting,conseil en technologies
+komatsu,application,construction machinery with NVIDIA edge AI,engins de chantier avec l'IA embarquée de NVIDIA
+kawasaki_heavy_industries,application,heavy industry that buys NVIDIA edge AI,industrie lourde qui achète l'IA embarquée de NVIDIA
+yaskawa_electric,application,industrial robots with NVIDIA modules,robots industriels équipés de modules NVIDIA
+telexistence,model,robot foundation models,modèles de fondation pour robots
+honor,application,phones with Qwen-based assistants,téléphones aux assistants bâtis sur Qwen
+hisense,application,TVs and appliances with the Xinghai model,téléviseurs et électroménager au modèle Xinghai
+isoftstone,application,IT services and AI computing products,services informatiques et produits de calcul d'IA
+globant,application,IT services,services informatiques
+wolters_kluwer,application,professional information,information professionnelle
+temenos,application,banking software,logiciels bancaires
+fanuc,application,industrial robots,robots industriels
+experian,application,credit data,données de crédit
+scbx,application,"banking, Typhoon models","banque, modèles Typhoon"
+livekit,data_services,real-time voice infrastructure,infrastructure vocale en temps réel
+finanz_informatik,application,AI assistant for savings bank staff,assistant d'IA pour le personnel des caisses d'épargne
+virgin_atlantic,application,OpenAI tools for an airline,outils d'OpenAI pour une compagnie aérienne
+meshy,model,3D generation models,modèles de génération 3D
+eli_lilly,application,AI for drug discovery on its own Nvidia AI factory,IA pour la recherche de médicaments sur sa propre usine d'IA de Nvidia
+amgen,application,OpenAI models for biotechnology research,modèles d'OpenAI pour la recherche en biotechnologies
+bristol_myers_squibb,application,Claude for staff and developers,Claude pour le personnel et les développeurs
+natwest,application,OpenAI tools for banking,outils d'OpenAI pour la banque
+archetype_ai,model,physical AI foundation models,modèles de fondation pour l'IA physique
