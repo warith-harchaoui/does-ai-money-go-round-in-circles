@@ -1,5 +1,6 @@
 buyer,seller,allocation_rule,contract_bn,revenue_share,lost_backlog_bn,whole_amount,allocation_source
 coreweave,applied_digital,contract,11.0,,11.0,yes,400 MW at Polaris Forge 1 over 15 years (A80)
+meta,applied_digital,contract,7.5,,7.5,yes,"300 MW at Delta Forge 1, 7.5 over about 15 years, signed in April 2026 (C1214)"
 oracle,applied_digital,contract,5.0,,5.0,yes,200 MW at Polaris Forge 2 over 15 years (A81)
 amazon,cipher,contract,7.5,,0.485,yes,"Black Pearl 5.5 + Stingray 2.0, delivery begun in August 2026 (A73)"
 fluidstack,cipher,contract,3.83,,0.0,no,"3.0 + 0.83 over ten years, commencing from Q4 2026 (A72)"
@@ -7,26 +8,45 @@ amd,core_scientific,contract,10.0,,0.0,no,"AMD's direct share of the 530 MW leas
 coreweave,core_scientific,contract,9.3,,7.484,no,CoreWeave is the only tenant whose leases have commenced: the whole filed backlog (A63)
 anthropic,coreweave,contract,4.5,,4.5,no,"multiyear agreement signed in April 2026, capacity online from late 2026 (C207)"
 cohere,coreweave,contract,0.5,,0.5,yes,stock_mid of C467
-google,coreweave,equal,,,16.824,,"backlog left by the first two rules, shared among 2 clients"
+general_intuition,coreweave,contract,0.21,,0.21,yes,stock_mid of C1106
+google,coreweave,contract,3.75,,3.75,yes,yearly_mid of C149 × 5 years (default horizon)
 meta,coreweave,contract,35.2,,35.2,yes,stock_mid of C244
 microsoft,coreweave,revenue_share,,0.24,31.752,,"CoreWeave 10-Q, Q3 2026: Customer A (Microsoft) 24% of revenue"
-mistral,coreweave,equal,,,16.824,,"backlog left by the first two rules, shared among 2 clients"
+mistral,coreweave,contract,0.275,,0.275,yes,yearly_mid of C337 × 5 years (default horizon)
 nvidia,coreweave,contract,6.3,,6.3,yes,stock_mid of C012
-openai,coreweave,contract,20.4,,20.4,yes,stock_mid of C185
+openai,coreweave,contract,22.4,,22.4,yes,stock_mid of C185
+runway,coreweave,contract,0.625,,0.625,yes,yearly_mid of C537 × 5 years (default horizon)
+cohere,iren,contract,0.5,,0.5,yes,yearly_mid of C1670 × 5 years (default horizon)
+fal,iren,contract,0.5,,0.5,yes,yearly_mid of C1613 × 5 years (default horizon)
+figure,iren,contract,0.5,,0.5,yes,yearly_mid of C1612 × 5 years (default horizon)
+fireworks,iren,contract,0.55,,0.55,yes,yearly_mid of C1611 × 5 years (default horizon)
+fluidstack,iren,contract,0.55,,0.55,yes,yearly_mid of C1610 × 5 years (default horizon)
+higgsfield,iren,contract,0.5,,0.5,yes,yearly_mid of C1671 × 5 years (default horizon)
+hume,iren,contract,0.04,,0.04,yes,yearly_mid of C1614 × 5 years (default horizon)
 microsoft,iren,contract,9.7,,6.347,yes,"9.7 over five years, Horizon 1 accepted in August 2026 (A66)"
 nvidia,iren,contract,3.4,,3.4,yes,3.4 over five years (A67)
-bfl,nebius,equal,,,0.933,,"backlog left by the first two rules, shared among 1 clients"
+perplexity,iren,contract,0.5,,0.5,yes,yearly_mid of C1552 × 5 years (default horizon)
+prometheus,iren,contract,0.5,,0.5,yes,yearly_mid of C1486 × 5 years (default horizon)
+together,iren,contract,0.5,,0.5,yes,yearly_mid of C1553 × 5 years (default horizon)
+ami_labs,nebius,contract,0.525,,0.525,yes,yearly_mid of C696 × 5 years (default horizon)
+basecamp_research,nebius,contract,0.003,,0.0,no,"stock_mid of C699, signed after the filing's period (2026-10-21)"
+bfl,nebius,contract,0.185,,0.185,yes,yearly_mid of C344 × 5 years (default horizon)
 cohere,nebius,contract,1.0,,0.0,no,"stock_mid of C468, signed after the filing's period (2026-08-12)"
-meta,nebius,contract,15.0,,3.0,no,"firm part 3 + 12, the 15 option left out; only the 3 of November 2025 precede the 20-F's year end (C253)"
+jua,nebius,contract,0.01,,0.01,yes,yearly_mid of C698 × 5 years (default horizon)
+meta,nebius,contract,14.9,,2.9,no,"firm part 2.9 + 12, the option up to 15 left out; only the 2.9 of November 2025 precede the 20-F's year end (C253)"
 microsoft,nebius,contract,17.4,,17.4,yes,stock_mid of C107
-amazon,oracle,equal,,,60.667,,"backlog left by the first two rules, shared among 6 clients"
-cohere,oracle,equal,,,60.667,,"backlog left by the first two rules, shared among 6 clients"
-google,oracle,equal,,,60.667,,"backlog left by the first two rules, shared among 6 clients"
-microsoft,oracle,equal,,,60.667,,"backlog left by the first two rules, shared among 6 clients"
-nvidia,oracle,equal,,,60.667,,"backlog left by the first two rules, shared among 6 clients"
+photoroom,nebius,contract,0.05,,0.05,yes,yearly_mid of C697 × 5 years (default horizon)
+sereact,nebius,contract,0.024,,0.024,yes,yearly_mid of C700 × 5 years (default horizon)
+amazon,oracle,equal,,,178.832,,"backlog left by the first two rules, shared among 2 clients"
+cohere,oracle,contract,0.112,,0.112,yes,yearly_mid of C465 × 5 years (default horizon)
+google,oracle,equal,,,178.832,,"backlog left by the first two rules, shared among 2 clients"
+microsoft,oracle,contract,3.0,,3.0,yes,yearly_mid of C090 × 5 years (default horizon)
+modal,oracle,contract,0.175,,0.175,yes,yearly_mid of C1103 × 5 years (default horizon)
+nvidia,oracle,contract,2.75,,2.75,yes,yearly_mid of C009 × 5 years (default horizon)
 openai,oracle,contract,300.0,,300.0,yes,stock_mid of C183
-palantir,oracle,equal,,,60.667,,"backlog left by the first two rules, shared among 6 clients"
+palantir,oracle,contract,0.15,,0.15,yes,yearly_mid of C298 × 5 years (default horizon)
 tencent,oracle,contract,7.0,,0.0,no,"stock_mid of C403, signed after the filing's period (2026-10-02)"
+xaira,oracle,contract,0.15,,0.15,yes,yearly_mid of C1113 × 5 years (default horizon)
 anthropic,terawulf,contract,19.0,,0.0,no,"19 over 20 years, first capacity in the second half of 2027 (A74)"
 fluidstack,terawulf,contract,6.7,,1.438,yes,"CB-3 to CB-5, 6.7 over ten years, one lease commenced (A76)"
 g42,terawulf,contract,0.9,,0.9,yes,"ten years of base rent at 0.09 a year, in service (A75)"

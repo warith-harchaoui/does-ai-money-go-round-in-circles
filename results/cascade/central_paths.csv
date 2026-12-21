@@ -13,6 +13,7 @@ openai,1,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 85% of its pr
 openai,1,1.0,google,compute,usa,2.0,False,,,accounts
 openai,1,1.0,skhynix,hardware,coree,1.5,False,,,not tested
 openai,1,1.0,samsung,hardware,coree,1.5,False,,,not tested
+openai,1,1.0,southern_company,hardware,usa,1.5,False,,,not tested
 openai,1,1.0,cloudflare,compute,usa,1.24,False,,,not tested
 openai,1,1.0,apple,uses,usa,0.56,False,,,not tested
 openai,1,1.0,g42,compute,golfe,0.4,False,,,not tested
@@ -40,6 +41,7 @@ openai,1,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 85% of its pr
 openai,1,0.5,google,compute,usa,2.0,False,,,accounts
 openai,1,0.5,skhynix,hardware,coree,1.5,False,,,not tested
 openai,1,0.5,samsung,hardware,coree,1.5,False,,,not tested
+openai,1,0.5,southern_company,hardware,usa,1.5,False,,,not tested
 openai,1,0.5,cloudflare,compute,usa,1.24,False,,,not tested
 openai,1,0.5,apple,uses,usa,0.56,False,,,not tested
 openai,1,0.5,g42,compute,golfe,0.4,False,,,not tested
@@ -67,6 +69,7 @@ openai,1,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 85% of its pr
 openai,1,0.0,google,compute,usa,2.0,False,,,accounts
 openai,1,0.0,skhynix,hardware,coree,1.5,False,,,not tested
 openai,1,0.0,samsung,hardware,coree,1.5,False,,,not tested
+openai,1,0.0,southern_company,hardware,usa,1.5,False,,,not tested
 openai,1,0.0,cloudflare,compute,usa,1.24,False,,,not tested
 openai,1,0.0,apple,uses,usa,0.56,False,,,not tested
 openai,1,0.0,g42,compute,golfe,0.4,False,,,not tested
@@ -94,6 +97,7 @@ openai,2,1.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 85% of its pr
 openai,2,1.0,google,compute,usa,2.0,False,,,accounts
 openai,2,1.0,skhynix,hardware,coree,1.5,False,,,not tested
 openai,2,1.0,samsung,hardware,coree,1.5,False,,,not tested
+openai,2,1.0,southern_company,hardware,usa,1.5,False,,,not tested
 openai,2,1.0,cloudflare,compute,usa,1.24,False,,,not tested
 openai,2,1.0,apple,uses,usa,0.56,False,,,not tested
 openai,2,1.0,g42,compute,golfe,0.4,False,,,not tested
@@ -121,6 +125,7 @@ openai,2,0.5,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 85% of its pr
 openai,2,0.5,google,compute,usa,2.0,False,,,accounts
 openai,2,0.5,skhynix,hardware,coree,1.5,False,,,not tested
 openai,2,0.5,samsung,hardware,coree,1.5,False,,,not tested
+openai,2,0.5,southern_company,hardware,usa,1.5,False,,,not tested
 openai,2,0.5,cloudflare,compute,usa,1.24,False,,,not tested
 openai,2,0.5,apple,uses,usa,0.56,False,,,not tested
 openai,2,0.5,g42,compute,golfe,0.4,False,,,not tested
@@ -144,11 +149,12 @@ openai,2,0.0,amazon,compute,usa,17.25,False,,,accounts
 openai,2,0.0,softbank,compute,japon,7.0,False,,,not tested
 openai,2,0.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
 openai,2,0.0,dell,hardware,usa,4.5,False,,,not tested
-openai,2,0.0,coreweave,compute,usa,4.308,True,1.0,cover -1.5 bn < 0,accounts
+openai,2,0.0,coreweave,compute,usa,4.308,True,1.0,cover -1.7 bn < 0,accounts
 openai,2,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 85% of its promises,concentration rule
 openai,2,0.0,google,compute,usa,2.0,False,,,accounts
 openai,2,0.0,skhynix,hardware,coree,1.5,False,,,not tested
 openai,2,0.0,samsung,hardware,coree,1.5,False,,,not tested
+openai,2,0.0,southern_company,hardware,usa,1.5,False,,,not tested
 openai,2,0.0,cloudflare,compute,usa,1.24,False,,,not tested
 openai,2,0.0,galaxy,compute,usa,1.0,False,,,accounts
 openai,2,0.0,core_scientific,compute,usa,0.775,True,2.0,cover -0.2 bn < 0,accounts
@@ -394,6 +400,7 @@ both,1,1.0,terawulf,compute,usa,1.724,False,,,accounts
 both,1,1.0,volta,compute,europe,1.667,True,1.0,failed buyers hold 100% of its promises,concentration rule
 both,1,1.0,skhynix,hardware,coree,1.5,False,,,not tested
 both,1,1.0,samsung,hardware,coree,1.5,False,,,not tested
+both,1,1.0,southern_company,hardware,usa,1.5,False,,,not tested
 both,1,1.0,nexus_dc,compute,usa,1.4,False,,,not tested
 both,1,1.0,cloudflare,compute,usa,1.24,False,,,not tested
 both,1,1.0,apple,uses,usa,0.56,False,,,not tested
@@ -446,6 +453,7 @@ both,1,0.5,terawulf,compute,usa,1.724,False,,,accounts
 both,1,0.5,volta,compute,europe,1.667,True,1.0,failed buyers hold 100% of its promises,concentration rule
 both,1,0.5,skhynix,hardware,coree,1.5,False,,,not tested
 both,1,0.5,samsung,hardware,coree,1.5,False,,,not tested
+both,1,0.5,southern_company,hardware,usa,1.5,False,,,not tested
 both,1,0.5,nexus_dc,compute,usa,1.4,False,,,not tested
 both,1,0.5,cloudflare,compute,usa,1.24,False,,,not tested
 both,1,0.5,apple,uses,usa,0.56,False,,,not tested
@@ -499,6 +507,7 @@ both,1,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 85% of its prom
 both,1,0.0,riot,compute,usa,1.88,False,,,not tested
 both,1,0.0,terawulf,compute,usa,1.724,False,,,accounts
 both,1,0.0,volta,compute,europe,1.667,True,1.0,failed buyers hold 100% of its promises,concentration rule
+both,1,0.0,southern_company,hardware,usa,1.5,False,,,not tested
 both,1,0.0,nexus_dc,compute,usa,1.4,False,,,not tested
 both,1,0.0,cloudflare,compute,usa,1.24,False,,,not tested
 both,1,0.0,apple,uses,usa,0.56,False,,,not tested
@@ -552,6 +561,7 @@ both,2,1.0,terawulf,compute,usa,1.724,False,,,accounts
 both,2,1.0,volta,compute,europe,1.667,True,1.0,failed buyers hold 100% of its promises,concentration rule
 both,2,1.0,skhynix,hardware,coree,1.5,False,,,not tested
 both,2,1.0,samsung,hardware,coree,1.5,False,,,not tested
+both,2,1.0,southern_company,hardware,usa,1.5,False,,,not tested
 both,2,1.0,nexus_dc,compute,usa,1.4,False,,,not tested
 both,2,1.0,cloudflare,compute,usa,1.24,False,,,not tested
 both,2,1.0,apple,uses,usa,0.56,False,,,not tested
@@ -604,6 +614,7 @@ both,2,0.5,terawulf,compute,usa,1.724,False,,,accounts
 both,2,0.5,volta,compute,europe,1.667,True,1.0,failed buyers hold 100% of its promises,concentration rule
 both,2,0.5,skhynix,hardware,coree,1.5,False,,,not tested
 both,2,0.5,samsung,hardware,coree,1.5,False,,,not tested
+both,2,0.5,southern_company,hardware,usa,1.5,False,,,not tested
 both,2,0.5,nexus_dc,compute,usa,1.4,False,,,not tested
 both,2,0.5,cloudflare,compute,usa,1.24,False,,,not tested
 both,2,0.5,apple,uses,usa,0.56,False,,,not tested
@@ -648,7 +659,7 @@ both,2,0.0,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 99% of its
 both,2,0.0,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
 both,2,0.0,softbank,compute,japon,7.0,False,,,not tested
 both,2,0.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
-both,2,0.0,coreweave,compute,usa,5.208,True,1.0,cover -3.4 bn < 0,accounts
+both,2,0.0,coreweave,compute,usa,5.208,True,1.0,cover -3.6 bn < 0,accounts
 both,2,0.0,dell,hardware,usa,5.016,False,,,not tested
 both,2,0.0,tensorwave,compute,usa,4.85,True,1.0,failed buyers hold 100% of its promises,concentration rule
 both,2,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 85% of its promises,concentration rule
@@ -657,6 +668,7 @@ both,2,0.0,terawulf,compute,usa,1.724,False,,,accounts
 both,2,0.0,volta,compute,europe,1.667,True,1.0,failed buyers hold 100% of its promises,concentration rule
 both,2,0.0,skhynix,hardware,coree,1.5,False,,,not tested
 both,2,0.0,samsung,hardware,coree,1.5,False,,,not tested
+both,2,0.0,southern_company,hardware,usa,1.5,False,,,not tested
 both,2,0.0,nexus_dc,compute,usa,1.4,False,,,not tested
 both,2,0.0,cloudflare,compute,usa,1.24,False,,,not tested
 both,2,0.0,galaxy,compute,usa,1.0,False,,,accounts
@@ -711,6 +723,7 @@ openai_half,1,1.0,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,1,1.0,google,compute,usa,1.0,False,,,accounts
 openai_half,1,1.0,skhynix,hardware,coree,0.75,False,,,not tested
 openai_half,1,1.0,samsung,hardware,coree,0.75,False,,,not tested
+openai_half,1,1.0,southern_company,hardware,usa,0.75,False,,,not tested
 openai_half,1,1.0,cloudflare,compute,usa,0.62,False,,,not tested
 openai_half,1,1.0,apple,uses,usa,0.28,False,,,not tested
 openai_half,1,1.0,g42,compute,golfe,0.2,False,,,not tested
@@ -734,6 +747,7 @@ openai_half,1,0.5,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,1,0.5,google,compute,usa,1.0,False,,,accounts
 openai_half,1,0.5,skhynix,hardware,coree,0.75,False,,,not tested
 openai_half,1,0.5,samsung,hardware,coree,0.75,False,,,not tested
+openai_half,1,0.5,southern_company,hardware,usa,0.75,False,,,not tested
 openai_half,1,0.5,cloudflare,compute,usa,0.62,False,,,not tested
 openai_half,1,0.5,apple,uses,usa,0.28,False,,,not tested
 openai_half,1,0.5,g42,compute,golfe,0.2,False,,,not tested
@@ -757,6 +771,7 @@ openai_half,1,0.0,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,1,0.0,google,compute,usa,1.0,False,,,accounts
 openai_half,1,0.0,skhynix,hardware,coree,0.75,False,,,not tested
 openai_half,1,0.0,samsung,hardware,coree,0.75,False,,,not tested
+openai_half,1,0.0,southern_company,hardware,usa,0.75,False,,,not tested
 openai_half,1,0.0,cloudflare,compute,usa,0.62,False,,,not tested
 openai_half,1,0.0,apple,uses,usa,0.28,False,,,not tested
 openai_half,1,0.0,g42,compute,golfe,0.2,False,,,not tested
@@ -780,6 +795,7 @@ openai_half,2,1.0,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,2,1.0,google,compute,usa,1.0,False,,,accounts
 openai_half,2,1.0,skhynix,hardware,coree,0.75,False,,,not tested
 openai_half,2,1.0,samsung,hardware,coree,0.75,False,,,not tested
+openai_half,2,1.0,southern_company,hardware,usa,0.75,False,,,not tested
 openai_half,2,1.0,cloudflare,compute,usa,0.62,False,,,not tested
 openai_half,2,1.0,apple,uses,usa,0.28,False,,,not tested
 openai_half,2,1.0,g42,compute,golfe,0.2,False,,,not tested
@@ -803,6 +819,7 @@ openai_half,2,0.5,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,2,0.5,google,compute,usa,1.0,False,,,accounts
 openai_half,2,0.5,skhynix,hardware,coree,0.75,False,,,not tested
 openai_half,2,0.5,samsung,hardware,coree,0.75,False,,,not tested
+openai_half,2,0.5,southern_company,hardware,usa,0.75,False,,,not tested
 openai_half,2,0.5,cloudflare,compute,usa,0.62,False,,,not tested
 openai_half,2,0.5,apple,uses,usa,0.28,False,,,not tested
 openai_half,2,0.5,g42,compute,golfe,0.2,False,,,not tested
@@ -826,6 +843,7 @@ openai_half,2,0.0,cerebras,hardware,usa,1.0,False,,,concentration rule
 openai_half,2,0.0,google,compute,usa,1.0,False,,,accounts
 openai_half,2,0.0,skhynix,hardware,coree,0.75,False,,,not tested
 openai_half,2,0.0,samsung,hardware,coree,0.75,False,,,not tested
+openai_half,2,0.0,southern_company,hardware,usa,0.75,False,,,not tested
 openai_half,2,0.0,cloudflare,compute,usa,0.62,False,,,not tested
 openai_half,2,0.0,apple,uses,usa,0.28,False,,,not tested
 openai_half,2,0.0,g42,compute,golfe,0.2,False,,,not tested

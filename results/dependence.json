@@ -1,18 +1,18 @@
 {
-  "relations": 1055,
-  "rows_both_directions": 2110,
-  "exposed_buyers_on_sellers": 846,
-  "exposed_sellers_on_clients": 211,
+  "relations": 1071,
+  "rows_both_directions": 2142,
+  "exposed_buyers_on_sellers": 853,
+  "exposed_sellers_on_clients": 213,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 209,
-      "0": 494,
+      "-1": 218,
+      "0": 499,
       "1": 281,
-      "2": 71
+      "2": 73
     },
     "seller_on_client": {
-      "-1": 846,
-      "0": 209,
+      "-1": 860,
+      "0": 211,
       "1": 0,
       "2": 0
     }
@@ -21,11 +21,11 @@
     {
       "scenario": "openai_default",
       "description": "OpenAI stops paying: every seller of OpenAI loses it",
-      "relations_cut": 23,
-      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, cloudflare, coreweave, g42, gaon_cable, google, mercor, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, surge_ai, tata, tensorwave",
+      "relations_cut": 24,
+      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, cloudflare, coreweave, g42, gaon_cable, google, mercor, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, southern_company, surge_ai, tata, tensorwave",
       "exposed_p50": 4,
       "exposed_in_90pct_draws": 4,
-      "ratio_p50_median": 0.4804262237,
+      "ratio_p50_median": 0.4845587119,
       "ratio_p50_min": 0.2397451051,
       "ratio_p50_max": 4.6287179161,
       "deprivation_p50_median_days": 0.0
@@ -57,23 +57,23 @@
     {
       "scenario": "us_cloud_cut_eu",
       "description": "US cloud cut for European clients",
-      "relations_cut": 18,
-      "dependants": "arm, asml, bfl, bosch, general_intuition, latent_labs, lovable, mistral, poolside, sap, synthesia, wayve",
-      "exposed_p50": 18,
-      "exposed_in_90pct_draws": 18,
-      "ratio_p50_median": 297.3442020469,
+      "relations_cut": 19,
+      "dependants": "almawave, arm, asml, bfl, bosch, general_intuition, latent_labs, lovable, mistral, poolside, sap, synthesia, wayve",
+      "exposed_p50": 19,
+      "exposed_in_90pct_draws": 19,
+      "ratio_p50_median": 297.4025726138,
       "ratio_p50_min": 82.435026444,
       "ratio_p50_max": 305.0473278345,
-      "deprivation_p50_median_days": 296.3442020469
+      "deprivation_p50_median_days": 296.4025726138
     }
   ],
   "backlog_allocation": {
-    "contract": 21,
-    "equal": 9,
+    "contract": 48,
+    "equal": 2,
     "revenue_share": 1
   },
   "allocation_sensitivity": {
-    "seller_relations": 51,
+    "seller_relations": 52,
     "above_1_hierarchy": 2,
     "above_1_equal": 0
   },

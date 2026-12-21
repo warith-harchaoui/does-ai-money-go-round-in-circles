@@ -13,7 +13,7 @@ Two durations, both from the last filed quarter:
   is larger. The backlog holds the contracts in force; notice periods are not published contract by contract.
 
 A filer whose quarter mixes another trade into these lines (crypto trading, bitcoin gains) is listed as not covered,
-with the reason; so is a seller with no XBRL facts. Nebius files a 20-F: its year is divided by four.
+with the reason and the page it was read from (``source_url``); so is a seller with no XBRL facts. Nebius files a 20-F: its year is divided by four.
 
 No filing splits the backlog client by client. The script also writes data/dependence/backlog_allocation.csv, the
 share of each covered seller's backlog that leaves with each client of the dataset, by the first rule that applies:
@@ -54,19 +54,28 @@ FLOWS = ROOT / "data" / "flows_companies.csv"
 CIK = {"coreweave": 1769628, "applied_digital": 1144879, "core_scientific": 1839341, "terawulf": 1083301,
        "cipher": 1819989, "iren": 1878848, "nebius": 1513845, "oracle": 1341439}
 REVENUE = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]
-# sellers left out, with the reason in English and in French
+# sellers left out, with the reason in English and in French, and the page read for it (empty when none)
 NOT_COVERED = {
-    "galaxy": ("crypto trading fills revenue and expenses (8.1 bn of revenue and 8.3 bn of operating expenses in "
-               "Q3 2026), so neither duration reads the data-center business",
-               "les opérations sur crypto-actifs remplissent recettes et dépenses (8,1 Md de recettes et 8,3 Md de "
-               "dépenses au troisième trimestre 2026) : aucune des deux "
-               "durées ne lit l'activité de centre de données"),
+    "galaxy": ("crypto trading fills group revenue and expenses (8.1 bn of revenue and 8.3 bn of operating expenses "
+               "in Q3 2026). The data-center segment earned 89 M that quarter against 4.68 bn of lease payments "
+               "still to be received, about 158 months. The group's cash also serves trading, so its months are "
+               "left unread. The segment figures come from the earnings release, not from XBRL",
+               "les opérations sur crypto-actifs remplissent recettes et dépenses du groupe (8,1 Md de recettes et "
+               "8,3 Md de dépenses au troisième trimestre 2026). Le segment des centres de données a tiré 89 M de "
+               "ce trimestre pour 4,68 Md de loyers restant à recevoir, environ 158 mois. La trésorerie du groupe "
+               "sert aussi au négoce, si bien que sa durée ne se lit pas. Les chiffres du segment viennent du "
+               "communiqué de résultats, pas du XBRL",
+               "https://finviz.com/news/408549/galaxy-announces-third-quarter-2026-financial-results"),
     "hut8": ("Q3 2026 operating income (318 M) carries bitcoin gains larger than revenue (71 M), so monthly "
-             "expenses cannot be read; no lease receivable is tagged",
+             "expenses cannot be read; no lease receivable is tagged; its AI leases (about 26.6 bn of base-term "
+             "contract value) have not commenced, the first data hall at River Bend being due in Q2 2027",
              "le résultat d'exploitation du troisième trimestre 2026 (318 M) porte des gains en bitcoin supérieurs "
-             "aux recettes (71 M) : les dépenses mensuelles ne se lisent pas ; aucun loyer à recevoir n'est balisé"),
+             "aux recettes (71 M) : les dépenses mensuelles ne se lisent pas ; aucun loyer à recevoir n'est balisé ; "
+             "ses baux d'IA (environ 26,6 Md de valeur contractuelle sur la durée de base) n'ont pas commencé, la "
+             "première salle de River Bend étant attendue au deuxième trimestre 2027",
+             "https://investingnews.com/hut-8-reports-third-quarter-2026-results/"),
     "nscale": ("no XBRL facts at the SEC as of 9 December 2026 (S-1/A only); not read by hand",
-               "aucune donnée XBRL à la SEC au 9 décembre 2026 (S-1/A seulement) ; non lu à la main"),
+               "aucune donnée XBRL à la SEC au 9 décembre 2026 (S-1/A seulement) ; non lu à la main", ""),
 }
 
 # contract totals in bn USD, by flow: (total, part held in the filed backlog or None when the dates do not separate
@@ -84,10 +93,13 @@ CONTRACT = {
     "A76": (6.7, None, "CB-3 to CB-5, 6.7 over ten years, one lease commenced (A76)"),
     "A80": (11.0, None, "400 MW at Polaris Forge 1 over 15 years (A80)"),
     "A81": (5.0, None, "200 MW at Polaris Forge 2 over 15 years (A81)"),
+    "C1214": (7.5, None, "300 MW at Delta Forge 1, 7.5 over about 15 years, signed in April 2026 (C1214)"),
     "C207": (4.5, 4.5, "multiyear agreement signed in April 2026, capacity online from late 2026 (C207)"),
-    "C253": (15.0, 3.0, "firm part 3 + 12, the 15 option left out; only the 3 of November 2025 precede the "
-                        "20-F's year end (C253)"),
+    "C253": (14.9, 2.9, "firm part 2.9 + 12, the option up to 15 left out; only the 2.9 of November 2025 precede "
+                        "the 20-F's year end (C253)"),
 }
+# horizon of a yearly purchase whose term is not published: the study's five years (DATA_DICTIONARY, horizon_source)
+DEFAULT_YEARS = 5
 NOT_A_CONTRACT = {"A77"}  # a stake bought from TeraWulf, not a service it delivers
 # client's share of the seller's revenue in the last filed quarter, when the filing names it
 REVENUE_SHARE = {("microsoft", "coreweave"): (0.24, "CoreWeave 10-Q, Q3 2026: Customer A (Microsoft) 24% of revenue")}
@@ -212,8 +224,8 @@ def main() -> None:
             monthly_expenses_bn=round(monthly_exp / 1e9, 3), monthly_revenue_bn=round(monthly_rev / 1e9, 3),
             backlog_bn=round(back["val"] / 1e9, 3), accession=rev["accn"], source_url=url,
             reason_en="", reason_fr=""))
-    for co, (en, fr) in NOT_COVERED.items():
-        rows.append(dict(vendor=co, covered="no", reason_en=en, reason_fr=fr))
+    for co, (en, fr, url) in NOT_COVERED.items():
+        rows.append(dict(vendor=co, covered="no", source_url=url, reason_en=en, reason_fr=fr))
     cols = list(rows[0])
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
@@ -279,6 +291,12 @@ def allocate(vend: list[dict]) -> list[dict]:
                     c, left, note = float(f["stock_mid"]), None, f"stock_mid of {f['flow_id']}"
                     if f["date"] > period[seller]:
                         left, note = 0.0, f"{note}, signed after the filing's period ({f['date']})"
+                elif f["yearly_mid"] and float(f["yearly_mid"]) > 0 and (buyer, s) not in REVENUE_SHARE:
+                    # an estimated yearly purchase with no published share of revenue: its yearly amount over the
+                    # study's default horizon, flagged whole_amount, so a small client never inherits an equal share
+                    # of a large backlog
+                    c, left = float(f["yearly_mid"]) * DEFAULT_YEARS, None
+                    note = f"yearly_mid of {f['flow_id']} × {DEFAULT_YEARS} years (default horizon)"
                 else:
                     continue
                 total += c
