@@ -1641,7 +1641,7 @@ C1586,filing,"2019 年 Cloud Network Technology Singapore Pte.Ltd 电源适配�
 C1587,filing,其中对大客户华为的销售收入占比分别为 32.88% 、49.14%、34.66%和 31.57%。,amount,confirmed_filing,2026-12-21
 C1588,filing,"2019 年 1 华为技术有限公司 通信设备板、网络设备板 135,487.17 44.51% …… 小计 138,104.56 45.37%",amount,confirmed_filing,2026-12-21
 C1589,filing,"浪潮电子信息产业股份有限公司 计算机/服务器板 12,696.97 4.17% …… 小计 14,443.19 4.74%",amount,confirmed_filing,2026-12-21
-C1590,estimate,国内外知名光通讯企业Lumentum、Cisco、Ciena、Nokia、Coherent、Finisar、Fabrinet、Adtran、藤仓、中际旭创等。,input,confirmed_filing,2026-12-21
+C1590,filing,国内外知名光通讯企业Lumentum、Cisco、Ciena、Nokia、Coherent、Finisar、Fabrinet、Adtran、藤仓、中际旭创等。,input,confirmed_filing,2026-12-21
 C1591,estimate,报告期内，公司在 AIDC 及 IDC 等数据中心领域实现销售收入 13.37 亿元，同比增长 196.78%,input,confirmed_filing,2026-12-21
 C1592,filing,"1 华为投资控股有限公司 1,316,142,482.30 41.51%",amount,confirmed_filing,2026-12-21
 C1593,filing,"1 华为投资控股有限公司 468,961,210.70 50.15%",amount,confirmed_filing,2026-12-21
@@ -1840,6 +1840,13 @@ C1787,estimate,364 fan coil Computer Room Air Handling (CRAH) units and 58 chill
 C1788,estimate,,,not_checked,
 C1789,estimate,features 31 NVIDIA DGX H100 systems powered by 248 NVIDIA H100 Tensor Core GPUs,,not_checked,
 C1790,estimate,,,not_checked,
+C1791,estimate,,,not_checked,
+C1792,estimate,,,not_checked,
+C1793,estimate,,,not_checked,
+C1794,press,,,not_checked,
+C1795,press,,,not_checked,
+C1796,press,,,not_checked,
+C1797,press,,,not_checked,
 S001,official_text,"ESMC is a joint venture between Taiwan Semiconductor Manufacturing Company (‘TSMC'), Bosch, Infineon, and NXP.",link,confirmed_filing,2026-12-21
 S002,estimate,Bereits am 25. Februar 2026 hatte der Haushaltsausschuss des Deutschen Bundestags Verträge mit zwei deutschen Herstellern von Loitering Munition gebilligt.,,not_in_filings,2026-12-19
 S003,press,"The expansion of the computing capacity in Europe for both traditional HPC simulation as well as AI training and modeling continues apace, with the Leibniz-Rechenzentrum lab in Germany announcing late last week (when we took a day of holiday) that it would be shelling out €250 million – about $262.7 million at current exchange rates – to build a hybrid CPU-GPU cluster based on Nvidia compute engines to tackle both kinds of high performance computing.",amount,confirmed_second_reader,2026-12-21

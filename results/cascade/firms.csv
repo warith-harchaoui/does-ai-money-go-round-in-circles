@@ -1,1458 +1,1551 @@
 scenario,horizon_years,refi,company,layer,region,share_failed,share_failed_without_shock,lost_revenue_mean_bn_per_year,tested
-openai,1,1.0,amazon,compute,usa,0.0,0.0,17.25,accounts
-openai,1,1.0,amd,hardware,usa,0.0,0.0,19.742,accounts
-openai,1,1.0,apple,uses,usa,0.0,0.0,0.613,not tested
-openai,1,1.0,arm,hardware,europe,0.0,0.0,0.108,not tested
-openai,1,1.0,bce,compute,canada,0.0,0.0,0.214,not tested
-openai,1,1.0,broadcom,hardware,usa,0.0,0.0,80.334,accounts
-openai,1,1.0,cerebras,hardware,usa,1.0,0.0,3.152,concentration rule
+openai,1,1.0,advantest,hardware,japon,0.0,0.0,0.002,not tested
+openai,1,1.0,amazon,compute,usa,0.0,0.0,17.251,accounts
+openai,1,1.0,amd,hardware,usa,0.0,0.0,19.837,accounts
+openai,1,1.0,anthropic,models,usa,0.0,0.0,0.0,not tested
+openai,1,1.0,apple,uses,usa,0.0,0.0,0.612,not tested
+openai,1,1.0,arm,hardware,europe,0.0,0.0,0.111,not tested
+openai,1,1.0,ase_technology,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,avc,hardware,taiwan,0.0,0.0,0.001,not tested
+openai,1,1.0,bce,compute,canada,0.0,0.0,0.221,not tested
+openai,1,1.0,broadcom,hardware,usa,0.001,0.0,81.479,accounts
+openai,1,1.0,browave,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,cerebras,hardware,usa,1.0,0.0,3.195,concentration rule
+openai,1,1.0,chenbro,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,chroma,hardware,taiwan,0.0,0.0,0.0,not tested
 openai,1,1.0,cloudflare,compute,usa,0.0,0.0,1.24,not tested
-openai,1,1.0,coreweave,compute,usa,0.0,0.0,2.475,accounts
-openai,1,1.0,g42,compute,golfe,0.0,0.0,0.433,not tested
+openai,1,1.0,coherent,hardware,usa,0.0,0.0,0.0,not tested
+openai,1,1.0,coolit,hardware,canada,0.0,0.0,0.0,not tested
+openai,1,1.0,coreweave,compute,usa,0.0,0.0,2.413,accounts
+openai,1,1.0,corning,hardware,usa,0.0,0.0,0.0,not tested
+openai,1,1.0,cotech,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,danfoss,hardware,europe,0.0,0.0,0.0,not tested
+openai,1,1.0,doosan,hardware,coree,0.0,0.0,0.0,not tested
+openai,1,1.0,elite_material,hardware,taiwan,0.0,0.0,0.154,not tested
+openai,1,1.0,eoptolink,hardware,chine,0.0,0.0,0.0,not tested
+openai,1,1.0,fabrinet,hardware,asie_sud_est,0.0,0.0,0.001,not tested
+openai,1,1.0,fositek,hardware,taiwan,0.0,0.0,0.001,not tested
+openai,1,1.0,foxconn,hardware,taiwan,0.0,0.0,0.011,not tested
+openai,1,1.0,g42,compute,golfe,0.0,0.0,0.443,not tested
 openai,1,1.0,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
-openai,1,1.0,google,compute,usa,0.0,0.0,2.176,accounts
-openai,1,1.0,mercor,uses,usa,0.0,0.0,0.296,not tested
-openai,1,1.0,meta,uses,usa,0.0,0.0,0.166,accounts
-openai,1,1.0,microsoft,compute,usa,0.0,0.0,65.566,accounts
-openai,1,1.0,nextdc,compute,australie,0.0,0.0,0.33,not tested
-openai,1,1.0,nvidia,hardware,usa,0.0,0.0,45.992,accounts
-openai,1,1.0,oracle,compute,usa,0.0,0.0,60.0,accounts
-openai,1,1.0,samsung,hardware,coree,0.0,0.0,1.645,not tested
-openai,1,1.0,skhynix,hardware,coree,0.0,0.0,1.609,not tested
-openai,1,1.0,softbank,compute,japon,0.0,0.0,7.613,not tested
-openai,1,1.0,southern_company,hardware,usa,0.0,0.0,1.661,not tested
-openai,1,1.0,surge_ai,uses,usa,0.0,0.0,0.305,not tested
+openai,1,1.0,google,compute,usa,0.0,0.0,2.191,accounts
+openai,1,1.0,groq,compute,usa,0.0,0.0,0.005,not tested
+openai,1,1.0,hut8,compute,usa,0.001,0.0,0.001,concentration rule
+openai,1,1.0,ibiden,hardware,japon,0.0,0.0,0.001,not tested
+openai,1,1.0,innolight,hardware,chine,0.0,0.0,0.002,not tested
+openai,1,1.0,intel,hardware,usa,0.0,0.0,0.001,not tested
+openai,1,1.0,iren,compute,australie,0.0,0.0,0.001,accounts
+openai,1,1.0,isc,hardware,coree,0.0,0.0,0.0,not tested
+openai,1,1.0,isu_petasys,hardware,coree,0.0,0.0,0.0,not tested
+openai,1,1.0,king_slide,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,kinsus,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,kyec,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,lambda,compute,usa,0.0,0.0,0.0,concentration rule
+openai,1,1.0,lotes,hardware,taiwan,0.0,0.0,0.001,not tested
+openai,1,1.0,mercor,uses,usa,0.0,0.0,0.297,not tested
+openai,1,1.0,meta,uses,usa,0.0,0.0,0.165,accounts
+openai,1,1.0,micron,hardware,usa,0.0,0.0,0.018,not tested
+openai,1,1.0,microsoft,compute,usa,0.0,0.0,65.018,accounts
+openai,1,1.0,monolithic_power,hardware,usa,0.0,0.0,0.0,not tested
+openai,1,1.0,mpi,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,nextdc,compute,australie,0.0,0.0,0.326,not tested
+openai,1,1.0,nittobo,hardware,japon,0.0,0.0,0.0,not tested
+openai,1,1.0,nscale,compute,europe,0.0,0.0,0.0,concentration rule
+openai,1,1.0,nvidia,hardware,usa,0.001,0.0,46.841,accounts
+openai,1,1.0,openai,models,usa,0.0,0.0,0.0,not tested
+openai,1,1.0,oracle,compute,usa,0.0,0.0,60.001,accounts
+openai,1,1.0,poolside,models,europe,0.0,0.0,0.005,not tested
+openai,1,1.0,samsung,hardware,coree,0.0,0.0,1.685,not tested
+openai,1,1.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.0,not tested
+openai,1,1.0,sharonai,compute,usa,0.0,0.0,0.001,not tested
+openai,1,1.0,skhynix,hardware,coree,0.0,0.0,1.811,not tested
+openai,1,1.0,softbank,compute,japon,0.0,0.0,7.456,not tested
+openai,1,1.0,southern_company,hardware,usa,0.0,0.0,1.698,not tested
+openai,1,1.0,sumitomo_electric,hardware,japon,0.0,0.0,0.0,not tested
+openai,1,1.0,sunonwealth,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,1,1.0,surge_ai,uses,usa,0.0,0.0,0.316,not tested
 openai,1,1.0,tata,uses,inde,0.0,0.0,0.165,not tested
-openai,1,1.0,tensorwave,compute,usa,1.0,0.0,5.39,concentration rule
-openai,1,1.0,tsmc,hardware,taiwan,0.0,0.0,0.214,not tested
+openai,1,1.0,tensorwave,compute,usa,1.0,0.0,5.355,concentration rule
+openai,1,1.0,tract,compute,usa,0.0,0.0,0.001,not tested
+openai,1,1.0,tsmc,hardware,taiwan,0.0,0.0,0.262,not tested
+openai,1,1.0,unimicron,hardware,taiwan,0.0,0.0,0.0,not tested
 openai,1,1.0,vicor,hardware,usa,0.0,0.0,0.039,not tested
+openai,1,1.0,victory_giant,hardware,chine,0.0,0.0,0.0,not tested
+openai,1,1.0,winway,hardware,taiwan,0.0,0.0,0.001,not tested
+openai,1,1.0,wistron,hardware,taiwan,0.0,0.0,0.004,not tested
+openai,1,1.0,yotta,compute,inde,0.001,0.0,0.0,concentration rule
 openai,1,0.5,amazon,compute,usa,0.0,0.0,17.25,accounts
-openai,1,0.5,amd,hardware,usa,0.0,0.0,19.185,accounts
-openai,1,0.5,apple,uses,usa,0.0,0.0,0.612,not tested
+openai,1,0.5,amd,hardware,usa,0.0,0.0,19.441,accounts
+openai,1,0.5,apple,uses,usa,0.0,0.0,0.623,not tested
 openai,1,0.5,applied_digital,compute,usa,0.0,0.0,0.002,accounts
 openai,1,0.5,arista,hardware,usa,0.0,0.0,0.002,not tested
-openai,1,0.5,arm,hardware,europe,0.0,0.0,0.109,not tested
+openai,1,0.5,arm,hardware,europe,0.0,0.0,0.11,not tested
 openai,1,0.5,bce,compute,canada,0.0,0.0,0.217,not tested
 openai,1,0.5,bloom_energy,hardware,usa,0.0,0.0,0.003,not tested
-openai,1,0.5,broadcom,hardware,usa,0.001,0.0,81.445,accounts
+openai,1,0.5,broadcom,hardware,usa,0.0,0.0,81.128,accounts
 openai,1,0.5,bulk,compute,europe,0.0,0.0,0.0,not tested
-openai,1,0.5,cerebras,hardware,usa,1.0,0.0,3.201,concentration rule
+openai,1,0.5,cerebras,hardware,usa,1.0,0.0,3.155,concentration rule
 openai,1,0.5,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 openai,1,0.5,cohere,models,canada,0.0,0.0,0.0,not tested
-openai,1,0.5,core_scientific,compute,usa,0.0,0.0,0.001,accounts
-openai,1,0.5,coreweave,compute,usa,0.001,0.0,2.398,accounts
-openai,1,0.5,crusoe,compute,usa,0.0,0.0,0.008,concentration rule
-openai,1,0.5,dell,hardware,usa,0.0,0.0,0.011,not tested
-openai,1,0.5,digital_realty,compute,usa,0.0,0.0,0.002,not tested
+openai,1,0.5,core_scientific,compute,usa,0.0,0.0,0.002,accounts
+openai,1,0.5,coreweave,compute,usa,0.001,0.0,2.356,accounts
+openai,1,0.5,crusoe,compute,usa,0.0,0.0,0.004,concentration rule
+openai,1,0.5,dell,hardware,usa,0.0,0.0,0.01,not tested
+openai,1,0.5,digital_realty,compute,usa,0.0,0.0,0.001,not tested
 openai,1,0.5,dte_energy,hardware,usa,0.0,0.0,0.003,not tested
 openai,1,0.5,ecodatacenter,compute,europe,0.0,0.0,0.0,not tested
 openai,1,0.5,edgeconnex,compute,usa,0.0,0.0,0.0,not tested
 openai,1,0.5,elaser,hardware,taiwan,0.0,0.0,0.0,not tested
 openai,1,0.5,energy_transfer,hardware,usa,0.0,0.0,0.004,not tested
 openai,1,0.5,estruxture,compute,canada,0.0,0.0,0.0,not tested
-openai,1,0.5,foxconn,hardware,taiwan,0.0,0.0,0.02,not tested
-openai,1,0.5,g42,compute,golfe,0.0,0.0,0.433,not tested
+openai,1,0.5,foxconn,hardware,taiwan,0.0,0.0,0.014,not tested
+openai,1,0.5,g42,compute,golfe,0.0,0.0,0.439,not tested
 openai,1,0.5,galaxy,compute,usa,0.0,0.0,0.001,accounts
 openai,1,0.5,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
 openai,1,0.5,global_switch,compute,europe,0.0,0.0,0.0,not tested
-openai,1,0.5,google,compute,usa,0.0,0.0,2.229,accounts
-openai,1,0.5,hpe,hardware,usa,0.0,0.0,0.004,not tested
-openai,1,0.5,mercor,uses,usa,0.0,0.0,0.306,not tested
+openai,1,0.5,google,compute,usa,0.0,0.0,2.171,accounts
+openai,1,0.5,hpe,hardware,usa,0.0,0.0,0.002,not tested
+openai,1,0.5,mercor,uses,usa,0.0,0.0,0.303,not tested
 openai,1,0.5,merlin,compute,europe,0.0,0.0,0.0,not tested
-openai,1,0.5,meta,uses,usa,0.0,0.0,0.165,accounts
-openai,1,0.5,microsoft,compute,usa,0.0,0.0,64.401,accounts
+openai,1,0.5,meta,uses,usa,0.0,0.0,0.162,accounts
+openai,1,0.5,microsoft,compute,usa,0.0,0.0,63.711,accounts
 openai,1,0.5,musk,models,usa,0.0,0.0,0.0,not tested
-openai,1,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.5,nextdc,compute,australie,0.0,0.0,0.337,not tested
-openai,1,0.5,nvidia,hardware,usa,0.0,0.0,45.786,accounts
+openai,1,0.5,nextdc,compute,australie,0.0,0.0,0.327,not tested
+openai,1,0.5,nvidia,hardware,usa,0.0,0.0,45.679,accounts
 openai,1,0.5,openai,models,usa,0.0,0.0,0.001,not tested
-openai,1,0.5,oracle,compute,usa,0.004,0.0,60.0,accounts
+openai,1,0.5,oracle,compute,usa,0.003,0.0,60.0,accounts
 openai,1,0.5,prime_dc,compute,usa,0.0,0.0,0.0,not tested
-openai,1,0.5,related_digital,compute,usa,0.0,0.0,0.01,not tested
-openai,1,0.5,samsung,hardware,coree,0.0,0.0,1.667,not tested
-openai,1,0.5,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.0,not tested
-openai,1,0.5,skhynix,hardware,coree,0.0,0.0,1.651,not tested
-openai,1,0.5,softbank,compute,japon,0.0,0.0,7.556,not tested
-openai,1,0.5,southern_company,hardware,usa,0.0,0.0,1.674,not tested
-openai,1,0.5,stack,compute,usa,0.0,0.0,0.009,not tested
-openai,1,0.5,surge_ai,uses,usa,0.0,0.0,0.302,not tested
-openai,1,0.5,tata,uses,inde,0.0,0.0,0.168,not tested
-openai,1,0.5,tensorwave,compute,usa,1.0,0.0,5.316,concentration rule
-openai,1,0.5,tsmc,hardware,taiwan,0.0,0.0,0.23,not tested
-openai,1,0.5,vantage,compute,usa,0.0,0.0,0.016,not tested
+openai,1,0.5,related_digital,compute,usa,0.0,0.0,0.006,not tested
+openai,1,0.5,samsung,hardware,coree,0.0,0.0,1.631,not tested
+openai,1,0.5,skhynix,hardware,coree,0.0,0.0,1.647,not tested
+openai,1,0.5,softbank,compute,japon,0.0,0.0,7.59,not tested
+openai,1,0.5,southern_company,hardware,usa,0.0,0.0,1.627,not tested
+openai,1,0.5,stack,compute,usa,0.0,0.0,0.004,not tested
+openai,1,0.5,surge_ai,uses,usa,0.0,0.0,0.306,not tested
+openai,1,0.5,tata,uses,inde,0.0,0.0,0.167,not tested
+openai,1,0.5,tensorwave,compute,usa,1.0,0.0,5.184,concentration rule
+openai,1,0.5,tsmc,hardware,taiwan,0.0,0.0,0.22,not tested
+openai,1,0.5,vantage,compute,usa,0.0,0.0,0.011,not tested
 openai,1,0.5,vast_data,hardware,usa,0.0,0.0,0.0,not tested
-openai,1,0.5,vicor,hardware,usa,0.0,0.0,0.039,not tested
-openai,1,0.5,voltagrid,hardware,usa,0.0,0.0,0.007,not tested
-openai,1,0.0,advantest,hardware,japon,0.0,0.0,0.002,not tested
-openai,1,0.0,amazon,compute,usa,0.0,0.0,17.25,accounts
-openai,1,0.0,amd,hardware,usa,0.0,0.0,19.645,accounts
+openai,1,0.5,vicor,hardware,usa,0.0,0.0,0.038,not tested
+openai,1,0.5,voltagrid,hardware,usa,0.0,0.0,0.005,not tested
+openai,1,0.0,advantest,hardware,japon,0.0,0.0,0.003,not tested
+openai,1,0.0,amazon,compute,usa,0.0,0.0,17.251,accounts
+openai,1,0.0,amd,hardware,usa,0.001,0.0,19.624,accounts
 openai,1,0.0,anthropic,models,usa,0.0,0.0,0.0,not tested
-openai,1,0.0,apple,uses,usa,0.0,0.0,0.613,not tested
-openai,1,0.0,applied_digital,compute,usa,0.0,0.0,0.11,accounts
-openai,1,0.0,arista,hardware,usa,0.0,0.0,0.033,not tested
-openai,1,0.0,arm,hardware,europe,0.0,0.0,0.11,not tested
-openai,1,0.0,ase_technology,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,atnorth,compute,europe,0.0,0.0,0.001,not tested
-openai,1,0.0,avc,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,bce,compute,canada,0.0,0.0,0.248,not tested
-openai,1,0.0,bloom_energy,hardware,usa,0.0,0.0,0.074,not tested
-openai,1,0.0,broadcom,hardware,usa,0.018,0.0,82.634,accounts
-openai,1,0.0,browave,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,bulk,compute,europe,0.0,0.0,0.005,not tested
-openai,1,0.0,cerebras,hardware,usa,1.0,0.0,3.155,concentration rule
-openai,1,0.0,chenbro,hardware,taiwan,0.0,0.0,0.006,not tested
+openai,1,0.0,apple,uses,usa,0.0,0.0,0.614,not tested
+openai,1,0.0,applied_digital,compute,usa,0.0,0.0,0.097,accounts
+openai,1,0.0,arista,hardware,usa,0.0,0.0,0.029,not tested
+openai,1,0.0,arm,hardware,europe,0.0,0.0,0.111,not tested
+openai,1,0.0,ase_technology,hardware,taiwan,0.0,0.0,0.001,not tested
+openai,1,0.0,atandt_s,hardware,europe,0.0,0.0,0.001,not tested
+openai,1,0.0,atnorth,compute,europe,0.0,0.0,0.0,not tested
+openai,1,0.0,avc,hardware,taiwan,0.0,0.0,0.054,not tested
+openai,1,0.0,bce,compute,canada,0.0,0.0,0.241,not tested
+openai,1,0.0,bloom_energy,hardware,usa,0.0,0.0,0.061,not tested
+openai,1,0.0,broadcom,hardware,usa,0.011,0.0,79.498,accounts
+openai,1,0.0,browave,hardware,taiwan,0.0,0.0,0.001,not tested
+openai,1,0.0,bulk,compute,europe,0.0,0.0,0.004,not tested
+openai,1,0.0,cerebras,hardware,usa,1.0,0.0,3.161,concentration rule
+openai,1,0.0,chenbro,hardware,taiwan,0.0,0.0,0.0,not tested
 openai,1,0.0,chroma,hardware,taiwan,0.0,0.0,0.0,not tested
 openai,1,0.0,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 openai,1,0.0,cohere,models,canada,0.0,0.0,0.001,not tested
-openai,1,0.0,coherent,hardware,usa,0.0,0.0,0.0,not tested
-openai,1,0.0,coolit,hardware,canada,0.0,0.0,0.0,not tested
-openai,1,0.0,core_scientific,compute,usa,0.094,0.0,0.084,accounts
-openai,1,0.0,coreweave,compute,usa,0.103,0.0,2.36,accounts
+openai,1,0.0,coherent,hardware,usa,0.0,0.0,0.001,not tested
+openai,1,0.0,coolit,hardware,canada,0.0,0.0,0.001,not tested
+openai,1,0.0,core_scientific,compute,usa,0.09,0.0,0.079,accounts
+openai,1,0.0,coreweave,compute,usa,0.093,0.0,2.319,accounts
 openai,1,0.0,corning,hardware,usa,0.0,0.0,0.0,not tested
-openai,1,0.0,cotech,hardware,taiwan,0.0,0.0,0.004,not tested
-openai,1,0.0,crusoe,compute,usa,0.01,0.0,0.171,concentration rule
+openai,1,0.0,cotech,hardware,taiwan,0.0,0.0,0.009,not tested
+openai,1,0.0,crusoe,compute,usa,0.002,0.0,0.117,concentration rule
 openai,1,0.0,danfoss,hardware,europe,0.0,0.0,0.0,not tested
-openai,1,0.0,dell,hardware,usa,0.0,0.0,0.602,not tested
-openai,1,0.0,digital_realty,compute,usa,0.0,0.0,0.033,not tested
-openai,1,0.0,doosan,hardware,coree,0.0,0.0,0.0,not tested
-openai,1,0.0,dte_energy,hardware,usa,0.0,0.0,0.058,not tested
+openai,1,0.0,dell,hardware,usa,0.0,0.0,0.528,not tested
+openai,1,0.0,digital_realty,compute,usa,0.0,0.0,0.027,not tested
+openai,1,0.0,doosan,hardware,coree,0.0,0.0,0.003,not tested
+openai,1,0.0,dte_energy,hardware,usa,0.0,0.0,0.047,not tested
 openai,1,0.0,ecodatacenter,compute,europe,0.0,0.0,0.002,not tested
-openai,1,0.0,edgeconnex,compute,usa,0.0,0.0,0.012,not tested
-openai,1,0.0,elaser,hardware,taiwan,0.0,0.0,0.004,not tested
-openai,1,0.0,elite_material,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,energy_transfer,hardware,usa,0.0,0.0,0.058,not tested
+openai,1,0.0,edgeconnex,compute,usa,0.0,0.0,0.01,not tested
+openai,1,0.0,elaser,hardware,taiwan,0.0,0.0,0.003,not tested
+openai,1,0.0,elite_material,hardware,taiwan,0.0,0.0,0.001,not tested
+openai,1,0.0,energy_transfer,hardware,usa,0.0,0.0,0.044,not tested
 openai,1,0.0,eoptolink,hardware,chine,0.0,0.0,0.001,not tested
-openai,1,0.0,estruxture,compute,canada,0.0,0.0,0.012,not tested
-openai,1,0.0,fabrinet,hardware,asie_sud_est,0.0,0.0,0.001,not tested
-openai,1,0.0,fositek,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,foxconn,hardware,taiwan,0.0,0.0,0.334,not tested
-openai,1,0.0,g42,compute,golfe,0.0,0.0,0.481,not tested
-openai,1,0.0,galaxy,compute,usa,0.0,0.0,0.103,accounts
+openai,1,0.0,estruxture,compute,canada,0.0,0.0,0.011,not tested
+openai,1,0.0,fabrinet,hardware,asie_sud_est,0.0,0.0,0.002,not tested
+openai,1,0.0,fositek,hardware,taiwan,0.0,0.0,0.001,not tested
+openai,1,0.0,foxconn,hardware,taiwan,0.0,0.0,0.252,not tested
+openai,1,0.0,g42,compute,golfe,0.0,0.0,0.5,not tested
+openai,1,0.0,galaxy,compute,usa,0.0,0.0,0.093,accounts
 openai,1,0.0,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
-openai,1,0.0,ge_vernova,hardware,usa,0.0,0.0,0.002,not tested
-openai,1,0.0,global_switch,compute,europe,0.0,0.0,0.006,not tested
-openai,1,0.0,google,compute,usa,0.0,0.0,2.975,accounts
-openai,1,0.0,groq,compute,usa,0.0,0.0,0.003,not tested
+openai,1,0.0,ge_vernova,hardware,usa,0.0,0.0,0.001,not tested
+openai,1,0.0,global_switch,compute,europe,0.0,0.0,0.005,not tested
+openai,1,0.0,globalfoundries,hardware,usa,0.0,0.0,0.0,not tested
+openai,1,0.0,google,compute,usa,0.0,0.0,2.837,accounts
+openai,1,0.0,groq,compute,usa,0.0,0.0,0.007,not tested
 openai,1,0.0,hpe,hardware,usa,0.0,0.0,0.056,not tested
-openai,1,0.0,hut8,compute,usa,0.001,0.0,0.002,concentration rule
-openai,1,0.0,ibiden,hardware,japon,0.0,0.0,0.001,not tested
-openai,1,0.0,innolight,hardware,chine,0.0,0.0,0.001,not tested
-openai,1,0.0,intel,hardware,usa,0.0,0.0,0.002,not tested
+openai,1,0.0,hut8,compute,usa,0.002,0.0,0.002,concentration rule
+openai,1,0.0,ibiden,hardware,japon,0.0,0.0,0.002,not tested
+openai,1,0.0,innolight,hardware,chine,0.0,0.0,0.002,not tested
+openai,1,0.0,intel,hardware,usa,0.0,0.0,0.001,not tested
 openai,1,0.0,iren,compute,australie,0.0,0.0,0.001,accounts
 openai,1,0.0,isc,hardware,coree,0.0,0.0,0.0,not tested
 openai,1,0.0,isu_petasys,hardware,coree,0.0,0.0,0.0,not tested
 openai,1,0.0,king_slide,hardware,taiwan,0.0,0.0,0.0,not tested
 openai,1,0.0,kinsus,hardware,taiwan,0.0,0.0,0.0,not tested
 openai,1,0.0,kyec,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,lambda,compute,usa,0.0,0.0,0.0,concentration rule
+openai,1,0.0,lambda,compute,usa,0.0,0.0,0.001,concentration rule
 openai,1,0.0,lotes,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,mega_or,compute,israel,0.0,0.0,0.001,not tested
-openai,1,0.0,mercor,uses,usa,0.0,0.0,0.295,not tested
+openai,1,0.0,mega_or,compute,israel,0.0,0.0,0.0,not tested
+openai,1,0.0,mercor,uses,usa,0.0,0.0,0.304,not tested
 openai,1,0.0,merlin,compute,europe,0.0,0.0,0.005,not tested
 openai,1,0.0,meta,uses,usa,0.0,0.0,0.164,accounts
-openai,1,0.0,micron,hardware,usa,0.0,0.0,0.014,not tested
-openai,1,0.0,microsoft,compute,usa,0.0,0.0,65.85,accounts
+openai,1,0.0,micron,hardware,usa,0.0,0.0,0.023,not tested
+openai,1,0.0,microsoft,compute,usa,0.0,0.0,65.909,accounts
 openai,1,0.0,monolithic_power,hardware,usa,0.0,0.0,0.001,not tested
 openai,1,0.0,mpi,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,musk,models,usa,0.0,0.0,0.004,not tested
-openai,1,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.006,not tested
-openai,1,0.0,nextdc,compute,australie,0.0,0.0,0.323,not tested
+openai,1,0.0,musk,models,usa,0.0,0.0,0.003,not tested
+openai,1,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.005,not tested
+openai,1,0.0,nextdc,compute,australie,0.0,0.0,0.33,not tested
 openai,1,0.0,nittobo,hardware,japon,0.0,0.0,0.0,not tested
-openai,1,0.0,nscale,compute,europe,0.0,0.0,0.0,concentration rule
-openai,1,0.0,nvidia,hardware,usa,0.001,0.0,48.462,accounts
-openai,1,0.0,openai,models,usa,0.0,0.0,0.026,not tested
-openai,1,0.0,oracle,compute,usa,0.078,0.0,60.001,accounts
-openai,1,0.0,polar,compute,europe,0.0,0.0,0.001,not tested
-openai,1,0.0,poolside,models,europe,0.0,0.0,0.005,not tested
-openai,1,0.0,prime_dc,compute,usa,0.0,0.0,0.01,not tested
-openai,1,0.0,related_digital,compute,usa,0.0,0.0,0.17,not tested
-openai,1,0.0,samsung,hardware,coree,0.0,0.0,1.81,not tested
-openai,1,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.003,not tested
+openai,1,0.0,nscale,compute,europe,0.0,0.0,0.001,concentration rule
+openai,1,0.0,nvidia,hardware,usa,0.002,0.0,47.407,accounts
+openai,1,0.0,openai,models,usa,0.0,0.0,0.022,not tested
+openai,1,0.0,oracle,compute,usa,0.063,0.0,60.001,accounts
+openai,1,0.0,polar,compute,europe,0.0,0.0,0.0,not tested
+openai,1,0.0,poolside,models,europe,0.0,0.0,0.01,not tested
+openai,1,0.0,prime_dc,compute,usa,0.0,0.0,0.008,not tested
+openai,1,0.0,related_digital,compute,usa,0.0,0.0,0.123,not tested
+openai,1,0.0,riot,compute,usa,0.0,0.0,0.0,not tested
+openai,1,0.0,samsung,hardware,coree,0.0,0.0,1.695,not tested
+openai,1,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.002,not tested
+openai,1,0.0,sanmina,hardware,usa,0.0,0.0,0.0,not tested
 openai,1,0.0,sharonai,compute,usa,0.0,0.0,0.0,not tested
-openai,1,0.0,skhynix,hardware,coree,0.0,0.0,1.792,not tested
-openai,1,0.0,softbank,compute,japon,0.0,0.0,7.841,not tested
-openai,1,0.0,southern_company,hardware,usa,0.0,0.0,1.669,not tested
-openai,1,0.0,stack,compute,usa,0.0,0.0,0.158,not tested
+openai,1,0.0,skhynix,hardware,coree,0.0,0.0,1.8,not tested
+openai,1,0.0,softbank,compute,japon,0.0,0.0,7.699,not tested
+openai,1,0.0,southern_company,hardware,usa,0.0,0.0,1.666,not tested
+openai,1,0.0,stack,compute,usa,0.0,0.0,0.132,not tested
 openai,1,0.0,sumitomo_electric,hardware,japon,0.0,0.0,0.0,not tested
-openai,1,0.0,sunonwealth,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,surge_ai,uses,usa,0.0,0.0,0.311,not tested
-openai,1,0.0,tata,uses,inde,0.0,0.0,0.167,not tested
-openai,1,0.0,tensorwave,compute,usa,1.0,0.0,5.386,concentration rule
+openai,1,0.0,sunonwealth,hardware,taiwan,0.0,0.0,0.007,not tested
+openai,1,0.0,surge_ai,uses,usa,0.0,0.0,0.303,not tested
+openai,1,0.0,tata,uses,inde,0.0,0.0,0.162,not tested
+openai,1,0.0,tensorwave,compute,usa,1.0,0.0,5.375,concentration rule
+openai,1,0.0,tongfu,hardware,chine,0.0,0.0,0.001,not tested
 openai,1,0.0,tract,compute,usa,0.0,0.0,0.001,not tested
-openai,1,0.0,tsmc,hardware,taiwan,0.0,0.0,0.465,not tested
+openai,1,0.0,tsmc,hardware,taiwan,0.0,0.0,0.444,not tested
 openai,1,0.0,unimicron,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,vantage,compute,usa,0.0,0.0,0.352,not tested
-openai,1,0.0,vast_data,hardware,usa,0.0,0.0,0.024,not tested
-openai,1,0.0,vicor,hardware,usa,0.0,0.0,0.039,not tested
-openai,1,0.0,victory_giant,hardware,chine,0.0,0.0,0.001,not tested
-openai,1,0.0,voltagrid,hardware,usa,0.0,0.0,0.114,not tested
+openai,1,0.0,vantage,compute,usa,0.0,0.0,0.323,not tested
+openai,1,0.0,vast_data,hardware,usa,0.0,0.0,0.022,not tested
+openai,1,0.0,vicor,hardware,usa,0.0,0.0,0.038,not tested
+openai,1,0.0,victory_giant,hardware,chine,0.0,0.0,0.003,not tested
+openai,1,0.0,voltagrid,hardware,usa,0.0,0.0,0.096,not tested
 openai,1,0.0,winway,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,1,0.0,wistron,hardware,taiwan,0.0,0.0,0.005,not tested
-openai,1,0.0,yotta,compute,inde,0.0,0.0,0.0,concentration rule
+openai,1,0.0,wistron,hardware,taiwan,0.0,0.0,0.009,not tested
+openai,1,0.0,yotta,compute,inde,0.001,0.0,0.0,concentration rule
 openai,2,1.0,amazon,compute,usa,0.0,0.0,17.25,accounts
-openai,2,1.0,amd,hardware,usa,0.001,0.0,20.079,accounts
+openai,2,1.0,amd,hardware,usa,0.001,0.0,19.613,accounts
 openai,2,1.0,anthropic,models,usa,0.0,0.0,0.0,not tested
-openai,2,1.0,apple,uses,usa,0.0,0.0,0.614,not tested
-openai,2,1.0,applied_digital,compute,usa,0.0,0.0,0.007,accounts
-openai,2,1.0,arista,hardware,usa,0.0,0.0,0.011,not tested
-openai,2,1.0,arm,hardware,europe,0.0,0.0,0.109,not tested
-openai,2,1.0,atandt_s,hardware,europe,0.0,0.0,0.0,not tested
+openai,2,1.0,apple,uses,usa,0.0,0.0,0.62,not tested
+openai,2,1.0,applied_digital,compute,usa,0.0,0.0,0.008,accounts
+openai,2,1.0,arista,hardware,usa,0.0,0.0,0.008,not tested
+openai,2,1.0,arm,hardware,europe,0.0,0.0,0.11,not tested
+openai,2,1.0,atandt_s,hardware,europe,0.0,0.0,0.001,not tested
 openai,2,1.0,atnorth,compute,europe,0.0,0.0,0.0,not tested
-openai,2,1.0,bce,compute,canada,0.0,0.0,0.226,not tested
-openai,2,1.0,bloom_energy,hardware,usa,0.0,0.0,0.02,not tested
-openai,2,1.0,broadcom,hardware,usa,0.001,0.0,80.618,accounts
-openai,2,1.0,cerebras,hardware,usa,1.0,0.0,3.181,concentration rule
+openai,2,1.0,bce,compute,canada,0.0,0.0,0.215,not tested
+openai,2,1.0,bloom_energy,hardware,usa,0.0,0.0,0.018,not tested
+openai,2,1.0,broadcom,hardware,usa,0.003,0.0,82.072,accounts
+openai,2,1.0,bulk,compute,europe,0.0,0.0,0.0,not tested
+openai,2,1.0,cerebras,hardware,usa,1.0,0.0,3.186,concentration rule
 openai,2,1.0,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 openai,2,1.0,cohere,models,canada,0.0,0.0,0.0,not tested
-openai,2,1.0,core_scientific,compute,usa,0.0,0.0,0.0,accounts
-openai,2,1.0,coreweave,compute,usa,0.0,0.0,2.345,accounts
-openai,2,1.0,crusoe,compute,usa,0.002,0.0,0.053,concentration rule
-openai,2,1.0,digital_realty,compute,usa,0.0,0.0,0.008,not tested
-openai,2,1.0,dte_energy,hardware,usa,0.0,0.0,0.014,not tested
+openai,2,1.0,core_scientific,compute,usa,0.0,0.0,0.002,accounts
+openai,2,1.0,coreweave,compute,usa,0.002,0.0,2.298,accounts
+openai,2,1.0,crusoe,compute,usa,0.001,0.0,0.036,concentration rule
+openai,2,1.0,dell,hardware,usa,0.0,0.0,0.022,not tested
+openai,2,1.0,digital_realty,compute,usa,0.0,0.0,0.007,not tested
+openai,2,1.0,dte_energy,hardware,usa,0.0,0.0,0.012,not tested
+openai,2,1.0,ecodatacenter,compute,europe,0.0,0.0,0.0,not tested
+openai,2,1.0,edgeconnex,compute,usa,0.0,0.0,0.0,not tested
 openai,2,1.0,elaser,hardware,taiwan,0.0,0.0,0.001,not tested
-openai,2,1.0,energy_transfer,hardware,usa,0.0,0.0,0.015,not tested
-openai,2,1.0,foxconn,hardware,taiwan,0.0,0.0,0.074,not tested
-openai,2,1.0,g42,compute,golfe,0.0,0.0,0.455,not tested
+openai,2,1.0,energy_transfer,hardware,usa,0.0,0.0,0.013,not tested
+openai,2,1.0,estruxture,compute,canada,0.0,0.0,0.0,not tested
+openai,2,1.0,foxconn,hardware,taiwan,0.0,0.0,0.09,not tested
+openai,2,1.0,g42,compute,golfe,0.0,0.0,0.452,not tested
+openai,2,1.0,galaxy,compute,usa,0.0,0.0,0.002,accounts
 openai,2,1.0,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
-openai,2,1.0,ge_vernova,hardware,usa,0.0,0.0,0.0,not tested
-openai,2,1.0,globalfoundries,hardware,usa,0.0,0.0,0.001,not tested
-openai,2,1.0,google,compute,usa,0.0,0.0,2.379,accounts
-openai,2,1.0,hpe,hardware,usa,0.0,0.0,0.013,not tested
+openai,2,1.0,ge_vernova,hardware,usa,0.0,0.0,0.001,not tested
+openai,2,1.0,global_switch,compute,europe,0.0,0.0,0.0,not tested
+openai,2,1.0,globalfoundries,hardware,usa,0.0,0.0,0.0,not tested
+openai,2,1.0,google,compute,usa,0.0,0.0,2.38,accounts
+openai,2,1.0,hpe,hardware,usa,0.0,0.0,0.015,not tested
 openai,2,1.0,mega_or,compute,israel,0.0,0.0,0.0,not tested
 openai,2,1.0,mercor,uses,usa,0.0,0.0,0.299,not tested
-openai,2,1.0,meta,uses,usa,0.0,0.0,0.166,accounts
-openai,2,1.0,micron,hardware,usa,0.0,0.0,0.002,not tested
-openai,2,1.0,microsoft,compute,usa,0.0,0.0,64.621,accounts
+openai,2,1.0,merlin,compute,europe,0.0,0.0,0.0,not tested
+openai,2,1.0,meta,uses,usa,0.0,0.0,0.164,accounts
+openai,2,1.0,micron,hardware,usa,0.0,0.0,0.001,not tested
+openai,2,1.0,microsoft,compute,usa,0.0,0.0,66.905,accounts
 openai,2,1.0,musk,models,usa,0.0,0.0,0.001,not tested
-openai,2,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.001,not tested
-openai,2,1.0,nextdc,compute,australie,0.0,0.0,0.327,not tested
-openai,2,1.0,nvidia,hardware,usa,0.0,0.0,47.054,accounts
-openai,2,1.0,openai,models,usa,0.0,0.0,0.007,not tested
-openai,2,1.0,oracle,compute,usa,0.02,0.0,60.0,accounts
+openai,2,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.002,not tested
+openai,2,1.0,nextdc,compute,australie,0.0,0.0,0.321,not tested
+openai,2,1.0,nvidia,hardware,usa,0.0,0.0,46.282,accounts
+openai,2,1.0,openai,models,usa,0.0,0.0,0.005,not tested
+openai,2,1.0,oracle,compute,usa,0.017,0.0,60.0,accounts
 openai,2,1.0,polar,compute,europe,0.0,0.0,0.0,not tested
-openai,2,1.0,related_digital,compute,usa,0.0,0.0,0.04,not tested
+openai,2,1.0,prime_dc,compute,usa,0.0,0.0,0.0,not tested
+openai,2,1.0,related_digital,compute,usa,0.0,0.0,0.039,not tested
 openai,2,1.0,riot,compute,usa,0.0,0.0,0.0,not tested
-openai,2,1.0,samsung,hardware,coree,0.0,0.0,1.659,not tested
-openai,2,1.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.0,not tested
-openai,2,1.0,sanmina,hardware,usa,0.0,0.0,0.0,not tested
-openai,2,1.0,skhynix,hardware,coree,0.0,0.0,1.657,not tested
-openai,2,1.0,softbank,compute,japon,0.0,0.0,7.506,not tested
-openai,2,1.0,southern_company,hardware,usa,0.0,0.0,1.628,not tested
-openai,2,1.0,stack,compute,usa,0.0,0.0,0.037,not tested
-openai,2,1.0,surge_ai,uses,usa,0.0,0.0,0.313,not tested
-openai,2,1.0,tata,uses,inde,0.0,0.0,0.164,not tested
-openai,2,1.0,tensorwave,compute,usa,1.0,0.0,5.253,concentration rule
+openai,2,1.0,samsung,hardware,coree,0.0,0.0,1.656,not tested
+openai,2,1.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.001,not tested
+openai,2,1.0,sanmina,hardware,usa,0.0,0.0,0.001,not tested
+openai,2,1.0,skhynix,hardware,coree,0.0,0.0,1.645,not tested
+openai,2,1.0,softbank,compute,japon,0.0,0.0,7.643,not tested
+openai,2,1.0,southern_company,hardware,usa,0.0,0.0,1.646,not tested
+openai,2,1.0,stack,compute,usa,0.0,0.0,0.031,not tested
+openai,2,1.0,surge_ai,uses,usa,0.0,0.0,0.306,not tested
+openai,2,1.0,tata,uses,inde,0.0,0.0,0.166,not tested
+openai,2,1.0,tensorwave,compute,usa,1.0,0.0,5.383,concentration rule
 openai,2,1.0,tongfu,hardware,chine,0.0,0.0,0.001,not tested
-openai,2,1.0,tsmc,hardware,taiwan,0.0,0.0,0.258,not tested
-openai,2,1.0,vantage,compute,usa,0.0,0.0,0.096,not tested
+openai,2,1.0,tsmc,hardware,taiwan,0.0,0.0,0.261,not tested
+openai,2,1.0,vantage,compute,usa,0.0,0.0,0.074,not tested
+openai,2,1.0,vast_data,hardware,usa,0.0,0.0,0.0,not tested
 openai,2,1.0,vicor,hardware,usa,0.0,0.0,0.038,not tested
-openai,2,1.0,voltagrid,hardware,usa,0.0,0.0,0.039,not tested
-openai,2,1.0,wistron,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,2,1.0,voltagrid,hardware,usa,0.0,0.0,0.028,not tested
+openai,2,1.0,wistron,hardware,taiwan,0.0,0.0,0.001,not tested
 openai,2,0.5,amazon,compute,usa,0.0,0.0,17.25,accounts
-openai,2,0.5,amd,hardware,usa,0.002,0.0,20.149,accounts
+openai,2,0.5,amd,hardware,usa,0.004,0.0,19.565,accounts
 openai,2,0.5,anthropic,models,usa,0.0,0.0,0.0,not tested
-openai,2,0.5,apple,uses,usa,0.0,0.0,0.617,not tested
-openai,2,0.5,applied_digital,compute,usa,0.0,0.0,0.048,accounts
+openai,2,0.5,apple,uses,usa,0.0,0.0,0.608,not tested
+openai,2,0.5,applied_digital,compute,usa,0.0,0.0,0.046,accounts
 openai,2,0.5,arista,hardware,usa,0.0,0.0,0.039,not tested
 openai,2,0.5,arm,hardware,europe,0.0,0.0,0.11,not tested
-openai,2,0.5,atandt_s,hardware,europe,0.0,0.0,0.001,not tested
-openai,2,0.5,atnorth,compute,europe,0.0,0.0,0.0,not tested
-openai,2,0.5,bce,compute,canada,0.0,0.0,0.217,not tested
-openai,2,0.5,bloom_energy,hardware,usa,0.0,0.0,0.073,not tested
-openai,2,0.5,broadcom,hardware,usa,0.002,0.0,82.907,accounts
+openai,2,0.5,atandt_s,hardware,europe,0.0,0.0,0.003,not tested
+openai,2,0.5,atnorth,compute,europe,0.0,0.0,0.001,not tested
+openai,2,0.5,bce,compute,canada,0.0,0.0,0.222,not tested
+openai,2,0.5,bloom_energy,hardware,usa,0.0,0.0,0.076,not tested
+openai,2,0.5,broadcom,hardware,usa,0.003,0.0,83.318,accounts
 openai,2,0.5,bulk,compute,europe,0.0,0.0,0.001,not tested
-openai,2,0.5,cerebras,hardware,usa,1.0,0.0,3.169,concentration rule
+openai,2,0.5,cerebras,hardware,usa,1.0,0.0,3.155,concentration rule
 openai,2,0.5,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 openai,2,0.5,cohere,models,canada,0.0,0.0,0.001,not tested
-openai,2,0.5,core_scientific,compute,usa,0.002,0.0,0.023,accounts
-openai,2,0.5,coreweave,compute,usa,0.024,0.0,2.369,accounts
-openai,2,0.5,crusoe,compute,usa,0.004,0.0,0.194,concentration rule
-openai,2,0.5,dell,hardware,usa,0.0,0.0,0.151,not tested
-openai,2,0.5,digital_realty,compute,usa,0.0,0.0,0.036,not tested
-openai,2,0.5,dte_energy,hardware,usa,0.0,0.0,0.062,not tested
+openai,2,0.5,core_scientific,compute,usa,0.0,0.0,0.015,accounts
+openai,2,0.5,coreweave,compute,usa,0.017,0.0,2.341,accounts
+openai,2,0.5,crusoe,compute,usa,0.005,0.0,0.167,concentration rule
+openai,2,0.5,dell,hardware,usa,0.0,0.0,0.116,not tested
+openai,2,0.5,digital_realty,compute,usa,0.0,0.0,0.034,not tested
+openai,2,0.5,dte_energy,hardware,usa,0.0,0.0,0.056,not tested
 openai,2,0.5,ecodatacenter,compute,europe,0.0,0.0,0.0,not tested
-openai,2,0.5,edgeconnex,compute,usa,0.0,0.0,0.003,not tested
+openai,2,0.5,edgeconnex,compute,usa,0.0,0.0,0.002,not tested
 openai,2,0.5,elaser,hardware,taiwan,0.0,0.0,0.005,not tested
-openai,2,0.5,energy_transfer,hardware,usa,0.0,0.0,0.06,not tested
-openai,2,0.5,estruxture,compute,canada,0.0,0.0,0.003,not tested
-openai,2,0.5,foxconn,hardware,taiwan,0.0,0.0,0.338,not tested
-openai,2,0.5,g42,compute,golfe,0.0,0.0,0.502,not tested
-openai,2,0.5,galaxy,compute,usa,0.0,0.0,0.024,accounts
+openai,2,0.5,energy_transfer,hardware,usa,0.0,0.0,0.061,not tested
+openai,2,0.5,estruxture,compute,canada,0.0,0.0,0.002,not tested
+openai,2,0.5,foxconn,hardware,taiwan,0.0,0.0,0.333,not tested
+openai,2,0.5,g42,compute,golfe,0.0,0.0,0.472,not tested
+openai,2,0.5,galaxy,compute,usa,0.0,0.0,0.017,accounts
 openai,2,0.5,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
 openai,2,0.5,ge_vernova,hardware,usa,0.0,0.0,0.001,not tested
 openai,2,0.5,global_switch,compute,europe,0.0,0.0,0.001,not tested
-openai,2,0.5,globalfoundries,hardware,usa,0.0,0.0,0.0,not tested
-openai,2,0.5,google,compute,usa,0.0,0.0,2.999,accounts
-openai,2,0.5,hpe,hardware,usa,0.0,0.0,0.057,not tested
+openai,2,0.5,globalfoundries,hardware,usa,0.0,0.0,0.001,not tested
+openai,2,0.5,google,compute,usa,0.0,0.0,2.883,accounts
+openai,2,0.5,hpe,hardware,usa,0.0,0.0,0.083,not tested
 openai,2,0.5,mega_or,compute,israel,0.0,0.0,0.0,not tested
-openai,2,0.5,mercor,uses,usa,0.0,0.0,0.297,not tested
+openai,2,0.5,mercor,uses,usa,0.0,0.0,0.3,not tested
 openai,2,0.5,merlin,compute,europe,0.0,0.0,0.001,not tested
-openai,2,0.5,meta,uses,usa,0.0,0.0,0.161,accounts
-openai,2,0.5,micron,hardware,usa,0.0,0.0,0.007,not tested
-openai,2,0.5,microsoft,compute,usa,0.0,0.0,64.919,accounts
-openai,2,0.5,musk,models,usa,0.0,0.0,0.005,not tested
-openai,2,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.001,not tested
-openai,2,0.5,nextdc,compute,australie,0.0,0.0,0.333,not tested
-openai,2,0.5,nvidia,hardware,usa,0.0,0.0,46.009,accounts
-openai,2,0.5,openai,models,usa,0.0,0.0,0.029,not tested
-openai,2,0.5,oracle,compute,usa,0.086,0.0,60.0,accounts
+openai,2,0.5,meta,uses,usa,0.0,0.0,0.162,accounts
+openai,2,0.5,micron,hardware,usa,0.0,0.0,0.015,not tested
+openai,2,0.5,microsoft,compute,usa,0.0,0.0,66.081,accounts
+openai,2,0.5,musk,models,usa,0.0,0.0,0.004,not tested
+openai,2,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.003,not tested
+openai,2,0.5,nextdc,compute,australie,0.0,0.0,0.326,not tested
+openai,2,0.5,nvidia,hardware,usa,0.0,0.0,47.334,accounts
+openai,2,0.5,openai,models,usa,0.0,0.0,0.026,not tested
+openai,2,0.5,oracle,compute,usa,0.081,0.0,60.0,accounts
 openai,2,0.5,polar,compute,europe,0.0,0.0,0.0,not tested
 openai,2,0.5,prime_dc,compute,usa,0.0,0.0,0.002,not tested
-openai,2,0.5,related_digital,compute,usa,0.0,0.0,0.201,not tested
+openai,2,0.5,related_digital,compute,usa,0.0,0.0,0.162,not tested
 openai,2,0.5,riot,compute,usa,0.0,0.0,0.0,not tested
-openai,2,0.5,samsung,hardware,coree,0.0,0.0,1.712,not tested
+openai,2,0.5,samsung,hardware,coree,0.0,0.0,1.656,not tested
 openai,2,0.5,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.001,not tested
-openai,2,0.5,sanmina,hardware,usa,0.0,0.0,0.001,not tested
-openai,2,0.5,skhynix,hardware,coree,0.0,0.0,1.655,not tested
-openai,2,0.5,softbank,compute,japon,0.0,0.0,7.599,not tested
-openai,2,0.5,southern_company,hardware,usa,0.0,0.0,1.625,not tested
-openai,2,0.5,stack,compute,usa,0.0,0.0,0.185,not tested
-openai,2,0.5,surge_ai,uses,usa,0.0,0.0,0.308,not tested
-openai,2,0.5,tata,uses,inde,0.0,0.0,0.161,not tested
-openai,2,0.5,tensorwave,compute,usa,1.0,0.0,5.312,concentration rule
-openai,2,0.5,tongfu,hardware,chine,0.0,0.0,0.001,not tested
-openai,2,0.5,tsmc,hardware,taiwan,0.0,0.0,0.272,not tested
-openai,2,0.5,vantage,compute,usa,0.0,0.0,0.39,not tested
-openai,2,0.5,vast_data,hardware,usa,0.0,0.0,0.006,not tested
+openai,2,0.5,sanmina,hardware,usa,0.0,0.0,0.002,not tested
+openai,2,0.5,skhynix,hardware,coree,0.0,0.0,1.637,not tested
+openai,2,0.5,softbank,compute,japon,0.0,0.0,7.68,not tested
+openai,2,0.5,southern_company,hardware,usa,0.0,0.0,1.64,not tested
+openai,2,0.5,stack,compute,usa,0.0,0.0,0.169,not tested
+openai,2,0.5,surge_ai,uses,usa,0.0,0.0,0.305,not tested
+openai,2,0.5,tata,uses,inde,0.0,0.0,0.167,not tested
+openai,2,0.5,tensorwave,compute,usa,1.0,0.0,5.394,concentration rule
+openai,2,0.5,tongfu,hardware,chine,0.0,0.0,0.004,not tested
+openai,2,0.5,tsmc,hardware,taiwan,0.0,0.0,0.32,not tested
+openai,2,0.5,vantage,compute,usa,0.0,0.0,0.392,not tested
+openai,2,0.5,vast_data,hardware,usa,0.0,0.0,0.004,not tested
 openai,2,0.5,vicor,hardware,usa,0.0,0.0,0.038,not tested
-openai,2,0.5,voltagrid,hardware,usa,0.0,0.0,0.118,not tested
-openai,2,0.5,wistron,hardware,taiwan,0.0,0.0,0.001,not tested
-openai,2,0.0,advantest,hardware,japon,0.0,0.0,0.002,not tested
-openai,2,0.0,amazon,compute,usa,0.0,0.0,17.251,accounts
-openai,2,0.0,amd,hardware,usa,0.024,0.0,19.95,accounts
-openai,2,0.0,anthropic,models,usa,0.0,0.0,0.001,not tested
-openai,2,0.0,apple,uses,usa,0.0,0.0,0.61,not tested
-openai,2,0.0,applied_digital,compute,usa,0.0,0.0,0.461,accounts
-openai,2,0.0,arista,hardware,usa,0.0,0.0,0.18,not tested
-openai,2,0.0,arm,hardware,europe,0.0,0.0,0.109,not tested
-openai,2,0.0,ase_technology,hardware,taiwan,0.0,0.0,0.001,not tested
-openai,2,0.0,atandt_s,hardware,europe,0.0,0.0,0.012,not tested
+openai,2,0.5,voltagrid,hardware,usa,0.0,0.0,0.127,not tested
+openai,2,0.5,wistron,hardware,taiwan,0.0,0.0,0.004,not tested
+openai,2,0.0,aes,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,2,0.0,amazon,compute,usa,0.0,0.0,17.25,accounts
+openai,2,0.0,amd,hardware,usa,0.028,0.0,19.777,accounts
+openai,2,0.0,anthropic,models,usa,0.0,0.0,0.004,not tested
+openai,2,0.0,apple,uses,usa,0.0,0.0,0.596,not tested
+openai,2,0.0,applied_digital,compute,usa,0.0,0.0,0.486,accounts
+openai,2,0.0,applied_optoelectronics,hardware,usa,0.0,0.0,0.0,not tested
+openai,2,0.0,arista,hardware,usa,0.0,0.0,0.184,not tested
+openai,2,0.0,ark,compute,europe,0.0,0.0,0.0,not tested
+openai,2,0.0,arm,hardware,europe,0.0,0.0,0.11,not tested
+openai,2,0.0,atandt_s,hardware,europe,0.0,0.0,0.016,not tested
 openai,2,0.0,atnorth,compute,europe,0.0,0.0,0.002,not tested
-openai,2,0.0,avc,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,bce,compute,canada,0.0,0.0,0.307,not tested
-openai,2,0.0,bloom_energy,hardware,usa,0.0,0.0,0.338,not tested
-openai,2,0.0,broadcom,hardware,usa,0.041,0.0,81.841,accounts
-openai,2,0.0,browave,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,2,0.0,bce,compute,canada,0.0,0.0,0.305,not tested
+openai,2,0.0,bfl,models,europe,0.0,0.0,0.0,not tested
+openai,2,0.0,bloom_energy,hardware,usa,0.0,0.0,0.349,not tested
+openai,2,0.0,broadcom,hardware,usa,0.048,0.0,80.567,accounts
 openai,2,0.0,bulk,compute,europe,0.0,0.0,0.02,not tested
-openai,2,0.0,cerebras,hardware,usa,1.0,0.0,3.138,concentration rule
-openai,2,0.0,chenbro,hardware,taiwan,0.0,0.0,0.001,not tested
-openai,2,0.0,chroma,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,2,0.0,cerebras,hardware,usa,1.0,0.0,3.21,concentration rule
+openai,2,0.0,cisco,hardware,usa,0.0,0.0,0.001,not tested
 openai,2,0.0,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 openai,2,0.0,cohere,models,canada,0.0,0.0,0.006,not tested
-openai,2,0.0,coherent,hardware,usa,0.0,0.0,0.0,not tested
-openai,2,0.0,coolit,hardware,canada,0.0,0.0,0.0,not tested
-openai,2,0.0,core_scientific,compute,usa,0.378,0.0,0.37,accounts
-openai,2,0.0,coreweave,compute,usa,0.407,0.0,2.312,accounts
-openai,2,0.0,corning,hardware,usa,0.0,0.0,0.0,not tested
-openai,2,0.0,cotech,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,crusoe,compute,usa,0.022,0.0,0.77,concentration rule
-openai,2,0.0,danfoss,hardware,europe,0.0,0.0,0.0,not tested
-openai,2,0.0,dell,hardware,usa,0.0,0.0,2.084,not tested
-openai,2,0.0,digital_realty,compute,usa,0.0,0.0,0.165,not tested
-openai,2,0.0,doosan,hardware,coree,0.0,0.0,0.001,not tested
-openai,2,0.0,dte_energy,hardware,usa,0.0,0.0,0.273,not tested
+openai,2,0.0,constellation,hardware,usa,0.0,0.0,0.0,not tested
+openai,2,0.0,core_scientific,compute,usa,0.383,0.0,0.379,accounts
+openai,2,0.0,coreweave,compute,usa,0.412,0.0,2.331,accounts
+openai,2,0.0,crusoe,compute,usa,0.026,0.0,0.758,concentration rule
+openai,2,0.0,cyrusone,compute,usa,0.0,0.0,0.0,not tested
+openai,2,0.0,dell,hardware,usa,0.0,0.0,2.113,not tested
+openai,2,0.0,digital_realty,compute,usa,0.0,0.0,0.164,not tested
+openai,2,0.0,dte_energy,hardware,usa,0.0,0.0,0.288,not tested
+openai,2,0.0,du,compute,golfe,0.0,0.0,0.0,not tested
+openai,2,0.0,duke_energy,hardware,usa,0.0,0.0,0.0,not tested
 openai,2,0.0,ecodatacenter,compute,europe,0.0,0.0,0.007,not tested
-openai,2,0.0,edgeconnex,compute,usa,0.0,0.0,0.045,not tested
+openai,2,0.0,edgeconnex,compute,usa,0.0,0.0,0.047,not tested
 openai,2,0.0,elaser,hardware,taiwan,0.0,0.0,0.022,not tested
-openai,2,0.0,elite_material,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,energy_transfer,hardware,usa,0.0,0.0,0.289,not tested
-openai,2,0.0,eoptolink,hardware,chine,0.0,0.0,0.001,not tested
-openai,2,0.0,estruxture,compute,canada,0.0,0.0,0.047,not tested
-openai,2,0.0,fabrinet,hardware,asie_sud_est,0.0,0.0,0.001,not tested
-openai,2,0.0,fositek,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,foxconn,hardware,taiwan,0.0,0.0,1.433,not tested
-openai,2,0.0,g42,compute,golfe,0.0,0.0,0.659,not tested
-openai,2,0.0,galaxy,compute,usa,0.0,0.0,0.407,accounts
+openai,2,0.0,energy_transfer,hardware,usa,0.0,0.0,0.292,not tested
+openai,2,0.0,estruxture,compute,canada,0.0,0.0,0.049,not tested
+openai,2,0.0,foxconn,hardware,taiwan,0.0,0.0,1.389,not tested
+openai,2,0.0,g42,compute,golfe,0.0,0.0,0.704,not tested
+openai,2,0.0,galaxy,compute,usa,0.0,0.0,0.412,accounts
 openai,2,0.0,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
-openai,2,0.0,ge_vernova,hardware,usa,0.0,0.0,0.005,not tested
+openai,2,0.0,ge_vernova,hardware,usa,0.0,0.0,0.009,not tested
 openai,2,0.0,global_switch,compute,europe,0.0,0.0,0.021,not tested
 openai,2,0.0,globalfoundries,hardware,usa,0.0,0.0,0.009,not tested
-openai,2,0.0,google,compute,usa,0.0,0.0,5.791,accounts
-openai,2,0.0,groq,compute,usa,0.0,0.0,0.003,not tested
-openai,2,0.0,hpe,hardware,usa,0.0,0.0,0.256,not tested
-openai,2,0.0,hut8,compute,usa,0.001,0.0,0.002,concentration rule
-openai,2,0.0,ibiden,hardware,japon,0.0,0.0,0.001,not tested
-openai,2,0.0,innolight,hardware,chine,0.0,0.0,0.001,not tested
+openai,2,0.0,google,compute,usa,0.0,0.0,5.923,accounts
+openai,2,0.0,greenergy_data_centers,compute,europe,0.0,0.0,0.0,not tested
+openai,2,0.0,gulf_development,compute,asie_sud_est,0.0,0.0,0.0,not tested
+openai,2,0.0,helion,hardware,usa,0.0,0.0,0.0,not tested
+openai,2,0.0,hpe,hardware,usa,0.0,0.0,0.354,not tested
+openai,2,0.0,humain,compute,golfe,0.0,0.0,0.0,not tested
 openai,2,0.0,intel,hardware,usa,0.0,0.0,0.001,not tested
-openai,2,0.0,iren,compute,australie,0.0,0.0,0.001,accounts
-openai,2,0.0,isc,hardware,coree,0.0,0.0,0.0,not tested
+openai,2,0.0,iren,compute,australie,0.001,0.0,0.001,accounts
 openai,2,0.0,isu_petasys,hardware,coree,0.0,0.0,0.0,not tested
-openai,2,0.0,king_slide,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,kinsus,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,kyec,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,lambda,compute,usa,0.0,0.0,0.0,concentration rule
-openai,2,0.0,lotes,hardware,taiwan,0.0,0.0,0.001,not tested
-openai,2,0.0,mega_or,compute,israel,0.0,0.0,0.002,not tested
-openai,2,0.0,mercor,uses,usa,0.0,0.0,0.304,not tested
+openai,2,0.0,kao_data,compute,europe,0.0,0.0,0.0,not tested
+openai,2,0.0,kt,compute,coree,0.0,0.0,0.0,not tested
+openai,2,0.0,lambda,compute,usa,0.0,0.0,0.001,concentration rule
+openai,2,0.0,lenovo,hardware,chine,0.0,0.0,0.0,not tested
+openai,2,0.0,mega_or,compute,israel,0.0,0.0,0.003,not tested
+openai,2,0.0,mercor,uses,usa,0.0,0.0,0.299,not tested
 openai,2,0.0,merlin,compute,europe,0.0,0.0,0.02,not tested
-openai,2,0.0,meta,uses,usa,0.0,0.0,0.164,accounts
-openai,2,0.0,micron,hardware,usa,0.0,0.0,0.077,not tested
-openai,2,0.0,microsoft,compute,usa,0.0,0.0,67.007,accounts
-openai,2,0.0,monolithic_power,hardware,usa,0.0,0.0,0.0,not tested
-openai,2,0.0,mpi,hardware,taiwan,0.0,0.0,0.0,not tested
+openai,2,0.0,meta,uses,usa,0.0,0.0,0.168,accounts
+openai,2,0.0,micron,hardware,usa,0.0,0.0,0.065,not tested
+openai,2,0.0,microsoft,compute,usa,0.001,0.0,65.745,accounts
+openai,2,0.0,mistral,models,europe,0.0,0.0,0.0,not tested
 openai,2,0.0,musk,models,usa,0.0,0.0,0.021,not tested
-openai,2,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.026,not tested
-openai,2,0.0,nextdc,compute,australie,0.0,0.0,0.33,not tested
-openai,2,0.0,nittobo,hardware,japon,0.0,0.0,0.0,not tested
-openai,2,0.0,nscale,compute,europe,0.0,0.0,0.0,concentration rule
-openai,2,0.0,nvidia,hardware,usa,0.001,0.0,51.518,accounts
-openai,2,0.0,openai,models,usa,0.0,0.0,0.128,not tested
-openai,2,0.0,oracle,compute,usa,0.388,0.0,60.001,accounts
+openai,2,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.033,not tested
+openai,2,0.0,nebius,compute,europe,0.001,0.0,0.003,accounts
+openai,2,0.0,nextdc,compute,australie,0.0,0.0,0.322,not tested
+openai,2,0.0,nokia,hardware,europe,0.0,0.0,0.0,not tested
+openai,2,0.0,nscale,compute,europe,0.001,0.0,0.004,concentration rule
+openai,2,0.0,nvidia,hardware,usa,0.0,0.0,52.394,accounts
+openai,2,0.0,openai,models,usa,0.0,0.0,0.127,not tested
+openai,2,0.0,oracle,compute,usa,0.386,0.0,60.001,accounts
 openai,2,0.0,polar,compute,europe,0.0,0.0,0.002,not tested
-openai,2,0.0,poolside,models,europe,0.0,0.0,0.005,not tested
 openai,2,0.0,prime_dc,compute,usa,0.0,0.0,0.04,not tested
-openai,2,0.0,related_digital,compute,usa,0.0,0.0,0.848,not tested
-openai,2,0.0,riot,compute,usa,0.0,0.0,0.001,not tested
-openai,2,0.0,samsung,hardware,coree,0.0,0.0,2.034,not tested
-openai,2,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.01,not tested
-openai,2,0.0,sanmina,hardware,usa,0.0,0.0,0.018,not tested
-openai,2,0.0,sharonai,compute,usa,0.0,0.0,0.0,not tested
-openai,2,0.0,skhynix,hardware,coree,0.0,0.0,1.931,not tested
-openai,2,0.0,softbank,compute,japon,0.0,0.0,7.637,not tested
-openai,2,0.0,southern_company,hardware,usa,0.0,0.0,1.624,not tested
-openai,2,0.0,stack,compute,usa,0.0,0.0,0.779,not tested
-openai,2,0.0,sumitomo_electric,hardware,japon,0.0,0.0,0.0,not tested
-openai,2,0.0,sunonwealth,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,surge_ai,uses,usa,0.0,0.0,0.298,not tested
-openai,2,0.0,tata,uses,inde,0.0,0.0,0.165,not tested
-openai,2,0.0,tensorwave,compute,usa,1.0,0.0,5.374,concentration rule
-openai,2,0.0,tongfu,hardware,chine,0.0,0.0,0.03,not tested
-openai,2,0.0,tract,compute,usa,0.0,0.0,0.001,not tested
-openai,2,0.0,tsmc,hardware,taiwan,0.0,0.0,1.052,not tested
-openai,2,0.0,unimicron,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,vantage,compute,usa,0.0,0.0,1.711,not tested
-openai,2,0.0,vast_data,hardware,usa,0.0,0.0,0.095,not tested
-openai,2,0.0,vicor,hardware,usa,0.0,0.0,0.038,not tested
-openai,2,0.0,victory_giant,hardware,chine,0.0,0.0,0.003,not tested
-openai,2,0.0,voltagrid,hardware,usa,0.0,0.0,0.618,not tested
-openai,2,0.0,winway,hardware,taiwan,0.0,0.0,0.0,not tested
-openai,2,0.0,wistron,hardware,taiwan,0.0,0.0,0.015,not tested
-openai,2,0.0,yotta,compute,inde,0.0,0.0,0.0,concentration rule
+openai,2,0.0,pure_dc,compute,europe,0.0,0.0,0.0,not tested
+openai,2,0.0,qts,compute,usa,0.0,0.0,0.001,not tested
+openai,2,0.0,related_digital,compute,usa,0.0,0.0,0.702,not tested
+openai,2,0.0,riot,compute,usa,0.0,0.0,0.002,not tested
+openai,2,0.0,samsung,hardware,coree,0.0,0.0,2.028,not tested
+openai,2,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.011,not tested
+openai,2,0.0,sanmina,hardware,usa,0.0,0.0,0.023,not tested
+openai,2,0.0,scale,uses,usa,0.0,0.0,0.0,not tested
+openai,2,0.0,skhynix,hardware,coree,0.0,0.0,2.011,not tested
+openai,2,0.0,softbank,compute,japon,0.0,0.0,7.563,not tested
+openai,2,0.0,southern_company,hardware,usa,0.0,0.0,1.637,not tested
+openai,2,0.0,stack,compute,usa,0.0,0.0,0.782,not tested
+openai,2,0.0,start_campus,compute,europe,0.001,0.0,0.0,concentration rule
+openai,2,0.0,stc,compute,golfe,0.0,0.0,0.0,not tested
+openai,2,0.0,surge_ai,uses,usa,0.0,0.0,0.308,not tested
+openai,2,0.0,tata,uses,inde,0.0,0.0,0.163,not tested
+openai,2,0.0,tensorwave,compute,usa,1.0,0.0,5.209,concentration rule
+openai,2,0.0,tongfu,hardware,chine,0.0,0.0,0.031,not tested
+openai,2,0.0,tsmc,hardware,taiwan,0.0,0.0,1.168,not tested
+openai,2,0.0,vantage,compute,usa,0.0,0.0,1.737,not tested
+openai,2,0.0,vast_data,hardware,usa,0.0,0.0,0.096,not tested
+openai,2,0.0,verne,compute,europe,0.0,0.0,0.0,not tested
+openai,2,0.0,vicor,hardware,usa,0.0,0.0,0.039,not tested
+openai,2,0.0,volt,compute,europe,0.0,0.0,0.0,not tested
+openai,2,0.0,voltagrid,hardware,usa,0.0,0.0,0.608,not tested
+openai,2,0.0,whitefiber,compute,usa,0.0,0.0,0.0,not tested
+openai,2,0.0,wistron,hardware,taiwan,0.0,0.0,0.023,not tested
+openai,2,0.0,wiwynn,hardware,taiwan,0.0,0.0,0.001,not tested
 anthropic,1,1.0,amazon,compute,usa,0.0,0.0,11.0,accounts
-anthropic,1,1.0,amd,hardware,usa,0.0,0.0,4.258,accounts
-anthropic,1,1.0,arista,hardware,usa,0.0,0.0,0.37,not tested
+anthropic,1,1.0,amd,hardware,usa,0.0,0.0,4.229,accounts
+anthropic,1,1.0,arista,hardware,usa,0.0,0.0,0.373,not tested
 anthropic,1,1.0,bitdeer,compute,singapour,0.0,0.0,0.32,not tested
-anthropic,1,1.0,broadcom,hardware,usa,0.011,0.0,4.2,accounts
-anthropic,1,1.0,cipher,compute,usa,0.0,0.0,0.417,accounts
-anthropic,1,1.0,coreweave,compute,usa,0.0,0.0,1.054,accounts
-anthropic,1,1.0,dell,hardware,usa,0.0,0.0,0.155,not tested
-anthropic,1,1.0,eclairion,compute,europe,0.0,0.0,0.036,not tested
-anthropic,1,1.0,everwind,compute,canada,0.0,0.0,0.531,not tested
-anthropic,1,1.0,fluidstack,compute,europe,0.988,0.0,5.37,concentration rule
-anthropic,1,1.0,fractile,hardware,europe,0.0,0.0,0.059,not tested
+anthropic,1,1.0,broadcom,hardware,usa,0.012,0.0,4.2,accounts
+anthropic,1,1.0,cipher,compute,usa,0.0,0.0,0.408,accounts
+anthropic,1,1.0,coreweave,compute,usa,0.0,0.0,1.042,accounts
+anthropic,1,1.0,dell,hardware,usa,0.0,0.0,0.143,not tested
+anthropic,1,1.0,eclairion,compute,europe,0.0,0.0,0.035,not tested
+anthropic,1,1.0,everwind,compute,canada,0.0,0.0,0.539,not tested
+anthropic,1,1.0,fluidstack,compute,europe,0.985,0.0,5.148,concentration rule
+anthropic,1,1.0,fractile,hardware,europe,0.0,0.0,0.056,not tested
 anthropic,1,1.0,google,compute,usa,0.0,0.0,16.616,accounts
-anthropic,1,1.0,hut8,compute,usa,0.052,0.0,0.504,concentration rule
-anthropic,1,1.0,iren,compute,australie,0.0,0.0,0.116,accounts
-anthropic,1,1.0,lambda,compute,usa,1.0,0.0,9.571,concentration rule
+anthropic,1,1.0,hut8,compute,usa,0.054,0.0,0.503,concentration rule
+anthropic,1,1.0,iren,compute,australie,0.0,0.0,0.119,accounts
+anthropic,1,1.0,lambda,compute,usa,1.0,0.0,9.558,concentration rule
 anthropic,1,1.0,lenovo,hardware,chine,0.0,0.0,0.003,not tested
-anthropic,1,1.0,macquarie_technology,compute,australie,0.0,0.0,0.131,not tested
-anthropic,1,1.0,microsoft,compute,usa,0.0,0.0,10.237,accounts
-anthropic,1,1.0,musk,models,usa,0.0,0.0,12.468,not tested
-anthropic,1,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.005,not tested
-anthropic,1,1.0,nexus_dc,compute,usa,0.0,0.0,1.484,not tested
-anthropic,1,1.0,nokia,hardware,europe,0.0,0.0,0.039,not tested
-anthropic,1,1.0,nscale,compute,europe,0.218,0.0,3.325,concentration rule
-anthropic,1,1.0,nvidia,hardware,usa,0.0,0.0,2.067,accounts
-anthropic,1,1.0,riot,compute,usa,0.0,0.0,2.039,not tested
-anthropic,1,1.0,samsung,hardware,coree,0.0,0.0,0.078,not tested
+anthropic,1,1.0,macquarie_technology,compute,australie,0.0,0.0,0.132,not tested
+anthropic,1,1.0,microsoft,compute,usa,0.0,0.0,10.277,accounts
+anthropic,1,1.0,musk,models,usa,0.0,0.0,12.649,not tested
+anthropic,1,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.004,not tested
+anthropic,1,1.0,nexus_dc,compute,usa,0.0,0.0,1.508,not tested
+anthropic,1,1.0,nokia,hardware,europe,0.0,0.0,0.033,not tested
+anthropic,1,1.0,nscale,compute,europe,0.209,0.0,3.209,concentration rule
+anthropic,1,1.0,nvidia,hardware,usa,0.0,0.0,1.802,accounts
+anthropic,1,1.0,riot,compute,usa,0.0,0.0,2.059,not tested
+anthropic,1,1.0,samsung,hardware,coree,0.0,0.0,0.066,not tested
 anthropic,1,1.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.002,not tested
 anthropic,1,1.0,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
-anthropic,1,1.0,skhynix,hardware,coree,0.0,0.0,0.079,not tested
-anthropic,1,1.0,start_campus,compute,europe,0.218,0.0,0.034,concentration rule
-anthropic,1,1.0,surge_ai,uses,usa,0.0,0.0,0.191,not tested
-anthropic,1,1.0,terawulf,compute,usa,0.0,0.0,1.885,accounts
-anthropic,1,1.0,tsmc,hardware,taiwan,0.0,0.0,0.123,not tested
+anthropic,1,1.0,skhynix,hardware,coree,0.0,0.0,0.071,not tested
+anthropic,1,1.0,start_campus,compute,europe,0.209,0.0,0.032,concentration rule
+anthropic,1,1.0,surge_ai,uses,usa,0.0,0.0,0.189,not tested
+anthropic,1,1.0,terawulf,compute,usa,0.0,0.0,1.878,accounts
+anthropic,1,1.0,tsmc,hardware,taiwan,0.0,0.0,0.116,not tested
 anthropic,1,1.0,verne,compute,europe,0.0,0.0,0.005,not tested
 anthropic,1,1.0,volta,compute,europe,1.0,0.0,1.667,concentration rule
-anthropic,1,1.0,whitefiber,compute,usa,0.0,0.0,0.02,not tested
+anthropic,1,1.0,whitefiber,compute,usa,0.0,0.0,0.019,not tested
 anthropic,1,0.5,amazon,compute,usa,0.0,0.0,11.0,accounts
-anthropic,1,0.5,amd,hardware,usa,0.0,0.0,4.207,accounts
-anthropic,1,0.5,arista,hardware,usa,0.0,0.0,0.385,not tested
-anthropic,1,0.5,bitdeer,compute,singapour,0.0,0.0,0.32,not tested
-anthropic,1,0.5,broadcom,hardware,usa,0.024,0.0,4.2,accounts
-anthropic,1,0.5,cipher,compute,usa,0.0,0.0,0.409,accounts
-anthropic,1,0.5,coreweave,compute,usa,0.0,0.0,1.066,accounts
-anthropic,1,0.5,dell,hardware,usa,0.0,0.0,0.151,not tested
+anthropic,1,0.5,amd,hardware,usa,0.0,0.0,4.245,accounts
+anthropic,1,0.5,arista,hardware,usa,0.0,0.0,0.382,not tested
+anthropic,1,0.5,bitdeer,compute,singapour,0.0,0.0,0.316,not tested
+anthropic,1,0.5,broadcom,hardware,usa,0.029,0.0,4.2,accounts
+anthropic,1,0.5,cipher,compute,usa,0.0,0.0,0.408,accounts
+anthropic,1,0.5,coreweave,compute,usa,0.0,0.0,1.02,accounts
+anthropic,1,0.5,dell,hardware,usa,0.0,0.0,0.144,not tested
 anthropic,1,0.5,eclairion,compute,europe,0.0,0.0,0.035,not tested
-anthropic,1,0.5,everwind,compute,canada,0.0,0.0,0.512,not tested
-anthropic,1,0.5,fluidstack,compute,europe,0.99,0.0,5.49,concentration rule
-anthropic,1,0.5,fractile,hardware,europe,0.0,0.0,0.056,not tested
+anthropic,1,0.5,everwind,compute,canada,0.0,0.0,0.533,not tested
+anthropic,1,0.5,fluidstack,compute,europe,0.984,0.0,5.349,concentration rule
+anthropic,1,0.5,fractile,hardware,europe,0.0,0.0,0.057,not tested
 anthropic,1,0.5,google,compute,usa,0.0,0.0,16.616,accounts
-anthropic,1,0.5,hut8,compute,usa,0.045,0.0,0.516,concentration rule
+anthropic,1,0.5,hut8,compute,usa,0.058,0.0,0.506,concentration rule
 anthropic,1,0.5,iren,compute,australie,0.0,0.0,0.12,accounts
-anthropic,1,0.5,lambda,compute,usa,1.0,0.0,9.706,concentration rule
-anthropic,1,0.5,lenovo,hardware,chine,0.0,0.0,0.003,not tested
-anthropic,1,0.5,macquarie_technology,compute,australie,0.0,0.0,0.132,not tested
-anthropic,1,0.5,microsoft,compute,usa,0.0,0.0,10.286,accounts
-anthropic,1,0.5,musk,models,usa,0.0,0.0,12.904,not tested
-anthropic,1,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.011,not tested
-anthropic,1,0.5,nexus_dc,compute,usa,0.0,0.0,1.529,not tested
-anthropic,1,0.5,nokia,hardware,europe,0.0,0.0,0.039,not tested
-anthropic,1,0.5,nscale,compute,europe,0.235,0.0,3.44,concentration rule
-anthropic,1,0.5,nvidia,hardware,usa,0.0,0.0,1.865,accounts
-anthropic,1,0.5,riot,compute,usa,0.0,0.0,2.031,not tested
-anthropic,1,0.5,samsung,hardware,coree,0.0,0.0,0.157,not tested
+anthropic,1,0.5,lambda,compute,usa,1.0,0.0,9.402,concentration rule
+anthropic,1,0.5,lenovo,hardware,chine,0.0,0.0,0.002,not tested
+anthropic,1,0.5,macquarie_technology,compute,australie,0.0,0.0,0.13,not tested
+anthropic,1,0.5,microsoft,compute,usa,0.0,0.0,10.251,accounts
+anthropic,1,0.5,musk,models,usa,0.0,0.0,12.679,not tested
+anthropic,1,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.013,not tested
+anthropic,1,0.5,nexus_dc,compute,usa,0.0,0.0,1.511,not tested
+anthropic,1,0.5,nokia,hardware,europe,0.0,0.0,0.034,not tested
+anthropic,1,0.5,nscale,compute,europe,0.21,0.0,3.283,concentration rule
+anthropic,1,0.5,nvidia,hardware,usa,0.0,0.0,1.782,accounts
+anthropic,1,0.5,riot,compute,usa,0.0,0.0,2.044,not tested
+anthropic,1,0.5,samsung,hardware,coree,0.0,0.0,0.189,not tested
 anthropic,1,0.5,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.005,not tested
-anthropic,1,0.5,sk_telecom,compute,coree,0.0,0.0,0.006,not tested
-anthropic,1,0.5,skhynix,hardware,coree,0.0,0.0,0.137,not tested
-anthropic,1,0.5,start_campus,compute,europe,0.235,0.0,0.036,concentration rule
-anthropic,1,0.5,surge_ai,uses,usa,0.0,0.0,0.197,not tested
-anthropic,1,0.5,terawulf,compute,usa,0.0,0.0,1.898,accounts
-anthropic,1,0.5,tsmc,hardware,taiwan,0.0,0.0,0.214,not tested
-anthropic,1,0.5,verne,compute,europe,0.0,0.0,0.006,not tested
+anthropic,1,0.5,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
+anthropic,1,0.5,skhynix,hardware,coree,0.0,0.0,0.227,not tested
+anthropic,1,0.5,start_campus,compute,europe,0.21,0.0,0.032,concentration rule
+anthropic,1,0.5,surge_ai,uses,usa,0.0,0.0,0.188,not tested
+anthropic,1,0.5,terawulf,compute,usa,0.0,0.0,1.911,accounts
+anthropic,1,0.5,tsmc,hardware,taiwan,0.0,0.0,0.253,not tested
+anthropic,1,0.5,verne,compute,europe,0.0,0.0,0.005,not tested
 anthropic,1,0.5,volta,compute,europe,1.0,0.0,1.667,concentration rule
-anthropic,1,0.5,whitefiber,compute,usa,0.0,0.0,0.022,not tested
+anthropic,1,0.5,whitefiber,compute,usa,0.0,0.0,0.019,not tested
 anthropic,1,0.0,amazon,compute,usa,0.0,0.0,11.0,accounts
-anthropic,1,0.0,amd,hardware,usa,0.0,0.0,4.273,accounts
-anthropic,1,0.0,applied_digital,compute,usa,0.0,0.0,0.002,accounts
-anthropic,1,0.0,arista,hardware,usa,0.0,0.0,0.377,not tested
+anthropic,1,0.0,amd,hardware,usa,0.0,0.0,4.251,accounts
+anthropic,1,0.0,applied_digital,compute,usa,0.0,0.0,0.003,accounts
+anthropic,1,0.0,arista,hardware,usa,0.0,0.0,0.375,not tested
 anthropic,1,0.0,bce,compute,canada,0.0,0.0,0.001,not tested
-anthropic,1,0.0,bitdeer,compute,singapour,0.0,0.0,0.314,not tested
+anthropic,1,0.0,bitdeer,compute,singapour,0.0,0.0,0.312,not tested
 anthropic,1,0.0,bloom_energy,hardware,usa,0.0,0.0,0.0,not tested
-anthropic,1,0.0,broadcom,hardware,usa,0.324,0.0,4.2,accounts
+anthropic,1,0.0,broadcom,hardware,usa,0.283,0.0,4.2,accounts
 anthropic,1,0.0,bulk,compute,europe,0.0,0.0,0.0,not tested
 anthropic,1,0.0,cipher,compute,usa,0.0,0.0,0.418,accounts
-anthropic,1,0.0,core_scientific,compute,usa,0.003,0.0,0.002,accounts
-anthropic,1,0.0,coreweave,compute,usa,0.003,0.0,1.068,accounts
-anthropic,1,0.0,dell,hardware,usa,0.0,0.0,0.177,not tested
-anthropic,1,0.0,eclairion,compute,europe,0.0,0.0,0.034,not tested
+anthropic,1,0.0,core_scientific,compute,usa,0.003,0.0,0.003,accounts
+anthropic,1,0.0,coreweave,compute,usa,0.003,0.0,1.047,accounts
+anthropic,1,0.0,dell,hardware,usa,0.0,0.0,0.161,not tested
+anthropic,1,0.0,eclairion,compute,europe,0.0,0.0,0.036,not tested
 anthropic,1,0.0,ecodatacenter,compute,europe,0.0,0.0,0.0,not tested
 anthropic,1,0.0,edgeconnex,compute,usa,0.0,0.0,0.0,not tested
 anthropic,1,0.0,estruxture,compute,canada,0.0,0.0,0.0,not tested
-anthropic,1,0.0,everwind,compute,canada,0.0,0.0,0.534,not tested
-anthropic,1,0.0,fluidstack,compute,europe,0.985,0.0,5.373,concentration rule
-anthropic,1,0.0,fractile,hardware,europe,0.0,0.0,0.057,not tested
+anthropic,1,0.0,everwind,compute,canada,0.0,0.0,0.525,not tested
+anthropic,1,0.0,fluidstack,compute,europe,0.994,0.0,5.282,concentration rule
+anthropic,1,0.0,fractile,hardware,europe,0.0,0.0,0.06,not tested
 anthropic,1,0.0,galaxy,compute,usa,0.0,0.0,0.003,accounts
 anthropic,1,0.0,global_switch,compute,europe,0.0,0.0,0.0,not tested
 anthropic,1,0.0,google,compute,usa,0.0,0.0,16.616,accounts
-anthropic,1,0.0,hut8,compute,usa,0.073,0.0,0.514,concentration rule
-anthropic,1,0.0,iren,compute,australie,0.0,0.0,0.117,accounts
-anthropic,1,0.0,lambda,compute,usa,1.0,0.0,9.772,concentration rule
+anthropic,1,0.0,hut8,compute,usa,0.06,0.0,0.522,concentration rule
+anthropic,1,0.0,iren,compute,australie,0.0,0.0,0.115,accounts
+anthropic,1,0.0,lambda,compute,usa,1.0,0.0,9.51,concentration rule
 anthropic,1,0.0,lenovo,hardware,chine,0.0,0.0,0.003,not tested
-anthropic,1,0.0,macquarie_technology,compute,australie,0.0,0.0,0.131,not tested
+anthropic,1,0.0,macquarie_technology,compute,australie,0.0,0.0,0.132,not tested
 anthropic,1,0.0,merlin,compute,europe,0.0,0.0,0.0,not tested
-anthropic,1,0.0,microsoft,compute,usa,0.0,0.0,10.115,accounts
-anthropic,1,0.0,musk,models,usa,0.0,0.0,12.38,not tested
-anthropic,1,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.145,not tested
-anthropic,1,0.0,nexus_dc,compute,usa,0.0,0.0,1.495,not tested
-anthropic,1,0.0,nokia,hardware,europe,0.0,0.0,0.035,not tested
-anthropic,1,0.0,nscale,compute,europe,0.223,0.0,3.293,concentration rule
-anthropic,1,0.0,nvidia,hardware,usa,0.0,0.0,1.782,accounts
+anthropic,1,0.0,microsoft,compute,usa,0.0,0.0,10.188,accounts
+anthropic,1,0.0,musk,models,usa,0.0,0.0,12.687,not tested
+anthropic,1,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.124,not tested
+anthropic,1,0.0,nexus_dc,compute,usa,0.0,0.0,1.523,not tested
+anthropic,1,0.0,nokia,hardware,europe,0.0,0.0,0.032,not tested
+anthropic,1,0.0,nscale,compute,europe,0.203,0.0,3.231,concentration rule
+anthropic,1,0.0,nvidia,hardware,usa,0.0,0.0,1.969,accounts
 anthropic,1,0.0,prime_dc,compute,usa,0.0,0.0,0.0,not tested
-anthropic,1,0.0,riot,compute,usa,0.0,0.0,2.051,not tested
-anthropic,1,0.0,samsung,hardware,coree,0.0,0.0,2.066,not tested
-anthropic,1,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.052,not tested
+anthropic,1,0.0,riot,compute,usa,0.0,0.0,2.045,not tested
+anthropic,1,0.0,samsung,hardware,coree,0.0,0.0,1.855,not tested
+anthropic,1,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.051,not tested
 anthropic,1,0.0,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
-anthropic,1,0.0,skhynix,hardware,coree,0.0,0.0,2.088,not tested
-anthropic,1,0.0,start_campus,compute,europe,0.223,0.0,0.034,concentration rule
-anthropic,1,0.0,surge_ai,uses,usa,0.0,0.0,0.194,not tested
-anthropic,1,0.0,terawulf,compute,usa,0.0,0.0,1.917,accounts
-anthropic,1,0.0,tsmc,hardware,taiwan,0.0,0.0,2.869,not tested
+anthropic,1,0.0,skhynix,hardware,coree,0.0,0.0,1.746,not tested
+anthropic,1,0.0,start_campus,compute,europe,0.203,0.0,0.031,concentration rule
+anthropic,1,0.0,surge_ai,uses,usa,0.0,0.0,0.19,not tested
+anthropic,1,0.0,terawulf,compute,usa,0.0,0.0,1.872,accounts
+anthropic,1,0.0,tsmc,hardware,taiwan,0.0,0.0,2.711,not tested
 anthropic,1,0.0,vast_data,hardware,usa,0.0,0.0,0.001,not tested
 anthropic,1,0.0,verne,compute,europe,0.0,0.0,0.005,not tested
 anthropic,1,0.0,volta,compute,europe,1.0,0.0,1.667,concentration rule
-anthropic,1,0.0,whitefiber,compute,usa,0.0,0.0,0.02,not tested
+anthropic,1,0.0,whitefiber,compute,usa,0.0,0.0,0.019,not tested
 anthropic,2,1.0,amazon,compute,usa,0.0,0.0,11.0,accounts
-anthropic,2,1.0,amd,hardware,usa,0.0,0.0,4.139,accounts
-anthropic,2,1.0,arista,hardware,usa,0.0,0.0,0.392,not tested
-anthropic,2,1.0,bitdeer,compute,singapour,0.0,0.0,0.315,not tested
-anthropic,2,1.0,broadcom,hardware,usa,0.002,0.0,4.2,accounts
-anthropic,2,1.0,cipher,compute,usa,0.001,0.0,0.402,accounts
-anthropic,2,1.0,coreweave,compute,usa,0.0,0.0,1.058,accounts
-anthropic,2,1.0,dell,hardware,usa,0.0,0.0,0.162,not tested
-anthropic,2,1.0,eclairion,compute,europe,0.0,0.0,0.035,not tested
-anthropic,2,1.0,everwind,compute,canada,0.0,0.0,0.535,not tested
-anthropic,2,1.0,fluidstack,compute,europe,0.983,0.0,4.848,concentration rule
+anthropic,2,1.0,amd,hardware,usa,0.0,0.0,4.302,accounts
+anthropic,2,1.0,arista,hardware,usa,0.0,0.0,0.388,not tested
+anthropic,2,1.0,bitdeer,compute,singapour,0.0,0.0,0.318,not tested
+anthropic,2,1.0,broadcom,hardware,usa,0.0,0.0,4.2,accounts
+anthropic,2,1.0,cipher,compute,usa,0.0,0.0,0.406,accounts
+anthropic,2,1.0,coreweave,compute,usa,0.0,0.0,1.034,accounts
+anthropic,2,1.0,dell,hardware,usa,0.0,0.0,0.153,not tested
+anthropic,2,1.0,eclairion,compute,europe,0.0,0.0,0.036,not tested
+anthropic,2,1.0,everwind,compute,canada,0.0,0.0,0.539,not tested
+anthropic,2,1.0,fluidstack,compute,europe,0.992,0.0,5.419,concentration rule
 anthropic,2,1.0,fractile,hardware,europe,0.0,0.0,0.058,not tested
 anthropic,2,1.0,google,compute,usa,0.0,0.0,16.616,accounts
-anthropic,2,1.0,hut8,compute,usa,0.051,0.0,0.511,concentration rule
-anthropic,2,1.0,iren,compute,australie,0.0,0.0,0.118,accounts
-anthropic,2,1.0,lambda,compute,usa,1.0,0.0,9.406,concentration rule
+anthropic,2,1.0,hut8,compute,usa,0.065,0.0,0.53,concentration rule
+anthropic,2,1.0,iren,compute,australie,0.0,0.0,0.116,accounts
+anthropic,2,1.0,lambda,compute,usa,0.999,0.0,9.59,concentration rule
 anthropic,2,1.0,lenovo,hardware,chine,0.0,0.0,0.003,not tested
-anthropic,2,1.0,macquarie_technology,compute,australie,0.0,0.0,0.134,not tested
-anthropic,2,1.0,microsoft,compute,usa,0.0,0.0,10.286,accounts
-anthropic,2,1.0,musk,models,usa,0.0,0.0,12.785,not tested
-anthropic,2,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.002,not tested
-anthropic,2,1.0,nexus_dc,compute,usa,0.0,0.0,1.584,not tested
-anthropic,2,1.0,nokia,hardware,europe,0.0,0.0,0.038,not tested
-anthropic,2,1.0,nscale,compute,europe,0.24,0.0,3.403,concentration rule
-anthropic,2,1.0,nvidia,hardware,usa,0.0,0.0,1.835,accounts
-anthropic,2,1.0,riot,compute,usa,0.0,0.0,2.085,not tested
-anthropic,2,1.0,samsung,hardware,coree,0.0,0.0,0.011,not tested
-anthropic,2,1.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.0,not tested
+anthropic,2,1.0,macquarie_technology,compute,australie,0.0,0.0,0.132,not tested
+anthropic,2,1.0,microsoft,compute,usa,0.0,0.0,10.124,accounts
+anthropic,2,1.0,musk,models,usa,0.0,0.0,12.643,not tested
+anthropic,2,1.0,nexus_dc,compute,usa,0.0,0.0,1.544,not tested
+anthropic,2,1.0,nokia,hardware,europe,0.0,0.0,0.041,not tested
+anthropic,2,1.0,nscale,compute,europe,0.242,0.0,3.389,concentration rule
+anthropic,2,1.0,nvidia,hardware,usa,0.0,0.0,1.772,accounts
+anthropic,2,1.0,riot,compute,usa,0.0,0.0,2.039,not tested
 anthropic,2,1.0,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
-anthropic,2,1.0,skhynix,hardware,coree,0.0,0.0,0.016,not tested
-anthropic,2,1.0,start_campus,compute,europe,0.24,0.0,0.037,concentration rule
+anthropic,2,1.0,start_campus,compute,europe,0.242,0.0,0.038,concentration rule
 anthropic,2,1.0,surge_ai,uses,usa,0.0,0.0,0.189,not tested
-anthropic,2,1.0,terawulf,compute,usa,0.0,0.0,1.873,accounts
-anthropic,2,1.0,tsmc,hardware,taiwan,0.0,0.0,0.023,not tested
+anthropic,2,1.0,terawulf,compute,usa,0.0,0.0,1.889,accounts
 anthropic,2,1.0,verne,compute,europe,0.0,0.0,0.006,not tested
 anthropic,2,1.0,volta,compute,europe,1.0,0.0,1.667,concentration rule
-anthropic,2,1.0,whitefiber,compute,usa,0.0,0.0,0.024,not tested
+anthropic,2,1.0,whitefiber,compute,usa,0.0,0.0,0.022,not tested
 anthropic,2,0.5,amazon,compute,usa,0.0,0.0,11.0,accounts
-anthropic,2,0.5,amd,hardware,usa,0.0,0.0,4.237,accounts
-anthropic,2,0.5,arista,hardware,usa,0.0,0.0,0.39,not tested
-anthropic,2,0.5,bitdeer,compute,singapour,0.0,0.0,0.316,not tested
-anthropic,2,0.5,broadcom,hardware,usa,0.0,0.0,4.2,accounts
-anthropic,2,0.5,cipher,compute,usa,0.0,0.0,0.412,accounts
-anthropic,2,0.5,coreweave,compute,usa,0.0,0.0,1.009,accounts
-anthropic,2,0.5,dell,hardware,usa,0.0,0.0,0.14,not tested
+anthropic,2,0.5,amd,hardware,usa,0.0,0.0,4.215,accounts
+anthropic,2,0.5,arista,hardware,usa,0.0,0.0,0.38,not tested
+anthropic,2,0.5,bitdeer,compute,singapour,0.0,0.0,0.314,not tested
+anthropic,2,0.5,broadcom,hardware,usa,0.001,0.0,4.2,accounts
+anthropic,2,0.5,cipher,compute,usa,0.001,0.0,0.407,accounts
+anthropic,2,0.5,coreweave,compute,usa,0.0,0.0,1.015,accounts
+anthropic,2,0.5,dell,hardware,usa,0.0,0.0,0.128,not tested
 anthropic,2,0.5,eclairion,compute,europe,0.0,0.0,0.036,not tested
-anthropic,2,0.5,everwind,compute,canada,0.0,0.0,0.53,not tested
-anthropic,2,0.5,fluidstack,compute,europe,0.993,0.0,5.389,concentration rule
-anthropic,2,0.5,fractile,hardware,europe,0.0,0.0,0.057,not tested
+anthropic,2,0.5,everwind,compute,canada,0.0,0.0,0.535,not tested
+anthropic,2,0.5,fluidstack,compute,europe,0.989,0.0,5.339,concentration rule
+anthropic,2,0.5,fractile,hardware,europe,0.0,0.0,0.06,not tested
 anthropic,2,0.5,google,compute,usa,0.0,0.0,16.616,accounts
-anthropic,2,0.5,hut8,compute,usa,0.056,0.0,0.514,concentration rule
-anthropic,2,0.5,iren,compute,australie,0.0,0.0,0.12,accounts
-anthropic,2,0.5,lambda,compute,usa,1.0,0.0,9.81,concentration rule
-anthropic,2,0.5,lenovo,hardware,chine,0.0,0.0,0.003,not tested
-anthropic,2,0.5,macquarie_technology,compute,australie,0.0,0.0,0.136,not tested
-anthropic,2,0.5,microsoft,compute,usa,0.0,0.0,10.097,accounts
-anthropic,2,0.5,musk,models,usa,0.0,0.0,13.111,not tested
-anthropic,2,0.5,nexus_dc,compute,usa,0.0,0.0,1.561,not tested
-anthropic,2,0.5,nokia,hardware,europe,0.0,0.0,0.037,not tested
-anthropic,2,0.5,nscale,compute,europe,0.215,0.0,3.26,concentration rule
-anthropic,2,0.5,nvidia,hardware,usa,0.0,0.0,1.806,accounts
-anthropic,2,0.5,riot,compute,usa,0.0,0.0,2.068,not tested
+anthropic,2,0.5,hut8,compute,usa,0.065,0.0,0.515,concentration rule
+anthropic,2,0.5,iren,compute,australie,0.0,0.0,0.119,accounts
+anthropic,2,0.5,lambda,compute,usa,1.0,0.0,9.492,concentration rule
+anthropic,2,0.5,lenovo,hardware,chine,0.0,0.0,0.002,not tested
+anthropic,2,0.5,macquarie_technology,compute,australie,0.0,0.0,0.132,not tested
+anthropic,2,0.5,microsoft,compute,usa,0.0,0.0,10.216,accounts
+anthropic,2,0.5,musk,models,usa,0.0,0.0,12.943,not tested
+anthropic,2,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.0,not tested
+anthropic,2,0.5,nexus_dc,compute,usa,0.0,0.0,1.56,not tested
+anthropic,2,0.5,nokia,hardware,europe,0.0,0.0,0.03,not tested
+anthropic,2,0.5,nscale,compute,europe,0.181,0.0,3.239,concentration rule
+anthropic,2,0.5,nvidia,hardware,usa,0.0,0.0,1.835,accounts
+anthropic,2,0.5,riot,compute,usa,0.0,0.0,2.091,not tested
+anthropic,2,0.5,samsung,hardware,coree,0.0,0.0,0.009,not tested
+anthropic,2,0.5,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.0,not tested
 anthropic,2,0.5,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
-anthropic,2,0.5,start_campus,compute,europe,0.215,0.0,0.033,concentration rule
-anthropic,2,0.5,surge_ai,uses,usa,0.0,0.0,0.196,not tested
-anthropic,2,0.5,terawulf,compute,usa,0.0,0.0,1.876,accounts
-anthropic,2,0.5,verne,compute,europe,0.0,0.0,0.005,not tested
+anthropic,2,0.5,skhynix,hardware,coree,0.0,0.0,0.009,not tested
+anthropic,2,0.5,start_campus,compute,europe,0.181,0.0,0.028,concentration rule
+anthropic,2,0.5,surge_ai,uses,usa,0.0,0.0,0.185,not tested
+anthropic,2,0.5,terawulf,compute,usa,0.0,0.0,1.878,accounts
+anthropic,2,0.5,tsmc,hardware,taiwan,0.0,0.0,0.008,not tested
+anthropic,2,0.5,verne,compute,europe,0.0,0.0,0.004,not tested
 anthropic,2,0.5,volta,compute,europe,1.0,0.0,1.667,concentration rule
-anthropic,2,0.5,whitefiber,compute,usa,0.0,0.0,0.021,not tested
+anthropic,2,0.5,whitefiber,compute,usa,0.0,0.0,0.017,not tested
 anthropic,2,0.0,amazon,compute,usa,0.0,0.0,11.0,accounts
 anthropic,2,0.0,amd,hardware,usa,0.0,0.0,4.214,accounts
-anthropic,2,0.0,applied_digital,compute,usa,0.0,0.0,0.038,accounts
-anthropic,2,0.0,arista,hardware,usa,0.0,0.0,0.38,not tested
+anthropic,2,0.0,applied_digital,compute,usa,0.0,0.0,0.03,accounts
+anthropic,2,0.0,arista,hardware,usa,0.0,0.0,0.372,not tested
 anthropic,2,0.0,bce,compute,canada,0.0,0.0,0.009,not tested
-anthropic,2,0.0,bitdeer,compute,singapour,0.0,0.0,0.314,not tested
+anthropic,2,0.0,bitdeer,compute,singapour,0.0,0.0,0.316,not tested
 anthropic,2,0.0,bloom_energy,hardware,usa,0.0,0.0,0.001,not tested
-anthropic,2,0.0,broadcom,hardware,usa,0.047,0.0,4.2,accounts
+anthropic,2,0.0,broadcom,hardware,usa,0.039,0.0,4.2,accounts
 anthropic,2,0.0,bulk,compute,europe,0.0,0.0,0.002,not tested
-anthropic,2,0.0,cipher,compute,usa,0.063,0.0,0.41,accounts
-anthropic,2,0.0,core_scientific,compute,usa,0.042,0.0,0.034,accounts
-anthropic,2,0.0,coreweave,compute,usa,0.042,0.0,1.062,accounts
-anthropic,2,0.0,dell,hardware,usa,0.0,0.0,0.398,not tested
+anthropic,2,0.0,cipher,compute,usa,0.068,0.0,0.407,accounts
+anthropic,2,0.0,core_scientific,compute,usa,0.039,0.0,0.035,accounts
+anthropic,2,0.0,coreweave,compute,usa,0.039,0.0,1.056,accounts
+anthropic,2,0.0,dell,hardware,usa,0.0,0.0,0.369,not tested
 anthropic,2,0.0,eclairion,compute,europe,0.0,0.0,0.036,not tested
 anthropic,2,0.0,ecodatacenter,compute,europe,0.0,0.0,0.001,not tested
 anthropic,2,0.0,edgeconnex,compute,usa,0.0,0.0,0.005,not tested
-anthropic,2,0.0,estruxture,compute,canada,0.0,0.0,0.005,not tested
-anthropic,2,0.0,everwind,compute,canada,0.0,0.0,0.533,not tested
-anthropic,2,0.0,fluidstack,compute,europe,0.992,0.0,5.254,concentration rule
+anthropic,2,0.0,estruxture,compute,canada,0.0,0.0,0.004,not tested
+anthropic,2,0.0,everwind,compute,canada,0.0,0.0,0.521,not tested
+anthropic,2,0.0,fluidstack,compute,europe,0.991,0.0,5.334,concentration rule
 anthropic,2,0.0,fractile,hardware,europe,0.0,0.0,0.057,not tested
-anthropic,2,0.0,galaxy,compute,usa,0.0,0.0,0.042,accounts
+anthropic,2,0.0,galaxy,compute,usa,0.0,0.0,0.039,accounts
 anthropic,2,0.0,global_switch,compute,europe,0.0,0.0,0.002,not tested
 anthropic,2,0.0,google,compute,usa,0.0,0.0,16.616,accounts
-anthropic,2,0.0,hut8,compute,usa,0.065,0.0,0.506,concentration rule
-anthropic,2,0.0,iren,compute,australie,0.0,0.0,0.119,accounts
-anthropic,2,0.0,lambda,compute,usa,1.0,0.0,9.466,concentration rule
+anthropic,2,0.0,hut8,compute,usa,0.052,0.0,0.517,concentration rule
+anthropic,2,0.0,iren,compute,australie,0.0,0.0,0.121,accounts
+anthropic,2,0.0,lambda,compute,usa,1.0,0.0,9.706,concentration rule
 anthropic,2,0.0,lenovo,hardware,chine,0.0,0.0,0.003,not tested
-anthropic,2,0.0,macquarie_technology,compute,australie,0.0,0.0,0.133,not tested
+anthropic,2,0.0,macquarie_technology,compute,australie,0.0,0.0,0.13,not tested
 anthropic,2,0.0,merlin,compute,europe,0.0,0.0,0.002,not tested
-anthropic,2,0.0,microsoft,compute,usa,0.0,0.0,10.099,accounts
-anthropic,2,0.0,musk,models,usa,0.0,0.0,12.902,not tested
-anthropic,2,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.021,not tested
-anthropic,2,0.0,nexus_dc,compute,usa,0.0,0.0,1.559,not tested
-anthropic,2,0.0,nokia,hardware,europe,0.0,0.0,0.034,not tested
-anthropic,2,0.0,nscale,compute,europe,0.217,0.0,3.345,concentration rule
-anthropic,2,0.0,nvidia,hardware,usa,0.0,0.0,1.834,accounts
+anthropic,2,0.0,microsoft,compute,usa,0.0,0.0,10.281,accounts
+anthropic,2,0.0,musk,models,usa,0.0,0.0,12.678,not tested
+anthropic,2,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.016,not tested
+anthropic,2,0.0,nexus_dc,compute,usa,0.0,0.0,1.524,not tested
+anthropic,2,0.0,nokia,hardware,europe,0.0,0.0,0.035,not tested
+anthropic,2,0.0,nscale,compute,europe,0.22,0.0,3.31,concentration rule
+anthropic,2,0.0,nvidia,hardware,usa,0.0,0.0,1.977,accounts
 anthropic,2,0.0,prime_dc,compute,usa,0.0,0.0,0.004,not tested
-anthropic,2,0.0,riot,compute,usa,0.0,0.0,2.044,not tested
-anthropic,2,0.0,samsung,hardware,coree,0.0,0.0,0.326,not tested
-anthropic,2,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.009,not tested
-anthropic,2,0.0,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
-anthropic,2,0.0,skhynix,hardware,coree,0.0,0.0,0.345,not tested
-anthropic,2,0.0,start_campus,compute,europe,0.217,0.0,0.034,concentration rule
-anthropic,2,0.0,surge_ai,uses,usa,0.0,0.0,0.191,not tested
-anthropic,2,0.0,terawulf,compute,usa,0.0,0.0,1.871,accounts
-anthropic,2,0.0,tsmc,hardware,taiwan,0.0,0.0,0.438,not tested
-anthropic,2,0.0,vast_data,hardware,usa,0.0,0.0,0.01,not tested
-anthropic,2,0.0,verne,compute,europe,0.0,0.0,0.005,not tested
+anthropic,2,0.0,riot,compute,usa,0.0,0.0,2.075,not tested
+anthropic,2,0.0,samsung,hardware,coree,0.0,0.0,0.254,not tested
+anthropic,2,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.006,not tested
+anthropic,2,0.0,sk_telecom,compute,coree,0.0,0.0,0.006,not tested
+anthropic,2,0.0,skhynix,hardware,coree,0.0,0.0,0.246,not tested
+anthropic,2,0.0,start_campus,compute,europe,0.22,0.0,0.034,concentration rule
+anthropic,2,0.0,surge_ai,uses,usa,0.0,0.0,0.193,not tested
+anthropic,2,0.0,terawulf,compute,usa,0.0,0.0,1.894,accounts
+anthropic,2,0.0,tsmc,hardware,taiwan,0.0,0.0,0.389,not tested
+anthropic,2,0.0,vast_data,hardware,usa,0.0,0.0,0.009,not tested
+anthropic,2,0.0,verne,compute,europe,0.0,0.0,0.006,not tested
 anthropic,2,0.0,volta,compute,europe,1.0,0.0,1.667,concentration rule
 anthropic,2,0.0,whitefiber,compute,usa,0.0,0.0,0.021,not tested
 both,1,1.0,amazon,compute,usa,0.0,0.0,28.25,accounts
-both,1,1.0,amd,hardware,usa,0.0,0.0,24.304,accounts
-both,1,1.0,apple,uses,usa,0.0,0.0,0.608,not tested
-both,1,1.0,arista,hardware,usa,0.0,0.0,0.379,not tested
-both,1,1.0,arm,hardware,europe,0.0,0.0,0.11,not tested
-both,1,1.0,bce,compute,canada,0.0,0.0,0.217,not tested
-both,1,1.0,bitdeer,compute,singapour,0.0,0.0,0.315,not tested
-both,1,1.0,broadcom,hardware,usa,0.05,0.0,84.35,accounts
-both,1,1.0,cerebras,hardware,usa,1.0,0.0,3.203,concentration rule
-both,1,1.0,cipher,compute,usa,0.0,0.0,0.412,accounts
+both,1,1.0,amd,hardware,usa,0.0,0.0,23.764,accounts
+both,1,1.0,apple,uses,usa,0.0,0.0,0.597,not tested
+both,1,1.0,applied_digital,compute,usa,0.0,0.0,0.001,accounts
+both,1,1.0,arista,hardware,usa,0.0,0.0,0.391,not tested
+both,1,1.0,arm,hardware,europe,0.0,0.0,0.111,not tested
+both,1,1.0,bce,compute,canada,0.0,0.0,0.212,not tested
+both,1,1.0,bitdeer,compute,singapour,0.0,0.0,0.313,not tested
+both,1,1.0,bloom_energy,hardware,usa,0.0,0.0,0.001,not tested
+both,1,1.0,broadcom,hardware,usa,0.049,0.0,82.753,accounts
+both,1,1.0,cerebras,hardware,usa,1.0,0.0,3.177,concentration rule
+both,1,1.0,cipher,compute,usa,0.0,0.0,0.411,accounts
 both,1,1.0,cloudflare,compute,usa,0.0,0.0,1.24,not tested
-both,1,1.0,coreweave,compute,usa,0.0,0.0,3.281,accounts
-both,1,1.0,dell,hardware,usa,0.0,0.0,0.157,not tested
-both,1,1.0,eclairion,compute,europe,0.0,0.0,0.036,not tested
-both,1,1.0,everwind,compute,canada,0.0,0.0,0.52,not tested
-both,1,1.0,fluidstack,compute,europe,0.988,0.0,5.404,concentration rule
-both,1,1.0,fractile,hardware,europe,0.0,0.0,0.057,not tested
-both,1,1.0,g42,compute,golfe,0.0,0.0,0.442,not tested
+both,1,1.0,cohere,models,canada,0.0,0.0,0.0,not tested
+both,1,1.0,coreweave,compute,usa,0.0,0.0,3.341,accounts
+both,1,1.0,crusoe,compute,usa,0.0,0.0,0.002,concentration rule
+both,1,1.0,dell,hardware,usa,0.0,0.0,0.136,not tested
+both,1,1.0,digital_realty,compute,usa,0.0,0.0,0.0,not tested
+both,1,1.0,dte_energy,hardware,usa,0.0,0.0,0.001,not tested
+both,1,1.0,eclairion,compute,europe,0.0,0.0,0.035,not tested
+both,1,1.0,elaser,hardware,taiwan,0.0,0.0,0.0,not tested
+both,1,1.0,energy_transfer,hardware,usa,0.0,0.0,0.001,not tested
+both,1,1.0,everwind,compute,canada,0.0,0.0,0.535,not tested
+both,1,1.0,fluidstack,compute,europe,0.979,0.0,5.282,concentration rule
+both,1,1.0,foxconn,hardware,taiwan,0.0,0.0,0.01,not tested
+both,1,1.0,fractile,hardware,europe,0.0,0.0,0.059,not tested
+both,1,1.0,g42,compute,golfe,0.0,0.0,0.444,not tested
 both,1,1.0,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
-both,1,1.0,google,compute,usa,0.0,0.0,18.843,accounts
-both,1,1.0,hut8,compute,usa,0.055,0.0,0.505,concentration rule
-both,1,1.0,iren,compute,australie,0.0,0.0,0.122,accounts
-both,1,1.0,lambda,compute,usa,1.0,0.0,9.685,concentration rule
-both,1,1.0,lenovo,hardware,chine,0.0,0.0,0.003,not tested
-both,1,1.0,macquarie_technology,compute,australie,0.0,0.0,0.128,not tested
-both,1,1.0,mercor,uses,usa,0.0,0.0,0.306,not tested
-both,1,1.0,meta,uses,usa,0.0,0.0,0.164,accounts
-both,1,1.0,microsoft,compute,usa,0.0,0.0,74.772,accounts
-both,1,1.0,musk,models,usa,0.0,0.0,12.895,not tested
-both,1,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.019,not tested
-both,1,1.0,nextdc,compute,australie,0.0,0.0,0.331,not tested
-both,1,1.0,nexus_dc,compute,usa,0.0,0.0,1.529,not tested
-both,1,1.0,nokia,hardware,europe,0.0,0.0,0.038,not tested
-both,1,1.0,nscale,compute,europe,0.232,0.0,3.35,concentration rule
-both,1,1.0,nvidia,hardware,usa,0.0,0.0,47.446,accounts
-both,1,1.0,oracle,compute,usa,0.0,0.0,60.0,accounts
-both,1,1.0,riot,compute,usa,0.0,0.0,2.071,not tested
-both,1,1.0,samsung,hardware,coree,0.0,0.0,1.958,not tested
+both,1,1.0,google,compute,usa,0.0,0.0,18.794,accounts
+both,1,1.0,hpe,hardware,usa,0.0,0.0,0.001,not tested
+both,1,1.0,hut8,compute,usa,0.046,0.0,0.507,concentration rule
+both,1,1.0,iren,compute,australie,0.0,0.0,0.12,accounts
+both,1,1.0,lambda,compute,usa,1.0,0.0,9.662,concentration rule
+both,1,1.0,lenovo,hardware,chine,0.0,0.0,0.002,not tested
+both,1,1.0,macquarie_technology,compute,australie,0.0,0.0,0.135,not tested
+both,1,1.0,mercor,uses,usa,0.0,0.0,0.297,not tested
+both,1,1.0,meta,uses,usa,0.0,0.0,0.161,accounts
+both,1,1.0,microsoft,compute,usa,0.0,0.0,77.1,accounts
+both,1,1.0,musk,models,usa,0.0,0.0,12.841,not tested
+both,1,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.021,not tested
+both,1,1.0,nextdc,compute,australie,0.0,0.0,0.338,not tested
+both,1,1.0,nexus_dc,compute,usa,0.0,0.0,1.544,not tested
+both,1,1.0,nokia,hardware,europe,0.0,0.0,0.032,not tested
+both,1,1.0,nscale,compute,europe,0.202,0.0,3.209,concentration rule
+both,1,1.0,nvidia,hardware,usa,0.0,0.0,46.656,accounts
+both,1,1.0,openai,models,usa,0.0,0.0,0.0,not tested
+both,1,1.0,oracle,compute,usa,0.001,0.0,60.0,accounts
+both,1,1.0,related_digital,compute,usa,0.0,0.0,0.002,not tested
+both,1,1.0,riot,compute,usa,0.0,0.0,2.036,not tested
+both,1,1.0,samsung,hardware,coree,0.0,0.0,1.997,not tested
 both,1,1.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.008,not tested
-both,1,1.0,sk_telecom,compute,coree,0.0,0.0,0.006,not tested
-both,1,1.0,skhynix,hardware,coree,0.0,0.0,1.953,not tested
-both,1,1.0,softbank,compute,japon,0.0,0.0,7.779,not tested
-both,1,1.0,southern_company,hardware,usa,0.0,0.0,1.679,not tested
-both,1,1.0,start_campus,compute,europe,0.232,0.0,0.037,concentration rule
-both,1,1.0,surge_ai,uses,usa,0.0,0.0,0.504,not tested
-both,1,1.0,tata,uses,inde,0.0,0.0,0.168,not tested
-both,1,1.0,tensorwave,compute,usa,1.0,0.0,5.237,concentration rule
-both,1,1.0,terawulf,compute,usa,0.0,0.0,1.877,accounts
-both,1,1.0,tsmc,hardware,taiwan,0.0,0.0,0.674,not tested
-both,1,1.0,verne,compute,europe,0.0,0.0,0.006,not tested
-both,1,1.0,vicor,hardware,usa,0.0,0.0,0.039,not tested
+both,1,1.0,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
+both,1,1.0,skhynix,hardware,coree,0.0,0.0,1.947,not tested
+both,1,1.0,softbank,compute,japon,0.0,0.0,7.688,not tested
+both,1,1.0,southern_company,hardware,usa,0.0,0.0,1.668,not tested
+both,1,1.0,stack,compute,usa,0.0,0.0,0.003,not tested
+both,1,1.0,start_campus,compute,europe,0.202,0.0,0.032,concentration rule
+both,1,1.0,surge_ai,uses,usa,0.0,0.0,0.502,not tested
+both,1,1.0,tata,uses,inde,0.0,0.0,0.159,not tested
+both,1,1.0,tensorwave,compute,usa,1.0,0.0,5.288,concentration rule
+both,1,1.0,terawulf,compute,usa,0.0,0.0,1.892,accounts
+both,1,1.0,tsmc,hardware,taiwan,0.0,0.0,0.742,not tested
+both,1,1.0,vantage,compute,usa,0.0,0.0,0.006,not tested
+both,1,1.0,verne,compute,europe,0.0,0.0,0.005,not tested
+both,1,1.0,vicor,hardware,usa,0.0,0.0,0.038,not tested
 both,1,1.0,volta,compute,europe,1.0,0.0,1.667,concentration rule
-both,1,1.0,whitefiber,compute,usa,0.0,0.0,0.021,not tested
+both,1,1.0,voltagrid,hardware,usa,0.0,0.0,0.0,not tested
+both,1,1.0,whitefiber,compute,usa,0.0,0.0,0.02,not tested
 both,1,0.5,amazon,compute,usa,0.0,0.0,28.25,accounts
-both,1,0.5,amd,hardware,usa,0.0,0.0,23.999,accounts
-both,1,0.5,apple,uses,usa,0.0,0.0,0.616,not tested
+both,1,0.5,amd,hardware,usa,0.0,0.0,24.084,accounts
+both,1,0.5,apple,uses,usa,0.0,0.0,0.61,not tested
 both,1,0.5,applied_digital,compute,usa,0.0,0.0,0.008,accounts
-both,1,0.5,arista,hardware,usa,0.0,0.0,0.39,not tested
+both,1,0.5,arista,hardware,usa,0.0,0.0,0.383,not tested
 both,1,0.5,arm,hardware,europe,0.0,0.0,0.109,not tested
-both,1,0.5,atnorth,compute,europe,0.0,0.0,0.0,not tested
-both,1,0.5,bce,compute,canada,0.0,0.0,0.217,not tested
-both,1,0.5,bitdeer,compute,singapour,0.0,0.0,0.313,not tested
-both,1,0.5,bloom_energy,hardware,usa,0.0,0.0,0.007,not tested
-both,1,0.5,broadcom,hardware,usa,0.11,0.0,86.654,accounts
-both,1,0.5,bulk,compute,europe,0.0,0.0,0.0,not tested
-both,1,0.5,cerebras,hardware,usa,1.0,0.0,3.198,concentration rule
-both,1,0.5,cipher,compute,usa,0.0,0.0,0.416,accounts
+both,1,0.5,bce,compute,canada,0.0,0.0,0.222,not tested
+both,1,0.5,bitdeer,compute,singapour,0.0,0.0,0.321,not tested
+both,1,0.5,bloom_energy,hardware,usa,0.0,0.0,0.005,not tested
+both,1,0.5,broadcom,hardware,usa,0.092,0.0,82.147,accounts
+both,1,0.5,bulk,compute,europe,0.0,0.0,0.001,not tested
+both,1,0.5,cerebras,hardware,usa,1.0,0.0,3.102,concentration rule
+both,1,0.5,cipher,compute,usa,0.0,0.0,0.406,accounts
 both,1,0.5,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 both,1,0.5,cohere,models,canada,0.0,0.0,0.0,not tested
-both,1,0.5,core_scientific,compute,usa,0.0,0.0,0.007,accounts
-both,1,0.5,coreweave,compute,usa,0.007,0.0,3.248,accounts
-both,1,0.5,crusoe,compute,usa,0.001,0.0,0.016,concentration rule
-both,1,0.5,dell,hardware,usa,0.0,0.0,0.213,not tested
-both,1,0.5,digital_realty,compute,usa,0.0,0.0,0.003,not tested
+both,1,0.5,core_scientific,compute,usa,0.0,0.0,0.006,accounts
+both,1,0.5,coreweave,compute,usa,0.008,0.0,3.424,accounts
+both,1,0.5,crusoe,compute,usa,0.0,0.0,0.006,concentration rule
+both,1,0.5,dell,hardware,usa,0.0,0.0,0.206,not tested
+both,1,0.5,digital_realty,compute,usa,0.0,0.0,0.002,not tested
 both,1,0.5,dte_energy,hardware,usa,0.0,0.0,0.004,not tested
 both,1,0.5,eclairion,compute,europe,0.0,0.0,0.036,not tested
 both,1,0.5,ecodatacenter,compute,europe,0.0,0.0,0.0,not tested
 both,1,0.5,edgeconnex,compute,usa,0.0,0.0,0.001,not tested
 both,1,0.5,elaser,hardware,taiwan,0.0,0.0,0.0,not tested
-both,1,0.5,energy_transfer,hardware,usa,0.0,0.0,0.005,not tested
+both,1,0.5,energy_transfer,hardware,usa,0.0,0.0,0.003,not tested
 both,1,0.5,estruxture,compute,canada,0.0,0.0,0.001,not tested
-both,1,0.5,everwind,compute,canada,0.0,0.0,0.538,not tested
-both,1,0.5,fluidstack,compute,europe,0.991,0.0,5.377,concentration rule
-both,1,0.5,foxconn,hardware,taiwan,0.0,0.0,0.018,not tested
-both,1,0.5,fractile,hardware,europe,0.0,0.0,0.058,not tested
-both,1,0.5,g42,compute,golfe,0.0,0.0,0.436,not tested
-both,1,0.5,galaxy,compute,usa,0.0,0.0,0.007,accounts
+both,1,0.5,everwind,compute,canada,0.0,0.0,0.552,not tested
+both,1,0.5,fluidstack,compute,europe,0.989,0.0,5.278,concentration rule
+both,1,0.5,foxconn,hardware,taiwan,0.0,0.0,0.015,not tested
+both,1,0.5,fractile,hardware,europe,0.0,0.0,0.059,not tested
+both,1,0.5,g42,compute,golfe,0.0,0.0,0.463,not tested
+both,1,0.5,galaxy,compute,usa,0.0,0.0,0.008,accounts
 both,1,0.5,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
-both,1,0.5,ge_vernova,hardware,usa,0.0,0.0,0.0,not tested
-both,1,0.5,global_switch,compute,europe,0.0,0.0,0.001,not tested
-both,1,0.5,google,compute,usa,0.0,0.0,18.83,accounts
-both,1,0.5,hpe,hardware,usa,0.0,0.0,0.006,not tested
-both,1,0.5,hut8,compute,usa,0.052,0.0,0.508,concentration rule
-both,1,0.5,iren,compute,australie,0.0,0.0,0.125,accounts
-both,1,0.5,lambda,compute,usa,1.0,0.0,9.579,concentration rule
+both,1,0.5,global_switch,compute,europe,0.0,0.0,0.0,not tested
+both,1,0.5,google,compute,usa,0.0,0.0,18.832,accounts
+both,1,0.5,hpe,hardware,usa,0.0,0.0,0.003,not tested
+both,1,0.5,hut8,compute,usa,0.062,0.0,0.517,concentration rule
+both,1,0.5,iren,compute,australie,0.0,0.0,0.118,accounts
+both,1,0.5,lambda,compute,usa,1.0,0.0,9.599,concentration rule
 both,1,0.5,lenovo,hardware,chine,0.0,0.0,0.003,not tested
-both,1,0.5,macquarie_technology,compute,australie,0.0,0.0,0.13,not tested
-both,1,0.5,mega_or,compute,israel,0.0,0.0,0.0,not tested
-both,1,0.5,mercor,uses,usa,0.0,0.0,0.296,not tested
+both,1,0.5,macquarie_technology,compute,australie,0.0,0.0,0.134,not tested
+both,1,0.5,mercor,uses,usa,0.0,0.0,0.309,not tested
 both,1,0.5,merlin,compute,europe,0.0,0.0,0.0,not tested
-both,1,0.5,meta,uses,usa,0.0,0.0,0.165,accounts
-both,1,0.5,microsoft,compute,usa,0.0,0.0,75.694,accounts
-both,1,0.5,musk,models,usa,0.0,0.0,12.788,not tested
-both,1,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.039,not tested
-both,1,0.5,nextdc,compute,australie,0.0,0.0,0.325,not tested
-both,1,0.5,nexus_dc,compute,usa,0.0,0.0,1.546,not tested
-both,1,0.5,nokia,hardware,europe,0.0,0.0,0.035,not tested
-both,1,0.5,nscale,compute,europe,0.226,0.0,3.279,concentration rule
-both,1,0.5,nvidia,hardware,usa,0.0,0.0,48.314,accounts
-both,1,0.5,openai,models,usa,0.0,0.0,0.002,not tested
-both,1,0.5,oracle,compute,usa,0.007,0.0,60.0,accounts
-both,1,0.5,polar,compute,europe,0.0,0.0,0.0,not tested
+both,1,0.5,meta,uses,usa,0.0,0.0,0.16,accounts
+both,1,0.5,microsoft,compute,usa,0.0,0.0,75.787,accounts
+both,1,0.5,musk,models,usa,0.0,0.0,12.951,not tested
+both,1,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.043,not tested
+both,1,0.5,nextdc,compute,australie,0.0,0.0,0.331,not tested
+both,1,0.5,nexus_dc,compute,usa,0.0,0.0,1.509,not tested
+both,1,0.5,nokia,hardware,europe,0.0,0.0,0.034,not tested
+both,1,0.5,nscale,compute,europe,0.207,0.0,3.309,concentration rule
+both,1,0.5,nvidia,hardware,usa,0.0,0.0,47.768,accounts
+both,1,0.5,openai,models,usa,0.0,0.0,0.001,not tested
+both,1,0.5,oracle,compute,usa,0.004,0.0,60.0,accounts
 both,1,0.5,prime_dc,compute,usa,0.0,0.0,0.001,not tested
-both,1,0.5,related_digital,compute,usa,0.0,0.0,0.015,not tested
-both,1,0.5,riot,compute,usa,0.0,0.0,2.026,not tested
-both,1,0.5,samsung,hardware,coree,0.0,0.0,2.437,not tested
-both,1,0.5,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.018,not tested
-both,1,0.5,sk_telecom,compute,coree,0.0,0.0,0.006,not tested
-both,1,0.5,skhynix,hardware,coree,0.0,0.0,2.406,not tested
-both,1,0.5,softbank,compute,japon,0.0,0.0,7.571,not tested
-both,1,0.5,southern_company,hardware,usa,0.0,0.0,1.61,not tested
-both,1,0.5,stack,compute,usa,0.0,0.0,0.016,not tested
-both,1,0.5,start_campus,compute,europe,0.226,0.0,0.035,concentration rule
-both,1,0.5,surge_ai,uses,usa,0.0,0.0,0.489,not tested
+both,1,0.5,related_digital,compute,usa,0.0,0.0,0.007,not tested
+both,1,0.5,riot,compute,usa,0.0,0.0,2.05,not tested
+both,1,0.5,samsung,hardware,coree,0.0,0.0,2.199,not tested
+both,1,0.5,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.016,not tested
+both,1,0.5,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
+both,1,0.5,skhynix,hardware,coree,0.0,0.0,2.197,not tested
+both,1,0.5,softbank,compute,japon,0.0,0.0,7.515,not tested
+both,1,0.5,southern_company,hardware,usa,0.0,0.0,1.623,not tested
+both,1,0.5,stack,compute,usa,0.0,0.0,0.01,not tested
+both,1,0.5,start_campus,compute,europe,0.207,0.0,0.033,concentration rule
+both,1,0.5,surge_ai,uses,usa,0.0,0.0,0.497,not tested
 both,1,0.5,tata,uses,inde,0.0,0.0,0.165,not tested
-both,1,0.5,tensorwave,compute,usa,1.0,0.0,5.321,concentration rule
-both,1,0.5,terawulf,compute,usa,0.0,0.0,1.863,accounts
-both,1,0.5,tsmc,hardware,taiwan,0.0,0.0,1.237,not tested
-both,1,0.5,vantage,compute,usa,0.0,0.0,0.045,not tested
+both,1,0.5,tensorwave,compute,usa,1.0,0.0,5.298,concentration rule
+both,1,0.5,terawulf,compute,usa,0.0,0.0,1.894,accounts
+both,1,0.5,tsmc,hardware,taiwan,0.0,0.0,1.05,not tested
+both,1,0.5,vantage,compute,usa,0.0,0.0,0.021,not tested
 both,1,0.5,vast_data,hardware,usa,0.0,0.0,0.002,not tested
-both,1,0.5,verne,compute,europe,0.0,0.0,0.006,not tested
-both,1,0.5,vicor,hardware,usa,0.0,0.0,0.038,not tested
+both,1,0.5,verne,compute,europe,0.0,0.0,0.005,not tested
+both,1,0.5,vicor,hardware,usa,0.0,0.0,0.039,not tested
 both,1,0.5,volta,compute,europe,1.0,0.0,1.667,concentration rule
-both,1,0.5,voltagrid,hardware,usa,0.0,0.0,0.012,not tested
-both,1,0.5,whitefiber,compute,usa,0.0,0.0,0.022,not tested
-both,1,0.0,advantest,hardware,japon,0.0,0.0,0.003,not tested
+both,1,0.5,voltagrid,hardware,usa,0.0,0.0,0.005,not tested
+both,1,0.5,whitefiber,compute,usa,0.0,0.0,0.02,not tested
+both,1,0.0,advantest,hardware,japon,0.0,0.0,0.005,not tested
 both,1,0.0,amazon,compute,usa,0.0,0.0,28.251,accounts
-both,1,0.0,amd,hardware,usa,0.002,0.0,23.822,accounts
+both,1,0.0,amd,hardware,usa,0.001,0.0,24.27,accounts
 both,1,0.0,anthropic,models,usa,0.0,0.0,0.0,not tested
-both,1,0.0,apple,uses,usa,0.0,0.0,0.612,not tested
-both,1,0.0,applied_digital,compute,usa,0.0,0.0,0.245,accounts
+both,1,0.0,apple,uses,usa,0.0,0.0,0.608,not tested
+both,1,0.0,applied_digital,compute,usa,0.0,0.0,0.227,accounts
 both,1,0.0,arista,hardware,usa,0.0,0.0,0.419,not tested
-both,1,0.0,arm,hardware,europe,0.0,0.0,0.112,not tested
+both,1,0.0,arm,hardware,europe,0.0,0.0,0.11,not tested
 both,1,0.0,ase_technology,hardware,taiwan,0.0,0.0,0.001,not tested
-both,1,0.0,atandt_s,hardware,europe,0.0,0.0,0.001,not tested
-both,1,0.0,atnorth,compute,europe,0.0,0.0,0.001,not tested
-both,1,0.0,avc,hardware,taiwan,0.0,0.0,0.008,not tested
+both,1,0.0,atandt_s,hardware,europe,0.0,0.0,0.0,not tested
+both,1,0.0,atnorth,compute,europe,0.0,0.0,0.0,not tested
+both,1,0.0,avc,hardware,taiwan,0.0,0.0,0.001,not tested
 both,1,0.0,bce,compute,canada,0.0,0.0,0.273,not tested
-both,1,0.0,bitdeer,compute,singapour,0.0,0.0,0.32,not tested
-both,1,0.0,bloom_energy,hardware,usa,0.0,0.0,0.073,not tested
-both,1,0.0,broadcom,hardware,usa,0.63,0.0,84.343,accounts
-both,1,0.0,browave,hardware,taiwan,0.0,0.0,0.011,not tested
+both,1,0.0,bitdeer,compute,singapour,0.0,0.0,0.311,not tested
+both,1,0.0,bloom_energy,hardware,usa,0.0,0.0,0.057,not tested
+both,1,0.0,broadcom,hardware,usa,0.6,0.0,83.61,accounts
+both,1,0.0,browave,hardware,taiwan,0.0,0.0,0.001,not tested
 both,1,0.0,bulk,compute,europe,0.0,0.0,0.013,not tested
-both,1,0.0,cerebras,hardware,usa,1.0,0.0,3.183,concentration rule
+both,1,0.0,cerebras,hardware,usa,1.0,0.0,3.176,concentration rule
 both,1,0.0,chenbro,hardware,taiwan,0.0,0.0,0.0,not tested
-both,1,0.0,chroma,hardware,taiwan,0.0,0.0,0.001,not tested
-both,1,0.0,cipher,compute,usa,0.0,0.0,0.41,accounts
+both,1,0.0,chroma,hardware,taiwan,0.0,0.0,0.002,not tested
+both,1,0.0,cipher,compute,usa,0.0,0.0,0.411,accounts
 both,1,0.0,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 both,1,0.0,cohere,models,canada,0.0,0.0,0.001,not tested
-both,1,0.0,coherent,hardware,usa,0.0,0.0,0.001,not tested
-both,1,0.0,coolit,hardware,canada,0.0,0.0,0.0,not tested
-both,1,0.0,core_scientific,compute,usa,0.249,0.0,0.232,accounts
-both,1,0.0,coreweave,compute,usa,0.265,0.0,3.499,accounts
+both,1,0.0,coherent,hardware,usa,0.0,0.0,0.002,not tested
+both,1,0.0,coolit,hardware,canada,0.0,0.0,0.01,not tested
+both,1,0.0,core_scientific,compute,usa,0.251,0.0,0.231,accounts
+both,1,0.0,coreweave,compute,usa,0.262,0.0,3.429,accounts
 both,1,0.0,corning,hardware,usa,0.0,0.0,0.0,not tested
-both,1,0.0,cotech,hardware,taiwan,0.0,0.0,0.001,not tested
-both,1,0.0,crusoe,compute,usa,0.008,0.0,0.145,concentration rule
+both,1,0.0,cotech,hardware,taiwan,0.0,0.0,0.0,not tested
+both,1,0.0,crusoe,compute,usa,0.001,0.0,0.141,concentration rule
 both,1,0.0,danfoss,hardware,europe,0.0,0.0,0.001,not tested
-both,1,0.0,dell,hardware,usa,0.0,0.0,1.544,not tested
-both,1,0.0,digital_realty,compute,usa,0.0,0.0,0.03,not tested
-both,1,0.0,doosan,hardware,coree,0.0,0.0,0.001,not tested
-both,1,0.0,dte_energy,hardware,usa,0.0,0.0,0.05,not tested
-both,1,0.0,eclairion,compute,europe,0.0,0.0,0.035,not tested
+both,1,0.0,dell,hardware,usa,0.0,0.0,1.661,not tested
+both,1,0.0,digital_realty,compute,usa,0.0,0.0,0.028,not tested
+both,1,0.0,doosan,hardware,coree,0.0,0.0,0.003,not tested
+both,1,0.0,dte_energy,hardware,usa,0.0,0.0,0.051,not tested
+both,1,0.0,eclairion,compute,europe,0.0,0.0,0.036,not tested
 both,1,0.0,ecodatacenter,compute,europe,0.0,0.0,0.004,not tested
 both,1,0.0,edgeconnex,compute,usa,0.0,0.0,0.03,not tested
 both,1,0.0,elaser,hardware,taiwan,0.0,0.0,0.004,not tested
-both,1,0.0,elite_material,hardware,taiwan,0.0,0.0,0.0,not tested
-both,1,0.0,energy_transfer,hardware,usa,0.0,0.0,0.054,not tested
-both,1,0.0,eoptolink,hardware,chine,0.0,0.0,0.001,not tested
+both,1,0.0,elite_material,hardware,taiwan,0.0,0.0,0.001,not tested
+both,1,0.0,energy_transfer,hardware,usa,0.0,0.0,0.051,not tested
+both,1,0.0,eoptolink,hardware,chine,0.0,0.0,0.002,not tested
 both,1,0.0,estruxture,compute,canada,0.0,0.0,0.031,not tested
-both,1,0.0,everwind,compute,canada,0.0,0.0,0.534,not tested
-both,1,0.0,fabrinet,hardware,asie_sud_est,0.0,0.0,0.002,not tested
-both,1,0.0,fluidstack,compute,europe,0.985,0.0,5.098,concentration rule
+both,1,0.0,everwind,compute,canada,0.0,0.0,0.525,not tested
+both,1,0.0,fabrinet,hardware,asie_sud_est,0.0,0.0,0.003,not tested
+both,1,0.0,fluidstack,compute,europe,0.988,0.0,5.408,concentration rule
 both,1,0.0,fositek,hardware,taiwan,0.0,0.0,0.0,not tested
-both,1,0.0,foxconn,hardware,taiwan,0.0,0.0,0.274,not tested
-both,1,0.0,fractile,hardware,europe,0.0,0.0,0.059,not tested
-both,1,0.0,g42,compute,golfe,0.0,0.0,0.471,not tested
-both,1,0.0,galaxy,compute,usa,0.0,0.0,0.265,accounts
+both,1,0.0,foxconn,hardware,taiwan,0.0,0.0,0.289,not tested
+both,1,0.0,fractile,hardware,europe,0.0,0.0,0.055,not tested
+both,1,0.0,g42,compute,golfe,0.0,0.0,0.476,not tested
+both,1,0.0,galaxy,compute,usa,0.0,0.0,0.262,accounts
 both,1,0.0,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
-both,1,0.0,ge_vernova,hardware,usa,0.0,0.0,0.002,not tested
+both,1,0.0,ge_vernova,hardware,usa,0.0,0.0,0.0,not tested
 both,1,0.0,global_switch,compute,europe,0.0,0.0,0.014,not tested
-both,1,0.0,globalfoundries,hardware,usa,0.0,0.0,0.001,not tested
-both,1,0.0,google,compute,usa,0.0,0.0,19.473,accounts
-both,1,0.0,groq,compute,usa,0.0,0.0,0.007,not tested
-both,1,0.0,hpe,hardware,usa,0.0,0.0,0.052,not tested
-both,1,0.0,hut8,compute,usa,0.058,0.0,0.507,concentration rule
+both,1,0.0,globalfoundries,hardware,usa,0.0,0.0,0.0,not tested
+both,1,0.0,google,compute,usa,0.0,0.0,19.393,accounts
+both,1,0.0,groq,compute,usa,0.0,0.0,0.008,not tested
+both,1,0.0,hpe,hardware,usa,0.0,0.0,0.06,not tested
+both,1,0.0,hut8,compute,usa,0.06,0.0,0.511,concentration rule
 both,1,0.0,ibiden,hardware,japon,0.0,0.0,0.002,not tested
 both,1,0.0,innolight,hardware,chine,0.0,0.0,0.002,not tested
-both,1,0.0,intel,hardware,usa,0.0,0.0,0.002,not tested
-both,1,0.0,iren,compute,australie,0.0,0.0,0.122,accounts
+both,1,0.0,intel,hardware,usa,0.0,0.0,0.003,not tested
+both,1,0.0,iren,compute,australie,0.0,0.0,0.121,accounts
 both,1,0.0,isc,hardware,coree,0.0,0.0,0.0,not tested
 both,1,0.0,isu_petasys,hardware,coree,0.0,0.0,0.0,not tested
-both,1,0.0,king_slide,hardware,taiwan,0.0,0.0,0.0,not tested
+both,1,0.0,king_slide,hardware,taiwan,0.0,0.0,0.016,not tested
 both,1,0.0,kinsus,hardware,taiwan,0.0,0.0,0.001,not tested
 both,1,0.0,kyec,hardware,taiwan,0.0,0.0,0.001,not tested
-both,1,0.0,lambda,compute,usa,1.0,0.0,9.65,concentration rule
-both,1,0.0,lenovo,hardware,chine,0.0,0.0,0.002,not tested
-both,1,0.0,lotes,hardware,taiwan,0.0,0.0,0.004,not tested
+both,1,0.0,lambda,compute,usa,1.0,0.0,9.51,concentration rule
+both,1,0.0,lenovo,hardware,chine,0.0,0.0,0.003,not tested
+both,1,0.0,lotes,hardware,taiwan,0.0,0.0,0.011,not tested
 both,1,0.0,macquarie_technology,compute,australie,0.0,0.0,0.133,not tested
-both,1,0.0,mega_or,compute,israel,0.0,0.0,0.001,not tested
+both,1,0.0,mega_or,compute,israel,0.0,0.0,0.0,not tested
 both,1,0.0,mercor,uses,usa,0.0,0.0,0.299,not tested
 both,1,0.0,merlin,compute,europe,0.0,0.0,0.013,not tested
-both,1,0.0,meta,uses,usa,0.0,0.0,0.165,accounts
-both,1,0.0,micron,hardware,usa,0.0,0.0,0.022,not tested
-both,1,0.0,microsoft,compute,usa,0.0,0.0,75.892,accounts
-both,1,0.0,monolithic_power,hardware,usa,0.0,0.0,0.002,not tested
+both,1,0.0,meta,uses,usa,0.0,0.0,0.161,accounts
+both,1,0.0,micron,hardware,usa,0.0,0.0,0.036,not tested
+both,1,0.0,microsoft,compute,usa,0.0,0.0,77.179,accounts
+both,1,0.0,monolithic_power,hardware,usa,0.0,0.0,0.001,not tested
 both,1,0.0,mpi,hardware,taiwan,0.0,0.0,0.0,not tested
-both,1,0.0,musk,models,usa,0.0,0.0,12.684,not tested
-both,1,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.26,not tested
-both,1,0.0,nextdc,compute,australie,0.0,0.0,0.321,not tested
-both,1,0.0,nexus_dc,compute,usa,0.0,0.0,1.521,not tested
-both,1,0.0,nittobo,hardware,japon,0.0,0.0,0.001,not tested
-both,1,0.0,nokia,hardware,europe,0.0,0.0,0.028,not tested
-both,1,0.0,nscale,compute,europe,0.173,0.0,3.258,concentration rule
-both,1,0.0,nvidia,hardware,usa,0.002,0.0,50.929,accounts
-both,1,0.0,openai,models,usa,0.0,0.0,0.027,not tested
-both,1,0.0,oracle,compute,usa,0.07,0.0,60.001,accounts
-both,1,0.0,polar,compute,europe,0.0,0.0,0.001,not tested
-both,1,0.0,poolside,models,europe,0.0,0.0,0.01,not tested
-both,1,0.0,prime_dc,compute,usa,0.0,0.0,0.026,not tested
-both,1,0.0,related_digital,compute,usa,0.0,0.0,0.156,not tested
-both,1,0.0,riot,compute,usa,0.0,0.0,2.059,not tested
-both,1,0.0,samsung,hardware,coree,0.0,0.0,5.721,not tested
-both,1,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.106,not tested
+both,1,0.0,musk,models,usa,0.0,0.0,13.211,not tested
+both,1,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.256,not tested
+both,1,0.0,nextdc,compute,australie,0.0,0.0,0.327,not tested
+both,1,0.0,nexus_dc,compute,usa,0.0,0.0,1.544,not tested
+both,1,0.0,nittobo,hardware,japon,0.0,0.0,0.044,not tested
+both,1,0.0,nokia,hardware,europe,0.0,0.0,0.036,not tested
+both,1,0.0,nscale,compute,europe,0.223,0.0,3.289,concentration rule
+both,1,0.0,nvidia,hardware,usa,0.003,0.0,49.516,accounts
+both,1,0.0,openai,models,usa,0.0,0.0,0.022,not tested
+both,1,0.0,oracle,compute,usa,0.067,0.0,60.002,accounts
+both,1,0.0,polar,compute,europe,0.0,0.0,0.0,not tested
+both,1,0.0,poolside,models,europe,0.0,0.0,0.015,not tested
+both,1,0.0,prime_dc,compute,usa,0.0,0.0,0.025,not tested
+both,1,0.0,related_digital,compute,usa,0.0,0.0,0.124,not tested
+both,1,0.0,riot,compute,usa,0.0,0.0,2.049,not tested
+both,1,0.0,samsung,hardware,coree,0.0,0.0,5.763,not tested
+both,1,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.098,not tested
 both,1,0.0,sanmina,hardware,usa,0.0,0.0,0.001,not tested
 both,1,0.0,sharonai,compute,usa,0.0,0.0,0.001,not tested
 both,1,0.0,sk_telecom,compute,coree,0.0,0.0,0.006,not tested
-both,1,0.0,skhynix,hardware,coree,0.0,0.0,5.931,not tested
-both,1,0.0,softbank,compute,japon,0.0,0.0,7.574,not tested
-both,1,0.0,southern_company,hardware,usa,0.0,0.0,1.614,not tested
-both,1,0.0,stack,compute,usa,0.0,0.0,0.143,not tested
-both,1,0.0,start_campus,compute,europe,0.173,0.0,0.028,concentration rule
+both,1,0.0,skhynix,hardware,coree,0.0,0.0,5.6,not tested
+both,1,0.0,softbank,compute,japon,0.0,0.0,7.515,not tested
+both,1,0.0,southern_company,hardware,usa,0.0,0.0,1.619,not tested
+both,1,0.0,stack,compute,usa,0.0,0.0,0.138,not tested
+both,1,0.0,start_campus,compute,europe,0.223,0.0,0.034,concentration rule
 both,1,0.0,sumitomo_electric,hardware,japon,0.0,0.0,0.001,not tested
 both,1,0.0,sunonwealth,hardware,taiwan,0.0,0.0,0.001,not tested
-both,1,0.0,surge_ai,uses,usa,0.0,0.0,0.489,not tested
+both,1,0.0,surge_ai,uses,usa,0.0,0.0,0.501,not tested
 both,1,0.0,tata,uses,inde,0.0,0.0,0.166,not tested
-both,1,0.0,tensorwave,compute,usa,1.0,0.0,5.38,concentration rule
-both,1,0.0,terawulf,compute,usa,0.0,0.0,1.877,accounts
-both,1,0.0,tongfu,hardware,chine,0.0,0.0,0.002,not tested
-both,1,0.0,tract,compute,usa,0.0,0.0,0.001,not tested
-both,1,0.0,tsmc,hardware,taiwan,0.0,0.0,6.504,not tested
+both,1,0.0,tensorwave,compute,usa,1.0,0.0,5.256,concentration rule
+both,1,0.0,terawulf,compute,usa,0.0,0.0,1.878,accounts
+both,1,0.0,tongfu,hardware,chine,0.0,0.0,0.003,not tested
+both,1,0.0,tract,compute,usa,0.0,0.0,0.002,not tested
+both,1,0.0,tsmc,hardware,taiwan,0.0,0.0,5.878,not tested
 both,1,0.0,unimicron,hardware,taiwan,0.0,0.0,0.0,not tested
-both,1,0.0,vantage,compute,usa,0.0,0.0,0.335,not tested
-both,1,0.0,vast_data,hardware,usa,0.0,0.0,0.062,not tested
-both,1,0.0,verne,compute,europe,0.0,0.0,0.004,not tested
-both,1,0.0,vicor,hardware,usa,0.0,0.0,0.037,not tested
-both,1,0.0,victory_giant,hardware,chine,0.0,0.0,0.001,not tested
+both,1,0.0,vantage,compute,usa,0.0,0.0,0.292,not tested
+both,1,0.0,vast_data,hardware,usa,0.0,0.0,0.061,not tested
+both,1,0.0,verne,compute,europe,0.0,0.0,0.005,not tested
+both,1,0.0,vicor,hardware,usa,0.0,0.0,0.039,not tested
+both,1,0.0,victory_giant,hardware,chine,0.0,0.0,0.0,not tested
 both,1,0.0,volta,compute,europe,1.0,0.0,1.667,concentration rule
-both,1,0.0,voltagrid,hardware,usa,0.0,0.0,0.107,not tested
-both,1,0.0,whitefiber,compute,usa,0.0,0.0,0.017,not tested
-both,1,0.0,winway,hardware,taiwan,0.0,0.0,0.0,not tested
-both,1,0.0,wistron,hardware,taiwan,0.0,0.0,0.007,not tested
-both,1,0.0,yotta,compute,inde,0.0,0.0,0.0,concentration rule
-both,2,1.0,aes,hardware,taiwan,0.0,0.0,0.001,not tested
-both,2,1.0,amazon,compute,usa,0.0,0.0,28.251,accounts
-both,2,1.0,amd,hardware,usa,0.002,0.0,23.637,accounts
-both,2,1.0,anthropic,models,usa,0.0,0.0,0.002,not tested
-both,2,1.0,apple,uses,usa,0.0,0.0,0.594,not tested
-both,2,1.0,applied_digital,compute,usa,0.0,0.0,0.009,accounts
-both,2,1.0,applied_optoelectronics,hardware,usa,0.0,0.0,0.0,not tested
-both,2,1.0,arista,hardware,usa,0.0,0.0,0.388,not tested
-both,2,1.0,arm,hardware,europe,0.0,0.0,0.11,not tested
+both,1,0.0,voltagrid,hardware,usa,0.0,0.0,0.097,not tested
+both,1,0.0,whitefiber,compute,usa,0.0,0.0,0.02,not tested
+both,1,0.0,winway,hardware,taiwan,0.0,0.0,0.001,not tested
+both,1,0.0,wistron,hardware,taiwan,0.0,0.0,0.01,not tested
+both,1,0.0,yotta,compute,inde,0.001,0.0,0.001,concentration rule
+both,2,1.0,amazon,compute,usa,0.0,0.0,28.25,accounts
+both,2,1.0,amd,hardware,usa,0.001,0.0,23.632,accounts
+both,2,1.0,anthropic,models,usa,0.0,0.0,0.0,not tested
+both,2,1.0,apple,uses,usa,0.0,0.0,0.61,not tested
+both,2,1.0,applied_digital,compute,usa,0.0,0.0,0.004,accounts
+both,2,1.0,arista,hardware,usa,0.0,0.0,0.387,not tested
+both,2,1.0,arm,hardware,europe,0.0,0.0,0.108,not tested
 both,2,1.0,atandt_s,hardware,europe,0.0,0.0,0.001,not tested
 both,2,1.0,atnorth,compute,europe,0.0,0.0,0.0,not tested
-both,2,1.0,bce,compute,canada,0.0,0.0,0.226,not tested
-both,2,1.0,bfl,models,europe,0.0,0.0,0.0,not tested
+both,2,1.0,bce,compute,canada,0.0,0.0,0.225,not tested
 both,2,1.0,bitdeer,compute,singapour,0.0,0.0,0.313,not tested
-both,2,1.0,bloom_energy,hardware,usa,0.0,0.0,0.013,not tested
-both,2,1.0,broadcom,hardware,usa,0.045,0.0,83.837,accounts
+both,2,1.0,bloom_energy,hardware,usa,0.0,0.0,0.009,not tested
+both,2,1.0,broadcom,hardware,usa,0.039,0.0,84.715,accounts
 both,2,1.0,bulk,compute,europe,0.0,0.0,0.0,not tested
-both,2,1.0,cerebras,hardware,usa,1.0,0.0,3.245,concentration rule
-both,2,1.0,cipher,compute,usa,0.0,0.0,0.413,accounts
-both,2,1.0,cisco,hardware,usa,0.0,0.0,0.001,not tested
+both,2,1.0,cerebras,hardware,usa,1.0,0.0,3.145,concentration rule
+both,2,1.0,cipher,compute,usa,0.0,0.0,0.405,accounts
 both,2,1.0,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 both,2,1.0,cohere,models,canada,0.0,0.0,0.0,not tested
-both,2,1.0,constellation,hardware,usa,0.0,0.0,0.001,not tested
-both,2,1.0,core_scientific,compute,usa,0.0,0.0,0.004,accounts
-both,2,1.0,coreweave,compute,usa,0.003,0.0,3.396,accounts
-both,2,1.0,crusoe,compute,usa,0.002,0.0,0.034,concentration rule
-both,2,1.0,cyrusone,compute,usa,0.0,0.0,0.0,not tested
-both,2,1.0,dell,hardware,usa,0.0,0.0,0.158,not tested
-both,2,1.0,digital_realty,compute,usa,0.0,0.0,0.006,not tested
-both,2,1.0,dte_energy,hardware,usa,0.0,0.0,0.009,not tested
-both,2,1.0,du,compute,golfe,0.0,0.0,0.0,not tested
-both,2,1.0,duke_energy,hardware,usa,0.0,0.0,0.001,not tested
-both,2,1.0,eclairion,compute,europe,0.0,0.0,0.035,not tested
+both,2,1.0,core_scientific,compute,usa,0.0,0.0,0.001,accounts
+both,2,1.0,coreweave,compute,usa,0.001,0.0,3.563,accounts
+both,2,1.0,crusoe,compute,usa,0.001,0.0,0.026,concentration rule
+both,2,1.0,dell,hardware,usa,0.0,0.0,0.144,not tested
+both,2,1.0,digital_realty,compute,usa,0.0,0.0,0.005,not tested
+both,2,1.0,dte_energy,hardware,usa,0.0,0.0,0.01,not tested
+both,2,1.0,eclairion,compute,europe,0.0,0.0,0.036,not tested
 both,2,1.0,ecodatacenter,compute,europe,0.0,0.0,0.0,not tested
 both,2,1.0,edgeconnex,compute,usa,0.0,0.0,0.0,not tested
 both,2,1.0,elaser,hardware,taiwan,0.0,0.0,0.001,not tested
-both,2,1.0,energy_transfer,hardware,usa,0.0,0.0,0.01,not tested
+both,2,1.0,energy_transfer,hardware,usa,0.0,0.0,0.011,not tested
 both,2,1.0,estruxture,compute,canada,0.0,0.0,0.0,not tested
-both,2,1.0,everwind,compute,canada,0.0,0.0,0.533,not tested
-both,2,1.0,fluidstack,compute,europe,0.985,0.0,5.217,concentration rule
-both,2,1.0,foxconn,hardware,taiwan,0.0,0.0,0.053,not tested
-both,2,1.0,fractile,hardware,europe,0.0,0.0,0.057,not tested
-both,2,1.0,g42,compute,golfe,0.0,0.0,0.443,not tested
-both,2,1.0,galaxy,compute,usa,0.0,0.0,0.003,accounts
+both,2,1.0,everwind,compute,canada,0.0,0.0,0.534,not tested
+both,2,1.0,fluidstack,compute,europe,0.988,0.0,5.333,concentration rule
+both,2,1.0,foxconn,hardware,taiwan,0.0,0.0,0.048,not tested
+both,2,1.0,fractile,hardware,europe,0.0,0.0,0.059,not tested
+both,2,1.0,g42,compute,golfe,0.0,0.0,0.438,not tested
+both,2,1.0,galaxy,compute,usa,0.0,0.0,0.001,accounts
 both,2,1.0,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
-both,2,1.0,ge_vernova,hardware,usa,0.0,0.0,0.001,not tested
+both,2,1.0,ge_vernova,hardware,usa,0.0,0.0,0.0,not tested
 both,2,1.0,global_switch,compute,europe,0.0,0.0,0.0,not tested
-both,2,1.0,globalfoundries,hardware,usa,0.0,0.0,0.001,not tested
-both,2,1.0,google,compute,usa,0.0,0.0,18.872,accounts
-both,2,1.0,gulf_development,compute,asie_sud_est,0.0,0.0,0.0,not tested
-both,2,1.0,helion,hardware,usa,0.0,0.0,0.0,not tested
-both,2,1.0,hpe,hardware,usa,0.0,0.0,0.01,not tested
-both,2,1.0,hut8,compute,usa,0.057,0.0,0.498,concentration rule
-both,2,1.0,intel,hardware,usa,0.0,0.0,0.001,not tested
-both,2,1.0,iren,compute,australie,0.0,0.0,0.12,accounts
-both,2,1.0,isu_petasys,hardware,coree,0.0,0.0,0.0,not tested
-both,2,1.0,kt,compute,coree,0.0,0.0,0.0,not tested
-both,2,1.0,lambda,compute,usa,1.0,0.0,9.724,concentration rule
+both,2,1.0,globalfoundries,hardware,usa,0.0,0.0,0.0,not tested
+both,2,1.0,google,compute,usa,0.0,0.0,18.865,accounts
+both,2,1.0,hpe,hardware,usa,0.0,0.0,0.016,not tested
+both,2,1.0,hut8,compute,usa,0.051,0.0,0.511,concentration rule
+both,2,1.0,iren,compute,australie,0.0,0.0,0.118,accounts
+both,2,1.0,lambda,compute,usa,1.0,0.0,9.457,concentration rule
 both,2,1.0,lenovo,hardware,chine,0.0,0.0,0.002,not tested
-both,2,1.0,macquarie_technology,compute,australie,0.0,0.0,0.131,not tested
+both,2,1.0,macquarie_technology,compute,australie,0.0,0.0,0.133,not tested
 both,2,1.0,mega_or,compute,israel,0.0,0.0,0.0,not tested
 both,2,1.0,mercor,uses,usa,0.0,0.0,0.296,not tested
 both,2,1.0,merlin,compute,europe,0.0,0.0,0.0,not tested
 both,2,1.0,meta,uses,usa,0.0,0.0,0.164,accounts
-both,2,1.0,micron,hardware,usa,0.0,0.0,0.005,not tested
-both,2,1.0,microsoft,compute,usa,0.001,0.0,76.919,accounts
-both,2,1.0,mistral,models,europe,0.0,0.0,0.0,not tested
-both,2,1.0,musk,models,usa,0.0,0.0,12.686,not tested
-both,2,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.019,not tested
-both,2,1.0,nebius,compute,europe,0.0,0.0,0.003,accounts
-both,2,1.0,nextdc,compute,australie,0.0,0.0,0.333,not tested
-both,2,1.0,nexus_dc,compute,usa,0.0,0.0,1.542,not tested
-both,2,1.0,nokia,hardware,europe,0.0,0.0,0.034,not tested
-both,2,1.0,nscale,compute,europe,0.205,0.0,3.206,concentration rule
-both,2,1.0,nvidia,hardware,usa,0.0,0.0,49.097,accounts
-both,2,1.0,openai,models,usa,0.0,0.0,0.005,not tested
-both,2,1.0,oracle,compute,usa,0.014,0.0,60.001,accounts
+both,2,1.0,micron,hardware,usa,0.0,0.0,0.004,not tested
+both,2,1.0,microsoft,compute,usa,0.0,0.0,76.92,accounts
+both,2,1.0,musk,models,usa,0.0,0.0,12.657,not tested
+both,2,1.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.017,not tested
+both,2,1.0,nextdc,compute,australie,0.0,0.0,0.324,not tested
+both,2,1.0,nexus_dc,compute,usa,0.0,0.0,1.495,not tested
+both,2,1.0,nokia,hardware,europe,0.0,0.0,0.033,not tested
+both,2,1.0,nscale,compute,europe,0.208,0.0,3.197,concentration rule
+both,2,1.0,nvidia,hardware,usa,0.0,0.0,47.298,accounts
+both,2,1.0,openai,models,usa,0.0,0.0,0.004,not tested
+both,2,1.0,oracle,compute,usa,0.012,0.0,60.0,accounts
 both,2,1.0,polar,compute,europe,0.0,0.0,0.0,not tested
 both,2,1.0,prime_dc,compute,usa,0.0,0.0,0.0,not tested
-both,2,1.0,pure_dc,compute,europe,0.0,0.0,0.0,not tested
-both,2,1.0,qts,compute,usa,0.0,0.0,0.001,not tested
-both,2,1.0,related_digital,compute,usa,0.0,0.0,0.033,not tested
-both,2,1.0,riot,compute,usa,0.0,0.0,2.022,not tested
-both,2,1.0,samsung,hardware,coree,0.0,0.0,1.97,not tested
-both,2,1.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.008,not tested
-both,2,1.0,sanmina,hardware,usa,0.0,0.0,0.003,not tested
-both,2,1.0,scale,uses,usa,0.0,0.0,0.0,not tested
+both,2,1.0,related_digital,compute,usa,0.0,0.0,0.019,not tested
+both,2,1.0,riot,compute,usa,0.0,0.0,2.034,not tested
+both,2,1.0,samsung,hardware,coree,0.0,0.0,1.917,not tested
+both,2,1.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.007,not tested
+both,2,1.0,sanmina,hardware,usa,0.0,0.0,0.001,not tested
 both,2,1.0,sk_telecom,compute,coree,0.0,0.0,0.006,not tested
-both,2,1.0,skhynix,hardware,coree,0.0,0.0,1.988,not tested
-both,2,1.0,softbank,compute,japon,0.0,0.0,7.66,not tested
-both,2,1.0,southern_company,hardware,usa,0.0,0.0,1.627,not tested
-both,2,1.0,stack,compute,usa,0.0,0.0,0.035,not tested
-both,2,1.0,start_campus,compute,europe,0.205,0.0,0.032,concentration rule
-both,2,1.0,stc,compute,golfe,0.0,0.0,0.0,not tested
-both,2,1.0,surge_ai,uses,usa,0.0,0.0,0.5,not tested
-both,2,1.0,tata,uses,inde,0.0,0.0,0.163,not tested
-both,2,1.0,tensorwave,compute,usa,1.0,0.0,5.316,concentration rule
-both,2,1.0,terawulf,compute,usa,0.0,0.0,1.899,accounts
-both,2,1.0,tongfu,hardware,chine,0.0,0.0,0.004,not tested
-both,2,1.0,tsmc,hardware,taiwan,0.0,0.0,0.717,not tested
-both,2,1.0,vantage,compute,usa,0.0,0.0,0.079,not tested
-both,2,1.0,vast_data,hardware,usa,0.0,0.0,0.001,not tested
+both,2,1.0,skhynix,hardware,coree,0.0,0.0,1.877,not tested
+both,2,1.0,softbank,compute,japon,0.0,0.0,7.733,not tested
+both,2,1.0,southern_company,hardware,usa,0.0,0.0,1.668,not tested
+both,2,1.0,stack,compute,usa,0.0,0.0,0.03,not tested
+both,2,1.0,start_campus,compute,europe,0.208,0.0,0.032,concentration rule
+both,2,1.0,surge_ai,uses,usa,0.0,0.0,0.494,not tested
+both,2,1.0,tata,uses,inde,0.0,0.0,0.162,not tested
+both,2,1.0,tensorwave,compute,usa,1.0,0.0,5.343,concentration rule
+both,2,1.0,terawulf,compute,usa,0.0,0.0,1.868,accounts
+both,2,1.0,tongfu,hardware,chine,0.0,0.0,0.003,not tested
+both,2,1.0,tsmc,hardware,taiwan,0.0,0.0,0.55,not tested
+both,2,1.0,vantage,compute,usa,0.0,0.0,0.055,not tested
+both,2,1.0,vast_data,hardware,usa,0.0,0.0,0.0,not tested
 both,2,1.0,verne,compute,europe,0.0,0.0,0.005,not tested
 both,2,1.0,vicor,hardware,usa,0.0,0.0,0.038,not tested
 both,2,1.0,volta,compute,europe,1.0,0.0,1.667,concentration rule
-both,2,1.0,voltagrid,hardware,usa,0.0,0.0,0.026,not tested
-both,2,1.0,whitefiber,compute,usa,0.0,0.0,0.019,not tested
-both,2,1.0,wistron,hardware,taiwan,0.0,0.0,0.001,not tested
-both,2,1.0,wiwynn,hardware,taiwan,0.0,0.0,0.001,not tested
+both,2,1.0,voltagrid,hardware,usa,0.0,0.0,0.013,not tested
+both,2,1.0,whitefiber,compute,usa,0.0,0.0,0.021,not tested
+both,2,1.0,wistron,hardware,taiwan,0.0,0.0,0.0,not tested
 both,2,0.5,amazon,compute,usa,0.0,0.0,28.25,accounts
-both,2,0.5,amd,hardware,usa,0.005,0.0,23.971,accounts
+both,2,0.5,amd,hardware,usa,0.006,0.0,24.202,accounts
 both,2,0.5,anthropic,models,usa,0.0,0.0,0.0,not tested
-both,2,0.5,apple,uses,usa,0.0,0.0,0.598,not tested
-both,2,0.5,applied_digital,compute,usa,0.0,0.0,0.07,accounts
-both,2,0.5,arista,hardware,usa,0.0,0.0,0.406,not tested
-both,2,0.5,arm,hardware,europe,0.0,0.0,0.109,not tested
+both,2,0.5,apple,uses,usa,0.0,0.0,0.599,not tested
+both,2,0.5,applied_digital,compute,usa,0.0,0.0,0.103,accounts
+both,2,0.5,arista,hardware,usa,0.0,0.0,0.415,not tested
+both,2,0.5,arm,hardware,europe,0.0,0.0,0.11,not tested
 both,2,0.5,atandt_s,hardware,europe,0.0,0.0,0.004,not tested
 both,2,0.5,atnorth,compute,europe,0.0,0.0,0.0,not tested
-both,2,0.5,bce,compute,canada,0.0,0.0,0.226,not tested
-both,2,0.5,bitdeer,compute,singapour,0.0,0.0,0.318,not tested
-both,2,0.5,bloom_energy,hardware,usa,0.0,0.0,0.066,not tested
-both,2,0.5,broadcom,hardware,usa,0.101,0.0,85.236,accounts
-both,2,0.5,bulk,compute,europe,0.0,0.0,0.003,not tested
-both,2,0.5,cerebras,hardware,usa,1.0,0.0,3.144,concentration rule
-both,2,0.5,cipher,compute,usa,0.0,0.0,0.406,accounts
+both,2,0.5,bce,compute,canada,0.0,0.0,0.234,not tested
+both,2,0.5,bitdeer,compute,singapour,0.0,0.0,0.316,not tested
+both,2,0.5,bloom_energy,hardware,usa,0.0,0.0,0.068,not tested
+both,2,0.5,broadcom,hardware,usa,0.078,0.0,86.876,accounts
+both,2,0.5,bulk,compute,europe,0.0,0.0,0.004,not tested
+both,2,0.5,cerebras,hardware,usa,1.0,0.0,3.138,concentration rule
+both,2,0.5,cipher,compute,usa,0.002,0.0,0.412,accounts
 both,2,0.5,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 both,2,0.5,cohere,models,canada,0.0,0.0,0.001,not tested
-both,2,0.5,core_scientific,compute,usa,0.001,0.0,0.058,accounts
-both,2,0.5,coreweave,compute,usa,0.059,0.0,3.379,accounts
-both,2,0.5,crusoe,compute,usa,0.003,0.0,0.129,concentration rule
-both,2,0.5,dell,hardware,usa,0.0,0.0,0.587,not tested
-both,2,0.5,digital_realty,compute,usa,0.0,0.0,0.028,not tested
-both,2,0.5,dte_energy,hardware,usa,0.0,0.0,0.053,not tested
-both,2,0.5,eclairion,compute,europe,0.0,0.0,0.036,not tested
+both,2,0.5,core_scientific,compute,usa,0.002,0.0,0.078,accounts
+both,2,0.5,coreweave,compute,usa,0.082,0.0,3.357,accounts
+both,2,0.5,crusoe,compute,usa,0.006,0.0,0.156,concentration rule
+both,2,0.5,dell,hardware,usa,0.0,0.0,0.73,not tested
+both,2,0.5,digital_realty,compute,usa,0.0,0.0,0.033,not tested
+both,2,0.5,dte_energy,hardware,usa,0.0,0.0,0.057,not tested
+both,2,0.5,eclairion,compute,europe,0.0,0.0,0.035,not tested
 both,2,0.5,ecodatacenter,compute,europe,0.0,0.0,0.001,not tested
-both,2,0.5,edgeconnex,compute,usa,0.0,0.0,0.006,not tested
+both,2,0.5,edgeconnex,compute,usa,0.0,0.0,0.008,not tested
 both,2,0.5,elaser,hardware,taiwan,0.0,0.0,0.004,not tested
-both,2,0.5,energy_transfer,hardware,usa,0.0,0.0,0.045,not tested
-both,2,0.5,estruxture,compute,canada,0.0,0.0,0.008,not tested
-both,2,0.5,everwind,compute,canada,0.0,0.0,0.528,not tested
-both,2,0.5,fluidstack,compute,europe,0.989,0.0,5.239,concentration rule
-both,2,0.5,foxconn,hardware,taiwan,0.0,0.0,0.243,not tested
-both,2,0.5,fractile,hardware,europe,0.0,0.0,0.058,not tested
-both,2,0.5,g42,compute,golfe,0.0,0.0,0.462,not tested
-both,2,0.5,galaxy,compute,usa,0.0,0.0,0.059,accounts
+both,2,0.5,energy_transfer,hardware,usa,0.0,0.0,0.064,not tested
+both,2,0.5,estruxture,compute,canada,0.0,0.0,0.01,not tested
+both,2,0.5,everwind,compute,canada,0.0,0.0,0.521,not tested
+both,2,0.5,fluidstack,compute,europe,0.983,0.0,5.365,concentration rule
+both,2,0.5,foxconn,hardware,taiwan,0.0,0.0,0.338,not tested
+both,2,0.5,fractile,hardware,europe,0.0,0.0,0.057,not tested
+both,2,0.5,g42,compute,golfe,0.0,0.0,0.507,not tested
+both,2,0.5,galaxy,compute,usa,0.0,0.0,0.082,accounts
 both,2,0.5,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
 both,2,0.5,ge_vernova,hardware,usa,0.0,0.0,0.001,not tested
-both,2,0.5,global_switch,compute,europe,0.0,0.0,0.003,not tested
+both,2,0.5,global_switch,compute,europe,0.0,0.0,0.004,not tested
 both,2,0.5,globalfoundries,hardware,usa,0.0,0.0,0.001,not tested
-both,2,0.5,google,compute,usa,0.0,0.0,19.389,accounts
-both,2,0.5,hpe,hardware,usa,0.0,0.0,0.05,not tested
-both,2,0.5,hut8,compute,usa,0.052,0.0,0.505,concentration rule
-both,2,0.5,iren,compute,australie,0.0,0.0,0.115,accounts
-both,2,0.5,lambda,compute,usa,1.0,0.0,9.458,concentration rule
-both,2,0.5,lenovo,hardware,chine,0.0,0.0,0.003,not tested
+both,2,0.5,google,compute,usa,0.0,0.0,19.499,accounts
+both,2,0.5,hpe,hardware,usa,0.0,0.0,0.071,not tested
+both,2,0.5,hut8,compute,usa,0.045,0.0,0.495,concentration rule
+both,2,0.5,iren,compute,australie,0.0,0.0,0.119,accounts
+both,2,0.5,lambda,compute,usa,1.0,0.0,9.705,concentration rule
+both,2,0.5,lenovo,hardware,chine,0.0,0.0,0.002,not tested
 both,2,0.5,macquarie_technology,compute,australie,0.0,0.0,0.131,not tested
-both,2,0.5,mega_or,compute,israel,0.0,0.0,0.0,not tested
-both,2,0.5,mercor,uses,usa,0.0,0.0,0.298,not tested
-both,2,0.5,merlin,compute,europe,0.0,0.0,0.003,not tested
-both,2,0.5,meta,uses,usa,0.0,0.0,0.165,accounts
-both,2,0.5,micron,hardware,usa,0.0,0.0,0.009,not tested
-both,2,0.5,microsoft,compute,usa,0.0,0.0,76.709,accounts
-both,2,0.5,musk,models,usa,0.0,0.0,12.127,not tested
-both,2,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.044,not tested
-both,2,0.5,nextdc,compute,australie,0.0,0.0,0.341,not tested
-both,2,0.5,nexus_dc,compute,usa,0.0,0.0,1.544,not tested
+both,2,0.5,mega_or,compute,israel,0.0,0.0,0.001,not tested
+both,2,0.5,mercor,uses,usa,0.0,0.0,0.299,not tested
+both,2,0.5,merlin,compute,europe,0.0,0.0,0.004,not tested
+both,2,0.5,meta,uses,usa,0.0,0.0,0.158,accounts
+both,2,0.5,micron,hardware,usa,0.0,0.0,0.013,not tested
+both,2,0.5,microsoft,compute,usa,0.0,0.0,74.54,accounts
+both,2,0.5,musk,models,usa,0.0,0.0,12.727,not tested
+both,2,0.5,nanya_pcb,hardware,taiwan,0.0,0.0,0.037,not tested
+both,2,0.5,nextdc,compute,australie,0.0,0.0,0.325,not tested
+both,2,0.5,nexus_dc,compute,usa,0.0,0.0,1.498,not tested
 both,2,0.5,nokia,hardware,europe,0.0,0.0,0.034,not tested
-both,2,0.5,nscale,compute,europe,0.225,0.0,3.387,concentration rule
-both,2,0.5,nvidia,hardware,usa,0.0,0.0,49.332,accounts
-both,2,0.5,openai,models,usa,0.0,0.0,0.021,not tested
-both,2,0.5,oracle,compute,usa,0.066,0.0,60.0,accounts
-both,2,0.5,polar,compute,europe,0.0,0.0,0.0,not tested
-both,2,0.5,prime_dc,compute,usa,0.0,0.0,0.007,not tested
-both,2,0.5,related_digital,compute,usa,0.0,0.0,0.16,not tested
-both,2,0.5,riot,compute,usa,0.0,0.0,2.083,not tested
-both,2,0.5,samsung,hardware,coree,0.0,0.0,2.342,not tested
-both,2,0.5,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.016,not tested
-both,2,0.5,sanmina,hardware,usa,0.0,0.0,0.002,not tested
+both,2,0.5,nscale,compute,europe,0.198,0.0,3.259,concentration rule
+both,2,0.5,nvidia,hardware,usa,0.0,0.0,49.946,accounts
+both,2,0.5,openai,models,usa,0.0,0.0,0.028,not tested
+both,2,0.5,oracle,compute,usa,0.079,0.0,60.0,accounts
+both,2,0.5,polar,compute,europe,0.0,0.0,0.001,not tested
+both,2,0.5,prime_dc,compute,usa,0.0,0.0,0.009,not tested
+both,2,0.5,related_digital,compute,usa,0.0,0.0,0.138,not tested
+both,2,0.5,riot,compute,usa,0.0,0.0,2.097,not tested
+both,2,0.5,samsung,hardware,coree,0.0,0.0,2.19,not tested
+both,2,0.5,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.014,not tested
+both,2,0.5,sanmina,hardware,usa,0.0,0.0,0.007,not tested
 both,2,0.5,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
-both,2,0.5,skhynix,hardware,coree,0.0,0.0,2.396,not tested
-both,2,0.5,softbank,compute,japon,0.0,0.0,7.77,not tested
-both,2,0.5,southern_company,hardware,usa,0.0,0.0,1.649,not tested
-both,2,0.5,stack,compute,usa,0.0,0.0,0.125,not tested
-both,2,0.5,start_campus,compute,europe,0.225,0.0,0.035,concentration rule
-both,2,0.5,surge_ai,uses,usa,0.0,0.0,0.499,not tested
-both,2,0.5,tata,uses,inde,0.0,0.0,0.165,not tested
-both,2,0.5,tensorwave,compute,usa,1.0,0.0,5.346,concentration rule
-both,2,0.5,terawulf,compute,usa,0.0,0.0,1.869,accounts
-both,2,0.5,tongfu,hardware,chine,0.0,0.0,0.004,not tested
-both,2,0.5,tsmc,hardware,taiwan,0.0,0.0,1.281,not tested
-both,2,0.5,vantage,compute,usa,0.0,0.0,0.304,not tested
-both,2,0.5,vast_data,hardware,usa,0.0,0.0,0.014,not tested
+both,2,0.5,skhynix,hardware,coree,0.0,0.0,2.236,not tested
+both,2,0.5,softbank,compute,japon,0.0,0.0,7.498,not tested
+both,2,0.5,southern_company,hardware,usa,0.0,0.0,1.623,not tested
+both,2,0.5,stack,compute,usa,0.0,0.0,0.166,not tested
+both,2,0.5,start_campus,compute,europe,0.198,0.0,0.03,concentration rule
+both,2,0.5,surge_ai,uses,usa,0.0,0.0,0.494,not tested
+both,2,0.5,tata,uses,inde,0.0,0.0,0.167,not tested
+both,2,0.5,tensorwave,compute,usa,1.0,0.0,5.277,concentration rule
+both,2,0.5,terawulf,compute,usa,0.0,0.0,1.887,accounts
+both,2,0.5,tongfu,hardware,chine,0.0,0.0,0.006,not tested
+both,2,0.5,tsmc,hardware,taiwan,0.0,0.0,1.088,not tested
+both,2,0.5,vantage,compute,usa,0.0,0.0,0.373,not tested
+both,2,0.5,vast_data,hardware,usa,0.0,0.0,0.019,not tested
 both,2,0.5,verne,compute,europe,0.0,0.0,0.005,not tested
-both,2,0.5,vicor,hardware,usa,0.0,0.0,0.039,not tested
+both,2,0.5,vicor,hardware,usa,0.0,0.0,0.038,not tested
 both,2,0.5,volta,compute,europe,1.0,0.0,1.667,concentration rule
-both,2,0.5,voltagrid,hardware,usa,0.0,0.0,0.104,not tested
-both,2,0.5,whitefiber,compute,usa,0.0,0.0,0.022,not tested
-both,2,0.5,wistron,hardware,taiwan,0.0,0.0,0.003,not tested
-both,2,0.0,advantest,hardware,japon,0.0,0.0,0.002,not tested
-both,2,0.0,aes,hardware,taiwan,0.0,0.0,0.101,not tested
-both,2,0.0,amazon,compute,usa,0.0,0.0,28.252,accounts
-both,2,0.0,amd,hardware,usa,0.083,0.0,23.943,accounts
-both,2,0.0,anthropic,models,usa,0.0,0.0,0.012,not tested
-both,2,0.0,apple,uses,usa,0.0,0.0,0.603,not tested
-both,2,0.0,applied_digital,compute,usa,0.0,0.0,0.688,accounts
+both,2,0.5,voltagrid,hardware,usa,0.0,0.0,0.115,not tested
+both,2,0.5,whitefiber,compute,usa,0.0,0.0,0.017,not tested
+both,2,0.5,wistron,hardware,taiwan,0.0,0.0,0.002,not tested
+both,2,0.0,advantest,hardware,japon,0.0,0.0,0.003,not tested
+both,2,0.0,aep,hardware,usa,0.0,0.0,0.0,not tested
+both,2,0.0,aes,hardware,taiwan,0.0,0.0,0.069,not tested
+both,2,0.0,alchip,hardware,taiwan,0.0,0.0,0.001,not tested
+both,2,0.0,amazon,compute,usa,0.001,0.0,28.252,accounts
+both,2,0.0,amd,hardware,usa,0.079,0.0,23.971,accounts
+both,2,0.0,anthropic,models,usa,0.0,0.0,0.014,not tested
+both,2,0.0,apple,uses,usa,0.0,0.0,0.617,not tested
+both,2,0.0,applied_digital,compute,usa,0.0,0.0,0.693,accounts
 both,2,0.0,applied_optoelectronics,hardware,usa,0.0,0.0,0.0,not tested
-both,2,0.0,arista,hardware,usa,0.0,0.0,0.582,not tested
+both,2,0.0,arista,hardware,usa,0.0,0.0,0.556,not tested
 both,2,0.0,ark,compute,europe,0.0,0.0,0.0,not tested
 both,2,0.0,arm,hardware,europe,0.0,0.0,0.11,not tested
 both,2,0.0,ase_technology,hardware,taiwan,0.0,0.0,0.001,not tested
-both,2,0.0,atandt_s,hardware,europe,0.0,0.0,0.049,not tested
+both,2,0.0,astera_labs,hardware,usa,0.0,0.0,0.0,not tested
+both,2,0.0,atandt_s,hardware,europe,0.0,0.0,0.041,not tested
 both,2,0.0,atnorth,compute,europe,0.0,0.0,0.002,not tested
+both,2,0.0,auras,hardware,taiwan,0.0,0.0,0.0,not tested
 both,2,0.0,avc,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,bce,compute,canada,0.0,0.0,0.368,not tested
+both,2,0.0,bce,compute,canada,0.0,0.0,0.367,not tested
 both,2,0.0,bfl,models,europe,0.0,0.0,0.0,not tested
-both,2,0.0,bitdeer,compute,singapour,0.0,0.0,0.317,not tested
-both,2,0.0,bloom_energy,hardware,usa,0.0,0.0,0.354,not tested
-both,2,0.0,broadcom,hardware,usa,0.504,0.0,84.566,accounts
-both,2,0.0,browave,hardware,taiwan,0.0,0.0,0.002,not tested
-both,2,0.0,bulk,compute,europe,0.0,0.0,0.035,not tested
-both,2,0.0,cerebras,hardware,usa,1.0,0.0,3.162,concentration rule
+both,2,0.0,bitdeer,compute,singapour,0.0,0.0,0.315,not tested
+both,2,0.0,bloom_energy,hardware,usa,0.0,0.0,0.345,not tested
+both,2,0.0,broadcom,hardware,usa,0.491,0.0,87.418,accounts
+both,2,0.0,browave,hardware,taiwan,0.0,0.0,0.003,not tested
+both,2,0.0,bulk,compute,europe,0.0,0.0,0.033,not tested
+both,2,0.0,celestica,hardware,canada,0.0,0.0,0.002,not tested
+both,2,0.0,cerebras,hardware,usa,1.0,0.0,3.169,concentration rule
 both,2,0.0,chenbro,hardware,taiwan,0.0,0.0,0.0,not tested
 both,2,0.0,chroma,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,cipher,compute,usa,0.063,0.0,0.417,accounts
-both,2,0.0,cisco,hardware,usa,0.0,0.0,0.003,not tested
+both,2,0.0,cipher,compute,usa,0.068,0.0,0.408,accounts
+both,2,0.0,cisco,hardware,usa,0.0,0.0,0.002,not tested
 both,2,0.0,cloudflare,compute,usa,0.0,0.0,1.24,not tested
 both,2,0.0,cohere,models,canada,0.0,0.0,0.006,not tested
 both,2,0.0,coherent,hardware,usa,0.0,0.0,0.001,not tested
 both,2,0.0,constellation,hardware,usa,0.0,0.0,0.002,not tested
-both,2,0.0,coolit,hardware,canada,0.0,0.0,0.0,not tested
-both,2,0.0,core_scientific,compute,usa,0.628,0.0,0.629,accounts
-both,2,0.0,coreweave,compute,usa,0.68,0.0,3.378,accounts
-both,2,0.0,corning,hardware,usa,0.0,0.0,0.0,not tested
-both,2,0.0,cotech,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,crusoe,compute,usa,0.019,0.0,0.769,concentration rule
-both,2,0.0,cyrusone,compute,usa,0.0,0.0,0.001,not tested
-both,2,0.0,danfoss,hardware,europe,0.0,0.0,0.0,not tested
-both,2,0.0,dell,hardware,usa,0.0,0.0,3.583,not tested
-both,2,0.0,digital_realty,compute,usa,0.0,0.0,0.164,not tested
-both,2,0.0,doosan,hardware,coree,0.0,0.0,0.001,not tested
-both,2,0.0,dte_energy,hardware,usa,0.0,0.0,0.278,not tested
+both,2,0.0,coolit,hardware,canada,0.0,0.0,0.001,not tested
+both,2,0.0,core_scientific,compute,usa,0.639,0.0,0.648,accounts
+both,2,0.0,coreweave,compute,usa,0.701,0.0,3.47,accounts
+both,2,0.0,corning,hardware,usa,0.0,0.0,0.001,not tested
+both,2,0.0,cotech,hardware,taiwan,0.0,0.0,0.004,not tested
+both,2,0.0,crusoe,compute,usa,0.022,0.0,0.778,concentration rule
+both,2,0.0,cyrusone,compute,usa,0.0,0.0,0.0,not tested
+both,2,0.0,danfoss,hardware,europe,0.0,0.0,0.002,not tested
+both,2,0.0,decart,models,israel,0.0,0.0,0.001,not tested
+both,2,0.0,dell,hardware,usa,0.0,0.0,3.752,not tested
+both,2,0.0,digital_realty,compute,usa,0.0,0.0,0.166,not tested
+both,2,0.0,dominion,hardware,usa,0.0,0.0,0.001,not tested
+both,2,0.0,doosan,hardware,coree,0.0,0.0,0.002,not tested
+both,2,0.0,dte_energy,hardware,usa,0.0,0.0,0.283,not tested
 both,2,0.0,du,compute,golfe,0.0,0.0,0.0,not tested
-both,2,0.0,duke_energy,hardware,usa,0.0,0.0,0.001,not tested
-both,2,0.0,eclairion,compute,europe,0.0,0.0,0.035,not tested
-both,2,0.0,ecodatacenter,compute,europe,0.0,0.0,0.011,not tested
-both,2,0.0,edgeconnex,compute,usa,0.0,0.0,0.074,not tested
-both,2,0.0,elaser,hardware,taiwan,0.0,0.0,0.02,not tested
-both,2,0.0,elite_material,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,energy_transfer,hardware,usa,0.0,0.0,0.278,not tested
-both,2,0.0,eoptolink,hardware,chine,0.0,0.0,0.0,not tested
-both,2,0.0,estruxture,compute,canada,0.0,0.0,0.086,not tested
-both,2,0.0,everwind,compute,canada,0.0,0.0,0.524,not tested
-both,2,0.0,fabrinet,hardware,asie_sud_est,0.0,0.0,0.001,not tested
-both,2,0.0,fluidstack,compute,europe,0.989,0.0,5.503,concentration rule
-both,2,0.0,fositek,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,foxconn,hardware,taiwan,0.0,0.0,1.481,not tested
-both,2,0.0,fractile,hardware,europe,0.0,0.0,0.057,not tested
-both,2,0.0,g42,compute,golfe,0.0,0.0,0.65,not tested
-both,2,0.0,galaxy,compute,usa,0.0,0.0,0.68,accounts
+both,2,0.0,duke_energy,hardware,usa,0.0,0.0,0.0,not tested
+both,2,0.0,eclairion,compute,europe,0.0,0.0,0.036,not tested
+both,2,0.0,ecodatacenter,compute,europe,0.0,0.0,0.012,not tested
+both,2,0.0,edgeconnex,compute,usa,0.0,0.0,0.077,not tested
+both,2,0.0,elaser,hardware,taiwan,0.0,0.0,0.022,not tested
+both,2,0.0,elite_material,hardware,taiwan,0.0,0.0,0.001,not tested
+both,2,0.0,energy_transfer,hardware,usa,0.0,0.0,0.294,not tested
+both,2,0.0,eoptolink,hardware,chine,0.0,0.0,0.002,not tested
+both,2,0.0,estruxture,compute,canada,0.0,0.0,0.087,not tested
+both,2,0.0,everwind,compute,canada,0.0,0.0,0.529,not tested
+both,2,0.0,fabrinet,hardware,asie_sud_est,0.0,0.0,0.002,not tested
+both,2,0.0,flex,hardware,usa,0.0,0.0,0.001,not tested
+both,2,0.0,fluidstack,compute,europe,0.992,0.0,5.361,concentration rule
+both,2,0.0,fositek,hardware,taiwan,0.0,0.0,0.001,not tested
+both,2,0.0,foxconn,hardware,taiwan,0.0,0.0,1.475,not tested
+both,2,0.0,fractile,hardware,europe,0.0,0.0,0.058,not tested
+both,2,0.0,g42,compute,golfe,0.0,0.0,0.708,not tested
+both,2,0.0,galaxy,compute,usa,0.0,0.0,0.701,accounts
 both,2,0.0,gaon_cable,hardware,coree,0.0,0.0,0.009,not tested
-both,2,0.0,ge_vernova,hardware,usa,0.0,0.0,0.005,not tested
-both,2,0.0,global_switch,compute,europe,0.0,0.0,0.035,not tested
-both,2,0.0,globalfoundries,hardware,usa,0.0,0.0,0.03,not tested
-both,2,0.0,google,compute,usa,0.0,0.0,22.513,accounts
+both,2,0.0,ge_vernova,hardware,usa,0.0,0.0,0.006,not tested
+both,2,0.0,generac,hardware,usa,0.0,0.0,0.001,not tested
+both,2,0.0,global_switch,compute,europe,0.0,0.0,0.037,not tested
+both,2,0.0,globalfoundries,hardware,usa,0.0,0.0,0.023,not tested
+both,2,0.0,gold_circuit,hardware,taiwan,0.0,0.0,0.068,not tested
+both,2,0.0,google,compute,usa,0.0,0.0,22.485,accounts
 both,2,0.0,greenergy_data_centers,compute,europe,0.0,0.0,0.0,not tested
-both,2,0.0,groq,compute,usa,0.0,0.0,0.003,not tested
+both,2,0.0,groq,compute,usa,0.0,0.0,0.005,not tested
 both,2,0.0,gulf_development,compute,asie_sud_est,0.0,0.0,0.0,not tested
 both,2,0.0,helion,hardware,usa,0.0,0.0,0.0,not tested
-both,2,0.0,hpe,hardware,usa,0.0,0.0,0.277,not tested
+both,2,0.0,hpe,hardware,usa,0.0,0.0,0.366,not tested
 both,2,0.0,humain,compute,golfe,0.0,0.0,0.0,not tested
-both,2,0.0,hut8,compute,usa,0.041,0.0,0.496,concentration rule
-both,2,0.0,ibiden,hardware,japon,0.0,0.0,0.001,not tested
-both,2,0.0,innolight,hardware,chine,0.0,0.0,0.002,not tested
-both,2,0.0,intel,hardware,usa,0.0,0.0,0.004,not tested
-both,2,0.0,iren,compute,australie,0.002,0.0,0.129,accounts
+both,2,0.0,hut8,compute,usa,0.057,0.0,0.508,concentration rule
+both,2,0.0,ibiden,hardware,japon,0.0,0.0,0.002,not tested
+both,2,0.0,innolight,hardware,chine,0.0,0.0,0.003,not tested
+both,2,0.0,intel,hardware,usa,0.0,0.0,0.006,not tested
+both,2,0.0,iren,compute,australie,0.001,0.0,0.126,accounts
 both,2,0.0,isc,hardware,coree,0.0,0.0,0.0,not tested
-both,2,0.0,isu_petasys,hardware,coree,0.0,0.0,0.0,not tested
+both,2,0.0,isu_petasys,hardware,coree,0.0,0.0,0.12,not tested
+both,2,0.0,jabil,hardware,usa,0.0,0.0,0.0,not tested
 both,2,0.0,kao_data,compute,europe,0.0,0.0,0.0,not tested
 both,2,0.0,king_slide,hardware,taiwan,0.0,0.0,0.0,not tested
 both,2,0.0,kinsus,hardware,taiwan,0.0,0.0,0.0,not tested
 both,2,0.0,kt,compute,coree,0.0,0.0,0.0,not tested
 both,2,0.0,kyec,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,lambda,compute,usa,1.0,0.0,9.496,concentration rule
+both,2,0.0,lambda,compute,usa,0.999,0.0,9.734,concentration rule
 both,2,0.0,lenovo,hardware,chine,0.0,0.0,0.003,not tested
 both,2,0.0,lotes,hardware,taiwan,0.0,0.0,0.001,not tested
-both,2,0.0,macquarie_technology,compute,australie,0.0,0.0,0.135,not tested
+both,2,0.0,ls_electric,hardware,coree,0.0,0.0,0.0,not tested
+both,2,0.0,macquarie_technology,compute,australie,0.0,0.0,0.134,not tested
+both,2,0.0,marvell,hardware,usa,0.0,0.0,0.001,not tested
 both,2,0.0,mega_or,compute,israel,0.0,0.0,0.003,not tested
-both,2,0.0,mercor,uses,usa,0.0,0.0,0.293,not tested
+both,2,0.0,mercor,uses,usa,0.0,0.0,0.296,not tested
 both,2,0.0,merlin,compute,europe,0.0,0.0,0.034,not tested
-both,2,0.0,meta,uses,usa,0.0,0.0,0.165,accounts
-both,2,0.0,micron,hardware,usa,0.0,0.0,0.229,not tested
-both,2,0.0,microsoft,compute,usa,0.003,0.0,76.54,accounts
+both,2,0.0,meta,uses,usa,0.0,0.0,0.164,accounts
+both,2,0.0,micron,hardware,usa,0.0,0.0,0.203,not tested
+both,2,0.0,microsoft,compute,usa,0.002,0.0,75.485,accounts
 both,2,0.0,mistral,models,europe,0.0,0.0,0.001,not tested
-both,2,0.0,monolithic_power,hardware,usa,0.0,0.0,0.0,not tested
+both,2,0.0,monolithic_power,hardware,usa,0.0,0.0,0.002,not tested
 both,2,0.0,mpi,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,musk,models,usa,0.0,0.0,12.505,not tested
-both,2,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.248,not tested
-both,2,0.0,nebius,compute,europe,0.003,0.0,0.008,accounts
-both,2,0.0,nextdc,compute,australie,0.0,0.0,0.325,not tested
-both,2,0.0,nexus_dc,compute,usa,0.0,0.0,1.546,not tested
+both,2,0.0,musk,models,usa,0.0,0.0,13.143,not tested
+both,2,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.245,not tested
+both,2,0.0,nebius,compute,europe,0.002,0.0,0.006,accounts
+both,2,0.0,nextdc,compute,australie,0.0,0.0,0.324,not tested
+both,2,0.0,nexus_dc,compute,usa,0.0,0.0,1.493,not tested
 both,2,0.0,nittobo,hardware,japon,0.0,0.0,0.0,not tested
-both,2,0.0,nokia,hardware,europe,0.0,0.0,0.037,not tested
-both,2,0.0,nscale,compute,europe,0.218,0.0,3.361,concentration rule
-both,2,0.0,nvidia,hardware,usa,0.001,0.0,52.791,accounts
-both,2,0.0,openai,models,usa,0.0,0.0,0.129,not tested
-both,2,0.0,oracle,compute,usa,0.387,0.0,60.003,accounts
+both,2,0.0,nokia,hardware,europe,0.0,0.0,0.036,not tested
+both,2,0.0,nscale,compute,europe,0.212,0.0,3.268,concentration rule
+both,2,0.0,nvidia,hardware,usa,0.002,0.0,53.976,accounts
+both,2,0.0,openai,models,usa,0.0,0.0,0.13,not tested
+both,2,0.0,oracle,compute,usa,0.392,0.0,60.003,accounts
+both,2,0.0,pacifico_energy,hardware,usa,0.0,0.0,0.002,not tested
 both,2,0.0,polar,compute,europe,0.0,0.0,0.002,not tested
-both,2,0.0,poolside,models,europe,0.0,0.0,0.005,not tested
+both,2,0.0,poolside,models,europe,0.0,0.0,0.01,not tested
+both,2,0.0,ppc,compute,europe,0.0,0.0,0.0,not tested
 both,2,0.0,prime_dc,compute,usa,0.0,0.0,0.068,not tested
 both,2,0.0,pure_dc,compute,europe,0.0,0.0,0.0,not tested
 both,2,0.0,qts,compute,usa,0.0,0.0,0.002,not tested
-both,2,0.0,related_digital,compute,usa,0.0,0.0,0.815,not tested
-both,2,0.0,riot,compute,usa,0.0,0.0,2.068,not tested
-both,2,0.0,samsung,hardware,coree,0.0,0.0,5.274,not tested
-both,2,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.096,not tested
-both,2,0.0,sanmina,hardware,usa,0.0,0.0,0.07,not tested
+both,2,0.0,related_digital,compute,usa,0.0,0.0,0.724,not tested
+both,2,0.0,riot,compute,usa,0.0,0.0,2.024,not tested
+both,2,0.0,samsung,hardware,coree,0.0,0.0,5.382,not tested
+both,2,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.092,not tested
+both,2,0.0,sanmina,hardware,usa,0.0,0.0,0.071,not tested
 both,2,0.0,scale,uses,usa,0.0,0.0,0.0,not tested
 both,2,0.0,sharonai,compute,usa,0.0,0.0,0.001,not tested
-both,2,0.0,sk_telecom,compute,coree,0.0,0.0,0.005,not tested
-both,2,0.0,skhynix,hardware,coree,0.0,0.0,5.221,not tested
-both,2,0.0,softbank,compute,japon,0.0,0.0,7.716,not tested
-both,2,0.0,southern_company,hardware,usa,0.0,0.0,1.614,not tested
-both,2,0.0,stack,compute,usa,0.0,0.0,0.778,not tested
-both,2,0.0,start_campus,compute,europe,0.218,0.0,0.033,concentration rule
-both,2,0.0,stc,compute,golfe,0.0,0.0,0.001,not tested
-both,2,0.0,sumitomo_electric,hardware,japon,0.0,0.0,0.001,not tested
-both,2,0.0,sunonwealth,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,surge_ai,uses,usa,0.0,0.0,0.493,not tested
-both,2,0.0,tata,uses,inde,0.0,0.0,0.163,not tested
-both,2,0.0,tensorwave,compute,usa,1.0,0.0,5.2,concentration rule
-both,2,0.0,terawulf,compute,usa,0.0,0.0,1.851,accounts
-both,2,0.0,tongfu,hardware,chine,0.0,0.0,0.112,not tested
+both,2,0.0,sk_telecom,compute,coree,0.0,0.0,0.006,not tested
+both,2,0.0,skhynix,hardware,coree,0.0,0.0,5.063,not tested
+both,2,0.0,softbank,compute,japon,0.0,0.0,7.768,not tested
+both,2,0.0,southern_company,hardware,usa,0.0,0.0,1.639,not tested
+both,2,0.0,stack,compute,usa,0.0,0.0,0.792,not tested
+both,2,0.0,start_campus,compute,europe,0.212,0.0,0.033,concentration rule
+both,2,0.0,stc,compute,golfe,0.0,0.0,0.0,not tested
+both,2,0.0,stmicro,hardware,europe,0.0,0.0,0.0,not tested
+both,2,0.0,sumitomo_electric,hardware,japon,0.0,0.0,0.0,not tested
+both,2,0.0,sunonwealth,hardware,taiwan,0.0,0.0,0.001,not tested
+both,2,0.0,surge_ai,uses,usa,0.0,0.0,0.494,not tested
+both,2,0.0,talen,hardware,usa,0.0,0.0,0.001,not tested
+both,2,0.0,tata,uses,inde,0.0,0.0,0.161,not tested
+both,2,0.0,tensorwave,compute,usa,1.0,0.0,5.351,concentration rule
+both,2,0.0,terawulf,compute,usa,0.0,0.0,1.905,accounts
+both,2,0.0,tongfu,hardware,chine,0.0,0.0,0.116,not tested
 both,2,0.0,tract,compute,usa,0.0,0.0,0.001,not tested
-both,2,0.0,tsmc,hardware,taiwan,0.0,0.0,6.416,not tested
+both,2,0.0,tsmc,hardware,taiwan,0.0,0.0,6.003,not tested
+both,2,0.0,tuc,hardware,taiwan,0.0,0.0,0.0,not tested
 both,2,0.0,unimicron,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,vantage,compute,usa,0.0,0.0,1.655,not tested
-both,2,0.0,vast_data,hardware,usa,0.0,0.0,0.159,not tested
+both,2,0.0,vantage,compute,usa,0.0,0.0,1.779,not tested
+both,2,0.0,vast_data,hardware,usa,0.0,0.0,0.164,not tested
 both,2,0.0,verne,compute,europe,0.0,0.0,0.005,not tested
 both,2,0.0,vicor,hardware,usa,0.0,0.0,0.038,not tested
 both,2,0.0,victory_giant,hardware,chine,0.0,0.0,0.0,not tested
-both,2,0.0,volt,compute,europe,0.0,0.0,0.001,not tested
+both,2,0.0,volt,compute,europe,0.0,0.0,0.0,not tested
 both,2,0.0,volta,compute,europe,1.0,0.0,1.667,concentration rule
-both,2,0.0,voltagrid,hardware,usa,0.0,0.0,0.572,not tested
-both,2,0.0,whitefiber,compute,usa,0.0,0.0,0.021,not tested
+both,2,0.0,voltagrid,hardware,usa,0.0,0.0,0.573,not tested
+both,2,0.0,whitefiber,compute,usa,0.0,0.0,0.02,not tested
 both,2,0.0,winway,hardware,taiwan,0.0,0.0,0.0,not tested
-both,2,0.0,wistron,hardware,taiwan,0.0,0.0,0.061,not tested
-both,2,0.0,wiwynn,hardware,taiwan,0.0,0.0,0.004,not tested
-both,2,0.0,yotta,compute,inde,0.001,0.0,0.0,concentration rule
+both,2,0.0,wistron,hardware,taiwan,0.0,0.0,0.075,not tested
+both,2,0.0,wiwynn,hardware,taiwan,0.0,0.0,0.011,not tested
+both,2,0.0,x_energy,hardware,usa,0.0,0.0,0.0,not tested
+both,2,0.0,yotta,compute,inde,0.002,0.0,0.0,concentration rule
 openai_half,1,1.0,amazon,compute,usa,0.0,0.0,8.625,accounts
-openai_half,1,1.0,amd,hardware,usa,0.0,0.0,9.81,accounts
-openai_half,1,1.0,apple,uses,usa,0.0,0.0,0.303,not tested
-openai_half,1,1.0,arm,hardware,europe,0.0,0.0,0.041,not tested
-openai_half,1,1.0,bce,compute,canada,0.0,0.0,0.055,not tested
-openai_half,1,1.0,broadcom,hardware,usa,0.0,0.0,40.313,accounts
-openai_half,1,1.0,cerebras,hardware,usa,0.259,0.0,1.605,concentration rule
+openai_half,1,1.0,amd,hardware,usa,0.0,0.0,10.01,accounts
+openai_half,1,1.0,apple,uses,usa,0.0,0.0,0.306,not tested
+openai_half,1,1.0,arm,hardware,europe,0.0,0.0,0.042,not tested
+openai_half,1,1.0,bce,compute,canada,0.0,0.0,0.063,not tested
+openai_half,1,1.0,broadcom,hardware,usa,0.0,0.0,40.277,accounts
+openai_half,1,1.0,cerebras,hardware,usa,0.282,0.0,1.585,concentration rule
 openai_half,1,1.0,cloudflare,compute,usa,0.0,0.0,0.62,not tested
-openai_half,1,1.0,coreweave,compute,usa,0.0,0.0,1.164,accounts
-openai_half,1,1.0,g42,compute,golfe,0.0,0.0,0.215,not tested
+openai_half,1,1.0,coreweave,compute,usa,0.0,0.0,1.207,accounts
+openai_half,1,1.0,g42,compute,golfe,0.0,0.0,0.225,not tested
 openai_half,1,1.0,gaon_cable,hardware,coree,0.0,0.0,0.005,not tested
-openai_half,1,1.0,google,compute,usa,0.0,0.0,1.083,accounts
-openai_half,1,1.0,mercor,uses,usa,0.0,0.0,0.157,not tested
-openai_half,1,1.0,meta,uses,usa,0.0,0.0,0.082,accounts
-openai_half,1,1.0,microsoft,compute,usa,0.0,0.0,34.082,accounts
-openai_half,1,1.0,nextdc,compute,australie,0.0,0.0,0.157,not tested
-openai_half,1,1.0,nvidia,hardware,usa,0.0,0.0,23.752,accounts
+openai_half,1,1.0,google,compute,usa,0.0,0.0,1.084,accounts
+openai_half,1,1.0,mercor,uses,usa,0.0,0.0,0.15,not tested
+openai_half,1,1.0,meta,uses,usa,0.0,0.0,0.081,accounts
+openai_half,1,1.0,microsoft,compute,usa,0.0,0.0,32.46,accounts
+openai_half,1,1.0,nextdc,compute,australie,0.0,0.0,0.163,not tested
+openai_half,1,1.0,nvidia,hardware,usa,0.0,0.0,22.888,accounts
 openai_half,1,1.0,oracle,compute,usa,0.0,0.0,30.0,accounts
-openai_half,1,1.0,samsung,hardware,coree,0.0,0.0,0.821,not tested
-openai_half,1,1.0,skhynix,hardware,coree,0.0,0.0,0.843,not tested
-openai_half,1,1.0,softbank,compute,japon,0.0,0.0,3.848,not tested
-openai_half,1,1.0,southern_company,hardware,usa,0.0,0.0,0.815,not tested
+openai_half,1,1.0,samsung,hardware,coree,0.0,0.0,0.774,not tested
+openai_half,1,1.0,skhynix,hardware,coree,0.0,0.0,0.812,not tested
+openai_half,1,1.0,softbank,compute,japon,0.0,0.0,3.87,not tested
+openai_half,1,1.0,southern_company,hardware,usa,0.0,0.0,0.814,not tested
 openai_half,1,1.0,surge_ai,uses,usa,0.0,0.0,0.153,not tested
-openai_half,1,1.0,tata,uses,inde,0.0,0.0,0.083,not tested
-openai_half,1,1.0,tensorwave,compute,usa,0.481,0.0,2.667,concentration rule
-openai_half,1,1.0,tsmc,hardware,taiwan,0.0,0.0,0.058,not tested
+openai_half,1,1.0,tata,uses,inde,0.0,0.0,0.082,not tested
+openai_half,1,1.0,tensorwave,compute,usa,0.512,0.0,2.621,concentration rule
+openai_half,1,1.0,tsmc,hardware,taiwan,0.0,0.0,0.063,not tested
 openai_half,1,1.0,vicor,hardware,usa,0.0,0.0,0.01,not tested
 openai_half,1,0.5,amazon,compute,usa,0.0,0.0,8.625,accounts
-openai_half,1,0.5,amd,hardware,usa,0.0,0.0,9.937,accounts
-openai_half,1,0.5,apple,uses,usa,0.0,0.0,0.314,not tested
+openai_half,1,0.5,amd,hardware,usa,0.0,0.0,9.814,accounts
+openai_half,1,0.5,apple,uses,usa,0.0,0.0,0.311,not tested
 openai_half,1,0.5,arm,hardware,europe,0.0,0.0,0.041,not tested
 openai_half,1,0.5,bce,compute,canada,0.0,0.0,0.054,not tested
-openai_half,1,0.5,broadcom,hardware,usa,0.0,0.0,38.988,accounts
-openai_half,1,0.5,cerebras,hardware,usa,0.246,0.0,1.586,concentration rule
+openai_half,1,0.5,broadcom,hardware,usa,0.0,0.0,40.378,accounts
+openai_half,1,0.5,cerebras,hardware,usa,0.252,0.0,1.589,concentration rule
 openai_half,1,0.5,cloudflare,compute,usa,0.0,0.0,0.62,not tested
-openai_half,1,0.5,coreweave,compute,usa,0.0,0.0,1.182,accounts
-openai_half,1,0.5,g42,compute,golfe,0.0,0.0,0.22,not tested
-openai_half,1,0.5,gaon_cable,hardware,coree,0.0,0.0,0.005,not tested
+openai_half,1,0.5,coreweave,compute,usa,0.0,0.0,1.161,accounts
+openai_half,1,0.5,g42,compute,golfe,0.0,0.0,0.222,not tested
+openai_half,1,0.5,gaon_cable,hardware,coree,0.0,0.0,0.004,not tested
 openai_half,1,0.5,google,compute,usa,0.0,0.0,1.088,accounts
 openai_half,1,0.5,mercor,uses,usa,0.0,0.0,0.151,not tested
-openai_half,1,0.5,meta,uses,usa,0.0,0.0,0.083,accounts
-openai_half,1,0.5,microsoft,compute,usa,0.0,0.0,32.199,accounts
-openai_half,1,0.5,nextdc,compute,australie,0.0,0.0,0.16,not tested
-openai_half,1,0.5,nvidia,hardware,usa,0.0,0.0,23.236,accounts
+openai_half,1,0.5,meta,uses,usa,0.0,0.0,0.082,accounts
+openai_half,1,0.5,microsoft,compute,usa,0.0,0.0,32.902,accounts
+openai_half,1,0.5,nextdc,compute,australie,0.0,0.0,0.161,not tested
+openai_half,1,0.5,nvidia,hardware,usa,0.0,0.0,23.171,accounts
 openai_half,1,0.5,oracle,compute,usa,0.0,0.0,30.0,accounts
-openai_half,1,0.5,samsung,hardware,coree,0.0,0.0,0.805,not tested
-openai_half,1,0.5,skhynix,hardware,coree,0.0,0.0,0.822,not tested
-openai_half,1,0.5,softbank,compute,japon,0.0,0.0,3.78,not tested
+openai_half,1,0.5,samsung,hardware,coree,0.0,0.0,0.829,not tested
+openai_half,1,0.5,skhynix,hardware,coree,0.0,0.0,0.815,not tested
+openai_half,1,0.5,softbank,compute,japon,0.0,0.0,3.87,not tested
 openai_half,1,0.5,southern_company,hardware,usa,0.0,0.0,0.836,not tested
-openai_half,1,0.5,surge_ai,uses,usa,0.0,0.0,0.154,not tested
-openai_half,1,0.5,tata,uses,inde,0.0,0.0,0.082,not tested
-openai_half,1,0.5,tensorwave,compute,usa,0.474,0.0,2.643,concentration rule
-openai_half,1,0.5,tsmc,hardware,taiwan,0.0,0.0,0.054,not tested
-openai_half,1,0.5,vicor,hardware,usa,0.0,0.0,0.009,not tested
+openai_half,1,0.5,surge_ai,uses,usa,0.0,0.0,0.149,not tested
+openai_half,1,0.5,tata,uses,inde,0.0,0.0,0.081,not tested
+openai_half,1,0.5,tensorwave,compute,usa,0.49,0.0,2.636,concentration rule
+openai_half,1,0.5,tsmc,hardware,taiwan,0.0,0.0,0.056,not tested
+openai_half,1,0.5,vicor,hardware,usa,0.0,0.0,0.01,not tested
 openai_half,1,0.0,amazon,compute,usa,0.0,0.0,8.625,accounts
-openai_half,1,0.0,amd,hardware,usa,0.0,0.0,9.864,accounts
-openai_half,1,0.0,apple,uses,usa,0.0,0.0,0.308,not tested
-openai_half,1,0.0,arm,hardware,europe,0.0,0.0,0.043,not tested
-openai_half,1,0.0,bce,compute,canada,0.0,0.0,0.063,not tested
-openai_half,1,0.0,broadcom,hardware,usa,0.0,0.0,40.962,accounts
-openai_half,1,0.0,cerebras,hardware,usa,0.283,0.0,1.6,concentration rule
+openai_half,1,0.0,amd,hardware,usa,0.0,0.0,9.888,accounts
+openai_half,1,0.0,apple,uses,usa,0.0,0.0,0.304,not tested
+openai_half,1,0.0,applied_digital,compute,usa,0.0,0.0,0.001,accounts
+openai_half,1,0.0,arm,hardware,europe,0.0,0.0,0.042,not tested
+openai_half,1,0.0,bce,compute,canada,0.0,0.0,0.058,not tested
+openai_half,1,0.0,bloom_energy,hardware,usa,0.0,0.0,0.0,not tested
+openai_half,1,0.0,broadcom,hardware,usa,0.0,0.0,41.19,accounts
+openai_half,1,0.0,bulk,compute,europe,0.0,0.0,0.0,not tested
+openai_half,1,0.0,cerebras,hardware,usa,0.261,0.0,1.605,concentration rule
 openai_half,1,0.0,cloudflare,compute,usa,0.0,0.0,0.62,not tested
-openai_half,1,0.0,coreweave,compute,usa,0.0,0.0,1.19,accounts
-openai_half,1,0.0,g42,compute,golfe,0.0,0.0,0.22,not tested
-openai_half,1,0.0,gaon_cable,hardware,coree,0.0,0.0,0.004,not tested
-openai_half,1,0.0,google,compute,usa,0.0,0.0,1.117,accounts
-openai_half,1,0.0,mercor,uses,usa,0.0,0.0,0.147,not tested
+openai_half,1,0.0,core_scientific,compute,usa,0.001,0.0,0.001,accounts
+openai_half,1,0.0,coreweave,compute,usa,0.001,0.0,1.188,accounts
+openai_half,1,0.0,dell,hardware,usa,0.0,0.0,0.01,not tested
+openai_half,1,0.0,ecodatacenter,compute,europe,0.0,0.0,0.0,not tested
+openai_half,1,0.0,edgeconnex,compute,usa,0.0,0.0,0.0,not tested
+openai_half,1,0.0,estruxture,compute,canada,0.0,0.0,0.0,not tested
+openai_half,1,0.0,g42,compute,golfe,0.0,0.0,0.219,not tested
+openai_half,1,0.0,galaxy,compute,usa,0.0,0.0,0.001,accounts
+openai_half,1,0.0,gaon_cable,hardware,coree,0.0,0.0,0.005,not tested
+openai_half,1,0.0,global_switch,compute,europe,0.0,0.0,0.0,not tested
+openai_half,1,0.0,google,compute,usa,0.0,0.0,1.083,accounts
+openai_half,1,0.0,mercor,uses,usa,0.0,0.0,0.146,not tested
+openai_half,1,0.0,merlin,compute,europe,0.0,0.0,0.0,not tested
 openai_half,1,0.0,meta,uses,usa,0.0,0.0,0.082,accounts
-openai_half,1,0.0,microsoft,compute,usa,0.0,0.0,33.409,accounts
+openai_half,1,0.0,microsoft,compute,usa,0.0,0.0,32.827,accounts
 openai_half,1,0.0,nextdc,compute,australie,0.0,0.0,0.163,not tested
-openai_half,1,0.0,nvidia,hardware,usa,0.0,0.0,22.916,accounts
+openai_half,1,0.0,nvidia,hardware,usa,0.0,0.0,23.345,accounts
 openai_half,1,0.0,oracle,compute,usa,0.0,0.0,30.0,accounts
-openai_half,1,0.0,samsung,hardware,coree,0.0,0.0,0.835,not tested
-openai_half,1,0.0,skhynix,hardware,coree,0.0,0.0,0.832,not tested
-openai_half,1,0.0,softbank,compute,japon,0.0,0.0,3.848,not tested
-openai_half,1,0.0,southern_company,hardware,usa,0.0,0.0,0.824,not tested
-openai_half,1,0.0,surge_ai,uses,usa,0.0,0.0,0.158,not tested
-openai_half,1,0.0,tata,uses,inde,0.0,0.0,0.083,not tested
-openai_half,1,0.0,tensorwave,compute,usa,0.504,0.0,2.668,concentration rule
-openai_half,1,0.0,tsmc,hardware,taiwan,0.0,0.0,0.063,not tested
+openai_half,1,0.0,prime_dc,compute,usa,0.0,0.0,0.0,not tested
+openai_half,1,0.0,samsung,hardware,coree,0.0,0.0,0.838,not tested
+openai_half,1,0.0,skhynix,hardware,coree,0.0,0.0,0.847,not tested
+openai_half,1,0.0,softbank,compute,japon,0.0,0.0,3.837,not tested
+openai_half,1,0.0,southern_company,hardware,usa,0.0,0.0,0.853,not tested
+openai_half,1,0.0,surge_ai,uses,usa,0.0,0.0,0.157,not tested
+openai_half,1,0.0,tata,uses,inde,0.0,0.0,0.082,not tested
+openai_half,1,0.0,tensorwave,compute,usa,0.506,0.0,2.695,concentration rule
+openai_half,1,0.0,tsmc,hardware,taiwan,0.0,0.0,0.054,not tested
+openai_half,1,0.0,vast_data,hardware,usa,0.0,0.0,0.0,not tested
 openai_half,1,0.0,vicor,hardware,usa,0.0,0.0,0.011,not tested
 openai_half,2,1.0,amazon,compute,usa,0.0,0.0,8.625,accounts
-openai_half,2,1.0,amd,hardware,usa,0.0,0.0,9.86,accounts
-openai_half,2,1.0,apple,uses,usa,0.0,0.0,0.302,not tested
-openai_half,2,1.0,arm,hardware,europe,0.0,0.0,0.044,not tested
-openai_half,2,1.0,bce,compute,canada,0.0,0.0,0.067,not tested
-openai_half,2,1.0,broadcom,hardware,usa,0.0,0.0,39.977,accounts
-openai_half,2,1.0,cerebras,hardware,usa,0.303,0.0,1.592,concentration rule
+openai_half,2,1.0,amd,hardware,usa,0.0,0.0,9.711,accounts
+openai_half,2,1.0,apple,uses,usa,0.0,0.0,0.305,not tested
+openai_half,2,1.0,arm,hardware,europe,0.0,0.0,0.042,not tested
+openai_half,2,1.0,bce,compute,canada,0.0,0.0,0.063,not tested
+openai_half,2,1.0,broadcom,hardware,usa,0.0,0.0,40.111,accounts
+openai_half,2,1.0,cerebras,hardware,usa,0.279,0.0,1.62,concentration rule
 openai_half,2,1.0,cloudflare,compute,usa,0.0,0.0,0.62,not tested
-openai_half,2,1.0,coreweave,compute,usa,0.0,0.0,1.168,accounts
-openai_half,2,1.0,g42,compute,golfe,0.0,0.0,0.22,not tested
-openai_half,2,1.0,gaon_cable,hardware,coree,0.0,0.0,0.005,not tested
-openai_half,2,1.0,google,compute,usa,0.0,0.0,1.104,accounts
-openai_half,2,1.0,mercor,uses,usa,0.0,0.0,0.148,not tested
-openai_half,2,1.0,meta,uses,usa,0.0,0.0,0.083,accounts
-openai_half,2,1.0,microsoft,compute,usa,0.0,0.0,33.245,accounts
-openai_half,2,1.0,nextdc,compute,australie,0.0,0.0,0.166,not tested
-openai_half,2,1.0,nvidia,hardware,usa,0.0,0.0,22.898,accounts
+openai_half,2,1.0,coreweave,compute,usa,0.0,0.0,1.148,accounts
+openai_half,2,1.0,g42,compute,golfe,0.0,0.0,0.217,not tested
+openai_half,2,1.0,gaon_cable,hardware,coree,0.0,0.0,0.004,not tested
+openai_half,2,1.0,google,compute,usa,0.0,0.0,1.072,accounts
+openai_half,2,1.0,mercor,uses,usa,0.0,0.0,0.149,not tested
+openai_half,2,1.0,meta,uses,usa,0.0,0.0,0.082,accounts
+openai_half,2,1.0,microsoft,compute,usa,0.0,0.0,32.779,accounts
+openai_half,2,1.0,nextdc,compute,australie,0.0,0.0,0.159,not tested
+openai_half,2,1.0,nvidia,hardware,usa,0.0,0.0,23.141,accounts
 openai_half,2,1.0,oracle,compute,usa,0.0,0.0,30.0,accounts
 openai_half,2,1.0,samsung,hardware,coree,0.0,0.0,0.817,not tested
-openai_half,2,1.0,skhynix,hardware,coree,0.0,0.0,0.842,not tested
-openai_half,2,1.0,softbank,compute,japon,0.0,0.0,3.811,not tested
-openai_half,2,1.0,southern_company,hardware,usa,0.0,0.0,0.85,not tested
-openai_half,2,1.0,surge_ai,uses,usa,0.0,0.0,0.148,not tested
+openai_half,2,1.0,skhynix,hardware,coree,0.0,0.0,0.808,not tested
+openai_half,2,1.0,softbank,compute,japon,0.0,0.0,3.805,not tested
+openai_half,2,1.0,southern_company,hardware,usa,0.0,0.0,0.818,not tested
+openai_half,2,1.0,surge_ai,uses,usa,0.0,0.0,0.152,not tested
 openai_half,2,1.0,tata,uses,inde,0.0,0.0,0.083,not tested
-openai_half,2,1.0,tensorwave,compute,usa,0.539,0.0,2.582,concentration rule
-openai_half,2,1.0,tsmc,hardware,taiwan,0.0,0.0,0.066,not tested
-openai_half,2,1.0,vicor,hardware,usa,0.0,0.0,0.012,not tested
+openai_half,2,1.0,tensorwave,compute,usa,0.52,0.0,2.607,concentration rule
+openai_half,2,1.0,tsmc,hardware,taiwan,0.0,0.0,0.061,not tested
+openai_half,2,1.0,vicor,hardware,usa,0.0,0.0,0.011,not tested
 openai_half,2,0.5,amazon,compute,usa,0.0,0.0,8.625,accounts
-openai_half,2,0.5,amd,hardware,usa,0.0,0.0,9.663,accounts
-openai_half,2,0.5,apple,uses,usa,0.0,0.0,0.3,not tested
-openai_half,2,0.5,arm,hardware,europe,0.0,0.0,0.04,not tested
-openai_half,2,0.5,bce,compute,canada,0.0,0.0,0.053,not tested
-openai_half,2,0.5,broadcom,hardware,usa,0.0,0.0,40.382,accounts
-openai_half,2,0.5,cerebras,hardware,usa,0.248,0.0,1.58,concentration rule
+openai_half,2,0.5,amd,hardware,usa,0.0,0.0,9.938,accounts
+openai_half,2,0.5,apple,uses,usa,0.0,0.0,0.309,not tested
+openai_half,2,0.5,arm,hardware,europe,0.0,0.0,0.042,not tested
+openai_half,2,0.5,bce,compute,canada,0.0,0.0,0.059,not tested
+openai_half,2,0.5,broadcom,hardware,usa,0.0,0.0,41.562,accounts
+openai_half,2,0.5,cerebras,hardware,usa,0.274,0.0,1.604,concentration rule
 openai_half,2,0.5,cloudflare,compute,usa,0.0,0.0,0.62,not tested
-openai_half,2,0.5,coreweave,compute,usa,0.0,0.0,1.235,accounts
-openai_half,2,0.5,g42,compute,golfe,0.0,0.0,0.218,not tested
+openai_half,2,0.5,coreweave,compute,usa,0.0,0.0,1.191,accounts
+openai_half,2,0.5,g42,compute,golfe,0.0,0.0,0.22,not tested
 openai_half,2,0.5,gaon_cable,hardware,coree,0.0,0.0,0.004,not tested
-openai_half,2,0.5,google,compute,usa,0.0,0.0,1.088,accounts
+openai_half,2,0.5,google,compute,usa,0.0,0.0,1.09,accounts
 openai_half,2,0.5,mercor,uses,usa,0.0,0.0,0.147,not tested
-openai_half,2,0.5,meta,uses,usa,0.0,0.0,0.082,accounts
-openai_half,2,0.5,microsoft,compute,usa,0.0,0.0,32.458,accounts
-openai_half,2,0.5,nextdc,compute,australie,0.0,0.0,0.162,not tested
-openai_half,2,0.5,nvidia,hardware,usa,0.0,0.0,23.088,accounts
+openai_half,2,0.5,meta,uses,usa,0.0,0.0,0.083,accounts
+openai_half,2,0.5,microsoft,compute,usa,0.0,0.0,33.169,accounts
+openai_half,2,0.5,nextdc,compute,australie,0.0,0.0,0.169,not tested
+openai_half,2,0.5,nvidia,hardware,usa,0.0,0.0,22.883,accounts
 openai_half,2,0.5,oracle,compute,usa,0.0,0.0,30.0,accounts
-openai_half,2,0.5,samsung,hardware,coree,0.0,0.0,0.837,not tested
-openai_half,2,0.5,skhynix,hardware,coree,0.0,0.0,0.837,not tested
-openai_half,2,0.5,softbank,compute,japon,0.0,0.0,3.788,not tested
-openai_half,2,0.5,southern_company,hardware,usa,0.0,0.0,0.817,not tested
+openai_half,2,0.5,samsung,hardware,coree,0.0,0.0,0.825,not tested
+openai_half,2,0.5,skhynix,hardware,coree,0.0,0.0,0.81,not tested
+openai_half,2,0.5,softbank,compute,japon,0.0,0.0,3.797,not tested
+openai_half,2,0.5,southern_company,hardware,usa,0.0,0.0,0.832,not tested
 openai_half,2,0.5,surge_ai,uses,usa,0.0,0.0,0.156,not tested
-openai_half,2,0.5,tata,uses,inde,0.0,0.0,0.082,not tested
-openai_half,2,0.5,tensorwave,compute,usa,0.478,0.0,2.604,concentration rule
-openai_half,2,0.5,tsmc,hardware,taiwan,0.0,0.0,0.056,not tested
-openai_half,2,0.5,vicor,hardware,usa,0.0,0.0,0.009,not tested
+openai_half,2,0.5,tata,uses,inde,0.0,0.0,0.08,not tested
+openai_half,2,0.5,tensorwave,compute,usa,0.511,0.0,2.69,concentration rule
+openai_half,2,0.5,tsmc,hardware,taiwan,0.0,0.0,0.061,not tested
+openai_half,2,0.5,vicor,hardware,usa,0.0,0.0,0.011,not tested
 openai_half,2,0.0,amazon,compute,usa,0.0,0.0,8.625,accounts
-openai_half,2,0.0,amd,hardware,usa,0.0,0.0,9.751,accounts
-openai_half,2,0.0,apple,uses,usa,0.0,0.0,0.313,not tested
-openai_half,2,0.0,applied_digital,compute,usa,0.0,0.0,0.072,accounts
-openai_half,2,0.0,arm,hardware,europe,0.0,0.0,0.04,not tested
-openai_half,2,0.0,bce,compute,canada,0.0,0.0,0.071,not tested
-openai_half,2,0.0,bloom_energy,hardware,usa,0.0,0.0,0.001,not tested
-openai_half,2,0.0,broadcom,hardware,usa,0.0,0.0,40.292,accounts
-openai_half,2,0.0,bulk,compute,europe,0.0,0.0,0.004,not tested
-openai_half,2,0.0,cerebras,hardware,usa,0.231,0.0,1.592,concentration rule
+openai_half,2,0.0,amd,hardware,usa,0.0,0.0,9.784,accounts
+openai_half,2,0.0,apple,uses,usa,0.0,0.0,0.304,not tested
+openai_half,2,0.0,applied_digital,compute,usa,0.0,0.0,0.062,accounts
+openai_half,2,0.0,arista,hardware,usa,0.0,0.0,0.001,not tested
+openai_half,2,0.0,arm,hardware,europe,0.0,0.0,0.043,not tested
+openai_half,2,0.0,bce,compute,canada,0.0,0.0,0.073,not tested
+openai_half,2,0.0,bloom_energy,hardware,usa,0.0,0.0,0.003,not tested
+openai_half,2,0.0,broadcom,hardware,usa,0.001,0.0,39.331,accounts
+openai_half,2,0.0,bulk,compute,europe,0.0,0.0,0.003,not tested
+openai_half,2,0.0,cerebras,hardware,usa,0.266,0.0,1.571,concentration rule
 openai_half,2,0.0,cloudflare,compute,usa,0.0,0.0,0.62,not tested
-openai_half,2,0.0,core_scientific,compute,usa,0.083,0.0,0.075,accounts
-openai_half,2,0.0,coreweave,compute,usa,0.084,0.0,1.168,accounts
-openai_half,2,0.0,dell,hardware,usa,0.0,0.0,0.454,not tested
+openai_half,2,0.0,cohere,models,canada,0.0,0.0,0.0,not tested
+openai_half,2,0.0,core_scientific,compute,usa,0.068,0.0,0.059,accounts
+openai_half,2,0.0,coreweave,compute,usa,0.069,0.0,1.177,accounts
+openai_half,2,0.0,crusoe,compute,usa,0.0,0.0,0.003,concentration rule
+openai_half,2,0.0,dell,hardware,usa,0.0,0.0,0.41,not tested
+openai_half,2,0.0,digital_realty,compute,usa,0.0,0.0,0.001,not tested
+openai_half,2,0.0,dte_energy,hardware,usa,0.0,0.0,0.002,not tested
 openai_half,2,0.0,ecodatacenter,compute,europe,0.0,0.0,0.001,not tested
 openai_half,2,0.0,edgeconnex,compute,usa,0.0,0.0,0.009,not tested
+openai_half,2,0.0,elaser,hardware,taiwan,0.0,0.0,0.0,not tested
+openai_half,2,0.0,energy_transfer,hardware,usa,0.0,0.0,0.002,not tested
 openai_half,2,0.0,estruxture,compute,canada,0.0,0.0,0.009,not tested
-openai_half,2,0.0,g42,compute,golfe,0.0,0.0,0.225,not tested
-openai_half,2,0.0,galaxy,compute,usa,0.0,0.0,0.084,accounts
+openai_half,2,0.0,foxconn,hardware,taiwan,0.0,0.0,0.012,not tested
+openai_half,2,0.0,g42,compute,golfe,0.0,0.0,0.213,not tested
+openai_half,2,0.0,galaxy,compute,usa,0.0,0.0,0.069,accounts
 openai_half,2,0.0,gaon_cable,hardware,coree,0.0,0.0,0.005,not tested
 openai_half,2,0.0,global_switch,compute,europe,0.0,0.0,0.004,not tested
-openai_half,2,0.0,google,compute,usa,0.0,0.0,1.122,accounts
-openai_half,2,0.0,mercor,uses,usa,0.0,0.0,0.152,not tested
-openai_half,2,0.0,merlin,compute,europe,0.0,0.0,0.004,not tested
-openai_half,2,0.0,meta,uses,usa,0.0,0.0,0.082,accounts
-openai_half,2,0.0,microsoft,compute,usa,0.0,0.0,32.869,accounts
-openai_half,2,0.0,nextdc,compute,australie,0.0,0.0,0.162,not tested
-openai_half,2,0.0,nvidia,hardware,usa,0.0,0.0,23.515,accounts
-openai_half,2,0.0,oracle,compute,usa,0.0,0.0,30.0,accounts
-openai_half,2,0.0,prime_dc,compute,usa,0.0,0.0,0.009,not tested
-openai_half,2,0.0,samsung,hardware,coree,0.0,0.0,0.824,not tested
-openai_half,2,0.0,skhynix,hardware,coree,0.0,0.0,0.832,not tested
-openai_half,2,0.0,softbank,compute,japon,0.0,0.0,3.786,not tested
+openai_half,2,0.0,google,compute,usa,0.0,0.0,1.106,accounts
+openai_half,2,0.0,hpe,hardware,usa,0.0,0.0,0.003,not tested
+openai_half,2,0.0,mercor,uses,usa,0.0,0.0,0.151,not tested
+openai_half,2,0.0,merlin,compute,europe,0.0,0.0,0.003,not tested
+openai_half,2,0.0,meta,uses,usa,0.0,0.0,0.083,accounts
+openai_half,2,0.0,microsoft,compute,usa,0.0,0.0,32.355,accounts
+openai_half,2,0.0,musk,models,usa,0.0,0.0,0.0,not tested
+openai_half,2,0.0,nanya_pcb,hardware,taiwan,0.0,0.0,0.0,not tested
+openai_half,2,0.0,nextdc,compute,australie,0.0,0.0,0.17,not tested
+openai_half,2,0.0,nvidia,hardware,usa,0.0,0.0,23.11,accounts
+openai_half,2,0.0,openai,models,usa,0.0,0.0,0.001,not tested
+openai_half,2,0.0,oracle,compute,usa,0.002,0.0,30.0,accounts
+openai_half,2,0.0,prime_dc,compute,usa,0.0,0.0,0.006,not tested
+openai_half,2,0.0,related_digital,compute,usa,0.0,0.0,0.008,not tested
+openai_half,2,0.0,samsung,hardware,coree,0.0,0.0,0.847,not tested
+openai_half,2,0.0,samsung_electro_mechanics,hardware,coree,0.0,0.0,0.0,not tested
+openai_half,2,0.0,skhynix,hardware,coree,0.0,0.0,0.834,not tested
+openai_half,2,0.0,softbank,compute,japon,0.0,0.0,3.859,not tested
 openai_half,2,0.0,southern_company,hardware,usa,0.0,0.0,0.807,not tested
-openai_half,2,0.0,surge_ai,uses,usa,0.0,0.0,0.149,not tested
-openai_half,2,0.0,tata,uses,inde,0.0,0.0,0.082,not tested
-openai_half,2,0.0,tensorwave,compute,usa,0.474,0.0,2.611,concentration rule
-openai_half,2,0.0,tsmc,hardware,taiwan,0.0,0.0,0.05,not tested
-openai_half,2,0.0,vast_data,hardware,usa,0.0,0.0,0.02,not tested
-openai_half,2,0.0,vicor,hardware,usa,0.0,0.0,0.009,not tested
+openai_half,2,0.0,stack,compute,usa,0.0,0.0,0.005,not tested
+openai_half,2,0.0,surge_ai,uses,usa,0.0,0.0,0.156,not tested
+openai_half,2,0.0,tata,uses,inde,0.0,0.0,0.083,not tested
+openai_half,2,0.0,tensorwave,compute,usa,0.485,0.0,2.601,concentration rule
+openai_half,2,0.0,tsmc,hardware,taiwan,0.0,0.0,0.07,not tested
+openai_half,2,0.0,vantage,compute,usa,0.0,0.0,0.009,not tested
+openai_half,2,0.0,vast_data,hardware,usa,0.0,0.0,0.016,not tested
+openai_half,2,0.0,vicor,hardware,usa,0.0,0.0,0.01,not tested
+openai_half,2,0.0,voltagrid,hardware,usa,0.0,0.0,0.005,not tested

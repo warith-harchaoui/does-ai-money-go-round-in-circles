@@ -1,18 +1,18 @@
 {
-  "relations": 1069,
-  "rows_both_directions": 2138,
-  "exposed_buyers_on_sellers": 851,
-  "exposed_sellers_on_clients": 210,
+  "relations": 1073,
+  "rows_both_directions": 2146,
+  "exposed_buyers_on_sellers": 855,
+  "exposed_sellers_on_clients": 211,
   "orders_of_magnitude": {
     "buyer_on_seller": {
       "-1": 218,
-      "0": 498,
-      "1": 279,
+      "0": 500,
+      "1": 281,
       "2": 74
     },
     "seller_on_client": {
-      "-1": 861,
-      "0": 207,
+      "-1": 864,
+      "0": 208,
       "1": 0,
       "2": 1
     }

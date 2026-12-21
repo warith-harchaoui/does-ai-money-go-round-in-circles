@@ -374,6 +374,9 @@ def reexamined() -> list[dict]:
     out = []
     for lot in order:
         for r in read(ENR / lot / "reexamen.csv"):
+            # the arithmetic reviews (zz11_calculs_*) keep another layout, one row per flow checked: not a reexamination
+            if "element" not in r:
+                continue
             el = r["element"].strip()
             if re.match(r"^(?:[ACS]\d+\b|E[SD]?-)", el) or "→" in el or " : " in el or el.startswith("flux "):
                 ids = [""]
