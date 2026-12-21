@@ -9,7 +9,7 @@ arista,Arista,hardware,usa,usa,market cap,211.77,2026-11-20,False,11,9
 cerebras,Cerebras,hardware,usa,usa,market cap,20.1,2026-11-20,False,14,13
 cisco,Cisco,hardware,usa,usa,market cap,357.34,2026-11-20,False,20,19
 microsoft,Microsoft,compute,usa,usa,market cap,3600.0,2026-11-20,False,86,80
-amazon,Amazon,compute,usa,usa,market cap,2670.0,2026-11-20,False,107,94
+amazon,Amazon,compute,usa,usa,market cap,2670.0,2026-11-20,False,108,95
 oracle,Oracle,compute,usa,usa,market cap,315.5,2026-11-20,False,46,33
 google,Google,compute,usa,usa,market cap,3260.0,2026-11-20,False,118,110
 coreweave,CoreWeave,compute,usa,usa,market cap,22.0,2026-11-20,False,31,28
@@ -19,7 +19,7 @@ hpe,HPE,hardware,usa,usa,market cap,54.31,2026-11-20,False,17,13
 crusoe,Crusoe,compute,usa,usa,valuation,30.9,2026-09-17,False,18,16
 dell,Dell,hardware,usa,usa,market cap,176.8,2026-11-20,False,25,20
 openai,OpenAI,models,usa,usa,valuation,852.0,2026-03-31,False,115,104
-anthropic,Anthropic,models,usa,usa,market cap,1170.0,2026-11-23,False,126,121
+anthropic,Anthropic,models,usa,usa,market cap,1170.0,2026-11-23,False,125,120
 musk,Musk group,models,usa,usa,market cap,3330.0,2026-11-23,False,45,39
 scale,Scale AI,uses,usa,usa,valuation,29.0,2025-06-12,False,11,9
 thinkingmachines,Thinking Machines,models,usa,usa,valuation,12.0,2025-07-15,False,7,7
@@ -842,7 +842,7 @@ ambience,Ambience Healthcare,uses,usa,usa,valuation (CB Insights unicorn list),1
 typeface,Typeface,uses,usa,usa,valuation (CB Insights unicorn list),1.0,2026-12-21,False,2,2
 thoughtspot,ThoughtSpot,uses,usa,usa,valuation (CB Insights unicorn list),4.2,2026-12-21,False,2,2
 blitzy,Blitzy,uses,usa,usa,valuation,1.4,2026-05-05,False,3,3
-hubspot,HubSpot,uses,usa,usa,market cap,7.842,2026-12-18,False,1,1
+hubspot,HubSpot,uses,usa,usa,market cap,7.86,2026-12-21,False,1,1
 zoom,Zoom,uses,usa,usa,market cap,25.48,2026-12-18,False,1,1
 gitlab,GitLab,uses,usa,usa,market cap,8.55,2026-12-18,False,1,1
 box,Box,uses,usa,usa,market cap,6.27,2026-12-18,False,1,1

@@ -106,6 +106,11 @@ money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
   Shopify, Spotify and others. A missing amount is now always estimated by a written method, with its assumption
   named, unless a counting rule keeps it out (decision 87). The bounds of exact estimates widen where an
   assumption moves them. Taiwan dollar amounts take the central bank's yearly average.
+- **21 December 2026, twelfth pass.** The amounts left empty after two searches and a review are estimated by a
+  method the earlier passes had not tried, so do the purchases of the large buyers. SpaceX's filing shows that the
+  press misread the growth of xAI's sales as their level, which shrinks xAI's API sales to Oracle and to Microsoft.
+  A letter of intent, a warrant out of the money and a guarantee not called stay without an amount, since no money
+  has moved (decisions 8, 66 and 68).
 
 ### Measures
 
@@ -128,9 +133,9 @@ money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
-`results/debt.json`. The run of 21 December 2026 with 935 companies gives $3,633 billion of current purchases, a
-round-trip share of 5.7%, 55.4% of purchases by the two labs and $1,077 billion of AI-related debt at the mid
-reading. Earlier runs gave $3,607 billion, 5.7% and 55.1% with 807 companies earlier that day; $3,605 billion, 5.7% and 55.1% with 801 companies earlier that day; $3,612 billion, 5.7% and 55.0% with 801 companies earlier that day; $3,603 billion, 5.7% and 55.1% with 798 companies earlier that day; $3,594 billion, 5.7% and 55.2% with 792 companies earlier that day; $3,585 billion, 5.7% and 55.4% with 765 companies earlier that day; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
+`results/debt.json`. The run of 21 December 2026 with 935 companies gives $3,643 billion of current purchases, a
+round-trip share of 5.7%, 55.2% of purchases by the two labs and $1,077 billion of AI-related debt at the mid
+reading. Earlier runs gave $3,633 billion, 5.7% and 55.4% with 935 companies earlier that day; $3,607 billion, 5.7% and 55.1% with 807 companies earlier that day; $3,605 billion, 5.7% and 55.1% with 801 companies earlier that day; $3,612 billion, 5.7% and 55.0% with 801 companies earlier that day; $3,603 billion, 5.7% and 55.1% with 798 companies earlier that day; $3,594 billion, 5.7% and 55.2% with 792 companies earlier that day; $3,585 billion, 5.7% and 55.4% with 765 companies earlier that day; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
 56.0% with 742 companies that same day; $3,441
 billion, 5.9% and 57.6% with 732 companies; $3,432 billion and 57.7% with 724 companies on 19 December. On 1 December
 2026, with 80 companies, the yearly round-trip share stood at 16.6%.
@@ -155,7 +160,7 @@ Sierra, Lovable, OpenEvidence, Apptronik, Higgsfield AI et Browave. Une quatriè
 de la confiance basse grâce à une seconde source ; elle ajoute 41 flux, dont les achats de TSMC nommés dans ses budgets d'usines,
 puis Humanoid. Un serveur acheté à un assembleur se compte une fois, GPU compris (règle 74). Une cinquième passe relit mot pour mot la citation de chaque flux ; 27 entreprises de plus entrent, dont Hugging Face, Canva,
 OpenRouter, Infosys et NIO. Désormais 12 % des flux entre
-entreprises ont un montant publié, 75 % une estimation, 12 % aucun montant. Une neuvième passe relit les montants restés vides après deux recherches ; elle en estime trois et clôt les autres sur un motif écrit. Le test de survie des vendeurs lit leurs derniers dépôts : la trésorerie d'Oracle perd les 6,5 Md$ d'avances qu'il doit rembourser après une règle américaine de novembre 2026, le bail de Tencent chez Oracle passe au passé. Une dixième passe relit l'arithmétique des estimations sur les pages déjà citées et écrit le taux BCE de chaque conversion ; six entreprises chinoises entrent, dont Megvii, Geely et TAL. Une onzième passe fait entrer les grandes entreprises hors du secteur qui achètent de l'IA à une entreprise suivie (décision 86), de Novartis et Roche à ExxonMobil, Netflix et Spotify. Un montant manquant s'estime désormais toujours par une méthode écrite, sauf règle de comptage contraire (décision 87). La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
+entreprises ont un montant publié, 81 % une estimation, 7 % aucun montant. Une neuvième passe relit les montants restés vides après deux recherches ; elle en estime trois et clôt les autres sur un motif écrit. Le test de survie des vendeurs lit leurs derniers dépôts : la trésorerie d'Oracle perd les 6,5 Md$ d'avances qu'il doit rembourser après une règle américaine de novembre 2026, le bail de Tencent chez Oracle passe au passé. Une dixième passe relit l'arithmétique des estimations sur les pages déjà citées et écrit le taux BCE de chaque conversion ; six entreprises chinoises entrent, dont Megvii, Geely et TAL. Une onzième passe fait entrer les grandes entreprises hors du secteur qui achètent de l'IA à une entreprise suivie (décision 86), de Novartis et Roche à ExxonMobil, Netflix et Spotify. Un montant manquant s'estime désormais toujours par une méthode écrite, sauf règle de comptage contraire (décision 87). Une douzième passe estime les montants restés vides après deux recherches et une relecture ; le dépôt de SpaceX ramène les ventes de l'API de xAI à leur vrai niveau. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
 nombres phares sont recalculés au gel.
 
 ## 1.1, 1 December 2026
