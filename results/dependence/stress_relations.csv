@@ -1,5 +1,5 @@
 scenario,dependant,holder,direction,stage,alternatives,t_survival_p50_days,t_recovery_p50_days,ratio_p50,deprivation_p50_days
-openai_default,amazon,openai,seller_on_client,cloud,35,818.328,407.038,0.489,0.0
+openai_default,amazon,openai,seller_on_client,cloud,34,818.328,407.038,0.489,0.0
 openai_default,amd,openai,seller_on_client,chip_design,20,839.872,201.13,0.24,0.0
 openai_default,apple,openai,seller_on_client,application,0,182.553,98.12,0.522,0.0
 openai_default,arm,openai,seller_on_client,chip_design,12,821.201,205.35,0.255,0.0
@@ -17,7 +17,7 @@ openai_default,meta,openai,seller_on_client,application,2,364.489,98.789,0.262,0
 openai_default,microsoft,openai,seller_on_client,cloud,59,792.683,412.796,0.515,0.0
 openai_default,nextdc,openai,seller_on_client,datacenter_host,0,180.335,843.968,4.629,663.633
 openai_default,nvidia,openai,seller_on_client,chip_design,86,841.27,206.51,0.248,0.0
-openai_default,oracle,openai,seller_on_client,cloud,10,534.608,406.201,0.756,0.0
+openai_default,oracle,openai,seller_on_client,cloud,11,534.608,406.201,0.756,0.0
 openai_default,samsung,openai,seller_on_client,memory,9,822.632,207.11,0.246,0.0
 openai_default,skhynix,openai,seller_on_client,memory,5,836.64,203.875,0.244,0.0
 openai_default,softbank,openai,seller_on_client,datacenter_host,1,359.507,816.852,2.29,457.344

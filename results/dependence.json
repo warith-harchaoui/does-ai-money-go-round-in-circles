@@ -6,8 +6,8 @@
   "orders_of_magnitude": {
     "buyer_on_seller": {
       "-1": 260,
-      "0": 533,
-      "1": 451,
+      "0": 532,
+      "1": 452,
       "2": 167
     },
     "seller_on_client": {
@@ -73,7 +73,7 @@
     "revenue_share": 1
   },
   "allocation_sensitivity": {
-    "seller_relations": 56,
+    "seller_relations": 57,
     "above_1_hierarchy": 3,
     "above_1_equal": 1
   },

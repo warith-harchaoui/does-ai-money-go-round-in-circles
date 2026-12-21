@@ -5,12 +5,12 @@ broadcom,Broadcom,hardware,usa,usa,market cap,1450.0,2026-11-20,False,18,16
 intel,Intel,hardware,usa,usa,market cap,272.6,2026-11-20,False,67,49
 micron,Micron,hardware,usa,usa,market cap,672.6,2026-11-20,False,20,18
 groq,Groq,compute,usa,usa,valuation,3.5,2026-08-17,False,9,9
-arista,Arista,hardware,usa,usa,market cap,211.77,2026-11-20,False,11,9
+arista,Arista,hardware,usa,usa,market cap,211.77,2026-11-20,False,11,8
 cerebras,Cerebras,hardware,usa,usa,market cap,20.1,2026-11-20,False,14,13
 cisco,Cisco,hardware,usa,usa,market cap,357.34,2026-11-20,False,20,19
-microsoft,Microsoft,compute,usa,usa,market cap,3600.0,2026-11-20,False,125,119
-amazon,Amazon,compute,usa,usa,market cap,2670.0,2026-11-20,False,117,104
-oracle,Oracle,compute,usa,usa,market cap,315.5,2026-11-20,False,46,33
+microsoft,Microsoft,compute,usa,usa,market cap,3600.0,2026-11-20,False,125,118
+amazon,Amazon,compute,usa,usa,market cap,2670.0,2026-11-20,False,117,103
+oracle,Oracle,compute,usa,usa,market cap,315.5,2026-11-20,False,46,34
 google,Google,compute,usa,usa,market cap,3260.0,2026-11-20,False,162,154
 coreweave,CoreWeave,compute,usa,usa,market cap,22.0,2026-11-20,False,32,29
 supermicro,Supermicro,hardware,usa,usa,market cap,14.27,2026-11-20,False,11,7
@@ -18,9 +18,9 @@ softbank,SoftBank (with SB Energy),compute,japon,japon,market cap,108.7,2026-11-
 hpe,HPE,hardware,usa,usa,market cap,54.31,2026-11-20,False,18,14
 crusoe,Crusoe,compute,usa,usa,valuation,30.9,2026-09-17,False,18,16
 dell,Dell,hardware,usa,usa,market cap,176.8,2026-11-20,False,25,20
-openai,OpenAI,models,usa,usa,valuation,852.0,2026-03-31,False,138,127
-anthropic,Anthropic,models,usa,usa,market cap,1170.0,2026-11-23,False,151,146
-musk,Musk group,models,usa,usa,market cap,3330.0,2026-11-23,False,45,39
+openai,OpenAI,models,usa,usa,valuation,852.0,2026-03-31,False,138,128
+anthropic,Anthropic,models,usa,usa,market cap,1170.0,2026-11-23,False,151,145
+musk,Musk group,models,usa,usa,market cap,3330.0,2026-11-23,False,45,41
 scale,Scale AI,uses,usa,usa,valuation,29.0,2025-06-12,False,11,9
 thinkingmachines,Thinking Machines,models,usa,usa,valuation,12.0,2025-07-15,False,8,8
 meta,Meta,uses,usa,usa,market cap,1430.0,2026-11-20,False,66,60
@@ -1069,7 +1069,7 @@ archetype_ai,Archetype AI,models,usa,usa,none,,,False,3,3
 wec_energy,WEC Energy Group (We Energies),hardware,usa,usa,market cap,37.47,2026-12-21,False,2,2
 nisource,NiSource (NIPSCO),hardware,usa,usa,market cap,20.48,2026-12-21,False,2,2
 alliant_energy,Alliant Energy,hardware,usa,usa,market cap,18.0,2026-12-21,False,1,1
-berkshire_hathaway_energy,"Berkshire Hathaway Energy (NV Energy, PacifiCorp)",hardware,usa,usa,none,,,False,1,1
+berkshire_hathaway_energy,"Berkshire Hathaway Energy (NV Energy, PacifiCorp)",hardware,usa,usa,"revenue (2025, 10-K; the company is not listed)",26.198,2025-12-31,False,1,1
 el_paso_electric,El Paso Electric,hardware,usa,usa,none,,,False,1,1
 bright_horizon_energy,"Bright Horizon Energy (Black Hills, NorthWestern)",hardware,usa,usa,market cap,10.34,2026-12-21,False,3,3
 mdu_resources,MDU Resources (Montana-Dakota Utilities),hardware,usa,usa,market cap,3.85,2026-12-21,False,2,2

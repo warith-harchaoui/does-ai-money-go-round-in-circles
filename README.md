@@ -155,7 +155,7 @@ GitHub shows every CSV file listed next as a searchable table: click its name to
 | [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1,122<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
 | [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->1,894<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
 | [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2,591<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->620<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->631<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->1,598<!-- /n --> | archived copies of the sources (Wayback Machine), filled one request at a time |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->412<!-- /n --> | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |

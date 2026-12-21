@@ -102,12 +102,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 300.0,
    "labs_promises_low": 300.0,
-   "all_promises_mid": 301.268,
+   "all_promises_mid": 301.793,
    "debt_low_over_value": 0.338,
    "debt_mid_over_value": 0.426,
    "debt_high_over_value": 0.767,
    "debt_mid_over_labs_promises_mid": 0.449,
-   "debt_mid_over_all_promises_mid": 0.447
+   "debt_mid_over_all_promises_mid": 0.446
   },
   "amazon": {
    "debt_low": 2.81,
@@ -125,12 +125,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 248.0,
    "labs_promises_low": 248.0,
-   "all_promises_mid": 261.958,
+   "all_promises_mid": 261.658,
    "debt_low_over_value": 0.001,
    "debt_mid_over_value": 0.05,
    "debt_high_over_value": 0.099,
    "debt_mid_over_labs_promises_mid": 0.535,
-   "debt_mid_over_all_promises_mid": 0.506
+   "debt_mid_over_all_promises_mid": 0.507
   },
   "meta": {
    "debt_low": 44.34,
@@ -171,12 +171,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 0.0,
    "labs_promises_low": 0.0,
-   "all_promises_mid": 28.905,
+   "all_promises_mid": 28.901,
    "debt_low_over_value": 0.097,
    "debt_mid_over_value": 0.097,
    "debt_high_over_value": 0.168,
    "debt_mid_over_labs_promises_mid": null,
-   "debt_mid_over_all_promises_mid": 3.909
+   "debt_mid_over_all_promises_mid": 3.91
   },
   "softbank": {
    "debt_low": 43.006,
@@ -2264,7 +2264,7 @@
    "value_measure": "valuation",
    "labs_promises_mid": 0.0,
    "labs_promises_low": 0.0,
-   "all_promises_mid": 6.396,
+   "all_promises_mid": 6.591,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.0,
    "debt_high_over_value": 0.006,

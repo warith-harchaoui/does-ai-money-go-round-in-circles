@@ -5,7 +5,7 @@ tensorwave,4.85,4.4,4.85,4.4,1,0,TensorWave,compute,usa,1.55,valuation,3.1290322
 nscale,86.4,41.800000000000004,44.6,0.0,3,0,Nscale,compute,europe,14.6,valuation,3.0547945205479454,0.0,5.917808219178083,0.5162037037037037
 fluidstack,50.1085,0.047,50.0,0.0,4,0,Fluidstack,compute,europe,18.0,valuation,2.7777777777777777,0.0,2.7838055555555554,0.9978346987038127
 coreweave,73.663,12.686,26.9,2.0,10,0,CoreWeave,compute,usa,22.0,market cap,1.2227272727272727,0.09090909090909091,3.3483181818181817,0.3651765472489581
-oracle,301.26754999999997,300.7811,300.0,300.0,11,2,Oracle,compute,usa,315.5,market cap,0.9508716323296355,0.9508716323296355,0.9548892234548335,0.9957926102562324
+oracle,301.79255,301.2011,300.0,300.0,12,2,Oracle,compute,usa,315.5,market cap,0.9508716323296355,0.9508716323296355,0.9565532488114105,0.9940603238880482
 cerebras,10.36825,10.153,10.0,10.0,8,0,Cerebras,hardware,usa,20.1,market cap,0.49751243781094523,0.49751243781094523,0.5158333333333333,0.9644829165963398
 surge_ai,0.7350000000000001,0.35000000000000003,0.455,0.21000000000000002,3,0,Surge AI,uses,usa,1.0,revenue,0.455,0.21000000000000002,0.7350000000000001,0.619047619047619
 riot,1.93,1.93,1.88,1.88,3,0,Riot Platforms,compute,usa,6.18,market cap,0.3042071197411003,0.3042071197411003,0.3122977346278317,0.9740932642487047
@@ -13,7 +13,7 @@ broadcom,398.845,242.54,371.0,221.0,10,0,Broadcom,hardware,usa,1450.0,market cap
 terawulf,2.23,2.23,0.95,0.95,4,0,TeraWulf,compute,usa,4.97,market cap,0.19114688128772636,0.19114688128772636,0.448692152917505,0.4260089686098655
 amd,197.87035,124.0427,110.0,110.0,21,2,AMD,hardware,usa,702.4,market cap,0.15660592255125286,0.15660592255125286,0.28170607915717544,0.5559195705672931
 macquarie_technology,0.12,0.12,0.12,0.12,1,0,Macquarie Technology (Macquarie Data Centres),compute,australie,1.16,market cap,0.10344827586206896,0.10344827586206896,0.10344827586206896,1.0
-amazon,261.95825,257.519,248.0,248.0,36,1,Amazon,compute,usa,2670.0,market cap,0.09288389513108614,0.09288389513108614,0.0981117041198502,0.9467157457342915
+amazon,261.65825,257.219,248.0,248.0,35,1,Amazon,compute,usa,2670.0,market cap,0.09288389513108614,0.09288389513108614,0.0979993445692884,0.9478011872356403
 microsoft,310.59435949999994,307.152229,305.15,303.5,60,1,Microsoft,compute,usa,3600.0,market cap,0.08476388888888889,0.08430555555555555,0.08627621097222221,0.9824711578511458
 nvidia,736.54051,519.19652,225.0,200.0,90,1,Nvidia,hardware,usa,3030.0,market cap,0.07425742574257425,0.066006600660066,0.24308267656765678,0.305482179113271
 softbank,7.43,6.07,7.35,6.0,3,0,SoftBank (with SB Energy),compute,japon,108.7,market cap,0.06761729530818766,0.05519779208831647,0.06835326586936522,0.9892328398384926
@@ -29,7 +29,6 @@ gaon_cable,2.709,1.949,0.039,0.039,3,0,Gaon Cable,hardware,coree,5.24,market cap
 irregular,0.006,0.002,0.006,0.002,2,0,Irregular,uses,israel,1.5,valuation,0.004,0.0013333333333333333,0.004,1.0
 skhynix,68.35,44.4,1.5,0.5,6,0,SK hynix,hardware,coree,590.9,market cap,0.002538500592316805,0.0008461668641056016,0.11567101032323573,0.02194586686174104
 samsung,62.04,46.94,1.5,0.5,10,0,Samsung,hardware,coree,868.2,market cap,0.0017277125086385624,0.0005759041695461874,0.07145818935729094,0.024177949709864605
-arista,5.3999999999999995,4.29,0.36,0.24,5,0,Arista,hardware,usa,211.77,market cap,0.0016999575010624734,0.0011333050007083156,0.025499362515937096,0.06666666666666667
 tata,0.55,0.42,0.15,0.12,3,1,Tata,uses,inde,169.42,revenue,0.0008853736276708771,0.0007082989021367017,0.00324636996812655,0.2727272727272727
 arm,2.1875,1.541,0.0505,0.038,13,0,Arm,hardware,europe,162.9,market cap,0.0003100061387354205,0.0002332719459791283,0.013428483732351134,0.023085714285714286
 apple,0.56,0.45,0.56,0.45,1,0,Apple,uses,usa,4980.0,market cap,0.00011244979919678717,9.036144578313253e-05,0.00011244979919678717,1.0
@@ -59,12 +58,13 @@ allete,0.075,0.05,0.0,0.0,1,0,ALLETE (Minnesota Power),hardware,usa,6.2,valuatio
 alliant_energy,0.595,0.19,0.0,0.0,1,0,Alliant Energy,hardware,usa,18.0,market cap,0.0,0.0,0.03305555555555555,0.0
 ameren,0.24,0.16,0.0,0.0,1,0,Ameren (Ameren Missouri),hardware,usa,29.48,market cap,0.0,0.0,0.008141112618724558,0.0
 amkor,2.035,2.02,0.0,0.0,3,0,Amkor,hardware,usa,7.57,market cap,0.0,0.0,0.26882430647291944,0.0
-anthropic,28.905030999999997,17.950191999999998,0.0,0.0,110,0,Anthropic,models,usa,1170.0,market cap,0.0,0.0,0.024705154700854697,0.0
+anthropic,28.901380999999997,17.947892,0.0,0.0,110,0,Anthropic,models,usa,1170.0,market cap,0.0,0.0,0.024702035042735042,0.0
 aofei,0.14,0.08,0.0,0.0,2,0,Aofei Data,compute,chine,2.2,market cap,0.0,0.0,0.06363636363636364,0.0
 applied_digital,1.56,1.56,0.0,0.0,3,0,Applied Digital,compute,usa,3.5,market cap,0.0,0.0,0.44571428571428573,0.0
 applied_materials,8.700000000000001,6.7,0.0,0.0,2,0,Applied Materials,hardware,usa,243.91,market cap,0.0,0.0,0.035668894264277815,0.0
 applied_optoelectronics,4.13,0.13,0.0,0.0,2,0,Applied Optoelectronics,hardware,usa,3.18,market cap,0.0,0.0,1.2987421383647797,0.0
 ardentec,0.06,0.03,0.0,0.0,1,0,Ardentec,hardware,taiwan,2.18,market cap,0.0,0.0,0.027522935779816512,0.0
+arista,5.04,4.05,0.0,0.0,4,0,Arista,hardware,usa,211.77,market cap,0.0,0.0,0.02379940501487463,0.0
 ark,0.0355,0.025,0.0,0.0,1,0,Ark Data Centres,compute,europe,5.0,"valuation (sale talks, no signed deal)",0.0,0.0,0.0070999999999999995,0.0
 ase_technology,2.8419999999999996,2.35,0.0,0.0,6,0,ASE Technology,hardware,taiwan,67.24,market cap,0.0,0.0,0.042266508030933965,0.0
 asmi,0.9,0.54,0.0,0.0,2,0,ASM International,hardware,europe,32.35,market cap,0.0,0.0,0.027820710973724884,0.0
@@ -83,6 +83,7 @@ baixin,1.3755,1.182,0.0,0.0,3,0,Baixin Information Technology,hardware,chine,1.3
 baseten,0.06575,0.0165,0.0,0.0,5,0,Baseten,compute,usa,30.0,valuation,0.0,0.0,0.002191666666666667,0.0
 bce,0.49700000000000005,0.28,0.0,0.0,4,0,BCE (Bell AI Fabric),compute,canada,19.81,market cap,0.0,0.0,0.025088339222614844,0.0
 bellwether,0.0425,0.02,0.0,0.0,5,0,BellWether,hardware,taiwan,1.03,market cap,0.0,0.0,0.0412621359223301,0.0
+berkshire_hathaway_energy,0.095,0.07,0.0,0.0,1,0,"Berkshire Hathaway Energy (NV Energy, PacifiCorp)",hardware,usa,26.198,"revenue (2025, 10-K; the company is not listed)",0.0,0.0,0.0036262310100007634,0.0
 bfl,0.15455000000000002,0.1421,0.0,0.0,4,0,Black Forest,models,europe,3.25,valuation,0.0,0.0,0.04755384615384616,0.0
 bitdeer,0.29,0.29,0.0,0.0,1,0,Bitdeer,compute,singapour,0.82,market cap,0.0,0.0,0.35365853658536583,0.0
 bizlink,0.355,0.24,0.0,0.0,2,0,BizLink,hardware,taiwan,7.93,market cap,0.0,0.0,0.04476670870113493,0.0
@@ -112,7 +113,7 @@ clayco,0.255,0.17,0.0,0.0,1,0,Clayco,hardware,usa,4.71,"revenue floor (ENR 2026 
 cleanspark,0.33,0.33,0.0,0.0,1,0,CleanSpark,compute,usa,1.19,market cap,0.0,0.0,0.2773109243697479,0.0
 clearway,0.205,0.11,0.0,0.0,1,0,Clearway Energy (Clearway Energy Group),hardware,usa,6.67,market cap,0.0,0.0,0.03073463268365817,0.0
 cloudwalk,0.0009,0.0009,0.0,0.0,1,0,CloudWalk,models,chine,1.37,market cap,0.0,0.0,0.000656934306569343,0.0
-cohere,0.04925,0.0165,0.0,0.0,7,0,Cohere,models,canada,25.7,valuation,0.0,0.0,0.001916342412451362,0.0
+cohere,0.0473,0.0151,0.0,0.0,7,0,Cohere,models,canada,25.7,valuation,0.0,0.0,0.001840466926070039,0.0
 coherent,2.0,2.0,0.0,0.0,1,0,Coherent,hardware,usa,50.39,market cap,0.0,0.0,0.03969041476483429,0.0
 comet,0.073,0.016,0.0,0.0,1,0,Comet,hardware,europe,2.46,market cap,0.0,0.0,0.02967479674796748,0.0
 compal,0.325,0.325,0.0,0.0,1,0,Compal Electronics,hardware,taiwan,3.16,market cap,0.0,0.0,0.10284810126582278,0.0
@@ -304,7 +305,7 @@ nxtra,0.255,0.16,0.0,0.0,1,0,Nxtra (Airtel),compute,inde,3.1,valuation,0.0,0.0,0
 oklo,0.3,0.1,0.0,0.0,1,0,Oklo,hardware,usa,4.27,market cap,0.0,0.0,0.07025761124121781,0.0
 omnia,0.3,0.2,0.0,0.0,1,0,Omnia,compute,amerique_latine,2.812,valuation estimated from MW × price per MW of a comparable purchase,0.0,0.0,0.10668563300142248,0.0
 onto_innovation,0.493,0.493,0.0,0.0,3,0,Onto Innovation,hardware,usa,8.46,market cap,0.0,0.0,0.05827423167848699,0.0
-openai,6.395944999999999,4.78294,0.0,0.0,89,0,OpenAI,models,usa,852.0,valuation,0.0,0.0,0.007506977699530516,0.0
+openai,6.590945,4.93294,0.0,0.0,90,0,OpenAI,models,usa,852.0,valuation,0.0,0.0,0.007735850938967136,0.0
 organo,0.297,0.297,0.0,0.0,1,0,Organo,hardware,japon,2.63,market cap,0.0,0.0,0.11292775665399239,0.0
 orsted,0.0675,0.035,0.0,0.0,1,0,Ørsted,hardware,europe,29.15,"market cap (203.58 bn DKK at the ECB rate of the last published day before Dec. 21, 2026, 0.143186 USD per DKK)",0.0,0.0,0.0023156089193825044,0.0
 owkin,0.01,0.005,0.0,0.0,1,0,Owkin,models,europe,1.0,valuation,0.0,0.0,0.01,0.0
@@ -432,7 +433,6 @@ zhongbei,0.023,0.008,0.0,0.0,2,0,Zhongbei Communications,compute,chine,1.18,mark
 zhongheng,0.024,0.009000000000000001,0.0,0.0,3,0,Zhongheng Electric,hardware,chine,2.19,market cap,0.0,0.0,0.010958904109589041,0.0
 zte,0.6,0.6,0.0,0.0,2,0,ZTE,hardware,chine,18.0,market cap,0.0,0.0,0.03333333333333333,0.0
 adani_green_energy,0.0155,0.005,0.0,0.0,1,0,Adani Green Energy,hardware,inde,,none,,,,0.0
-berkshire_hathaway_energy,0.095,0.07,0.0,0.0,1,0,"Berkshire Hathaway Energy (NV Energy, PacifiCorp)",hardware,usa,,none,,,,0.0
 bulk,0.044,0.012,0.0,0.0,1,0,Bulk Infrastructure,compute,europe,,none,,,,0.0
 chirisa,0.185,0.06,0.0,0.0,1,0,Chirisa Technology Parks,compute,usa,,none,,,,0.0
 dataone,0.3224999999999999,0.075,0.0,0.0,1,0,DataOne,compute,usa,,none,,,,0.0
