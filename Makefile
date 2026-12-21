@@ -2,7 +2,7 @@
 PY ?= python3
 export PYTHONPATH := src
 
-.PHONY: all everything results debt dependence cascade figures check counts test manifest
+.PHONY: all everything results debt dependence cascade figures check counts test test-fast manifest
 all: results debt
 # everything recomputes every result, redraws every figure, rewrites the manifest, then runs the tests (20 to 60
 # minutes). The order matters: results before debt (debt reads exposure_sellers_H1.csv), dependence before cascade
@@ -20,5 +20,7 @@ check:    ; $(PY) tools/check_data.py
 # counts rewrites the row counts marked <!-- n:KEY -->…<!-- /n --> in the Markdown documents, from data/
 counts:   ; $(PY) tools/doc_counts.py $(wildcard *.md)
 test:     ; $(PY) -m pytest -q tests
+# test-fast skips the tests marked slow (the recomputation of every result): the CI of every push runs it
+test-fast: ; $(PY) -m pytest -q -m "not slow" tests
 # manifest rewrites tests/results.sha256, after a change of results that is meant
 manifest: ; $(PY) tests/test_results_unchanged.py

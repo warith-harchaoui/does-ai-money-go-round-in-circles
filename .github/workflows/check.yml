@@ -1,4 +1,6 @@
 name: check
+# Fast checks on every push: the tables of data/ and every test but the recomputation of results/. The full
+# recomputation runs once a day and on demand (full.yml).
 on: [push, pull_request]
 jobs:
   check:
@@ -8,20 +10,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install -r requirements.txt
+          cache: pip
+      - run: pip install -r requirements.txt pytest
       - run: make check
-      - run: make all
-      - name: the nature of the amounts is classified as reviewed, and every result keeps its published hash
-        run: |
-          pip install pytest
-          make test
-      - name: the dependence ratio and the default cascade are reproduced exactly
-        run: |
-          PYTHONPATH=src python -m csai.dependence > /dev/null
-          PYTHONPATH=src python -m csai.cascade > /dev/null
-          git diff --exit-code results/dependence results/dependence.json results/cascade results/cascade.json
-      - name: the figures are redrawn from the tables, with the fonts of fonts/
-        run: |
-          sudo apt-get update && sudo apt-get install -y librsvg2-bin
-          mkdir -p ~/.fonts && cp fonts/*.otf ~/.fonts/ && fc-cache -f
-          make figures
+      - name: every test but the recomputation of results/
+        run: make test-fast

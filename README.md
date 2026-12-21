@@ -3,6 +3,7 @@
 [🇫🇷](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/LISEZMOI.md) · [🇬🇧](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/README.md)
 
 [![check](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml)
+[![full](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/full.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/full.yml)
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
@@ -265,6 +266,7 @@ make dependence                           # the dependence ratio in time: result
 make cascade                              # the default cascade in money: results/cascade/ and its figures
 make counts                               # rewrites the row counts written in the Markdown files, from data/
 make test                                 # the tests; every file of results/ against its published hash
+make test-fast                            # the tests without the recomputation of results/ (a minute)
 ```
 
 - `src/csai/amounts.py` reads each amount as the tables write it (`13`, `≈ 41/yr`, `up to 40`, `at least 110`,

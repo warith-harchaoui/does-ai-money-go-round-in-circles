@@ -90,11 +90,12 @@ téléphones, électronique grand public, logistique), la part d'IA s'estime et 
 reste dans le calcul comme plafond. *Exemple.* C1129 (Apple → Luxshare, `≈ 0,04–0,2/an`), dont le total publié
 d'environ 26 milliards de dollars relève surtout de l'assemblage d'iPhone.
 
-**Une vente qui n'est pas du matériel d'IA** (règles 70, 73). Quand la vente nommée entre deux entreprises vise autre chose
+**Une vente qui n'est pas du matériel d'IA** (règles 70, 73, 75). Quand la vente nommée entre deux entreprises vise autre chose
 que du matériel d'IA (caméras, stockage grand public, composants passifs), la part d'IA n'a aucune base d'estimation.
 La ligne garde `n.d.` au lieu du total de l'achat. Un service de cloud générique acheté sans usage d'IA nommé (données
 de capteurs sur Azure, par exemple) ne s'écrit pas du tout. *Exemple.* C1064 (Xiaomi → Samsung Electro-Mechanics), qui vend à
-ce client des composants passifs et des modules de caméra.
+ce client des composants passifs et des modules de caméra. La règle vaut quelle que soit la date : les cartes vendues à Huawei
+pour des équipements de télécommunication en 2016 (C1577) restent `n.d.` comme les câbles de C1633.
 
 **Racheter une activité est un achat** (règle 50). L'argent payé à une autre entreprise pour un actif, une activité ou une
 participation qu'elle détient est un `purchase`. `investment` désigne l'argent qui entre au capital de l'entreprise
@@ -120,6 +121,12 @@ comptent déjà. Le lien reste `n.d.`, le chiffre publié va dans le calcul. Il 
 plateforme qualifie (plaques froides, raccords rapides, glissières, stratifiés, boîtiers), que ses assembleurs paient,
 alors que le matériel de test qu'elle achète elle-même garde son estimation. *Exemple.* C1006 (Nvidia → Victory Giant,
 `n.d.`), dont la prévision de plus de 10 milliards de yuans pour 2025 reste dans le calcul.
+
+**Un serveur se compte une fois, GPU compris** (règle 74). La ligne client → assembleur (Dell, Supermicro, HPE)
+compte le serveur entier avec ses GPU, ce que le client paie à l'assembleur ; les GPU que l'assembleur achète vont sur
+la ligne assembleur → Nvidia. Quand une ligne client → Nvidia porte déjà ces GPU, la ligne de l'assembleur compte le
+serveur sans eux. *Exemple.* C328 (Fluidstack → Dell) compte des serveurs entiers, alors que C338 (Mistral → Dell)
+reste `n.d.`, C334 portant déjà les GPU de Mistral.
 
 **Un rachat payé en actions se compte une fois** (règle 66). Échanger les actions de la cible contre celles de l'acheteur
 déplace de la valeur sans créer d'argent : les actionnaires ne reçoivent rien à dépenser. Cette valeur est déjà comptée

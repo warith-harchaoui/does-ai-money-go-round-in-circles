@@ -2,7 +2,9 @@
 
 ``tests/results.sha256`` holds the SHA-256 of every file of ``results/`` as published. The test recomputes them all
 (``make all``, ``make dependence``, ``make cascade`` without their figures) and compares. The Monte Carlo draws,
-recomputed, must match the published files to a relative 1e-9 instead of to the byte. A change of a result that is
+recomputed, must match the published files to a relative 1e-9 instead of to the byte; ``results/debt.json``, which
+rounds numbers read from them, to one unit of each number's last decimal. The test is marked slow: ``make test`` runs
+it, ``make test-fast`` (the CI of every push) leaves it to the daily CI. A change of a result that is
 meant becomes a new line of that file, written by ``make manifest``; review reads it like any other change.
 
 Author
@@ -21,14 +23,18 @@ __license__ = "BSD-3-Clause"
 
 import hashlib
 import io
+import json
+import math
 import os
 import re
 import subprocess
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "tests" / "results.sha256"
@@ -52,11 +58,16 @@ def digests() -> dict[str, str]:
 # The Monte Carlo draws go through exp and log, whose last bit differs between the libm of macOS and of Linux: even
 # written to twelve significant digits, a few of their numbers fall on the other side of a rounding. Recomputed, these
 # files must match the published ones to a relative 1e-9 instead of to the byte; the published files keep their hash.
-FLOAT_NOISE = re.compile(r"results/tables/montecarlo_H\d_(zero|impute)\.csv")
+# results/debt.json rounds shares read from these draws, so a rounding can flip there too (same_json).
+FLOAT_NOISE = re.compile(r"results/tables/montecarlo_H\d_(zero|impute)\.csv|results/debt\.json")
 
 
-def same_numbers(published: bytes, recomputed: bytes) -> bool:
-    """Return True when two CSV files hold the same columns, the same text and the same numbers to a relative 1e-9.
+def same_json(published: bytes, recomputed: bytes) -> bool:
+    """Return True when two JSON files hold the same keys and text, their numbers apart by a rounding at most.
+
+    ``results/debt.json`` rounds shares read from the Monte Carlo exposures (``exposure_sellers_H1.csv``), whose last
+    bit differs between macOS and Linux: a number can fall on the other side of its rounding. Each recomputed number
+    must then lie within one unit of the last decimal the published number writes, or to a relative 1e-9.
 
     Parameters
     ----------
@@ -68,6 +79,35 @@ def same_numbers(published: bytes, recomputed: bytes) -> bool:
     bool
         True when they match.
     """
+    def same(a, b) -> bool:
+        if isinstance(a, dict):
+            return isinstance(b, dict) and a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+        if isinstance(a, list):
+            return isinstance(b, list) and len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+        if isinstance(a, Decimal) and isinstance(b, (Decimal, int)) and not isinstance(b, bool):
+            ulp = Decimal(1).scaleb(min(a.as_tuple().exponent, 0))
+            return abs(a - b) <= ulp or math.isclose(a, b, rel_tol=1e-9)
+        if isinstance(a, int) and isinstance(b, Decimal) and not isinstance(a, bool):
+            return same(b, a)
+        return a == b and type(a) is type(b)
+    return same(json.loads(published, parse_float=Decimal), json.loads(recomputed, parse_float=Decimal))
+
+
+def same_numbers(published: bytes, recomputed: bytes) -> bool:
+    """Return True when two CSV files (JSON files through :func:`same_json`) hold the same columns, the same text and the same numbers to a relative 1e-9.
+
+    Parameters
+    ----------
+    published, recomputed : bytes
+        The two files.
+
+    Returns
+    -------
+    bool
+        True when they match.
+    """
+    if published.lstrip()[:1] in (b"{", b"["):
+        return same_json(published, recomputed)
     a, b = pd.read_csv(io.BytesIO(published)), pd.read_csv(io.BytesIO(recomputed))
     if list(a.columns) != list(b.columns) or a.shape != b.shape:
         return False
@@ -100,6 +140,7 @@ def published_bytes(path: str, digest: str) -> bytes | None:
     return next((b for b in (disk, head) if hashlib.sha256(b).hexdigest() == digest), None)
 
 
+@pytest.mark.slow
 def test_results_unchanged():
     """Recompute every result from data/ and find each file of results/ with its published hash."""
     want = dict(line.split("  ", 1)[::-1] for line in MANIFEST.read_text().splitlines() if line.strip())

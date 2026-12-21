@@ -22,3 +22,7 @@ where = ["src"]
 # the French and English texts of the figures (csai.i18n), shipped inside the package
 [tool.setuptools.package-data]
 csai = ["i18n.yaml"]
+
+# make test-fast runs every test but the slow ones (-m "not slow"); make test runs them all
+[tool.pytest.ini_options]
+markers = ["slow: recomputes every result from data/ (about 8 minutes), run by make test and the daily CI"]

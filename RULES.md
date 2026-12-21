@@ -81,11 +81,12 @@ assembly, consumer electronics, logistics), the AI share is estimated and become
 stays in the calculation as the ceiling. *Example.* C1129 (Apple → Luxshare, `≈ 0.04–0.2/yr`), where the published
 total of about $26 billion is mostly iPhone assembly.
 
-**A sale that is not AI hardware** (rules 70, 73). When the sale named between two companies is not AI hardware (cameras,
+**A sale that is not AI hardware** (rules 70, 73, 75). When the sale named between two companies is not AI hardware (cameras,
 consumer storage, passive components), no basis exists for an AI share. The row keeps `n.d.` instead of the full
 purchase. A generic cloud service bought with no named AI use (sensor data on Azure, for instance) is not written at
 all. *Example.* C1064 (Xiaomi → Samsung Electro-Mechanics), whose sales to this buyer are passive components
-and camera modules.
+and camera modules. The rule holds whatever the date: boards sold to Huawei for telecom
+equipment in 2016 (C1577) stay `n.d.` like the cables of C1633.
 
 **Buying a business is a purchase** (rule 50). Money paid to another company for an asset, an activity or a stake it
 holds is a `purchase`. `investment` is money entering the capital of the company that receives it. A purchase paid in
@@ -109,6 +110,12 @@ stays `n.d.` with the published figure in the calculation. The same holds for th
 (cold plates, quick connectors, rails, laminates, chassis), which its assemblers pay for, whereas test equipment the
 platform buys itself keeps its estimate. *Example.* C1006 (Nvidia → Victory Giant, `n.d.`), where
 the forecast of more than CNY 10 billion for 2025 stays in the calculation.
+
+**A server counted once, with its GPUs** (rule 74). The customer → assembler row (Dell, Supermicro, HPE) counts the
+whole server with its GPUs, which is what the customer pays the assembler; the GPUs the assembler buys go on the
+assembler → Nvidia row. When a customer → Nvidia row already carries those GPUs, the assembler's row counts the server
+without them. *Example.* C328 (Fluidstack → Dell) counts whole servers, whereas C338 (Mistral → Dell) stays `n.d.`
+because C334 already carries Mistral's GPUs.
 
 **An acquisition paid in shares counts once** (rule 66). Swapping the target's shares for the buyer's moves value without
 creating money: the shareholders receive nothing to spend. The value is already counted in their investment in the

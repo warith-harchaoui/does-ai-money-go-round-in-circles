@@ -3,6 +3,7 @@
 [🇫🇷](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/LISEZMOI.md) · [🇬🇧](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/README.md)
 
 [![check](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml)
+[![full](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/full.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/full.yml)
 
 <p align="center"><a href="figures/boucle-fr.svg"><img src="figures/boucle-fr.png" width="100%" alt="La boucle de l'argent de l'IA est ouverte : les achats (en bleu) écrasent les participations des vendeurs (en orange) entre modèles, calcul et matériel"></a></p>
 
@@ -298,6 +299,7 @@ make dependence                           # le ratio de dépendance en temps : r
 make cascade                              # la cascade de défaut en argent : results/cascade/ et ses figures
 make counts                               # réécrit les nombres de lignes écrits dans les fichiers Markdown, à partir de data/
 make test                                 # les tests ; chaque fichier de results/ contre son empreinte publiée
+make test-fast                            # les tests sans le recalcul de results/ (une minute)
 ```
 
 - `src/csai/amounts.py` lit les montants tels que les tables les écrivent (`13`, `≈ 41/yr`, `up to 40`,
