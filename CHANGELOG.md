@@ -7,9 +7,9 @@ A version is frozen on one date, the date its tables reflect. The counting rules
 ## 2.0.0, frozen on 20 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
-that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->807<!-- /n --> companies in 16 study zones
-and 40 countries, <!-- n:flows_companies -->1,848<!-- /n --> flows between companies
-(<!-- n:flows_companies_current -->1,606<!-- /n --> current), <!-- n:flows_states -->367<!-- /n --> rows of public
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->935<!-- /n --> companies in 16 study zones
+and 40 countries, <!-- n:flows_companies -->2,000<!-- /n --> flows between companies
+(<!-- n:flows_companies_current -->1,751<!-- /n --> current), <!-- n:flows_states -->367<!-- /n --> rows of public
 money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
 
 ### Data
@@ -101,6 +101,11 @@ money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
   shared cell. Six Chinese companies enter, among them Megvii, Geely and TAL. Seven data-center companies gain a
   value from their sourced MW at the price per MW of a comparable purchase. Meta's lease at Coravel counts half
   towards ACS, which owns half of the joint venture (decision 68).
+- **21 December 2026, eleventh pass.** Large companies outside the AI trade enter as users when a sourced purchase
+  ties them to a tracked company (decision 86): Novartis, Roche, Disney, ExxonMobil, Bank of America, Netflix,
+  Shopify, Spotify and others. A missing amount is now always estimated by a written method, with its assumption
+  named, unless a counting rule keeps it out (decision 87). The bounds of exact estimates widen where an
+  assumption moves them. Taiwan dollar amounts take the central bank's yearly average.
 
 ### Measures
 
@@ -123,9 +128,9 @@ money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
-`results/debt.json`. The run of 21 December 2026 with 807 companies gives $3,607 billion of current purchases, a
-round-trip share of 5.7%, 55.1% of purchases by the two labs and $1,077 billion of AI-related debt at the mid
-reading. Earlier runs gave $3,605 billion, 5.7% and 55.1% with 801 companies earlier that day; $3,612 billion, 5.7% and 55.0% with 801 companies earlier that day; $3,603 billion, 5.7% and 55.1% with 798 companies earlier that day; $3,594 billion, 5.7% and 55.2% with 792 companies earlier that day; $3,585 billion, 5.7% and 55.4% with 765 companies earlier that day; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
+`results/debt.json`. The run of 21 December 2026 with 935 companies gives $3,633 billion of current purchases, a
+round-trip share of 5.7%, 55.4% of purchases by the two labs and $1,077 billion of AI-related debt at the mid
+reading. Earlier runs gave $3,607 billion, 5.7% and 55.1% with 807 companies earlier that day; $3,605 billion, 5.7% and 55.1% with 801 companies earlier that day; $3,612 billion, 5.7% and 55.0% with 801 companies earlier that day; $3,603 billion, 5.7% and 55.1% with 798 companies earlier that day; $3,594 billion, 5.7% and 55.2% with 792 companies earlier that day; $3,585 billion, 5.7% and 55.4% with 765 companies earlier that day; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
 56.0% with 742 companies that same day; $3,441
 billion, 5.9% and 57.6% with 732 companies; $3,432 billion and 57.7% with 724 companies on 19 December. On 1 December
 2026, with 80 companies, the yearly round-trip share stood at 16.6%.
@@ -139,7 +144,7 @@ date.
 ### Résumé en français
 
 Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
-passe le seuil écrit de sa couche. Elle en compte 807 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
+passe le seuil écrit de sa couche. Elle en compte 935 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
 reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
 consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
 Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La
@@ -149,8 +154,8 @@ entreprises de plus entrent, dont Harvey, Glean, Replit, Pony.ai et Panasonic. L
 Sierra, Lovable, OpenEvidence, Apptronik, Higgsfield AI et Browave. Une quatrième passe le même jour fait monter 111 liens
 de la confiance basse grâce à une seconde source ; elle ajoute 41 flux, dont les achats de TSMC nommés dans ses budgets d'usines,
 puis Humanoid. Un serveur acheté à un assembleur se compte une fois, GPU compris (règle 74). Une cinquième passe relit mot pour mot la citation de chaque flux ; 27 entreprises de plus entrent, dont Hugging Face, Canva,
-OpenRouter, Infosys et NIO. Désormais 13 % des flux entre
-entreprises ont un montant publié, 77 % une estimation, 10 % aucun montant. Une neuvième passe relit les montants restés vides après deux recherches ; elle en estime trois et clôt les autres sur un motif écrit. Le test de survie des vendeurs lit leurs derniers dépôts : la trésorerie d'Oracle perd les 6,5 Md$ d'avances qu'il doit rembourser après une règle américaine de novembre 2026, le bail de Tencent chez Oracle passe au passé. Une dixième passe relit l'arithmétique des estimations sur les pages déjà citées et écrit le taux BCE de chaque conversion ; six entreprises chinoises entrent, dont Megvii, Geely et TAL. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
+OpenRouter, Infosys et NIO. Désormais 12 % des flux entre
+entreprises ont un montant publié, 75 % une estimation, 12 % aucun montant. Une neuvième passe relit les montants restés vides après deux recherches ; elle en estime trois et clôt les autres sur un motif écrit. Le test de survie des vendeurs lit leurs derniers dépôts : la trésorerie d'Oracle perd les 6,5 Md$ d'avances qu'il doit rembourser après une règle américaine de novembre 2026, le bail de Tencent chez Oracle passe au passé. Une dixième passe relit l'arithmétique des estimations sur les pages déjà citées et écrit le taux BCE de chaque conversion ; six entreprises chinoises entrent, dont Megvii, Geely et TAL. Une onzième passe fait entrer les grandes entreprises hors du secteur qui achètent de l'IA à une entreprise suivie (décision 86), de Novartis et Roche à ExxonMobil, Netflix et Spotify. Un montant manquant s'estime désormais toujours par une méthode écrite, sauf règle de comptage contraire (décision 87). La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
 nombres phares sont recalculés au gel.
 
 ## 1.1, 1 December 2026

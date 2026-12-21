@@ -1,18 +1,18 @@
 {
-  "relations": 1073,
-  "rows_both_directions": 2146,
-  "exposed_buyers_on_sellers": 855,
-  "exposed_sellers_on_clients": 211,
+  "relations": 1205,
+  "rows_both_directions": 2410,
+  "exposed_buyers_on_sellers": 987,
+  "exposed_sellers_on_clients": 209,
   "orders_of_magnitude": {
     "buyer_on_seller": {
       "-1": 218,
-      "0": 500,
-      "1": 281,
-      "2": 74
+      "0": 510,
+      "1": 386,
+      "2": 91
     },
     "seller_on_client": {
-      "-1": 864,
-      "0": 208,
+      "-1": 998,
+      "0": 206,
       "1": 0,
       "2": 1
     }
@@ -21,11 +21,11 @@
     {
       "scenario": "openai_default",
       "description": "OpenAI stops paying: every seller of OpenAI loses it",
-      "relations_cut": 24,
-      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, cloudflare, coreweave, g42, gaon_cable, google, mercor, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, southern_company, surge_ai, tata, tensorwave",
+      "relations_cut": 25,
+      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, cloudflare, coreweave, g42, gaon_cable, google, irregular, mercor, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, southern_company, surge_ai, tata, tensorwave",
       "exposed_p50": 4,
       "exposed_in_90pct_draws": 4,
-      "ratio_p50_median": 0.4845587119,
+      "ratio_p50_median": 0.4804262237,
       "ratio_p50_min": 0.2397451051,
       "ratio_p50_max": 4.6287179161,
       "deprivation_p50_median_days": 0.0
@@ -57,14 +57,14 @@
     {
       "scenario": "us_cloud_cut_eu",
       "description": "US cloud cut for European clients",
-      "relations_cut": 19,
-      "dependants": "almawave, arm, asml, bfl, bosch, general_intuition, latent_labs, lovable, mistral, poolside, sap, synthesia, wayve",
-      "exposed_p50": 19,
-      "exposed_in_90pct_draws": 19,
-      "ratio_p50_median": 297.4025726138,
+      "relations_cut": 23,
+      "dependants": "almawave, arm, asml, bfl, bosch, datasnipper, general_intuition, latent_labs, lovable, mistral, novartis, parloa, poolside, sap, synthesia, tractable, wayve",
+      "exposed_p50": 23,
+      "exposed_in_90pct_draws": 23,
+      "ratio_p50_median": 298.3817141342,
       "ratio_p50_min": 82.435026444,
       "ratio_p50_max": 305.0473278345,
-      "deprivation_p50_median_days": 296.4025726138
+      "deprivation_p50_median_days": 297.3817141342
     }
   ],
   "backlog_allocation": {
@@ -73,7 +73,7 @@
     "revenue_share": 1
   },
   "allocation_sensitivity": {
-    "seller_relations": 55,
+    "seller_relations": 56,
     "above_1_hierarchy": 3,
     "above_1_equal": 1
   },

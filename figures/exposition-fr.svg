@@ -297,7 +297,7 @@
     <rect y="37.8" fill="#00A4EF" width="34.2" height="34.2"/>
     <rect x="37.8" y="37.8" fill="#FFB900" width="34.2" height="34.2"/>
   </svg>
-  <rect x="140.00" y="482.00" width="88.19" height="17.00" rx="0.0" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
+  <rect x="140.00" y="482.00" width="88.18" height="17.00" rx="0.0" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
   <text x="437.00" y="495.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 0,085</text>
   <text x="616.00" y="495.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">≈ 305 / 3 600</text>
   <svg x="39.01" y="510.57" width="90.99" height="16.85" viewBox="0.023 0.024 162.450 30.091" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Nvidia">
@@ -310,9 +310,9 @@
       </g>
     </g>
   </svg>
-  <rect x="140.00" y="510.00" width="77.86" height="17.00" rx="0.0" fill="#EEE2DB" stroke="#A8704D" stroke-width="1.1"/>
-  <text x="437.00" y="523.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 0,066</text>
-  <text x="616.00" y="523.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">≈ 200 / 3 030</text>
+  <rect x="140.00" y="510.00" width="82.72" height="17.00" rx="0.0" fill="#EEE2DB" stroke="#A8704D" stroke-width="1.1"/>
+  <text x="437.00" y="523.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 0,074</text>
+  <text x="616.00" y="523.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">≈ 225 / 3 030</text>
   <svg x="49.44" y="537.48" width="80.56" height="19.03" viewBox="-0.132 -0.134 157.093 37.116" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="SoftBank (with SB Energy)">
     <title>SoftBank (with SB Energy)</title>
     <defs id="softbank-defs2208"/>
@@ -320,9 +320,9 @@
     <path id="softbank-path2184" d="M 0,0.01746312 H 31.0936 V 7.6570031 H 0 Z M 0,15.296533 h 31.0936 v 7.64323 H 0 Z" style="fill:#b7bbbe;stroke-width:0.36923802"/>
     <path id="softbank-path2186" d="m 130.4851,25.812433 c -2.4149,0 -4.0986,1.82035 -4.0986,4.43086 0,2.73236 1.6062,4.49732 4.0875,4.49732 a 6.6462842,6.6462842 0 0 0 2.3446,-0.36924 v -4.4604 h -2.6769 v 0.92679 h 1.6542 v 2.73605 h -0.037 l -0.133,0.0332 a 4.0173095,4.0173095 0 0 1 -1.1372,0.11816 c -1.7428,0 -3.0056,-1.4548 -3.0056,-3.45976 0,-2.00496 1.2591,-3.45976 3.0647,-3.45976 a 3.4634525,3.4634525 0 0 1 2.1157,0.55755 l 0.081,-1.13725 a 5.2911807,5.2911807 0 0 0 -2.2598,-0.41355 z m 4.2388,3.26776 h 0.9489 v 0.85294 h 0.022 a 1.6763406,1.6763406 0 0 1 1.4364,-0.98218 2.8431327,2.8431327 0 0 1 0.6683,0.0775 v 0.90464 a 1.476952,1.476952 0 0 0 -0.5612,-0.096 c -0.9047,0 -1.4991,0.86401 -1.4991,2.24497 v 2.50343 h -1.0155 z m 6.3509,-0.12924 c 1.6726,0 2.7951,1.20741 2.7951,2.88006 a 2.8025165,2.8025165 0 1 1 -5.6013,0 c 0,-1.67265 1.1225,-2.88006 2.8062,-2.88006 z m 0,4.94041 c 1.1853,0 1.717,-1.07818 1.717,-2.06035 0,-1.04863 -0.6351,-2.06035 -1.717,-2.06035 -1.0819,0 -1.728,1.01541 -1.728,2.06035 0,0.98217 0.528,2.06404 1.728,2.06404 z m 8.954,0.69047 h -0.9821 v -0.87509 h -0.022 a 1.9791157,1.9791157 0 0 1 -1.8019,1.00433 c -1.4253,0 -2.0604,-0.88617 -2.0604,-2.36313 v -3.27144 h 1.0154 v 2.85051 c 0,1.28495 0.2807,1.90896 1.1668,1.96435 1.1557,0 1.6727,-0.92679 1.6727,-2.26712 v -2.54774 h 1.0117 z m 1.7354,-5.50164 h 0.9711 v 0.7754 h 0.022 a 2.2154281,2.2154281 0 0 1 1.8647,-0.90464 c 1.5988,0 2.3742,1.30711 2.3742,2.78406 0,1.47695 -0.7016,2.97975 -2.3631,2.97975 -0.9711,0 -1.5213,-0.36924 -1.8462,-0.88617 h -0.022 v 3.02037 h -1.0007 z m 2.6438,0.69047 c -1.1077,0 -1.6284,1.04495 -1.6284,2.07143 0,0.91571 0.4764,2.04927 1.6173,2.04927 1.141,0 1.5434,-1.21849 1.5213,-2.0825 0.019,-0.98956 -0.4099,-2.0382 -1.5102,-2.0382 z" style="stroke-width:0.36923802"/>
   </svg>
-  <rect x="140.00" y="538.00" width="76.84" height="17.00" rx="0.0" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
-  <text x="437.00" y="551.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 0,064</text>
-  <text x="616.00" y="551.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">≈ 7,0 / 109</text>
+  <rect x="140.00" y="538.00" width="78.86" height="17.00" rx="0.0" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
+  <text x="437.00" y="551.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 0,068</text>
+  <text x="616.00" y="551.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">≈ 7,3 / 109</text>
   <svg x="41.27" y="566.36" width="88.73" height="17.28" viewBox="92.469 0.000 5700.708 1110.400" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="NEXTDC">
     <title>NEXTDC</title>
     <g fill="#261F1F">
@@ -439,9 +439,9 @@
     <path fill="#EA4335" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/>
     <path fill="#4285F4" d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z"/>
   </svg>
-  <rect x="140.00" y="594.00" width="54.89" height="17.00" rx="0.0" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
+  <rect x="140.00" y="594.00" width="54.97" height="17.00" rx="0.0" fill="#DCF2F1" stroke="#4FBFB9" stroke-width="1.1"/>
   <text x="437.00" y="607.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">× 0,038</text>
-  <text x="616.00" y="607.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">123 / 3 260</text>
+  <text x="616.00" y="607.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">124 / 3 260</text>
   <svg x="70.16" y="618.19" width="59.84" height="25.63" viewBox="0.894 0.895 97.853 41.905" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Groupe Musk">
     <title>Groupe Musk</title>
     <svg x="0.00" y="0" width="100.00" height="13.98" viewBox="-2.66667 -3.33333 405.333 56.6667" preserveAspectRatio="xMidYMid meet" overflow="hidden">

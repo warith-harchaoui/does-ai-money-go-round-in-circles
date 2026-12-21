@@ -806,3 +806,131 @@ hidream,model,HiDream image and video generation models,modèles HiDream de gén
 moxing,model,MoWorld 4D world models,modèles du monde MoWorld 4D
 geely,application,cars with in-house driving models,voitures aux modèles de conduite maison
 tal,application,education services with the MathGPT model,services éducatifs au modèle MathGPT
+novartis,application,drug discovery bought from AI model makers,découverte de médicaments achetée à des faiseurs de modèles
+astrazeneca,application,AI agents built on a licensed AI platform,agents d'IA bâtis sur une plateforme d'IA sous licence
+disney,application,products and staff tools built on OpenAI's APIs,produits et outils internes bâtis sur les API d'OpenAI
+ricursive_intelligence,model,AI models that design chips,modèles d'IA qui conçoivent des puces
+iambic,model,drug discovery models,modèles pour la découverte de médicaments
+pinterest,application,AI visual search and discovery,recherche visuelle par IA
+roche,application,AI for drug discovery and diagnostics,IA pour la recherche de médicaments et le diagnostic
+bloomberg,application,AI for financial data,IA pour les données financières
+adept,model,agent and multimodal models,modèles d'agents multimodaux
+covariant,model,robotics foundation model,modèle de fondation pour la robotique
+field_ai,model,robotics foundation models,modèles de fondation pour la robotique
+luminary_cloud,model,physics simulation models,modèles de simulation physique
+boston_consulting_group,application,consulting built on bought models,conseil bâti sur des modèles achetés
+formation_bio,application,drug development built on bought models,développement de médicaments bâti sur des modèles achetés
+clay,application,AI sales data platform,plateforme de données commerciales par IA
+factory_ai,application,AI coding agents,agents de programmation par IA
+doppel,application,AI social-engineering defense,défense par IA contre l'ingénierie sociale
+eve_legal,application,legal AI for plaintiff firms,IA juridique pour cabinets de demandeurs
+benchling,application,R&D software for life sciences,logiciels de R&D pour les sciences du vivant
+circleci,application,software delivery platform,plateforme de livraison logicielle
+grafana_labs,application,observability software,logiciels d'observabilité
+pendo,application,product analytics software,logiciels d'analyse produit
+ramp,application,corporate cards and spend software,cartes d'entreprise et logiciels de dépenses
+sentry,application,application monitoring software,logiciels de surveillance d'applications
+vanta,application,security compliance software,logiciels de conformité de sécurité
+vercel,application,web deployment platform,plateforme de déploiement web
+workato,application,integration and automation software,logiciels d'intégration et d'automatisation
+mainfunc,application,AI agents (Genspark),agents d'IA (Genspark)
+speak,application,AI language tutor,tuteur de langues par IA
+cresta,application,AI agents for contact centers,agents d'IA pour centres de contact
+moloco,application,ad models trained on rented TPUs,modèles publicitaires entraînés sur des TPU loués
+seekr,application,AI platform on rented GPU cloud,plateforme d'IA sur cloud de GPU loué
+ambience,application,clinical documentation and coding,documentation clinique et codage
+typeface,application,marketing content generation,génération de contenus marketing
+thoughtspot,application,AI analytics agent,agent d'analyse par IA
+blitzy,application,AI agents that write enterprise software,agents d'IA qui écrivent des logiciels d'entreprise
+hubspot,application,CRM and marketing software,logiciels de relation client et de marketing
+zoom,application,video communications,communications vidéo
+gitlab,application,DevSecOps platform,plateforme DevSecOps
+box,application,cloud content management,gestion de contenus en ligne
+asana,application,work management software,logiciels de gestion du travail
+paypal,application,online payments,paiements en ligne
+t_mobile,application,mobile telecoms,télécoms mobiles
+palo_alto_networks,application,cybersecurity,cybersécurité
+lyft,application,ride-hailing,VTC
+carvana,application,online car retail,vente de voitures en ligne
+stubhub,application,ticket marketplace,place de marché de billets
+netflix,application,video streaming,vidéo en ligne
+wayfair,application,online home retail,ameublement en ligne
+expedia,application,online travel,voyages en ligne
+godaddy,application,domains and web hosting,noms de domaine et hébergement web
+ringcentral,application,cloud communications,communications en ligne
+amplitude,application,product analytics software,logiciels d'analyse produit
+retool,application,internal-tools builder,création d'outils internes
+applovin,application,AI ad models trained on rented GPUs,modèles publicitaires d'IA entraînés sur des GPU loués
+equifax,application,credit data and scores,données et notes de crédit
+genpact,application,IT and business process services,services informatiques et de gestion déléguée
+exxonmobil,application,seismic imaging on an owned GPU supercomputer,imagerie sismique sur un supercalculateur à GPU détenu
+bank_of_america,application,AI computing on an owned GPU cluster,calcul d'IA sur une grappe de GPU détenue
+brex,application,corporate cards and spend software,cartes d'entreprise et logiciels de dépenses
+smartsheet,application,work management software,logiciels de gestion du travail
+jamf,application,Apple device management,gestion d'appareils Apple
+zendesk,application,customer-service software,logiciels de service client
+world_wide_technology,application,IT solutions and integration,solutions et intégration informatiques
+legora,application,legal AI platform,plateforme juridique d'IA
+ada,application,AI customer-service agents,agents d'IA pour le service client
+n8n,application,AI workflow automation,automatisation de flux par l'IA
+tines,application,AI security automation,automatisation de la sécurité par l'IA
+onepassword,application,password manager,gestionnaire de mots de passe
+bunq,application,online bank,banque en ligne
+cars24,application,used-car marketplace,place de marché de voitures d'occasion
+cred,application,payments and credit app,application de paiement et de crédit
+doctolib,application,medical booking platform,plateforme de rendez-vous médicaux
+hibob,application,HR software,logiciel de ressources humaines
+matillion,application,data integration software,logiciel d'intégration de données
+mirakl,application,marketplace software,logiciel de places de marché
+n26,application,online bank,banque en ligne
+omio,application,travel booking platform,plateforme de réservation de voyages
+qonto,application,business bank,banque des entreprises
+revolut,application,online bank,banque en ligne
+satispay,application,mobile payments,paiement mobile
+irregular,data_services,security testing of frontier models for AI labs,tests de sécurité des modèles de pointe pour les laboratoires d'IA
+clio,application,legal practice software with the Vincent AI assistant,logiciel de cabinets juridiques avec l'assistant d'IA Vincent
+insider,application,customer-engagement platform with OpenAI models,plateforme d'engagement client aux modèles d'OpenAI
+parloa,application,AI voice agents for customer service,agents vocaux d'IA pour le service client
+datasnipper,application,audit and finance software with AI agents on Azure,logiciel d'audit et de finance à agents d'IA sur Azure
+tractable,application,computer vision for insurance claims,vision par ordinateur pour les sinistres d'assurance
+ifs,application,enterprise software with industrial AI,logiciels d'entreprise à IA industrielle
+sophos,application,cybersecurity software with AI features,logiciels de cybersécurité à fonctions d'IA
+optiver,application,trading firm that uses Claude,société de négoce qui emploie Claude
+xtx_markets,application,trading research on its own GPU cluster,recherche de négoce sur sa propre grappe de GPU
+shopify,application,e-commerce software,logiciels de commerce en ligne
+thomson_reuters,application,legal and news information,information juridique et presse
+atlassian,application,team software,logiciels d'équipe
+wix,application,website builder with the Base44 AI app builder,"création de sites, avec Base44 pour les applications par IA"
+booking_holdings,application,online travel (Booking.com),voyage en ligne (Booking.com)
+check_point,application,cybersecurity software,logiciels de cybersécurité
+delivery_hero,application,food delivery,livraison de repas
+endava,application,IT services,services informatiques
+etoro,application,online brokerage,courtage en ligne
+grab,application,ride-hailing and delivery app,application de transport et de livraison
+klarna,application,payments and shopping app,application de paiement et d'achats
+recruit,application,HR technology (Indeed),technologies du recrutement (Indeed)
+meesho,application,e-commerce marketplace,place de marché en ligne
+mercado_libre,application,e-commerce and fintech,commerce en ligne et fintech
+mixi,application,games and social apps,jeux et applications sociales
+money_forward,application,finance software,logiciels de finance
+nubank,application,digital bank,banque numérique
+scout24,application,property marketplace,place de marché de l'immobilier
+sea_limited,application,"e-commerce, games and payments","commerce en ligne, jeux et paiements"
+spotify,application,audio streaming,streaming audio
+zalando,application,online fashion retail,mode en ligne
+accenture,application,IT services that build Claude into client work,services informatiques qui mettent Claude dans le travail des clients
+leonardo,application,aerospace and defence with its own GPU systems,aéronautique et défense à systèmes GPU propres
+totalenergies,application,energy group with its own GPU systems,groupe d'énergie à systèmes GPU propres
+petrobras,application,oil and gas group with its own GPU systems,groupe pétrolier et gazier à systèmes GPU propres
+pttep,application,oil and gas exploration with its own GPU systems,exploration pétrolière et gazière à systèmes GPU propres
+opera,application,web browsers with AI features with its own GPU systems,navigateurs web à fonctions d'IA à systèmes GPU propres
+continental,application,tyres and automotive parts with its own GPU systems,pneus et équipements automobiles à systèmes GPU propres
+vingroup,application,conglomerate with its own GPU systems,conglomérat à systèmes GPU propres
+nomura_research_institute,application,IT services that buy AI models and compute,services informatiques qui achètent modèles d'IA et calcul
+ricoh,application,document services with its own LLMs,services documentaires avec ses propres LLM
+mercari,application,online marketplace with its own search model,place de marché en ligne avec son propre modèle de recherche
+sansan,application,business software with its own document models,logiciels d'entreprise avec ses propres modèles documentaires
+future_corporation,application,IT consulting with its own LLM,conseil informatique avec son propre LLM
+sony,application,consumer electronics and entertainment that buy AI services,électronique grand public et divertissement qui achètent des services d'IA
+honda,application,carmaker that buys AI services,constructeur automobile qui achète des services d'IA
+sharpa,model,robotics foundation models (CraftNet),modèles de fondation robotiques (CraftNet)
