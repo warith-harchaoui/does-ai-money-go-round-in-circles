@@ -478,7 +478,7 @@ both,1,0.5,gaon_cable,hardware,coree,0.008,False,,,not tested
 both,1,0.5,sk_telecom,compute,coree,0.005,False,,,not tested
 both,1,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,1,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
-both,1,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.2 bn < 0,accounts
+both,1,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -6.3 bn < 0,accounts
 both,1,0.0,microsoft,compute,usa,66.64,False,,,accounts
 both,1,0.0,oracle,compute,usa,60.0,False,,,accounts
 both,1,0.0,nvidia,hardware,usa,42.167,False,,,accounts
@@ -636,7 +636,7 @@ both,2,0.5,gaon_cable,hardware,coree,0.008,False,,,not tested
 both,2,0.5,sk_telecom,compute,coree,0.005,False,,,not tested
 both,2,0.0,anthropic,models,usa,0.0,True,0.0,initial shock,shock
 both,2,0.0,openai,models,usa,0.0,True,0.0,initial shock,shock
-both,2,0.0,broadcom,hardware,usa,74.2,True,1.0,cover -17.5 bn < 0,accounts
+both,2,0.0,broadcom,hardware,usa,74.2,False,,,accounts
 both,2,0.0,microsoft,compute,usa,66.64,False,,,accounts
 both,2,0.0,oracle,compute,usa,60.0,False,,,accounts
 both,2,0.0,nvidia,hardware,usa,45.167,False,,,accounts
@@ -645,10 +645,7 @@ both,2,0.0,musk,models,usa,24.1,False,,,not tested
 both,2,0.0,amd,hardware,usa,22.03,False,,,accounts
 both,2,0.0,google,compute,usa,18.616,False,,,accounts
 both,2,0.0,fluidstack,compute,europe,10.0,True,1.0,failed buyers hold 99% of its promises,concentration rule
-both,2,0.0,tsmc,hardware,taiwan,8.7,False,,,not tested
 both,2,0.0,lambda,compute,usa,8.26,True,1.0,failed buyers hold 90% of its promises,concentration rule
-both,2,0.0,skhynix,hardware,coree,7.5,False,,,not tested
-both,2,0.0,samsung,hardware,coree,7.5,False,,,not tested
 both,2,0.0,softbank,compute,japon,7.0,False,,,not tested
 both,2,0.0,nscale,compute,europe,6.027,True,1.0,failed buyers hold 53% of its promises,concentration rule
 both,2,0.0,coreweave,compute,usa,5.208,True,1.0,cover -3.4 bn < 0,accounts
@@ -658,6 +655,8 @@ both,2,0.0,cerebras,hardware,usa,2.0,True,1.0,failed buyers hold 85% of its prom
 both,2,0.0,riot,compute,usa,1.88,False,,,not tested
 both,2,0.0,terawulf,compute,usa,1.724,False,,,accounts
 both,2,0.0,volta,compute,europe,1.667,True,1.0,failed buyers hold 100% of its promises,concentration rule
+both,2,0.0,skhynix,hardware,coree,1.5,False,,,not tested
+both,2,0.0,samsung,hardware,coree,1.5,False,,,not tested
 both,2,0.0,nexus_dc,compute,usa,1.4,False,,,not tested
 both,2,0.0,cloudflare,compute,usa,1.24,False,,,not tested
 both,2,0.0,galaxy,compute,usa,1.0,False,,,accounts
@@ -670,13 +669,12 @@ both,2,0.0,surge_ai,uses,usa,0.455,False,,,not tested
 both,2,0.0,g42,compute,golfe,0.4,False,,,not tested
 both,2,0.0,bce,compute,canada,0.4,False,,,not tested
 both,2,0.0,cipher,compute,usa,0.38,False,,,accounts
-both,2,0.0,nanya_pcb,hardware,taiwan,0.38,False,,,not tested
 both,2,0.0,arista,hardware,usa,0.35,False,,,not tested
 both,2,0.0,nextdc,compute,australie,0.3,False,,,not tested
 both,2,0.0,bitdeer,compute,singapour,0.29,False,,,not tested
 both,2,0.0,mercor,uses,usa,0.275,False,,,not tested
 both,2,0.0,vast_data,hardware,usa,0.234,False,,,not tested
-both,2,0.0,samsung_electro_mechanics,hardware,coree,0.155,False,,,not tested
+both,2,0.0,tsmc,hardware,taiwan,0.2,False,,,not tested
 both,2,0.0,meta,uses,usa,0.15,False,,,accounts
 both,2,0.0,tata,uses,inde,0.15,False,,,not tested
 both,2,0.0,nokia,hardware,europe,0.15,False,,,not tested

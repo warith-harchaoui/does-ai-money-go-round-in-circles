@@ -764,3 +764,30 @@ apptronik,application,humanoid robots,robots humanoïdes
 browave,systems,fiber kits and shuffle boxes for AI optics,kits de fibre et boîtiers de brassage pour l'optique d'IA
 higgsfield,application,AI video and image generation for creators and marketers,génération de vidéos et d'images par IA pour créateurs et annonceurs
 humanoid,model,"humanoid robots and robotics models (KinetIQ, its own VLA models)","robots humanoïdes avec modèles robotiques (KinetIQ, ses propres modèles VLA)"
+greenergy_data_centers,datacenter_host,data center operator,opérateur de centres de données
+runze,datacenter_host,AI computing centers leased mostly to ByteDance,centres de calcul d'IA loués surtout à ByteDance
+aofei,datacenter_host,"colocation for Baidu, Kuaishou plus Kingsoft Cloud","colocation pour Baidu, Kuaishou ou Kingsoft Cloud"
+sicarrier,equipment,"etch, deposition plus metrology tools for Chinese fabs","outils de gravure, de dépôt ou de métrologie pour les usines chinoises"
+hua_hong,foundry,"mature-node foundry, power chips for AI servers","fonderie de nœuds matures, puces d'alimentation pour serveurs d'IA"
+horizon_robotics,model,end-to-end driving models on its Journey chips,modèles de conduite de bout en bout sur ses puces Journey
+xpeng,application,cars with in-house driving models,voitures aux modèles de conduite maison
+li_auto,application,cars with in-house driving models,voitures aux modèles de conduite maison
+nio,application,cars with the NWM world model,voitures au modèle monde NWM
+zero_one_ai,model,"Yi models, now enterprise AI services","modèles Yi, désormais services d'IA aux entreprises"
+manus,application,general AI agents built on Claude,agents d'IA généralistes bâtis sur Claude
+canva,application,"design platform built on outside models, plus its own Craft model","plateforme de design bâtie sur des modèles extérieurs, plus son propre modèle Craft"
+infosys,application,IT services that resell Claude inside Topaz,services informatiques qui revendent Claude dans Topaz
+hcltech,application,IT services built on OpenAI models,services informatiques bâtis sur les modèles d'OpenAI
+wipro,application,IT services built on Gemini Enterprise,services informatiques bâtis sur Gemini Enterprise
+rakuten,application,consumer services that buy OpenAI models,services grand public qui achètent les modèles d'OpenAI
+noetra,model,multimodal foundation models for robots,modèles de fondation multimodaux pour robots
+williams,power_cooling,behind-the-meter gas power for data centers,électricité au gaz hors réseau pour centres de données
+entergy,power_cooling,gas plants paid by a data-center client,centrales au gaz payées par un client de centre de données
+energy_transfer,power_cooling,natural gas supply for data-center power,gaz naturel pour l'électricité des centres de données
+solaris_energy,power_cooling,mobile gas turbines for AI data centers,turbines au gaz mobiles pour centres de données d'IA
+xcel,power_cooling,electricity under a data-center service agreement,électricité sous contrat de service pour centre de données
+aep,power_cooling,on-site fuel-cell power for data centers,électricité sur site par piles à combustible pour centres de données
+coolit,power_cooling,liquid cooling for AI racks,refroidissement liquide des baies d'IA
+hugging_face,model,open small models and model hub,petits modèles ouverts et plateforme de modèles
+openrouter,application,marketplace that resells model inference,place de marché qui revend l'inférence de modèles
+decagon,application,AI agents for customer service,agents d'IA pour le service client

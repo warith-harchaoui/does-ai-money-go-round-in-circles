@@ -11,9 +11,9 @@
   <text x="42.00" y="34.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#261F1F">Subvention</text>
   <line x1="24.00" y1="44.00" x2="336.00" y2="44.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="63.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Matériel</text>
-  <text x="24.00" y="80.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">60 flux, 57 chiffrés</text>
-  <circle cx="312.00" cy="66.00" r="7.56" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
-  <text x="296.44" y="70.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">80 Md$</text>
+  <text x="24.00" y="80.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">61 flux, 58 chiffrés</text>
+  <circle cx="312.00" cy="66.00" r="7.57" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
+  <text x="296.43" y="70.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">80 Md$</text>
   <line x1="24.00" y1="88.00" x2="336.00" y2="88.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="107.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Autre calcul</text>
   <text x="24.00" y="124.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">5 flux, chiffrés</text>
@@ -27,9 +27,9 @@
   <text x="300.00" y="158.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">0,0 Md$</text>
   <line x1="24.00" y1="176.00" x2="336.00" y2="176.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="195.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Modèles</text>
-  <text x="24.00" y="212.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">10 flux, chiffrés</text>
+  <text x="24.00" y="212.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">11 flux, chiffrés</text>
   <circle cx="312.00" cy="198.00" r="2.50" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
-  <text x="300.00" y="202.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">0,4 Md$</text>
+  <text x="300.00" y="202.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">2,7 Md$</text>
   <line x1="24.00" y1="220.00" x2="336.00" y2="220.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="239.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Usages</text>
   <text x="24.00" y="256.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">7 flux, 6 chiffrés</text>
@@ -74,7 +74,7 @@
   <text x="298.60" y="598.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">41 Md$</text>
   <line x1="24.00" y1="616.00" x2="336.00" y2="616.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="635.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Autre calcul</text>
-  <text x="24.00" y="652.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">30 flux, 26 chiffrés</text>
+  <text x="24.00" y="652.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">29 flux, 26 chiffrés</text>
   <circle cx="312.00" cy="638.00" r="6.74" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.1"/>
   <text x="297.26" y="642.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">64 Md$</text>
   <line x1="24.00" y1="660.00" x2="336.00" y2="660.00" stroke="#E6E7E9" stroke-width="0.8"/>
@@ -108,7 +108,7 @@
   <text x="293.38" y="914.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">158 Md$</text>
   <line x1="24.00" y1="932.00" x2="336.00" y2="932.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="951.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" font-weight="bold" text-anchor="start" fill="#261F1F">Autre calcul</text>
-  <text x="24.00" y="968.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">14 flux, 13 chiffrés</text>
+  <text x="24.00" y="968.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="start" fill="#261F1F">15 flux, 13 chiffrés</text>
   <circle cx="312.00" cy="954.00" r="10.97" fill="#EEE2DB" stroke="#A8704D" stroke-width="1.1"/>
   <text x="293.03" y="958.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="end" fill="#261F1F">168 Md$</text>
   <line x1="24.00" y1="976.00" x2="336.00" y2="976.00" stroke="#E6E7E9" stroke-width="0.8"/>
@@ -301,7 +301,7 @@
   </svg>
   <rect x="56.00" y="1438.30" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
   <text x="80.00" y="1448.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Japon</text>
-  <text x="336.00" y="1448.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">586</text>
+  <text x="336.00" y="1448.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">588</text>
   <line x1="24.00" y1="1457.30" x2="336.00" y2="1457.30" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="56.00" y="1464.30" width="18.00" height="12.00" viewBox="0 0 120 80" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="drapeau : Taïwan">
     <title>drapeau : Taïwan</title>
@@ -937,7 +937,7 @@
     </g>
   </svg>
   <text x="80.00" y="1630.80" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">États-Unis</text>
-  <text x="336.00" y="1630.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">43</text>
+  <text x="336.00" y="1630.80" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">44</text>
   <line x1="24.00" y1="1639.30" x2="336.00" y2="1639.30" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="62.00" y="1646.30" width="12.00" height="12.00" viewBox="0 0 32 32" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="drapeau : Suisse">
     <title>drapeau : Suisse</title>

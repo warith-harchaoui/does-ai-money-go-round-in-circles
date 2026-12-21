@@ -1,18 +1,18 @@
 {
-  "relations": 1015,
-  "rows_both_directions": 2030,
-  "exposed_buyers_on_sellers": 818,
-  "exposed_sellers_on_clients": 205,
+  "relations": 1049,
+  "rows_both_directions": 2098,
+  "exposed_buyers_on_sellers": 843,
+  "exposed_sellers_on_clients": 209,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 197,
-      "0": 487,
-      "1": 266,
-      "2": 65
+      "-1": 206,
+      "0": 493,
+      "1": 281,
+      "2": 69
     },
     "seller_on_client": {
-      "-1": 812,
-      "0": 203,
+      "-1": 842,
+      "0": 207,
       "1": 0,
       "2": 0
     }
@@ -33,11 +33,11 @@
     {
       "scenario": "tsmc_halt",
       "description": "TSMC stops: every buyer of TSMC loses it",
-      "relations_cut": 22,
-      "dependants": "alchip, amd, analog_devices, apple, arm, aspeed, astera_labs, broadcom, cerebras, cisco, credo, guc, intel, mediatek, micron, musk, navitas, nvidia, sitime, skhynix, socionext, xiaomi",
-      "exposed_p50": 10,
-      "exposed_in_90pct_draws": 10,
-      "ratio_p50_median": 0.8365026313,
+      "relations_cut": 23,
+      "dependants": "alchip, amd, analog_devices, apple, arm, aspeed, astera_labs, broadcom, cerebras, cisco, credo, guc, horizon_robotics, intel, mediatek, micron, musk, navitas, nvidia, sitime, skhynix, socionext, xiaomi",
+      "exposed_p50": 11,
+      "exposed_in_90pct_draws": 11,
+      "ratio_p50_median": 0.8432743396,
       "ratio_p50_min": 0.8005436202,
       "ratio_p50_max": 15.9384690771,
       "deprivation_p50_median_days": 0.0

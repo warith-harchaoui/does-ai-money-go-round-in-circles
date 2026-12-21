@@ -9,12 +9,12 @@ openai_default,cloudflare,openai,seller_on_client,cloud,0,177.712,406.962,2.306,
 openai_default,coreweave,openai,seller_on_client,cloud,9,548.135,424.143,0.754,0.0
 openai_default,g42,openai,seller_on_client,cloud,3,835.988,415.369,0.491,0.0
 openai_default,gaon_cable,openai,seller_on_client,power_cooling,2,362.128,151.024,0.404,0.0
-openai_default,google,openai,seller_on_client,cloud,27,832.73,406.496,0.48,0.0
+openai_default,google,openai,seller_on_client,cloud,30,832.73,406.496,0.48,0.0
 openai_default,mercor,openai,seller_on_client,data_services,0,179.864,98.068,0.533,0.0
 openai_default,meta,openai,seller_on_client,application,2,364.489,98.789,0.262,0.0
 openai_default,microsoft,openai,seller_on_client,cloud,21,792.683,412.796,0.515,0.0
 openai_default,nextdc,openai,seller_on_client,datacenter_host,0,180.335,843.968,4.629,663.633
-openai_default,nvidia,openai,seller_on_client,chip_design,62,841.27,206.51,0.248,0.0
+openai_default,nvidia,openai,seller_on_client,chip_design,65,841.27,206.51,0.248,0.0
 openai_default,oracle,openai,seller_on_client,cloud,9,742.347,406.201,0.548,0.0
 openai_default,samsung,openai,seller_on_client,memory,9,822.632,207.11,0.246,0.0
 openai_default,skhynix,openai,seller_on_client,memory,5,836.64,203.875,0.244,0.0
@@ -34,6 +34,7 @@ tsmc_halt,cerebras,tsmc,buyer_on_seller,foundry,0,105.871,1627.897,15.582,1522.0
 tsmc_halt,cisco,tsmc,buyer_on_seller,foundry,0,102.514,1641.794,15.715,1539.28
 tsmc_halt,credo,tsmc,buyer_on_seller,foundry,3,104.126,84.691,0.816,0.0
 tsmc_halt,guc,tsmc,buyer_on_seller,foundry,0,104.082,1646.564,15.809,1542.483
+tsmc_halt,horizon_robotics,tsmc,buyer_on_seller,foundry,0,106.049,1634.087,15.41,1528.038
 tsmc_halt,intel,tsmc,buyer_on_seller,foundry,3,104.224,85.57,0.812,0.0
 tsmc_halt,mediatek,tsmc,buyer_on_seller,foundry,0,105.076,1630.208,15.219,1525.132
 tsmc_halt,micron,tsmc,buyer_on_seller,foundry,1,105.512,84.851,0.801,0.0

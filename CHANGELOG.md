@@ -7,9 +7,9 @@ A version is frozen on one date, the date its tables reflect. The counting rules
 ## 2.0.0, frozen on 20 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
-that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->765<!-- /n --> companies in 16 study zones
-and 40 countries, <!-- n:flows_companies -->1,765<!-- /n --> flows between companies
-(<!-- n:flows_companies_current -->1,529<!-- /n --> current), <!-- n:flows_states -->365<!-- /n --> rows of public
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->792<!-- /n --> companies in 16 study zones
+and 40 countries, <!-- n:flows_companies -->1,814<!-- /n --> flows between companies
+(<!-- n:flows_companies_current -->1,579<!-- /n --> current), <!-- n:flows_states -->367<!-- /n --> rows of public
 money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
 
 ### Data
@@ -66,6 +66,12 @@ money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
   an estimate, 13% none. A server bought from an assembler counts once, with its GPUs, at the
   assembler (rule 74). An old sale that is not AI hardware keeps no amount whatever its date (rule 75). The CI checks
   the tables and runs the fast tests on every push. It recomputes every result once a day.
+- **21 December 2026, fifth pass.** Nineteen batches check the quotation behind each flow word for word, look again
+  for the amounts still missing, the values of companies, the terms of debt rows and the public money left without an
+  amount. 27 companies enter, among them Hugging Face, Canva, OpenRouter, Infosys, Wipro, HCLTech, NIO, XPeng,
+  Li Auto, Hua Hong, Entergy, Xcel and Williams, each through a sourced flow with a tracked company; 49 flows are
+  added. 33 flows gain an amount, 8 lose theirs, being sales made before the AI era for telecom or consumer
+  equipment (rule 75). 55 links rise from low confidence. 21 companies gain a value, 21 debt rows a maturity.
 
 ### Measures
 
@@ -88,9 +94,9 @@ money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
-`results/debt.json`. The run of 21 December 2026 with 765 companies gives $3,585 billion of current purchases, a
-round-trip share of 5.7%, 55.4% of purchases by the two labs and $1,079 billion of AI-related debt at the mid
-reading. Earlier runs gave $3,580 billion, 5.7% and 55.4% with 764 companies that same morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
+`results/debt.json`. The run of 21 December 2026 with 792 companies gives $3,594 billion of current purchases, a
+round-trip share of 5.7%, 55.2% of purchases by the two labs and $1,079 billion of AI-related debt at the mid
+reading. Earlier runs gave $3,585 billion, 5.7% and 55.4% with 765 companies earlier that day; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
 56.0% with 742 companies that same day; $3,441
 billion, 5.9% and 57.6% with 732 companies; $3,432 billion and 57.7% with 724 companies on 19 December. On 1 December
 2026, with 80 companies, the yearly round-trip share stood at 16.6%.
@@ -104,7 +110,7 @@ date.
 ### Résumé en français
 
 Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
-passe le seuil écrit de sa couche. Elle en compte 765 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
+passe le seuil écrit de sa couche. Elle en compte 792 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
 reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
 consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
 Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La
@@ -113,8 +119,9 @@ d'exploitation. Le même jour, deux vagues de lots de recherche estiment, pays p
 entreprises de plus entrent, dont Harvey, Glean, Replit, Pony.ai et Panasonic. Le 21 décembre, une troisième passe fait entrer
 Sierra, Lovable, OpenEvidence, Apptronik, Higgsfield AI et Browave. Une quatrième passe le même jour fait monter 111 liens
 de la confiance basse grâce à une seconde source ; elle ajoute 41 flux, dont les achats de TSMC nommés dans ses budgets d'usines,
-puis Humanoid. Un serveur acheté à un assembleur se compte une fois, GPU compris (règle 74). Désormais 13 % des flux entre
-entreprises ont un montant publié, 74 % une estimation, 13 % aucun montant. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
+puis Humanoid. Un serveur acheté à un assembleur se compte une fois, GPU compris (règle 74). Une cinquième passe relit mot pour mot la citation de chaque flux ; 27 entreprises de plus entrent, dont Hugging Face, Canva,
+OpenRouter, Infosys et NIO. Désormais 13 % des flux entre
+entreprises ont un montant publié, 76 % une estimation, 11 % aucun montant. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
 nombres phares sont recalculés au gel.
 
 ## 1.1, 1 December 2026
