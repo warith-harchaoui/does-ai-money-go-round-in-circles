@@ -1,7 +1,7 @@
 direction,stage,relations,ratio_p50_median,t_recovery_p50_median_days,t_survival_p50_median_days,exposed
-buyer_on_seller,application,27,26.539,149.245,5.433,27
-buyer_on_seller,chip_design,183,1.682,87.475,51.866,183
-buyer_on_seller,cloud,247,294.717,294.717,1.0,247
+buyer_on_seller,application,29,26.151,149.44,5.456,29
+buyer_on_seller,chip_design,187,1.689,87.84,51.865,187
+buyer_on_seller,cloud,277,295.742,295.742,1.0,277
 buyer_on_seller,data_services,14,16.684,95.884,5.495,14
 buyer_on_seller,datacenter_host,102,1.158,85.659,73.256,102
 buyer_on_seller,equipment,119,0.467,85.339,181.152,17
@@ -9,12 +9,12 @@ buyer_on_seller,foundry,56,0.824,86.203,104.172,19
 buyer_on_seller,lithography,7,8.045,2969.006,362.844,7
 buyer_on_seller,materials,44,1.418,85.668,60.117,44
 buyer_on_seller,memory,32,1.654,86.334,51.932,32
-buyer_on_seller,model,236,47.315,47.315,1.0,236
-buyer_on_seller,power_cooling,131,0.236,85.684,361.196,30
+buyer_on_seller,model,244,47.316,47.316,1.0,244
+buyer_on_seller,power_cooling,150,0.235,85.386,361.362,29
 buyer_on_seller,systems,150,1.649,85.565,51.923,150
-seller_on_client,application,27,0.262,97.823,362.141,0
-seller_on_client,chip_design,183,0.251,205.635,812.153,19
-seller_on_client,cloud,247,0.503,413.03,813.649,21
+seller_on_client,application,29,0.258,97.93,364.717,0
+seller_on_client,chip_design,187,0.251,205.642,812.153,19
+seller_on_client,cloud,277,0.502,413.059,813.651,23
 seller_on_client,data_services,14,0.265,98.111,361.124,0
 seller_on_client,datacenter_host,102,2.328,829.523,354.091,91
 seller_on_client,equipment,119,0.565,205.649,360.553,33
@@ -22,6 +22,6 @@ seller_on_client,foundry,56,0.252,204.989,809.336,2
 seller_on_client,lithography,7,0.497,415.619,821.084,0
 seller_on_client,materials,44,2.773,516.528,184.249,35
 seller_on_client,memory,32,0.25,205.318,812.68,1
-seller_on_client,model,236,0.25,205.64,816.642,10
-seller_on_client,power_cooling,131,0.418,150.58,354.702,0
+seller_on_client,model,244,0.25,205.694,816.642,11
+seller_on_client,power_cooling,150,0.418,150.575,354.87,0
 seller_on_client,systems,150,0.121,97.786,780.886,0

@@ -1,18 +1,18 @@
 {
-  "relations": 1348,
-  "rows_both_directions": 2696,
-  "exposed_buyers_on_sellers": 1108,
-  "exposed_sellers_on_clients": 214,
+  "relations": 1411,
+  "rows_both_directions": 2822,
+  "exposed_buyers_on_sellers": 1151,
+  "exposed_sellers_on_clients": 217,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 240,
-      "0": 530,
-      "1": 439,
-      "2": 139
+      "-1": 260,
+      "0": 533,
+      "1": 451,
+      "2": 167
     },
     "seller_on_client": {
-      "-1": 1136,
-      "0": 211,
+      "-1": 1196,
+      "0": 214,
       "1": 0,
       "2": 1
     }
@@ -57,14 +57,14 @@
     {
       "scenario": "us_cloud_cut_eu",
       "description": "US cloud cut for European clients",
-      "relations_cut": 31,
-      "dependants": "almawave, arm, asml, bfl, bosch, browserstack, datasnipper, devoteam, ecovadis, elastic, experian, general_intuition, globant, latent_labs, lovable, mistral, novartis, parloa, poolside, sap, synthesia, temenos, tractable, visma, wayve",
-      "exposed_p50": 31,
-      "exposed_in_90pct_draws": 31,
-      "ratio_p50_median": 299.0896153583,
+      "relations_cut": 32,
+      "dependants": "almawave, arm, asml, bfl, bosch, browserstack, datasnipper, devoteam, ecovadis, elastic, experian, general_intuition, globant, latent_labs, lovable, mews, mistral, novartis, parloa, poolside, sap, synthesia, temenos, tractable, visma, wayve",
+      "exposed_p50": 32,
+      "exposed_in_90pct_draws": 32,
+      "ratio_p50_median": 298.7356647463,
       "ratio_p50_min": 82.435026444,
       "ratio_p50_max": 307.2317290674,
-      "deprivation_p50_median_days": 298.0896153583
+      "deprivation_p50_median_days": 297.7356647463
     }
   ],
   "backlog_allocation": {

@@ -7,10 +7,10 @@
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
-<p align="center"><em>The AI money loop is open: purchases (blue, $3,659 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
+<p align="center"><em>The AI money loop is open: purchases (blue, $3,667 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
-data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->1,067<!-- /n -->
+data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->1,122<!-- /n -->
 companies that make or buy AI in 40 countries, along with the governments that fund them. The tables are frozen on
 20 December 2026 (version 2.0.0).
 
@@ -33,17 +33,17 @@ repository:
 
 ## What the data says, in one paragraph
 
-The dataset holds <!-- n:flows_companies -->2,156<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->1,907<!-- /n --> of them current on 20 December 2026. Another <!-- n:flows_states -->369<!-- /n --> flows
+The dataset holds <!-- n:flows_companies -->2,222<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->1,973<!-- /n --> of them current on 20 December 2026. Another <!-- n:flows_states -->369<!-- /n --> flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.7% of the
-$3,659 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
+$3,667 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
 two AI labs, OpenAI and Anthropic, which account for 56% of these purchases. The compute renters in the middle
 borrow to build, $1,077 billion of AI-related debt at the mid reading. Each number is marked as published,
 estimated or not disclosed.
 
 ## The census
 
-The study follows <!-- n:nodes -->1,067<!-- /n --> companies in 16 study zones and 40 countries. The United States
+The study follows <!-- n:nodes -->1,122<!-- /n --> companies in 16 study zones and 40 countries. The United States
 counts 210, China 130 (Hong Kong included), Europe 112, Japan 69, Taiwan 69, South Korea 47, India 16, Israel 15,
 Canada 14, the Gulf 12, Singapore 12, Southeast Asia 9, Australia 8, Latin America 6 (Brazil only), Russia 2,
 Turkey 1. No company passes the threshold in Africa, New Zealand or Central Asia. Each company keeps both its
@@ -114,7 +114,7 @@ already published in [`data/errata.csv`](data/errata.csv). [METHODS.md](METHODS.
 
 ## Published, estimated, not disclosed: by study zone
 
-Only 12% of the flows between companies have a published amount. We estimate 82% of them; 6% have no amount at all. The table gives, for each study zone, the share of its
+Only 11% of the flows between companies have a published amount. We estimate 83% of them; 6% have no amount at all. The table gives, for each study zone, the share of its
 flows whose amount is published, estimated or not disclosed. The last column gives the share whose source is a filing
 with a market regulator or a stock exchange (SEC, cninfo, HKEXnews, EDINET, KIND, MOPS, Tadawul and the like). A flow
 counts in the zone of its payer and in that of its payee, read in `nodes.csv`, so a flow between two zones counts in
@@ -122,22 +122,22 @@ both. Shares are computed on the number of flows, not on dollars.
 
 | study zone | flows | published | estimated | not disclosed | source is a filing |
 |---|---|---|---|---|---|
-| United States | 1,548 | 12% | 82% | 7% | 19% |
+| United States | 1,612 | 11% | 82% | 7% | 19% |
 | China | 383 | 11% | 80% | 8% | 45% |
-| Europe | 394 | 9% | 87% | 4% | 17% |
+| Europe | 398 | 9% | 87% | 4% | 17% |
 | Japan | 178 | 24% | 69% | 8% | 25% |
 | Taiwan | 195 | 17% | 66% | 17% | 30% |
 | South Korea | 169 | 11% | 84% | 5% | 35% |
-| India | 54 | 4% | 85% | 11% | 0% |
-| Israel | 31 | 3% | 87% | 10% | 13% |
-| Canada | 60 | 2% | 97% | 2% | 30% |
-| Gulf | 44 | 18% | 77% | 5% | 16% |
+| India | 61 | 3% | 87% | 10% | 0% |
+| Israel | 32 | 3% | 88% | 9% | 12% |
+| Canada | 61 | 2% | 97% | 2% | 30% |
+| Gulf | 45 | 18% | 78% | 4% | 16% |
 | Singapore | 24 | 12% | 88% | 0% | 25% |
-| Southeast Asia | 16 | 12% | 88% | 0% | 31% |
+| Southeast Asia | 17 | 12% | 88% | 0% | 29% |
 | Australia | 29 | 17% | 83% | 0% | 59% |
 | Latin America | 11 | 0% | 100% | 0% | 9% |
 | Russia, Turkey | 3 | 0% | 100% | 0% | 0% |
-| **all flows** | **2,156** | **12%** | **82%** | **6%** | **25%** |
+| **all flows** | **2,222** | **11%** | **83%** | **6%** | **24%** |
 
 Read on 21 December 2026 from `data/flows_companies.csv` and `data/nodes.csv`. In numbers of rows, SEC filings are
 the largest group of sources (301 flows). As a share, flows touching the United States rest on a filing less often
@@ -149,12 +149,12 @@ GitHub shows every CSV file listed next as a searchable table: click its name to
 
 | table | rows | what it holds |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2,156<!-- /n --> | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2,222<!-- /n --> | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
 | [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->369<!-- /n --> | every flow between a government (or a public fund) and a company |
-| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1,067<!-- /n --> | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
-| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1,067<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
-| [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->1,726<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
-| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2,525<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
+| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1,122<!-- /n --> | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
+| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1,122<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
+| [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->1,894<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2,591<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
 | [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->620<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->1,598<!-- /n --> | archived copies of the sources (Wayback Machine), filled one request at a time |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
