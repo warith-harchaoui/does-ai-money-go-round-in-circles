@@ -7,9 +7,9 @@ A version is frozen on one date, the date its tables reflect. The counting rules
 ## 2.0.0, frozen on 20 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
-that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->935<!-- /n --> companies in 16 study zones
-and 40 countries, <!-- n:flows_companies -->2,000<!-- /n --> flows between companies
-(<!-- n:flows_companies_current -->1,751<!-- /n --> current), <!-- n:flows_states -->367<!-- /n --> rows of public
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->998<!-- /n --> companies in 16 study zones
+and 40 countries, <!-- n:flows_companies -->2,067<!-- /n --> flows between companies
+(<!-- n:flows_companies_current -->1,818<!-- /n --> current), <!-- n:flows_states -->368<!-- /n --> rows of public
 money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
 
 ### Data
@@ -133,9 +133,9 @@ money, <!-- n:debt_instruments -->410<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
-`results/debt.json`. The run of 21 December 2026 with 935 companies gives $3,643 billion of current purchases, a
+`results/debt.json`. The run of 21 December 2026 with 998 companies gives $3,644 billion of current purchases, a
 round-trip share of 5.7%, 55.2% of purchases by the two labs and $1,077 billion of AI-related debt at the mid
-reading. Earlier runs gave $3,633 billion, 5.7% and 55.4% with 935 companies earlier that day; $3,607 billion, 5.7% and 55.1% with 807 companies earlier that day; $3,605 billion, 5.7% and 55.1% with 801 companies earlier that day; $3,612 billion, 5.7% and 55.0% with 801 companies earlier that day; $3,603 billion, 5.7% and 55.1% with 798 companies earlier that day; $3,594 billion, 5.7% and 55.2% with 792 companies earlier that day; $3,585 billion, 5.7% and 55.4% with 765 companies earlier that day; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
+reading. Earlier runs gave $3,643 billion, 5.7% and 55.2% with 935 companies earlier that day; $3,633 billion, 5.7% and 55.4% with 935 companies earlier that day; $3,607 billion, 5.7% and 55.1% with 807 companies earlier that day; $3,605 billion, 5.7% and 55.1% with 801 companies earlier that day; $3,612 billion, 5.7% and 55.0% with 801 companies earlier that day; $3,603 billion, 5.7% and 55.1% with 798 companies earlier that day; $3,594 billion, 5.7% and 55.2% with 792 companies earlier that day; $3,585 billion, 5.7% and 55.4% with 765 companies earlier that day; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
 56.0% with 742 companies that same day; $3,441
 billion, 5.9% and 57.6% with 732 companies; $3,432 billion and 57.7% with 724 companies on 19 December. On 1 December
 2026, with 80 companies, the yearly round-trip share stood at 16.6%.
@@ -149,7 +149,7 @@ date.
 ### Résumé en français
 
 Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
-passe le seuil écrit de sa couche. Elle en compte 935 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
+passe le seuil écrit de sa couche. Elle en compte 998 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
 reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
 consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
 Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La

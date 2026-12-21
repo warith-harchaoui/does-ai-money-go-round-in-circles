@@ -8,9 +8,9 @@
   <desc>Median and 90% interval of 2,000 draws per assumption.</desc>
   <rect x="0" y="0" width="640" height="514" fill="#FFFFFF"/>
   <text x="24.00" y="30.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">Share of purchases covered by a stake of the seller</text>
-  <line x1="53.60" y1="47.00" x2="66.18" y2="47.00" stroke="#437DB5" stroke-width="2.0"/>
+  <line x1="54.34" y1="47.00" x2="66.18" y2="47.00" stroke="#437DB5" stroke-width="2.0"/>
   <circle cx="60.26" cy="47.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="52.12" y1="58.00" x2="65.44" y2="58.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <line x1="52.12" y1="58.00" x2="64.70" y2="58.00" stroke="#4FBFB9" stroke-width="2.0"/>
   <rect x="54.64" y="53.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
   <line x1="44.72" y1="69.00" x2="52.86" y2="69.00" stroke="#BC67AB" stroke-width="2.0"/>
   <path d="M48.42,63.480000000000004 L53.94,69 L48.42,74.52 L42.900000000000006,69 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
@@ -20,41 +20,41 @@
   <text x="24.00" y="114.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">Finn cycling index (money that returns to its source)</text>
   <line x1="38.06" y1="131.00" x2="47.68" y2="131.00" stroke="#437DB5" stroke-width="2.0"/>
   <circle cx="42.50" cy="131.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="37.32" y1="142.00" x2="46.94" y2="142.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <line x1="37.32" y1="142.00" x2="46.20" y2="142.00" stroke="#4FBFB9" stroke-width="2.0"/>
   <rect x="37.62" y="137.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <line x1="37.32" y1="153.00" x2="44.72" y2="153.00" stroke="#BC67AB" stroke-width="2.0"/>
+  <line x1="37.32" y1="153.00" x2="43.98" y2="153.00" stroke="#BC67AB" stroke-width="2.0"/>
   <path d="M40.28,147.48 L45.8,153 L40.28,158.52 L34.760000000000005,153 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
   <line x1="35.84" y1="164.00" x2="43.24" y2="164.00" stroke="#A8704D" stroke-width="2.0"/>
   <path d="M39.54,158.48 L44.6,168.14 L34.48,168.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <line x1="24.00" y1="176.00" x2="616.00" y2="176.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="198.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">OpenAI's purchase promises covered by stakes received</text>
-  <line x1="83.94" y1="215.00" x2="127.60" y2="215.00" stroke="#437DB5" stroke-width="2.0"/>
+  <line x1="83.94" y1="215.00" x2="128.34" y2="215.00" stroke="#437DB5" stroke-width="2.0"/>
   <circle cx="104.66" cy="215.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="83.20" y1="226.00" x2="127.60" y2="226.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <line x1="83.94" y1="226.00" x2="126.86" y2="226.00" stroke="#4FBFB9" stroke-width="2.0"/>
   <rect x="100.52" y="221.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <line x1="80.24" y1="237.00" x2="117.98" y2="237.00" stroke="#BC67AB" stroke-width="2.0"/>
+  <line x1="79.50" y1="237.00" x2="117.24" y2="237.00" stroke="#BC67AB" stroke-width="2.0"/>
   <path d="M98.0,231.48 L103.52,237 L98.0,242.52 L92.48,237 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <line x1="79.50" y1="248.00" x2="117.24" y2="248.00" stroke="#A8704D" stroke-width="2.0"/>
-  <path d="M98.0,242.48 L103.06,252.14 L92.94,252.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
+  <line x1="80.24" y1="248.00" x2="117.24" y2="248.00" stroke="#A8704D" stroke-width="2.0"/>
+  <path d="M98.74,242.48 L103.8,252.14 L93.67999999999999,252.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <line x1="24.00" y1="260.00" x2="616.00" y2="260.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="282.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">Anthropic's purchase promises covered by stakes received</text>
-  <line x1="83.20" y1="299.00" x2="153.50" y2="299.00" stroke="#437DB5" stroke-width="2.0"/>
-  <circle cx="116.50" cy="299.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="83.94" y1="310.00" x2="154.98" y2="310.00" stroke="#4FBFB9" stroke-width="2.0"/>
-  <rect x="112.36" y="305.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <line x1="82.46" y1="321.00" x2="146.84" y2="321.00" stroke="#BC67AB" stroke-width="2.0"/>
-  <path d="M112.79999999999998,315.48 L118.31999999999998,321 L112.79999999999998,326.52 L107.27999999999999,321 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <line x1="83.20" y1="332.00" x2="147.58" y2="332.00" stroke="#A8704D" stroke-width="2.0"/>
-  <path d="M112.05999999999999,326.48 L117.11999999999999,336.14 L106.99999999999999,336.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
+  <line x1="84.68" y1="299.00" x2="151.28" y2="299.00" stroke="#437DB5" stroke-width="2.0"/>
+  <circle cx="117.24" cy="299.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
+  <line x1="85.42" y1="310.00" x2="153.50" y2="310.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <rect x="113.10" y="305.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
+  <line x1="81.72" y1="321.00" x2="146.84" y2="321.00" stroke="#BC67AB" stroke-width="2.0"/>
+  <path d="M112.05999999999999,315.48 L117.57999999999998,321 L112.05999999999999,326.52 L106.53999999999999,321 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
+  <line x1="81.72" y1="332.00" x2="146.84" y2="332.00" stroke="#A8704D" stroke-width="2.0"/>
+  <path d="M112.79999999999998,326.48 L117.85999999999999,336.14 L107.73999999999998,336.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <line x1="24.00" y1="344.00" x2="616.00" y2="344.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="24.00" y="366.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">Share of the two labs in purchases (fragile measure)</text>
-  <line x1="392.52" y1="383.00" x2="479.10" y2="383.00" stroke="#437DB5" stroke-width="2.0"/>
+  <line x1="391.78" y1="383.00" x2="479.84" y2="383.00" stroke="#437DB5" stroke-width="2.0"/>
   <circle cx="433.22" cy="383.00" r="4.60" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <line x1="369.58" y1="394.00" x2="468.00" y2="394.00" stroke="#4FBFB9" stroke-width="2.0"/>
-  <rect x="413.54" y="389.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <line x1="240.08" y1="405.00" x2="310.38" y2="405.00" stroke="#BC67AB" stroke-width="2.0"/>
+  <line x1="369.58" y1="394.00" x2="464.30" y2="394.00" stroke="#4FBFB9" stroke-width="2.0"/>
+  <rect x="412.80" y="389.86" width="8.28" height="8.28" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
+  <line x1="239.34" y1="405.00" x2="314.82" y2="405.00" stroke="#BC67AB" stroke-width="2.0"/>
   <path d="M272.64,399.48 L278.15999999999997,405 L272.64,410.52 L267.12,405 Z" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <line x1="228.24" y1="416.00" x2="302.24" y2="416.00" stroke="#A8704D" stroke-width="2.0"/>
+  <line x1="228.98" y1="416.00" x2="300.76" y2="416.00" stroke="#A8704D" stroke-width="2.0"/>
   <path d="M260.79999999999995,410.48 L265.85999999999996,420.14 L255.73999999999995,420.14 Z" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <line x1="24.00" y1="426.00" x2="616.00" y2="426.00" stroke="#818690" stroke-width="0.9"/>
   <line x1="24.00" y1="426.00" x2="24.00" y2="430.00" stroke="#818690" stroke-width="0.9"/>

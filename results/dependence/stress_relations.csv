@@ -1,5 +1,5 @@
 scenario,dependant,holder,direction,stage,alternatives,t_survival_p50_days,t_recovery_p50_days,ratio_p50,deprivation_p50_days
-openai_default,amazon,openai,seller_on_client,cloud,31,818.328,407.038,0.489,0.0
+openai_default,amazon,openai,seller_on_client,cloud,34,818.328,407.038,0.489,0.0
 openai_default,amd,openai,seller_on_client,chip_design,20,839.872,201.13,0.24,0.0
 openai_default,apple,openai,seller_on_client,application,0,182.553,98.12,0.522,0.0
 openai_default,arm,openai,seller_on_client,chip_design,12,821.201,205.35,0.255,0.0
@@ -9,13 +9,13 @@ openai_default,cloudflare,openai,seller_on_client,cloud,0,177.712,406.962,2.306,
 openai_default,coreweave,openai,seller_on_client,cloud,9,543.482,424.143,0.76,0.0
 openai_default,g42,openai,seller_on_client,cloud,3,835.988,415.369,0.491,0.0
 openai_default,gaon_cable,openai,seller_on_client,power_cooling,2,362.128,151.024,0.404,0.0
-openai_default,google,openai,seller_on_client,cloud,37,832.73,406.496,0.48,0.0
+openai_default,google,openai,seller_on_client,cloud,51,832.73,406.496,0.48,0.0
 openai_default,irregular,openai,seller_on_client,data_services,1,361.114,97.923,0.261,0.0
 openai_default,mercor,openai,seller_on_client,data_services,0,179.864,98.068,0.533,0.0
 openai_default,meta,openai,seller_on_client,application,2,364.489,98.789,0.262,0.0
-openai_default,microsoft,openai,seller_on_client,cloud,27,792.683,412.796,0.515,0.0
+openai_default,microsoft,openai,seller_on_client,cloud,36,792.683,412.796,0.515,0.0
 openai_default,nextdc,openai,seller_on_client,datacenter_host,0,180.335,843.968,4.629,663.633
-openai_default,nvidia,openai,seller_on_client,chip_design,72,841.27,206.51,0.248,0.0
+openai_default,nvidia,openai,seller_on_client,chip_design,75,841.27,206.51,0.248,0.0
 openai_default,oracle,openai,seller_on_client,cloud,10,534.608,406.201,0.756,0.0
 openai_default,samsung,openai,seller_on_client,memory,9,822.632,207.11,0.246,0.0
 openai_default,skhynix,openai,seller_on_client,memory,5,836.64,203.875,0.244,0.0
@@ -76,4 +76,5 @@ us_cloud_cut_eu,sap,microsoft,buyer_on_seller,cloud,1,1.0,87.432,87.432,86.432
 us_cloud_cut_eu,synthesia,amazon,buyer_on_seller,cloud,0,1.0,298.382,298.382,297.382
 us_cloud_cut_eu,synthesia,google,buyer_on_seller,cloud,0,1.0,301.804,301.804,300.804
 us_cloud_cut_eu,tractable,amazon,buyer_on_seller,cloud,0,1.0,296.004,296.004,295.004
+us_cloud_cut_eu,visma,google,buyer_on_seller,cloud,0,1.0,302.834,302.834,301.834
 us_cloud_cut_eu,wayve,microsoft,buyer_on_seller,cloud,0,1.0,297.286,297.286,296.286
