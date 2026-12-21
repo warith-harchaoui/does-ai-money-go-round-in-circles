@@ -339,7 +339,8 @@ second, independent one.
 the status (paid, signed, announced, in talks, ended) and the address of the source. The amount is written as the
 source writes it, because "up to 40", "4 per year" and "at least 1" do not weigh the same. When no amount is
 published, a written method estimates it if one applies (a unit price times a volume, a prorated share of a funding
-round). The row then gives its calculation and a range, with `proof` = estimated and `confidence` = low. Otherwise
+round). The row then gives its calculation and a range, with `proof` = estimated, its `confidence` still saying how
+sure the link itself is (rule 69). Otherwise
 the row keeps `n.d.`: the link exists, its amount stays unknown.
 
 **Reading the registers.** Filings that open only in a browser (MOPS, KIND, Tadawul, Tel Aviv's MAYA, SGXNet) were

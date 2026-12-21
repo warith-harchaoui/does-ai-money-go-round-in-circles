@@ -7,9 +7,9 @@ A version is frozen on one date, the date its tables reflect. The counting rules
 ## 2.0.0, frozen on 20 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
-that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->742<!-- /n --> companies in 16 study zones
-and 40 countries, <!-- n:flows_companies -->1,569<!-- /n --> flows between companies
-(<!-- n:flows_companies_current -->1,369<!-- /n --> current), <!-- n:flows_states -->363<!-- /n --> rows of public
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->758<!-- /n --> companies in 16 study zones
+and 40 countries, <!-- n:flows_companies -->1,672<!-- /n --> flows between companies
+(<!-- n:flows_companies_current -->1,447<!-- /n --> current), <!-- n:flows_states -->363<!-- /n --> rows of public
 money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
 
 ### Data
@@ -45,6 +45,13 @@ money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
   Helion, X-energy, CFS, Fervo, Firebird, Recursion, Eni, Jiechuang). A sale that is not AI hardware keeps no amount
   rather than its full total (rule 70). The proof of each flow (rule 69) now says whether its amount is estimated; an
   estimate no longer lowers the confidence of a sourced link.
+- **20 December 2026, second completeness pass.** Ten more batches reopen the flows still without an amount, the
+  companies still in no flow and the names left aside by the first pass. Sixteen companies enter, among them Harvey,
+  Glean, Replit, Mercor, Surge AI, Nuro, Pony.ai, WeRide, VoltaGrid, Kairos Power, Panasonic, Goodman Group. 14% of
+  the flows between companies now have a published amount, 71% an estimate, 15% none. An AI application enters only
+  through a sourced purchase (rule 71). Rack parts a platform qualifies stay without an amount (rule 72). A cloud
+  service bought with no named AI use is not written (rule 73). Money companies pay to governments leaves the public
+  money.
 
 ### Measures
 
@@ -67,10 +74,11 @@ money, <!-- n:debt_instruments -->411<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
-`results/debt.json`. The run at the freeze, on 20 December 2026 with 742 companies, gives $3,543 billion of
-current purchases, a round-trip share of 5.8%, 56.0% of purchases by the two labs and $1,079 billion of AI-related
-debt at the mid reading (earlier that day, with 732 companies: $3,441 billion, 5.9% and 57.6%; on 19 December, with 724 companies: $3,432 billion and 57.7%). On 1 December 2026, with 80 companies, the yearly round-trip share stood at
-16.6%.
+`results/debt.json`. The run at the freeze, on 20 December 2026 with 758 companies, gives $3,576 billion of
+current purchases, a round-trip share of 5.7%, 55.5% of purchases by the two labs and $1,079 billion of AI-related
+debt at the mid reading. Earlier runs gave $3,543 billion, 5.8% and 56.0% with 742 companies that same day; $3,441
+billion, 5.9% and 57.6% with 732 companies; $3,432 billion and 57.7% with 724 companies on 19 December. On 1 December
+2026, with 80 companies, the yearly round-trip share stood at 16.6%.
 
 ### Documentation
 
@@ -81,13 +89,14 @@ date.
 ### Résumé en français
 
 Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
-passe le seuil écrit de sa couche. Elle en compte 742 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
+passe le seuil écrit de sa couche. Elle en compte 758 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
 reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
 consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
 Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La
 cascade teste les vendeurs qui déposent hors de la SEC sur leurs comptes. Les avances de clients de Datasection sortent de son flux
-d'exploitation. Le même jour, douze lots de recherche estiment, pays par pays, la plupart des montants qui manquaient. Désormais 13 % des flux
-entre entreprises ont un montant publié, 70 % une estimation, 17 % aucun montant. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
+d'exploitation. Le même jour, deux vagues de lots de recherche estiment, pays par pays, la plupart des montants qui manquaient. Seize
+entreprises de plus entrent, dont Harvey, Glean, Replit, Pony.ai et Panasonic. Désormais 14 % des flux entre entreprises ont
+un montant publié, 71 % une estimation, 15 % aucun montant. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
 nombres phares sont recalculés au gel.
 
 ## 1.1, 1 December 2026

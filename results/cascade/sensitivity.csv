@@ -111,7 +111,7 @@ relet,0.0,2,0.0,cerebras;core_scientific;coreweave;tensorwave,4
 relet,0.5,2,0.0,cerebras;core_scientific;coreweave;tensorwave,4
 delay,0.5,2,0.0,cerebras;core_scientific;coreweave;tensorwave,4
 delay,1.5,2,0.0,cerebras;core_scientific;coreweave;tensorwave,4
-k,0.5,2,0.0,cerebras;core_scientific;coreweave;tensorwave,4
+k,0.5,2,0.0,cerebras;core_scientific;coreweave;openai;oracle;tensorwave,6
 k,1.0,2,0.0,cerebras;tensorwave,2
 cancel,0.0,2,0.0,cerebras;core_scientific;coreweave;tensorwave,4
 cancel,0.5,2,0.0,cerebras;core_scientific;coreweave;tensorwave,4

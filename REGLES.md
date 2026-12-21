@@ -9,14 +9,15 @@ mesures qui lisent ces lignes sont définies dans [METHODE.md](METHODE.md).
 
 ## Qui entre au recensement
 
-**Un seuil écrit par couche** (règles 5, 6, 8, 65). Une entreprise entre quand elle passe le seuil de sa couche. Un
+**Un seuil écrit par couche** (règles 5, 6, 8, 65, 71). Une entreprise entre quand elle passe le seuil de sa couche. Un
 fabricant de modèles entraîne ses propres modèles de fondation, en a publié un ou a levé au moins 100 millions de
 dollars. Une entreprise de calcul dispose d'au moins 100 MW de capacité d'IA liés à un engagement (financement,
 chantier commencé, client signé). À défaut, elle a levé au moins 500 millions de dollars pour le calcul d'IA, en
 fonds propres, en dette ou sur sa trésorerie. Un colocataire compte quand une source nomme un locataire d'IA. Un
 fabricant de matériel a au moins 1 milliard de dollars de revenu ou de valeur, dont les centres de données d'IA font
 au moins 20 % ou 1 milliard. Un usager est une application d'IA valant au moins 1 milliard de dollars qui achète,
-sur source, à une entreprise déjà suivie. Un contrat de location de calcul ne compte pour aucun seuil, puisque c'est
+sur source, à une entreprise déjà suivie. L'argent qu'elle reçoit d'une entreprise suivie (Google ou Nvidia qui
+investissent) ne compte pas, car seuls ses achats renvoient de l'argent dans le système. Un contrat de location de calcul ne compte pour aucun seuil, puisque c'est
 un flux entre deux entreprises. *Exemple.* Cognition, application d'IA bâtie sur les modèles d'autrui, entre dans
 les usages par ses achats à Anthropic (C1440, `≈ 0,2–0,5/an`) avec une valorisation de 78 milliards de dollars.
 
@@ -89,6 +90,12 @@ téléphones, électronique grand public, logistique), la part d'IA s'estime et 
 reste dans le calcul comme plafond. *Exemple.* C1129 (Apple → Luxshare, `≈ 0,04–0,2/an`), dont le total publié
 d'environ 26 milliards de dollars relève surtout de l'assemblage d'iPhone.
 
+**Une vente qui n'est pas du matériel d'IA** (règles 70, 73). Quand la vente nommée entre deux entreprises vise autre chose
+que du matériel d'IA (caméras, stockage grand public, composants passifs), la part d'IA n'a aucune base d'estimation.
+La ligne garde `n.d.` au lieu du total de l'achat. Un service de cloud générique acheté sans usage d'IA nommé (données
+de capteurs sur Azure, par exemple) ne s'écrit pas du tout. *Exemple.* C1064 (Xiaomi → Samsung Electro-Mechanics), qui vend à
+ce client des composants passifs et des modules de caméra.
+
 **Racheter une activité est un achat** (règle 50). L'argent payé à une autre entreprise pour un actif, une activité ou une
 participation qu'elle détient est un `purchase`. `investment` désigne l'argent qui entre au capital de l'entreprise
 qui le reçoit. Un rachat payé comptant à la clôture est un paiement unique, au statut `past`. Une offre rejetée garde
@@ -107,9 +114,11 @@ sur les neuf premiers mois de 2026.
 *Exemple.* Wistron contrôle Wiwynn : les deux sont des entreprises du relevé, aucun flux ne court entre elles. Les
 achats de Meta à Wiwynn s'écrivent (C922).
 
-**Les assembleurs désignés** (règles 47, 62). L'argent que les assembleurs désignés par une plateforme paient à un
+**Les assembleurs désignés** (règles 47, 62, 72). L'argent que les assembleurs désignés par une plateforme paient à un
 fournisseur choisi par elle ne s'écrit pas comme achat de la plateforme, puisque ses achats à ses assembleurs le
-comptent déjà. Le lien reste `n.d.`, le chiffre publié va dans le calcul. *Exemple.* C1006 (Nvidia → Victory Giant,
+comptent déjà. Le lien reste `n.d.`, le chiffre publié va dans le calcul. Il en va de même des pièces de baie qu'une
+plateforme qualifie (plaques froides, raccords rapides, glissières, stratifiés, boîtiers), que ses assembleurs paient,
+alors que le matériel de test qu'elle achète elle-même garde son estimation. *Exemple.* C1006 (Nvidia → Victory Giant,
 `n.d.`), dont la prévision de plus de 10 milliards de yuans pour 2025 reste dans le calcul.
 
 **Un rachat payé en actions se compte une fois** (règle 66). Échanger les actions de la cible contre celles de l'acheteur

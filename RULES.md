@@ -8,13 +8,14 @@ defined in [METHODS.md](METHODS.md).
 
 ## Who enters the census
 
-**Written threshold per layer** (rules 5, 6, 8, 65). A company enters when it passes the threshold of its layer. A model
+**Written threshold per layer** (rules 5, 6, 8, 65, 71). A company enters when it passes the threshold of its layer. A model
 maker trains its own foundation models and has released one or raised at least $100 million. A compute company has at least 100 MW of AI capacity tied to a commitment (financing, construction started,
 client signed). Failing that, it has raised at least $500 million for AI compute, from equity, debt or its own
 cash. A colocation operator counts when a source
 names an AI tenant. A hardware maker has at least $1 billion of revenue or value, of which AI data centers make at
 least 20% or $1 billion. A user is an AI application worth at least $1 billion that buys, on a source, from a
-company already followed. A compute rental contract counts toward no threshold, since it is a flow between two companies. *Example.* Cognition, an AI application built on other companies' models, enters the uses through its
+company already followed. Money it receives from a followed company (Google or Nvidia investing) does not count, since
+only its purchases send money back into the system. A compute rental contract counts toward no threshold, since it is a flow between two companies. *Example.* Cognition, an AI application built on other companies' models, enters the uses through its
 purchases from Anthropic (C1440, `≈ 0.2–0.5/yr`) and its valuation of $78 billion.
 
 **An estimate decides when nothing is published** (rule 59). A company whose AI share is not published enters when the
@@ -80,6 +81,12 @@ assembly, consumer electronics, logistics), the AI share is estimated and become
 stays in the calculation as the ceiling. *Example.* C1129 (Apple → Luxshare, `≈ 0.04–0.2/yr`), where the published
 total of about $26 billion is mostly iPhone assembly.
 
+**A sale that is not AI hardware** (rules 70, 73). When the sale named between two companies is not AI hardware (cameras,
+consumer storage, passive components), no basis exists for an AI share. The row keeps `n.d.` instead of the full
+purchase. A generic cloud service bought with no named AI use (sensor data on Azure, for instance) is not written at
+all. *Example.* C1064 (Xiaomi → Samsung Electro-Mechanics), whose sales to this buyer are passive components
+and camera modules.
+
 **Buying a business is a purchase** (rule 50). Money paid to another company for an asset, an activity or a stake it
 holds is a `purchase`. `investment` is money entering the capital of the company that receives it. A purchase paid in
 cash at closing is a one-off payment with the status `past`. A rejected bid keeps its kind but stays `mentioned`.
@@ -96,9 +103,11 @@ Anthropic), `≈ 4.1–12.2/yr` each, from Anthropic's filed revenue of the firs
 controls Wiwynn: both are companies of the dataset, no flow runs between them. Meta's purchases from Wiwynn are
 written (C922).
 
-**Designated assemblers** (rules 47, 62). Money a platform's designated assemblers pay a supplier the platform chose is not
+**Designated assemblers** (rules 47, 62, 72). Money a platform's designated assemblers pay a supplier the platform chose is not
 written as the platform's purchase, since the platform's purchases from its assemblers already count it. The link
-stays `n.d.` with the published figure in the calculation. *Example.* C1006 (Nvidia → Victory Giant, `n.d.`), where
+stays `n.d.` with the published figure in the calculation. The same holds for the rack parts a platform qualifies
+(cold plates, quick connectors, rails, laminates, chassis), which its assemblers pay for, whereas test equipment the
+platform buys itself keeps its estimate. *Example.* C1006 (Nvidia → Victory Giant, `n.d.`), where
 the forecast of more than CNY 10 billion for 2025 stays in the calculation.
 
 **An acquisition paid in shares counts once** (rule 66). Swapping the target's shares for the buyer's moves value without

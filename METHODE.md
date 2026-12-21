@@ -349,8 +349,8 @@ sens de paiement nommé par une seule source fragile demande une seconde source,
 donne), le statut (payé, signé, annoncé, en discussion, terminé) puis l'adresse de la source. Le montant s'écrit
 comme la source l'écrit, car « jusqu'à 40 », « 4 par an » et « au moins 1 » ne pèsent pas pareil. Quand aucun
 montant n'est publié, une méthode écrite l'estime si l'une s'applique (prix unitaire multiplié par un volume, part
-d'un tour de table au prorata). La ligne donne alors son calcul et une fourchette, avec `proof` = estimated et
-`confidence` = low. Sinon elle garde `n.d.` : le lien existe, son montant reste inconnu.
+d'un tour de table au prorata). La ligne donne alors son calcul et une fourchette, avec `proof` = estimated, sa
+`confidence` disant toujours la certitude du lien lui-même (règle 69). Sinon elle garde `n.d.` : le lien existe, son montant reste inconnu.
 
 **Lire les registres.** Les dépôts qui ne s'ouvrent que dans un navigateur (MOPS, KIND, Tadawul, MAYA à Tel-Aviv,
 SGXNet) y ont été lus à un rythme humain, une requête à la fois. DART, le registre de la Corée du Sud, interdit sa

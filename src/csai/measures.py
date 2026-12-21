@@ -931,9 +931,11 @@ def states(fs: pd.DataFrame, nodes: pd.DataFrame, exposed: list[str]) -> dict:
     Notes
     -----
     Values are at H = 1. Money to a company outside ``nodes``, to ``campus`` or to ``etats_unis`` goes to the
-    ``public`` layer.
+    ``public`` layer. Rows where a company pays a state (``direction`` = ``entreprise_vers_pays``) are left out.
     """
-    s = fs.copy()
+    # Only money a state pays out counts as public money: the rows where a company pays a state
+    # (direction entreprise_vers_pays, such as SMIC buying back a state stake) leave the measure.
+    s = fs[fs.direction != "entreprise_vers_pays"].copy()
     # State flows at H = 1, billions of US dollars.
     s["v_mid"] = value(s, "mid", 1.0)
     s["v_low"] = value(s, "low", 1.0)

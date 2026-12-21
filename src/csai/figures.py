@@ -366,8 +366,10 @@ def fig_boucle(lang: str) -> S.Svg:
     I = pd.read_csv(TAB / "layers_investment_H1_mid.csv", index_col=0)
     A = pd.read_csv(DATA_CLEAN / "external_anchors.csv").set_index("key").value
     fs = pd.read_csv(DATA_CLEAN / "flows_states.csv")
-    # current state subsidies; an undisclosed amount counts as zero
-    subs = (fs[(fs.money_type == "subsidy") & fs.current].stock_mid.fillna(0)).sum()
+    # current state subsidies paid out by a state, one-off amounts plus one year of yearly ones (H1, as the text
+    # reads them); an undisclosed amount counts as zero
+    paid = fs[(fs.money_type == "subsidy") & fs.current & (fs.direction != "entreprise_vers_pays")]
+    subs = (paid.stock_mid.fillna(0) + paid.yearly_mid.fillna(0)).sum()
     H = 548                             # height before the final 44-unit crop at the top
     s = S.Svg(W, H, tr("boucle.title", lang), tr("boucle.desc", lang, n=len(nodes())), lang)
     k = 56.0 / P.loc["models", "compute"]          # arrow width per billion: the largest flow is 56 units wide
@@ -953,7 +955,8 @@ def fig_etats(lang: str) -> S.Svg:
     """
     fs = pd.read_csv(DATA_CLEAN / "flows_states.csv")
     nd = nodes()
-    fs = fs[fs.current].copy()
+    # current money paid out by states (a company paying a state, entreprise_vers_pays, is not public money)
+    fs = fs[fs.current & (fs.direction != "entreprise_vers_pays")].copy()
     # column of each flow: the receiving company's layer; a receiver outside the nodes is a state or a public
     # project; the renters get their own column
     fs["col"] = fs.company.map(nd.layer).fillna("public")

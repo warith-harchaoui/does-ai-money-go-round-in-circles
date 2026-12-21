@@ -343,7 +343,8 @@ def census_rows() -> dict[str, dict]:
 
 # Elements of the reexaminations that name several companies, another id of the same company, or no company.
 SPLIT = {"samca_box2bit_ingenostrum": ["samca", "box2bit", "ingenostrum"], "k2_zibido": ["k2_strategic"],
-         "twelve_labs": ["twelvelabs"], "eni_khazna": [], "pays_restes_vides": []}
+         "twelve_labs": ["twelvelabs"], "eni_khazna": [], "pays_restes_vides": [],
+         "forbes_ai50_2026": [], "cbinsights_ai100_2026": []}
 
 
 def reexamined() -> list[dict]:
@@ -352,14 +353,15 @@ def reexamined() -> list[dict]:
     Returns
     -------
     list of dict
-        Rows with ``_lot``, ``_rank`` and ``_id`` (the company id the element names, empty for a flow).
+        Rows with ``_lot``, ``_rank`` and ``_id`` (the company id the element names, empty for a flow, whether
+        published (A, C, S ids) or provisional (E-, ES-, ED- ids)).
     """
     order = lot_order()
     out = []
     for lot in order:
         for r in read(ENR / lot / "reexamen.csv"):
             el = r["element"].strip()
-            if re.match(r"^[CS]\d+\b", el) or "→" in el or " : " in el or el.startswith("flux "):
+            if re.match(r"^(?:[ACS]\d+\b|E[SD]?-)", el) or "→" in el or " : " in el or el.startswith("flux "):
                 ids = [""]
             else:
                 el = re.sub(r"\s*\([^)]*\)", "", el)

@@ -202,7 +202,10 @@ def flows(path: str, actor_cols: tuple[str, ...]) -> None:
             continue
         for k in ("stock_low", "stock_mid", "stock_high", "yearly_low", "yearly_mid", "yearly_high"):
             check(same(a[k], getattr(r, k)), f"{path}: {r.flow_id} {k} differs from its amount text")
-        check(a["proof"] == r.proof, f"{path}: {r.flow_id} proof differs from its amount text")
+        for k in ("proof", "bound"):
+            check(a[k] == getattr(r, k), f"{path}: {r.flow_id} {k} differs from its amount text")
+        for k in ("disclosed", "partial"):
+            check(str(bool(a[k])) == str(getattr(r, k)), f"{path}: {r.flow_id} {k} differs from its amount text")
     print(f"{path}: {len(f)} rows checked")
 
 

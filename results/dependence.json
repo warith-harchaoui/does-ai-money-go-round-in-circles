@@ -1,18 +1,18 @@
 {
-  "relations": 848,
-  "rows_both_directions": 1696,
-  "exposed_buyers_on_sellers": 712,
-  "exposed_sellers_on_clients": 161,
+  "relations": 953,
+  "rows_both_directions": 1906,
+  "exposed_buyers_on_sellers": 782,
+  "exposed_sellers_on_clients": 189,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 136,
-      "0": 425,
-      "1": 238,
-      "2": 49
+      "-1": 171,
+      "0": 467,
+      "1": 258,
+      "2": 57
     },
     "seller_on_client": {
-      "-1": 689,
-      "0": 159,
+      "-1": 766,
+      "0": 187,
       "1": 0,
       "2": 0
     }
@@ -21,11 +21,11 @@
     {
       "scenario": "openai_default",
       "description": "OpenAI stops paying: every seller of OpenAI loses it",
-      "relations_cut": 20,
-      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, coreweave, g42, gaon_cable, google, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, tata, tensorwave",
-      "exposed_p50": 3,
-      "exposed_in_90pct_draws": 3,
-      "ratio_p50_median": 0.4423624986,
+      "relations_cut": 23,
+      "dependants": "amazon, amd, apple, arm, broadcom, cerebras, cloudflare, coreweave, g42, gaon_cable, google, mercor, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, surge_ai, tata, tensorwave",
+      "exposed_p50": 4,
+      "exposed_in_90pct_draws": 4,
+      "ratio_p50_median": 0.4804262237,
       "ratio_p50_min": 0.2397451051,
       "ratio_p50_max": 4.6287179161,
       "deprivation_p50_median_days": 0.0
@@ -33,13 +33,13 @@
     {
       "scenario": "tsmc_halt",
       "description": "TSMC stops: every buyer of TSMC loses it",
-      "relations_cut": 19,
-      "dependants": "alchip, amd, apple, arm, astera_labs, broadcom, cerebras, cisco, credo, guc, intel, mediatek, micron, musk, nvidia, sitime, skhynix, socionext, xiaomi",
-      "exposed_p50": 9,
-      "exposed_in_90pct_draws": 9,
+      "relations_cut": 21,
+      "dependants": "alchip, amd, analog_devices, apple, arm, astera_labs, broadcom, cerebras, cisco, credo, guc, intel, mediatek, micron, musk, navitas, nvidia, sitime, skhynix, socionext, xiaomi",
+      "exposed_p50": 10,
+      "exposed_in_90pct_draws": 10,
       "ratio_p50_median": 0.8432743396,
       "ratio_p50_min": 0.8005436202,
-      "ratio_p50_max": 15.8086560554,
+      "ratio_p50_max": 15.9384690771,
       "deprivation_p50_median_days": 0.0
     },
     {
@@ -73,7 +73,7 @@
     "revenue_share": 1
   },
   "allocation_sensitivity": {
-    "seller_relations": 41,
+    "seller_relations": 49,
     "above_1_hierarchy": 2,
     "above_1_equal": 0
   },
