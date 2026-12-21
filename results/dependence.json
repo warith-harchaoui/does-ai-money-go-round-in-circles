@@ -1,18 +1,18 @@
 {
-  "relations": 993,
-  "rows_both_directions": 1986,
-  "exposed_buyers_on_sellers": 807,
-  "exposed_sellers_on_clients": 200,
+  "relations": 1015,
+  "rows_both_directions": 2030,
+  "exposed_buyers_on_sellers": 818,
+  "exposed_sellers_on_clients": 205,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 186,
-      "0": 481,
-      "1": 263,
-      "2": 63
+      "-1": 197,
+      "0": 487,
+      "1": 266,
+      "2": 65
     },
     "seller_on_client": {
-      "-1": 795,
-      "0": 198,
+      "-1": 812,
+      "0": 203,
       "1": 0,
       "2": 0
     }
@@ -57,14 +57,14 @@
     {
       "scenario": "us_cloud_cut_eu",
       "description": "US cloud cut for European clients",
-      "relations_cut": 17,
-      "dependants": "arm, asml, bfl, bosch, general_intuition, lovable, mistral, poolside, sap, synthesia, wayve",
-      "exposed_p50": 17,
-      "exposed_in_90pct_draws": 17,
-      "ratio_p50_median": 297.28583148,
+      "relations_cut": 18,
+      "dependants": "arm, asml, bfl, bosch, general_intuition, latent_labs, lovable, mistral, poolside, sap, synthesia, wayve",
+      "exposed_p50": 18,
+      "exposed_in_90pct_draws": 18,
+      "ratio_p50_median": 297.3442020469,
       "ratio_p50_min": 82.435026444,
       "ratio_p50_max": 305.0473278345,
-      "deprivation_p50_median_days": 296.28583148
+      "deprivation_p50_median_days": 296.3442020469
     }
   ],
   "backlog_allocation": {

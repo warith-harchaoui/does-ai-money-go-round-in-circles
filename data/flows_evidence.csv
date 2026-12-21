@@ -2,7 +2,7 @@ flow_id,source_type,quote,verification,checked_on
 C001,estimate,,not_in_filings,2026-12-19
 C002,estimate,"The Company’s press release, dated September 18, 2025, announcing the private placement contemplated by the Purchase Agreement and a collaboration between Intel and NVIDIA to develop AI infrastructure and personal computing products is furnished as Exhibit 99.1 to this Current Report on Form 8-K.",source_upgraded,2026-12-19
 C003,filing,"On December 26, 2025, Intel Corporation (the “Company”) completed the issuance and sale of 214,776,632 shares […] to NVIDIA Corporation (“NVIDIA”), for an aggregate purchase price in cash of $5.0 billion, representing a price per share of $23.28 per share.",corrected,2026-12-19
-C004,estimate,,not_in_filings,2026-12-19
+C004,estimate,is also designed into the NVIDIA HGX B300 NVL16 and GB300 NVL72 platforms,not_in_filings,2026-12-19
 C005,filing,"Total consideration consists of $ 13.0 billion paid at closing and $ 4 billion, inclusive of imputed interest, payable within one year",confirmed_filing,2026-12-19
 C006,company_release,,not_in_filings,2026-12-19
 C007,estimate,including $ 8.8 billion of multi-year cloud service agreements,confirmed_filing,2026-12-19
@@ -36,7 +36,7 @@ C035,estimate,,not_in_filings,2026-12-19
 C036,estimate,,not_in_filings,2026-12-19
 C037,estimate,,not_in_filings,2026-12-19
 C038,estimate,,not_in_filings,2026-12-19
-C039,estimate,,not_in_filings,2026-12-19
+C039,estimate,the integration of its HBM3E 36GB 12-high offering into the upcoming AMD Instinct MI350 Series solutions,not_in_filings,2026-12-19
 C040,estimate,,not_in_filings,2026-12-19
 C041,estimate,,not_in_filings,2026-12-19
 C042,estimate,,not_in_filings,2026-12-19
@@ -47,7 +47,7 @@ C046,estimate,,not_in_filings,2026-12-19
 C047,estimate,,not_in_filings,2026-12-19
 C048,filing,"NVIDIA Corporation, Advanced Micro Devices, Inc., and Broadcom Inc. (collectively, the ""Cornerstone Investors"") have, severally and not jointly, indicated an interest in purchasing up to an aggregate of $5.0 billion of shares",source_upgraded,2026-12-19
 C049,estimate,"TSMC 20-F 2025 : premier client 19 %, deuxième 17 % du revenu ; les autres ne sont pas nommés.",not_in_filings,2026-12-19
-C050,estimate,,not_in_filings,2026-12-19
+C050,estimate,AMD said on Thursday that its newest MI350 Series accelerators are powered by 288GB HBM3E chips from Samsung Electronics,not_in_filings,2026-12-19
 C052,press,will be using Cohere internally as a customer,not_in_filings,2026-12-19
 C053,estimate,,not_in_filings,2026-12-19
 C054,estimate,"Broadcom Inc. (“Broadcom”) would purchase 13,513,513 shares of our Class N common stock for approximately $1.0 billion",confirmed_filing,2026-12-19
@@ -79,8 +79,8 @@ C081,estimate,,not_in_filings,2026-12-19
 C082,estimate,,not_in_filings,2026-12-19
 C083,estimate,,not_in_filings,2026-12-19
 C084,estimate,,not_in_filings,2026-12-19
-C085,estimate,des centaines de milliers de GPU,not_in_filings,2026-12-19
-C086,estimate,,not_in_filings,2026-12-19
+C085,estimate,"to customers, including Microsoft, in the second half of 2026",not_in_filings,2026-12-19
+C086,estimate,confirms multi-year Intel Xeon supply capacity,not_in_filings,2026-12-19
 C087,estimate,"sales to the other end customer represented 26%, 20%, and 18% of our total revenue for the years ended December 31, 2025, 2024, and 2023",corrected,2026-12-19
 C088,estimate,,not_in_filings,2026-12-19
 C089,estimate,,not_in_filings,2026-12-19
@@ -112,10 +112,10 @@ C114,estimate,,not_in_filings,2026-12-19
 C115,estimate,,not_in_filings,2026-12-19
 C116,filing,"Intel and Amazon Web Services (AWS) are finalizing a multi-year, multi-billion-dollar commitment to expand the companies' existing partnership to include a new custom Xeon 6 chip for AWS on Intel 3 and a new AI fabric chip for AWS on Intel 18A.",source_upgraded,2026-12-19
 C117,filing,"In June 2026, the Company issued to Amazon.com NV Investment Holdings LLC (the “AWS Warrantholder”) a warrant (the “AWS Warrant”) to acquire up to 2,696,678 shares of Class N common stock",confirmed_filing,2026-12-19
-C118,estimate,over $1 bn over five years,not_in_filings,2026-12-19
-C119,estimate,,not_in_filings,2026-12-19
+C118,press,over $1 bn over five years,not_in_filings,2026-12-19
+C119,press,,not_in_filings,2026-12-19
 C120,estimate,,not_in_filings,2026-12-19
-C121,estimate,,not_in_filings,2026-12-19
+C121,estimate,OpenAI and Amazon announce strategic partnership,not_in_filings,2026-12-19
 C122,filing,"In Q2 2026, we invested $ 13.7 billion of the Commitment Amount in Series C Preferred Stock. In Q3 2026, we invested the remaining $ 21.3 billion Commitment Amount in shares of Series C Preferred Stock.",confirmed_filing,2026-12-19
 C123,estimate,,not_in_filings,2026-12-19
 C124,filing,"From Q3 2023 to Q4 2025, we invested $ 8.0 billion in convertible notes from Anthropic [...] In Q2 2026, we invested $ 5.0 billion in Anthropic Series G nonvoting preferred stock [...] investing $ 5.0 billion in Anthropic Series H nonvoting preferred stock, which reduced the amount available under the facility to $ 15.0 billion.",source_upgraded,2026-12-19
@@ -131,7 +131,7 @@ C133,estimate,,not_in_filings,2026-12-19
 C134,estimate,,not_in_filings,2026-12-19
 C135,estimate,"4,156,466",confirmed_filing,2026-12-19
 C137,estimate,,not_in_filings,2026-12-19
-C138,estimate,,not_in_filings,2026-12-19
+C138,estimate,How Oracle turns days of work into minutes with ChatGPT and Codex,not_in_filings,2026-12-19
 C139,estimate,,not_in_filings,2026-12-19
 C140,estimate,,not_in_filings,2026-12-19
 C141,company_release,,not_in_filings,2026-12-19
@@ -140,8 +140,8 @@ C143,estimate,,not_in_filings,2026-12-19
 C144,estimate,,not_in_filings,2026-12-19
 C145,estimate,,not_in_filings,2026-12-19
 C146,estimate,,not_in_filings,2026-12-19
-C147,estimate,,not_in_filings,2026-12-19
-C148,estimate,,not_in_filings,2026-12-19
+C147,estimate,the latest Intel Xeon 6 processors powering C4 and N4 instances,not_in_filings,2026-12-19
+C148,company_release,,not_in_filings,2026-12-19
 C149,estimate,Customer A 24 % […] Customer B 30 %,not_in_filings,2026-12-19
 C150,estimate,,not_in_filings,2026-12-19
 C151,estimate,,not_in_filings,2026-12-19
@@ -202,18 +202,18 @@ C210,estimate,,not_in_filings,2026-12-19
 C211,estimate,"Under the Nscale Services Agreements, we agreed to spend an aggregate of up to approximately $44.6 billion over terms extending into 2033, with fees accruing only as capacity is delivered to and accepted by us.",confirmed_filing,2026-12-19
 C212,company_release,"we have entered into a colocation and services agreement with Fluidstack USA I Inc. (“Fluidstack”), under which Fluidstack provides data center development and operations services to us.",not_in_filings,2026-12-19
 C213,estimate,"Compute capacity provided includes approximately 325,000 NVIDIA GPUs",not_in_filings,2026-12-19
-C214,estimate,,not_in_filings,2026-12-19
+C214,press,,not_in_filings,2026-12-19
 C215,estimate,"Intel joined the Terafab project as a strategic partner alongside SpaceX, xAI [...] Tesla.",source_upgraded,2026-12-19
 C216,estimate,,not_in_filings,2026-12-19
 C217,estimate,,not_in_filings,2026-12-19
 C218,estimate,,not_in_filings,2026-12-19
-C219,estimate,,not_in_filings,2026-12-19
+C219,press,,not_in_filings,2026-12-19
 C220,estimate,,not_in_filings,2026-12-19
 C221,press,,not_in_filings,2026-12-19
 C222,press,,not_in_filings,2026-12-19
 C223,estimate,,not_in_filings,2026-12-19
 C224,press,,not_in_filings,2026-12-20
-C225,estimate,,not_in_filings,2026-12-19
+C225,estimate,counted Cursor as one of its biggest customers,not_in_filings,2026-12-19
 C226,estimate,,not_in_filings,2026-12-19
 C227,filing,"상기 2항의 계약금액은 USD 16,544,160,000에 공시일(2025년 7월 28일)의 최초 고시 매매기준율(1 USD = 1,376.00 KRW)을 적용하여 산출함",source_upgraded,2026-12-19
 C228,press,,not_in_filings,2026-12-19
@@ -228,7 +228,7 @@ C237,estimate,"Sales to one end customer represented 16%, 15%, and 21% of our to
 C238,company_release,,not_in_filings,2026-12-19
 C239,estimate,,not_in_filings,2026-12-19
 C240,estimate,,not_in_filings,2026-12-19
-C241,estimate,"tens of millions of Graviton cores,",not_in_filings,2026-12-19
+C241,estimate,Meta has signed an agreement to deploy AWS Graviton processors at scale,not_in_filings,2026-12-19
 C242,estimate,,not_in_filings,2026-12-19
 C243,press,,not_in_filings,2026-12-19
 C244,estimate,"Meta has initially committed to pay the Company up to approximately $14.2 billion through December 14, 2031 (8-K) ; Meta Platforms, Inc. (""Meta"") initially committed to pay us up to approximately $21.0 billion (10-Q)",corrected,2026-12-19
@@ -314,7 +314,7 @@ C327,other,plutôt que de les acheter directement,not_in_filings,2026-12-19
 C328,estimate,grappes de plusieurs milliers de GPU,not_in_filings,2026-12-19
 C329,estimate,"net cash used in investing activities was $4,229.2 million. The amount was primarily related to purchases of property and equipment of $4,066.0 million",source_upgraded,2026-12-19
 C330,other,,not_in_filings,2026-12-19
-C331,company_release,,not_in_filings,2026-12-19
+C331,estimate,"Our relationship grew from our first training cluster earlier this year to now our 10,000 GPU cluster",not_in_filings,2026-12-19
 C332,other,"Partner of choice for leading AI pioneers and enterprises including: Inference.net, Mizuho Bank, NASA JPL, and Poolside",not_in_filings,2026-12-19
 C333,estimate,,not_in_filings,2026-12-19
 C334,estimate,,not_in_filings,2026-12-19
@@ -326,14 +326,14 @@ C339,estimate,"designed to scale beyond 18,000 GPUs,",not_in_filings,2026-12-19
 C340,company_release,"Image generation, powered by Black Forest Labs Flux Pro",source_upgraded,2026-12-19
 C341,company_release,,not_in_filings,2026-12-19
 C342,press,,not_in_filings,2026-12-19
-C343,filing,"Fluidstack powers leading innovators such as Moonvalley, Character.AI, Poolside [...] Black Forest Labs.",source_upgraded,2026-12-19
-C344,filing,"At our June 9 Inflection Event, we launched our Customer Advisory Board, with AMI, Black Forest Labs, Cloudflare, Cognition, Cohere",confirmed_filing,2026-12-19
+C343,estimate,"Fluidstack powers leading innovators such as Moonvalley, Character.AI, Poolside [...] Black Forest Labs.",source_upgraded,2026-12-19
+C344,estimate,"At our June 9 Inflection Event, we launched our Customer Advisory Board, with AMI, Black Forest Labs, Cloudflare, Cognition, Cohere",confirmed_filing,2026-12-19
 C345,press,,not_in_filings,2026-12-19
 C346,press,,not_in_filings,2026-12-19
 C347,company_release,,not_in_filings,2026-12-19
 C348,company_release,,not_in_filings,2026-12-19
-C349,company_release,our … inference setup in AWS,not_in_filings,2026-12-19
-C350,company_release,,not_in_filings,2026-12-19
+C349,estimate,our … inference setup in AWS,not_in_filings,2026-12-19
+C350,estimate,,not_in_filings,2026-12-19
 C351,estimate,à trois chiffres en millions d'euros,not_in_filings,2026-12-19
 C352,estimate,,not_in_filings,2026-12-19
 C353,press,,not_in_filings,2026-12-19
@@ -345,7 +345,7 @@ C358,estimate,"Purchase Obligations Due 2026 2,574",confirmed_filing,2026-12-19
 C359,estimate,"Prepaid expenses for hyperscalers relate to reserved instances for computing resources and other infrastructure prepayments, which are typically purchased and paid for a term of up to three years.",confirmed_filing,2026-12-19
 C360,estimate,"On September 24, SAP and OpenAI announced the launch of OpenAI for Germany, a partnership to bring SAP’s enterprise applications expertise and OpenAI’s leading AI technology to Germany’s public sector.",source_upgraded,2026-12-19
 C361,estimate,"On July 18, SAP announced the next step in its commitment to deliver Business AI that is relevant, reliable, and responsible with strategic direct investments in three leading generative AI companies. The investments in Aleph Alpha, Anthropic and Cohere reinforce SAP’s open ecosystem approach to AI",source_upgraded,2026-12-19
-C362,filing,"the SAP Databricks capability in SAP Business Data Cloud, which unifies data from SAP line-of-business applications [...] structured and unstructured data, to accelerate advanced analytics and machine learning workloads",source_upgraded,2026-12-19
+C362,estimate,"the SAP Databricks capability in SAP Business Data Cloud, which unifies data from SAP line-of-business applications [...] structured and unstructured data, to accelerate advanced analytics and machine learning workloads",source_upgraded,2026-12-19
 C363,company_release,"In addition, SAP and Palantir announced a partnership to facilitate joint customers’ cloud migration journeys and modernization programs",not_in_filings,2026-12-19
 C364,estimate,"On November 18, SAP announced new and expanded collaborations with Mistral AI, Bleu [...] Capgemini at the Franco-German EU Summit on Digital Sovereignty.",source_upgraded,2026-12-19
 C365,press,,not_in_filings,2026-12-19
@@ -355,7 +355,7 @@ C368,estimate,"With the new Joule Studio, customers can choose from a range of l
 C369,estimate,"On July 18, SAP announced the next step in its commitment to deliver Business AI [...] with strategic direct investments in three leading generative AI companies. The investments in Aleph Alpha, Anthropic and Cohere",source_upgraded,2026-12-19
 C370,company_release,,not_in_filings,2026-12-19
 C371,company_release,,not_in_filings,2026-12-19
-C372,company_release,,not_in_filings,2026-12-19
+C372,estimate,120.000 Lizenzen für Gemini Enterprise erwirbt,not_in_filings,2026-12-19
 C373,press,,not_in_filings,2026-12-19
 C374,press,,not_in_filings,2026-12-19
 C375,estimate,,not_in_filings,2026-12-19
@@ -432,11 +432,11 @@ C448,estimate,could reach several hundred million euros,not_in_filings,2026-12-1
 C449,filing,"Group 42 Holding Ltd (together with its affiliates, “G42”) accounted for 24.0% and 85.0% of our total revenue for the years ended December 31, 2025 and 2024, respectively",corrected,2026-12-19
 C450,filing,"for an aggregate purchase price of $335 million , subject to regulatory approval (the “G42 Primary Purchase”)",not_in_filings,2026-12-19
 C451,company_release,"In fiscal 2025, we forged new alliances with global partners, including HUMAIN in Saudi Arabia, G42 in the UAE, and the AI Infrastructure Partnership (AIP)",not_in_filings,2026-12-19
-C452,company_release,"With the partnership, G42's data platform and other essential technology infrastructure will migrate to Microsoft Azure",source_upgraded,2026-12-19
-C453,press,,not_in_filings,2026-12-19
+C452,estimate,"With the partnership, G42's data platform and other essential technology infrastructure will migrate to Microsoft Azure",source_upgraded,2026-12-19
+C453,estimate,leverages Dell PowerEdge XE-Series servers with NVIDIA accelerated computing,not_in_filings,2026-12-19
 C454,press,,not_in_filings,2026-12-19
 C456,estimate,,filing_unreachable,2026-12-19
-C457,company_release,,not_in_filings,2026-12-19
+C457,company_release,AMD will provide the full spectrum of the AMD AI compute portfolio,not_in_filings,2026-12-19
 C458,company_release,,not_in_filings,2026-12-19
 C459,company_release,"In fiscal 2025, we forged new alliances with global partners, including HUMAIN in Saudi Arabia, G42 in the UAE",not_in_filings,2026-12-19
 C460,estimate,plus de 5 milliards de dollars,not_in_filings,2026-12-19
@@ -476,7 +476,7 @@ A15,estimate,,not_in_filings,2026-12-19
 A16,estimate,,not_in_filings,2026-12-19
 A17,estimate,,not_in_filings,2026-12-19
 A18,press,,not_in_filings,2026-12-19
-A19,estimate,,not_in_filings,2026-12-19
+A19,estimate,Tata Electronics and ASML Announce Strategic Partnership to Advance the Semiconductor Manufacturing Ecosystem in India,not_in_filings,2026-12-19
 A20,estimate,,not_in_filings,2026-12-19
 A21,estimate,,not_in_filings,2026-12-19
 A22,estimate,,not_in_filings,2026-12-19
@@ -748,7 +748,7 @@ C678,estimate,"partnering with strategic investors, including Deutsche Telekom, 
 C679,estimate,"partnering with strategic investors, including Deutsche Telekom, LG Technology Ventures, HubSpot Ventures, NTT DOCOMO Ventures",not_in_filings,2026-12-19
 C680,estimate,"partnering with strategic investors, including Deutsche Telekom, LG Technology Ventures, HubSpot Ventures, NTT DOCOMO Ventures",not_in_filings,2026-12-19
 C681,estimate,"partnering with strategic investors, including Deutsche Telekom, LG Technology Ventures, HubSpot Ventures, NTT DOCOMO Ventures",not_in_filings,2026-12-19
-C682,company_release,"we are piloting a number of partnerships involving artificial intelligence applications and capabilities, which include knowledge transfer, creative image processing, generation of podcasts and much more, for example with Perplexity, OpenAI, ElevenLabs, or Black Forest Labs.",source_upgraded,2026-12-19
+C682,estimate,"we are piloting a number of partnerships involving artificial intelligence applications and capabilities, which include knowledge transfer, creative image processing, generation of podcasts and much more, for example with Perplexity, OpenAI, ElevenLabs, or Black Forest Labs.",source_upgraded,2026-12-19
 C683,estimate,new investor NVIDIA and existing investor Microsoft,not_in_filings,2026-12-19
 C684,estimate,new investor NVIDIA and existing investor Microsoft,not_in_filings,2026-12-19
 C685,estimate,new investor NVIDIA and existing investor Microsoft,not_in_filings,2026-12-19
@@ -762,11 +762,11 @@ C692,press,Nvidia's venture arm contributed at least $250 million,not_in_filings
 C693,estimate,"with participation from Index Ventures, Google, Nvidia […] others",not_in_filings,2026-12-19
 C694,estimate,"AMI Labs is backed by Nvidia, Samsung, Sea, Temasek […] Toyota Ventures",not_in_filings,2026-12-19
 C695,estimate,"AMI Labs is backed by Nvidia, Samsung, Sea, Temasek […] Toyota Ventures",not_in_filings,2026-12-19
-C696,company_release,"In France, Advanced Machine Intelligence uses Nebius compute and storage for research into world models",confirmed_filing,2026-12-19
+C696,estimate,"In France, Advanced Machine Intelligence uses Nebius compute and storage for research into world models",confirmed_filing,2026-12-19
 C697,company_release,Paris-based Photoroom uses Nebius infrastructure and engineering support to develop commercial image-editing models,confirmed_filing,2026-12-19
-C698,company_release,Zurich-based Jua trained and refined its Earth Physics Transformer on Nebius,confirmed_filing,2026-12-19
+C698,estimate,Zurich-based Jua trained and refined its Earth Physics Transformer on Nebius,confirmed_filing,2026-12-19
 C699,estimate,Basecamp Research trained EDEN on Nebius with 28 billion parameters and 9.7 trillion nucleotide tokens,confirmed_filing,2026-12-19
-C700,company_release,European robotics and physical AI companies including Sereact and NormaCore are leveraging Nebius,confirmed_filing,2026-12-19
+C700,estimate,European robotics and physical AI companies including Sereact and NormaCore are leveraging Nebius,confirmed_filing,2026-12-19
 C701,estimate,"Nvidia's NVentures, AMD Ventures, Bpifrance, HSG, Samsung Next and Ericsson Ventures also took part",not_in_filings,2026-12-19
 C702,estimate,"Nvidia's NVentures, AMD Ventures, Bpifrance, HSG, Samsung Next and Ericsson Ventures also took part",not_in_filings,2026-12-19
 C703,estimate,"Nvidia's NVentures, AMD Ventures, Bpifrance, HSG, Samsung Next and Ericsson Ventures also took part",not_in_filings,2026-12-19
@@ -954,7 +954,7 @@ C885,estimate,,not_in_filings,2026-12-19
 C886,estimate,,not_in_filings,2026-12-19
 C887,estimate,,not_in_filings,2026-12-19
 C888,estimate,,not_in_filings,2026-12-19
-C889,company_release,"4. Infrastructure Supply Agreement based on Strategic Partnership Agreement: 1) Amount: US$ 450,000,000 2) Supply Details: Infrastructure such as network and data centers 3) Supplier: KT Corporation, KT Cloud",not_in_filings,2026-12-20
+C889,estimate,"4. Infrastructure Supply Agreement based on Strategic Partnership Agreement: 1) Amount: US$ 450,000,000 2) Supply Details: Infrastructure such as network and data centers 3) Supplier: KT Corporation, KT Cloud",not_in_filings,2026-12-20
 C890,filing,"In October 2025, we signed a letter of intent and a memorandum of understanding with OpenAI [...] to collaborate on the construction of an AI data center in the southwest region of Korea",source_upgraded,2026-12-19
 C891,company_release,,not_in_filings,2026-12-19
 C892,estimate,"In June 2025, we announced the partnership with Amazon Web Services, Inc. to build an AI data center in Ulsan, Korea, with operations expected to begin in 2027. We commenced construction of such data center in September 2025.",source_upgraded,2026-12-20
@@ -1011,7 +1011,7 @@ C945,press,,not_in_filings,2026-12-19
 C946,official_text,,filing_unreachable,2026-12-19
 C947,estimate,"Mega Ultra-Mega Value in ₹ Cr 1,000 to 2,500 2,500 to 5,000 5,000 to 10,000 10,000 to 15,000 >15,000",confirmed_filing,2026-12-19
 C948,estimate,dirigera la construction des bâtiments du centre de données,not_in_filings,2026-12-19
-C949,company_release,la construction des bâtiments du centre de données et des infrastructures de liaison,not_in_filings,2026-12-19
+C949,estimate,la construction des bâtiments du centre de données et des infrastructures de liaison,not_in_filings,2026-12-19
 C950,estimate,une coentreprise à 50/50 entre Adani Enterprises et EdgeConneX,not_in_filings,2026-12-19
 C951,estimate,,not_in_filings,2026-12-19
 C952,estimate,"Financial assistance for the selected organisations covers actual compute usage costs, with an additional 25% earmarked for ancillary expenses such as datasets and personnel. Total support includes Sarvam AI ₹246.72 crore, Gnani AI ₹177.27 crore, Gan AI ₹110.03 crore, Soket AI ₹177.08 crore, [...] Tech Mahindra ₹2.66 crore, Zenteq ₹206.49 crore",source_upgraded,2026-12-19
@@ -1050,7 +1050,7 @@ C984,estimate,"The first facility came online in June 2025 in partnership with l
 C985,estimate,CoreWeave has signed on for a portion of the capacity as anchor tenant for Phase 1,not_in_filings,2026-12-19
 C986,estimate,Anthropic has confirmed it has entered into a lease agreement at the campus,not_in_filings,2026-12-19
 C987,estimate,approximately $1.5 billion in private capital investment,not_in_filings,2026-12-19
-C988,press,as a preferred manufacturing partner for Google's TPU systems,not_in_filings,2026-12-19
+C988,estimate,as a preferred manufacturing partner for Google's TPU systems,not_in_filings,2026-12-19
 C989,estimate,,not_in_filings,2026-12-19
 C990,estimate,,not_in_filings,2026-12-19
 C991,estimate,,not_in_filings,2026-12-19
@@ -1331,7 +1331,7 @@ C1266,estimate,Toshiba sources all of its heads from TDK,not_in_filings,2026-12-
 C1267,estimate,Western Digital and Seagate build most of their heads in-house and buy from TDK mainly for added capacity,not_in_filings,2026-12-19
 C1268,filing,"the Company agreed to exchange an aggregate of 1,038,681 shares of common stock of Sandisk Corporation (the “Sandisk Stock”) held by it for a number of shares of the Company’s common stock held by such investors",corrected,2026-12-19
 C1269,estimate,,not_in_filings,2026-12-19
-C1270,estimate,,not_in_filings,2026-12-19
+C1270,estimate,Nan Ya to scale up ABF substrate output for AMD processors,not_in_filings,2026-12-19
 C1271,estimate,,not_in_filings,2026-12-19
 C1272,filing,"1 Corning Incorporated 965,808,265.22 70.10%",corrected,2026-12-19
 C1273,estimate,limited to our equity investment in the entity,not_checked,
@@ -1435,7 +1435,7 @@ C1375,estimate,,not_checked,
 C1376,estimate,,not_checked,
 C1377,company_release,,not_checked,
 C1378,press,,not_checked,
-C1379,estimate,,not_checked,
+C1379,estimate,NextEra Energy and Google Announce New Collaboration to Accelerate Nuclear Energy Deployment in the US,not_checked,
 C1380,estimate,,not_checked,
 C1381,company_release,,not_checked,
 C1382,company_release,,not_checked,
@@ -1483,7 +1483,7 @@ C1423,estimate,,not_checked,
 C1426,filing,,not_checked,
 C1427,estimate,,not_checked,
 C1428,estimate,,not_checked,
-C1429,estimate,,not_checked,
+C1429,estimate,Perplexity Accelerates Foundation Model Training by 40% with Amazon SageMaker HyperPod,not_checked,
 C1430,estimate,,not_checked,
 C1431,estimate,,not_checked,
 C1432,estimate,,not_checked,
@@ -1494,7 +1494,7 @@ C1436,press,,not_checked,
 C1437,press,,not_checked,
 C1438,company_release,,not_checked,
 C1439,estimate,,not_checked,
-C1440,estimate,,not_checked,
+C1440,estimate,Rebuilding Devin for Claude Sonnet 4.5: Lessons and Challenges,not_checked,
 C1441,estimate,,not_checked,
 C1442,estimate,,not_checked,
 C1443,estimate,,not_checked,
@@ -1503,7 +1503,7 @@ C1446,company_release,,not_checked,
 C1447,company_release,,not_checked,
 C1448,company_release,,not_checked,
 C1449,company_release,,not_checked,
-C1450,company_release,Veeco Instruments Inc. – Anneal Technology,not_checked,
+C1450,estimate,Veeco Instruments Inc. – Anneal Technology,not_checked,
 C1451,filing,Taiwan Semiconductor Manufacturing Company (TSMC) 16%,not_checked,
 C1452,estimate,primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm,not_checked,
 C1453,estimate,,not_checked,
@@ -1693,8 +1693,8 @@ C1637,estimate,"주요 거래처 삼성전자㈜, 에스케이하이닉스㈜, �
 C1638,estimate,"주요 거래처 삼성전자㈜, 에스케이하이닉스㈜, 앰코테크놀로지코리아㈜, (유)스태츠칩팩코리아 등",not_checked,
 C1639,estimate,"주요 거래처 삼성전자㈜, 에스케이하이닉스㈜, 앰코테크놀로지코리아㈜, (유)스태츠칩팩코리아 등",not_checked,
 C1640,estimate,"주요 거래처 삼성전자㈜, 에스케이하이닉스㈜, 앰코테크놀로지코리아㈜, (유)스태츠칩팩코리아 등",not_checked,
-C1641,company_release,for consistently meeting or exceeding Applied’s performance expectations over the past year,not_checked,
-C1642,press,Lam Research names 2018 Supplier Excellence Award recipients,not_checked,
+C1641,estimate,,not_checked,
+C1642,estimate,Lam Research names 2018 Supplier Excellence Award recipients,not_checked,
 C1643,press,"For the first time, we are seeing Nvidia, the end customer, reaching out to the upstream material suppliers",not_checked,
 C1644,estimate,,not_checked,
 C1645,estimate,,not_checked,
@@ -1723,6 +1723,47 @@ C1668,estimate,,not_checked,
 C1669,press,,not_checked,
 C1670,estimate,,not_checked,
 C1671,estimate,,not_checked,
+C1673,estimate,,not_checked,
+C1674,estimate,,not_checked,
+C1675,estimate,,not_checked,
+C1676,estimate,,not_checked,
+C1677,estimate,,not_checked,
+C1678,estimate,,not_checked,
+C1679,estimate,,not_checked,
+C1680,estimate,,not_checked,
+C1681,estimate,,not_checked,
+C1682,estimate,,not_checked,
+C1683,estimate,,not_checked,
+C1684,estimate,,not_checked,
+C1685,estimate,,not_checked,
+C1686,estimate,which also featured participation from Google,not_checked,
+C1687,estimate,,not_checked,
+C1688,estimate,,not_checked,
+C1689,estimate,,not_checked,
+C1690,estimate,,not_checked,
+C1691,estimate,,not_checked,
+C1692,estimate,,not_checked,
+C1693,estimate,,not_checked,
+C1694,estimate,,not_checked,
+C1695,estimate,,not_checked,
+C1696,estimate,"Comet earned the ESG award from Lam Research, our valuable customer",not_checked,
+C1697,estimate,received the 2024 Supplier Excellence Award for New Product Introduction Performance,not_checked,
+C1698,estimate,,not_checked,
+C1699,estimate,,not_checked,
+C1700,filing,,not_checked,
+C1701,estimate,,not_checked,
+C1702,estimate,thousands of GPU cards and tens of thousands of CPU cores,not_checked,
+C1703,estimate,,not_checked,
+C1704,estimate,the most critical AWS technology for us right now really is Hyperpod,not_checked,
+C1705,estimate,,not_checked,
+C1706,estimate,Acquisition of individual real estate properties at costs of at least NT$300 million,not_checked,
+C1707,estimate,Acquisition of individual real estate properties at costs of at least NT$300 million,not_checked,
+C1708,estimate,Acquisition of individual real estate properties at costs of at least NT$300 million,not_checked,
+C1709,estimate,,not_checked,
+C1710,estimate,,not_checked,
+C1711,estimate,,not_checked,
+C1712,estimate,,not_checked,
+C1713,estimate,,not_checked,
 S001,official_text,,confirmed_filing,2026-12-19
 S002,estimate,Bereits am 25. Februar 2026 hatte der Haushaltsausschuss des Deutschen Bundestags Verträge mit zwei deutschen Herstellern von Loitering Munition gebilligt.,not_in_filings,2026-12-19
 S003,press,,not_in_filings,2026-12-19
@@ -2087,3 +2128,4 @@ S375,estimate,,not_checked,
 S376,estimate,,not_checked,
 S377,filing,,not_checked,
 S378,estimate,,not_checked,
+S379,estimate,,not_checked,

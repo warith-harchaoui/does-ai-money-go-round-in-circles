@@ -27,6 +27,8 @@ repository. It therefore runs only from the private repository. Its inputs are:
   (provisional ids ``E-…``, ``ES-…``, ``ED-…`` of the batches and the final ids they received);
 - ``enrichissement/preuves/inclusion.csv`` and ``enrichissement/preuves/excluded.csv``: the evidence and the reasons
   written by hand in both languages from the files above, which take precedence over the rules of this script;
+- ``enrichissement/preuves/excluded_ignore.txt``: ids that a batch wrote in its ``reexamen.csv`` as a note (a logo, a
+  flow already written), left out of ``excluded.csv``;
 - the git history of ``data/`` since commit ``54226cc`` (the census merge), for the old value of each correction.
 
 Rules
@@ -77,7 +79,7 @@ DAY_20 = {"reg_sans_cle", "rx2_chine", "rx2_coree_du_sud", "rx2_taiwan", "rx2_oc
 
 RULES = ("legacy_80", "models_release", "models_raise", "compute_mw", "compute_funding", "compute_tenant",
          "compute_telecom",
-         "hardware_share", "hardware_value", "hardware_exposure", "uses_buyer", "uses_own_model", "unknown")
+         "hardware_share", "hardware_value", "hardware_exposure", "uses_buyer", "uses_seller", "uses_own_model", "unknown")
 
 VERDICTS = {
     "confirme_primaire": "confirmed_filing",
@@ -264,7 +266,12 @@ def lot_date(lot: str) -> str:
     """
     if lot == "census":
         return CENSUS_DATE
-    return "2026-12-20" if lot in DAY_20 else "2026-12-19"
+    # the zz2 and zz3 batches ran on 20 December, the zz4 to zz9 batches on 21 December
+    if lot in DAY_20 or lot.startswith(("zz2_", "zz3_")):
+        return "2026-12-20"
+    if lot.startswith(("zz4_", "zz5_", "zz6_", "zz7_", "zz8_", "zz9_")):
+        return "2026-12-21"
+    return "2026-12-19"
 
 
 def renumbering() -> dict[str, str]:
@@ -583,11 +590,16 @@ REOPEN = re.compile(r"à reprendre|à rouvrir|reste à reprendre|budget (de rech
 def excluded() -> list[dict]:
     """Rows of data/excluded.csv: the hand-written reason when there is one, else the texts of the last decision."""
     hand = {r["id"]: r for r in read(CURATED / "excluded.csv")}
+    # ids a batch wrote in its reexamen.csv as a note (a logo, a flow already written), not a company left out
+    ip = CURATED / "excluded_ignore.txt"
+    ignore = {x.strip() for x in (ip.read_text().splitlines() if ip.exists() else []) if x.strip() and not x.startswith("#")}
     iso = {}
     for r in census_rows().values():
         iso[r["country"]] = r["pays"]
     rows = []
     for d in excluded_dossiers():
+        if d["id"] in ignore:
+            continue
         last = d["decisions"][-1]
         text = " ".join(last.get(k, "") for k in ("reason_fr", "estimation", "explication"))
         status = "to_reopen" if REOPEN.search(text) else "out"
@@ -614,7 +626,7 @@ def verifications() -> dict[str, list[dict]]:
     Returns
     -------
     dict
-        Final flow id to its checks (``lot``, ``verdict``, ``citation``, ``url``).
+        Final flow id to its checks (``lot``, ``verdict``, ``citation``, ``url``, ``date``: the ``checked_on`` of the check when the batch writes it, else the day of the batch).
     """
     order = lot_order()
     ren = renumbering()
@@ -624,13 +636,14 @@ def verifications() -> dict[str, list[dict]]:
     for lot in order:
         for r in read(ENR / lot / "verification.csv"):
             if r["fichier"] in ("flows_companies.csv", "flows_states.csv"):
-                checks.append((rank[lot], lot, r["id"], r["verdict"], r["citation"], r["source_premiere_url"]))
+                checks.append((rank[lot], lot, r["id"], r["verdict"], r["citation"], r["source_premiere_url"],
+                               r.get("checked_on", "").strip() or lot_date(lot)))
     # the second reading of a sample (controle_croise.csv) came before the checks against the filings
     for r in read(ENR / "controle_croise.csv"):
         if r["_fichier"].endswith(("flows_companies.csv", "flows_states.csv")):
-            checks.append((-1, "controle", r["flow_id"], r["verdict"], "", r["source_verifiee"]))
-    for _, lot, i, v, cit, url in sorted(checks, key=lambda x: x[0]):
-        out.setdefault(ren.get(i, i), []).append({"lot": lot, "verdict": v, "citation": cit, "url": url})
+            checks.append((-1, "controle", r["flow_id"], r["verdict"], "", r["source_verifiee"], lot_date("controle")))
+    for _, lot, i, v, cit, url, day in sorted(checks, key=lambda x: x[0]):
+        out.setdefault(ren.get(i, i), []).append({"lot": lot, "verdict": v, "citation": cit, "url": url, "date": day})
     return out
 
 
@@ -699,7 +712,7 @@ def flows_evidence() -> list[dict]:
             rows.append({"flow_id": r["flow_id"], "source_type": source_type(r["source_url"], r["proof"], keys),
                          "quote": quote_of(r, ch),
                          "verification": VERDICTS.get(last["verdict"], last["verdict"]) if last else "not_checked",
-                         "checked_on": lot_date(last["lot"]) if last else ""})
+                         "checked_on": last["date"] if last else ""})
     return rows
 
 

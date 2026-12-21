@@ -79,7 +79,7 @@
    "value_measure": "market cap",
    "labs_promises_mid": 123.3,
    "labs_promises_low": 123.3,
-   "all_promises_mid": 186.278,
+   "all_promises_mid": 186.186,
    "debt_low_over_value": 0.008,
    "debt_mid_over_value": 0.044,
    "debt_high_over_value": 0.051,
@@ -102,7 +102,7 @@
    "value_measure": "market cap",
    "labs_promises_mid": 300.0,
    "labs_promises_low": 300.0,
-   "all_promises_mid": 309.368,
+   "all_promises_mid": 308.968,
    "debt_low_over_value": 0.338,
    "debt_mid_over_value": 0.426,
    "debt_high_over_value": 0.767,
@@ -125,12 +125,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 248.0,
    "labs_promises_low": 248.0,
-   "all_promises_mid": 261.14,
+   "all_promises_mid": 261.365,
    "debt_low_over_value": 0.001,
    "debt_mid_over_value": 0.05,
    "debt_high_over_value": 0.099,
    "debt_mid_over_labs_promises_mid": 0.535,
-   "debt_mid_over_all_promises_mid": 0.508
+   "debt_mid_over_all_promises_mid": 0.507
   },
   "meta": {
    "debt_low": 46.616,
@@ -263,7 +263,7 @@
    "value_measure": "market cap",
    "labs_promises_mid": 305.2,
    "labs_promises_low": 304.2,
-   "all_promises_mid": 310.135,
+   "all_promises_mid": 310.5,
    "debt_low_over_value": 0.004,
    "debt_mid_over_value": 0.011,
    "debt_high_over_value": 0.022,
@@ -309,7 +309,7 @@
    "value_measure": "valuation",
    "labs_promises_mid": 50.0,
    "labs_promises_low": 0.0,
-   "all_promises_mid": 50.068,
+   "all_promises_mid": 50.105,
    "debt_low_over_value": 0.844,
    "debt_mid_over_value": 1.399,
    "debt_high_over_value": 1.399,
@@ -355,12 +355,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 0.0,
    "labs_promises_low": 0.0,
-   "all_promises_mid": 48.303,
+   "all_promises_mid": 48.452,
    "debt_low_over_value": 0.612,
    "debt_mid_over_value": 0.612,
    "debt_high_over_value": 0.612,
    "debt_mid_over_labs_promises_mid": null,
-   "debt_mid_over_all_promises_mid": 0.302
+   "debt_mid_over_all_promises_mid": 0.301
   },
   "tencent": {
    "debt_low": 0.0,
@@ -539,7 +539,7 @@
    "value_measure": "market cap",
    "labs_promises_mid": 110.0,
    "labs_promises_low": 110.0,
-   "all_promises_mid": 197.808,
+   "all_promises_mid": 197.608,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.007,
    "debt_high_over_value": 0.01,
@@ -562,12 +562,12 @@
    "value_measure": "market cap",
    "labs_promises_mid": 0.0,
    "labs_promises_low": 0.0,
-   "all_promises_mid": 0.827,
+   "all_promises_mid": 0.838,
    "debt_low_over_value": 0.016,
    "debt_mid_over_value": 0.023,
    "debt_high_over_value": 0.023,
    "debt_mid_over_labs_promises_mid": null,
-   "debt_mid_over_all_promises_mid": 5.718
+   "debt_mid_over_all_promises_mid": 5.646
   },
   "cyrusone": {
    "debt_low": 4.2,
@@ -675,14 +675,14 @@
    "in_dataset": true,
    "value_bn_usd": null,
    "value_measure": "none",
-   "labs_promises_mid": null,
-   "labs_promises_low": null,
-   "all_promises_mid": null,
+   "labs_promises_mid": 0.0,
+   "labs_promises_low": 0.0,
+   "all_promises_mid": 0.145,
    "debt_low_over_value": null,
    "debt_mid_over_value": null,
    "debt_high_over_value": null,
    "debt_mid_over_labs_promises_mid": null,
-   "debt_mid_over_all_promises_mid": null
+   "debt_mid_over_all_promises_mid": 25.064
   },
   "qts": {
    "debt_low": 0.0,
@@ -907,7 +907,7 @@
    "value_measure": "market cap",
    "labs_promises_mid": 1.5,
    "labs_promises_low": 0.5,
-   "all_promises_mid": 62.89,
+   "all_promises_mid": 61.89,
    "debt_low_over_value": 0.002,
    "debt_mid_over_value": 0.002,
    "debt_high_over_value": 0.002,
@@ -2218,12 +2218,12 @@
    "value_measure": "valuation",
    "labs_promises_mid": 0.0,
    "labs_promises_low": 0.0,
-   "all_promises_mid": null,
+   "all_promises_mid": 0.255,
    "debt_low_over_value": 0.0,
    "debt_mid_over_value": 0.0,
    "debt_high_over_value": 0.052,
    "debt_mid_over_labs_promises_mid": null,
-   "debt_mid_over_all_promises_mid": null
+   "debt_mid_over_all_promises_mid": 0.0
   },
   "openai": {
    "debt_low": 0.0,

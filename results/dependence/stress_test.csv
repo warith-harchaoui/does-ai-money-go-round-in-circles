@@ -2,4 +2,4 @@ scenario,description,relations_cut,dependants,exposed_p50,exposed_in_90pct_draws
 openai_default,OpenAI stops paying: every seller of OpenAI loses it,23,"amazon, amd, apple, arm, broadcom, cerebras, cloudflare, coreweave, g42, gaon_cable, google, mercor, meta, microsoft, nextdc, nvidia, oracle, samsung, skhynix, softbank, surge_ai, tata, tensorwave",4,4,0.48,0.24,4.629,0.0
 tsmc_halt,TSMC stops: every buyer of TSMC loses it,22,"alchip, amd, analog_devices, apple, arm, aspeed, astera_labs, broadcom, cerebras, cisco, credo, guc, intel, mediatek, micron, musk, navitas, nvidia, sitime, skhynix, socionext, xiaomi",10,10,0.837,0.801,15.938,0.0
 asml_refused,ASML license refused: every buyer of ASML loses it,7,"intel, micron, samsung, skhynix, smic, tata, tsmc",7,7,8.045,7.98,8.29,2614.617
-us_cloud_cut_eu,US cloud cut for European clients,17,"arm, asml, bfl, bosch, general_intuition, lovable, mistral, poolside, sap, synthesia, wayve",17,17,297.286,82.435,305.047,296.286
+us_cloud_cut_eu,US cloud cut for European clients,18,"arm, asml, bfl, bosch, general_intuition, latent_labs, lovable, mistral, poolside, sap, synthesia, wayve",18,18,297.344,82.435,305.047,296.344
