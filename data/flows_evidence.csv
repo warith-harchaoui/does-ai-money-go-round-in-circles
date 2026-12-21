@@ -104,7 +104,7 @@ C106,estimate,"Between September 2025 and April 2026, we entered into statements
 C107,filing,"the total contract value is about $17.4 billion through 2031. Microsoft may also acquire additional services and/or capacity under the Agreement, which would increase the total contract value to about $19.4 billion.",,source_upgraded,2026-12-19
 C108,company_release,This represents a multibillion dollar commitment from Microsoft and an important way for Microsoft customers to benefit from Mistral’s scientific and compute innovations.,amount,confirmed_filing,2026-12-21
 C109,press,"As part of the partnership, Microsoft is investing €15 million ($16.3 million at today's exchange rate) in the French startup.",amount,confirmed_second_reader,2026-12-21
-C110,company_release,Partners from Adobe and Canva to Meta and Microsoft are building on our models to power new creative experiences.,link,confirmed_filing,2026-12-21
+C110,estimate,Partners from Adobe and Canva to Meta and Microsoft are building on our models to power new creative experiences.,link,confirmed_filing,2026-12-21
 C111,estimate,"The two companies today announced a 200-megawatt (MW) expansion of datacenter capacity, delivered through Khazna Data Centers, a subsidiary of G42.",input,confirmed_filing,2026-12-21
 C112,company_release,Microsoft will invest $1.5 billion in G42 for a minority stake in the company,,source_upgraded,2026-12-19
 C113,estimate,"AWS plans to deploy an additional 2 million NVIDIA Blackwell Ultra, Rubin and Rubin Ultra GPUs in 2027-2028 across AWS Global Infrastructure, including AI factories.",input,confirmed_filing,2026-12-21
@@ -323,7 +323,7 @@ C336,company_release,Supercomputing infrastructure : Microsoft will support Mist
 C337,estimate,"our platform is trusted by some of the world’s leading AI labs and AI enterprises, including Cohere Inc. (“Cohere”), International Business Machines Corporation (“IBM”), Meta Platforms, Inc. (“Meta”), Microsoft Corporation (“Microsoft”), Mistral AI SAS (“Mistral”), and NVIDIA Corporation (“NVIDIA”).",,source_upgraded,2026-12-19
 C338,press,"He spoke of the work his company does with high-profile AI tech firms like CoreWeave, G42, and Mistral, and a project Dell is working on with an unnamed company that involves 110,000 GPUs, direct liquid cooling technologies, 240 megawatts of power, 27,500 GPU nodes, 2,800 racks, 6,000 network switches, and 27,000 miles of network cables.",link,confirmed_second_reader,2026-12-21
 C339,estimate,"designed to scale beyond 18,000 GPUs,",,not_in_filings,2026-12-19
-C340,company_release,"Image generation, powered by Black Forest Labs Flux Pro",,source_upgraded,2026-12-19
+C340,estimate,"Image generation, powered by Black Forest Labs Flux Pro",,source_upgraded,2026-12-19
 C341,company_release,Their collaboration will focus on vision-language-action (VLA) models.,link,confirmed_second_reader,2026-12-21
 C342,press,"The company announced the model on July 23, 2026, with Crusoe AI working through the weekend to provide the underlying hardware support needed to get the launch off the ground at scale.",link,confirmed_second_reader,2026-12-21
 C343,estimate,"Fluidstack powers leading innovators such as Moonvalley, Character.AI, Poolside [...] Black Forest Labs.",,source_upgraded,2026-12-19
@@ -740,7 +740,7 @@ C670,estimate,signed a binding memorandum of understanding with Amazon Web Servi
 C671,estimate,Fluidstack and Eclairion to deploy high-density AI supercomputer in France for Mistral AI,,not_in_filings,2026-12-19
 C672,estimate,"Un premier emprunt de 830 millions de dollars, annoncé en mars auprès de sept banques, a servi à acheter 13 800 puces pour le site de Bruyères-le-Châtel.",,not_in_filings,2026-12-19
 C673,estimate,"Nabu features 127 NVIDIA DGX H100 systems containing 1,016 NVIDIA H100 Tensor Core GPUs , as well as NVIDIA NVLink technology , the NVIDIA Quantum-2 InfiniBand networking platform, and NVIDIA AI Enterprise software for secure, stable, and supported production AI.",input,confirmed_filing,2026-12-21
-C674,press,"Mistral AI, used Nabu to build its Mixtral model , a highly efficient mixture-of-experts model.",link,confirmed_filing,2026-12-21
+C674,estimate,"Mistral AI, used Nabu to build its Mixtral model , a highly efficient mixture-of-experts model.",link,confirmed_filing,2026-12-21
 C675,estimate,"enterprises like Nvidia, Salesforce Ventures, Santander, KPN […] Deutsche Telekom",,not_in_filings,2026-12-19
 C676,estimate,"enterprises like Nvidia, Salesforce Ventures, Santander, KPN […] Deutsche Telekom",,not_in_filings,2026-12-19
 C677,estimate,"enterprises like Nvidia, Salesforce Ventures, Santander, KPN […] Deutsche Telekom",,not_in_filings,2026-12-19
@@ -1812,19 +1812,19 @@ C1759,estimate,,,not_checked,
 C1760,estimate,,,not_checked,
 C1761,estimate,,,not_checked,
 C1762,estimate,,,not_checked,
-C1763,estimate,,,not_checked,
-C1764,estimate,,,not_checked,
-C1765,estimate,,,not_checked,
-C1766,estimate,,,not_checked,
-C1767,estimate,,,not_checked,
-C1768,estimate,,,not_checked,
-C1769,estimate,,,not_checked,
+C1763,estimate,"The $7 billion, 1.4 gigawatt data center is planned for 575 acres of farmland south of Ann Arbor.",input,confirmed_second_reader,2026-12-21
+C1764,estimate,These resources include 300 MW of wind energy and 400 MW of battery storage.,input,confirmed_second_reader,2026-12-21
+C1765,estimate,"In addition, the two companies entered into 20-year Power Purchase Agreements (PPA) for co-located power generation.",link,confirmed_filing,2026-12-21
+C1766,estimate,"Under the agreement, Argentum AI will deliver capacity equivalent to approximately 10,500 NVIDIA GB300 GPUs, among the most advanced processors available for AI training and inference.",input,confirmed_filing,2026-12-21
+C1767,estimate,"Amid rising market demand, UBTECH has outlined a clear production ramp-up plan, targeting an annual capacity of 5,000 industrial humanoid robots by 2026, scaling to 10,000 units by 2027.",input,confirmed_filing,2026-12-21
+C1768,estimate,客户群体方面，中贝通信算力业务主要客户为有AI算力需求的大模型厂家、行业垂类客户、大专院校与科研院所等，包括金山云、阶跃星辰等大型厂商和电信联通等运营商。,link,confirmed_second_reader,2026-12-21
+C1769,estimate,客户群体方面，中贝通信算力业务主要客户为有AI算力需求的大模型厂家、行业垂类客户、大专院校与科研院所等，包括金山云、阶跃星辰等大型厂商和电信联通等运营商。,link,confirmed_second_reader,2026-12-21
 C1770,estimate,designed in partnership with Dell and NVIDIA,,not_checked,
 C1771,estimate,,,not_checked,
-C1772,estimate,,,not_checked,
-C1773,estimate,,,not_checked,
-C1774,estimate,,,not_checked,
-C1775,estimate,,,not_checked,
+C1772,estimate,Data center billing peak load as of August 2026 is 4.8 GW,input,confirmed_filing,2026-12-21
+C1773,estimate,"Those two agreements combined with another undisclosed tech customer increase the utility’s data center contracts to 4.5 gigawatts from 3 gigawatts, according to the company’s fourth-quarter earnings presentation.",input,confirmed_second_reader,2026-12-21
+C1774,estimate,"Those two agreements combined with another undisclosed tech customer increase the utility’s data center contracts to 4.5 gigawatts from 3 gigawatts, according to the company’s fourth-quarter earnings presentation.",input,confirmed_second_reader,2026-12-21
+C1775,estimate,"The 3,200-megawatt (MW) project is part of a growing portfolio of “large-load” contracts expected to generate $950 million in annual system savings beginning in 2029.",input,confirmed_second_reader,2026-12-21
 C1776,company_release,Danfoss Hansen® Compact UQD and UQDB NVIDIA GB200 qualified products per RVL11814,,not_checked,
 C1777,official_text,128 of NextSilicon's Maverick-2 dual-die accelerators,,not_checked,
 C1778,press,has been awarded the Texas Instruments 2025 Supplier Excellence Award,,not_checked,

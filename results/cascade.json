@@ -127,81 +127,15 @@
       "gpu_uncovered_p50": 0.0,
       "gpu_secured_mean": 0.0,
       "gpu_uncovered_mean": 0.0,
-      "lost_hardware_bn_per_year_p50": 145.798,
-      "lost_compute_bn_per_year_p50": 156.357,
+      "lost_hardware_bn_per_year_p50": 144.478,
+      "lost_compute_bn_per_year_p50": 156.475,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 1.513
+      "lost_uses_bn_per_year_p50": 1.497
     },
     {
       "scenario": "openai",
       "horizon_years": 1,
       "refi": 0.5,
-      "n_failed_p5_p50_p95": [
-        2.0,
-        2.0,
-        2.0
-      ],
-      "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.0,
-      "debt_of_failed_labs_mid": 0.0,
-      "debt_in_default_mid_p5_p50_p95": [
-        0.829,
-        0.829,
-        0.829
-      ],
-      "debt_in_default_low_p50": 0.829,
-      "debt_in_default_high_p50": 0.829,
-      "unpublished_holders_mid_p50": 0.0,
-      "european_lenders_mid_p50": 0.0,
-      "european_borrowers_mid_p50": 0.0,
-      "european_borrowers_mid_p95": 0.0,
-      "off_balance_mid_p50": 0.0,
-      "gpu_secured_p50": 0.0,
-      "gpu_uncovered_p50": 0.0,
-      "gpu_secured_mean": 0.018,
-      "gpu_uncovered_mean": 0.01,
-      "lost_hardware_bn_per_year_p50": 144.74,
-      "lost_compute_bn_per_year_p50": 154.005,
-      "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 1.481
-    },
-    {
-      "scenario": "openai",
-      "horizon_years": 1,
-      "refi": 0.0,
-      "n_failed_p5_p50_p95": [
-        2.0,
-        2.0,
-        4.0
-      ],
-      "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.013,
-      "debt_of_failed_labs_mid": 0.0,
-      "debt_in_default_mid_p5_p50_p95": [
-        0.829,
-        0.829,
-        64.326
-      ],
-      "debt_in_default_low_p50": 0.829,
-      "debt_in_default_high_p50": 0.829,
-      "unpublished_holders_mid_p50": 0.0,
-      "european_lenders_mid_p50": 0.0,
-      "european_borrowers_mid_p50": 0.0,
-      "european_borrowers_mid_p95": 0.0,
-      "off_balance_mid_p50": 0.0,
-      "gpu_secured_p50": 0.0,
-      "gpu_uncovered_p50": 0.0,
-      "gpu_secured_mean": 1.59,
-      "gpu_uncovered_mean": 0.988,
-      "lost_hardware_bn_per_year_p50": 143.82,
-      "lost_compute_bn_per_year_p50": 156.757,
-      "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 1.504
-    },
-    {
-      "scenario": "openai",
-      "horizon_years": 2,
-      "refi": 1.0,
       "n_failed_p5_p50_p95": [
         2.0,
         2.0,
@@ -224,12 +158,78 @@
       "off_balance_mid_p50": 0.0,
       "gpu_secured_p50": 0.0,
       "gpu_uncovered_p50": 0.0,
-      "gpu_secured_mean": 0.053,
-      "gpu_uncovered_mean": 0.044,
-      "lost_hardware_bn_per_year_p50": 143.874,
-      "lost_compute_bn_per_year_p50": 155.449,
+      "gpu_secured_mean": 0.018,
+      "gpu_uncovered_mean": 0.012,
+      "lost_hardware_bn_per_year_p50": 144.525,
+      "lost_compute_bn_per_year_p50": 154.863,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 1.509
+      "lost_uses_bn_per_year_p50": 1.518
+    },
+    {
+      "scenario": "openai",
+      "horizon_years": 1,
+      "refi": 0.0,
+      "n_failed_p5_p50_p95": [
+        2.0,
+        2.0,
+        4.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.019,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.829,
+        0.829,
+        135.379
+      ],
+      "debt_in_default_low_p50": 0.829,
+      "debt_in_default_high_p50": 0.829,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "gpu_secured_mean": 1.821,
+      "gpu_uncovered_mean": 1.115,
+      "lost_hardware_bn_per_year_p50": 152.113,
+      "lost_compute_bn_per_year_p50": 159.517,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 1.497
+    },
+    {
+      "scenario": "openai",
+      "horizon_years": 2,
+      "refi": 1.0,
+      "n_failed_p5_p50_p95": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "rounds_p50": 1.0,
+      "share_draws_chipmaker_failed": 0.002,
+      "debt_of_failed_labs_mid": 0.0,
+      "debt_in_default_mid_p5_p50_p95": [
+        0.829,
+        0.829,
+        0.829
+      ],
+      "debt_in_default_low_p50": 0.829,
+      "debt_in_default_high_p50": 0.829,
+      "unpublished_holders_mid_p50": 0.0,
+      "european_lenders_mid_p50": 0.0,
+      "european_borrowers_mid_p50": 0.0,
+      "european_borrowers_mid_p95": 0.0,
+      "off_balance_mid_p50": 0.0,
+      "gpu_secured_p50": 0.0,
+      "gpu_uncovered_p50": 0.0,
+      "gpu_secured_mean": 0.001,
+      "gpu_uncovered_mean": 0.0,
+      "lost_hardware_bn_per_year_p50": 147.6,
+      "lost_compute_bn_per_year_p50": 156.391,
+      "lost_models_bn_per_year_p50": 0.0,
+      "lost_uses_bn_per_year_p50": 1.502
     },
     {
       "scenario": "openai",
@@ -241,12 +241,12 @@
         3.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.01,
+      "share_draws_chipmaker_failed": 0.004,
       "debt_of_failed_labs_mid": 0.0,
       "debt_in_default_mid_p5_p50_p95": [
         0.829,
         0.829,
-        11.983
+        135.379
       ],
       "debt_in_default_low_p50": 0.829,
       "debt_in_default_high_p50": 0.829,
@@ -257,12 +257,12 @@
       "off_balance_mid_p50": 0.0,
       "gpu_secured_p50": 0.0,
       "gpu_uncovered_p50": 0.0,
-      "gpu_secured_mean": 0.389,
-      "gpu_uncovered_mean": 0.304,
-      "lost_hardware_bn_per_year_p50": 147.266,
-      "lost_compute_bn_per_year_p50": 157.137,
+      "gpu_secured_mean": 0.425,
+      "gpu_uncovered_mean": 0.345,
+      "lost_hardware_bn_per_year_p50": 146.992,
+      "lost_compute_bn_per_year_p50": 158.271,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 1.47
+      "lost_uses_bn_per_year_p50": 1.483
     },
     {
       "scenario": "openai",
@@ -274,15 +274,15 @@
         5.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.08,
+      "share_draws_chipmaker_failed": 0.063,
       "debt_of_failed_labs_mid": 0.0,
       "debt_in_default_mid_p5_p50_p95": [
         0.829,
-        63.401,
+        64.326,
         198.876
       ],
-      "debt_in_default_low_p50": 63.401,
-      "debt_in_default_high_p50": 73.464,
+      "debt_in_default_low_p50": 64.326,
+      "debt_in_default_high_p50": 76.274,
       "unpublished_holders_mid_p50": 44.932,
       "european_lenders_mid_p50": 0.0,
       "european_borrowers_mid_p50": 0.0,
@@ -290,12 +290,12 @@
       "off_balance_mid_p50": 15.067,
       "gpu_secured_p50": 0.0,
       "gpu_uncovered_p50": 0.0,
-      "gpu_secured_mean": 7.572,
-      "gpu_uncovered_mean": 5.972,
-      "lost_hardware_bn_per_year_p50": 157.509,
-      "lost_compute_bn_per_year_p50": 162.255,
+      "gpu_secured_mean": 7.187,
+      "gpu_uncovered_mean": 5.695,
+      "lost_hardware_bn_per_year_p50": 159.816,
+      "lost_compute_bn_per_year_p50": 167.576,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 1.512
+      "lost_uses_bn_per_year_p50": 1.491
     },
     {
       "scenario": "anthropic",
@@ -307,7 +307,7 @@
         5.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.012,
+      "share_draws_chipmaker_failed": 0.011,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         30.195,
@@ -322,13 +322,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 8.848,
-      "gpu_secured_mean": 15.855,
-      "gpu_uncovered_mean": 9.226,
-      "lost_hardware_bn_per_year_p50": 9.933,
-      "lost_compute_bn_per_year_p50": 65.608,
-      "lost_models_bn_per_year_p50": 12.21,
-      "lost_uses_bn_per_year_p50": 0.16
+      "gpu_uncovered_p50": 9.08,
+      "gpu_secured_mean": 15.862,
+      "gpu_uncovered_mean": 9.351,
+      "lost_hardware_bn_per_year_p50": 9.897,
+      "lost_compute_bn_per_year_p50": 65.675,
+      "lost_models_bn_per_year_p50": 11.911,
+      "lost_uses_bn_per_year_p50": 0.168
     },
     {
       "scenario": "anthropic",
@@ -340,7 +340,7 @@
         5.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.026,
+      "share_draws_chipmaker_failed": 0.024,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         30.195,
@@ -355,13 +355,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 9.036,
-      "gpu_secured_mean": 15.884,
-      "gpu_uncovered_mean": 9.363,
-      "lost_hardware_bn_per_year_p50": 9.915,
-      "lost_compute_bn_per_year_p50": 65.723,
-      "lost_models_bn_per_year_p50": 12.36,
-      "lost_uses_bn_per_year_p50": 0.168
+      "gpu_uncovered_p50": 8.986,
+      "gpu_secured_mean": 15.958,
+      "gpu_uncovered_mean": 9.353,
+      "lost_hardware_bn_per_year_p50": 9.92,
+      "lost_compute_bn_per_year_p50": 66.49,
+      "lost_models_bn_per_year_p50": 12.104,
+      "lost_uses_bn_per_year_p50": 0.175
     },
     {
       "scenario": "anthropic",
@@ -373,7 +373,7 @@
         6.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.296,
+      "share_draws_chipmaker_failed": 0.324,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         30.195,
@@ -388,13 +388,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 8.898,
-      "gpu_secured_mean": 15.82,
-      "gpu_uncovered_mean": 9.303,
-      "lost_hardware_bn_per_year_p50": 10.955,
-      "lost_compute_bn_per_year_p50": 65.576,
-      "lost_models_bn_per_year_p50": 11.841,
-      "lost_uses_bn_per_year_p50": 0.168
+      "gpu_uncovered_p50": 8.876,
+      "gpu_secured_mean": 15.907,
+      "gpu_uncovered_mean": 9.296,
+      "lost_hardware_bn_per_year_p50": 11.373,
+      "lost_compute_bn_per_year_p50": 65.97,
+      "lost_models_bn_per_year_p50": 12.04,
+      "lost_uses_bn_per_year_p50": 0.17
     },
     {
       "scenario": "anthropic",
@@ -406,7 +406,7 @@
         5.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.0,
+      "share_draws_chipmaker_failed": 0.002,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         30.195,
@@ -421,13 +421,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 12.483,
-      "gpu_secured_mean": 15.813,
-      "gpu_uncovered_mean": 12.548,
-      "lost_hardware_bn_per_year_p50": 9.783,
-      "lost_compute_bn_per_year_p50": 65.707,
-      "lost_models_bn_per_year_p50": 12.18,
-      "lost_uses_bn_per_year_p50": 0.17
+      "gpu_uncovered_p50": 12.417,
+      "gpu_secured_mean": 15.91,
+      "gpu_uncovered_mean": 12.498,
+      "lost_hardware_bn_per_year_p50": 9.771,
+      "lost_compute_bn_per_year_p50": 65.432,
+      "lost_models_bn_per_year_p50": 12.231,
+      "lost_uses_bn_per_year_p50": 0.166
     },
     {
       "scenario": "anthropic",
@@ -454,13 +454,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 12.371,
-      "gpu_secured_mean": 15.818,
-      "gpu_uncovered_mean": 12.503,
-      "lost_hardware_bn_per_year_p50": 9.681,
-      "lost_compute_bn_per_year_p50": 65.901,
-      "lost_models_bn_per_year_p50": 11.856,
-      "lost_uses_bn_per_year_p50": 0.163
+      "gpu_uncovered_p50": 12.467,
+      "gpu_secured_mean": 15.899,
+      "gpu_uncovered_mean": 12.588,
+      "lost_hardware_bn_per_year_p50": 9.88,
+      "lost_compute_bn_per_year_p50": 65.769,
+      "lost_models_bn_per_year_p50": 12.379,
+      "lost_uses_bn_per_year_p50": 0.168
     },
     {
       "scenario": "anthropic",
@@ -472,12 +472,12 @@
         5.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.045,
+      "share_draws_chipmaker_failed": 0.047,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         30.195,
         30.195,
-        39.859
+        39.544
       ],
       "debt_in_default_low_p50": 20.195,
       "debt_in_default_high_p50": 30.195,
@@ -487,13 +487,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 12.776,
-      "gpu_secured_mean": 16.578,
-      "gpu_uncovered_mean": 13.124,
-      "lost_hardware_bn_per_year_p50": 9.972,
-      "lost_compute_bn_per_year_p50": 66.384,
-      "lost_models_bn_per_year_p50": 11.469,
-      "lost_uses_bn_per_year_p50": 0.163
+      "gpu_uncovered_p50": 12.747,
+      "gpu_secured_mean": 16.638,
+      "gpu_uncovered_mean": 13.186,
+      "lost_hardware_bn_per_year_p50": 9.968,
+      "lost_compute_bn_per_year_p50": 65.719,
+      "lost_models_bn_per_year_p50": 12.246,
+      "lost_uses_bn_per_year_p50": 0.167
     },
     {
       "scenario": "both",
@@ -505,12 +505,12 @@
         7.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.049,
+      "share_draws_chipmaker_failed": 0.05,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         31.024,
         31.024,
-        38.223
+        38.285
       ],
       "debt_in_default_low_p50": 21.024,
       "debt_in_default_high_p50": 31.024,
@@ -520,13 +520,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 8.86,
-      "gpu_secured_mean": 15.712,
-      "gpu_uncovered_mean": 9.222,
-      "lost_hardware_bn_per_year_p50": 161.068,
-      "lost_compute_bn_per_year_p50": 220.807,
-      "lost_models_bn_per_year_p50": 12.235,
-      "lost_uses_bn_per_year_p50": 1.702
+      "gpu_uncovered_p50": 9.023,
+      "gpu_secured_mean": 15.924,
+      "gpu_uncovered_mean": 9.378,
+      "lost_hardware_bn_per_year_p50": 157.791,
+      "lost_compute_bn_per_year_p50": 221.258,
+      "lost_models_bn_per_year_p50": 12.319,
+      "lost_uses_bn_per_year_p50": 1.708
     },
     {
       "scenario": "both",
@@ -538,7 +538,7 @@
         7.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.091,
+      "share_draws_chipmaker_failed": 0.11,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         31.024,
@@ -553,13 +553,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 8.943,
-      "gpu_secured_mean": 15.813,
-      "gpu_uncovered_mean": 9.309,
-      "lost_hardware_bn_per_year_p50": 160.995,
-      "lost_compute_bn_per_year_p50": 222.022,
-      "lost_models_bn_per_year_p50": 12.683,
-      "lost_uses_bn_per_year_p50": 1.684
+      "gpu_uncovered_p50": 9.281,
+      "gpu_secured_mean": 16.051,
+      "gpu_uncovered_mean": 9.509,
+      "lost_hardware_bn_per_year_p50": 158.634,
+      "lost_compute_bn_per_year_p50": 222.018,
+      "lost_models_bn_per_year_p50": 12.335,
+      "lost_uses_bn_per_year_p50": 1.674
     },
     {
       "scenario": "both",
@@ -571,12 +571,12 @@
         9.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.619,
+      "share_draws_chipmaker_failed": 0.631,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         31.024,
         39.472,
-        109.243
+        174.022
       ],
       "debt_in_default_low_p50": 21.024,
       "debt_in_default_high_p50": 89.872,
@@ -586,13 +586,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 10.252,
-      "gpu_secured_mean": 20.329,
-      "gpu_uncovered_mean": 12.064,
-      "lost_hardware_bn_per_year_p50": 176.77,
-      "lost_compute_bn_per_year_p50": 222.896,
-      "lost_models_bn_per_year_p50": 12.01,
-      "lost_uses_bn_per_year_p50": 1.676
+      "gpu_uncovered_p50": 10.196,
+      "gpu_secured_mean": 20.31,
+      "gpu_uncovered_mean": 11.999,
+      "lost_hardware_bn_per_year_p50": 175.994,
+      "lost_compute_bn_per_year_p50": 224.928,
+      "lost_models_bn_per_year_p50": 11.787,
+      "lost_uses_bn_per_year_p50": 1.685
     },
     {
       "scenario": "both",
@@ -604,12 +604,12 @@
         7.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.044,
+      "share_draws_chipmaker_failed": 0.046,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         31.024,
         31.024,
-        38.223
+        39.472
       ],
       "debt_in_default_low_p50": 21.024,
       "debt_in_default_high_p50": 31.024,
@@ -619,13 +619,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 12.514,
-      "gpu_secured_mean": 15.959,
-      "gpu_uncovered_mean": 12.614,
-      "lost_hardware_bn_per_year_p50": 156.353,
-      "lost_compute_bn_per_year_p50": 221.635,
-      "lost_models_bn_per_year_p50": 11.621,
-      "lost_uses_bn_per_year_p50": 1.704
+      "gpu_uncovered_p50": 12.456,
+      "gpu_secured_mean": 15.832,
+      "gpu_uncovered_mean": 12.55,
+      "lost_hardware_bn_per_year_p50": 156.348,
+      "lost_compute_bn_per_year_p50": 222.592,
+      "lost_models_bn_per_year_p50": 12.052,
+      "lost_uses_bn_per_year_p50": 1.675
     },
     {
       "scenario": "both",
@@ -634,15 +634,15 @@
       "n_failed_p5_p50_p95": [
         5.0,
         5.0,
-        7.0
+        8.0
       ],
       "rounds_p50": 1.0,
-      "share_draws_chipmaker_failed": 0.09,
+      "share_draws_chipmaker_failed": 0.103,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         31.024,
         31.024,
-        93.596
+        165.574
       ],
       "debt_in_default_low_p50": 21.024,
       "debt_in_default_high_p50": 31.024,
@@ -652,13 +652,13 @@
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 15.183,
       "gpu_secured_p50": 15.012,
-      "gpu_uncovered_p50": 12.747,
-      "gpu_secured_mean": 16.807,
-      "gpu_uncovered_mean": 13.249,
-      "lost_hardware_bn_per_year_p50": 159.658,
-      "lost_compute_bn_per_year_p50": 222.663,
-      "lost_models_bn_per_year_p50": 12.272,
-      "lost_uses_bn_per_year_p50": 1.716
+      "gpu_uncovered_p50": 12.627,
+      "gpu_secured_mean": 16.945,
+      "gpu_uncovered_mean": 13.296,
+      "lost_hardware_bn_per_year_p50": 161.159,
+      "lost_compute_bn_per_year_p50": 223.522,
+      "lost_models_bn_per_year_p50": 11.636,
+      "lost_uses_bn_per_year_p50": 1.674
     },
     {
       "scenario": "both",
@@ -670,27 +670,27 @@
         10.0
       ],
       "rounds_p50": 2.0,
-      "share_draws_chipmaker_failed": 0.517,
+      "share_draws_chipmaker_failed": 0.536,
       "debt_of_failed_labs_mid": 113.0,
       "debt_in_default_mid_p5_p50_p95": [
         31.024,
-        99.271,
-        237.979
+        102.969,
+        242.269
       ],
       "debt_in_default_low_p50": 84.521,
-      "debt_in_default_high_p50": 113.594,
-      "unpublished_holders_mid_p50": 60.219,
+      "debt_in_default_high_p50": 165.317,
+      "unpublished_holders_mid_p50": 68.563,
       "european_lenders_mid_p50": 1.3,
       "european_borrowers_mid_p50": 30.195,
       "european_borrowers_mid_p95": 37.394,
       "off_balance_mid_p50": 30.25,
       "gpu_secured_p50": 32.651,
-      "gpu_uncovered_p50": 23.14,
-      "gpu_secured_mean": 27.674,
-      "gpu_uncovered_mean": 21.861,
-      "lost_hardware_bn_per_year_p50": 183.598,
-      "lost_compute_bn_per_year_p50": 231.265,
-      "lost_models_bn_per_year_p50": 12.699,
+      "gpu_uncovered_p50": 23.469,
+      "gpu_secured_mean": 27.892,
+      "gpu_uncovered_mean": 22.174,
+      "lost_hardware_bn_per_year_p50": 185.132,
+      "lost_compute_bn_per_year_p50": 234.324,
+      "lost_models_bn_per_year_p50": 11.404,
       "lost_uses_bn_per_year_p50": 1.666
     },
     {
@@ -699,10 +699,10 @@
       "refi": 1.0,
       "n_failed_p5_p50_p95": [
         0.0,
-        1.0,
+        0.0,
         2.0
       ],
-      "rounds_p50": 1.0,
+      "rounds_p50": 0.0,
       "share_draws_chipmaker_failed": 0.0,
       "debt_of_failed_labs_mid": 0.0,
       "debt_in_default_mid_p5_p50_p95": [
@@ -721,10 +721,10 @@
       "gpu_uncovered_p50": 0.0,
       "gpu_secured_mean": 0.0,
       "gpu_uncovered_mean": 0.0,
-      "lost_hardware_bn_per_year_p50": 72.357,
-      "lost_compute_bn_per_year_p50": 76.745,
+      "lost_hardware_bn_per_year_p50": 72.923,
+      "lost_compute_bn_per_year_p50": 79.261,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 0.745
+      "lost_uses_bn_per_year_p50": 0.752
     },
     {
       "scenario": "openai_half",
@@ -754,10 +754,10 @@
       "gpu_uncovered_p50": 0.0,
       "gpu_secured_mean": 0.0,
       "gpu_uncovered_mean": 0.0,
-      "lost_hardware_bn_per_year_p50": 73.179,
-      "lost_compute_bn_per_year_p50": 78.012,
+      "lost_hardware_bn_per_year_p50": 72.015,
+      "lost_compute_bn_per_year_p50": 77.192,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 0.756
+      "lost_uses_bn_per_year_p50": 0.767
     },
     {
       "scenario": "openai_half",
@@ -785,12 +785,12 @@
       "off_balance_mid_p50": 0.0,
       "gpu_secured_p50": 0.0,
       "gpu_uncovered_p50": 0.0,
-      "gpu_secured_mean": 0.018,
-      "gpu_uncovered_mean": 0.013,
-      "lost_hardware_bn_per_year_p50": 73.103,
-      "lost_compute_bn_per_year_p50": 77.598,
+      "gpu_secured_mean": 0.0,
+      "gpu_uncovered_mean": 0.0,
+      "lost_hardware_bn_per_year_p50": 72.427,
+      "lost_compute_bn_per_year_p50": 78.567,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 0.749
+      "lost_uses_bn_per_year_p50": 0.765
     },
     {
       "scenario": "openai_half",
@@ -820,10 +820,10 @@
       "gpu_uncovered_p50": 0.0,
       "gpu_secured_mean": 0.0,
       "gpu_uncovered_mean": 0.0,
-      "lost_hardware_bn_per_year_p50": 71.292,
-      "lost_compute_bn_per_year_p50": 77.996,
+      "lost_hardware_bn_per_year_p50": 71.303,
+      "lost_compute_bn_per_year_p50": 77.493,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 0.757
+      "lost_uses_bn_per_year_p50": 0.743
     },
     {
       "scenario": "openai_half",
@@ -831,10 +831,10 @@
       "refi": 0.5,
       "n_failed_p5_p50_p95": [
         0.0,
-        1.0,
+        0.0,
         2.0
       ],
-      "rounds_p50": 1.0,
+      "rounds_p50": 0.0,
       "share_draws_chipmaker_failed": 0.0,
       "debt_of_failed_labs_mid": 0.0,
       "debt_in_default_mid_p5_p50_p95": [
@@ -853,10 +853,10 @@
       "gpu_uncovered_p50": 0.0,
       "gpu_secured_mean": 0.0,
       "gpu_uncovered_mean": 0.0,
-      "lost_hardware_bn_per_year_p50": 73.356,
-      "lost_compute_bn_per_year_p50": 78.835,
+      "lost_hardware_bn_per_year_p50": 71.711,
+      "lost_compute_bn_per_year_p50": 77.546,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 0.755
+      "lost_uses_bn_per_year_p50": 0.742
     },
     {
       "scenario": "openai_half",
@@ -884,12 +884,12 @@
       "off_balance_mid_p50": 0.0,
       "gpu_secured_p50": 0.0,
       "gpu_uncovered_p50": 0.0,
-      "gpu_secured_mean": 1.588,
-      "gpu_uncovered_mean": 1.279,
-      "lost_hardware_bn_per_year_p50": 73.342,
-      "lost_compute_bn_per_year_p50": 78.335,
+      "gpu_secured_mean": 1.482,
+      "gpu_uncovered_mean": 1.171,
+      "lost_hardware_bn_per_year_p50": 72.653,
+      "lost_compute_bn_per_year_p50": 77.659,
       "lost_models_bn_per_year_p50": 0.0,
-      "lost_uses_bn_per_year_p50": 0.754
+      "lost_uses_bn_per_year_p50": 0.752
     }
   ],
   "without_prepayments": [
@@ -900,18 +900,18 @@
       "share_failed": {
         "advantest": 0.0,
         "amazon": 0.0,
-        "amd": 0.002,
+        "amd": 0.0,
         "anthropic": 0.0,
         "apple": 0.0,
         "applied_digital": 0.0,
         "arista": 0.0,
         "arm": 0.0,
         "ase_technology": 0.0,
-        "atandt_s": 0.0,
+        "atnorth": 0.0,
         "avc": 0.0,
         "bce": 0.0,
         "bloom_energy": 0.0,
-        "broadcom": 0.008,
+        "broadcom": 0.018,
         "browave": 0.0,
         "bulk": 0.0,
         "cerebras": 1.0,
@@ -921,11 +921,11 @@
         "cohere": 0.0,
         "coherent": 0.0,
         "coolit": 0.0,
-        "core_scientific": 0.909,
+        "core_scientific": 0.907,
         "coreweave": 0.997,
         "corning": 0.0,
         "cotech": 0.0,
-        "crusoe": 0.0,
+        "crusoe": 0.01,
         "danfoss": 0.0,
         "dell": 0.0,
         "digital_realty": 0.0,
@@ -944,12 +944,12 @@
         "g42": 0.0,
         "galaxy": 0.0,
         "gaon_cable": 0.0,
+        "ge_vernova": 0.0,
         "global_switch": 0.0,
-        "globalfoundries": 0.0,
         "google": 0.0,
         "groq": 0.0,
         "hpe": 0.0,
-        "hut8": 0.003,
+        "hut8": 0.001,
         "ibiden": 0.0,
         "innolight": 0.0,
         "intel": 0.0,
@@ -961,6 +961,7 @@
         "kyec": 0.0,
         "lambda": 0.0,
         "lotes": 0.0,
+        "mega_or": 0.0,
         "mercor": 0.0,
         "merlin": 0.0,
         "meta": 0.0,
@@ -973,16 +974,15 @@
         "nextdc": 0.0,
         "nittobo": 0.0,
         "nscale": 0.0,
-        "nvidia": 0.003,
+        "nvidia": 0.001,
         "openai": 0.0,
-        "oracle": 0.004,
+        "oracle": 0.078,
+        "polar": 0.0,
         "poolside": 0.0,
         "prime_dc": 0.0,
         "related_digital": 0.0,
-        "riot": 0.0,
         "samsung": 0.0,
         "samsung_electro_mechanics": 0.0,
-        "sanmina": 0.0,
         "sharonai": 0.0,
         "skhynix": 0.0,
         "softbank": 0.0,
@@ -993,7 +993,6 @@
         "surge_ai": 0.0,
         "tata": 0.0,
         "tensorwave": 1.0,
-        "tongfu": 0.0,
         "tract": 0.0,
         "tsmc": 0.0,
         "unimicron": 0.0,
@@ -1009,7 +1008,7 @@
       "debt_in_default_mid_p5_p50_p95": [
         63.401,
         64.326,
-        64.326
+        198.876
       ]
     },
     {
@@ -1027,11 +1026,12 @@
         "arm": 0.0,
         "ase_technology": 0.0,
         "atandt_s": 0.0,
+        "atnorth": 0.0,
         "avc": 0.0,
         "bce": 0.0,
         "bitdeer": 0.0,
         "bloom_energy": 0.0,
-        "broadcom": 0.617,
+        "broadcom": 0.63,
         "browave": 0.0,
         "bulk": 0.0,
         "cerebras": 1.0,
@@ -1042,11 +1042,11 @@
         "cohere": 0.0,
         "coherent": 0.0,
         "coolit": 0.0,
-        "core_scientific": 0.902,
+        "core_scientific": 0.906,
         "coreweave": 1.0,
         "corning": 0.0,
         "cotech": 0.0,
-        "crusoe": 0.0,
+        "crusoe": 0.008,
         "danfoss": 0.0,
         "dell": 0.0,
         "digital_realty": 0.0,
@@ -1062,13 +1062,14 @@
         "estruxture": 0.0,
         "everwind": 0.0,
         "fabrinet": 0.0,
-        "fluidstack": 0.989,
+        "fluidstack": 0.985,
         "fositek": 0.0,
         "foxconn": 0.0,
         "fractile": 0.0,
         "g42": 0.0,
         "galaxy": 0.0,
         "gaon_cable": 0.0,
+        "ge_vernova": 0.0,
         "global_switch": 0.0,
         "globalfoundries": 0.0,
         "google": 0.0,
@@ -1088,6 +1089,7 @@
         "lenovo": 0.0,
         "lotes": 0.0,
         "macquarie_technology": 0.0,
+        "mega_or": 0.0,
         "mercor": 0.0,
         "merlin": 0.0,
         "meta": 0.0,
@@ -1101,10 +1103,11 @@
         "nexus_dc": 0.0,
         "nittobo": 0.0,
         "nokia": 0.0,
-        "nscale": 0.22,
+        "nscale": 0.173,
         "nvidia": 0.003,
         "openai": 0.0,
-        "oracle": 0.008,
+        "oracle": 0.07,
+        "polar": 0.0,
         "poolside": 0.0,
         "prime_dc": 0.0,
         "related_digital": 0.0,
@@ -1118,7 +1121,7 @@
         "softbank": 0.0,
         "southern_company": 0.0,
         "stack": 0.0,
-        "start_campus": 0.22,
+        "start_campus": 0.173,
         "sumitomo_electric": 0.0,
         "sunonwealth": 0.0,
         "surge_ai": 0.0,
@@ -1139,12 +1142,12 @@
         "whitefiber": 0.0,
         "winway": 0.0,
         "wistron": 0.0,
-        "yotta": 0.003
+        "yotta": 0.0
       },
       "debt_in_default_mid_p5_p50_p95": [
         94.521,
         102.969,
-        110.168
+        237.519
       ]
     }
   ],

@@ -324,7 +324,9 @@ def draws(t: dict[str, pd.DataFrame], r: pd.DataFrame, cut: set[tuple[str, str]]
         if x.seller in vend.index:
             v = vend.loc[x.seller]
             skey = f"vendor:{x.seller}"
-            lo = v["cash_months"]
+            # at least one day: a seller with no cash of its own in the filing (Galaxy's data-center segment) still runs
+            # the day it is cut
+            lo = max(v["cash_months"], 1 / DAYS_PER_MONTH)
             if allocation == "equal":
                 # former assumption: each client of the dataset holds an equal share of the backlog, so the others keep
                 # others / (others + 1) of it, in months

@@ -1,5 +1,5 @@
 id,label,layer,region,country,value_measure,value_bn_usd,value_date,value_stale,n_flows,n_flows_current
-nvidia,Nvidia,hardware,usa,usa,market cap,3030.0,2026-11-20,False,270,242
+nvidia,Nvidia,hardware,usa,usa,market cap,3030.0,2026-11-20,False,270,241
 amd,AMD,hardware,usa,usa,market cap,702.4,2026-11-20,False,75,66
 broadcom,Broadcom,hardware,usa,usa,market cap,1450.0,2026-11-20,False,17,15
 intel,Intel,hardware,usa,usa,market cap,272.6,2026-11-20,False,66,48
@@ -10,7 +10,7 @@ cerebras,Cerebras,hardware,usa,usa,market cap,20.1,2026-11-20,False,14,13
 cisco,Cisco,hardware,usa,usa,market cap,357.34,2026-11-20,False,20,19
 microsoft,Microsoft,compute,usa,usa,market cap,3600.0,2026-11-20,False,81,75
 amazon,Amazon,compute,usa,usa,market cap,2670.0,2026-11-20,False,94,87
-oracle,Oracle,compute,usa,usa,market cap,315.5,2026-11-20,False,45,33
+oracle,Oracle,compute,usa,usa,market cap,315.5,2026-11-20,False,45,32
 google,Google,compute,usa,usa,market cap,3260.0,2026-11-20,False,111,103
 coreweave,CoreWeave,compute,usa,usa,market cap,22.0,2026-11-20,False,31,28
 supermicro,Supermicro,hardware,usa,usa,market cap,14.27,2026-11-20,False,11,7
@@ -57,7 +57,7 @@ moonshot,Moonshot,models,chine,chine,valuation,35.0,2026-07-29,False,7,7
 minimax,MiniMax,models,chine,chine,market cap,4.6,2026-11-20,False,5,5
 zhipu,Zhipu,models,chine,chine,market cap,19.8,2026-11-20,False,8,8
 bytedance,ByteDance,uses,chine,chine,valuation,400.0,2026-11-13,False,27,22
-tencent,Tencent,compute,chine,chine,market cap,394.2,2026-11-20,False,37,33
+tencent,Tencent,compute,chine,chine,market cap,394.2,2026-11-20,False,37,32
 alibaba,Alibaba (Qwen),compute,chine,chine,market cap,201.5,2026-11-20,False,43,36
 jd,JD.com,uses,chine,chine,market cap,33.5,2026-11-20,False,10,8
 didi,Didi,uses,chine,chine,market cap,13.7,2026-11-20,False,5,3
@@ -794,7 +794,7 @@ decagon,Decagon,uses,usa,usa,valuation,4.5,2026-01-28,False,3,3
 dte_energy,DTE Energy,hardware,usa,usa,market cap,28.03,2026-12-18,False,1,1
 allete,ALLETE (Minnesota Power),hardware,usa,usa,valuation,6.2,2025-12-15,False,1,1
 aes_corp,AES Corporation,hardware,usa,usa,market cap,10.73,2026-12-01,False,1,1
-argentum_ai,Argentum AI,compute,usa,usa,none,,,False,1,1
+argentum_ai,Argentum AI,compute,usa,usa,none,,,False,1,0
 ubtech,UBTech,uses,chine,chine,market cap,5.06,2026-12-18,False,1,1
 zhongbei,Zhongbei Communications,compute,chine,chine,market cap,1.18,2026-12-18,False,2,2
 dominion,Dominion Energy,hardware,usa,usa,market cap,57.51,2026-12-18,False,1,1

@@ -13,7 +13,10 @@ Two durations, both from the last filed quarter:
   is larger. The backlog holds the contracts in force; notice periods are not published contract by contract.
 
 A filer whose quarter mixes another trade into these lines (crypto trading, bitcoin gains) is listed as not covered,
-with the reason and the page it was read from (``source_url``); so is a seller with no XBRL facts. Nebius files a 20-F: its year is divided by four.
+with the reason and the page it was read from (``source_url``). Three sellers are read by hand from a filing XBRL does
+not cover (``BY_HAND``): Nebius (6-K of its third quarter 2026), Nscale (S-1/A, six months to 30 June 2026) and
+Galaxy (its data-center segment, 10-Q note of the third quarter 2026). A seller that must refund customer
+prepayments within a year has them taken out of its cash (``REFUNDS``, decision 85).
 
 No filing splits the backlog client by client. The script also writes data/dependence/backlog_allocation.csv, the
 share of each covered seller's backlog that leaves with each client of the dataset, by the first rule that applies:
@@ -52,20 +55,10 @@ ALLOC = ROOT / "data" / "dependence" / "backlog_allocation.csv"
 FLOWS = ROOT / "data" / "flows_companies.csv"
 # sellers read from their SEC filings, with their CIK (the SEC's company number)
 CIK = {"coreweave": 1769628, "applied_digital": 1144879, "core_scientific": 1839341, "terawulf": 1083301,
-       "cipher": 1819989, "iren": 1878848, "nebius": 1513845, "oracle": 1341439}
+       "cipher": 1819989, "iren": 1878848, "oracle": 1341439}
 REVENUE = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]
 # sellers left out, with the reason in English and in French, and the page read for it (empty when none)
 NOT_COVERED = {
-    "galaxy": ("crypto trading fills group revenue and expenses (8.1 bn of revenue and 8.3 bn of operating expenses "
-               "in Q3 2026). The data-center segment earned 89 M that quarter against 4.68 bn of lease payments "
-               "still to be received, about 158 months. The group's cash also serves trading, so its months are "
-               "left unread. The segment figures come from the earnings release, not from XBRL",
-               "les opérations sur crypto-actifs remplissent recettes et dépenses du groupe (8,1 Md de recettes et "
-               "8,3 Md de dépenses au troisième trimestre 2026). Le segment des centres de données a tiré 89 M de "
-               "ce trimestre pour 4,68 Md de loyers restant à recevoir, environ 158 mois. La trésorerie du groupe "
-               "sert aussi au négoce, si bien que sa durée ne se lit pas. Les chiffres du segment viennent du "
-               "communiqué de résultats, pas du XBRL",
-               "https://finviz.com/news/408549/galaxy-announces-third-quarter-2026-financial-results"),
     "hut8": ("Q3 2026 operating income (318 M) carries bitcoin gains larger than revenue (71 M), so monthly "
              "expenses cannot be read; no lease receivable is tagged; its AI leases (about 26.6 bn of base-term "
              "contract value) have not commenced, the first data hall at River Bend being due in Q2 2027",
@@ -74,9 +67,28 @@ NOT_COVERED = {
              "ses baux d'IA (environ 26,6 Md de valeur contractuelle sur la durée de base) n'ont pas commencé, la "
              "première salle de River Bend étant attendue au deuxième trimestre 2027",
              "https://investingnews.com/hut-8-reports-third-quarter-2026-results/"),
-    "nscale": ("no XBRL facts at the SEC as of 9 December 2026 (S-1/A only); not read by hand",
-               "aucune donnée XBRL à la SEC au 9 décembre 2026 (S-1/A seulement) ; non lu à la main", ""),
 }
+# sellers read by hand from a filing, amounts in billions of US dollars over ``period_months`` (decision 85)
+BY_HAND = {
+    "nebius": dict(period_end="2026-09-30", form="6-K", period_months=3, cash=7.4256, revenue=0.9808,
+                   expenses=0.9304, backlog=38.7, backlog_concept="RevenueRemainingPerformanceObligation",
+                   accession="0001104659-26-126238",
+                   source_url="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm"),
+    # six months to 30 June 2026; the unaudited cash estimated at 30 September (3.58 bn) is left out
+    "nscale": dict(period_end="2026-06-30", form="S-1/A", period_months=6, cash=1.4784, revenue=0.1406,
+                   expenses=0.1406 + 0.492, backlog=56.4, backlog_concept="RevenueRemainingPerformanceObligation",
+                   accession="0001193125-26-458722",
+                   source_url="https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"),
+    # the data-center segment alone; it has no cash of its own in the filing, so its cash counts as zero (the
+    # group's cash also serves trading), and 75.4 M of notes interest charged to the segment stays out of expenses,
+    # as for every seller
+    "galaxy": dict(period_end="2026-09-30", form="10-Q", period_months=3, cash=0.0, revenue=0.088995,
+                   expenses=0.038359, backlog=4.684354, backlog_concept="LessorOperatingLeasePaymentsToBeReceived",
+                   accession="0001859392-26-000112",
+                   source_url="https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm"),
+}
+# customer prepayments a seller must refund within a year, taken out of its cash: bn USD, source
+REFUNDS = {"oracle": (6.5, "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm")}
 
 # contract totals in bn USD, by flow: (total, part held in the filed backlog or None when the dates do not separate
 # it, source). A lease host's filed backlog holds commenced leases only, so a lease not yet commenced holds none of
@@ -211,6 +223,8 @@ def main() -> None:
         lease = last(g, ["LessorOperatingLeasePaymentsToBeReceived"], instant=True)
         if cash is None:
             raise ValueError(f"{co}: no cash filed since 2025 (CashAndCashEquivalentsAtCarryingValue)")
+        # prepayments to refund within a year leave the cash
+        cash = dict(cash, val=cash["val"] - REFUNDS.get(co, (0.0, ""))[0] * 1e9)
         if rpo is None and lease is None:
             raise ValueError(f"{co}: neither remaining performance obligations nor lease payments filed since 2025")
         # backlog: remaining performance obligations or lease payments still to be received, whichever is larger
@@ -223,6 +237,15 @@ def main() -> None:
             backlog_concept=back["concept"], cash_bn=round(cash["val"] / 1e9, 3),
             monthly_expenses_bn=round(monthly_exp / 1e9, 3), monthly_revenue_bn=round(monthly_rev / 1e9, 3),
             backlog_bn=round(back["val"] / 1e9, 3), accession=rev["accn"], source_url=url,
+            reason_en="", reason_fr=""))
+    for co, h in BY_HAND.items():
+        n = h["period_months"]
+        rows.append(dict(
+            vendor=co, covered="yes", period_end=h["period_end"], form=h["form"], period_months=n,
+            cash_months=round(h["cash"] / (h["expenses"] / n), 1), backlog_months=round(h["backlog"] / (h["revenue"] / n), 1),
+            backlog_concept=h["backlog_concept"], cash_bn=round(h["cash"], 3),
+            monthly_expenses_bn=round(h["expenses"] / n, 3), monthly_revenue_bn=round(h["revenue"] / n, 3),
+            backlog_bn=round(h["backlog"], 3), accession=h["accession"], source_url=h["source_url"],
             reason_en="", reason_fr=""))
     for co, (en, fr, url) in NOT_COVERED.items():
         rows.append(dict(vendor=co, covered="no", source_url=url, reason_en=en, reason_fr=fr))

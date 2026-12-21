@@ -3,12 +3,13 @@
 Run from the repository root: ``python tools/cascade_finances.py``. Reads the XBRL company facts saved in data/sec/
 (https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json, fetched on 3, 9 and 10 December 2026, Galaxy on 13 December) and writes
 data/cascade/finances.csv, one row per filer. The sellers that file
-elsewhere (Tadawul, the Indian exchanges, EDINET) are read from data/cascade/finances_filed.csv, written by hand from
+elsewhere (Tadawul, the Indian exchanges, EDINET), or whose quarters XBRL does not hold (Nebius, whose 6-K
+carry no XBRL), are read from data/cascade/finances_filed.csv, written by hand from
 their filed accounts (amounts in millions of the filing's currency, with the document and a quote) and converted to
 US dollars at the ECB reference rate of the period end (``csai.debt.usd_per_unit``, the dollar peg for the riyal).
 
 Four figures, in billions of US dollars, from the last four filed quarters (the last fiscal year when fewer than
-four quarters are filed, as for Nebius, which files a 20-F):
+four quarters are filed):
 
 - ``revenue_bn``: total revenue over the period;
 - ``ocf_bn``: net cash from operating activities over the period, so after the cash costs of running the business,
@@ -17,7 +18,10 @@ four quarters are filed, as for Nebius, which files a 20-F):
   cumulative from the start of the fiscal year);
 - ``cash_bn``: cash and cash equivalents at the last balance-sheet date (restricted cash left out);
 - ``liquidity_bn``: the same plus short-term investments or current marketable securities on that date, when filed
-  (the largest groups hold most of their cushion in them);
+  (the largest groups hold most of their cushion in them); both less, for the companies of ``REFUNDS``, the customer
+  prepayments they must refund within a year (Oracle, after a US rule of November 2026);
+  less, for the companies of ``PREPAID_OUT``, the four-quarter increase of their contract liabilities (customer
+  prepayments for compute not yet delivered, which are not a recurring flow, decision 67, as for Datasection);
 - ``prepay_next_bn``: customer prepayments and deposits the company announced for the coming quarter, when it
   announced an amount (``PREPAY``, with its source in ``prepay_source_url``); empty otherwise.
 
@@ -51,9 +55,16 @@ FILERS = {"nvidia": ("nvidia", 1045810), "amd": ("amd", 2488), "broadcom": ("bro
           "meta": ("meta", 1326801), "oracle": ("oracle", 1341439), "coreweave": ("coreweave", 1769628),
           "applied_digital": ("applied_digital", 1144879), "core_scientific": ("core_scientific", 1839341),
           "terawulf": ("terawulf", 1083301), "cipher": ("cipher", 1819989), "iren": ("iren", 1878848),
-          "nebius": ("nebius", 1513845), "galaxy": ("galaxy", 1859392)}
+          "galaxy": ("galaxy", 1859392)}
+# customer prepayments a company must refund within a year, taken out of its cash and liquidity (decision 85):
+# node -> (billions of US dollars, source)
+REFUNDS = {"oracle": (6.5, "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm")}
 # customer prepayments announced for the coming quarter: node -> (billions of US dollars, source)
 PREPAY = {"coreweave": (9.0, "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm")}
+# companies whose customer prepayments make most of their operating cash flow: the increase of their contract
+# liabilities over the same four quarters is taken out of ``ocf_bn`` (decision 67; IREN's Microsoft prepayment)
+PREPAID_OUT = {"iren"}
+CONTRACT = ["IncreaseDecreaseInContractWithCustomerLiability"]
 # XBRL concepts read, by priority: revenue, operating cash flow, cash, cash plus short-term investments, and the
 # securities added to cash
 REVENUE = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]
@@ -274,6 +285,12 @@ def main() -> None:
             ocf, xo, span_o = yearly(f_ocf)
         except ValueError as e:
             raise ValueError(f"{fname}: operating cash flow: {e}") from None
+        if node in PREPAID_OUT:
+            pre, xp, span_p = yearly(facts(g, CONTRACT))
+            # the prepayments must cover the same four quarters as the cash flow they are taken out of
+            if (xp["end"], span_p) != (xo["end"], span_o):
+                raise ValueError(f"{fname}: contract liabilities end {xp['end']} ({span_p}), cash flow {xo['end']}")
+            ocf -= pre
         # latest balance-sheet cash (an instant: no start date), the latest filing winning
         cash_facts = [x for x in g.get(CASH[0], {}).get("units", {}).get("USD", []) if "start" not in x]
         if not cash_facts:
@@ -291,6 +308,10 @@ def main() -> None:
             if xs:
                 liq = max(liq, cash["val"] + max(xs, key=lambda x: x["filed"])["val"])
                 break
+        # prepayments to refund within a year leave the cushion
+        refund = REFUNDS.get(node, (0.0, ""))[0] * 1e9
+        cash = dict(cash, val=cash["val"] - refund)
+        liq -= refund
         accn = xo["accn"]
         # amounts from US dollars to billions; source_url is the filing's folder on EDGAR
         rows.append({"company": node, "filer": fname, "period_end": xo["end"], "span": span_o,

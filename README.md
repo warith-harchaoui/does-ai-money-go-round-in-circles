@@ -7,7 +7,7 @@
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
-<p align="center"><em>The AI money loop is open: purchases (blue, $3,612 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
+<p align="center"><em>The AI money loop is open: purchases (blue, $3,605 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
 data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->801<!-- /n -->
@@ -33,10 +33,10 @@ repository:
 
 ## What the data says, in one paragraph
 
-The dataset holds <!-- n:flows_companies -->1,841<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->1,601<!-- /n --> of them current on 20 December 2026. Another <!-- n:flows_states -->367<!-- /n --> flows
+The dataset holds <!-- n:flows_companies -->1,841<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->1,599<!-- /n --> of them current on 20 December 2026. Another <!-- n:flows_states -->367<!-- /n --> flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.7% of the
-$3,612 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
+$3,605 billion of current purchases: the loop exists, but it is small. Most of the money rests on promises made by
 two AI labs, OpenAI and Anthropic, which account for 56% of these purchases. The compute renters in the middle
 borrow to build, $1,077 billion of AI-related debt at the mid reading. Each number is marked as published,
 estimated or not disclosed.
@@ -124,7 +124,7 @@ both. Shares are computed on the number of flows, not on dollars.
 |---|---|---|---|---|---|
 | United States | 1,264 | 13% | 75% | 12% | 24% |
 | China | 364 | 12% | 77% | 11% | 47% |
-| Europe | 326 | 10% | 79% | 10% | 21% |
+| Europe | 326 | 10% | 80% | 10% | 21% |
 | Japan | 156 | 27% | 62% | 11% | 28% |
 | Taiwan | 194 | 17% | 62% | 21% | 30% |
 | South Korea | 163 | 11% | 82% | 7% | 36% |
@@ -155,7 +155,7 @@ GitHub shows every CSV file listed next as a searchable table: click its name to
 | [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->801<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
 | [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->493<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
 | [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2,208<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->579<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->583<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->1,598<!-- /n --> | archived copies of the sources (Wayback Machine), filled one request at a time |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->410<!-- /n --> | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
@@ -281,7 +281,7 @@ make test-fast                            # the tests without the recomputation 
 - `src/csai/i18n.yaml` holds every French and English text of the figures, one key per text; `src/csai/i18n.py`
   reads it (`tr(key, lang)`). Adding a language means adding one entry under each key.
 - `tools/sec_cash.py` rebuilds `data/hyperscaler_cash.csv` from the SEC's XBRL facts kept in `data/sec/`.
-- `tools/vendor_survival.py` rebuilds `data/dependence/vendor_survival.csv` (eight sellers' cash and order backlog, in months) from the same `data/sec/`. It also rebuilds `data/dependence/backlog_allocation.csv`, the share of each seller's backlog held by each client.
+- `tools/vendor_survival.py` rebuilds `data/dependence/vendor_survival.csv` (sellers' cash and order backlog, in months) from the same `data/sec/`, plus three filings read by hand (Nebius, Nscale, Galaxy's data-center segment). It also rebuilds `data/dependence/backlog_allocation.csv`, the share of each seller's backlog held by each client.
 - `src/csai/dependence.py` and `src/csai/cascade.py` compute the dependence ratio in time and the default cascade
   in money; `src/csai/figdependence.py` and `src/csai/figcascade.py` draw their figures.
 - `tools/cascade_finances.py` rebuilds `data/cascade/finances.csv` (the sellers' revenue, operating cash flow and
