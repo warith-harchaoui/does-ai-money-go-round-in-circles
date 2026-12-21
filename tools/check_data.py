@@ -15,8 +15,9 @@ Notes
 Every table is checked; the problems found are collected in ``problems``, printed together at the end, and the
 script exits with status 1 when there is at least one. Warnings (``warnings``) are printed without failing: flows that
 repeat a (payer, payee, kind, year) without naming the round in their note, a ``cross_border`` flag that differs from
-the regions of ``nodes.csv`` (some flags follow the entity that signs, not the group's zone), and company values more
-than two years old at the study date.
+the regions of ``nodes.csv`` (some flags follow the entity that signs, not the group's zone), company values more
+than two years old at the study date, then a fund's loan that runs beside an investment flow to the same borrower. A
+purchase that touches a fund (``finance`` layer) is a problem: a fund's money is never a purchase.
 
 See Also
 --------
@@ -67,8 +68,9 @@ REGIONS = {"usa": "USA", "canada": "Canada", "amerique_latine": "Latin America",
            "inde": "India", "chine": "China", "taiwan": "Taiwan", "coree": "South Korea", "japon": "Japan",
            "singapour": "Singapore", "asie_sud_est": "Southeast Asia", "israel": "Israel", "australie": "Australia",
            "russie": "Russia", "turquie": "Turkey"}
-# Layers of the AI stack (``layer``) with their French label (``layer_fr``).
-LAYERS = {"hardware": "matériel", "compute": "calcul", "models": "modèles", "uses": "usages"}
+# Layers of the AI stack (``layer``) with their French label (``layer_fr``), then the funds and asset managers, whose
+# money comes from their own investors (decision 82 of the census).
+LAYERS = {"hardware": "matériel", "compute": "calcul", "models": "modèles", "uses": "usages", "finance": "finance"}
 # Date at which the tables are frozen, and the age beyond which a company value is old (decision 7 of the census).
 STUDY_DATE = "2026-12-20"
 STALE_YEARS = 2
@@ -383,6 +385,45 @@ def repeated_pairs() -> None:
                             f"without a named round: {list(g.flow_id)}")
 
 
+def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.DataFrame) -> tuple[list, list]:
+    """Check the flows and the loans of the funds and asset managers (``finance`` layer, decision 82 of the census).
+
+    Parameters
+    ----------
+    n : pandas.DataFrame
+        The companies, with ``id`` and ``layer``.
+    f : pandas.DataFrame
+        ``flows_companies.csv``, with ``flow_id``, ``source``, ``target`` and ``kind``.
+    ins : pandas.DataFrame
+        ``debt/instruments.csv``, with ``debt_id``, ``lender_id`` and ``final_borrower``.
+    lend : pandas.DataFrame
+        ``debt/lenders.csv``, with ``lender_id`` and ``dataset_node``.
+
+    Returns
+    -------
+    problems : list of str
+        A purchase whose payer or payee is a fund: a fund buys and sells nothing in the AI stack, it invests the money
+        of its own investors, so its money never counts as a purchase.
+    warnings : list of str
+        A loan of ``debt/instruments.csv`` whose lender is a fund (through ``dataset_node``) while an investment flow
+        runs from that fund to the same borrower: a loan stays in the debt files and is never written again as a flow,
+        so the pair is to be read, to make sure the flow holds only equity.
+    """
+    fund = set(n.id[n.layer == "finance"])
+    bad = f[(f.kind == "purchase") & (f.source.isin(fund) | f.target.isin(fund))]
+    problems = [f"flows_companies.csv: purchase touching a fund (finance layer) in {list(bad.flow_id)[:10]}"] \
+        if len(bad) else []
+    # loans of a fund: the lender of the instrument points to the fund's node through dataset_node
+    node_of = lend.set_index("lender_id").dataset_node
+    loans = ins.assign(fund=ins.lender_id.map(node_of))
+    loans = loans[loans.fund.isin(fund)]
+    equity = set(zip(f[f.kind == "investment"].source, f[f.kind == "investment"].target))
+    twice = loans[[(a, b) in equity for a, b in zip(loans.fund, loans.final_borrower)]]
+    warnings_ = [f"debt/instruments.csv: loan of a fund that also invests in the borrower through a flow, check the "
+                 f"flow holds only equity in {list(twice.debt_id)[:10]}"] if len(twice) else []
+    return problems, warnings_
+
+
 def debt_links(nodes: set) -> None:
     """Check that the debt files point to each other and to ``nodes.csv``.
 
@@ -600,6 +641,11 @@ if __name__ == "__main__":
     repeated_pairs()
     debt()
     debt_links(set(n.id))
+    p_, w_ = finance_rules(n, pd.read_csv(ROOT / "data" / "flows_companies.csv"),
+                           pd.read_csv(ROOT / "data" / "debt" / "instruments.csv"),
+                           pd.read_csv(ROOT / "data" / "debt" / "lenders.csv"))
+    problems.extend(p_)
+    warnings.extend(w_)
     overrides()
     other_tables(set(n.id))
     for dic in DICTIONARIES:

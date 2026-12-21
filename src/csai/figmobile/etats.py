@@ -78,6 +78,9 @@ def figure(lang: str) -> S.Svg:
           "national_purchases": TURQUOISE}
     # Layers (the columns of the desktop matrix) in display order, then their labels, on one line each.
     cols = ["hardware", "compute", "renters", "models", "uses", "public"]
+    # A fund (finance layer) gets its block only when a state pays one, before the state-to-state block.
+    if (fs.col == "finance").any():
+        cols.insert(-1, "finance")
     CL = {c: " ".join(tr(f"etats.column.{c}", lang)) for c in cols}
     # Provisional height of 100: the real one is set at the end, once every block is placed.
     s = S.Svg(W, 100, tr("etats.title", lang), tr("etats.desc", lang), lang)

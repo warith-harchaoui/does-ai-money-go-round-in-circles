@@ -97,7 +97,8 @@ CHIPMAKERS = ("nvidia", "amd", "broadcom")   # the chip designers that file with
 # compute companies without published accounts: tested by the concentration rule (``theta``), not by their cash
 DATASET_ONLY = ("nscale", "fluidstack", "lambda", "crusoe", "tensorwave", "vultr", "together", "hut8", "cerebras",
                 "volta", "start_campus", "yotta")
-# the layers of the dataset, with their French and English labels
+# the layers of the dataset, with their French and English labels; the finance layer has no group, since a fund sells
+# nothing and so loses no revenue in a cascade
 GROUPS = {"hardware": "matériel / hardware", "compute": "calcul / compute", "models": "modèles / models",
           "uses": "usages / uses"}
 # ranges of the assumptions without a source: (low, central, high)
@@ -597,8 +598,8 @@ def layer_of(t: dict, c: str) -> str:
     Returns
     -------
     str
-        Its layer in ``nodes.csv`` (``hardware``, ``compute``, ``models`` or ``uses``), ``uses`` when the company is not
-        in the table.
+        Its layer in ``nodes.csv`` (``hardware``, ``compute``, ``models``, ``uses`` or ``finance``), ``uses`` when the
+        company is not in the table.
     """
     # a company missing from nodes.csv is counted among the uses
     return str(t["nodes"]["layer"].get(c, "uses"))

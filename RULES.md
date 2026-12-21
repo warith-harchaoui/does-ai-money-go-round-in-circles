@@ -18,6 +18,12 @@ company already followed. Money it receives from a followed company (Google or N
 only its purchases send money back into the system. A compute rental contract counts toward no threshold, since it is a flow between two companies. *Example.* Cognition, an AI application built on other companies' models, enters the uses through its
 purchases from Anthropic (C1440, `≈ 0.2–0.5/yr`) and its valuation of $78 billion.
 
+**Funds and asset managers** (rules 81, 82). A fund or an asset manager enters the `finance` layer when it has
+committed at least $1 billion to companies already followed, in equity or in debt, on source. Its money comes from its
+own investors, so it belongs to none of the four layers of the AI stack. *Example.* Pimco, which lends to Nscale
+(D077 in `data/debt/instruments.csv`), is examined on this rule: its loans to followed companies and its stakes in
+them are added up, on source.
+
 **An estimate decides when nothing is published** (rule 59). A company whose AI share is not published enters when the
 best cross-checked estimate passes the threshold. Its value shows the mention "estimated" and gives the method. The same rule holds for a colocation operator whose AI tenant two sources name, as for an announcement whose commitment rests on concordant
 sources. *Example.* Baixin enters on its estimated AI server orders, revenue not published. Its flows start at C1398.
@@ -134,6 +140,10 @@ billion pledge to the United States (S057).
 
 **A duplicate leaves.** Two rows that describe the same payment keep one. *Example.* C654 left as a duplicate of
 C488 (Equinix → atNorth, 0.869).
+**A fund's loan stays a loan** (rule 82). A loan from a fund is written once, in `data/debt/instruments.csv`, whose
+lender points to the fund's node through `dataset_node`. A flow from the fund to the borrower holds only equity.
+`make check` warns when a fund's loan and its investment flow reach the same borrower. *Example.* Pimco's loan to
+Nscale (D077) stays in the debt files, without any Pimco → Nscale flow.
 
 ## Public money and debt
 
@@ -165,6 +175,12 @@ attribution. Confidence stays medium, since the match is ours. *Example.* Oracle
 (D351) goes to Broadcom, on Broadcom's 10-K.
 
 ## What the measures read
+
+**A fund's money comes from outside** (rule 82). The core measures (purchases, round trips, Finn's index, Leontief's
+tracing, the labs' coverage) read only the flows between companies of the four layers. A fund neither buys nor sells in
+the AI stack, so `make check` refuses a purchase that touches one. Its investments stay `investment` flows, read in the
+layer matrices and in the `finance` block of `results/measures.json`. *Example.* MGX's stake in OpenAI, once MGX is a
+node, counts in the finance row of the investment matrix, never in the round-trip share.
 
 **Customer advances leave the operating cash flow when they make most of it** (rule 67). Revenue a client pays in advance
 for a service not yet delivered swells the operating cash flow. When it makes most of the flow, it leaves the

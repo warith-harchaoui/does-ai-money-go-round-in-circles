@@ -21,6 +21,12 @@ investissent) ne compte pas, car seuls ses achats renvoient de l'argent dans le 
 un flux entre deux entreprises. *Exemple.* Cognition, application d'IA bâtie sur les modèles d'autrui, entre dans
 les usages par ses achats à Anthropic (C1440, `≈ 0,2–0,5/an`) avec une valorisation de 78 milliards de dollars.
 
+**Fonds et gestionnaires d'actifs** (règles 81, 82). Un fonds ou un gestionnaire d'actifs entre dans la couche
+`finance` quand il a engagé au moins 1 milliard de dollars dans des entreprises déjà suivies, en fonds propres ou en
+dette, sur source. Son argent vient de ses propres investisseurs : il n'appartient à aucune des quatre couches de la
+chaîne de l'IA. *Exemple.* Pimco, qui prête à Nscale (D077 dans `data/debt/instruments.csv`), s'examine selon cette
+règle, en additionnant sur source ses prêts aux entreprises suivies et ses participations dans leur capital.
+
 **Une estimation tranche quand rien n'est publié** (règle 59). Une entreprise dont la part d'IA n'est pas publiée entre
 quand la meilleure estimation recoupée passe le seuil. Sa valeur affiche la mention « estimée » et donne sa méthode. La même règle vaut pour un colocataire dont deux sources nomment le locataire d'IA, comme pour une annonce dont
 l'engagement repose sur des sources concordantes. *Exemple.* Baixin entre sur ses commandes estimées de serveurs
@@ -146,6 +152,11 @@ Energy (S061) font partie de sa promesse de 550 milliards de dollars aux États-
 
 **Un doublon sort.** Deux lignes qui décrivent le même paiement n'en gardent qu'une. *Exemple.* C654 est sortie
 comme doublon de C488 (Equinix → atNorth, 0,869).
+**Le prêt d'un fonds reste un prêt** (règle 82). Un prêt consenti par un fonds s'écrit une seule fois, dans
+`data/debt/instruments.csv`, dont le prêteur renvoie au nœud du fonds par `dataset_node`. Un flux du fonds vers
+l'emprunteur ne contient que des fonds propres. `make check` avertit quand le prêt d'un fonds et son flux
+d'investissement visent le même emprunteur. *Exemple.* Le prêt de Pimco à Nscale (D077) reste dans les fichiers de
+la dette, sans flux Pimco → Nscale.
 
 ## L'argent public et la dette
 
@@ -178,6 +189,13 @@ l'emporte sur une attribution de presse. La confiance reste medium, puisque le r
 Broadcom.
 
 ## Ce que lisent les mesures
+
+**L'argent d'un fonds vient de l'extérieur** (règle 82). Les mesures du cœur (achats, allers-retours, indice de Finn,
+traçage de Leontief, couverture des laboratoires) ne lisent que les flux entre entreprises des quatre couches. Un fonds
+n'achète ni ne vend rien dans la chaîne de l'IA, donc `make check` refuse un achat qui en touche un. Ses
+investissements restent des flux `investment`, lus dans les matrices par couche et dans le bloc `finance` de
+`results/measures.json`. *Exemple.* La participation de MGX dans OpenAI, une fois MGX devenu nœud, compte dans la
+ligne finance de la matrice des investissements, jamais dans la part des allers-retours.
 
 **Les avances de clients sortent du flux d'exploitation quand elles en font l'essentiel** (règle 67). Un revenu qu'un
 client paie d'avance pour un service pas encore livré gonfle le flux d'exploitation. Quand il en fait l'essentiel,

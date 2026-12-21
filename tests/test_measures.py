@@ -154,3 +154,39 @@ def test_node_inventory():
     assert t.n_flows_current.to_dict() == {"a": 2, "b": 2, "c": 0}
     # 2024-12-19 is more than two years before 2026-12-20; 2024-12-20 is exactly two years; no date is not stale
     assert t.value_stale.to_dict() == {"a": True, "b": False, "c": False}
+
+
+# ---------------------------------------------------------------- the finance layer (decision 82 of the census)
+def with_fund() -> pd.DataFrame:
+    """The toy network with layers, plus a fund that puts 6 into OpenAI: money that enters from outside."""
+    lay = {"openai": "models", "oracle": "compute", "nvidia": "hardware", "fund": "finance"}
+    fc = pd.concat([toy_flows(), pd.DataFrame([dict(flow_id="T5", source="fund", target="openai", kind="investment",
+                                                    stock_mid=6.0, yearly_mid=0.0)])], ignore_index=True)
+    return fc.assign(source_layer=fc.source.map(lay), target_layer=fc.target.map(lay))
+
+
+def test_in_system_leaves_out_the_funds():
+    """Only the fund's flow is outside the system; flows without layer columns are all in it."""
+    assert m.in_system(with_fund()).tolist() == [True, True, True, True, False]
+    assert m.in_system(toy_flows()).all()
+
+
+def test_core_ignores_fund_money():
+    """A fund's investment changes no core measure: purchases, round trips, Finn, Leontief and coverage stay those of
+    the toy network; the investments counted stay Nvidia's 4."""
+    fc = with_fund()
+    c, c0 = m.core(fc, fc.stock_mid, ids() + ["fund"]), m.core(toy_flows(), toy_flows().stock_mid, ids())
+    assert c["total_investments"] == pytest.approx(4.0)
+    for k in ("total_purchases", "roundtrip_share_of_purchases", "roundtrip_share_of_investments", "fci_all_money",
+              "leontief_roundtrip_share", "leontief_multiplier", "effective_buyers"):
+        assert c[k] == pytest.approx(c0[k]), k
+    assert c["lab_coverage"]["openai"]["coverage_all"] == pytest.approx(4 / 12)
+
+
+def test_layer_matrix_has_a_finance_row():
+    """The fund's investment is read in the layer matrix of investments, in the finance row."""
+    fc = with_fund()
+    mat = m.layer_matrix(fc, fc.stock_mid, m.LAYERS, "investment")
+    assert mat.loc["finance", "models"] == pytest.approx(6.0)
+    assert mat.loc["hardware", "models"] == pytest.approx(4.0)
+    assert mat.loc["finance"].sum() == pytest.approx(6.0)
