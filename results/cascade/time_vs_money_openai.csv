@@ -1,61 +1,98 @@
 company,ratio_time_p50,exposed_in_time,share_failed_refi_100,share_failed_refi_50,share_failed_refi_0,tested_in_money,diverge,reason
+advantest,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 amazon,0.489,False,0.0,0.0,0.0,accounts,False,
-amd,0.24,False,0.0,0.0,0.001,accounts,False,
+amd,0.24,False,0.0,0.0,0.0,accounts,False,
 apple,0.522,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 applied_digital,,,0.0,0.0,0.0,accounts,False,no direct relation with OpenAI: reached in money only through another failed buyer
 arista,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 arm,0.255,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
-atandt_s,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+ase_technology,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+avc,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 bce,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 bloom_energy,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
-broadcom,0.241,False,0.0,0.0,0.01,accounts,False,
+broadcom,0.241,False,0.0,0.0,0.021,accounts,False,
+browave,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 bulk,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 cerebras,0.246,False,1.0,1.0,1.0,concentration rule,True,"the time reading counts its other clients, the money reading the share of its promised dollars that the failed buyer held: few dollars elsewhere, many clients by name"
+chenbro,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+chroma,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 cloudflare,2.306,True,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 cohere,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
-core_scientific,,,0.0,0.0,0.066,accounts,False,no direct relation with OpenAI: reached in money only through another failed buyer
-coreweave,0.754,False,0.0,0.001,0.069,accounts,False,
+coherent,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+coolit,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+core_scientific,,,0.0,0.0,0.086,accounts,False,no direct relation with OpenAI: reached in money only through another failed buyer
+coreweave,0.754,False,0.0,0.0,0.089,accounts,False,
+corning,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+cotech,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 crusoe,,,0.0,0.0,0.0,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
 dell,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 digital_realty,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+doosan,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+dte_energy,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 ecodatacenter,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 edgeconnex,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+elite_material,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 energy_transfer,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+eoptolink,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 estruxture,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+fabrinet,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+fositek,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 foxconn,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 g42,0.491,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 galaxy,,,0.0,0.0,0.0,accounts,False,no direct relation with OpenAI: reached in money only through another failed buyer
 gaon_cable,0.404,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 global_switch,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
-globalfoundries,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 google,0.48,False,0.0,0.0,0.0,accounts,False,
+groq,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 hpe,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+hut8,,,0.0,0.0,0.002,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
+ibiden,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+innolight,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+intel,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+iren,,,0.0,0.0,0.0,accounts,False,no direct relation with OpenAI: reached in money only through another failed buyer
+isc,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+isu_petasys,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+king_slide,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+kinsus,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+kyec,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+lambda,,,0.0,0.0,0.0,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
+lotes,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 mercor,0.533,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 merlin,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 meta,0.262,False,0.0,0.0,0.0,accounts,False,
 micron,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 microsoft,0.515,False,0.0,0.0,0.0,accounts,False,
+monolithic_power,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+mpi,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 musk,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 nanya_pcb,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 nextdc,4.629,True,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
-nvidia,0.248,False,0.0,0.0,0.0,accounts,False,
-oracle,0.548,False,0.0,0.0,0.002,accounts,False,
+nittobo,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+nscale,,,0.0,0.0,0.0,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer
+nvidia,0.248,False,0.0,0.0,0.003,accounts,False,
+oracle,0.548,False,0.0,0.0,0.009,accounts,False,
+poolside,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 prime_dc,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 related_digital,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
-riot,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 samsung,0.246,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 samsung_electro_mechanics,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
-sanmina,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+sharonai,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 skhynix,0.244,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 softbank,2.29,True,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 stack,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+sumitomo_electric,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+sunonwealth,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 surge_ai,0.27,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 tata,0.263,False,0.0,0.0,0.0,not tested,False,no accounts read and outside the concentration rule: the money reading does not test it
 tensorwave,2.201,True,1.0,1.0,1.0,concentration rule,False,
-tongfu,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+tract,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 tsmc,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+unimicron,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 vantage,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 vast_data,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 vicor,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+victory_giant,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 voltagrid,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+winway,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
 wistron,,,0.0,0.0,0.0,not tested,False,no direct relation with OpenAI: reached in money only through another failed buyer
+yotta,,,0.0,0.0,0.002,concentration rule,False,no direct relation with OpenAI: reached in money only through another failed buyer

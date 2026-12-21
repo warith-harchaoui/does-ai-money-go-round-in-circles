@@ -5,7 +5,7 @@ computes the tables of `results/` from `data/`; nobody edits `results/` by hand.
 counts of this file from the tables. `make check` lists each file or column that this dictionary or its French
 twin, `DICTIONNAIRE.md`, leaves out.
 
-## `nodes.csv` (<!-- n:nodes -->792<!-- /n --> rows, one per company)
+## `nodes.csv` (<!-- n:nodes -->798<!-- /n --> rows, one per company)
 
 | column | meaning |
 |---|---|
@@ -20,7 +20,7 @@ twin, `DICTIONNAIRE.md`, leaves out.
 | `value_bn_usd` | value in billions of US dollars, at `value_date` (closing prices of 2026-11-20 for listed firms) |
 | `value_source_url` | source of the value |
 
-## `flows_companies.csv` (one row per documented flow between two companies, <!-- n:flows_companies -->1,814<!-- /n -->)
+## `flows_companies.csv` (one row per documented flow between two companies, <!-- n:flows_companies -->1,822<!-- /n -->)
 
 | column | meaning |
 |---|---|
@@ -39,7 +39,7 @@ twin, `DICTIONNAIRE.md`, leaves out.
 | `date_kind` | what the date marks: `announced`, `signed`, `closed`, `filed` (a filing, its period may be the year before), `reported` (first dated press report), `awarded` (public contract or grant) |
 | `date_source_url` | the source that carries the date (often the row's own source) |
 | `status` | active, reduced, announced, mentioned, talks, past |
-| `current` | True for active, reduced and announced (<!-- n:flows_companies_current -->1,579<!-- /n --> rows) |
+| `current` | True for active, reduced and announced (<!-- n:flows_companies_current -->1,585<!-- /n --> rows) |
 | `confidence` | high, medium, low: the dataset's confidence that the flow exists as described |
 | `cross_border` | True when the two companies are in different regions |
 | `source_region`, `target_region`, `source_layer`, `target_layer` | copied from `nodes.csv` (`make check` fails when a copy differs) |
@@ -67,7 +67,7 @@ the rules classify badly, one row per flow. An empty cell keeps the value of the
 | `quote` | the words that decide, copied from the flow's `calculation_en`, which quotes or reads the source (`make check` finds them there) |
 | `reason` | why the rules got it wrong |
 
-## `results/tables/flows_nature.csv` (one row per company flow, <!-- n:flows_companies -->1,814<!-- /n -->)
+## `results/tables/flows_nature.csv` (one row per company flow, <!-- n:flows_companies -->1,822<!-- /n -->)
 
 Written by `make results` (`csai.nature`). The columns copied from `flows_companies.csv` (`flow_id`, `source`,
 `target`, `kind`, `status`, `current`, `amount_text_en`, `amount_text_fr`, `stock_mid`, `yearly_mid`) keep their
@@ -187,13 +187,13 @@ in a sum or a matrix.
 | `lenders_named` | the banks or investors the source names |
 | `amount_text`, `currency` | the amount as the source gives it, in its currency (USD unless stated) |
 | `as_of` | date of the amount; foreign currencies are converted at the ECB rate of that date; the Gulf currencies pegged to the dollar (Saudi and Qatari riyals, UAE dirham, Bahraini dinar, Omani rial), which the ECB does not publish, at their fixed peg |
-| `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates as published; first and last maturity years |
+| `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates as published; first and last maturity years; `issue_date` stays empty by construction for a lease not yet commenced, for a loan still in talks (not yet issued), for an outstanding balance of commercial paper (rolled over continuously) and for the aggregates of older bonds (D001, D045, D058, D068, D179, D218, D223) and the balances of bank borrowings read in annual or half-year reports (D285, D286, D288 to D291, D308, D310, D312, D315, D339, D341), which have no single issue date |
 | `tranche_keys` | links to `data/debt/tranches.csv` (`;`-separated) when the term sheet gives every tranche |
-| `coupon_or_margin` | coupon, spread or effective rate when published |
+| `coupon_or_margin` | coupon, spread or effective rate when published; empty by construction for a guarantee, a backstop or a buyback commitment (no interest is paid on them) and for a lease not yet commenced |
 | `collateral` | none, gpu, data_center, equipment, leases, shares, cash, all_assets, undisclosed, or a short description when the security is specific (for instance the chips and the leases they serve) |
 | `guarantor` | who guarantees (Meta's residual value guarantee, Google's backstops, Nvidia's guarantee) |
 | `off_balance` | True when the debt is not on the final borrower's balance sheet |
-| `recourse_to_final_borrower` | full, limited, none, or the form of recourse |
+| `recourse_to_final_borrower` | full, limited, none, or the form of recourse; `none` here, like `none` in `collateral`, is a value, not a missing cell |
 | `status`, `confidence` | active, repaid, talks; high, medium, low |
 | `source_type` | `primary` (filing, term sheet, issuer or lender release) or `press` |
 | `quote_checked` | `document_read` (the page was opened) or `search_snippet` (quote from a search result) |
@@ -327,7 +327,7 @@ docstring).
 
 | file | one row per | columns |
 |---|---|---|
-| `inclusion.csv` | company of `nodes.csv` (<!-- n:nodes -->792<!-- /n -->) | `id`; `inclusion_rule`, the threshold it passes (`legacy_80` for the 80 companies chosen before the thresholds were written, `models_release`, `models_raise`, `compute_mw`, `compute_funding`, `compute_tenant`, `compute_telecom` for a telecom operator whose AI compute is published in EFLOPS or kept by the study's ruling on telecom operators, `hardware_share` for an AI share of revenue of 20 % or more, `hardware_value` for AI revenue of $1 billion or more, `hardware_exposure` for a value above $1 billion with an AI data-center exposure no figure measures, `uses_buyer` for an AI application that buys from a tracked company, `uses_seller` for a seller of training data that a tracked lab buys from, `uses_own_model`, `unknown`); `inclusion_evidence_en`, `inclusion_evidence_fr`, the figure and its source; `estimated`, True when the figure is our estimate; `source_url` |
-| `excluded.csv` | company examined and left out (<!-- n:data/excluded.csv -->533<!-- /n -->) | `id`, `name`, `country`, `layer`; `threshold_missed` (`hardware_share`, `hardware_value`, `compute_mw_or_funding`, `compute_tenant`, `models_release_or_raise`, `models_own_model`, `subsidiary` for a company counted at its parent, `public_body` for a public lab or vehicle kept in `flows_states.csv`, `out_of_layers`, `headquarters_elsewhere`, `no_value_found`); `value_found`, the figure found or estimated; `sources_searched`; `reason_en`, `reason_fr`; `examined_on`, the day of the last examination; `status`, `out` or `to_reopen` when the last search asks for another look |
-| `flows_evidence.csv` | flow of `flows_companies.csv` then of `flows_states.csv` (<!-- n:data/flows_evidence.csv -->2,181<!-- /n -->) | `flow_id`; `source_type` (`filing`, `official_text`, `company_release`, `press`, `estimate` when `proof` is estimated, `other` for an encyclopedia or a deal database), read from the domain of `source_url`; `quote`, the sentence of the source when a check quotes it; `quote_of`, what that sentence proves (`amount`, `link` between the two parties, `input` of an estimate such as a price, a volume or a share of revenue; empty when the check does not say or the sentence comes from the calculation); `verification`, the last verdict of the check against the primary source (`confirmed_filing`, `source_upgraded`, `corrected`, `not_in_filings`, `filing_unreachable`, `still_undisclosed`, `confirmed_second_reader`, `not_checked`); `checked_on` |
+| `inclusion.csv` | company of `nodes.csv` (<!-- n:nodes -->798<!-- /n -->) | `id`; `inclusion_rule`, the threshold it passes (`legacy_80` for the 80 companies chosen before the thresholds were written, `models_release`, `models_raise`, `compute_mw`, `compute_funding`, `compute_tenant`, `compute_telecom` for a telecom operator whose AI compute is published in EFLOPS or kept by the study's ruling on telecom operators, `hardware_share` for an AI share of revenue of 20 % or more, `hardware_value` for AI revenue of $1 billion or more, `hardware_exposure` for a value above $1 billion with an AI data-center exposure no figure measures, `uses_buyer` for an AI application that buys from a tracked company, `uses_seller` for a seller of training data that a tracked lab buys from, `uses_own_model`, `unknown`); `inclusion_evidence_en`, `inclusion_evidence_fr`, the figure and its source; `estimated`, True when the figure is our estimate; `source_url` |
+| `excluded.csv` | company examined and left out (<!-- n:data/excluded.csv -->335<!-- /n -->) | `id`, `name`, `country`, `layer`; `threshold_missed` (`hardware_share`, `hardware_value`, `compute_mw_or_funding`, `compute_tenant`, `models_release_or_raise`, `models_own_model`, `subsidiary` for a company counted at its parent, `public_body` for a public lab or vehicle kept in `flows_states.csv`, `out_of_layers`, `headquarters_elsewhere`, `no_value_found`); `value_found`, the figure found or estimated; `sources_searched`; `reason_en`, `reason_fr`; `examined_on`, the day of the last examination; `status`, `out` or `to_reopen` when the last search asks for another look |
+| `flows_evidence.csv` | flow of `flows_companies.csv` then of `flows_states.csv` (<!-- n:data/flows_evidence.csv -->2,189<!-- /n -->) | `flow_id`; `source_type` (`filing`, `official_text`, `company_release`, `press`, `estimate` when `proof` is estimated, `other` for an encyclopedia or a deal database), read from the domain of `source_url`; `quote`, the sentence of the source when a check quotes it; `quote_of`, what that sentence proves (`amount`, `link` between the two parties, `input` of an estimate such as a price, a volume or a share of revenue; empty when the check does not say or the sentence comes from the calculation); `verification`, the last verdict of the check against the primary source (`confirmed_filing`, `source_upgraded`, `corrected`, `not_in_filings`, `filing_unreachable`, `still_undisclosed`, `confirmed_second_reader`, `not_checked`); `checked_on` |
 | `errata.csv` | substantive cell changed on a published row | `table`, `row_id`, `column` (`row` for a row removed), `old_value`, `new_value`, `reason_en`, `reason_fr`, `source_url`, `date` of the commit that published the change |

@@ -380,8 +380,10 @@ def reexamined() -> list[dict]:
                 el = re.sub(r"\s*\([^)]*\)", "", el)
                 ids = [x.strip() for x in re.split(r"\s*[;,]\s*", el) if x.strip()]
                 ids = [y for x in ids for y in SPLIT.get(x, [x])]
+            # a batch may leave out a column of the common format (zz9_cit_sec has no motif_origine): empty then
+            base = {k: "" for k in ("motif_origine", "verdict", "sources", "estimation", "explication")}
             for i in ids:
-                out.append({**r, "_lot": lot, "_rank": order.index(lot), "_id": i})
+                out.append({**base, **r, "_lot": lot, "_rank": order.index(lot), "_id": i})
     return out
 
 

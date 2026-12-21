@@ -5,7 +5,7 @@ Chaque table de `data/` et de `results/`, colonne par colonne. Les montants sont
 `make counts` réécrit les nombres de lignes de ce fichier d'après les tables. `make check` liste chaque fichier ou
 colonne que ce dictionnaire ou son jumeau anglais, `DATA_DICTIONARY.md`, oublie.
 
-## `nodes.csv` (<!-- n:nodes -->792<!-- /n --> lignes, une par entreprise)
+## `nodes.csv` (<!-- n:nodes -->798<!-- /n --> lignes, une par entreprise)
 
 | colonne | sens |
 |---|---|
@@ -20,7 +20,7 @@ colonne que ce dictionnaire ou son jumeau anglais, `DATA_DICTIONARY.md`, oublie.
 | `value_bn_usd` | valeur en milliards de dollars à la date `value_date` (clôture du 20 novembre 2026 pour les cotées) |
 | `value_source_url` | source de la valeur |
 
-## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, <!-- n:flows_companies -->1 814<!-- /n -->)
+## `flows_companies.csv` (un flux documenté entre deux entreprises par ligne, <!-- n:flows_companies -->1 822<!-- /n -->)
 
 | colonne | sens |
 |---|---|
@@ -39,7 +39,7 @@ colonne que ce dictionnaire ou son jumeau anglais, `DATA_DICTIONARY.md`, oublie.
 | `date_kind` | ce que marque la date : `announced` (annonce), `signed` (signature), `closed` (clôture), `filed` (dépôt d'un document, dont la période peut être l'année d'avant), `reported` (premier article daté), `awarded` (attribution d'un contrat ou d'une aide publique) |
 | `date_source_url` | la source qui porte la date (souvent celle de la ligne) |
 | `status` | actif, réduit, annoncé, évoqué, pourparlers, passé (en anglais dans la table) |
-| `current` | vrai pour actif, réduit et annoncé (<!-- n:flows_companies_current -->1 579<!-- /n --> lignes) |
+| `current` | vrai pour actif, réduit et annoncé (<!-- n:flows_companies_current -->1 585<!-- /n --> lignes) |
 | `confidence` | haute, moyenne, faible : la confiance du relevé dans l'existence du flux tel que décrit |
 | `cross_border` | vrai quand les deux entreprises sont dans deux zones différentes |
 | `source_region`, `target_region`, `source_layer`, `target_layer` | repris de `nodes.csv` (`make check` échoue quand une copie diffère) |
@@ -68,7 +68,7 @@ corrige les lignes que les règles classent mal, une ligne par flux. Une case vi
 | `quote` | les mots qui tranchent, copiés de la note `calculation_en` du flux, qui cite ou lit la source (`make check` les y retrouve) |
 | `reason` | pourquoi les règles se trompent |
 
-## `results/tables/flows_nature.csv` (une ligne par flux entre entreprises, <!-- n:flows_companies -->1 814<!-- /n -->)
+## `results/tables/flows_nature.csv` (une ligne par flux entre entreprises, <!-- n:flows_companies -->1 822<!-- /n -->)
 
 Écrite par `make results` (`csai.nature`). Les colonnes reprises de `flows_companies.csv` (`flow_id`, `source`,
 `target`, `kind`, `status`, `current`, `amount_text_en`, `amount_text_fr`, `stock_mid`, `yearly_mid`) gardent leur
@@ -190,13 +190,13 @@ publié compte zéro dans une somme ou une matrice.
 | `lenders_named` | les banques ou investisseurs que la source nomme |
 | `amount_text`, `currency` | le montant tel que la source le donne, dans sa devise (dollar sauf mention) |
 | `as_of` | date du montant ; les devises sont converties au taux BCE de cette date ; les monnaies du Golfe arrimées au dollar (riyals saoudien et qatarien, dirham émirien, dinar de Bahreïn, rial omanais), que la BCE ne publie pas, à leur parité fixe |
-| `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates publiées ; première et dernière année d'échéance |
+| `issue_date`, `maturity`, `maturity_first`, `maturity_last` | dates publiées ; première et dernière année d'échéance ; `issue_date` reste vide par construction pour un bail non commencé, pour un prêt encore en négociation (pas encore émis), pour un encours de papier commercial (renouvelé sans cesse) comme pour les agrégats d'obligations anciennes (D001, D045, D058, D068, D179, D218, D223) ou les soldes d'emprunts bancaires lus dans un rapport annuel ou semestriel (D285, D286, D288 à D291, D308, D310, D312, D315, D339, D341), qui n'ont pas de date d'émission unique |
 | `tranche_keys` | liens vers `data/debt/tranches.csv` (séparés par `;`) quand la fiche de prix donne chaque tranche |
-| `coupon_or_margin` | coupon, marge ou taux effectif publiés |
+| `coupon_or_margin` | coupon, marge ou taux effectif publiés ; vide par construction pour une garantie, un engagement de soutien ou de rachat (aucun intérêt n'y est payé) comme pour un bail non commencé |
 | `collateral` | aucune, GPU, centre de données, équipement, loyers, actions, compte en espèces, tous actifs, non publiée, ou une courte description quand la garantie est particulière (par exemple les puces et les baux qu'elles servent) |
 | `guarantor` | le garant (garantie de valeur résiduelle de Meta, garanties de Google, garantie de Nvidia) |
 | `off_balance` | vrai quand la dette n'est pas au bilan de l'emprunteur final |
-| `recourse_to_final_borrower` | recours entier, limité, nul, ou sa forme |
+| `recourse_to_final_borrower` | recours entier, limité, nul, ou sa forme ; `none` y est une valeur, comme dans `collateral`, pas une cellule manquante |
 | `status`, `confidence` | active, remboursée, en discussion ; haute, moyenne, faible |
 | `source_type` | `primary` (dépôt réglementaire, fiche de prix, communiqué de l'emprunteur ou du prêteur) ou `press` (presse) |
 | `quote_checked` | `document_read` (page ouverte) ou `search_snippet` (citation tirée d'un résultat de recherche) |
@@ -326,7 +326,7 @@ docstring du script).
 
 | fichier | une ligne par | colonnes |
 |---|---|---|
-| `inclusion.csv` | entreprise de `nodes.csv` (<!-- n:nodes -->792<!-- /n -->) | `id` ; `inclusion_rule`, le seuil qu'elle passe (`legacy_80` pour les 80 entreprises choisies avant que les seuils ne soient écrits, `models_release`, `models_raise`, `compute_mw`, `compute_funding`, `compute_tenant`, `compute_telecom` pour un opérateur de télécoms dont le calcul d'IA est publié en EFLOPS ou retenu par la règle de l'étude sur les opérateurs, `hardware_share` pour une part d'IA d'au moins 20 % du revenu, `hardware_value` pour un revenu d'IA d'au moins 1 Md$, `hardware_exposure` pour une valeur de plus de 1 Md$ avec une exposition aux centres de données d'IA qu'aucun chiffre ne mesure, `uses_buyer` pour une application d'IA qui achète à une entreprise suivie, `uses_seller` pour un vendeur de données d'entraînement à qui un laboratoire suivi achète, `uses_own_model`, `unknown`) ; `inclusion_evidence_en`, `inclusion_evidence_fr`, le chiffre et sa source ; `estimated`, vrai quand le chiffre est notre estimation ; `source_url` |
-| `excluded.csv` | entreprise examinée puis laissée dehors (<!-- n:data/excluded.csv -->533<!-- /n -->) | `id`, `name`, `country`, `layer` ; `threshold_missed` (`hardware_share`, `hardware_value`, `compute_mw_or_funding`, `compute_tenant`, `models_release_or_raise`, `models_own_model`, `subsidiary` pour une filiale comptée chez sa mère, `public_body` pour un laboratoire ou un véhicule public gardé dans `flows_states.csv`, `out_of_layers`, `headquarters_elsewhere`, `no_value_found`) ; `value_found`, le chiffre trouvé ou estimé ; `sources_searched` ; `reason_en`, `reason_fr` ; `examined_on`, le jour du dernier examen ; `status`, `out` ou `to_reopen` quand la dernière recherche demande un nouvel examen |
-| `flows_evidence.csv` | flux de `flows_companies.csv` puis de `flows_states.csv` (<!-- n:data/flows_evidence.csv -->2 181<!-- /n -->) | `flow_id` ; `source_type` (`filing`, `official_text`, `company_release`, `press`, `estimate` quand `proof` vaut estimated, `other` pour une encyclopédie ou une base de levées), lu dans le domaine de `source_url` ; `quote`, la phrase de la source quand une vérification la cite ; `quote_of`, ce que cette phrase prouve (`amount` le montant, `link` le lien entre les deux parties, `input` la donnée d'entrée d'une estimation, prix, volume ou part du revenu ; vide quand la vérification ne le dit pas ou que la phrase vient du calcul) ; `verification`, le dernier verdict de la relecture à la source première (`confirmed_filing`, `source_upgraded`, `corrected`, `not_in_filings`, `filing_unreachable`, `still_undisclosed`, `confirmed_second_reader`, `not_checked`) ; `checked_on` |
+| `inclusion.csv` | entreprise de `nodes.csv` (<!-- n:nodes -->798<!-- /n -->) | `id` ; `inclusion_rule`, le seuil qu'elle passe (`legacy_80` pour les 80 entreprises choisies avant que les seuils ne soient écrits, `models_release`, `models_raise`, `compute_mw`, `compute_funding`, `compute_tenant`, `compute_telecom` pour un opérateur de télécoms dont le calcul d'IA est publié en EFLOPS ou retenu par la règle de l'étude sur les opérateurs, `hardware_share` pour une part d'IA d'au moins 20 % du revenu, `hardware_value` pour un revenu d'IA d'au moins 1 Md$, `hardware_exposure` pour une valeur de plus de 1 Md$ avec une exposition aux centres de données d'IA qu'aucun chiffre ne mesure, `uses_buyer` pour une application d'IA qui achète à une entreprise suivie, `uses_seller` pour un vendeur de données d'entraînement à qui un laboratoire suivi achète, `uses_own_model`, `unknown`) ; `inclusion_evidence_en`, `inclusion_evidence_fr`, le chiffre et sa source ; `estimated`, vrai quand le chiffre est notre estimation ; `source_url` |
+| `excluded.csv` | entreprise examinée puis laissée dehors (<!-- n:data/excluded.csv -->335<!-- /n -->) | `id`, `name`, `country`, `layer` ; `threshold_missed` (`hardware_share`, `hardware_value`, `compute_mw_or_funding`, `compute_tenant`, `models_release_or_raise`, `models_own_model`, `subsidiary` pour une filiale comptée chez sa mère, `public_body` pour un laboratoire ou un véhicule public gardé dans `flows_states.csv`, `out_of_layers`, `headquarters_elsewhere`, `no_value_found`) ; `value_found`, le chiffre trouvé ou estimé ; `sources_searched` ; `reason_en`, `reason_fr` ; `examined_on`, le jour du dernier examen ; `status`, `out` ou `to_reopen` quand la dernière recherche demande un nouvel examen |
+| `flows_evidence.csv` | flux de `flows_companies.csv` puis de `flows_states.csv` (<!-- n:data/flows_evidence.csv -->2 189<!-- /n -->) | `flow_id` ; `source_type` (`filing`, `official_text`, `company_release`, `press`, `estimate` quand `proof` vaut estimated, `other` pour une encyclopédie ou une base de levées), lu dans le domaine de `source_url` ; `quote`, la phrase de la source quand une vérification la cite ; `quote_of`, ce que cette phrase prouve (`amount` le montant, `link` le lien entre les deux parties, `input` la donnée d'entrée d'une estimation, prix, volume ou part du revenu ; vide quand la vérification ne le dit pas ou que la phrase vient du calcul) ; `verification`, le dernier verdict de la relecture à la source première (`confirmed_filing`, `source_upgraded`, `corrected`, `not_in_filings`, `filing_unreachable`, `still_undisclosed`, `confirmed_second_reader`, `not_checked`) ; `checked_on` |
 | `errata.csv` | cellule de fond modifiée sur une ligne publiée | `table`, `row_id`, `column` (`row` pour une ligne retirée), `old_value`, `new_value`, `reason_en`, `reason_fr`, `source_url`, `date` du commit qui a publié le changement |

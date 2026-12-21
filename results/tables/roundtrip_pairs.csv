@@ -24,6 +24,7 @@ alibaba,minimax,0.45,0.4,0.4
 alibaba,moonshot,0.8,0.35,0.35
 nvidia,groq,0.35,5.0,0.35
 humain,luma,0.315,1.25,0.315
+google,musk,1.115,0.25,0.25
 dell,nscale,0.2,2.5,0.2
 nvidia,firmus,0.1703,1.8,0.1703
 amd,tensorwave,0.18,0.15,0.15
@@ -41,8 +42,8 @@ nvidia,mistral,0.07,2.8,0.07
 nokia,nscale,0.066,0.15,0.066
 lenovo,nscale,0.1,0.0525,0.0525
 schwarz,cohere,0.6,0.04,0.04
-microsoft,databricks,0.035,0.2,0.035
 google,openrouter,0.034,0.65,0.034
+microsoft,databricks,0.023,0.2,0.023
 oracle,cohere,0.03,0.0225,0.0225
 amazon,odyssey,0.0186,0.03,0.0186
 google,synthesia,0.08,0.0185,0.0185
