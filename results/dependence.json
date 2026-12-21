@@ -1,18 +1,18 @@
 {
-  "relations": 953,
-  "rows_both_directions": 1906,
-  "exposed_buyers_on_sellers": 782,
-  "exposed_sellers_on_clients": 189,
+  "relations": 993,
+  "rows_both_directions": 1986,
+  "exposed_buyers_on_sellers": 807,
+  "exposed_sellers_on_clients": 200,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 171,
-      "0": 467,
-      "1": 258,
-      "2": 57
+      "-1": 186,
+      "0": 481,
+      "1": 263,
+      "2": 63
     },
     "seller_on_client": {
-      "-1": 766,
-      "0": 187,
+      "-1": 795,
+      "0": 198,
       "1": 0,
       "2": 0
     }
@@ -33,11 +33,11 @@
     {
       "scenario": "tsmc_halt",
       "description": "TSMC stops: every buyer of TSMC loses it",
-      "relations_cut": 21,
-      "dependants": "alchip, amd, analog_devices, apple, arm, astera_labs, broadcom, cerebras, cisco, credo, guc, intel, mediatek, micron, musk, navitas, nvidia, sitime, skhynix, socionext, xiaomi",
+      "relations_cut": 22,
+      "dependants": "alchip, amd, analog_devices, apple, arm, aspeed, astera_labs, broadcom, cerebras, cisco, credo, guc, intel, mediatek, micron, musk, navitas, nvidia, sitime, skhynix, socionext, xiaomi",
       "exposed_p50": 10,
       "exposed_in_90pct_draws": 10,
-      "ratio_p50_median": 0.8432743396,
+      "ratio_p50_median": 0.8365026313,
       "ratio_p50_min": 0.8005436202,
       "ratio_p50_max": 15.9384690771,
       "deprivation_p50_median_days": 0.0
@@ -57,14 +57,14 @@
     {
       "scenario": "us_cloud_cut_eu",
       "description": "US cloud cut for European clients",
-      "relations_cut": 16,
-      "dependants": "arm, asml, bfl, bosch, general_intuition, mistral, poolside, sap, synthesia, wayve",
-      "exposed_p50": 16,
-      "exposed_in_90pct_draws": 16,
-      "ratio_p50_median": 297.3442020469,
+      "relations_cut": 17,
+      "dependants": "arm, asml, bfl, bosch, general_intuition, lovable, mistral, poolside, sap, synthesia, wayve",
+      "exposed_p50": 17,
+      "exposed_in_90pct_draws": 17,
+      "ratio_p50_median": 297.28583148,
       "ratio_p50_min": 82.435026444,
       "ratio_p50_max": 305.0473278345,
-      "deprivation_p50_median_days": 296.3442020469
+      "deprivation_p50_median_days": 296.28583148
     }
   ],
   "backlog_allocation": {
@@ -73,7 +73,7 @@
     "revenue_share": 1
   },
   "allocation_sensitivity": {
-    "seller_relations": 49,
+    "seller_relations": 51,
     "above_1_hierarchy": 2,
     "above_1_equal": 0
   },

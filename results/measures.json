@@ -13,21 +13,21 @@
   "seed": 20261122
  },
  "inventory": {
-  "flows": 1672,
-  "current": 1447,
-  "companies": 635,
-  "current_disclosed": 1320,
+  "flows": 1724,
+  "current": 1490,
+  "companies": 671,
+  "current_disclosed": 1374,
   "proof_counts_current": {
-   "estimated": 1124,
-   "reported": 196,
-   "undisclosed": 127
+   "estimated": 1176,
+   "reported": 198,
+   "undisclosed": 116
   },
-  "cross_border_current": 642
+  "cross_border_current": 665
  },
  "deterministic": {
   "H1_low": {
-   "total_purchases": 2747.263,
-   "total_investments": 290.019,
+   "total_purchases": 2749.711,
+   "total_investments": 290.029,
    "seller_effective_buyers": {
     "nvidia": 4.645,
     "amd": 1.824,
@@ -38,18 +38,18 @@
     "nscale": 1.059,
     "nebius": 2.109
    },
-   "labs_share_of_purchases": 0.579,
-   "hhi_buyers": 0.228,
-   "effective_buyers": 4.388,
+   "labs_share_of_purchases": 0.578,
+   "hhi_buyers": 0.227,
+   "effective_buyers": 4.396,
    "hhi_sellers": 0.096,
-   "effective_sellers": 10.383,
-   "roundtrip_dollars": 134.02,
+   "effective_sellers": 10.401,
+   "roundtrip_dollars": 134.053,
    "roundtrip_share_of_purchases": 0.049,
    "roundtrip_share_of_investments": 0.462,
    "fci_all_money": 0.025,
    "fci_purchases_only": 0.005,
-   "leontief_multiplier": 1.42,
-   "leontief_roundtrip_dollars": 28.705,
+   "leontief_multiplier": 1.421,
+   "leontief_roundtrip_dollars": 28.712,
    "leontief_roundtrip_share": 0.01,
    "lab_coverage": {
     "openai": {
@@ -71,8 +71,8 @@
    }
   },
   "H1_mid": {
-   "total_purchases": 3575.815,
-   "total_investments": 383.178,
+   "total_purchases": 3580.129,
+   "total_investments": 383.208,
    "seller_effective_buyers": {
     "nvidia": 6.154,
     "amd": 3.187,
@@ -83,18 +83,18 @@
     "nscale": 2.051,
     "nebius": 1.948
    },
-   "labs_share_of_purchases": 0.555,
+   "labs_share_of_purchases": 0.554,
    "hhi_buyers": 0.193,
-   "effective_buyers": 5.175,
+   "effective_buyers": 5.187,
    "hhi_sellers": 0.082,
-   "effective_sellers": 12.143,
-   "roundtrip_dollars": 205.576,
+   "effective_sellers": 12.172,
+   "roundtrip_dollars": 205.677,
    "roundtrip_share_of_purchases": 0.057,
    "roundtrip_share_of_investments": 0.537,
    "fci_all_money": 0.028,
    "fci_purchases_only": 0.005,
-   "leontief_multiplier": 1.472,
-   "leontief_roundtrip_dollars": 40.758,
+   "leontief_multiplier": 1.473,
+   "leontief_roundtrip_dollars": 40.796,
    "leontief_roundtrip_share": 0.011,
    "lab_coverage": {
     "openai": {
@@ -116,8 +116,8 @@
    }
   },
   "H1_high": {
-   "total_purchases": 3902.494,
-   "total_investments": 398.609,
+   "total_purchases": 3908.673,
+   "total_investments": 398.659,
    "seller_effective_buyers": {
     "nvidia": 6.389,
     "amd": 3.286,
@@ -130,16 +130,16 @@
    },
    "labs_share_of_purchases": 0.551,
    "hhi_buyers": 0.196,
-   "effective_buyers": 5.089,
+   "effective_buyers": 5.105,
    "hhi_sellers": 0.082,
-   "effective_sellers": 12.165,
-   "roundtrip_dollars": 207.556,
+   "effective_sellers": 12.202,
+   "roundtrip_dollars": 207.716,
    "roundtrip_share_of_purchases": 0.053,
    "roundtrip_share_of_investments": 0.521,
    "fci_all_money": 0.026,
    "fci_purchases_only": 0.006,
-   "leontief_multiplier": 1.49,
-   "leontief_roundtrip_dollars": 40.883,
+   "leontief_multiplier": 1.491,
+   "leontief_roundtrip_dollars": 40.911,
    "leontief_roundtrip_share": 0.01,
    "lab_coverage": {
     "openai": {
@@ -161,8 +161,8 @@
    }
   },
   "H5_low": {
-   "total_purchases": 4674.961,
-   "total_investments": 290.019,
+   "total_purchases": 4686.423,
+   "total_investments": 290.029,
    "seller_effective_buyers": {
     "nvidia": 5.828,
     "amd": 2.134,
@@ -173,18 +173,18 @@
     "nscale": 1.059,
     "nebius": 2.109
    },
-   "labs_share_of_purchases": 0.365,
+   "labs_share_of_purchases": 0.364,
    "hhi_buyers": 0.118,
-   "effective_buyers": 8.463,
+   "effective_buyers": 8.499,
    "hhi_sellers": 0.065,
-   "effective_sellers": 15.361,
-   "roundtrip_dollars": 164.479,
+   "effective_sellers": 15.433,
+   "roundtrip_dollars": 164.531,
    "roundtrip_share_of_purchases": 0.035,
    "roundtrip_share_of_investments": 0.567,
    "fci_all_money": 0.024,
    "fci_purchases_only": 0.01,
-   "leontief_multiplier": 1.86,
-   "leontief_roundtrip_dollars": 32.872,
+   "leontief_multiplier": 1.863,
+   "leontief_roundtrip_dollars": 32.88,
    "leontief_roundtrip_share": 0.007,
    "lab_coverage": {
     "openai": {
@@ -206,30 +206,30 @@
    }
   },
   "H5_mid": {
-   "total_purchases": 6032.401,
-   "total_investments": 383.178,
+   "total_purchases": 6052.109,
+   "total_investments": 383.208,
    "seller_effective_buyers": {
-    "nvidia": 7.264,
+    "nvidia": 7.265,
     "amd": 3.522,
     "broadcom": 1.501,
     "cerebras": 1.382,
-    "oracle": 1.127,
+    "oracle": 1.128,
     "coreweave": 3.945,
     "nscale": 2.051,
     "nebius": 1.948
    },
-   "labs_share_of_purchases": 0.351,
-   "hhi_buyers": 0.103,
-   "effective_buyers": 9.717,
-   "hhi_sellers": 0.055,
-   "effective_sellers": 18.242,
-   "roundtrip_dollars": 237.994,
+   "labs_share_of_purchases": 0.349,
+   "hhi_buyers": 0.102,
+   "effective_buyers": 9.773,
+   "hhi_sellers": 0.054,
+   "effective_sellers": 18.355,
+   "roundtrip_dollars": 238.102,
    "roundtrip_share_of_purchases": 0.039,
    "roundtrip_share_of_investments": 0.621,
    "fci_all_money": 0.024,
    "fci_purchases_only": 0.011,
-   "leontief_multiplier": 1.855,
-   "leontief_roundtrip_dollars": 44.714,
+   "leontief_multiplier": 1.86,
+   "leontief_roundtrip_dollars": 44.728,
    "leontief_roundtrip_share": 0.007,
    "lab_coverage": {
     "openai": {
@@ -251,30 +251,30 @@
    }
   },
   "H5_high": {
-   "total_purchases": 6779.437,
-   "total_investments": 398.609,
+   "total_purchases": 6807.391,
+   "total_investments": 398.659,
    "seller_effective_buyers": {
     "nvidia": 7.58,
     "amd": 3.625,
     "broadcom": 1.374,
     "cerebras": 1.218,
-    "oracle": 1.13,
+    "oracle": 1.131,
     "coreweave": 4.371,
     "nscale": 2.051,
     "nebius": 1.948
    },
-   "labs_share_of_purchases": 0.339,
-   "hhi_buyers": 0.101,
-   "effective_buyers": 9.887,
+   "labs_share_of_purchases": 0.337,
+   "hhi_buyers": 0.1,
+   "effective_buyers": 9.958,
    "hhi_sellers": 0.052,
-   "effective_sellers": 19.191,
-   "roundtrip_dollars": 240.908,
-   "roundtrip_share_of_purchases": 0.036,
-   "roundtrip_share_of_investments": 0.604,
+   "effective_sellers": 19.34,
+   "roundtrip_dollars": 241.069,
+   "roundtrip_share_of_purchases": 0.035,
+   "roundtrip_share_of_investments": 0.605,
    "fci_all_money": 0.021,
    "fci_purchases_only": 0.011,
-   "leontief_multiplier": 1.822,
-   "leontief_roundtrip_dollars": 43.624,
+   "leontief_multiplier": 1.827,
+   "leontief_roundtrip_dollars": 43.647,
    "leontief_roundtrip_share": 0.006,
    "lab_coverage": {
     "openai": {
@@ -297,8 +297,8 @@
   }
  },
  "proof_mix_current_purchases_H1": {
-  "reported_share": 0.353,
-  "estimated_share": 0.647
+  "reported_share": 0.352,
+  "estimated_share": 0.648
  },
  "proof_mix_current_investments": {
   "reported_share": 0.812,
@@ -309,9 +309,9 @@
   "estimated_share": 0.521
  },
  "investment_links": {
-  "investments_current": 473,
-  "linked_by_trade": 91,
-  "linked_share_count": 0.192,
+  "investments_current": 476,
+  "linked_by_trade": 92,
+  "linked_share_count": 0.193,
   "linked_share_dollars": 0.813
  },
  "montecarlo": {
@@ -319,16 +319,16 @@
    "labs_share_of_purchases": {
     "p05": 0.498,
     "median": 0.555,
-    "p95": 0.614
+    "p95": 0.615
    },
    "roundtrip_share_of_purchases": {
     "p05": 0.041,
     "median": 0.05,
-    "p95": 0.059
+    "p95": 0.058
    },
    "roundtrip_share_of_investments": {
-    "p05": 0.456,
-    "median": 0.494,
+    "p05": 0.455,
+    "median": 0.495,
     "p95": 0.531
    },
    "fci_all_money": {
@@ -343,48 +343,48 @@
    },
    "leontief_multiplier": {
     "p05": 1.377,
-    "median": 1.468,
-    "p95": 1.559
+    "median": 1.469,
+    "p95": 1.562
    },
    "effective_buyers": {
-    "p05": 3.837,
-    "median": 4.897,
-    "p95": 6.061
+    "p05": 3.776,
+    "median": 4.9,
+    "p95": 6.029
    },
    "openai_coverage_all": {
-    "p05": 0.084,
+    "p05": 0.083,
     "median": 0.111,
-    "p95": 0.143
+    "p95": 0.142
    },
    "anthropic_coverage_all": {
-    "p05": 0.083,
-    "median": 0.127,
+    "p05": 0.084,
+    "median": 0.126,
     "p95": 0.175
    },
    "openai_coverage_same_firms": {
-    "p05": 0.17,
-    "median": 0.253,
-    "p95": 0.36
+    "p05": 0.171,
+    "median": 0.256,
+    "p95": 0.365
    },
    "anthropic_coverage_same_firms": {
-    "p05": 0.103,
-    "median": 0.166,
-    "p95": 0.228
+    "p05": 0.102,
+    "median": 0.164,
+    "p95": 0.225
    },
    "effective_buyers_nvidia": {
-    "p05": 3.512,
-    "median": 5.323,
-    "p95": 7.488
+    "p05": 3.631,
+    "median": 5.275,
+    "p95": 7.512
    },
    "effective_buyers_amd": {
-    "p05": 1.795,
-    "median": 2.757,
-    "p95": 3.91
+    "p05": 1.761,
+    "median": 2.732,
+    "p95": 3.926
    },
    "effective_buyers_broadcom": {
-    "p05": 1.138,
+    "p05": 1.132,
     "median": 1.315,
-    "p95": 1.742
+    "p95": 1.787
    },
    "effective_buyers_cerebras": {
     "p05": 1.043,
@@ -392,46 +392,46 @@
     "p95": 1.079
    },
    "effective_buyers_oracle": {
-    "p05": 1.04,
-    "median": 1.064,
-    "p95": 1.109
+    "p05": 1.041,
+    "median": 1.065,
+    "p95": 1.11
    },
    "effective_buyers_coreweave": {
     "p05": 2.115,
-    "median": 3.532,
-    "p95": 5.049
+    "median": 3.517,
+    "p95": 5.016
    },
    "effective_buyers_nscale": {
-    "p05": 1.164,
-    "median": 1.828,
-    "p95": 2.075
+    "p05": 1.13,
+    "median": 1.815,
+    "p95": 2.077
    },
    "effective_buyers_nebius": {
-    "p05": 1.953,
-    "median": 2.065,
-    "p95": 2.18
+    "p05": 1.947,
+    "median": 2.066,
+    "p95": 2.188
    }
   },
   "H1_impute": {
    "labs_share_of_purchases": {
-    "p05": 0.403,
-    "median": 0.472,
-    "p95": 0.551
+    "p05": 0.408,
+    "median": 0.482,
+    "p95": 0.557
    },
    "roundtrip_share_of_purchases": {
-    "p05": 0.033,
-    "median": 0.042,
+    "p05": 0.034,
+    "median": 0.043,
     "p95": 0.052
    },
    "roundtrip_share_of_investments": {
     "p05": 0.457,
-    "median": 0.496,
-    "p95": 0.533
+    "median": 0.497,
+    "p95": 0.532
    },
    "fci_all_money": {
     "p05": 0.015,
     "median": 0.021,
-    "p95": 0.027
+    "p95": 0.028
    },
    "leontief_roundtrip_share": {
     "p05": 0.006,
@@ -439,81 +439,81 @@
     "p95": 0.011
    },
    "leontief_multiplier": {
-    "p05": 1.31,
-    "median": 1.417,
-    "p95": 1.523
+    "p05": 1.319,
+    "median": 1.418,
+    "p95": 1.522
    },
    "effective_buyers": {
-    "p05": 4.601,
-    "median": 6.403,
-    "p95": 8.369
+    "p05": 4.611,
+    "median": 6.182,
+    "p95": 8.175
    },
    "openai_coverage_all": {
     "p05": 0.082,
     "median": 0.111,
-    "p95": 0.142
+    "p95": 0.143
    },
    "anthropic_coverage_all": {
-    "p05": 0.082,
+    "p05": 0.083,
     "median": 0.124,
-    "p95": 0.174
+    "p95": 0.173
    },
    "openai_coverage_same_firms": {
-    "p05": 0.168,
-    "median": 0.257,
-    "p95": 0.359
+    "p05": 0.17,
+    "median": 0.254,
+    "p95": 0.367
    },
    "anthropic_coverage_same_firms": {
     "p05": 0.102,
     "median": 0.162,
-    "p95": 0.225
+    "p95": 0.226
    },
    "effective_buyers_nvidia": {
-    "p05": 3.721,
-    "median": 5.472,
-    "p95": 7.87
+    "p05": 3.671,
+    "median": 5.488,
+    "p95": 7.762
    },
    "effective_buyers_amd": {
-    "p05": 1.878,
-    "median": 2.946,
-    "p95": 4.419
+    "p05": 1.833,
+    "median": 2.96,
+    "p95": 4.445
    },
    "effective_buyers_broadcom": {
     "p05": 1.134,
-    "median": 1.317,
-    "p95": 1.743
+    "median": 1.299,
+    "p95": 1.75
    },
    "effective_buyers_cerebras": {
-    "p05": 1.07,
-    "median": 1.352,
-    "p95": 2.246
+    "p05": 1.068,
+    "median": 1.355,
+    "p95": 2.296
    },
    "effective_buyers_oracle": {
-    "p05": 1.043,
-    "median": 1.078,
-    "p95": 1.812
+    "p05": 1.04,
+    "median": 1.065,
+    "p95": 1.112
    },
    "effective_buyers_coreweave": {
-    "p05": 2.087,
-    "median": 3.511,
-    "p95": 5.045
+    "p05": 2.065,
+    "median": 3.502,
+    "p95": 4.982
    },
    "effective_buyers_nscale": {
-    "p05": 1.158,
-    "median": 1.818,
-    "p95": 2.078
+    "p05": 1.146,
+    "median": 1.814,
+    "p95": 2.072
    },
    "effective_buyers_nebius": {
-    "p05": 1.325,
-    "median": 2.432,
-    "p95": 3.712
+    "p05": 1.359,
+    "median": 2.417,
+    "p95": 3.602
    }
   },
   "H5_zero": {
    "labs_share_of_purchases": {
-    "p05": 0.296,
+    "p05": 0.295,
     "median": 0.34,
-    "p95": 0.397
+    "p95": 0.393
    },
    "roundtrip_share_of_purchases": {
     "p05": 0.029,
@@ -521,106 +521,106 @@
     "p95": 0.04
    },
    "roundtrip_share_of_investments": {
-    "p05": 0.532,
-    "median": 0.591,
-    "p95": 0.665
+    "p05": 0.531,
+    "median": 0.59,
+    "p95": 0.668
    },
    "fci_all_money": {
     "p05": 0.018,
     "median": 0.023,
-    "p95": 0.029
+    "p95": 0.028
    },
    "leontief_roundtrip_share": {
     "p05": 0.005,
-    "median": 0.006,
+    "median": 0.007,
     "p95": 0.008
    },
    "leontief_multiplier": {
-    "p05": 1.718,
-    "median": 1.849,
-    "p95": 1.988
+    "p05": 1.723,
+    "median": 1.858,
+    "p95": 1.996
    },
    "effective_buyers": {
-    "p05": 7.479,
-    "median": 9.435,
-    "p95": 11.01
+    "p05": 7.554,
+    "median": 9.449,
+    "p95": 11.117
    },
    "openai_coverage_all": {
-    "p05": 0.075,
+    "p05": 0.078,
     "median": 0.102,
     "p95": 0.13
    },
    "anthropic_coverage_all": {
-    "p05": 0.078,
-    "median": 0.12,
-    "p95": 0.165
+    "p05": 0.08,
+    "median": 0.121,
+    "p95": 0.168
    },
    "openai_coverage_same_firms": {
-    "p05": 0.153,
-    "median": 0.231,
-    "p95": 0.324
+    "p05": 0.157,
+    "median": 0.232,
+    "p95": 0.326
    },
    "anthropic_coverage_same_firms": {
-    "p05": 0.101,
+    "p05": 0.102,
     "median": 0.165,
-    "p95": 0.226
+    "p95": 0.227
    },
    "effective_buyers_nvidia": {
-    "p05": 4.526,
-    "median": 6.153,
-    "p95": 7.809
+    "p05": 4.573,
+    "median": 6.121,
+    "p95": 7.908
    },
    "effective_buyers_amd": {
-    "p05": 1.948,
-    "median": 3.138,
-    "p95": 4.59
+    "p05": 1.987,
+    "median": 3.094,
+    "p95": 4.658
    },
    "effective_buyers_broadcom": {
-    "p05": 1.214,
-    "median": 1.526,
-    "p95": 2.361
+    "p05": 1.231,
+    "median": 1.555,
+    "p95": 2.431
    },
    "effective_buyers_cerebras": {
     "p05": 1.222,
-    "median": 1.304,
-    "p95": 1.413
+    "median": 1.301,
+    "p95": 1.416
    },
    "effective_buyers_oracle": {
-    "p05": 1.092,
-    "median": 1.135,
+    "p05": 1.093,
+    "median": 1.136,
     "p95": 1.202
    },
    "effective_buyers_coreweave": {
-    "p05": 2.68,
-    "median": 3.976,
-    "p95": 5.328
+    "p05": 2.711,
+    "median": 4.003,
+    "p95": 5.229
    },
    "effective_buyers_nscale": {
-    "p05": 1.137,
-    "median": 1.813,
-    "p95": 2.077
+    "p05": 1.141,
+    "median": 1.818,
+    "p95": 2.076
    },
    "effective_buyers_nebius": {
-    "p05": 1.945,
-    "median": 2.064,
-    "p95": 2.191
+    "p05": 1.948,
+    "median": 2.06,
+    "p95": 2.177
    }
   },
   "H5_impute": {
    "labs_share_of_purchases": {
-    "p05": 0.252,
-    "median": 0.292,
-    "p95": 0.345
+    "p05": 0.253,
+    "median": 0.296,
+    "p95": 0.351
    },
    "roundtrip_share_of_purchases": {
-    "p05": 0.024,
-    "median": 0.029,
+    "p05": 0.025,
+    "median": 0.03,
     "p95": 0.035
    },
    "roundtrip_share_of_investments": {
-    "p05": 0.539,
-    "median": 0.596,
-    "p95": 0.674
+    "p05": 0.536,
+    "median": 0.597,
+    "p95": 0.671
    },
    "fci_all_money": {
     "p05": 0.015,
@@ -633,82 +633,82 @@
     "p95": 0.007
    },
    "leontief_multiplier": {
-    "p05": 1.624,
-    "median": 1.769,
-    "p95": 1.919
+    "p05": 1.633,
+    "median": 1.779,
+    "p95": 1.936
    },
    "effective_buyers": {
-    "p05": 9.329,
-    "median": 11.794,
-    "p95": 14.199
+    "p05": 9.056,
+    "median": 11.469,
+    "p95": 13.85
    },
    "openai_coverage_all": {
-    "p05": 0.077,
-    "median": 0.102,
+    "p05": 0.078,
+    "median": 0.103,
     "p95": 0.13
    },
    "anthropic_coverage_all": {
-    "p05": 0.078,
-    "median": 0.122,
-    "p95": 0.169
+    "p05": 0.079,
+    "median": 0.121,
+    "p95": 0.166
    },
    "openai_coverage_same_firms": {
-    "p05": 0.155,
-    "median": 0.233,
-    "p95": 0.328
+    "p05": 0.157,
+    "median": 0.232,
+    "p95": 0.325
    },
    "anthropic_coverage_same_firms": {
-    "p05": 0.103,
-    "median": 0.165,
-    "p95": 0.227
+    "p05": 0.1,
+    "median": 0.164,
+    "p95": 0.226
    },
    "effective_buyers_nvidia": {
-    "p05": 4.669,
-    "median": 6.444,
-    "p95": 8.384
+    "p05": 4.748,
+    "median": 6.432,
+    "p95": 8.276
    },
    "effective_buyers_amd": {
-    "p05": 2.069,
-    "median": 3.437,
-    "p95": 5.345
+    "p05": 2.019,
+    "median": 3.406,
+    "p95": 5.356
    },
    "effective_buyers_broadcom": {
-    "p05": 1.229,
-    "median": 1.535,
-    "p95": 2.379
+    "p05": 1.232,
+    "median": 1.551,
+    "p95": 2.391
    },
    "effective_buyers_cerebras": {
-    "p05": 1.138,
-    "median": 1.801,
-    "p95": 2.769
+    "p05": 1.125,
+    "median": 1.784,
+    "p95": 2.775
    },
    "effective_buyers_oracle": {
-    "p05": 1.102,
-    "median": 1.16,
-    "p95": 1.871
+    "p05": 1.094,
+    "median": 1.136,
+    "p95": 1.2
    },
    "effective_buyers_coreweave": {
-    "p05": 2.641,
-    "median": 3.961,
-    "p95": 5.295
+    "p05": 2.741,
+    "median": 3.97,
+    "p95": 5.259
    },
    "effective_buyers_nscale": {
-    "p05": 1.146,
-    "median": 1.809,
+    "p05": 1.153,
+    "median": 1.815,
     "p95": 2.074
    },
    "effective_buyers_nebius": {
-    "p05": 1.384,
-    "median": 2.868,
-    "p95": 4.387
+    "p05": 1.368,
+    "median": 2.779,
+    "p95": 4.317
    }
   }
  },
  "network": {
-  "nodes": 589,
-  "edges_distinct_pairs": 1345,
-  "density": 0.003883556818313064,
-  "reciprocity": 0.12639405204460966,
+  "nodes": 622,
+  "edges_distinct_pairs": 1388,
+  "density": 0.0035934158679859786,
+  "reciprocity": 0.1239193083573487,
   "largest_scc_size": 111,
   "largest_scc": [
    "alchip",
@@ -823,26 +823,26 @@
    "zhipu",
    "zyphra"
   ],
-  "components_undirected": 4,
+  "components_undirected": 5,
   "top_degree": {
-   "nvidia": 198,
-   "google": 78,
-   "amazon": 74,
-   "microsoft": 67,
-   "tsmc": 63,
+   "nvidia": 205,
+   "google": 79,
+   "amazon": 75,
+   "microsoft": 68,
+   "tsmc": 65,
    "amd": 61,
-   "openai": 50,
-   "samsung": 48
+   "openai": 52,
+   "samsung": 49
   },
   "top_betweenness": {
-   "nvidia": 0.121,
+   "nvidia": 0.119,
    "tsmc": 0.031,
-   "amazon": 0.031,
-   "google": 0.025,
+   "amazon": 0.029,
    "openai": 0.024,
-   "amd": 0.023,
-   "microsoft": 0.022,
-   "samsung": 0.019
+   "google": 0.023,
+   "amd": 0.021,
+   "microsoft": 0.021,
+   "samsung": 0.018
   }
  },
  "exposure_top": {
@@ -889,7 +889,7 @@
    "labs_over_value_mid": 2.778,
    "labs_over_value_low": 0.0,
    "labs_share_of_inflow": 0.999,
-   "all_over_value_mid": 2.78
+   "all_over_value_mid": 2.782
   },
   "coreweave": {
    "inflow_labs_mid": 26.9,
@@ -907,7 +907,7 @@
    "labs_over_value_mid": 0.951,
    "labs_over_value_low": 0.951,
    "labs_share_of_inflow": 0.97,
-   "all_over_value_mid": 0.98
+   "all_over_value_mid": 0.981
   },
   "cerebras": {
    "inflow_labs_mid": 10.0,
@@ -986,20 +986,20 @@
   "H1": {
    "H": 1.0,
    "labs_bn": 1984.594,
-   "others_bn": 1591.221,
-   "undisclosed_nonlab_purchases": 127.0,
-   "mean_needed_per_undisclosed_bn": 3.097,
-   "median_disclosed_nonlab_bn": 0.249,
-   "p90_disclosed_nonlab_bn": 3.1
+   "others_bn": 1595.535,
+   "undisclosed_nonlab_purchases": 116.0,
+   "mean_needed_per_undisclosed_bn": 3.354,
+   "median_disclosed_nonlab_bn": 0.2,
+   "p90_disclosed_nonlab_bn": 3.0
   },
   "H5": {
    "H": 5.0,
    "labs_bn": 2114.614,
-   "others_bn": 3917.788,
-   "undisclosed_nonlab_purchases": 127.0,
+   "others_bn": 3937.495,
+   "undisclosed_nonlab_purchases": 116.0,
    "mean_needed_per_undisclosed_bn": 0.0,
-   "median_disclosed_nonlab_bn": 0.792,
-   "p90_disclosed_nonlab_bn": 10.0
+   "median_disclosed_nonlab_bn": 0.7,
+   "p90_disclosed_nonlab_bn": 9.46
   }
  },
  "labs_balance": {
@@ -1039,50 +1039,50 @@
  },
  "roundtrip_variants": {
   "yearly": {
-   "published_duration_promises_bn": 1184.452,
+   "published_duration_promises_bn": 1184.484,
    "roundtrip_share_default_3y": 0.089,
    "roundtrip_share_default_5y": 0.105,
    "receipts_per_year_bn": {
-    "nvidia": 196.18,
+    "nvidia": 196.181,
     "broadcom": 86.2,
-    "tsmc": 79.99,
+    "tsmc": 80.046,
     "microsoft": 71.575,
     "skhynix": 65.05,
-    "oracle": 63.745,
+    "oracle": 63.767,
     "samsung": 49.518,
     "amd": 41.961,
     "amazon": 39.064,
     "musk": 37.089,
-    "google": 34.968,
-    "anthropic": 26.311,
+    "google": 35.043,
+    "anthropic": 26.471,
     "asml": 23.75,
     "foxconn": 17.35,
     "coreweave": 16.062
    },
-   "roundtrip_share_default_8y": 0.112
+   "roundtrip_share_default_8y": 0.111
   },
   "nvidia_guarantee_bn": 105.0,
   "roundtrip_share_with_nvidia_guarantee": 0.087
  },
  "states": {
-  "flows": 363,
-  "current": 344,
+  "flows": 364,
+  "current": 345,
   "by_type_bn_mid": {
-   "equity_or_commitment": 684.523,
+   "equity_or_commitment": 684.528,
    "national_purchases": 124.18,
    "portfolio": 347.473,
    "public_purchase": 11.237,
    "subsidy": 88.064
   },
   "by_type_n": {
-   "equity_or_commitment": 155,
+   "equity_or_commitment": 156,
    "national_purchases": 10,
    "portfolio": 37,
    "public_purchase": 52,
    "subsidy": 83
   },
   "by_type_disclosed": {
-   "equity_or_commitment": 149,
+   "equity_or_commitment": 150,
    "national_purchases": 10,
    "portfolio": 34,
    "public_purchase": 46,
@@ -1114,48 +1114,48 @@
   ]
  },
  "amount_nature": {
-  "total_bn": 3958.993,
+  "total_bn": 3963.336,
   "by_nature_bn": {
-   "paid": 802.004,
-   "committed": 2907.24,
-   "announced": 249.749
+   "paid": 805.429,
+   "committed": 2908.155,
+   "announced": 249.752
   },
   "by_nature_n": {
-   "paid": 905,
-   "committed": 454,
-   "announced": 88
+   "paid": 941,
+   "committed": 464,
+   "announced": 85
   },
   "by_nature_and_kind_bn": {
    "purchase": {
-    "paid": 527.311,
-    "committed": 2802.58,
-    "announced": 245.924
+    "paid": 530.712,
+    "committed": 2803.489,
+    "announced": 245.927
    },
    "investment": {
-    "paid": 274.693,
-    "committed": 104.66,
+    "paid": 274.717,
+    "committed": 104.666,
     "announced": 3.825
    }
   },
   "ceiling_bn": 701.771,
-  "estimated_bn": 2386.44,
-  "yearly_bn": 614.147,
-  "undisclosed_n": 127,
+  "estimated_bn": 2390.755,
+  "yearly_bn": 617.995,
+  "undisclosed_n": 116,
   "crosstab_bn": {
    "paid": {
     "ceiling": 28.843,
-    "estimated": 563.116,
-    "yearly": 466.357
+    "estimated": 566.512,
+    "yearly": 469.751
    },
    "committed": {
     "ceiling": 547.578,
-    "estimated": 1660.125,
-    "yearly": 118.612
+    "estimated": 1661.041,
+    "yearly": 119.064
    },
    "announced": {
     "ceiling": 125.35,
-    "estimated": 163.199,
-    "yearly": 29.177
+    "estimated": 163.202,
+    "yearly": 29.181
    }
   }
  }

@@ -89,6 +89,8 @@ def same_json(published: bytes, recomputed: bytes) -> bool:
             return abs(a - b) <= ulp or math.isclose(a, b, rel_tol=1e-9)
         if isinstance(a, int) and isinstance(b, Decimal) and not isinstance(a, bool):
             return same(b, a)
+        if isinstance(a, float) and isinstance(b, float) and math.isnan(a) and math.isnan(b):
+            return True
         return a == b and type(a) is type(b)
     return same(json.loads(published, parse_float=Decimal), json.loads(recomputed, parse_float=Decimal))
 
