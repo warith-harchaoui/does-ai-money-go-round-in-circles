@@ -29,6 +29,13 @@ and figure recomputed. The issue is closed with the commit that brings the flow 
 read as a proposal and copied in by hand. Fixes to the code, the docs or the figures' text are welcome as pull
 requests. Please run `make check` first.
 
+### Logos in figures
+
+When a figure contains two or more logos, give logos with the same role comparable visual weight, including across
+rows and panels. Use the shared sizing in [`src/csai/marks.py`](src/csai/marks.py), which measures the area and
+density of the visible ink and preserves each logo’s proportions. Check the balance in the rendered figure at its
+display size, including the phone version when available.
+
 ## Français
 
 Les données s'enrichissent de ce que trouvent les lecteurs. Deux aides comptent le plus :
@@ -53,3 +60,11 @@ puis les mesures et les figures sont recalculées. Le ticket est fermé par le c
 **Pull requests.** Les tables de `data/` sont exportées des fichiers de travail de l'étude : une pull request qui
 les modifie est lue comme une proposition et reportée à la main. Les corrections du code, de la documentation ou des
 textes des figures sont bienvenues en pull request. Lancez d'abord `make check`.
+
+### Logos dans les figures
+
+Dès qu’une figure comporte au moins deux logos, donnez un poids visuel comparable à ceux qui jouent le même rôle,
+y compris d’une rangée ou d’un panneau à l’autre. Utilisez le dimensionnement commun de
+[`src/csai/marks.py`](src/csai/marks.py), qui tient compte de la surface et de la densité de l’encre visible et
+préserve les proportions de chaque logo. Vérifiez l’équilibre sur la figure à sa taille d’affichage, y compris en
+version mobile lorsqu’elle existe.
