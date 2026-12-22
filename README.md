@@ -10,7 +10,7 @@
 <p align="center"><em>The AI money loop is open: purchases (blue, $3,680 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
-data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->1,254<!-- /n -->
+data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->1,273<!-- /n -->
 companies and funds in 55 countries, along with the governments that fund AI. The tables reflect the census update
 of 22 December 2026, following version 2.0.0.
 
@@ -33,7 +33,7 @@ repository:
 
 ## What the data says, in one paragraph
 
-The dataset holds <!-- n:flows_companies -->2,579<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,325<!-- /n --> of them current on 22 December 2026. Another <!-- n:flows_states -->390<!-- /n --> flows
+The dataset holds <!-- n:flows_companies -->2,598<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,344<!-- /n --> of them current on 22 December 2026. Another <!-- n:flows_states -->390<!-- /n --> flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.6% of the
 $3,680 billion of current purchases. Two AI labs, OpenAI and Anthropic, account for 54.7% of these purchases.
@@ -43,7 +43,7 @@ estimated or not disclosed.
 
 ## The census
 
-The study follows <!-- n:nodes -->1,254<!-- /n --> companies and funds in 55 countries across the study's 18 zones.
+The study follows <!-- n:nodes -->1,273<!-- /n --> companies and funds in 55 countries across the study's 18 zones.
 The United States accounts for 494, Europe 190 and China 185, including Hong Kong. The latest additions include
 companies headquartered in South Africa, New Zealand, Bangladesh and Cyprus. Each company keeps both its country and its
 study zone. A study zone is a country or a group of countries that the search covered as one batch.
@@ -151,14 +151,14 @@ GitHub shows every CSV file listed next as a searchable table: click its name to
 
 | table | rows | what it holds |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2,579<!-- /n --> | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2,598<!-- /n --> | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
 | [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->390<!-- /n --> | every flow between a government (or a public fund) and a company |
-| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1,254<!-- /n --> | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
-| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1,254<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
-| [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2,682<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
-| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2,969<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->687<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
-| [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->1,598<!-- /n --> | archived copies of the sources (Wayback Machine), filled one request at a time |
+| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1,273<!-- /n --> | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
+| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1,273<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
+| [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2,695<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2,988<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->701<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
+| [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->2,060<!-- /n --> | archived copies of the sources (Wayback Machine), filled one request at a time |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->413<!-- /n --> | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | <!-- n:debt_tranches -->408<!-- /n --> | bond tranches copied from the pricing term sheets and issue notices |
