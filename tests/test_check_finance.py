@@ -59,3 +59,12 @@ def test_fund_loan_beside_its_investment_is_a_warning():
     problems, warnings = check_data.finance_rules(
         NODES, f, loans(("D1", "fund_credit", "openai"), ("D2", "bank_x", "openai")), LENDERS)
     assert problems == [] and len(warnings) == 1 and "D1" in warnings[0] and "D2" not in warnings[0]
+
+
+def test_state_fund_written_twice_warns():
+    """A state fund's investment in both flows_states.csv and flows_companies.csv is flagged."""
+    f = pd.DataFrame([{"flow_id": "C1", "source": "fund", "target": "co", "kind": "investment", "year": 2026,
+                       "amount_text_en": "1"}])
+    fs = pd.DataFrame([{"vehicle": "fund", "company": "co", "year": 2026, "amount_text_en": "1"}])
+    _, warnings = check_data.finance_rules(NODES, f, loans(), LENDERS, fs)
+    assert any("written twice" in w for w in warnings)

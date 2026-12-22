@@ -56,3 +56,13 @@ def test_flow_and_debt_ids_are_not_companies():
         assert evidence_tables.FLOW_OR_DEBT_ID.match(i)
     for i in ("crusoe", "dominion", "goldman_sachs", "c3_ai", "d_matrix"):
         assert not evidence_tables.FLOW_OR_DEBT_ID.match(i)
+
+
+def test_portee_later_batch_wins(tmp_path, monkeypatch):
+    """portee.csv gives a quotation's scope, the later batch of the order winning, an unknown value left out."""
+    for lot, rows in (("a", "C1,link\nC2,amount\n"), ("b", "C1,input\nC3,other\n")):
+        (tmp_path / lot).mkdir()
+        (tmp_path / lot / "portee.csv").write_text("flow_id,quote_of\n" + rows, encoding="utf-8")
+    monkeypatch.setattr(evidence_tables, "ENR", tmp_path)
+    monkeypatch.setattr(evidence_tables, "lot_order", lambda: ["a", "b"])
+    assert evidence_tables.portee() == {"C1": "input", "C2": "amount"}

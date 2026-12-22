@@ -43,7 +43,7 @@ estimated or not disclosed.
 
 ## The census
 
-The study follows <!-- n:nodes -->1,207<!-- /n --> companies in 16 study zones and 40 countries. The United States
+The study follows <!-- n:nodes -->1,207<!-- /n --> companies in 18 study zones and 54 countries. The United States
 counts 210, China 130 (Hong Kong included), Europe 112, Japan 69, Taiwan 69, South Korea 47, India 16, Israel 15,
 Canada 14, the Gulf 12, Singapore 12, Southeast Asia 9, Australia 8, Latin America 6 (Brazil only), Russia 2,
 Turkey 1. No company passes the threshold in Africa, New Zealand or Central Asia. Each company keeps both its
@@ -134,9 +134,12 @@ both. Shares are computed on the number of flows, not on dollars.
 | Gulf | 45 | 18% | 78% | 4% | 16% |
 | Singapore | 27 | 15% | 85% | 0% | 22% |
 | Southeast Asia | 17 | 12% | 88% | 0% | 29% |
-| Australia | 36 | 17% | 83% | 0% | 47% |
+| Australia and New Zealand | 36 | 17% | 83% | 0% | 47% |
 | Latin America | 12 | 0% | 100% | 0% | 8% |
 | Russia, Turkey | 3 | 0% | 100% | 0% | 0% |
+| South Asia | 0 | 0% | 0% | 0% | 0% |
+| Middle East and Central Asia | 0 | 0% | 0% | 0% | 0% |
+| Africa | 0 | 0% | 0% | 0% | 0% |
 | **all flows** | **2,525** | **10%** | **84%** | **5%** | **22%** |
 
 Read on 21 December 2026 from `data/flows_companies.csv` and `data/nodes.csv`. In numbers of rows, SEC filings are

@@ -1,18 +1,18 @@
 {
-  "relations": 1461,
-  "rows_both_directions": 2922,
-  "exposed_buyers_on_sellers": 1195,
-  "exposed_sellers_on_clients": 218,
+  "relations": 1504,
+  "rows_both_directions": 3008,
+  "exposed_buyers_on_sellers": 1238,
+  "exposed_sellers_on_clients": 219,
   "orders_of_magnitude": {
     "buyer_on_seller": {
       "-1": 266,
-      "0": 552,
-      "1": 458,
-      "2": 185
+      "0": 558,
+      "1": 477,
+      "2": 203
     },
     "seller_on_client": {
-      "-1": 1245,
-      "0": 215,
+      "-1": 1287,
+      "0": 216,
       "1": 0,
       "2": 1
     }
@@ -57,14 +57,14 @@
     {
       "scenario": "us_cloud_cut_eu",
       "description": "US cloud cut for European clients",
-      "relations_cut": 34,
-      "dependants": "almawave, arm, asml, bfl, bosch, browserstack, capgemini, datasnipper, devoteam, ecovadis, elastic, experian, general_intuition, globant, jetbrains, latent_labs, lovable, mews, mistral, novartis, parloa, poolside, sap, synthesia, temenos, tractable, visma, wayve",
-      "exposed_p50": 34,
-      "exposed_in_90pct_draws": 34,
-      "ratio_p50_median": 298.7414728244,
+      "relations_cut": 39,
+      "dependants": "almawave, arm, asml, bfl, bosch, browserstack, capgemini, datasnipper, devoteam, ecovadis, elastic, experian, general_intuition, globant, jetbrains, kyivstar, latent_labs, lovable, mews, mistral, novartis, odoo, parloa, poolside, proximus, sap, synthesia, temenos, tractable, visma, vodafone, wayve",
+      "exposed_p50": 39,
+      "exposed_in_90pct_draws": 39,
+      "ratio_p50_median": 299.1638951031,
       "ratio_p50_min": 82.435026444,
-      "ratio_p50_max": 307.2317290674,
-      "deprivation_p50_median_days": 297.7414728244
+      "ratio_p50_max": 309.2654826827,
+      "deprivation_p50_median_days": 298.1638951031
     }
   ],
   "backlog_allocation": {
@@ -73,7 +73,7 @@
     "revenue_share": 1
   },
   "allocation_sensitivity": {
-    "seller_relations": 57,
+    "seller_relations": 58,
     "above_1_hierarchy": 3,
     "above_1_equal": 1
   },

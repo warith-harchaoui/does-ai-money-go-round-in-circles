@@ -43,7 +43,7 @@ médiane. Chaque nombre est marqué publié, estimé ou non communiqué.
 
 ## Le recensement
 
-L'étude suit <!-- n:nodes -->1 207<!-- /n --> entreprises dans 16 zones d'étude et 40 pays. Les États-Unis en
+L'étude suit <!-- n:nodes -->1 207<!-- /n --> entreprises dans 18 zones d'étude et 54 pays. Les États-Unis en
 comptent 210, la Chine 130 (Hong Kong compris), l'Europe 112, le Japon 69, Taïwan 69, la Corée du Sud 47, l'Inde 16,
 Israël 15, le Canada 14, le Golfe 12, Singapour 12, l'Asie du Sud-Est 9, l'Australie 8, l'Amérique latine 6 (le
 Brésil seul), la Russie 2 puis la Turquie 1. Aucune entreprise ne passe le seuil en Afrique, en Nouvelle-Zélande ni
@@ -143,9 +143,12 @@ dollars.
 | Golfe | 45 | 18 % | 78 % | 4 % | 16 % |
 | Singapour | 27 | 15 % | 85 % | 0 % | 22 % |
 | Asie du Sud-Est | 17 | 12 % | 88 % | 0 % | 29 % |
-| Australie | 36 | 17 % | 83 % | 0 % | 47 % |
+| Australie et Nouvelle-Zélande | 36 | 17 % | 83 % | 0 % | 47 % |
 | Amérique latine | 12 | 0 % | 100 % | 0 % | 8 % |
 | Russie, Turquie | 3 | 0 % | 100 % | 0 % | 0 % |
+| Asie du Sud | 0 | 0% | 0% | 0% | 0% |
+| Moyen-Orient et Asie centrale | 0 | 0% | 0% | 0% | 0% |
+| Afrique | 0 | 0% | 0% | 0% | 0% |
 | **tous les flux** | **2 525** | **10 %** | **84 %** | **5 %** | **22 %** |
 
 Lu le 21 décembre 2026 dans `data/flows_companies.csv` et `data/nodes.csv`. En nombre de lignes, les dépôts à la SEC

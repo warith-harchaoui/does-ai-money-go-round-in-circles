@@ -66,8 +66,10 @@ DATE_KINDS = {"announced", "signed", "closed", "filed", "reported", "awarded"}
 # Study zones of nodes.csv (``region``) with their English label (``region_en``).
 REGIONS = {"usa": "USA", "canada": "Canada", "amerique_latine": "Latin America", "europe": "Europe", "golfe": "Gulf",
            "inde": "India", "chine": "China", "taiwan": "Taiwan", "coree": "South Korea", "japon": "Japan",
-           "singapour": "Singapore", "asie_sud_est": "Southeast Asia", "israel": "Israel", "australie": "Australia",
-           "russie": "Russia", "turquie": "Turkey"}
+           "singapour": "Singapore", "asie_sud_est": "Southeast Asia", "israel": "Israel", "australie": "Australia and New Zealand",
+           "russie": "Russia", "turquie": "Turkey",
+           # zones of the countries outside the first sixteen (decision 92, 22/12/2026)
+           "asie_sud": "South Asia", "moyen_orient": "Middle East and Central Asia", "afrique": "Africa"}
 # Layers of the AI stack (``layer``) with their French label (``layer_fr``), then the funds and asset managers, whose
 # money comes from their own investors (decision 82 of the census).
 LAYERS = {"hardware": "matériel", "compute": "calcul", "models": "modèles", "uses": "usages", "finance": "finance"}
@@ -385,7 +387,8 @@ def repeated_pairs() -> None:
                             f"without a named round: {list(g.flow_id)}")
 
 
-def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.DataFrame) -> tuple[list, list]:
+def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.DataFrame,
+                  fs: pd.DataFrame | None = None) -> tuple[list, list]:
     """Check the flows and the loans of the funds and asset managers (``finance`` layer, decision 82 of the census).
 
     Parameters
@@ -398,6 +401,9 @@ def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.
         ``debt/instruments.csv``, with ``debt_id``, ``lender_id`` and ``final_borrower``.
     lend : pandas.DataFrame
         ``debt/lenders.csv``, with ``lender_id`` and ``dataset_node``.
+    fs : pandas.DataFrame, optional
+        ``flows_states.csv``, with ``vehicle``, ``company``, ``year`` and ``amount_text_en``: a fund held by a state
+        writes its money there under its vehicle (decision 90 of the census).
 
     Returns
     -------
@@ -407,7 +413,10 @@ def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.
     warnings : list of str
         A loan of ``debt/instruments.csv`` whose lender is a fund (through ``dataset_node``) while an investment flow
         runs from that fund to the same borrower: a loan stays in the debt files and is never written again as a flow,
-        so the pair is to be read, to make sure the flow holds only equity.
+        so the pair is to be read, to make sure the flow holds only equity. Also a state fund's investment written
+        both in ``flows_states.csv`` (under its vehicle) and in ``flows_companies.csv`` (as source), same company,
+        year and amount: the money would count twice. A fund named only in the note of another lender's line is not
+        seen by this check.
     """
     fund = set(n.id[n.layer == "finance"])
     bad = f[(f.kind == "purchase") & (f.source.isin(fund) | f.target.isin(fund))]
@@ -421,6 +430,12 @@ def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.
     twice = loans[[(a, b) in equity for a, b in zip(loans.fund, loans.final_borrower)]]
     warnings_ = [f"debt/instruments.csv: loan of a fund that also invests in the borrower through a flow, check the "
                  f"flow holds only equity in {list(twice.debt_id)[:10]}"] if len(twice) else []
+    if fs is not None:
+        both = set(zip(fs.vehicle, fs.company, fs.year.astype(str), fs.amount_text_en)) & \
+            set(zip(f.source, f.target, f.year.astype(str), f.amount_text_en))
+        both = [x for x in both if x[0] in fund]
+        if both:
+            warnings_.append(f"flows_states.csv and flows_companies.csv: state fund investment written twice {both[:5]}")
     return problems, warnings_
 
 
@@ -643,7 +658,8 @@ if __name__ == "__main__":
     debt_links(set(n.id))
     p_, w_ = finance_rules(n, pd.read_csv(ROOT / "data" / "flows_companies.csv"),
                            pd.read_csv(ROOT / "data" / "debt" / "instruments.csv"),
-                           pd.read_csv(ROOT / "data" / "debt" / "lenders.csv"))
+                           pd.read_csv(ROOT / "data" / "debt" / "lenders.csv"),
+                           pd.read_csv(ROOT / "data" / "flows_states.csv"))
     problems.extend(p_)
     warnings.extend(w_)
     overrides()

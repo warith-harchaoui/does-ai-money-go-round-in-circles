@@ -942,6 +942,33 @@ def net_of_tranches(s: pd.DataFrame, col: str) -> pd.DataFrame:
     return s
 
 
+def state_fund_investments(fs: pd.DataFrame, nodes: pd.DataFrame) -> dict:
+    """Sum the current investments of the funds held by a state, written under their vehicle in ``flows_states.csv``.
+
+    A fund held by a state (Temasek, GIC, QIA, MGX, the Chinese Big Fund…) keeps its money in ``flows_states.csv``, its
+    node id being its vehicle id, and never a second time in ``flows_companies.csv`` (decision 90 of the census). These
+    rows stay in the public-money measures as before; this function only adds them to the ``finance`` block.
+
+    Parameters
+    ----------
+    fs : pandas.DataFrame
+        Flows between states and companies (``flows_states.csv``).
+    nodes : pandas.DataFrame
+        The companies, with ``id`` and ``layer``.
+
+    Returns
+    -------
+    dict
+        ``state_fund_investments_current`` (count of current investments from a state to a company whose vehicle is a
+        node of the finance layer), ``state_fund_investments_disclosed`` (how many of them are disclosed) and
+        ``state_fund_bn_mid_H1`` (their mid value at H = 1, billions of US dollars).
+    """
+    funds = set(nodes.loc[nodes.layer == FINANCE, "id"])
+    r = fs[(fs.kind == "investment") & fs.current & (fs.direction == "pays_vers_entreprise") & fs.vehicle.isin(funds)]
+    return {"state_fund_investments_current": len(r), "state_fund_investments_disclosed": int(r.disclosed.sum()),
+            "state_fund_bn_mid_H1": float(value(r, "mid", 1).sum())}
+
+
 def states(fs: pd.DataFrame, nodes: pd.DataFrame, exposed: list[str]) -> dict:
     """Tabulate the current public money: by type, by type and layer, by country, and to the exposed firms.
 
@@ -1083,6 +1110,10 @@ def main() -> None:
     out["finance"] = {"nodes": int((nodes.layer == FINANCE).sum()), "investments_current": len(inv_f),
                       "investments_disclosed": int(inv_f.disclosed.sum()),
                       "bn_mid_H1": num(value(inv_f, "mid", 1).sum())}
+    # the funds held by a state keep their rows in flows_states.csv under their vehicle (decision 90): added here only
+    sf = state_fund_investments(fs, nodes)
+    out["finance"].update({k: num(v) if isinstance(v, float) else v for k, v in sf.items()})
+    out["finance"]["bn_mid_H1_all"] = num(value(inv_f, "mid", 1).sum() + sf["state_fund_bn_mid_H1"])
 
     # Monte Carlo
     mcs = {}

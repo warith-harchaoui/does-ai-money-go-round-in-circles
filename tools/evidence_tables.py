@@ -748,15 +748,35 @@ def quote_of(row: dict, checks: list[dict]) -> tuple[str, str]:
     return re.sub(r"\s+", " ", best).strip(), ""
 
 
+def portee() -> dict:
+    """What a quotation proves, written by a batch when no check gives it (``portee.csv``: flow_id, quote_of).
+
+    Returns
+    -------
+    dict
+        ``flow_id`` -> ``amount``, ``link`` or ``input``, the batches read in the order of ``ordre_des_lots.txt``, a later
+        one winning.
+    """
+    out = {}
+    for lot in lot_order():
+        for r in read(ENR / lot / "portee.csv"):
+            if r.get("quote_of", "") in ("amount", "link", "input"):
+                out[r["flow_id"]] = r["quote_of"]
+    return out
+
+
 def flows_evidence() -> list[dict]:
     """Rows of data/flows_evidence.csv, company flows first, then public-money flows."""
-    ver, keys = verifications(), node_keys()
+    ver, keys, scopes = verifications(), node_keys(), portee()
     rows = []
     for name in ("flows_companies.csv", "flows_states.csv"):
         for r in read(DATA / name):
             ch = ver.get(r["flow_id"], [])
             last = ch[-1] if ch else None
             quote, scope = quote_of(r, ch)
+            # a quotation whose check gives no scope takes the one a batch wrote in portee.csv
+            if quote and not scope:
+                scope = scopes.get(r["flow_id"], "")
             rows.append({"flow_id": r["flow_id"], "source_type": source_type(r["source_url"], r["proof"], keys),
                          "quote": quote, "quote_of": scope,
                          "verification": VERDICTS.get(last["verdict"], last["verdict"]) if last else "not_checked",

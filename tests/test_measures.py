@@ -190,3 +190,15 @@ def test_layer_matrix_has_a_finance_row():
     assert mat.loc["finance", "models"] == pytest.approx(6.0)
     assert mat.loc["hardware", "models"] == pytest.approx(4.0)
     assert mat.loc["finance"].sum() == pytest.approx(6.0)
+
+
+def test_state_fund_investments():
+    """A state fund's row under its vehicle counts in the finance block; a vehicle that is not a fund does not."""
+    nodes = pd.DataFrame({"id": ["f", "c", "g"], "layer": ["finance", "models", "compute"]})
+    row = dict(kind="investment", current=True, direction="pays_vers_entreprise", disclosed=True,
+               stock_mid=1.0, yearly_mid=0.0)
+    fs = pd.DataFrame([dict(row, vehicle="f", company="c"), dict(row, vehicle="etat", company="g", stock_mid=2.0)])
+    out = m.state_fund_investments(fs, nodes)
+    assert out["state_fund_investments_current"] == 1
+    assert out["state_fund_investments_disclosed"] == 1
+    assert out["state_fund_bn_mid_H1"] == pytest.approx(1.0)

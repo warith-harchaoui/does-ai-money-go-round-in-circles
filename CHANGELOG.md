@@ -7,8 +7,8 @@ A version is frozen on one date, the date its tables reflect. The counting rules
 ## 2.0.0, frozen on 20 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
-that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,207<!-- /n --> companies in 16 study zones
-and 40 countries, <!-- n:flows_companies -->2,525<!-- /n --> flows between companies
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,207<!-- /n --> companies in 18 study zones
+and 54 countries, <!-- n:flows_companies -->2,525<!-- /n --> flows between companies
 (<!-- n:flows_companies_current -->2,273<!-- /n --> current), <!-- n:flows_states -->369<!-- /n --> rows of public
 money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
 
@@ -149,7 +149,7 @@ date.
 ### Résumé en français
 
 Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
-passe le seuil écrit de sa couche. Elle en compte 1 207 dans 16 zones d'étude et 40 pays, avec leurs flux, l'argent public qu'elles
+passe le seuil écrit de sa couche. Elle en compte 1 207 dans 18 zones d'étude et 54 pays, avec leurs flux, l'argent public qu'elles
 reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
 consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
 Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La
