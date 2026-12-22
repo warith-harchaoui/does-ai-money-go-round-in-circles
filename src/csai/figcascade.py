@@ -27,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 
 from .i18n import tr
-from .svg import BLUE, INK, LAYER_COLOR, LIGHT, NEUTRAL, RED, RULE, RULE_SOFT, Svg, save, wrap
+from .svg import BLUE, INK, LAYER_COLOR, LIGHT, NEUTRAL, RED, RULE, RULE_SOFT, Svg, money_compact, save, wrap
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results" / "cascade"
@@ -202,7 +202,7 @@ def debt(lang: str) -> None:
         # own debt of the lab that stops paying; OpenAI paying half does not fail, so none is shown
         if sc != "openai_half":
             own = float(d[d["scenario"] == sc]["debt_of_failed_labs_mid"].iloc[0])
-            s.text(40, y + 34, t("own", x=_n(own, lang)), size=12.5, fill=NEUTRAL)
+            s.text(40, y + 34, t("own", x=money_compact(own, lang)), size=12.5, fill=NEUTRAL)
         for j, r in enumerate(REFI):
             row = d[(d["scenario"] == sc) & (d["refi"] == r)].iloc[0]
             cy = y + 60 + j * 26

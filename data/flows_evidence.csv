@@ -1787,11 +1787,11 @@ C1734,estimate,"The AI factory will run 13,750 Nvidia Vera CPUs and 27,500 Rubin
 C1735,estimate,ノエトラはソフトバンクやソニー、ホンダ、ファナックなど国内44社が、総額で100億円規模の資本金を拠出して共同設立された（各社がどんな割合で資本金を分担したかは不明）。,input,confirmed_second_reader,2026-12-22
 C1736,estimate,ノエトラはソフトバンクやソニー、ホンダ、ファナックなど国内44社が、総額で100億円規模の資本金を拠出して共同設立された（各社がどんな割合で資本金を分担したかは不明）。,input,confirmed_second_reader,2026-12-22
 C1737,estimate,"Officials on Monday said the plant is expected to cost about $1.6 billion to build, and eventually will include two power stations, each with 200 MW of generation capacity.",input,confirmed_second_reader,2026-12-22
-C1738,estimate,,,not_checked,
-C1739,estimate,,,filing_unreachable,2026-12-22
+C1738,estimate,construct three new modern and efficient combined cycle combustion turbine generation facilities,link,confirmed_second_reader,2026-12-22
+C1739,estimate,"Under the agreement, ET could supply up to 900 MMcf/d to three data centers.",input,confirmed_second_reader,2026-12-22
 C1740,estimate,"The power service commercial contract supporting the JV has been upsized to a total of approximately 900 megawatts (“MW”) of power generation capacity, compared to the previously announced 500 MW. The initial commercial contract tenor has been extended to seven years from six previously.",input,source_upgraded,2026-12-22
 C1741,estimate,"Xcel Energy says it will supply electricity to a new Google data center in Pine Island, Minnesota, and the deal includes nearly 2 gigawatts (GW) of clean energy and a 100-hour iron-air battery.",link,confirmed_second_reader,2026-12-22
-C1742,estimate,,,filing_unreachable,2026-12-22
+C1742,estimate,AEP Ohio will install onsite fuel cells at facilities operated by Amazon Web Services (AWS) and Cologix.,link,confirmed_filing,2026-12-22
 C1743,company_release,"Custom designed for NVIDIA GB200, CoolIT System’s NA2 coldplate loop ensures performance and reliability for your AI system.",link,confirmed_filing,2026-12-22
 C1744,estimate,"The tranche, which had participation from Google, Amazon, Nvidia, Intel, AMD, Qualcomm, IBM, Salesforce and Sound Ventures, values Hugging Face at $4.5 billion.",input,confirmed_second_reader,2026-12-22
 C1745,estimate,"The tranche, which had participation from Google, Amazon, Nvidia, Intel, AMD, Qualcomm, IBM, Salesforce and Sound Ventures, values Hugging Face at $4.5 billion.",input,confirmed_second_reader,2026-12-22
@@ -1834,9 +1834,9 @@ C1781,press,HD현대일렉트릭은 미국 에너지 전문회사인 '엑셀에�
 C1782,press,"현대일렉트릭은 미국 최대 전력회사 ‘아메리칸 일렉트릭 파워(American Electric Power)’와 총 1,062억 원 규모 배전용 패드변압기 3,500대 공급 계약을 체결했다고 31일 밝혔다.",link,confirmed_second_reader,2026-12-22
 C1783,estimate,外資 Aletheia 資本出具最新報告指出，光聖約 90% 營收來自 Google，是最直接受惠於 Google 快速擴張 AI 基礎建設與資料中心的成長標的,input,confirmed_second_reader,2026-12-22
 C1784,estimate,"Additionally, the company is deploying GitHub Copilot for 5000 developers which is expected to increase developer productivity by 35% to 40% within the organisation by democratising access to AI capabilities.",input,confirmed_filing,2026-12-22
-C1785,estimate,utilizzerà Oracle Cloud Infrastructure (OCI) per specifici carichi di lavoro di addestramento e inferenza di LLM,link,not_checked,
+C1785,estimate,will use Oracle Cloud Infrastructure (OCI) for specific LLM training and inference workloads,link,source_upgraded,2026-12-22
 C1786,company_release,"At its Capital Markets Day meeting with investors, Schneider Electric confirmed a $3 billion multi-year agreement with Compass Datcenters – one of Inc. Magazine’s 5000 fastest growing companies.",amount,confirmed_second_reader,2026-12-22
-C1787,estimate,364 fan coil Computer Room Air Handling (CRAH) units and 58 chillers,input,not_checked,
+C1787,estimate,364 fan coil Computer Room Air Handling (CRAH) units and 58 chillers,input,source_upgraded,2026-12-22
 C1788,estimate,엔씨소프트는 구글 클라우드 TPU(Tensor Processing Unit)를 기반으로 ‘바르코(VARCO) LLM’을 개발하고 학습 환경을 구축했다고 구글 클라우드가 밝혔다.,link,confirmed_second_reader,2026-12-22
 C1789,estimate,"Opera’s data cluster, based on the NVIDIA DGX SuperPOD™, features 31 NVIDIA DGX™ H100 systems powered by 248 NVIDIA H100 Tensor Core GPUs",input,confirmed_filing,2026-12-22
 C1790,estimate,"Opera’s selection was also based on other critical factors including competitive pricing, short lead times for deployment, high power density of 21kW/rack with the ability to provide three stable, independent power lines per rack.",input,confirmed_filing,2026-12-22
@@ -1859,9 +1859,9 @@ C1806,estimate,"With the addition of 2,176 NVIDIA Blackwell GPUs, Roche now oper
 C1807,estimate,"We deployed MHS across all three devices, using Claude to orchestrate the protocol and act as a central communication hub for the hardware.",input,confirmed_filing,2026-12-22
 C1808,estimate,We start with a total compute budget of 1.3M GPU hours on 40GB A100 GPUs.,input,confirmed_filing,2026-12-22
 C1809,estimate,"New investors joining the round include Nvidia, Illumina Ventures, Gradiant Corporation, and independent board member Bill Rastetter.",input,confirmed_second_reader,2026-12-22
-C1810,estimate,has selected Lambda to provide an NVIDIA HGX B200 cluster,link,confirmed_second_reader,2026-12-22
+C1810,estimate,has selected Lambda to provide an NVIDIA HGX B200 cluster,link,source_upgraded,2026-12-22
 C1811,press,"Adept, which still retains about a third of its employees, will receive around $25 million, while investors like Greylock and General Catalyst, who put $414 million into the company, will roughly recoup their investment.",amount,confirmed_second_reader,2026-12-22
-C1812,press,,,not_checked,
+C1812,press,"Amazon is facing scrutiny over its $380 million licensing deal with AI start-up Covariant, following a whistleblower’s complaint alleging that the transaction was structured to circumvent antitrust regulations, as first reported by The Washington Post .",amount,confirmed_second_reader,2026-12-22
 C1813,estimate,"Investors include Bezos Expeditions, BHP Ventures, Canaan Partners, Emerson Collective, Intel Capital, Khosla Ventures, NVentures (NVIDIA’s venture capital arm), Prysm, Temasek, and others.",input,confirmed_filing,2026-12-22
 C1814,estimate,"Investors include Bezos Expeditions, BHP Ventures, Canaan Partners, Emerson Collective, Intel Capital, Khosla Ventures, NVentures (NVIDIA’s venture capital arm), Prysm, Temasek, and others.",input,confirmed_filing,2026-12-22
 C1815,estimate,"Funding was led by N47 with participation from Sutter Hill Ventures LP and NVentures, the venture capital arm of Nvidia Corp.",input,confirmed_second_reader,2026-12-22
@@ -1884,15 +1884,15 @@ C1831,estimate,"The product is built around the Super Agent, which uses Claude t
 C1832,estimate,"Speak leverages OpenAI models to power its language learning curriculum across modalities such as audio and text, providing interactive speaking exercises, personalized tutors, and more.",link,confirmed_filing,2026-12-22
 C1833,estimate,"See how Cresta built Conductor, an agent that builds other agents, on the Claude Agent SDK, and how the team evaluates it with every new Claude model.",link,confirmed_filing,2026-12-22
 C1834,estimate,"GKE's ability to autoscale on multi-host Tensor Processing Units (TPUs), Google's specialized processing units for machine learning workloads, was critical to Moloco's success, allowing Moloco to harness TPUs at scale, resulting in significant enhancements in training speed and efficiency.",link,confirmed_filing,2026-12-22
-C1835,estimate,Seekr has entered a multi-year agreement with Oracle Cloud Infrastructure (OCI),link,confirmed_second_reader,2026-12-22
+C1835,estimate,Seekr has entered a multi-year agreement with Oracle Cloud Infrastructure (OCI),link,source_upgraded,2026-12-22
 C1836,estimate,Ambience trained its new AI model using OpenAI's reinforcement fine-tuning technology.,link,confirmed_second_reader,2026-12-22
 C1837,estimate,"Typeface is built with Azure OpenAI Service , which helps Typeface ensure that each company’s information is used only for their own model and not to train others.",link,source_upgraded,2026-12-22
 C1838,estimate,"By adopting Vertex AI, BigQuery, Gemini Pro, Imagen 3, and Veo 3 models, Typeface is helping customers modernize complex content marketing operations with agentic workflows while reducing production time and infrastructure costs.",link,confirmed_filing,2026-12-22
-C1839,estimate,,,filing_unreachable,2026-12-22
+C1839,estimate,We use OpenAI hosted on Azure as a service. Azure OpenAI service is SOC 2 compliant.,link,source_upgraded,2026-12-22
 C1840,estimate,"Today, we’re taking the next major step in that journey by announcing a groundbreaking integration: Bringing Google’s Gemini family of models to ThoughtSpot as the first in a series of AI integrations to enhance our platform’s extensibility.",link,confirmed_filing,2026-12-22
-C1841,estimate,,,filing_unreachable,2026-12-22
-C1842,estimate,,,filing_unreachable,2026-12-22
-C1843,estimate,,,filing_unreachable,2026-12-22
+C1841,estimate,"These agents run continuously for extended periods, drawing on models from Google, Anthropic , and OpenAI .",link,confirmed_second_reader,2026-12-22
+C1842,estimate,"These agents run continuously for extended periods, drawing on models from Google, Anthropic , and OpenAI .",link,confirmed_second_reader,2026-12-22
+C1843,estimate,"These agents run continuously for extended periods, drawing on models from Google, Anthropic , and OpenAI .",link,confirmed_second_reader,2026-12-22
 C1844,estimate,Claude consistently required the least human intervention to reach finished solutions.,link,confirmed_filing,2026-12-22
 C1845,estimate,"Zoom, the AI-first work platform, is bringing AI-driven collaboration and productivity to millions of users around the world, and uses Claude in addition to other third party models as part of their federated approach.",link,confirmed_filing,2026-12-22
 C1846,estimate,"GitLab, the most comprehensive DevSecOps platform, uses Claude to drive AI-powered features across their software development, deployment and security platform.",link,confirmed_filing,2026-12-22
@@ -1942,7 +1942,7 @@ C1889,estimate,That’s why one of Revolut’s largest AI applications is a FinC
 C1890,estimate,"Claude Code now runs on every engineering laptop, and Claude Cowork has spread organically across several business units.",link,confirmed_filing,2026-12-22
 C1891,estimate,"Irregular (formerly Pattern Labs) has emerged from stealth with $80 million in funding and contracts with some of the world’s leading AI labs, including OpenAI and Anthropic.",link,confirmed_second_reader,2026-12-22
 C1892,estimate,"Irregular (formerly Pattern Labs) has emerged from stealth with $80 million in funding and contracts with some of the world’s leading AI labs, including OpenAI and Anthropic.",link,confirmed_second_reader,2026-12-22
-C1893,estimate,,,filing_unreachable,2026-12-22
+C1893,estimate,Bring Vincent’s legal intelligence into Codex.,link,confirmed_filing,2026-12-22
 C1894,estimate,"As part of the collaboration, Insider One is leveraging OpenAI’s advanced large language models (LLMs) to strengthen the platform’s ability to analyze customer data, create segments, generate content and images, build customer journeys, support natural-language interactions across campaigns and workflows, and generate actionable insights, helping marketing and customer engagement teams move beyond reactive campaigns toward more proactive, AI-driven engagement strategies.",link,confirmed_filing,2026-12-22
 C1895,estimate,"Models like GPT-4o through Azure OpenAI Service generate human-like responses, improving the quality of customer interactions.",link,confirmed_filing,2026-12-22
 C1896,estimate,"“Building on our collaboration with DataSnipper, this launch highlights how Azure OpenAI can accelerate innovation in complex, regulated environments,” said Jaime De Mora, CTO Startups & Digital Natives at Microsoft EMEA.",link,confirmed_filing,2026-12-22
@@ -2030,14 +2030,14 @@ C1979,estimate,"Built with OpenAI o3, o3‑Pro, GPT‑4.1, and GPT‑5, Basis’
 C1980,estimate,"Preply uses OpenAI to launch AI-generated lesson summaries, providing personalized feedback and language learning exercises.",link,confirmed_filing,2026-12-22
 C1981,estimate,"As part of that work, Fanatics is launching an OpenAI-powered version of Shop the Look, which uses AI models to recommend coordinated merchandise to help fans complete their game-day outfits.",link,confirmed_filing,2026-12-22
 C1982,estimate,"Model ML uses OpenAI’s API platform, including GPT‑4.1, OpenAI o3, and the Agents SDK, to power its agents, automations, and internal tools.",link,confirmed_filing,2026-12-22
-C1983,estimate,,,filing_unreachable,2026-12-22
+C1983,estimate,"According to the bank, the system is equipped with “dozens” of Nvidia DGX H100 systems and Nvidia InfiniBand networking, and is based on the DGX SuperPOD reference architecture.",input,confirmed_second_reader,2026-12-22
 C1984,estimate,"Today, we’re announcing an expanded strategic partnership with Google Cloud to power generative AI experiences within My AI, our AI-powered chatbot and one of the largest consumer chatbots available today.",link,confirmed_filing,2026-12-22
 C1985,estimate,"Workday builds with Claude, too. Workday has rolled out Claude Enterprise, with plans to start to leverage Cowork.",link,confirmed_filing,2026-12-22
 C1986,estimate,"In addition, Gemini is now the default AI model inside Sana for Workday, giving customers a more consistent high-quality experience for the nuanced work HR and finance teams manage daily.",link,confirmed_filing,2026-12-22
 C1987,estimate,"Separately, Zscaler integrated Anthropic's Claude Mythos 5.1 into Zscaler’s Endpoint AI Security to power Exploit Paths, a capability that correlates security evidence across complex attack sequences, helps identify potential threats, and shows defenders where to break the attack chain.",link,confirmed_filing,2026-12-22
 C1988,estimate,"Pega will also integrate Amazon Bedrock, a fully managed service, as the primary generative AI foundation powering Pega Blueprint and Pega Platform™ , an AI decisioning and workflow automation platform used for building enterprise software solutions.",link,source_upgraded,2026-12-22
 C1989,estimate,"GE HealthCare has selected AWS as its strategic cloud provider and plans to use its healthcare and generative AI services to build and implement new, versatile foundation models to transform the future of healthcare.",link,confirmed_filing,2026-12-22
-C1990,estimate,,,filing_unreachable,2026-12-22
+C1990,estimate,"UiPath FUSION, LAS VEGAS – NEW YORK – September 30, 2025 – UiPath (NYSE: PATH), a global leader in agentic automation , today announced a collaboration with OpenAI to build a ChatGPT connector integrating OpenAI frontier models with enterprise customer workflows, powered by UiPath enterprise orchestration, accelerating time to value and ROI from their agentic AI efforts.",link,source_upgraded,2026-12-22
 C1991,estimate,"Through Bedrock, we leverage LLMs through a private link, not any public endpoint.",link,confirmed_filing,2026-12-22
 C1992,estimate,"AlphaSense uses an AI gateway architecture that routes customer queries to LLMs from established AI providers, including Anthropic, OpenAI, and Google Gemini.",link,confirmed_filing,2026-12-22
 C1993,estimate,"AlphaSense uses an AI gateway architecture that routes customer queries to LLMs from established AI providers, including Anthropic, OpenAI, and Google Gemini.",link,confirmed_filing,2026-12-22
@@ -2069,7 +2069,7 @@ C2019,estimate,삼성SDS 컨소시엄에는 삼성SDS·네이버클라우드·�
 C2020,estimate,삼성SDS 컨소시엄에는 삼성SDS·네이버클라우드·삼성물산·카카오·삼성전자·클러쉬·KT·전남광주통합특별시·서남해안기업도시개발 등이 참여했다.,link,confirmed_second_reader,2026-12-22
 C2021,estimate,삼성SDS 컨소시엄에는 삼성SDS·네이버클라우드·삼성물산·카카오·삼성전자·클러쉬·KT·전남광주통합특별시·서남해안기업도시개발 등이 참여했다.,link,confirmed_second_reader,2026-12-22
 C2022,estimate,PaleBlueDot AI Achieves NVIDIA Exemplar Cloud Status on NVIDIA B300 for Large-Model Training,link,confirmed_filing,2026-12-22
-C2023,estimate,,,not_checked,
+C2023,estimate,"Lenders to neocloud firm PaleBlueDot AI are pushing it to replace Chinese clients Xiaohongshu and other Chinese customers at some Asia facilities with non-Chinese customers to reduce regulatory risks from recent US chip restrictions, Bloomberg reported citing people familiar with the matter.",link,confirmed_second_reader,2026-12-22
 C2024,estimate,Our primary colocation facilities are provided by Digital Realty.,link,confirmed_filing,2026-12-22
 C2025,estimate,注：2025 年，公司直接或间接来自某大型互联网公司及其控制企业的合计收入占公司主营业务收入的比例为 98.30%。,input,confirmed_filing,2026-12-22
 C2026,estimate,"前五名客户销售额283,102.30万元，占年度销售总额73.38%",input,confirmed_filing,2026-12-22
@@ -2077,15 +2077,15 @@ C2027,estimate,报告期内，公司完成“中国电信江北数据中心（�
 C2028,estimate,Qai is a client. The commitment is less than 1 megawatt. This is just beginning with them.,input,confirmed_filing,2026-12-22
 C2029,estimate,"The initial 120MW of capacity under the program will be delivered for CoreWeave in 2025 and 2026 at CTP's 350-acre campus near Richmond, VA.",input,confirmed_filing,2026-12-22
 C2030,estimate,"The facility is a build-to-suit for Nebius by DataOne, with construction led by Vineland-based Northeast Precast.",link,confirmed_filing,2026-12-22
-C2031,estimate,,,filing_unreachable,2026-12-22
-C2032,estimate,,,filing_unreachable,2026-12-22
+C2031,estimate,"Working with NVIDIA, Decart , Personal AI and HPE , Comcast has validated that its AI grid keeps conversational agents, interactive media and NVIDIA GeForce NOW cloud gaming responsive and economical even during demand spikes, with significantly higher throughput and lower cost per token.",link,confirmed_filing,2026-12-22
+C2032,estimate,"Working with NVIDIA, Decart , Personal AI and HPE , Comcast has validated that its AI grid keeps conversational agents, interactive media and NVIDIA GeForce NOW cloud gaming responsive and economical even during demand spikes, with significantly higher throughput and lower cost per token.",link,confirmed_filing,2026-12-22
 C2033,estimate,"Mateega posted on X in July that annual recurring revenue—the yearly value of a company's ongoing subscriptions—had grown to the ""hundreds of millions,"" up from $100 million in April.",input,confirmed_second_reader,2026-12-22
 C2034,estimate,"Nvidia has used that data to train its open-source Nemotron models, and AfterQuery also counts former OpenAI CTO Mira Murati's Thinking Machines Lab and legal AI firm Legora as clients, per Forbes.",link,confirmed_second_reader,2026-12-22
 C2035,estimate,"Nvidia has used that data to train its open-source Nemotron models, and AfterQuery also counts former OpenAI CTO Mira Murati's Thinking Machines Lab and legal AI firm Legora as clients, per Forbes.",link,confirmed_second_reader,2026-12-22
 C2036,estimate,"The Exa Agent gives workers a live web view, turning it into a searchable database of code, people, and companies.",link,confirmed_filing,2026-12-22
 C2037,estimate,"DataRobot integrated its solution with Azure OpenAI Services to enable customers to access data reliably and securely, improving how organizations run, grow, and optimize their business.",link,source_upgraded,2026-12-22
 C2038,estimate,"Labelbox has built a fully managed AI model evaluation solution directly integrated into the Vertex AI platform, allowing Google Cloud users to seamlessly launch human evaluation jobs and set specific criteria for evaluation, such as question-answering and summarization; this eases and accelerates the ability to deploy human-in-the-loop AI systems with higher levels of trust and authority.",link,confirmed_filing,2026-12-22
-C2039,estimate,,,filing_unreachable,2026-12-22
+C2039,estimate,"According to a press release, Lambda will be the first tenant at ECL TerraSite-TX1.",link,confirmed_second_reader,2026-12-22
 C2040,estimate,HITT Contracting Inc. is the general contractor for the Alviso datacenter.,link,confirmed_filing,2026-12-22
 C2041,estimate,"EdgeCore recently completed a $1.9 billion debt financing transaction to fund the scalable development in Mesa, Arizona.",input,confirmed_second_reader,2026-12-22
 C2042,estimate,The Meta Aiken Data Center is a part of the physical infrastructure that enables Meta technologies.,link,confirmed_filing,2026-12-22
@@ -2095,7 +2095,7 @@ C2045,estimate,"Turner was selected as one of the contractors for Meta’s appro
 C2046,estimate,"Clayco is serving as construction manager for the first phase of Related Digital’s data center campus in Cheyenne, Wyoming.",input,confirmed_second_reader,2026-12-22
 C2047,estimate,"Whiting-Turner Baltimore, MD $3.90B, No. 7 $2.49B, No. 6 15 ($4.17B) Google, Wasco County, OR ($600M, 290,000 sq ft)",input,confirmed_second_reader,2026-12-22
 C2048,estimate,"Meta will contract 100% of ENGIE's largest solar project to date, increasing their total collaboration to more than 1.3 GW, supporting the acceleration of digital infrastructure",input,confirmed_second_reader,2026-12-22
-C2049,estimate,,,not_checked,
+C2049,estimate,"more than 66,000 GWh of renewable energy from Iberdrola worldwide",input,corrected,2026-12-22
 C2050,estimate,The Spain agreement brings Iberdrola and its subsidiaries’ total renewable capacity to about 500 MW.,input,confirmed_second_reader,2026-12-22
 C2051,estimate,"Amazon and RWE have successfully executed seven Power Purchase Agreements (PPAs) in the United States with an overall capacity of 1.1 Gigawatts, which are helping Amazon power its operations with carbon-free energy.",input,confirmed_filing,2026-12-22
 C2052,estimate,"With Rabbit’s Foot Solar, the two companies now have agreements totaling 872 MW signed over the last two years.",input,confirmed_filing,2026-12-22
@@ -2105,7 +2105,7 @@ C2055,estimate,"Amazon will offtake 250 MW from the 900-MW Borkum Riffgrund 3 wi
 C2056,estimate,Microsofts signs 900MW of Irish PPAs,input,confirmed_second_reader,2026-12-22
 C2057,estimate,"Between 2030 and 2049, Google’s share of Loviisa’s operating capacity will be 50 percent.",input,confirmed_second_reader,2026-12-22
 C2058,estimate,"The exact capacity of the PPA has not been disclosed; however, the companies claim it will cover a significant portion of the electricity needed to power the 230MW data center from 2027 to 2031.",input,confirmed_second_reader,2026-12-22
-C2059,estimate,,,filing_unreachable,2026-12-22
+C2059,estimate,"Equinix’s third PPA in Singapore is expected to secure over 10 MWp of renewable energy through rooftop solar deployments from private commercial and industrial buildings nationwide, further supporting the nation’s sustainability goals.",input,confirmed_filing,2026-12-22
 C2060,estimate,"Sembcorp will supply 105 MW to Equinix’s data centers in Singapore, including 75 MW of solar, for up to 18 years.",input,confirmed_second_reader,2026-12-22
 C2061,estimate,"Under the PPAs, Sembcorp Power will supply the data centres with up to 100MW of power over a contract period of between eight to 10 years.",input,corrected,2026-12-22
 C2062,estimate,"The internet company has signed power purchase agreements with Shell and with Eneco, owners of the Crosswind & Ecowende joint ventures, to support 478 MW of carbon-free energy capacity with two offshore wind farms Hollandse Kust Noord and Hollandse Kust West VI.",input,confirmed_second_reader,2026-12-22
@@ -2160,16 +2160,16 @@ C2110,estimate,"Approximately 1,100 MW of new generation resources under a 20-ye
 C2111,estimate,This proposed agreement will be facilitated by the sale of Renewable Energy Credits (RECs) from approximately 750 megawatts of new renewable energy sources,link,confirmed_filing,2026-12-22
 C2112,estimate,"Through the CTT, Fervo Energy and NV Energy will provide the data centers of Google with 115 MW of geothermal energy.",input,confirmed_second_reader,2026-12-22
 C2113,estimate,"Regulators approved the approximately $500 million project, called the McCloud Generation Facility, with a ""hold-harmless"" provision preventing the utility from recovering costs for the project from other ratepayers.",input,confirmed_second_reader,2026-12-22
-C2114,estimate,,,filing_unreachable,2026-12-22
-C2115,estimate,,,filing_unreachable,2026-12-22
-C2116,estimate,,,filing_unreachable,2026-12-22
+C2114,estimate,"In September, Cheyenne Light agreed to supply a Google data centre in Cheyenne with 590 MW and to manage 2.1 GW of third-party power supply in a microgrid.",input,confirmed_second_reader,2026-12-22
+C2115,estimate,"Cheyenne Light, Fuel and Power has filed agreements at the Federal Energy Regulatory Commission (FERC) to build distribution and transmission infrastructure for three Microsoft data centres planned in Wyoming, Utility Dive reported on 25 November.",link,confirmed_second_reader,2026-12-22
+C2116,estimate,"On its 5 November earnings call, Black Hills said the company is executing on a 3 GW data centre pipeline, including 600 MW of Microsoft and Meta projects, and is in initial talks on a further 2.5 GW of early-stage opportunities.",input,confirmed_second_reader,2026-12-22
 C2117,estimate,"The first two agreements are for electric service to the Customer’s Ellendale, North Dakota facilities.",link,confirmed_filing,2026-12-22
 C2118,estimate,"The maximum amount of service provided under this Agreement is 430 MW, subject to the availability of Company’s facilities and compliance with applicable MISO and NDPSC requirements.",input,confirmed_filing,2026-12-22
 C2119,estimate,The 200 MW Pleasant Valley Solar 1 and 2 facilities will deliver solar energy to Idaho Power’s grid and support Meta to operate its data center in Kuna with 100 percent renewable energy.,link,confirmed_second_reader,2026-12-22
 C2120,estimate,"Avangrid, Inc. (NYSE: AGR), a leading sustainable energy company and member of the Iberdrola Group, and Portland General Electric (PGE) (NYSE: POR), are announcing the signing of a Power Purchase Agreement (PPA) for Tower Solar, a new 120 MWac (166 MWdc) solar energy project now under construction in Morrow County, Oregon, in collaboration with QTS and Meta.",link,confirmed_filing,2026-12-22
 C2121,estimate,Evergy’s second-quarter report shows that Google’s massive Kansas City data center — 710 MW and in the works since 2024 — is one of five that have signed energy service agreements under Evergy’s large load tariff.,input,confirmed_second_reader,2026-12-22
 C2122,estimate,"Evergy has also inked deals with Meta, Beale Infrastructure, and Digital Realty, with projects spread across Missouri and Kansas.",link,confirmed_second_reader,2026-12-22
-C2123,estimate,,,filing_unreachable,2026-12-22
+C2123,estimate,"The named book, from Evergy's own slides: Digital Realty and Beale Infrastructure in Kansas Central, Google in Missouri West and Missouri Metro, and Meta in Missouri West.",link,confirmed_second_reader,2026-12-22
 C2124,estimate,"Under a capacity commitment framework (CCF) already embedded in tariffs approved by the Missouri Public Service Commission (PSC), Google is supporting the development of more than 500 MW of additional capacity through its partnership with St. Louis-based electric and gas utility Ameren, though it is unclear whether the 500 MW is part of the 1 GW total.",input,confirmed_second_reader,2026-12-22
 C2125,estimate,"The new agreements build on Google and Clearway’s existing 71.5 MW PPA in operation in West Virginia, bringing the total partnership to 1.24 GW.",input,confirmed_filing,2026-12-22
 C2126,estimate,"The agreement is anchored by a firm reservation of 400 megawatts (“MW”) delivered during 2027, with a contracted payment structure that aligns with the expected returns under an ESA with end users",input,confirmed_filing,2026-12-22
@@ -2201,7 +2201,7 @@ C2151,estimate,"Fireflies.ai can transcribe, summarize, and analyze meetings, re
 C2152,estimate,"These included: MyFashionGPT powered by Microsoft’s Azure OpenAI service and ChatGPT 3.5, enables shoppers to search for outfits by typing in a text that closely resembles natural conversations.",link,confirmed_filing,2026-12-22
 C2153,estimate,Intertech leveraged GitHub Copilot and Azure OpenAI Service to enhance DenizBank’s IT operations.,link,source_upgraded,2026-12-22
 C2154,estimate,Defense technology firm Anduril Industries announced this week it will partner with ChatGPT-maker OpenAI to use the company’s artificial intelligence models to improve the U.S. military’s ability to protect its bases and personnel from drone attacks.,link,confirmed_second_reader,2026-12-22
-C2155,estimate,,,filing_unreachable,2026-12-22
+C2155,estimate,"Anduril Industries has successfully integrated the Warp Speed OS in their production processes, reporting significant gains in efficiency and responsiveness to supply shortages.",link,confirmed_second_reader,2026-12-22
 C2156,estimate,"By integrating Palantir Warp Speed, Saronic is bringing AI-driven decision-making, real-time data analysis, and predictive analytics into the heart of its manufacturing operations.",link,confirmed_second_reader,2026-12-22
 C2157,estimate,"As one early example of this collaboration in practice, Abnormal will also deploy OpenAI for our internal business operations and software development.",link,confirmed_filing,2026-12-22
 C2158,estimate,"Jasper trains its suite of creativity-, writing-, and marketing-focused AI models on Google’s AI infrastructure, delivering on-brand, data-optimized assets faster and at scale to teams large and small.",link,confirmed_filing,2026-12-22
@@ -2215,15 +2215,15 @@ C2165,estimate,"Applied Compute trains custom AI agents for enterprises like Doo
 C2166,estimate,"<a href=""https://resolve.ai/"" target=""_blank"" rel=""noreferrer"" aria-label=""Resolve.ai""",link,confirmed_filing,2026-12-22
 C2167,estimate,Powering Voice AI for industry leaders,link,confirmed_filing,2026-12-22
 C2168,estimate,"Start with any question, and the Notebook Agent leverages Claude Sonnet 4 and powerful tools in Hex to get you from question to first draft in minutes — abstracting away the most tedious parts of data work.",link,confirmed_filing,2026-12-22
-C2169,estimate,,,filing_unreachable,2026-12-22
+C2169,estimate,"Yes, when you use Everlaw AI Assistant, each data request is sent to our AI service provider, OpenAI, individually, over an SSL encrypted service, to process and send back to Everlaw.",link,confirmed_filing,2026-12-22
 C2170,estimate,"He said OpenAI’s GPT models had performed best for end-user interactions and tool calling, while Anthropic’s Sonnet and Opus models were producing the strongest results for the code-generation side of Serval’s automation system — the workload most directly relevant to Catalyst.",link,confirmed_second_reader,2026-12-22
 C2171,estimate,"He said OpenAI’s GPT models had performed best for end-user interactions and tool calling, while Anthropic’s Sonnet and Opus models were producing the strongest results for the code-generation side of Serval’s automation system — the workload most directly relevant to Catalyst.",link,confirmed_second_reader,2026-12-22
 C2172,estimate,"This infrastructure uses over 150 NVIDIA A100 Tensor Core GPUs, including NVIDIA DGX systems on premises and additional resources within NVIDIA DGX Cloud .",input,confirmed_filing,2026-12-22
 C2173,estimate,其中康舒為逆變器全球獨家供應商,link,confirmed_second_reader,2026-12-22
 C2174,estimate,"SandboxAQ, a member of the NVIDIA Inception program, is leveraging the NVIDIA DGX Cloud AI platform on Google Cloud to build a state-of-the-art Large Quantitative Model (LQM) platform, fueling AI-driven scientific discovery.",link,confirmed_filing,2026-12-22
 C2175,estimate,"算力设备营业收入 221,043.93 万元，较上年同期增长 21.95%",input,confirmed_filing,2026-12-22
-C2176,estimate,,,filing_unreachable,2026-12-22
-C2177,estimate,,,filing_unreachable,2026-12-22
+C2176,estimate,ReNew Signs 437.6 MW Green Attribute Contract with Microsoft,input,confirmed_filing,2026-12-22
+C2177,estimate,"TeraWulf has also executed a definitive EPC agreement with Fluor covering engineering, procurement and construction activities for three data center buildings at Justified, building on the limited notice to proceed announced in March 2026.",link,confirmed_filing,2026-12-22
 C2178,estimate,Michigan's utility regulator voted unanimously Thursday to grant conditional approval for DTE Energy contracts to power Google's 1-gigawatt data center project in Van Buren Township.,input,confirmed_second_reader,2026-12-22
 C2179,estimate,"Currently, the GenCo-owned pool portfolio is expected to total approximately 340 MW. These assets, along with seasonal market purchases of up to 175 MW, will meet the requirements of the counterparties.",input,confirmed_filing,2026-12-22
 C2180,estimate,"Avangrid, Inc. (NYSE: AGR), a leading sustainable energy company and member of the Iberdrola Group, and Portland General Electric (PGE) (NYSE: POR), are announcing the signing of a Power Purchase Agreement (PPA) for Tower Solar, a new 120 MWac (166 MWdc) solar energy project now under construction in Morrow County, Oregon, in collaboration with QTS and Meta.",input,confirmed_filing,2026-12-22
@@ -2258,7 +2258,7 @@ C2208,estimate,"The financing was led by SoftBank Group, with participation from
 C2209,estimate,"The financing was led by SoftBank Group, with participation from Nvidia, Hitachi Group, including Hitachi Ventures, T.Capital, and other investors.",input,confirmed_second_reader,2026-12-22
 C2210,estimate,"""Our journey with Google Cloud began with Gemini and Vertex AI,"" Winkler says. ""AI quality was our top priority, and Gemini consistently delivered.""",link,confirmed_filing,2026-12-22
 C2211,estimate,"Artefact has provided hands-on Claude Code training sessions in London and Paris, and 1,500 users of its own consulting and technical workforce now use Claude.",input,confirmed_filing,2026-12-22
-C2212,estimate,,,not_checked,
+C2212,estimate,Vultr provided Captions with consistent access to advanced NVIDIA HGX H100 GPUs and dedicated bare metal servers,link,source_upgraded,2026-12-22
 C2213,estimate,"JetBrains, a leader in integrated development environments (IDEs), uses Claude in Amazon Bedrock for their AI-enhanced development tools, including Junie, their AI coding agent, helping programmers code faster, more accurately, and with greater enjoyment.",link,confirmed_filing,2026-12-22
 C2214,estimate,"Driven by its mission to remove tedious tasks from developers’ workflows, JetBrains incorporated OpenAI’s API into its AI Assistant product.",link,confirmed_filing,2026-12-22
 C2215,estimate,The LTM Video Intelligence Agent is based on Google Cloud AI technology and converts recorded videos into BDD test cases in a standard format for faster time-to-test and improved productivity.,link,confirmed_filing,2026-12-22
@@ -2266,7 +2266,7 @@ C2216,estimate,WNS partnered with Microsoft to integrate Azure OpenAI service to
 C2217,estimate,"The round was led by funds and accounts managed by BlackRock Private Equity Partners with participation from both existing and new investors including Neuberger Berman, Type One Ventures, and strategic investors including Cisco Investments, Global Brain’s KDDI Open Innovation Fund III, and Samsung Catalyst Fund.",input,source_upgraded,2026-12-22
 C2218,estimate,"In connection with the closing, the consortium has also committed an additional $5 billion of growth capital to fund Aligned’s continued expansion and scale-up of AI-ready capacity.",input,source_upgraded,2026-12-22
 C2219,estimate,"The additions include institutions such as BlackRock, Wellington, D.E. Shaw, and Schroders; enterprises like Nvidia, Salesforce Ventures, Santander, KPN, and Deutsche Telekom; and individual investors such as Jamie Foxx, Eva Longoria, and Squid Game creator Hwang Dong-hyuk.",input,confirmed_second_reader,2026-12-22
-C2220,estimate,,,filing_unreachable,2026-12-22
+C2220,estimate,"EINDHOVEN, Netherlands – February 24, 2026 – Axelera AI, the European leader in AI acceleration hardware, announced its latest funding round led by Innovation Industries , with participation from prominent funds and accounts including BlackRock and SiteGround Capital as new investors, as well as existing investors Bitfury, CDP VentureCapital, European Innovation Council Fund , Federal Holding and Investment Company of Belgium (SFPIM), Invest-NL , Samsung Catalyst Fund, and Verve Investments.",input,confirmed_filing,2026-12-22
 C2221,press,"On Tuesday, Naver disclosed that it had signed a computing infrastructure acquisition contract worth $9 billion (12 trillion won) with Brookfield.",amount,confirmed_second_reader,2026-12-22
 C2222,estimate,"Under the terms of the agreement, the companies will jointly invest up to $30 billion in Intel’s previously announced manufacturing expansion at its Ocotillo campus in Chandler, Arizona, with Intel funding 51% and Brookfield funding 49% of the total project cost.",input,confirmed_filing,2026-12-22
 C2223,estimate,"Blackstone and co-investors have provided equity capital of up to $600 million, on the basis of which Neysa intends to secure an additional $600 million of debt financing, subject to documentation.",input,confirmed_filing,2026-12-22
@@ -2289,7 +2289,7 @@ C2239,estimate,"The transaction, which values Altera at $8.75 billion, establish
 C2240,company_release,Intel Corporation (Nasdaq: INTC) and Apollo (NYSE: APO) today announced a definitive agreement under which Apollo-managed funds and affiliates will lead an investment of $11 billion to acquire from Intel a 49% equity interest in a joint venture entity related to Intel’s Fab 34.,amount,source_upgraded,2026-12-22
 C2241,estimate,"The transaction values these assets (on 100% basis) at approximately EUR 2.0 billion, consisting of a cash payment of approximately EUR 1.0 billion, plus initial earn-outs of up to EUR 1.0 billion, contingent on achieving predefined commercial milestones.",input,confirmed_filing,2026-12-22
 C2242,estimate,"The deal, first reported by Bloomberg , is expected to total “several billion dollars,” although the exact figure hasn't been revealed.",amount,confirmed_second_reader,2026-12-22
-C2243,estimate,,,not_checked,
+C2243,company_release,"for consideration of $2,044 million (representing an enterprise value of approximately $1,937 million, net of",amount,corrected,2026-12-22
 C2244,estimate,"Today, we closed our latest funding round with $122 billion in committed capital at a post money valuation of $852 billion.",input,confirmed_filing,2026-12-22
 C2245,estimate,"Along with Thrive, the round is co-led by Andreessen Horowitz, DST Global, GIC, Insight Partners and WCM Investment Management.",input,source_upgraded,2026-12-22
 C2246,estimate,"Investors that participated in this funding round included Andreessen Horowitz, Coatue Management, Microsoft, New Enterprise Associates (NEA), Battery Ventures, Green Bay Ventures, and Geodesic.",input,confirmed_filing,2026-12-22
@@ -2405,7 +2405,7 @@ C2355,estimate,"The funding round was led by existing investor General Catalyst 
 C2356,estimate,"That’s why today, we're excited to announce our Series B of $300M at a $3.25B post-money valuation.",input,confirmed_filing,2026-12-22
 C2357,estimate,"The company is being backed by high-profile investors including Peter Thiel’s Founders Fund, General Catalyst, Allen & Co, Long Journey Ventures, Valor Equity Partners and In-Q-Tel, a nonprofit run by the U.S.",input,confirmed_second_reader,2026-12-22
 C2358,estimate,"Other investors include General Catalyst , Andreessen Horowitz , Valor Equity Partners , BlackRock and Lightspeed Venture Partners .",input,confirmed_second_reader,2026-12-22
-C2359,estimate,,,filing_unreachable,2026-12-22
+C2359,estimate,OpenAI has announced its long-awaited raise of $6.6 billion at a post-money valuation of $157 billion led by Thrive Capital .,input,confirmed_second_reader,2026-12-22
 C2360,estimate,"Today, we closed our latest funding round with $122 billion in committed capital at a post money valuation of $852 billion.",input,confirmed_filing,2026-12-22
 C2361,estimate,Data analytics platform Databricks has confirmed that it has closed a previously announced $10 billion in Series J equity financing at a $62 billion valuation.,input,confirmed_second_reader,2026-12-22
 C2362,estimate,"Today, we’re announcing new funding to improve Cursor, $900 million at a $9.9 billion valuation from Thrive, Accel, Andressen Horowitz, and DST.",input,source_upgraded,2026-12-22
@@ -2425,8 +2425,8 @@ C2375,estimate,Lightspeed and Andreessen Horowitz led the investment.,input,conf
 C2376,estimate,"DST Global, Nvidia’s venture capital arm NVentures, Felicis Ventures, 49 Palms Ventures, and Radical Ventures are also investors.",input,confirmed_second_reader,2026-12-22
 C2377,estimate,"The oversubscribed and upsized round had participation from new investors, including Lightspeed Venture Partners, SoftBank Vision Fund 2, and a major university endowment, and existing investors including Sam Altman, Mithril Capital, Capricorn Investment Group, Dustin Moskovitz through Good Ventures Foundation, and Nucor.",input,confirmed_filing,2026-12-22
 C2378,estimate,"Others in the round include Lightspeed, Kleiner Perkins, Doerr Capital, and Google’s parent Alphabet.",input,confirmed_second_reader,2026-12-22
-C2379,estimate,,,filing_unreachable,2026-12-22
-C2380,estimate,,,not_checked,
+C2379,estimate,"CapitalG, Lightspeed and Redpoint are also investing.",link,confirmed_second_reader,2026-12-22
+C2380,estimate,"Cartesia, a Silicon Valley-based AI voice technology company founded by Karan Goel, raised $100 million from top investors including Kleiner Perkins , Index Ventures , Lightspeed , and NVIDIA.",input,confirmed_second_reader,2026-12-22
 C2381,estimate,"Anthropic has raised $65 billion in Series H funding led by Altimeter Capital, Dragoneer, Greenoaks, and Sequoia Capital, valuing the company at $965 billion post-money.",input,confirmed_filing,2026-12-22
 C2382,estimate,"Significant investors in this round include: Accel, Addition, Alpha Wave Global, Altimeter, AMP PBC, Appaloosa LP, Baillie Gifford, Bessemer Venture Partners, affiliated funds of BlackRock, Blackstone, D1 Capital Partners, Fidelity Management & Research Company, General Catalyst, Greenoaks, Growth Equity at Goldman Sachs Alternatives, Insight Partners, Jane Street, JPMorganChase through its Security and Resiliency Initiative and Growth Equity Partners, Lightspeed Venture Partners, Menlo Ventures, Morgan Stanley Investment Management, NX1 Capital, Qatar Investment Authority (QIA), Sands Capital, Sequoia Capital",input,confirmed_filing,2026-12-22
 C2383,estimate,"Today, we closed our latest funding round with $122 billion in committed capital at a post money valuation of $852 billion.",input,confirmed_filing,2026-12-22
@@ -2481,7 +2481,7 @@ C2431,estimate,"Significant investors in this round include: Accel, Addition, Al
 C2432,estimate,"Significant investors in this round include AMP PBC, Baillie Gifford, Blackstone, Brookfield, D.E. Shaw Ventures, DST Global, Fidelity Management & Research Company, General Catalyst, Insight Partners, Jane Street",input,confirmed_filing,2026-12-22
 C2433,estimate,"The fundraise also saw participation from AI chip giant Nvidia, Accel, ServiceNow, Cisco, AMD and Jane Street, the startup said.",input,confirmed_second_reader,2026-12-22
 C2434,estimate,"MatX, a chip startup founded by two former Google hardware engineers, has raised a $500 million Series B led by Jane Street and Situational Awareness, an investment fund formed by former OpenAI researcher Leopold Aschenbrenner.",input,confirmed_second_reader,2026-12-22
-C2435,estimate,,,filing_unreachable,2026-12-22
+C2435,estimate,"Etched has raised $700 million at a $21 billion valuation in a round led by Jane Street, the AI chip startup announced on August 18, 2026.",input,confirmed_second_reader,2026-12-22
 C2436,estimate,"Coatue and Nvidia returned as follow-on investors, joined this time by new money from Blackstone’s Tactical Opportunities arm and the trading firm Jane Street.",input,confirmed_second_reader,2026-12-22
 C2437,estimate,"AI infrastructure firm Fluidstack has raised $1.5 billion in a late-stage round led by quant trading giant Jane Street, lifting its post-money valuation to $18 billion.",input,confirmed_second_reader,2026-12-22
 C2438,estimate,"Nscale announced the round today, led jointly by Aker ASA, the Norwegian industrial conglomerate that also led its $1.1 billion Series B in September 2025, and 8090 Industries, a Dallas-based industrial technology fund co-founded by Rayyan Islam.",input,confirmed_second_reader,2026-12-22
@@ -2496,11 +2496,11 @@ C2446,estimate,"The company is being backed by high-profile investors including 
 C2447,estimate,"Founded in October 2024, the company raised a $30M Seed round and a $225M Series A round led by Oak HC/FT, with participation from top tier venture capital firms including Valor Equity Partners, Battery Ventures, Salesforce Ventures, and Hetz Ventures.",input,confirmed_filing,2026-12-22
 C2448,estimate,"The funding is an extension of the company’s previous $221 million Series B round that closed on April 20, also led by Magnetar, which brings the total for the round to $421 million.",input,confirmed_second_reader,2026-12-22
 C2449,company_release,"CoreWeave Inc., a cloud compute provider that specializes in large-scale graphics processing unit-accelerated workloads, announced today that it has raised $200 million in additional funding from Magnetar Capital.",amount,confirmed_second_reader,2026-12-22
-C2450,estimate,,,filing_unreachable,2026-12-22
+C2450,estimate,"The round was co-led by Magnetar and AMD Ventures, with continued participation from Maverick Silicon, Nexus Venture Partners, and Western Frontier.",input,confirmed_filing,2026-12-22
 C2451,estimate,"Cohere, a generative AI startup co-founded by ex-Google researchers, has raised $500 million in new cash from investors including Cisco, AMD and Fujitsu.",input,confirmed_second_reader,2026-12-22
 C2452,press,"The funds managed by Blue Owl Capital made a cash contribution of approximately $7 billion to the joint venture, and Meta received a one-time distribution from the joint venture in the amount of approximately $3 billion.",amount,confirmed_filing,2026-12-22
 C2453,estimate,"Crusoe, a vertically-integrated AI infrastructure company, Blue Owl Capital Inc. (“Blue Owl”), a leading alternative asset manager, and Primary Digital Infrastructure, an advisory and data center investment platform, announced today the second phase of a $15 billion joint-venture to fund the 1.2 gigawatt AI data center in Abilene, Texas.",input,confirmed_filing,2026-12-22
-C2454,estimate,,,filing_unreachable,2026-12-22
+C2454,estimate,"On May 28, Blue Owl Capital Inc. (NYSE: OWL ), Chirisa Technology Parks (CTP), and PowerHouse Data Centers have finalized a $750 million transaction, marking a key phase in their $5 billion joint venture focused on AI/HPC data center development.",input,confirmed_second_reader,2026-12-22
 C2455,estimate,affiliates of Chirisa Technology Parks (CT) and Machine Investment Group (MIG),link,source_upgraded,2026-12-22
 C2456,estimate,今年前三季度，大族数控实现营业收入78.41亿元，同比增长100.90%；归母净利润15.44亿元，同比增长214.03%。,input,confirmed_second_reader,2026-12-22
 C2457,estimate,今年前三季度，大族数控实现营业收入78.41亿元，同比增长100.90%；归母净利润15.44亿元，同比增长214.03%。,input,confirmed_second_reader,2026-12-22
@@ -2524,59 +2524,79 @@ C2474,estimate,海天瑞声2022三季报显示，公司主营收入1.67亿元，
 C2475,estimate,海天瑞声2022三季报显示，公司主营收入1.67亿元，同比上升27.82%,input,confirmed_second_reader,2026-12-22
 C2476,estimate,海天瑞声2022三季报显示，公司主营收入1.67亿元，同比上升27.82%,input,confirmed_second_reader,2026-12-22
 C2477,estimate,作为回报，美图公司承诺未来三年向阿里云采购不低于5.6亿元的服务。,input,confirmed_second_reader,2026-12-22
-C2478,estimate,,,not_checked,
-C2479,estimate,,,not_checked,
-C2480,estimate,,,not_checked,
-C2481,estimate,,,not_checked,
-C2482,estimate,,,not_checked,
-C2483,estimate,,,not_checked,
-C2484,estimate,,,not_checked,
-C2485,estimate,,,not_checked,
-C2486,estimate,,,not_checked,
-C2487,estimate,,,not_checked,
-C2488,estimate,,,not_checked,
-C2489,estimate,,,not_checked,
-C2490,estimate,,,not_checked,
-C2491,estimate,,,not_checked,
-C2492,estimate,,,not_checked,
-C2493,estimate,,,not_checked,
-C2494,estimate,,,not_checked,
-C2495,estimate,,,not_checked,
-C2496,estimate,,,not_checked,
-C2497,estimate,Govini to Integrate Claude by Anthropic to Accelerate Defense Acquisition with AI,,not_checked,
-C2498,estimate,,,not_checked,
-C2499,estimate,,,not_checked,
-C2500,estimate,,,not_checked,
-C2501,estimate,,,not_checked,
-C2502,estimate,,,not_checked,
-C2503,estimate,,,not_checked,
-C2504,estimate,,,not_checked,
-C2505,estimate,,,not_checked,
-C2506,estimate,,,not_checked,
-C2507,estimate,,,not_checked,
-C2508,estimate,,,not_checked,
-C2509,estimate,,,not_checked,
-C2510,estimate,,,not_checked,
-C2511,estimate,,,not_checked,
-C2512,estimate,,,not_checked,
-C2513,estimate,,,not_checked,
-C2514,estimate,,,not_checked,
-C2515,estimate,,,not_checked,
-C2516,estimate,,,not_checked,
-C2517,estimate,,,not_checked,
-C2518,estimate,,,not_checked,
-C2519,estimate,,,not_checked,
-C2520,estimate,,,not_checked,
-C2521,estimate,,,not_checked,
-C2522,estimate,,,not_checked,
-C2523,estimate,,,not_checked,
-C2524,estimate,,,not_checked,
-C2525,estimate,,,not_checked,
-C2526,estimate,,,not_checked,
-C2527,estimate,,,not_checked,
-C2528,estimate,,,not_checked,
-C2529,estimate,,,not_checked,
-C2530,estimate,,,not_checked,
+C2478,estimate,"We created the industry’s first specific ontologies, taxonomies, dialogue, and intent flows, and we leverage Microsoft’s AI and ML services, including Azure Cognitive Services , Azure OpenAI Service , and Azure Machine L earning .",link,confirmed_filing,2026-12-22
+C2479,estimate,"AT&T is initially using Microsoft’s OpenAI ChatGPT function, but the tool is designed to be interoperable with other generative tools.",link,confirmed_second_reader,2026-12-22
+C2480,estimate,"Johnson & Johnson MedTech i s using Isaac for Healthcare’s Medical Physics Simulation and a Cosmos-based foundation model to build digital twins of its endoluminal MONARCH platform for urology, modeling complex anatomy and kidney-stone scenarios.",link,confirmed_filing,2026-12-22
+C2481,estimate,"How is the model accessed? Managed Service, specifically Amazon Bedrock.",link,confirmed_filing,2026-12-22
+C2482,estimate,"Claude powers AI features across the product, helping users write, search, and automate data entry.",link,confirmed_filing,2026-12-22
+C2483,estimate,"Notion is at the forefront of integrating artificial intelligence into productivity tools, leveraging Gemini models to power its text and image generation capabilities.",link,confirmed_filing,2026-12-22
+C2484,estimate,"At Notion, Codex is changing how engineers build.",link,confirmed_filing,2026-12-22
+C2485,estimate,"With Claude powering Figma Make, Figma enables teams to quickly transform ideas and static mockups into fully functional, interactive software, accelerating the journey from imagination to reality.",link,confirmed_filing,2026-12-22
+C2486,estimate,"Beyond that, we rolled out ChatGPT Enterprise across the company.",link,confirmed_filing,2026-12-22
+C2487,estimate,LaunchDarkly uses ChatGPT and custom GPTs across multiple departments.,link,confirmed_filing,2026-12-22
+C2488,estimate,Early experiments with OpenAI in 2020 focused on point solutions like spam filtering and lead enrichment.,link,confirmed_filing,2026-12-22
+C2489,estimate,"At the time of the talk, Viktor used Claude Opus 4.6 as its main model.",link,confirmed_second_reader,2026-12-22
+C2490,estimate,"The platform then uses advanced reasoning models, such as OpenAI’s o3 (and now GPT-5), to analyze those insights and generate recommendations, from gap analyses to suggested copy.",link,confirmed_second_reader,2026-12-22
+C2491,estimate,"Dexterity’s engineering team redesigned the perception pipeline to take full advantage of Nvidia L4 GPUs and TensorRT, reducing it from 1,508 ms to 90 ms per cycle, a 17x speedup across three stages: object decomposition, geometric reconstruction, and physics synthesis.",link,confirmed_second_reader,2026-12-22
+C2492,estimate,"Its ML engineers prototype new models and agents on NVIDIA DGX Spark™ developer workstations, then scale the workloads to a hybrid cloud environment running on Oracle Cloud Infrastructure bare-metal GPU instances, orchestrated by Kubernetes.",link,confirmed_filing,2026-12-22
+C2493,estimate,"PLEASANTON, Calif. – Dec. 2, 2025 – Avathon, a leader in Autonomy for Operations, is expanding its collaboration with Google Cloud to accelerate the energy sector’s transition to intelligent, autonomous operations.",link,confirmed_filing,2026-12-22
+C2494,estimate,"On Nextdoor’s core platform team, Codex investigates issues and puts product engineers in the driver’s seat.",link,confirmed_filing,2026-12-22
+C2495,estimate,"Quantum Metric has introduced Felix AI, powered by Gemini Pro, to simplify digital analytics and decision-making.",link,confirmed_filing,2026-12-22
+C2496,estimate,Databricks has facilitated managing and optimizing,link,confirmed_filing,2026-12-22
+C2497,estimate,"Govini , the Defense Acquisition software company, today announced they will integrate Anthropic's advanced AI capabilities into Ark , Govini's flagship platform.",link,source_upgraded,2026-12-22
+C2498,estimate,"Specifically, Standard AI will be leveraging Google Cloud’s Vertex AI suite of tools to bring greater speed and flexibility to their existing portfolio of solutions and bring new products to market to meet ever-changing shopper demands.",link,confirmed_second_reader,2026-12-22
+C2499,estimate,"Powered by Claude, Intercom’s AI agent Fin provides instant, accurate answers for customers 24/7, delivers personalized, conversational support, and enables human agents to focus on more complex queries.",link,confirmed_filing,2026-12-22
+C2500,estimate,"Moveworks utilized Azure OpenAI to enhance its conversational AI platform, enabling enterprises and government agencies to receive support in seconds.",link,confirmed_filing,2026-12-22
+C2501,estimate,"Using Gemini to build its ""evaluation agents"" and running on a scalable Google Cloud infrastructure with NVIDIA GPUs, Galileo provides a holistic ""trust layer"" for reliable AI.",link,confirmed_filing,2026-12-22
+C2502,estimate,智邦（2345）受益AWS Trainium 3 AI加速卡開始出貨及新大型雲端服務供應商（CSP）客戶交換器產品出貨增加，第2季營收創新高並優於預期,input,confirmed_second_reader,2026-12-22
+C2503,estimate,網通大廠智邦（2345）自2026年起重新叩關Meta的800GbE交換器供應鏈,input,confirmed_second_reader,2026-12-22
+C2504,estimate,"As a first mover in Bangladesh, the company has also opened the country's first enterprise-grade AI factory, developed with Cisco and powered by NVIDIA GPU technology, to speed up AI model development and deployment.",link,confirmed_second_reader,2026-12-22
+C2505,estimate,"Standard Bank Group has disclosed further detail about the AI build behind interim results published last week, naming Amazon Bedrock as its enterprise AI platform and quantifying for the first time the productivity gains it attributes to AI coding tools.",link,confirmed_second_reader,2026-12-22
+C2506,estimate,Safaricom (NSE: SCOM ) has today announced an extension of its work with Amazon Web Services (AWS) in the Kenyan market to accelerate innovation with customer experience using Generative AI.,link,confirmed_filing,2026-12-22
+C2507,estimate,"Through the partnership, the companies will collaborate to transform Vodafone’s customer experience using Microsoft’s generative AI; hyperscale Vodafone’s leading managed IoT connectivity platform; develop new digital and financial services for businesses, particularly SMEs across Europe and Africa; and overhaul its global data center cloud strategy.",link,confirmed_filing,2026-12-22
+C2508,estimate,"Under the partnership, Crusoe plans to bring an initial deployment online in mid-2027, with a path to scale to 106 MW of IT capacity and long-term options to expand to approximately 280 MW total.",input,confirmed_filing,2026-12-22
+C2509,estimate,"Credicorp cuenta, además, con unas 10,000 licencias de Copilot.",input,confirmed_second_reader,2026-12-22
+C2510,estimate,"WELLINGTON, 27 March 2026 — Xero, the global small business platform, and Anthropic, the company behind Claude, today announced a multi-year partnership that will bring Claude's AI directly into Xero — and Xero's financial data and tools into Claude.ai.",link,confirmed_filing,2026-12-22
+C2511,estimate,"Building on the PLDT Group’s investment of 1,000 Microsoft 365 Copilot seats, the partnership moves AI beyond experimentation and embeds it into the core of how the business operates—transforming everyday processes, enabling faster decision-making, and creating new capacity for innovation across the enterprise.",input,confirmed_filing,2026-12-22
+C2512,estimate,"Under the multi-year deal, Proximus Group will leverage AWS's portfolio of services including generative AI solutions to support a data-driven expansion of its products as the company aims to become a global leader in digital communications, digital identity and connectivity.",link,confirmed_filing,2026-12-22
+C2513,estimate,"This partnership gives organizations access to solutions such as AI Studio, Le Chat and Mistral Code, developed by Mistral AI, while allowing them to leverage Proximus NXT’s AI expertise and secure infrastructure.",link,confirmed_filing,2026-12-22
+C2514,estimate,"Odoo’s AI application settings contain options to control which AI provider the app utilizes, manage API credentials, and define the default prompts. Odoo supports both Gemini and OpenAI",link,confirmed_filing,2026-12-22
+C2515,estimate,"Odoo’s AI application settings contain options to control which AI provider the app utilizes, manage API credentials, and define the default prompts. Odoo supports both Gemini and OpenAI",link,confirmed_filing,2026-12-22
+C2516,estimate,"Az OTP Csoport, Kelet-Közép-Európa (KKE) vezető bankcsoportja a mai napon bejelentette, hogy stratégiai együttműködésre lép Európa leggyorsabb és legkorszerűbb mesterséges intelligenciával (MI) működő szuperszámítógépének megépítése céljából, amelyhez a legfejlettebb szervereket és a SambaNova Dataflow-as-a-Service GPT-jére támaszkodó MI-rendszert helyeznek majd üzembe.",link,confirmed_filing,2026-12-22
+C2517,estimate,The project will leverage Google’s Vertex AI infrastructure to provide the computing power and scalable environment required for training.,link,confirmed_second_reader,2026-12-22
+C2518,estimate,National Bank of Kuwait (NBK) has announced the successful rollout of Microsoft Copilot to all employees across its divisions—marking a significant leap forward in its enterprise-wide AI transformation strategy.,link,confirmed_second_reader,2026-12-22
+C2519,estimate,"Through the implementation of Microsoft 365 Copilot, ZainTECH is enabling Boubyan Bank in introducing Generative AI into everyday business operations within a secure and governed enterprise environment.",link,confirmed_second_reader,2026-12-22
+C2520,estimate,"Kuwait International Bank (KIB) announced that it has received approval from the Central Bank of Kuwait (CBK) to deploy three of Microsoft’s latest artificial intelligence (AI) solutions across the Bank: Microsoft 365 Copilot, Microsoft 365 Copilot Chat, and the Microsoft Foundry platform, on the Microsoft Azure cloud.",link,confirmed_filing,2026-12-22
+C2521,estimate,"Under the Agreement, Freedom Holding Corp. will finance the initiative, while OpenAI provides the ChatGPT Edu platform and localized support in Kazakh and Russian.",link,confirmed_filing,2026-12-22
+C2522,estimate,"The pharmaceutical giant will use Anthropic’s models and Claude Science to advance scientific reasoning for Research and Development (R&D), the company announced.",link,confirmed_second_reader,2026-12-22
+C2523,estimate,"The pharma giant is already using OpenAI’s science GPT-Rosalind, after sealing the deal in April to use advanced AI to analyse complex datasets, identify potential drugs, and cut the time between research and patient access.",link,confirmed_second_reader,2026-12-22
+C2524,estimate,"Under the agreement, Allegro will gain access to OpenAI’s latest AI technologies, models, and expert support for designing, testing, and deploying new solutions.",link,confirmed_second_reader,2026-12-22
+C2525,estimate,"The Series C round was led by existing investors Coatue and Hillhouse, now DayOne's two largest shareholders, with participation from notable new investors including the Indonesia Investment Authority (INA) and Achi Capital Partners.",input,confirmed_filing,2026-12-22
+C2526,estimate,"Investors in the Series A convertible preferred shares include Chinese private equity major Hillhouse and its real assets arm Rava Partners, as well as Boyu, Princeville Capital and Tekne Capital, GDS said in a release.",input,confirmed_second_reader,2026-12-22
+C2527,estimate,4月16日，它石智航（TARS）正式完成Pre-A轮融资，融资金额达4.55亿美元（约合人民币超30亿元）。,input,confirmed_second_reader,2026-12-22
+C2528,estimate,具身智能初创公司它石智航（TARS）已完成1.2亿美元天使轮融资——由蓝驰创投、启明创投共同领投，线性资本、恒旭资本、洪泰基金、联想创投、襄禾资本、高瓴创投跟投。,input,confirmed_second_reader,2026-12-22
+C2529,estimate,"Other strategic investors into Silicon Box include BRV Capital; Event Horizon Capital; Grandfull Convergence Fund; Hillhouse Capital; the corporate venture arm of Lam Research, Lam Capital; Maverick Capital; Prasedium Capital; Tata Electronics; TDK Ventures; and UMC Capital.",input,source_upgraded,2026-12-22
+C2530,estimate,"Following its RMB 1 billion strategic round in March, robotics company ROBOTERA has raised over USD 200 million in a new financing round led by SF Group. The round also saw participation from leading financial investors including HSG, IDG Capital, Hillhouse Investment",input,confirmed_filing,2026-12-22
+C2531,estimate,ASBIS is official distributor and authorized partner of Supermicro,link,confirmed_second_reader,2026-12-22
+C2532,estimate,"BMW Group is taking a digital-first approach to validate and optimize complex manufacturing systems across its production network using NVIDIA Omniverse Enterprise, a platform for building and operating 3D industrial metaverse applications, to run real-time digital twin simulations to optimise layouts, robotics and logistic systems virtually.",link,source_upgraded,2026-12-22
+C2533,estimate,"The automaker is using Nvidia Omniverse with Cosmos to create digital twins of its assembly lines, allowing for virtual testing and simulation of production processes before physical implementation.",link,source_upgraded,2026-12-22
+C2534,estimate,Mercedes-Benz et NVIDIA élargissent leur partenariat aux applications de conduite automatisée de niveau 4 SAE.,link,source_upgraded,2026-12-22
+C2535,estimate,This will result in an approximately $3 billion investment to advance the physical AI landscape in Korea.,amount,confirmed_filing,2026-12-22
+C2536,estimate,Zenseact is acquiring the latest NVIDIA DGX systems – an AI supercomputing infrastructure optimized for large workloads – as an instrumental tool on the path to safe automation.,link,source_upgraded,2026-12-22
+C2537,estimate,"TIER IV, Inc. (headquartered in Shinagawa, Tokyo, Japan; Founder and CEO: Shinpei Kato; hereinafter TIER IV) and Isuzu Motors Limited (headquartered in Yokohama, Kanagawa, Japan; President and COO: Shinsuke Minami; hereinafter Isuzu) have announced the deployment of Level 4 autonomous buses, leveraging NVIDIA DRIVE Hyperion *1 computing platform, in Isuzu ERGA electric and diesel models.",link,source_upgraded,2026-12-22
+C2538,estimate,"Lucid Motors has unveiled plans to integrate NVIDIA’s next-generation DRIVE AGX Thor platform into its future midsize lineup, with the goal of delivering one of the world’s first consumer-owned Level 4 autonomous vehicles.",link,source_upgraded,2026-12-22
+C2539,estimate,Select variants also incorporate an NVIDIA Orin-X chipset to provide co-processing power for intelligent driving features .,link,source_upgraded,2026-12-22
+C2540,estimate,"As part of this collaboration, Magna will offer OEMs a comprehensive portfolio of system integration, validation, and vehicle launch services for NVIDIA DRIVE AV stack running on DRIVE AGX Thor accelerated compute.",link,source_upgraded,2026-12-22
+C2541,estimate,"ZF says ProAI is the only automotive-grade AI-capable supercomputer that can meet NVIDIA’s timeline for launch of DRIVE AutoPilot, an open, modular artificial-intelligence platform for automated driving from Level 2-plus (with first applications expected next year) to Level 4.",link,source_upgraded,2026-12-22
+C2542,estimate,"Specifically, Desay SV will now make its IPU14 domain controller — introduced late last year and built on NVIDIA DRIVE AGX Thor — available to the worldwide automotive industry.",link,source_upgraded,2026-12-22
+C2543,estimate,"On Sept. 18, Joyson Electronics introduced a suite of new robotic products, including an AI head assembly, a domain controller powered by NVIDIA's Jetson Thor chip, and next-generation energy management solutions.",link,source_upgraded,2026-12-22
+C2544,estimate,"Powered by SoundHound’s agentic platform and the NVIDIA DRIVE AGX Orin platform, this edge solution delivers in-vehicle generative AI responses.",link,source_upgraded,2026-12-22
+C2545,estimate,Pincode has effectively leveraged Azure OpenAI APIs to address various operational challenges while minimizing manual effort.,link,source_upgraded,2026-12-22
+C2546,estimate,"The solution released by Momenta is powered by NVIDIA DRIVE Orin, encompassing all advanced driver assistance systems (ADAS) functions, and supporting advanced AD features such as Highway Navigation Pilot (HNP), Urban Navigation Pilot (UNP), Learned Parking Navigation Pilot (LPNP), and Parking Navigation Pilot (PNP).",link,source_upgraded,2026-12-22
+C2547,estimate,"The software will run on the latest DRIVE Thor platform from Nvidia, which is based on the new Blackwell GPU architecture, designed for transformer and generative AI workloads.",link,source_upgraded,2026-12-22
+C2548,estimate,"Zhuoyu will develop its next-generation flagship advanced driver assistance systems (ADAS) on the NVIDIA DRIVE Thor platform, which is powered by NVIDIA DriveOS.",link,source_upgraded,2026-12-22
+C2549,estimate,"Plus, a global leader in AI-based autonomous trucking software, is collaborating with NVIDIA to integrate NVIDIA Cosmos™ world foundation models (WFMs) to accelerate the development of Plus’s SuperDrive™ end-to-end virtual driver for factory-built Level 4 self-driving trucks that will revolutionize the transportation industry.",link,source_upgraded,2026-12-22
+C2550,estimate,"Specifically, Gatik, will use NVIDIA DRIVE AGX accelerated by the DRIVE Thor system-on-a-chip (SoC) to serve as the AI brain for these next-generation self-driving trucks.",link,source_upgraded,2026-12-22
 S001,official_text,"ESMC is a joint venture between Taiwan Semiconductor Manufacturing Company (‘TSMC'), Bosch, Infineon, and NXP.",link,confirmed_filing,2026-12-21
 S002,estimate,Bereits am 25. Februar 2026 hatte der Haushaltsausschuss des Deutschen Bundestags Verträge mit zwei deutschen Herstellern von Loitering Munition gebilligt.,link,not_in_filings,2026-12-19
 S003,press,"The expansion of the computing capacity in Europe for both traditional HPC simulation as well as AI training and modeling continues apace, with the Leibniz-Rechenzentrum lab in Germany announcing late last week (when we took a day of holiday) that it would be shelling out €250 million – about $262.7 million at current exchange rates – to build a hybrid CPU-GPU cluster based on Nvidia compute engines to tackle both kinds of high performance computing.",amount,confirmed_second_reader,2026-12-21
@@ -2946,25 +2966,24 @@ S380,official_text,"A Texas Enterprise Fund (TEF) grant of $31,485,000 with a $3
 S381,estimate,"The first tranche is ¥387.3bn, drawn from Japan’s GX Economy Transition Bonds, and only the first two years are locked.",input,confirmed_second_reader,2026-12-22
 S382,filing,"U.S. $ 5,206 India 1,491 Japan 929 Singapore 269 Other 10 $ 7,905",amount,confirmed_filing,2026-12-21
 S383,estimate,"초기 출자 규모는 총 4000억원이다. 공공이 1160억원, 민간이 2840억원을 출자한다.",amount,confirmed_second_reader,2026-12-22
-S384,estimate,,,not_checked,
-S385,estimate,,,not_checked,
-S386,estimate,,,not_checked,
-S387,estimate,,,not_checked,
-S388,estimate,,,not_checked,
-S389,estimate,,,not_checked,
-S390,estimate,,,not_checked,
-S391,estimate,,,not_checked,
-S392,estimate,,,not_checked,
-S393,official_text,,,not_checked,
-S394,estimate,,,not_checked,
-S395,estimate,,,not_checked,
-S396,estimate,,,not_checked,
-S397,estimate,,,not_checked,
-S398,estimate,,,not_checked,
-S399,estimate,,,not_checked,
-S400,estimate,,,not_checked,
-S401,estimate,,,not_checked,
-S402,estimate,,,not_checked,
-S403,estimate,,,not_checked,
-S404,estimate,,,not_checked,
-C2531,estimate,ASBIS is official distributor and authorized partner of Supermicro,link,confirmed_second_reader,2026-12-22
+S384,estimate,"The LIA has begun deploying AI solutions provided by leading global technology companies, including Microsoft, as part of its daily operations.",link,confirmed_filing,2026-12-22
+S385,estimate,"El presidente de El Salvador, Nayib Bukele, recibió el Supermicro SuperServer equipado con la GPU Nvidia B300 para IA, como anunció en una publicación el 15 de noviembre de 2025.",link,confirmed_second_reader,2026-12-22
+S386,estimate,"The partnership will train public servants to use Gemini Enterprise and Google Workspace, starting with an initial rollout of 50,000 workers.",input,confirmed_second_reader,2026-12-22
+S387,estimate,"A hároméves fejlesztés teljes költsége 7,3 milliárd forint, ebből 2,5 milliárd forintot biztosít az Innovációs és Technológiai Minisztérium - közölték az MTI kérdésére.",input,source_upgraded,2026-12-22
+S388,estimate,"By launching a second supercomputer with NVIDIA technology in Kragujevac, we are not only introducing new technology, but building a shared vision for the future, Titolo said at the launch, also attended by Serbian President Aleksandar Vucic.",link,confirmed_second_reader,2026-12-22
+S389,estimate,"The opening event was also attended by representatives of NVIDIA, supplying FRIDA with state-of-the-art equipment, including powerful GPU servers and the software environment on which its artificial intelligence systems run.",link,confirmed_filing,2026-12-22
+S390,estimate,"The purchase includes two hardware and software complexes with GPU nodes, liquid cooling systems, network switches, data storage platforms and Nvidia AI Enterprise licenses.",link,confirmed_second_reader,2026-12-22
+S391,estimate,"Diella, depicted as a figure in a traditional Albanian folk costume, was created earlier this year, in cooperation with Microsoft, as a virtual assistant on the e-Albania public service platform, where she has helped users navigate the site and get access to about 1 million digital inquiries and documents.",link,confirmed_second_reader,2026-12-22
+S392,estimate,"Mistral Large a été mis en œuvre pour activer des capacités d'IA générative sur le chatbot client de Belfius, dans le but de créer une expérience entièrement personnalisée.",link,confirmed_filing,2026-12-22
+S393,official_text,"The agreement is based on a decision of the Government of the Republic of Armenia, under which the state will procure high-performance computing resources from Firebird AI valued at USD 25 million over a five-year period.",amount,confirmed_filing,2026-12-22
+S394,estimate,"The cluster’s architecture consists of 64 HPE Cray servers united in a single high-density GPU complex, with each computing node featuring modern accelerators.",input,confirmed_second_reader,2026-12-22
+S395,estimate,"digital.uz - NVIDIA DGX B200, Xeon Platinum 8570 56C 2.1GHz, NVIDIA B200 180 GB, NVLink 5 & NDR 400 InfiniBand, DGX OS 7.4.0",input,confirmed_second_reader,2026-12-22
+S396,estimate,"Following the public tender process, AzInTelecom selected Lenovo to design and deploy a high-performance AI supercomputer capable of supporting the country’s most demanding AI workloads.",link,confirmed_filing,2026-12-22
+S397,estimate,The financing was part of Crusoe’s $350m Series C round of funding that was led by climate technology investors G2 Venture Partners.,input,confirmed_filing,2026-12-22
+S398,estimate,The financing was part of Crusoe’s $350m Series C round of funding that was led by climate technology investors G2 Venture Partners.,input,confirmed_filing,2026-12-22
+S399,estimate,"The transaction is AIP’s first investment and an important step towards its initial target of mobilizing and deploying US$30 billion of equity capital, with the potential of reaching US$100 billion including debt.",input,confirmed_second_reader,2026-12-22
+S400,estimate,"The transaction is AIP’s first investment and an important step towards its initial target of mobilizing and deploying US$30 billion of equity capital, with the potential of reaching US$100 billion including debt.",input,confirmed_second_reader,2026-12-22
+S401,estimate,"The investment was led by Founders Fund, with participation from new and existing investors, including Fidelity, Long Journey Ventures, Mubadala, NVIDIA, Ribbit Capital, and Valor Equity Partners.",input,confirmed_filing,2026-12-22
+S402,estimate,"SAN FRANCISCO and DENVER – October 24 – Crusoe, the AI factory company, today announced the initial closing of its anticipated $1.375 billion Series E round, bringing the company's expected valuation to over $10 billion. The oversubscribed round was co-led by technology investors Valor Equity Partners and Mubadala Capital",input,confirmed_filing,2026-12-22
+S403,estimate,"DENVER – September 17, 2026 – Crusoe, the industry’s first vertically-integrated AI infrastructure provider, today announced the initial closing of its anticipated $3.9 billion Series F funding round, at a $30.9 billion post-money valuation. The oversubscribed round was co-led by Atreides Management, Mubadala Capital, and Valor Equity Partners",input,confirmed_filing,2026-12-22
+S404,estimate,8月31日，快手在港交所公告，该基金投资其视频生成大模型可灵AI境内主体14亿元，持股约1.14%。,input,confirmed_second_reader,2026-12-22

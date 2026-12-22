@@ -533,6 +533,35 @@ def fmt(x: float, lang: str, nd: int = 0, approx: bool = False) -> str:
     return ("≈ " if approx else "") + s
 
 
+def money_compact(x_bn: float, lang: str, nd: int | None = None, approx: bool = False,
+                  currency: str = "$") -> str:
+    """Format an amount in billions using compact, space-free notation adapted to the language.
+
+    French: ``25M$``, ``2,5G$``, ``1,4T$`` (decimal comma, k/M/G/T, currency after).
+    English: ``$25M``, ``$2.5B``, ``$1.4T`` (decimal point, K/M/B/T, currency before).
+    """
+    prefix = "≈\u00a0" if approx else ""
+    sign = "−" if x_bn < 0 else ""
+    ax = abs(x_bn)
+    if ax == 0:
+        return f"{prefix}0{currency}" if lang == "fr" else f"{prefix}{currency}0"
+    if ax >= 1000.0:
+        v, mult = ax / 1000.0, "T"
+    elif ax >= 1.0:
+        v, mult = ax, ("G" if lang == "fr" else "B")
+    elif ax >= 1e-3:
+        v, mult = ax * 1000.0, "M"
+    else:
+        v, mult = ax * 1e6, ("k" if lang == "fr" else "K")
+    if nd is None:
+        nd = 1 if v < 10 and abs(v - round(v)) > 1e-9 else 0
+    num = f"{v:.{nd}f}"
+    if lang == "fr":
+        num = num.replace(".", ",")
+        return f"{prefix}{sign}{num}{mult}{currency}"
+    return f"{prefix}{sign}{currency}{num}{mult}"
+
+
 def pct(x: float, lang: str, nd: int = 0) -> str:
     """Format a share as a percentage: French writes "12 %" with a no-break space, English "12%".
 

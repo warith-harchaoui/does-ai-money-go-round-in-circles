@@ -38,17 +38,17 @@
   <line x1="125.00" y1="132.00" x2="125.00" y2="2534.00" stroke="#E6E7E9" stroke-width="0.8"/>
   <text x="125.00" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">0</text>
   <line x1="145.00" y1="132.00" x2="145.00" y2="2534.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <text x="145.00" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">1m</text>
+  <text x="145.00" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">$1M</text>
   <line x1="178.09" y1="132.00" x2="178.09" y2="2534.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <text x="178.09" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">10m</text>
+  <text x="178.09" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">$10M</text>
   <line x1="211.18" y1="132.00" x2="211.18" y2="2534.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <text x="211.18" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">100m</text>
+  <text x="211.18" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">$100M</text>
   <line x1="244.27" y1="132.00" x2="244.27" y2="2534.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <text x="244.27" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">1bn</text>
+  <text x="244.27" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">$1B</text>
   <line x1="277.36" y1="132.00" x2="277.36" y2="2534.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <text x="277.36" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">10bn</text>
+  <text x="277.36" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">$10B</text>
   <line x1="310.45" y1="132.00" x2="310.45" y2="2534.00" stroke="#E6E7E9" stroke-width="0.8"/>
-  <text x="310.45" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">100bn</text>
+  <text x="310.45" y="127.00" font-family="Latin Modern Mono, Courier, monospace" font-size="10" text-anchor="middle" fill="#261F1F">$100B</text>
   <svg x="67.33" y="140.64" width="44.67" height="14.71" viewBox="0.253 0.483 269.515 88.769" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Google">
     <title>Google</title>
     <path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
@@ -65,7 +65,7 @@
   <rect x="348.00" y="144.00" width="48.63" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="396.63" y="144.00" width="9.26" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
   <rect x="405.89" y="144.00" width="2.11" height="8.00" rx="0.0" fill="#818690" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="152.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">143 $bn</text>
+  <text x="447.00" y="152.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$143B</text>
   <text x="520.00" y="152.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">15%</text>
   <text x="598.00" y="152.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">15%</text>
   <svg x="41.04" y="175.37" width="70.96" height="9.26" viewBox="-0.436 -0.002 230.959 30.148" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Oracle">
@@ -78,7 +78,7 @@
   <circle cx="314.72" cy="180.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="176.00" width="30.84" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="378.84" y="176.00" width="29.16" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="184.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">135 $bn</text>
+  <text x="447.00" y="184.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$135B</text>
   <text x="520.00" y="184.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">61%</text>
   <text x="598.00" y="184.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">61%</text>
   <svg x="65.40" y="204.95" width="46.60" height="14.10" viewBox="0.419 -0.385 602.162 182.268" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Amazon">
@@ -102,7 +102,7 @@
   <circle cx="314.51" cy="212.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="208.00" width="52.08" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="400.08" y="208.00" width="7.92" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="216.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">133 $bn</text>
+  <text x="447.00" y="216.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$133B</text>
   <text x="520.00" y="216.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">2%</text>
   <text x="598.00" y="216.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">2%</text>
   <svg x="55.09" y="238.23" width="56.91" height="11.55" viewBox="-0.737 -0.732 948.600 192.463" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Meta">
@@ -130,7 +130,7 @@
   <circle cx="313.58" cy="244.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="240.00" width="58.55" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="406.55" y="240.00" width="1.45" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="248.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">124 $bn</text>
+  <text x="447.00" y="248.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$124B</text>
   <text x="520.00" y="248.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">36%</text>
   <text x="598.00" y="248.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">36%</text>
   <svg x="42.49" y="272.09" width="69.51" height="7.81" viewBox="-0.083 -0.081 1024.362 115.161" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Anthropic">
@@ -152,7 +152,7 @@
   <circle cx="312.21" cy="276.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="272.00" width="40.99" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
   <rect x="388.99" y="272.00" width="19.01" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="280.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">113 $bn</text>
+  <text x="447.00" y="280.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$113B</text>
   <text x="520.00" y="280.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">14%</text>
   <text x="598.00" y="280.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <svg x="59.26" y="301.77" width="52.74" height="12.46" viewBox="-0.132 -0.134 157.093 37.116" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="SoftBank">
@@ -170,7 +170,7 @@
   <rect x="361.16" y="304.00" width="29.34" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
   <rect x="390.50" y="304.00" width="7.55" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
   <rect x="398.05" y="304.00" width="9.95" height="8.00" rx="0.0" fill="#818690" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="312.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">72 $bn</text>
+  <text x="447.00" y="312.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$72B</text>
   <text x="520.00" y="312.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">1%</text>
   <text x="598.00" y="312.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="43.13" y="335.23" width="68.87" height="9.54" viewBox="-0.021 -0.020 198.761 27.544" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="CoreWeave">
@@ -193,7 +193,7 @@
   <rect x="394.30" y="336.00" width="3.96" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
   <rect x="398.26" y="336.00" width="7.35" height="8.00" rx="0.0" fill="#A8704D" stroke="none" stroke-width="1.0"/>
   <rect x="405.61" y="336.00" width="2.39" height="8.00" rx="0.0" fill="#818690" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="344.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">63 $bn</text>
+  <text x="447.00" y="344.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$63B</text>
   <text x="520.00" y="344.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">52%</text>
   <text x="598.00" y="344.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">24%</text>
   <svg x="52.43" y="366.48" width="59.57" height="11.03" viewBox="0.023 0.024 162.450 30.091" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Nvidia">
@@ -212,7 +212,7 @@
   <circle cx="296.77" cy="372.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="368.00" width="58.56" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="406.56" y="368.00" width="1.44" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="376.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">39 $bn</text>
+  <text x="447.00" y="376.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$39B</text>
   <text x="520.00" y="376.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">33%</text>
   <text x="598.00" y="376.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">35%</text>
   <svg x="56.55" y="398.07" width="55.45" height="11.85" viewBox="-0.096 -0.095 337.793 72.189" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Microsoft">
@@ -229,7 +229,7 @@
   <circle cx="296.61" cy="404.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="400.00" width="52.69" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="400.69" y="400.00" width="7.31" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="408.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">38 $bn</text>
+  <text x="447.00" y="408.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$38B</text>
   <text x="520.00" y="408.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">22%</text>
   <text x="598.00" y="408.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">34%</text>
   <svg x="50.42" y="430.66" width="61.58" height="10.67" viewBox="-6.853 -6.736 16219.781 2811.126" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="ByteDance">
@@ -249,7 +249,7 @@
   <line x1="292.96" y1="432.00" x2="292.96" y2="440.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="292.96" cy="436.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="432.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="440.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">30 $bn</text>
+  <text x="447.00" y="440.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$30B</text>
   <text x="520.00" y="440.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="440.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="57.37" y="461.98" width="54.63" height="12.03" viewBox="0.000 0.000 2552.000 562.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Fluidstack">
@@ -262,7 +262,7 @@
   <circle cx="290.64" cy="468.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="464.00" width="36.17" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="384.17" y="464.00" width="23.83" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="472.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">25 $bn</text>
+  <text x="447.00" y="472.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$25B</text>
   <text x="520.00" y="472.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="472.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">60%</text>
   <svg x="72.83" y="491.61" width="39.17" height="16.78" viewBox="0.894 0.895 97.853 41.905" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Musk group">
@@ -316,7 +316,7 @@
   <circle cx="285.73" cy="500.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="496.00" width="16.76" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="364.76" y="496.00" width="43.24" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="504.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">18 $bn</text>
+  <text x="447.00" y="504.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$18B</text>
   <text x="520.00" y="504.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">72%</text>
   <text x="598.00" y="504.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="63.13" y="525.28" width="48.87" height="13.45" viewBox="-0.191 -0.190 1134.284 312.179" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Nebius">
@@ -340,7 +340,7 @@
   <circle cx="282.77" cy="532.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="528.00" width="42.39" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="390.39" y="528.00" width="17.61" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="536.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">15 $bn</text>
+  <text x="447.00" y="536.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$15B</text>
   <text x="520.00" y="536.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">5%</text>
   <text x="598.00" y="536.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="40.21" y="559.42" width="71.79" height="9.15" viewBox="-0.004 -0.004 207.165 26.415" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Tencent">
@@ -354,7 +354,7 @@
   <line x1="279.51" y1="560.00" x2="279.51" y2="568.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="279.51" cy="564.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="560.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="568.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">12 $bn</text>
+  <text x="447.00" y="568.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$12B</text>
   <text x="520.00" y="568.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="568.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="44.79" y="591.41" width="67.21" height="9.19" viewBox="0.292 0.137 239.415 32.725" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Broadcom">
@@ -380,7 +380,7 @@
   <line x1="302.83" y1="592.00" x2="302.83" y2="600.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="274.94" cy="596.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="592.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="600.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">8.4 $bn</text>
+  <text x="447.00" y="600.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$8.4B</text>
   <text x="520.00" y="600.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="600.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="76.55" y="618.73" width="35.45" height="18.54" viewBox="0.000 0.000 153.000 80.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="IREN">
@@ -414,7 +414,7 @@
   <circle cx="274.26" cy="628.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="624.00" width="57.30" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="405.30" y="624.00" width="2.70" height="8.00" rx="0.0" fill="#818690" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="632.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">8.1 $bn</text>
+  <text x="447.00" y="632.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$8.1B</text>
   <text x="520.00" y="632.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">16%</text>
   <text x="598.00" y="632.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="48.51" y="656.45" width="63.49" height="7.11" viewBox="-0.013 -0.013 178.027 19.928" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Nscale">
@@ -445,7 +445,7 @@
   <rect x="348.00" y="656.00" width="25.79" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
   <rect x="373.79" y="656.00" width="12.73" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
   <rect x="386.52" y="656.00" width="21.48" height="8.00" rx="0.0" fill="#A8704D" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="664.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">7.1 $bn</text>
+  <text x="447.00" y="664.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$7.1B</text>
   <text x="520.00" y="664.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">63%</text>
   <text x="598.00" y="664.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="75.05" y="683.11" width="36.95" height="17.79" viewBox="0.000 0.885 439.200 211.415" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Equinix">
@@ -466,7 +466,7 @@
   <line x1="292.70" y1="688.00" x2="292.70" y2="696.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="270.33" cy="692.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="688.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="696.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">6.1 $bn</text>
+  <text x="447.00" y="696.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$6.1B</text>
   <text x="520.00" y="696.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="696.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="53.72" y="718.36" width="58.28" height="11.28" viewBox="0.000 0.417 512.584 99.167" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="STT GDC">
@@ -519,7 +519,7 @@
   <line x1="268.25" y1="720.00" x2="268.25" y2="728.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="268.25" cy="724.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="720.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="728.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">5.3 $bn</text>
+  <text x="447.00" y="728.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$5.3B</text>
   <text x="520.00" y="728.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="728.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="62.09" y="749.42" width="49.91" height="13.17" viewBox="0.000 0.000 163.000 43.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Volta">
@@ -566,7 +566,7 @@
   <line x1="267.44" y1="752.00" x2="267.44" y2="760.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="267.44" cy="756.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="752.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="760.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">5.0 $bn</text>
+  <text x="447.00" y="760.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$5.0B</text>
   <text x="520.00" y="760.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="760.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="69.22" y="782.89" width="42.78" height="10.22" viewBox="-0.245 -0.245 800.490 191.293" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="AMD">
@@ -579,7 +579,7 @@
   <line x1="272.49" y1="784.00" x2="272.49" y2="792.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="266.67" cy="788.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="784.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="792.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">4.8 $bn</text>
+  <text x="447.00" y="792.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$4.8B</text>
   <text x="520.00" y="792.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="792.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="47.47" y="814.91" width="64.53" height="10.18" viewBox="-0.324 -0.319 773.078 121.996" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Alibaba">
@@ -613,7 +613,7 @@
   <line x1="266.61" y1="816.00" x2="266.61" y2="824.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="266.61" cy="820.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="816.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="824.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">4.7 $bn</text>
+  <text x="447.00" y="824.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$4.7B</text>
   <text x="520.00" y="824.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="824.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="56.34" y="846.10" width="55.66" height="11.81" viewBox="0.753 0.753 204.875 43.466" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="CyrusOne">
@@ -664,7 +664,7 @@
   <line x1="274.16" y1="848.00" x2="274.16" y2="856.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="264.90" cy="852.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="848.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="856.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">4.2 $bn</text>
+  <text x="447.00" y="856.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$4.2B</text>
   <text x="520.00" y="856.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="856.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="55.61" y="878.17" width="56.39" height="11.65" viewBox="0.000 0.000 300.000 62.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="atNorth">
@@ -676,7 +676,7 @@
   <line x1="264.55" y1="880.00" x2="264.55" y2="888.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="264.55" cy="884.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="880.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="888.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">4.1 $bn</text>
+  <text x="447.00" y="888.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$4.1B</text>
   <text x="520.00" y="888.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="888.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="37.34" y="911.60" width="74.66" height="8.80" viewBox="0.000 73.700 1022.885 120.600" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="MediaTek">
@@ -701,7 +701,7 @@
   <circle cx="263.83" cy="916.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="912.00" width="6.15" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="354.15" y="912.00" width="53.85" height="8.00" rx="0.0" fill="#A8704D" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="920.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">3.9 $bn</text>
+  <text x="447.00" y="920.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$3.9B</text>
   <text x="520.00" y="920.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="920.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="48.64" y="942.81" width="63.36" height="10.37" viewBox="0.000 0.242 172.000 28.154" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="DayOne">
@@ -724,7 +724,7 @@
   <line x1="272.78" y1="944.00" x2="272.78" y2="952.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="262.96" cy="948.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="944.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="952.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">3.7 $bn</text>
+  <text x="447.00" y="952.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$3.7B</text>
   <text x="520.00" y="952.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="952.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="70.67" y="972.05" width="41.33" height="15.90" viewBox="0.000 0.000 145.534 56.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Pure DC">
@@ -751,7 +751,7 @@
   <line x1="267.30" y1="976.00" x2="267.30" y2="984.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="262.82" cy="980.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="976.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="984.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">3.6 $bn</text>
+  <text x="447.00" y="984.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$3.6B</text>
   <text x="520.00" y="984.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="984.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="71.34" y="1003.92" width="40.66" height="16.16" viewBox="0.000 0.000 78.000 31.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="QTS (Blackstone)">
@@ -794,7 +794,7 @@
   <line x1="268.80" y1="1008.00" x2="268.80" y2="1016.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="262.11" cy="1012.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1008.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1016.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">3.5 $bn</text>
+  <text x="447.00" y="1016.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$3.5B</text>
   <text x="520.00" y="1016.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1016.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="29.96" y="1039.99" width="82.04" height="8.01" viewBox="0.000 0.000 512.000 50.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="CleanSpark">
@@ -806,7 +806,7 @@
   <line x1="264.47" y1="1040.00" x2="264.47" y2="1048.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="261.97" cy="1044.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1040.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1048.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">3.4 $bn</text>
+  <text x="447.00" y="1048.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$3.4B</text>
   <text x="520.00" y="1048.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">66%</text>
   <text x="598.00" y="1048.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="64.44" y="1069.71" width="47.56" height="12.58" viewBox="0.000 0.000 397.125 105.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Bridge Data Centres">
@@ -818,7 +818,7 @@
   <line x1="259.07" y1="1072.00" x2="259.07" y2="1080.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="259.07" cy="1076.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1072.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1080.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">2.8 $bn</text>
+  <text x="447.00" y="1080.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$2.8B</text>
   <text x="520.00" y="1080.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1080.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="59.00" y="1101.80" width="53.00" height="12.40" viewBox="0.000 0.000 153.850 36.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="DataBank">
@@ -841,7 +841,7 @@
   <line x1="262.07" y1="1104.00" x2="262.07" y2="1112.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="258.28" cy="1108.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1104.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1112.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">2.6 $bn</text>
+  <text x="447.00" y="1112.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$2.6B</text>
   <text x="520.00" y="1112.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1112.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="52.99" y="1134.43" width="59.01" height="11.14" viewBox="32.373 0.000 5882.602 1110.400" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="TeraWulf">
@@ -910,7 +910,7 @@
   <line x1="259.70" y1="1136.00" x2="259.70" y2="1144.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="257.58" cy="1140.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1136.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1144.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">2.5 $bn</text>
+  <text x="447.00" y="1144.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$2.5B</text>
   <text x="520.00" y="1144.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1144.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="78.28" y="1162.41" width="33.72" height="19.19" viewBox="4.641 0.000 977.025 555.885" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Data4">
@@ -926,7 +926,7 @@
   <line x1="261.86" y1="1168.00" x2="261.86" y2="1176.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="256.04" cy="1172.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1168.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1176.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">2.3 $bn</text>
+  <text x="447.00" y="1176.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$2.3B</text>
   <text x="520.00" y="1176.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1176.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="44.31" y="1199.15" width="67.69" height="9.71" viewBox="0.000 0.000 175.242 25.133" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Cipher Digital">
@@ -945,7 +945,7 @@
   <line x1="256.55" y1="1200.00" x2="256.55" y2="1208.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="255.27" cy="1204.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1200.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1208.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">2.1 $bn</text>
+  <text x="447.00" y="1208.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$2.1B</text>
   <text x="520.00" y="1208.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1208.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="75.31" y="1227.04" width="36.69" height="17.91" viewBox="3.454 1.729 839.373 409.734" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Sanmina">
@@ -994,7 +994,7 @@
   <line x1="258.55" y1="1232.00" x2="258.55" y2="1240.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="254.94" cy="1236.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1232.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1240.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">2.1 $bn</text>
+  <text x="447.00" y="1240.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$2.1B</text>
   <text x="520.00" y="1240.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1240.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="66.90" y="1260.71" width="45.10" height="14.57" viewBox="4.143 4.523 221.820 71.683" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Baidu">
@@ -1017,7 +1017,7 @@
   <line x1="254.19" y1="1264.00" x2="254.19" y2="1272.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="254.19" cy="1268.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1264.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1272.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">2.0 $bn</text>
+  <text x="447.00" y="1272.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$2.0B</text>
   <text x="520.00" y="1272.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1272.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="56.53" y="1295.72" width="55.47" height="8.56" viewBox="-4.388 -4.375 7055.092 1088.752" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Samsung">
@@ -1042,7 +1042,7 @@
   <line x1="252.32" y1="1296.00" x2="252.32" y2="1304.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="252.32" cy="1300.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1296.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1304.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.8 $bn</text>
+  <text x="447.00" y="1304.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.8B</text>
   <text x="520.00" y="1304.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1304.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="59.85" y="1325.70" width="52.15" height="12.60" viewBox="0.000 0.000 873.000 211.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Domyn">
@@ -1068,7 +1068,7 @@
   <line x1="251.97" y1="1328.00" x2="251.97" y2="1336.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="251.97" cy="1332.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1328.00" width="60.00" height="8.00" rx="0.0" fill="#818690" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1336.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.7 $bn</text>
+  <text x="447.00" y="1336.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.7B</text>
   <text x="520.00" y="1336.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1336.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="68.91" y="1356.37" width="43.09" height="15.25" viewBox="120.000 120.000 1017.072 360.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Digital Realty">
@@ -1085,7 +1085,7 @@
   <line x1="287.05" y1="1360.00" x2="287.05" y2="1368.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="250.93" cy="1364.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1360.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1368.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.6 $bn</text>
+  <text x="447.00" y="1368.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.6B</text>
   <text x="520.00" y="1368.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1368.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="72.32" y="1387.72" width="39.68" height="16.56" viewBox="0.000 0.000 143.750 60.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="EdgeCore Digital Infrastructure">
@@ -1139,7 +1139,7 @@
   <line x1="250.10" y1="1392.00" x2="250.10" y2="1400.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="250.10" cy="1396.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1392.00" width="60.00" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1400.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.5 $bn</text>
+  <text x="447.00" y="1400.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.5B</text>
   <text x="520.00" y="1400.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1400.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="51.80" y="1422.54" width="60.20" height="10.92" viewBox="41.617 111.040 4490.027 814.293" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Switch">
@@ -1171,7 +1171,7 @@
   <line x1="271.39" y1="1424.00" x2="271.39" y2="1432.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="249.38" cy="1428.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1424.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1432.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.4 $bn</text>
+  <text x="447.00" y="1432.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.4B</text>
   <text x="520.00" y="1432.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1432.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="70.85" y="1452.01" width="41.15" height="15.97" viewBox="0.717 0.358 108.925 42.283" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Edged US">
@@ -1185,7 +1185,7 @@
   <line x1="260.06" y1="1456.00" x2="260.06" y2="1464.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="248.04" cy="1460.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1456.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1464.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.3 $bn</text>
+  <text x="447.00" y="1464.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.3B</text>
   <text x="520.00" y="1464.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1464.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="54.19" y="1486.32" width="57.81" height="11.37" viewBox="0.000 0.367 220.000 43.267" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Yotta Data Services">
@@ -1225,7 +1225,7 @@
   <circle cx="247.26" cy="1492.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1488.00" width="44.01" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
   <rect x="392.01" y="1488.00" width="15.99" height="8.00" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1496.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.2 $bn</text>
+  <text x="447.00" y="1496.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.2B</text>
   <text x="520.00" y="1496.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1496.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="38.68" y="1519.52" width="73.32" height="8.96" viewBox="0.000 0.000 319.000 39.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Sharetronic Data">
@@ -1238,7 +1238,7 @@
   <circle cx="246.87" cy="1524.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1520.00" width="53.53" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
   <rect x="401.53" y="1520.00" width="6.47" height="8.00" rx="0.0" fill="#626f35" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1528.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.2 $bn</text>
+  <text x="447.00" y="1528.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.2B</text>
   <text x="520.00" y="1528.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1528.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="62.00" y="1549.43" width="50.00" height="13.14" viewBox="161.292 161.417 1594.313 419.062" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Aligned Data Centers">
@@ -1251,7 +1251,7 @@
   <line x1="266.70" y1="1552.00" x2="266.70" y2="1560.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="246.69" cy="1556.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1552.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1560.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.2 $bn</text>
+  <text x="447.00" y="1560.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.2B</text>
   <text x="520.00" y="1560.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1560.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="58.81" y="1581.82" width="53.19" height="12.36" viewBox="97.102 13.880 4660.902 1082.640" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Mistral">
@@ -1287,7 +1287,7 @@
   <line x1="245.32" y1="1584.00" x2="245.32" y2="1592.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="245.32" cy="1588.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1584.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1592.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.1 $bn</text>
+  <text x="447.00" y="1592.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.1B</text>
   <text x="520.00" y="1592.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1592.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="64.77" y="1613.04" width="47.23" height="13.92" viewBox="0.000 0.000 543.000 160.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="SharonAI">
@@ -1299,7 +1299,7 @@
   <line x1="249.17" y1="1616.00" x2="249.17" y2="1624.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="244.97" cy="1620.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1616.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1624.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.1 $bn</text>
+  <text x="447.00" y="1624.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.1B</text>
   <text x="520.00" y="1624.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1624.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="18.00" y="1648.50" width="94.00" height="6.99" viewBox="92.526 0.000 14929.048 1110.400" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Keel Infrastructure (ex-Bitfarms)">
@@ -1351,7 +1351,7 @@
   <line x1="244.92" y1="1648.00" x2="244.92" y2="1656.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="244.92" cy="1652.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1648.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1656.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.0 $bn</text>
+  <text x="447.00" y="1656.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1.0B</text>
   <text x="520.00" y="1656.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1656.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="60.90" y="1677.57" width="51.10" height="12.86" viewBox="0.000 0.000 151.000 38.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Fermi America">
@@ -1365,7 +1365,7 @@
   <rect x="348.00" y="1680.00" width="25.86" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="373.86" y="1680.00" width="28.62" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
   <rect x="402.48" y="1680.00" width="5.52" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1688.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">1.0 $bn</text>
+  <text x="447.00" y="1688.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$1B</text>
   <text x="520.00" y="1688.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1688.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="58.19" y="1709.89" width="53.81" height="12.21" viewBox="0.000 0.000 4520.000 1026.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Polar">
@@ -1377,7 +1377,7 @@
   <line x1="244.49" y1="1712.00" x2="244.49" y2="1720.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="243.25" cy="1716.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1712.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1720.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">931 $m</text>
+  <text x="447.00" y="1720.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$931M</text>
   <text x="520.00" y="1720.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1720.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="49.23" y="1742.77" width="62.77" height="10.47" viewBox="0.000 0.000 196.793 32.821" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Core Scientific">
@@ -1397,7 +1397,7 @@
   <line x1="259.12" y1="1744.00" x2="259.12" y2="1752.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="243.15" cy="1748.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1744.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1752.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">925 $m</text>
+  <text x="447.00" y="1752.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$925M</text>
   <text x="520.00" y="1752.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1752.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="44.57" y="1775.13" width="67.43" height="9.75" viewBox="92.511 138.800 6720.889 971.600" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="DigitalOcean">
@@ -1457,7 +1457,7 @@
   <line x1="255.98" y1="1776.00" x2="255.98" y2="1784.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="243.14" cy="1780.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1776.00" width="60.00" height="8.00" rx="0.0" fill="#626f35" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1784.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">924 $m</text>
+  <text x="447.00" y="1784.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$924M</text>
   <text x="520.00" y="1784.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1784.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="65.18" y="1804.98" width="46.82" height="14.04" viewBox="0.000 1.633 320.000 95.958" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Compass Datacenters">
@@ -1470,7 +1470,7 @@
   <line x1="241.59" y1="1808.00" x2="241.59" y2="1816.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="241.59" cy="1812.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1808.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1816.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">830 $m</text>
+  <text x="447.00" y="1816.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$830M</text>
   <text x="520.00" y="1816.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1816.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="73.39" y="1835.49" width="38.61" height="17.02" viewBox="-0.465 -0.460 1125.528 496.169" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Cerebras">
@@ -1492,7 +1492,7 @@
   <line x1="241.58" y1="1840.00" x2="241.58" y2="1848.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="241.58" cy="1844.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1840.00" width="60.00" height="8.00" rx="0.0" fill="#A8704D" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1848.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">829 $m</text>
+  <text x="447.00" y="1848.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$829M</text>
   <text x="520.00" y="1848.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1848.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="63.75" y="1869.19" width="48.25" height="13.62" viewBox="0.000 0.000 170.000 48.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Bitdeer">
@@ -1565,7 +1565,7 @@
   <line x1="253.08" y1="1872.00" x2="253.08" y2="1880.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="240.61" cy="1876.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1872.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1880.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">775 $m</text>
+  <text x="447.00" y="1880.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$775M</text>
   <text x="520.00" y="1880.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1880.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="72.07" y="1899.77" width="39.93" height="16.46" viewBox="0.000 0.000 29.395 12.118" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Iliad (Scaleway, OpCore)">
@@ -1590,7 +1590,7 @@
   <line x1="239.78" y1="1904.00" x2="239.78" y2="1912.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="239.78" cy="1908.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1904.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1912.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">731 $m</text>
+  <text x="447.00" y="1912.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$731M</text>
   <text x="520.00" y="1912.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="1912.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <svg x="55.55" y="1934.18" width="56.45" height="11.64" viewBox="0.000 0.000 335.100 69.100" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="eStruxture">
@@ -1629,7 +1629,7 @@
   <line x1="245.48" y1="1936.00" x2="245.48" y2="1944.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="238.14" cy="1940.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1936.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1944.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">653 $m</text>
+  <text x="447.00" y="1944.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$653M</text>
   <text x="520.00" y="1944.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1944.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="69.48" y="1964.27" width="42.52" height="15.46" viewBox="0.000 0.000 139.373 50.667" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Bulk Infrastructure">
@@ -1641,7 +1641,7 @@
   <line x1="233.49" y1="1968.00" x2="233.49" y2="1976.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="233.49" cy="1972.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="1968.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="1976.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">472 $m</text>
+  <text x="447.00" y="1976.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$472M</text>
   <text x="520.00" y="1976.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="1976.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="62.93" y="1997.30" width="49.07" height="13.39" viewBox="0.000 0.000 234.467 64.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Applied Digital">
@@ -1665,7 +1665,7 @@
   <line x1="232.80" y1="2000.00" x2="232.80" y2="2008.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="232.80" cy="2004.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2000.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2008.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">450 $m</text>
+  <text x="447.00" y="2008.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$450M</text>
   <text x="520.00" y="2008.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2008.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="58.87" y="2029.81" width="53.13" height="12.37" viewBox="5.979 1.896 134.021 31.208" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="RUM Group (Rumble)">
@@ -1680,7 +1680,7 @@
   <line x1="229.63" y1="2032.00" x2="229.63" y2="2040.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="229.63" cy="2036.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2032.00" width="60.00" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2040.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">361 $m</text>
+  <text x="447.00" y="2040.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$361M</text>
   <text x="520.00" y="2040.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2040.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="40.88" y="2063.38" width="71.12" height="9.24" viewBox="0.000 0.000 153.917 20.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="WhiteFiber">
@@ -1705,7 +1705,7 @@
   <line x1="228.85" y1="2064.00" x2="228.85" y2="2072.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="228.85" cy="2068.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2064.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2072.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">342 $m</text>
+  <text x="447.00" y="2072.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$342M</text>
   <text x="520.00" y="2072.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2072.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="76.67" y="2090.70" width="35.33" height="18.60" viewBox="0.090 0.090 28.209 14.848" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="SK hynix">
@@ -1744,7 +1744,7 @@
   <line x1="228.68" y1="2096.00" x2="228.68" y2="2104.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="228.68" cy="2100.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2096.00" width="60.00" height="8.00" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2104.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">338 $m</text>
+  <text x="447.00" y="2104.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$338M</text>
   <text x="520.00" y="2104.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2104.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="37.39" y="2127.60" width="74.61" height="8.81" viewBox="41.620 0.000 9406.155 1110.400" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Scala Data Centers">
@@ -1777,7 +1777,7 @@
   <circle cx="227.95" cy="2132.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2128.00" width="46.70" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
   <rect x="394.70" y="2128.00" width="13.30" height="8.00" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2136.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">321 $m</text>
+  <text x="447.00" y="2136.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$321M</text>
   <text x="520.00" y="2136.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2136.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="59.23" y="2157.77" width="52.77" height="12.45" viewBox="-0.051 0.741 119.102 28.111" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Crusoe">
@@ -1797,7 +1797,7 @@
   <line x1="247.76" y1="2160.00" x2="247.76" y2="2168.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="226.97" cy="2164.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2160.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2168.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">300 $m</text>
+  <text x="447.00" y="2168.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$300M</text>
   <text x="520.00" y="2168.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="2168.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="55.04" y="2190.23" width="56.96" height="11.54" viewBox="92.510 0.000 5481.229 1110.400" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Kao Data">
@@ -1832,7 +1832,7 @@
   <line x1="226.99" y1="2192.00" x2="226.99" y2="2200.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="225.02" cy="2196.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2192.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2200.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">262 $m</text>
+  <text x="447.00" y="2200.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$262M</text>
   <text x="520.00" y="2200.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2200.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="112.00" y="2232.90" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="end" fill="#261F1F">PaleBlueDot AI</text>
@@ -1841,7 +1841,7 @@
   <line x1="224.63" y1="2224.00" x2="224.63" y2="2232.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="224.63" cy="2228.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2224.00" width="60.00" height="8.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2232.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">255 $m</text>
+  <text x="447.00" y="2232.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$255M</text>
   <text x="520.00" y="2232.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">100%</text>
   <text x="598.00" y="2232.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="72.90" y="2251.59" width="39.10" height="16.81" viewBox="0.000 0.000 283.500 121.900" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Virtus Data Centres">
@@ -1869,7 +1869,7 @@
   <line x1="262.25" y1="2256.00" x2="262.25" y2="2264.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="224.22" cy="2260.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2256.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2264.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">248 $m</text>
+  <text x="447.00" y="2264.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$248M</text>
   <text x="520.00" y="2264.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2264.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="38.92" y="2288.04" width="73.08" height="7.92" viewBox="0.000 0.000 175.354 19.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="EcoDataCenter">
@@ -1883,7 +1883,7 @@
   <line x1="242.95" y1="2288.00" x2="242.95" y2="2296.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="221.65" cy="2292.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2288.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2296.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">207 $m</text>
+  <text x="447.00" y="2296.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$207M</text>
   <text x="520.00" y="2296.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2296.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="65.45" y="2316.94" width="46.55" height="14.12" viewBox="7.972 11.600 497.157 150.800" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Ascenty">
@@ -1896,7 +1896,7 @@
   <line x1="217.46" y1="2320.00" x2="217.46" y2="2328.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="217.46" cy="2324.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2320.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2328.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">155 $m</text>
+  <text x="447.00" y="2328.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$155M</text>
   <text x="520.00" y="2328.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2328.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="43.36" y="2351.21" width="68.64" height="9.58" viewBox="56.232 70.875 1040.295 145.125" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Range Intelligent Computing">
@@ -1909,7 +1909,7 @@
   <line x1="257.48" y1="2352.00" x2="257.48" y2="2360.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="216.72" cy="2356.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2352.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2360.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">147 $m</text>
+  <text x="447.00" y="2360.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$147M</text>
   <text x="520.00" y="2360.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2360.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="69.28" y="2380.31" width="42.72" height="15.39" viewBox="0.000 0.000 211.000 76.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Elea Data Centers">
@@ -1922,7 +1922,7 @@
   <line x1="216.45" y1="2384.00" x2="216.45" y2="2392.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="216.45" cy="2388.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2384.00" width="60.00" height="8.00" rx="0.0" fill="#437DB5" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2392.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">144 $m</text>
+  <text x="447.00" y="2392.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$144M</text>
   <text x="520.00" y="2392.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2392.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="43.48" y="2415.20" width="68.52" height="9.59" viewBox="41.624 115.667 7006.738 980.853" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Start Campus">
@@ -1949,7 +1949,7 @@
   <line x1="211.74" y1="2416.00" x2="211.74" y2="2424.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="211.74" cy="2420.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2416.00" width="60.00" height="8.00" rx="0.0" fill="#818690" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2424.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">104 $m</text>
+  <text x="447.00" y="2424.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$104M</text>
   <text x="520.00" y="2424.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2424.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="57.15" y="2446.01" width="54.85" height="11.98" viewBox="0.000 0.000 99.675 21.775" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Verda">
@@ -1988,7 +1988,7 @@
   <line x1="191.34" y1="2448.00" x2="191.34" y2="2456.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="191.34" cy="2452.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2448.00" width="60.00" height="8.00" rx="0.0" fill="#4FBFB9" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2456.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">25 $m</text>
+  <text x="447.00" y="2456.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$25M</text>
   <text x="520.00" y="2456.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2456.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="29.25" y="2480.03" width="82.75" height="7.94" viewBox="1.866 8.633 391.370 37.567" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Riot Platforms">
@@ -2000,7 +2000,7 @@
   <line x1="246.49" y1="2480.00" x2="246.49" y2="2488.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="188.75" cy="2484.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2480.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2488.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">21 $m</text>
+  <text x="447.00" y="2488.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$21M</text>
   <text x="520.00" y="2488.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2488.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <svg x="35.99" y="2511.68" width="76.01" height="8.65" viewBox="0.000 0.000 263.750 30.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Datasection">
@@ -2027,13 +2027,13 @@
   <line x1="162.66" y1="2512.00" x2="162.66" y2="2520.00" stroke="#261F1F" stroke-width="1.1"/>
   <circle cx="162.66" cy="2516.00" r="3.20" fill="#261F1F" stroke="#fff" stroke-width="0.6"/>
   <rect x="348.00" y="2512.00" width="60.00" height="8.00" rx="0.0" fill="#BC67AB" stroke="none" stroke-width="1.0"/>
-  <text x="447.00" y="2520.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">3.4 $m</text>
+  <text x="447.00" y="2520.00" font-family="Latin Modern Mono, Courier, monospace" font-size="12" text-anchor="middle" fill="#261F1F">$3.4M</text>
   <text x="520.00" y="2520.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
   <text x="598.00" y="2520.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">–</text>
-  <text x="18.00" y="2562.00" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">In all: 1,077 $bn (from 540 $bn to 1,742 $bn). 60% comes from the bond market,</text>
+  <text x="18.00" y="2562.00" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">In all: $1.1T (from $540B to $1.7T). 60% comes from the bond market,</text>
   <text x="18.00" y="2579.50" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">27% is secured on chips or data centers, 30% is off the balance sheet.</text>
-  <text x="18.00" y="2602.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Anthropic and OpenAI borrow nothing in their own name: Anthropic's 113 $bn is borrowed by</text>
-  <text x="18.00" y="2618.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">vehicles that buy the chips and build the campus it rents. Their undrawn lines (84 $bn and 4.7 $bn)</text>
+  <text x="18.00" y="2602.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Anthropic and OpenAI borrow nothing in their own name: Anthropic's $113B is borrowed by</text>
+  <text x="18.00" y="2618.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">vehicles that buy the chips and build the campus it rents. Their undrawn lines ($84B and $4.7B)</text>
   <text x="18.00" y="2635.75" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">count only in the high reading. SoftBank borrows to fund its OpenAI stake; the Musk group gathers</text>
   <text x="18.00" y="2652.62" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">SpaceX, xAI, X and Tesla.</text>
   <text x="18.00" y="2682.62" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#261F1F">Lenders named by the sources, by amount lent:</text>
@@ -2041,7 +2041,7 @@
     <title>JPMorgan Chase</title>
     <path d="M267.52,104.26c2.51,1.01,6.23,1.66,11.16,1.96v2.11h-55.64v-2.11c4.92-0.3,8.65-0.95,11.16-1.96c2.51-1,4.25-2.61,5.2-4.83  c0.95-2.21,1.43-5.48,1.43-9.8V22.37h-0.45l-38.15,87.92h-0.45l-40.87-87.61h-0.45v66.95c0,4.32,0.5,7.59,1.51,9.8  c1,2.21,2.74,3.82,5.2,4.83c2.46,1.01,6.16,1.66,11.08,1.96v2.11H135.8v-2.11c4.92-0.3,8.62-0.95,11.08-1.96  c2.46-1,4.2-2.61,5.2-4.83c1-2.21,1.51-5.48,1.51-9.8V22.22c0-4.32-0.5-7.59-1.51-9.8c-1.01-2.21-2.74-3.82-5.2-4.83  c-2.47-1-6.16-1.66-11.08-1.96V3.52h38.08l34.78,75.93l33.73-75.93h36.29v2.11c-4.93,0.3-8.65,0.96-11.16,1.96  c-2.51,1.01-4.27,2.64-5.28,4.9c-1.01,2.26-1.51,5.5-1.51,9.73v67.41c0,4.32,0.5,7.59,1.51,9.8  C263.25,101.65,265.01,103.25,267.52,104.26z M343.12,53.44c3.11,5.73,4.67,12.21,4.67,19.45c0,7.24-1.56,13.72-4.67,19.45  c-3.12,5.73-7.46,10.16-13.04,13.27c-5.58,3.12-11.94,4.68-19.08,4.68c-7.14,0-13.47-1.56-19-4.68c-5.53-3.11-9.88-7.54-13.04-13.27  c-3.17-5.73-4.75-12.21-4.75-19.45c0-7.24,1.58-13.72,4.75-19.45s7.51-10.15,13.04-13.27c5.53-3.12,11.86-4.68,19-4.68  c7.14,0,13.5,1.56,19.08,4.68C335.66,43.29,340,47.71,343.12,53.44z M328.04,72.89c0-7.14-0.68-13.27-2.04-18.4  c-1.36-5.13-3.32-9.02-5.88-11.69c-2.56-2.66-5.61-4-9.12-4c-3.52,0-6.56,1.33-9.12,4c-2.56,2.67-4.52,6.56-5.88,11.69  c-1.36,5.13-2.04,11.26-2.04,18.4c0,7.14,0.68,13.27,2.04,18.4c1.36,5.13,3.32,9.02,5.88,11.69c2.56,2.67,5.6,4,9.12,4  c3.52,0,6.56-1.33,9.12-4c2.56-2.66,4.52-6.56,5.88-11.69C327.36,86.16,328.04,80.03,328.04,72.89z M398.92,51.63  c2.61,0,4.98,0.45,7.09,1.36V36.4c-1.31-0.6-2.86-0.9-4.67-0.9c-4.63,0-8.72,2.04-12.29,6.11c-3.57,4.07-6.35,8.75-8.93,18.07h-0.34  V36.1h-0.6l-29.86,8.6v1.96c3.42,0,6.06,0.33,7.92,0.98c1.86,0.65,3.19,1.71,4,3.17c0.8,1.46,1.21,3.44,1.21,5.96v37.4  c0,3.12-0.3,5.43-0.9,6.94c-0.6,1.51-1.71,2.64-3.32,3.39c-1.61,0.75-4.17,1.33-7.69,1.73v2.11h41.92v-2.11  c-3.52-0.3-6.16-0.83-7.92-1.58c-1.76-0.75-2.99-1.91-3.69-3.47c-0.7-1.56-1.06-3.9-1.06-7.01V64.53  C382.95,57.1,389.91,51.63,398.92,51.63z M453.56,46.52 M618.97,101.02c-0.6-1.56-0.9-3.89-0.9-7.01V59.62  c0-16.15-8.94-24.13-20.66-24.13c-11.72,0-19.25,8.3-22.47,12.72h-0.3V36.1h-0.6l-29.86,8.6v1.96c3.32,0,5.93,0.33,7.84,0.98  c1.91,0.65,3.27,1.68,4.07,3.09c0.8,1.41,1.21,3.37,1.21,5.88V94c0,3.12-0.3,5.46-0.9,7.01c-0.6,1.56-1.71,2.71-3.32,3.47  c-1.61,0.75-4.17,1.33-7.69,1.73v2.11h39.21v-2.11c-2.71-0.4-4.8-0.98-6.26-1.73c-1.46-0.75-2.44-1.91-2.94-3.47  c-0.5-1.56-0.75-3.89-0.75-7.01V53.69c3.47-4.21,7.55-8.25,14.18-8.25c9.11,0,11.91,6.87,11.91,14.63V94c0,3.12-0.28,5.46-0.83,7.01  c-0.55,1.56-1.51,2.71-2.87,3.47c-1.36,0.75-3.44,1.33-6.26,1.73v2.11h38.76v-2.11c-3.32-0.4-5.76-0.98-7.31-1.73  C620.65,103.73,619.58,102.58,618.97,101.02z M1000,87.52c-3.33,7.27-12.62,22.77-31.52,22.77c-17.95,0-32.87-14.68-32.87-36.79  c0-6.94,1.51-13.32,4.52-19.15c3.02-5.83,7.11-10.43,12.29-13.8c5.18-3.37,10.88-5.05,17.12-5.05c18.11,0,27.14,12.76,27.14,26.06v3  h-44.93c0,0.27-0.01,0.53-0.01,0.8c0,16,7.12,31.37,25.03,31.37c13.62,0,19.32-7.54,21.56-10.25L1000,87.52z M952.06,59.47h28.18  c-0.19-10.93-3.45-20.47-12.36-20.51C959.52,38.93,953.46,46.73,952.06,59.47z M799.99,101.02c-0.6-1.56-0.9-3.89-0.9-7.01V59.62  c0-5.23-0.88-9.65-2.64-13.27c-1.76-3.62-4.2-6.33-7.31-8.14c-3.12-1.81-6.69-2.71-10.71-2.71c-4.63,0-8.72,1.18-12.29,3.54  c-3.57,2.36-6.96,5.76-10.18,10.18h-0.3V0h-0.6L725.2,8.6v1.96c3.32,0,5.93,0.33,7.84,0.98c1.91,0.65,3.27,1.68,4.07,3.09  c0.8,1.41,1.21,3.37,1.21,5.88V94c0,3.12-0.3,5.46-0.9,7.01c-0.6,1.56-1.71,2.71-3.32,3.47c-1.61,0.75-4.17,1.33-7.69,1.73v2.11  h39.21v-2.11c-2.71-0.4-4.8-0.98-6.26-1.73c-1.46-0.75-2.44-1.91-2.94-3.47c-0.5-1.56-0.75-3.89-0.75-7.01V53.69  c3.47-4.21,7.55-8.25,14.18-8.25c3.72,0,6.63,1.23,8.75,3.69c2.11,2.46,3.17,6.11,3.17,10.93V94c0,3.12-0.28,5.46-0.83,7.01  c-0.55,1.56-1.51,2.71-2.87,3.47c-1.36,0.75-3.44,1.33-6.26,1.73v2.11h38.76v-2.11c-3.32-0.4-5.76-0.98-7.31-1.73  C801.67,103.73,800.6,102.58,799.99,101.02z M690.46,101.82c-22.24,0.15-39.88-17.73-39.88-46.74c0-30.66,16.43-48.54,35.22-48.54  c18.79,0,26.85,16.93,30.96,33.56l3.01-0.05V9.45c-7.06-3.91-18.64-8.32-35.47-8.32c-32.46,0-56.96,23.75-56.96,55.46  c0,30.21,20.44,54.1,55.61,53.95c19.39-0.15,32.91-11.72,39.37-20.59l-2.1-2.25C715.86,92.66,707.14,101.67,690.46,101.82z   M914.35,66.41l-10.4-4.98c-6.91-3.09-10.86-7.18-10.86-12.21c0-5.7,5.22-9.6,12.52-9.6c10.63,0,16.14,5.88,18.42,18.95h3.14v-19  c-3.12-1.21-11.36-4.07-19.75-4.07c-16.59,0-26.69,10.43-26.69,22.47c0,4.63,1.23,8.67,3.69,12.14c2.46,3.47,6.16,6.46,11.08,8.97  l10.86,5.43c7.43,3.39,10.41,6.73,10.41,11.76c0,5.56-4.48,9.91-12.97,9.91c-12.41,0-18.31-11.77-19.93-21.22h-3.14v19.45  c4.73,3.06,13.63,5.88,21.87,5.88c15.9,0,26.99-9.74,26.99-23.52C929.58,76.84,924.28,70.63,914.35,66.41z M90.03,62.64v26.99  c0,4.22,0.6,7.46,1.81,9.73c1.21,2.26,3.22,3.9,6.03,4.9c2.81,1.01,7.09,1.66,12.82,1.96v2.11H52.33v-2.11  c4.92-0.3,8.62-0.95,11.08-1.96c2.46-1,4.2-2.61,5.2-4.83c1-2.21,1.51-5.48,1.51-9.8V22.68c0-13.79-6.23-16.59-15.69-16.59  c-10.38,0-16.73,2.79-16.73,16.14v74.91c0,16.93-11,33.03-32.72,33.03c-1.68,0-3.34-0.1-4.98-0.29v-1.81  c5.16-0.31,9.34-2.06,12.52-5.29c3.52-3.57,5.28-9.42,5.28-17.57V22.22c0-4.22-0.5-7.47-1.51-9.73c-1.01-2.26-2.77-3.89-5.28-4.9  c-2.51-1-6.18-1.66-11.01-1.96V3.52h103.05c23.44,0,37.95,11.72,37.95,29.41c0,20.25-19.89,29.71-37.67,29.71H90.03z M90.03,58.59  h7.19c12.23,0,22.52-7.16,22.52-25.51c0-22.43-14.81-25.51-22.15-25.51h-7.56V58.59z M538.1,102.31c2.49,0,4.68-1.09,6.07-2.03v3.58  c-2.78,2.6-7.94,6.38-15.7,6.38c-6.54,0-12.03-4.15-13.49-10.48h-0.39c-2.55,4.82-10.34,10.91-18.84,10.91  c-10.2,0-17.71-6.8-17.71-17.14c0-8.08,5.53-13.46,14.73-16.72l21.82-7.86V58.82c0-9.21-6.66-13.46-13.88-13.46  c-7.37,0-14.17,3.12-21.25,10.34l-2.12-1.98c6.23-10.06,16.15-18.28,30.46-18.28c13.6,0,24.51,8.93,24.37,23.38l-0.28,36.13  C531.87,100.04,534,102.31,538.1,102.31z M514.59,73.67l-8.78,3.56c-6.8,2.69-11.19,5.81-11.19,13.03c0,6.09,4.25,10.34,10.2,10.34  c3.12,0,7.65-2.41,9.78-5.1V73.67z M871.01,102.31c2.5,0,4.68-1.1,6.08-2.03v3.58c-2.78,2.6-7.94,6.39-15.71,6.39  c-6.54,0-12.03-4.15-13.49-10.48h-0.39c-2.55,4.82-10.34,10.91-18.84,10.91c-10.2,0-17.71-6.8-17.71-17.14  c0-8.08,5.53-13.46,14.73-16.72l21.82-7.86V58.82c0-9.21-6.66-13.46-13.88-13.46c-7.37,0-14.17,3.12-21.25,10.34l-2.13-1.98  c6.23-10.06,16.15-18.28,30.46-18.28c13.6,0,24.51,8.93,24.37,23.38l-0.28,36.13C864.78,100.04,866.9,102.31,871.01,102.31z   M847.49,73.67l-8.78,3.56c-6.8,2.69-11.19,5.81-11.19,13.03c0,6.09,4.25,10.34,10.2,10.34c3.12,0,7.65-2.41,9.78-5.1V73.67z   M460.13,40.45c6.45,5.03,9.3,12.27,9.3,18.45c0,16.23-13.87,24.64-29.66,24.64c-4.16,0-8.18-0.59-11.85-1.75  c-2.04,1.57-3.79,3.62-3.79,6.02c0,5.16,8.41,6.2,13.43,6.49l17.12,1.18c13.72,0.89,22.42,5.75,22.42,18  c0,15.49-18.32,28.33-45,28.33c-15.49,0-26.56-5.31-26.56-14.76c0-8.21,4.52-12.91,16.14-18.49c-7.6-2.21-9.36-6.74-9.36-11.17  c0-6.06,5.41-11.5,12.74-16.66c-8.78-3.7-14.95-11.03-14.95-21.85c0-16.23,13.87-24.64,29.66-24.64c7.26,0,13.04,1.65,17.49,4.24  c3.32-6.67,9.87-14.43,21.61-14.43v13.85C472.6,35.96,464.95,36.97,460.13,40.45z M417.93,120.58c0,8.56,9.74,12.39,22.43,12.39  c12.1,0,28.47-5.46,28.47-14.17c0-5.02-2.8-6.2-10.18-6.79L429,109.81c-1.74-0.13-3.31-0.33-4.72-0.6  C420.01,112.54,417.93,115.96,417.93,120.58z M451.13,58.91c0-13.87-4.57-20.51-11.36-20.51s-11.36,6.64-11.36,20.51  s4.57,20.51,11.36,20.51S451.13,72.78,451.13,58.91z"/>
   </svg>
-  <text x="18.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">64 $bn</text>
+  <text x="18.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$64B</text>
   <svg x="138.00" y="2698.80" width="50.27" height="21.64" viewBox="1.277 2.080 188.247 81.040" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Goldman Sachs">
     <title>Goldman Sachs</title>
     <g id="goldman_sachs-Layer_1">
@@ -2051,14 +2051,14 @@
     </g>
     <g id="goldman_sachs-Layer_2"/>
   </svg>
-  <text x="138.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">44 $bn</text>
+  <text x="138.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$44B</text>
   <svg x="258.00" y="2702.25" width="78.48" height="14.75" viewBox="-0.056 -0.055 107.020 20.110" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Pimco">
     <title>Pimco</title>
     <g style="fill:none">
       <path d="M75.81 20c-5.618 0-9.516-4.09-9.516-9.958C66.294 3.612 70.547 0 76.409 0c2.018 0 3.791.394 5.308.931v4.693h-.864l-.863-2.283c-.534-1.414-1.86-1.862-3.659-1.862-4.388 0-5.975 4.079-5.975 8.111 0 5.769 3.396 8.492 7.16 8.492 1.451 0 2.96-.413 4.347-1.214l.49 1.043C80.5 19.124 78.263 20 75.81 20V20ZM97.612 0c-4.953 0-9.388 3.543-9.388 10s4.436 10 9.388 10S107 16.457 107 10s-4.436-10-9.388-10Zm0 18.599c-2.536 0-5.403-1.849-5.403-8.599s2.867-8.599 5.403-8.599c2.536 0 5.403 1.849 5.403 8.599s-2.867 8.599-5.403 8.599ZM7.008 12.096c3.818 0 8.59-1.354 8.59-6.46 0-3.91-2.866-5.127-7.145-5.127H0V.96l1.725.586c.3.1.428.312.428.596v15.775c0 .284-.13.495-.428.596L0 19.1v.451h8.17v-.451l-1.903-.635c-.3-.1-.431-.312-.431-.597V1.777h1.527c2.645 0 4.362 1.269 4.362 4.429s-2.126 4.596-4.717 4.76v1.13ZM60.107.959V.508h-6.408l-5.57 14.636L42.845.508H36.33v.45l1.725.586c.298.102.428.313.428.597v15.775c0 .284-.13.495-.428.596l-1.725.586v.45h6.598v-.45l-1.984-.62c-.306-.095-.444-.311-.444-.6V3.806l5.972 15.743h1.745L54.352 3.42v14.496c0 .283-.128.493-.426.595l-1.702.587v.45h7.88v-.45l-1.725-.586c-.299-.1-.428-.312-.428-.596V2.14c0-.284.13-.495.428-.597L60.104.96h.003Zm-30.58 0V.508h-7.989v.45l1.725.586c.299.102.428.313.428.597v15.775c0 .284-.13.495-.428.596l-1.725.586v.45h7.99v-.45l-1.726-.586c-.299-.1-.428-.312-.428-.596V2.14c0-.284.13-.495.428-.597L29.527.96Z" fill="#022D5E"/>
     </g>
   </svg>
-  <text x="258.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">44 $bn</text>
+  <text x="258.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$44B</text>
   <svg x="378.00" y="2695.93" width="42.26" height="27.39" viewBox="1.455 1.461 296.271 192.032" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Citibank">
     <title>Citibank</title>
     <g transform="matrix(2.4760713,0,0,2.4760713,-2.9521334,-2.9521466)">
@@ -2069,7 +2069,7 @@
       <path d="M121.09485,22.1809c-8.92353-12.6397281-23.742961-20.1808984-38.820616-20.1808984-15.071489,0-29.893883,7.5411703-38.80261,20.1808984l-0.457003,0.650361h11.235917l0.124547-0.134906c7.647468-7.89311,17.63051-12.067303,27.899149-12.067303,10.269872,0,20.250946,4.174193,27.913206,12.067303l0.1243,0.134906h11.23247l-0.44936-0.650361z" fill-rule="evenodd" fill="#d9261c"/>
     </g>
   </svg>
-  <text x="378.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">28 $bn</text>
+  <text x="378.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$28B</text>
   <svg x="498.00" y="2703.16" width="89.51" height="12.93" viewBox="-0.614 -0.610 1332.271 192.451" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Morgan Stanley">
     <title>Morgan Stanley</title>
     <g transform="matrix(1.3333333,0,0,-1.3333333,0,191.22667)">
@@ -2078,12 +2078,12 @@
       </g>
     </g>
   </svg>
-  <text x="498.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">21 $bn</text>
+  <text x="498.00" y="2736.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$21B</text>
   <svg x="18.00" y="2745.15" width="39.97" height="28.95" viewBox="0.000 0.000 468.000 339.000" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Valor Equity Partners">
     <title>Valor Equity Partners</title>
     <image width="468" height="339" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAdQAAAFTCAYAAACAkv0MAAAqHUlEQVR42u2d33EaSdS+36F8j5YEwBFIG4FwfdyLjUDjCMxGYByBcQQaRbDoniqjCIwiWAjgx4oI5nehZj8+rRBMd89M98zzVKm8awsY5k+/fU6/53SS57kA4DyS0XYi6aLIa/JFbxrIsV9ImhR8WZYvemuuPMBpPnAKAApxIelrQSFb54teFsCxjwse+yaUyQBADHQ4BQDFIjaL16SBHHvR6HTG5QZAUAFKwaQ/7wu+7DoZbQeqN907lHRZ4CU7y8kDAIIKAKVGqdOaj7lolDzPF71nLjVAgYkrpiQAq4hvZRHxDeoQKWNG+qfgyz5iRgIgQgWogqLri129mIJiiE4fEVMABBVAFa2lZibqVARpX8xIAAgqQKOi1L4xB6liM1JfxUpl5lxaAAQVQJTQEJ0CCFMSQHTmpEzSbcGX/VaFOcmU6vytCIxTAESoADCrIGpURWakDDEFQFABVJM5aSXpMdC0b0q6FwBBBVCD11L7yWg7LjndmxY0Iz1QKgOAoAKEUEKzUVhpX6JTAAQVoBVRamn9fc37XqtYqcySSwiAoAIIc5LT+065fAAIKoACSfs+q/guNKnps6sa0707STRyAEBQAejvq/+akbqiVAYAQQVoWQmN77QvnZEAEFSAVkapl8loe+UpOr0quKXcPaUyAAgqQKhR6lz1ldBMKuhFDAAIKkCwUeqtqznJvL7IeuwTpTIACCqAIqhJ3VXcjnCsYmYk1k4BEFQAxVBCM6847Tst8Ls7090JABBUgOCZqqL+vhabiBOdAiCoANFEqWtVtwtNihkJAEEFEOakf7kp2t/XmJFuKZUBQFABKKFxizYplQFAUAGIUj0IZBEBfqRUBgBBBVBLSmi6ph+vzkj3jlXMjER0CoCgAijmEpqspKgzLbjnKYIKgKACqE1p3+tT/X2NeemG6BQAQQVoWwnNg/yupaZiVxkABBWAKPUk4xP9fScFS2XY8xQAQQVoRJS6VLESmu6xKNRiE3GiUwAEFUBtbkc48VQqs+LUAyCoAE1irmIlNH3Tp/e1GelamJEAEFQAUUIjhxKaCaUyAAgqANhtPj446NubsnYKgKAC6FSj96LN4SMtobm3jFKLbCK+a3q6tw33CyCoALZcSfo7GW3nr9cO1bx2hDaCWiTdO29qqUwy2g6S0XYqae2w5R0Aggqt4EbSz2S0XZ3b1zbCEponFTMnzSRdqjxHcQxCOkxG20zS35K+FiwdAkBQodVcSrpLRtvnZLSdNiy9V3R984uKlcqsGySkaTLariT9VLG9XwEQVAD9t8nBV5MOzpqQDjbu253CEOtg07rJaPss6a5gdA6AoAKcwW2D0sFlCN/GbGweq5BekdYFBBVAtaSD1yaSuVDzzUmNjU5NWncp6RdpXUBQAeqhbyKZf0w6+ErNLqFRU0plTNnLNBlt1yate83tDAgqgIJJB/9KRttlROlgnwKYxVAqc5DW/cdMhvrcuoCgAoTJdSzpYFNC86gWpHuT0XZMWhcQVABFnQ5em3TwoMFR6kOIpTImrTsxad2/SOsCggqg6MtubvVSdrNMRttxgCU0GzUoOjVlL5npZvSdtC60gQ+cAlD70sHXyWi7MSIUyrpjZqJpWZbKLENJ6+qlRSKRKLSOJM9zzgIEZVgxA/K4ohrEnV72KZ3WmTI167z/WL78c53btJljH5t2h1VFoo9mMpTx1ACCChDeIP0gaVZXtGdSpLcWE4JBHVG2WZOe6KVBfVWTn8xcozVPCSCoABZN0c2gXZUzdGOEvNIdW0x0/qvgy37ki96khusx0csmBlXwZNLzjd1BBxBUgDqi1tQM5v0mRkSmrKTI+uPHKo6thozBPhU/yxe9FXc/IKgA5Zpf0gqjpErSwaYhxd2Zv36fL3ppBWnd/SSmW1F2YBZLkwoABBUatdl0DQP+tEwzjKnZPCcK/FSWwNeQZr83IrrkrgYEFSCAButGBK4rSknuI6m15+8x0Uvt5ns85YveVUnncKJqtkvbHKTUiUYBQQUINGqt0n3qNboy65XrE8furVSmhij/wZyvOXcrIKgAcZXeVBVxPZloKyu5hGaXL3oXHmt+byl5AUBQAUJsGLFPB1unMk3U+PeRf/6WL3rTSFLjNGAABBWA0hv5SgdblX68U0JTuFTGfO99Grzfhu5TAAgqQDMbRhSO1Exp0F8upTIVp3VpwAAIKgAmJqUVRW+FnK1vlNCcVSpTcZP6exowACCoAHU2jLjXibToqxKax3zRGwaSzqYBAwCCChBc6c2jifDmJ0po3iyVMcc6VTWGq1o3EABAUAFoGGEd9ZkSmmG+6A1qSuvu09QZJiMABBXAV9RaRST4f1yy+zXefNGbVtyk/mjkDAAIKoAvd3BWUdnNoxHTdTLazirs/uRU6wqAoAJAKH1upYP1SlP+8lzDht4zUr0ACCpAjH2B/9Oizwj5OF/0xjXtTUr/XQAEFcCpfKaqOk7JbAunN5oiHHRM+k+HJJN+nqi6fWEplwFAUAGCas+nc4w/JtX7y/zvj3zRmwQSSUs0dABAUAFq3kz77F63r3ad2UkavBcZ1tCrWKLlIACCCmztVvE6ZKF0qTnGf2S5D2oNaWu2aAMEFYBaUgVXz5mMtlNJX1+L8usGD036zgAIKgDdjuR7jTEZbZ+PCOAnm9Z/NaWDC20GAICgArCLjFcBMROAuyP//LAvoYlwgpHRBxgQVIC4TEZVlpJIFvudnvgOK73fQOKjj3XKivdLPVkiBICgAoRhMkorTmeWUjpiJgQ/T31ukY3GAy0ZOtvtDICgApQvpPsIq0rDzb4lXynrgq9KZd47hkFJn5/WkA72GuEDIKgA4fbVlUy9ZZmDvln3/fvMX/8zX/RmDarPpX8wIKgADe2rq6rNNEdKZY5RuITG0dw1qfi8s5k5IKgAJfTVTVWtyaiWSOmdUplj/FFlrWdNmQH6BwOCChChyWijF5NMVlMa+67gyx7zRW/YgnaNhyYm+gcDggoQ6EAtBZBeTEbbteXk4WNd6401poNLX88GQFAhdjH9qWojniyE3rOO391rCU1EvZEl6Vu+6E15eiAEOpwCaCEbSZ/1UnYyCcRNOnF47dgIWm3ki95zvuhlxiT1yUT8AAgqQEN5NH1wB2bwfw7IvexiuOo6CrJvcV2a1ogfJf0wmQAABBUgcnZ6KXv5mC96w0BLMHyIYRral8oXvbXZEH1gMgIbbkdAUAEUZVr3T5PWTUNtEnDgZnalb1zCClBYD9PBf5hMAQCCCqDw07p/mLRuDFuG+WyZmIZ+cfJFb27KfD6azAHpYEBQAQLjMK0b06bWU4/vdW16GysCYV0bZ/LAZBJIBwOCCqB607rfJP0WclpX75fK9ANcj606HTwjHQwIKoBqS+t+NmndacTt6MoQv9u6S2g8pIN/NxkHAAQVQOWldX83ad1M8Tf6v4lIqKsU1pVJB/+mlwwE6WBAUAHkp+zlMK3blB6uU4vzoKaYkwqkg6cmHfxZpIMBQQWQba/Wz/midxF5Wve9Nn1FGBYQ1WBLaBzENSMdDAgqwPk8m8HyU77oXTW48XmqYqUyjyYyn7cl7XtGOvijXjIXax4boDk+QHs3AVgXdPf+kS96c1MS86vA6z6xOTcAESpAkzdLLyKmm31drYlSn9q2lgqAoAKAPKRis1f/P1OxEpoBpxwAQQVoWnQ6kHRd8GWvBXSuFjp+ARBUAJBDqcz9a3ez+f+s7eYkAAQVoL3RqU2pTHZm1Poe3aaV0AAgqABq/dppt6AZaakjjeVVrMkBUSoAggqgJtWeymN6OCvwXpemET8AIKgAijndm6pYqcxOJ5o4mKYXG6JUAAQVgOj0OPMzWy0WiVJvKKEBQFABYo5Or1S8VGYqN9MSUSoAggqgtjdyeDx3o3Tzew9FIuVY90oFQFABKJW5lZ9SGR+/31Xx0h0AQFABootON0V32DF9fjclNpcAAAQVQLGZkTLLzynS6KFPCQ0AggqgBpfKuAhqhjkJAEEFEOleSdLDuWYk/Tftu9+YXZTQACCoAE2KToeSLlVe2tZHlDrlSgEgqABq2Nrp0b69BaLUZUFz0pgSGgAEFSD0PU9vK45ObaLOLnulAiCoAE2KTneyNyPJcfNxzEkACCqAmmJGOrdvr840J81VrISGRg8ACCqAQiyV6aqedK/t+xGlAiCoANFHp0/5orfyeQDm/YpsPn5NCQ0AggrQ9lIZUUIDENA4kOc5ZwHAXVDnkm4KvGSXL3oXJR7Ps85PP+8kDXyt5QIQoQKAS6nMjappM1jWLjSspQIgqACKbe1UKi/da/v+KZcRAEEFqHvP07Sqvr0635y0VjFzUt+4lAEAQQWohbGKl8pkFR0bUSoApiSAaCLUdcFt2jb5ojcI+Ph+913KA0CECgDnlMr0A1s7Za9UAAQVQG0wI2UKW1Bv2YUGAEEFCL1U5r7qWk9jTnogSgVAUAGIToU5CQBTEkBzS2XWKubufcoXvauIzFOf80Uv42oDEKECqOQ9T7uBm5HYhQYAQQVQ09K9OxXbp1QBmJMujYsZABBUAJWROh2reKlMVnfjefP596ylAiCoAPTtVeVp31v2SgU4nw+cAgCVundo2X17i2w+noy2nwq+jC3dAITLFwAAQKR8AQAAEFQAAAAEFQAAABBUAAAABBUAAABBBQAAQFABAAAAQQUAAEBQAQAAEFQAAABAUAEAABBUAAAABBUAAABBBQAAAAQVAAAAQQUAAEBQAQAAEFQAAABAUAEAABBUAAAABBUAAABBBQAAAAQVAAAAQQUAAEBQAQAAEFQAAABAUAEAABBUAAAABBUAAABBBQAAAAQVAAAAQQUAAEBQAQAAEFQAAABAUAEAAGom0f/8vytJM8vXT/NFb9m6kzbappJSi5dO8kVvVcPxDiVNC75sni96s9Y+GJbXOF/0hgwrQV7PoaQLSVfmr15fpwtJl5Ie33j5foxbSVrX8Qw3ZPzzyfLVfz+HcF0+5IveKhltB5L6Fq9PX32xtjC1OF+7Gi/4RNJ1wde4TLSawMDinEEYA/7ACObQ3MeXBV5+fervktFWkp6MwC4lLfNFb82zUSmHn//11XVZ7q9N1dflg/kz2x9UQW6T0XaSL3rPLZvp2kw+shoHlxuLl3aT0TbNF71MAOE/l2NJYyOi/Qo+8tL83JrP30ia6yWzs+SK1Mbl4QQqGW33AjurQlw7Hgb7tGUXzPb71hXtjWt6LUDZInqVjLZZMto+S/rLiFu/psPpS/oi6Wcy2q6T0XaWjLZXXKUgBPaLpL+T0XZl0tXlCqpR7gfZpxPb8gBf7GekBXmsMSXkcn1uTIQLENQaXjLariT9Ms9jN7BD3Ivrr2S0XZY9iEMhcb1LRtvnZLSdmvG8NJevbZTaN2lQotPAolOH9HSbMxAQ6GTWDIJrSXcF10VV81rfnYlaeZbCoKuXJU7v16Rz4E6cS9ow6HqP9jbm3MY0AUBQITRX6coMgv1Iv0YfYQ1SWO9MKviqjDpU2yj1tozwGTNSLenptzIQrKVCLc+cSe3eRSykx4R1yRqrQkoF/0pG24lvQZ0RyXj/flnE0SlRKtSV3p1J+hlRalcWqeBfyWg75YoHw/dktJ27BIedV0Xpz5LuGXS9RXsPkZqR9IY56YLnDSrKBK30YuppA199phzBfayTtLQd7zoeI6rLBt8UUUWn5jr0A454Ad66b6cmKu2LlCPUez2sRLXzRuu0pezNSRMEVSGYkSaRvCfAPsW7tGwuo4alHDOyQfGKasdzmce4aTeDifYuIzMjlWEialN5FFT7fC1VXyu7x3d+6uDWJeUI/kVVFq0H3xKD77KzIY9rNOKEFO1lNXZG6pYYqS95zsCzmHYrEs59791CDe7NRHKgl77AwwqMUpeSVsloO25YI/5PHt/rSi8bGgxUbm/hy2S0zfJFLz3rXsnz/NhNlFkacZ7yRe+qQWaktcUDf3/uBSjhmFclPvA7SYM29G4263lfLXabSZDKIMR0J9Nb1zRJfy4hCzSWXZ/sIt9hGJqohvpsmHtqf118j4F/nLOE1ykhwmqSOck22ssiS08XzUAAhCqmT5I+m4lfmi96c98TwHzRe84XvSxf9MaSfjOftynpeaNe9fzrssoXvakJ6D46VKy8Oaafk4bvvHNwSzonWXdGWjbIjCTMSRCBmD5K+pQveldG7J4rGsT34jowKc1HRDUIcV2bLKEvYe3qDG9RR6f3/WyloDpEe7OaI+qyueThhoDE9MkI6bDubdPyRW9pNpj/w3PE2pU0x6jkJKyf9JJCd+H2lDHzlKDOLQ+i24B+lZPIak/TCnfdIEoFm3XHzOM9upP0zUSkS4U1iM/1Ypr5Jr8tC3H/Okx29GJeenJ8q6m1oJq0ybxtUapD6cl9jYadtGGRMDSLufyt7z9JusoXvWnAA/izOb7fPQziOnD/zriV7K+JXlzaLtfj+r0MXUflpTCvI95LMzYz0sDSNr6xXF/osmMGFHSF+ipruDdR6ToWo4wZxH0ZZG7pqFS7qE6sBdXcEE8tSw22xYw0b2MGAirvzeurA9LnusrRPESrqaQ/5a+jEj4GN1F1uY+ONjDqqFyjTRrhADBQfGYk2/M8c9gHN+YMBFS3dDL3tF76KV/0ssgH8pkpsVFVZRzwbqD4zXf5YKdAJNMWc9LE8oHPIjMjPR6kzTLMSVACmQcT0r65wbIhA3nmSVQvZV+FAS/XYurgxrYXVEdz0rgFjfDnNZqRxh7cyBnmJCgh1XvTxE5BAYnqF1K/zthOSoYuEarLB9/Ekhp0iPZmNaanbxzasv1bq2VZkN5PRltEFcoy6KVNE9MSRBXXr5zd57bZ1ytrQXUYdGNaS00texevIls7fSuizjAngUdXr+uepn/WuP1hlaL6w/FtrnHcOxuU5g4N+q0j1EYPug6lJ1GakY483LsmZyCgMiPSxENpzKwlA/rEQ7vCKQYlJ5aWrxs4CarDoBtDanDimjqteOAaW0YBm3ci6oy1VPCwJtV1bNrQNrPb2LEtXh+DYC2COnSNUJscpaaRmZHSEtZcMty+4Jjl+eJh3fRZ7Us7uk5KJ0Sp9v1+fb1Xp8IUZ7CpwRaZkd4VTYcmHv1TTaOhFbhOmr811YR0Zq/ZH44N9FNuQbnsVqSq11Cbak5KLes4V5GVyjycMfufYU6CGtZONyH35lV16fIdm1ZEQ9dHhNqotK+DGSlTM3fCmTv0GCXl1F7GjmunKanH3rOjKPZx/NZLx8HuvWtIatDKjFRXGzRz/mzNSPMzH+p7BkWoqEBeesn2LDmF/46tGyYmLRJUNSs1OI4sOk0dCphbXx4FpW0c3q9JjMVatOix3QBBzWJPDTqUnsxqXKe6LXsCZKIFm1nyJa3QEACiUy8GpSf2K26RoBpz0kPkkUzq2FQ+loHL5pgzjBFQwfNMdOp/0p5y+gpzYdmHwFuEGvWg61B6kqmZZiRvTR4wJ6ltTfBtzUhPRKelrKVekva12r2nKCuvguqwl2YI5qQ0MjOS7TqV1TE7ZCC6pJzUNncvjd0V3AYDPIPFxlbVvYYau4ElbUl06tIacU7KCWSxjVUF9yaCiqDWfQ8vQxLU2sxJkZqRxlVHAQ7lUTgN29Nq8FLlNRkRLfGszUnXnMHSBXXtXVAdzUnjiKLThxrNSLZF8z62lsswJ4HObL1GdBpOlEo70NLbuK7KiFCjGnQxI7W23hhI9yrSDbDruD7Coa5T3pRyBNXBnFRH3WJaVpehEhfML+sSVIe0U5c2aESoOl7GRbr3/OdvU0MGgf7TKr7lW0f1101NMCOVcn7uPQ5aM4wRIH/rdEtOXSXnC0E9Pa53fWYOOgHk+iurW3QwI2URliX4jKjnsjMn3WBOotQAQa1NUPucune14EaeU/Edzzsl3AdetziOyYzksE+r1xS1ubaU0IAcO8vomJkDyjlfGJOOTgZdgqSj2b+OwnCkTQLug5tFuGCeBeQ2RFCFIenVZI/102IT2lVNE5+miunScavBrMzGDrE0VU8jMyMNZL9GlZXUsNu2KxZrqaBjtXtwFo9iHdVHm0xXMX13M4eOwmnqnAZo7skiNCOV2bwfcxJ47y4DZ/FMhOokplNJPx3FVDqxmUOnDalBh025Z6R75cPodEvDfADVsY561XIhTZPRdi3pq4e3uz+1mUOnhNSgtTmpxLrFtOayk6rMSKU272/Iln2gWk1JRKhQul8mGW0nRkjvPLmddzoja9hRWO2yUsxIkuxTpFnArdBoRajWb3cFOKNLy0Imo+00GW2Xkv6R9N1z2VB6ToD1oawd55PR9sniobtORtuB5zXA1NKMtIywt2RWgeNwnoy2O4sIup+MtlceegsDiDXU+NZQzTqmPHbpupA0qKDe9se55tQPKnfH+TvLSMZnNDNpydrpU4VilUn6YnktUgFAGzMJXyM8fw/5ojepcj9Uee6ukwZgRsoUn6BWOQmYhd4VC0TqEsCNp6LjcafE1KBtd52ux7rFNDIz0tghfTGPYJ/GLiU0ABCJmA6LakFHYUYyKZ2Rgp8EzDAngSjjgOZxny96VzZjaqeClllPNTVVH2NGkgJM6dexZR9AmyMtOJ8/80XPOqDrKNxIJq3BjDRVfKUytUwCaJgPoCa7g9vGRtLv+aLn5EXpBBzJpBVvyr2rch3SYyo0q/GYZwgqkQ8o5FaPcJpvkryU9HUCjmRcmqrbiNO8RjPS0MGMlNW8C8YmsK5YEHbkgzBAKNxL+pgvelNfY3+nogOfVhXJGDPSuCW1p7Xt1UqUCqAYzFyUKR0X0tT3+NmpsMzisSJz0tiii89TXR18HNzIqjlF7RohX3swnoGiqyclQlWlHY9YQ9W/a6R/SvqtDCGtOkJ1GXjHdEZS5Y3wC6b0aZgvUr5nwiTKcgIq9p+VxR6y3/RiNhrki96s7GW9ToUDb2ZpTppgRgrOjBT8ln0QbITap1uWbEyWQlDP5o980UvyRW9o1kcryz5+UPUD7xeLB3B4ZmlIbGakqxjNSEca5m8svks/GW3H5zaehqBYO64HLjmFlTTDWAXmptWZWclLx6xfLWPKhxoMLF8sT9CygWakSQSN8Ius536J6eYHN4d3MtrKYR0VQS1fUDd1BQtH7pnpmYFGZiYCXcuPuqlrot6p+ISuZWdOuj0jTWRjRnqs2Yw0jqARftnHdIM5SW2rRR1y6lRF05dVpJO1tdyb7GR1LC18UD3rbdeWkczM83pcVvNDYjsDu0tG27uGDRgzQWwsZZeau05G24uQoieFu346kP2y0CriDMjM9CGwNWN1zfg+bmyEemBO2vhMj5qb7joylyxN4jkXavFWbESp5UanakBaPbU0suow9dtoQXWIDPumo5CvATmr2bV3yVhx1rWFsCPUOoSiTaQOwcsy8nX6tdwzV5WmfjsNKbNIW2JGYuCA0Aa8jdhsvsx076VDDWYT7rGp3PpGd6sMnjo1PogPPh5C0xPWxoy0VpxpnKZyywAbJXOHgY7noLxxYs5kW5WnfjuKqxnAWw9hGlm6N3UwIzGAgBqU9iVTU975WapBJVo6v4a11tRvp85mAHI0J0VqRkoZJxhgGzTYzR2MI5esnR+deI9l7+7dBFin3orUb0fxtay7PGjFFVXfXssJQJu4dGyzBooq7csEs5zJ5RyfhWpJ/XYi7QE7ibT2lAiMc9REMse18wGn8D/7I1/X0GSF1G/MgupoTppYrEXWvX8os3HWUZs40C1l7/YVTT3ka/9oqX7DZQyp31lTI1Tbh6lredNlmJGCp2vOFcTFzDEVN+QU/rt2el1TtkAtSf3elnW/dSKe3XYtFurnRF7UpILKSvvuiFKd+3u7nIcg9khuc+q3o/hntzFEpwNJN4y5KtLrdcBpiGqQe5abGebSLOOo5f6BvpiUVJH67cu9Ab9CaI5/TOy+N1VQHSKuXb7oXUQ+655bTiYmwqCkCNf+bl1en4y28yavAZ5oR/rVJTptYZSfSvrl8Pov5n5bNipCNbPb+xI/IlYzUhPs73PSvq1qRXjvaBiZtzTV6/q9Z23bvSfE1G9HzbDeh5zudSnQnjXgps8s19a6Ve8UAbU7VKWX1O+shYauPtFp/KnfToOs9wrUjGQbaT01qNtJRpTaqijVNWr40hant1k3vnV8m2nL95adeLjfhk2LUMuKyGaRmpEyUVJxgzkp2uu9c3yPu6Z3zTKThu8eAoYZddD6EULqt9OgjishCtOYerJ/o5YnotRWOX59XLdlU0XVfK8ZJWbyudSwqTv12wnwQfRpTrqvORUyifS4Q4pSGTDibZrvuidnt4miar7P0kOjlx+xbyIe2CTOOfXbUbM6roRkRho6GA2a6HS03ZWkTxcdxdxGcoeo/mdc8CGmmzLqKEn9uqV+O4FaoZ/kx4y0jNCMVLeJKsTCf6LUdqd+96I6bsCa6U9PLUjTlhuRFGLqt6Pm9QUNwYx0IXvnXiZ2JdEbvTcvGCuiTf3eexLVv5LRdhqpmM4k3Xl6u2+kesNM/XYalh6MvTNSowXVsTSKKDXe657KT9ZJkr4mo+0ylglWMtoOktF2JemL/DWpmXJXhZn67TS0L2isZqTHFrRdm7FPaisZepgk77mWtA69VtXUmK4kXXp6yycmlgo69dtRM7eDymp28PWJTr0brvpNr0tsQSrOp6h29VKrGpxhKRlthyYq/e5xy8adpDHrpmGnfjuB92l8suwwtIwwOm3L1ktr2W0qT5TajN6rvo1F15J+JaNtVncTECOkS70Yjy49vvVO0rCNmwbElvrtqHnpwbrNSGOi09K+6xhzUiMGuc8lvPWtpL+T0XZetRs4GW3HB0J67fnt92K64u5R8KnfTsNqF3c113COZZ/iyVrm/LTdVJ6G+c3YMOFzSW9/oxc38DoZbWdlpYNNNDpLRttnSX+VIKSIaVip36uY9kM9ejKS0TYr4JCbR2pGemrhQzO3dD5OWhbNN1ZUk9F2be6Dbgkf0Tf315dktN3ppZnCav9nkXHCZEWuzBrw/s9uyacIMfWYFUlG2x+OTuvMXPv375U8zxW67VzS32f++u913YBmBmO72e3nNqyfOlzX13wsez3J1Dt+bfEglETWhs+Gw9aIa/NzJeni1Rpt1TyZxg2rQJ9dq2ejqnvqnUnRynGbvG+nSpY6kZhYHiOI8iY1OF9jNyc9Yk7CqCRp4LFOVQUNTfufWyMSN6/+vg6RJzItJ/U78VADfRW1oBZYX5wF0LdUNMJnn1QoPtjli96V540xYuRbvugNKY0p1bvxoBLHrE5EJob3zEm1mpFMgTlmpOo6YnXbsgF1Czsq/eGxVjUWdpI+0QFJVXWxc7m/Lt9rf9lRM6KZus1IaaQN/GPuiIXbt7lRxMBDJBEL95IG9OaNyvV7NPXbaUjLumnN5pprotPKO2Ld1F3ID6WmgMcmWt009GtuTFTKrjENSv12GmBiqbv/7YRG+M6mFBrmw7GB70rSNzUnDbyT9Ge+6BGVqnmp347iN7FkAVwYWe4asea+dopSEdR2RKtTvaSBYxbWnTn+Qb7ozbiyzUz9diLssLIJpf8tZqTa3b792DedBmthjSUVvNFLV6hBvuhNSe82O/XbUdyDbxZpqczOXEz439niA1EqnCus+aI30Msa60PAZqNPJrWbIaRqReo3dkGd1WxGuiE6rT1KvaFhfnsjDGNe+s1EgQ81poR3RkQ/S/rNmI2WXKV2pX4/xNhhJxltHyRd1LwGmda012tjB8dktN3IrjVYyjlt/aCY7SdlZg/L4UHv3W5JArrUSzu7OZ2Noh97HhwCpH97/X5QvNHMRaRmpCfMSO9e16+WTmsEFQ63iFu+yiYNjMDq4E/peMnbzoilJD2b/97/uSKFqyamftcOk6/LZLSdBt8cHwAAIAY6nAIAAAAEFQAAAEEFAABAUAEAAABBBQAAQFABAAAQVAAAAAQVAAAAEFQAAAAEFQAAAEEFAABAUAEAAABBBQAAQFABAAAQVAAAAAQVAAAAEFQAAAAEFQAAAEEFAABAUAEAAABBBQAAQFABAAAQVAAAAAQVAAAAEFQAAAAEFQAAAEEFAAAABBUAAABBBQAACIUPnILzSJLkStLFiV97zvN85emzriQNzF8tJa3yPH92fN+BpEGe58szj0G238fm9fvjK/AxZ52TJEmGktZ5nq99nqOS762zjrfAZ1yYe8rL+x65VtbvfXB851Los6q6B8oaJyq6R4aShgfP1pyRvyB5nvNzxo8RtfzEz9LxM1JJ63fePzMPuu37T18u+dnfd+l4vpY2x1fgZ3jm+64lPUu6OPF7F+b3VoHcW8/mnFx4+Iz9uZ17Ouapz/vUDORFrv204Pvn5j648PmcVDVOnLhHMpd7xExkVkfeO2X8P/+HCLUYT5Im7808HWbnc0nXkjaSPptBfWX+bShpLOlW0jhJkrShs8fMDByHpOZ7f3orQj3zfSeS/jJ/Tk/8XvfENa7q3row1/yrueZDxwxFav68SZJk4DGy+fTGMd8eHPO512h15Br/lHRv7o3/E51ZHGtf0uzgXEQ1TrzxvgMzNuzP91XR62rGl/0z99lMuJ6TJBmbZ+UuSRLleZ4x/BOh+o4iliVHKLMzZpLP5nevmhah+o4W3jie52ORkxmcvEVwvs6VGfxP3hsn3n+8j+psorui1+XgPvVx/X0db37w7IxLjlCXFd8jY9t71wj00WyP+dwJGnDeD6ak+tdmpyYy/ZHn+eTE5GdlZqQ7SXMzu4Tzo9TuOxHq9OD3QprwZpIeHaOqVNIuz/Oph/c655hXJqK8NuuRIWVANpKyJj07Jlt1L+nG4uVjSZtj68V5ng/zPJ8xfAiXb0QD/eaUmL4arCYmfZVy+goN8veSbo354rUZ41bSN58mD48szWTA1jx0c5AyzST1TUqvTOYHaclQeDYC0j04vqawPriXi54TJuYIaiOi0/GJqOm9qGWDoFpNXnZvnO+p+ftQZ+IXHtZOZwf3zq6Ce2egcCdW30z0PGngPb62mPh0G3ouENSWMXw1my/6IFxyCgsNps9GWK73EVqSJKlJuU9cy5JKZGwmULaC+vgq8s725qQSjzk1aeZlgPfBVC8Gn+/78q7IJ+YX5nxvimZYzARrfy5mLCOJOtQKGZg1z2NkBW/oK/MQPFumr2SclEsuzfmDqRHRmZmUTCU9hehiNIPbTC/p/c+WGZD+GxF5JumLGYSnno95sJ+0mEhQAU9S9mu9V4GPE6fqUzPbe+RgYv/vPZEkycyY4J4ZMRDUMunrpYxB76x1rUtO0Rx+1lcuiWxTv38lSbIKaC369SA8OFjvu7cU/HRvYHud9kyS5MmHoCZJsnx1zH3z3z9MJBjqxGpt0px3SZLMzvUw1DhOSNLVq/N9dbC2/qftpNAI59isv07NsU8QVpHyLZnHPM+Td35sIsUrx3QxN7udK/JRLynzh0Ai/H298f5nYITwU57nqYMZaX5kQJwZc9LQ45pp30SlHz0LVJkO6gdJXzyeh7LGibfGja4537/5cOLmeb7M83xo6oFXRliXpIGJUGNhKVNa8F4KyMykl6+K5AcurQHh37RkKEaklRnM5HENU5JWR8Ti+eD3lg6D8PDAXfrT1EevI7oPUhMtZqYxQsgT1NXB+R6bZiUXvo/ZCP7QLI3cVdQMgwgV3B8Q/e96znvraFMzUxwe/N3YzK5luTbXdpoe2e8HwO9G6F7//GX+/dbH/WAG4R/G7DRWXEa1/VpzFlmWpYzo+nUEf29KygBBjeKh2EiaHhvUzAM/NLPon2bWOLGspVu+She/x3WB1n6goMxMw71J5b3Uo6TfX4mvK9MYGye8mgykkU2ayi73mlvWtyKooDo7+GRndEh60ksK5qte1mkyy4g4PTEgp68EGOKLTnenJlzmvnry1R3KTP7SU/dzoEzNuZgp0BraI+d7KunyhKv46Dp7kiTPJyYRw4J9sxFUCKNtWJIky2O1gebhmbu4g817vDsTNzb8mSnnYfumOGsSb98xI6lMc5KJ9vb38zCy1O9+MnAb0XHPjMHuq0VN7bP5mb31WvN3qSkrw/woTEmquL5MNqUCeZ6nSZKsTeS5SpJk/spaPzQ3dt/Motdm7UsWDtCpeb87I6rZweeMD6LXMZc76rXTWYGU3p2rOemNrMs4EqPP63Kibx7K0UoZJ05c88I1tQe7yiwl/UqS5MfBpP1wLEh5rNhtpo79UHPHzxiah+Kt914f7vpgBszcZicIvZRoTPW/u28c/sxd9lwNdbeZd/bfHDZpJyNzn6wLvmZ/z134ui4HO6DMAtptZlrkWQ9pnDh1jxzsJGQzHgyOHPfSZlerNv8k5oRCmMYSHdjln9/6HdeaNpPWuXjvcwCgNcsF+wh3HVn5UxAB6v8HA1PP2wrzWYEAAAAASUVORK5CYII="/>
   </svg>
-  <text x="18.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">13 $bn</text>
+  <text x="18.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$13B</text>
   <svg x="138.00" y="2752.46" width="80.72" height="14.34" viewBox="11.652 -0.550 2426.693 431.100" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Macquarie">
     <title>Macquarie</title>
     <path fill="#000000" d="   M 228.30 0.00   L 254.10 0.00   Q 326.50 2.82 384.39 43.87   C 414.50 65.22 439.32 95.30 454.18 128.28   C 483.80 194.04 477.89 271.87 437.40 331.68   C 396.84 391.61 329.00 426.35 257.14 430.00   L 225.92 430.00   C 102.84 422.63 2.80 325.20 12.71 197.93   C 21.56 84.24 118.18 5.41 228.30 0.00   Z   M 436.73 237.55   C 433.37 282.03 415.66 323.91 386.70 357.86   C 384.62 360.31 382.92 361.87 381.60 365.02   A 0.61 0.61 0.0 0 0 382.56 365.72   Q 389.94 359.32 397.24 352.25   C 441.77 309.09 463.99 245.21 453.53 183.85   Q 441.39 112.60 385.36 64.86   Q 383.74 63.48 382.24 63.94   A 0.64 0.63 68.3 0 0 381.86 64.83   Q 382.79 66.70 383.73 67.76   Q 423.27 112.28 434.19 171.02   Q 437.22 187.33 437.14 202.50   C 437.07 214.78 437.51 227.23 436.73 237.55   Z   M 99.22 66.49   C 53.82 104.11 27.46 160.08 28.76 219.24   C 30.02 276.14 55.04 326.66 97.85 363.42   Q 100.04 365.29 102.38 366.24   A 0.54 0.54 0.0 0 0 103.13 365.74   Q 103.13 364.20 101.79 362.71   Q 56.39 312.45 48.36 244.25   Q 45.20 217.36 48.28 187.67   C 52.98 142.51 71.91 101.43 102.44 67.52   Q 104.43 65.31 101.45 65.17   Q 100.85 65.14 99.22 66.49   Z   M 151.17 233.75   C 158.55 275.39 191.58 309.77 234.78 314.29   C 259.13 316.85 284.76 307.13 302.50 290.77   C 356.92 240.56 341.38 143.63 268.40 119.92   C 248.93 113.59 227.05 114.72 208.35 122.81   C 165.09 141.51 143.09 188.14 151.17 233.75   Z   M 170.34 123.87   C 137.03 143.76 112.98 177.73 114.41 217.75   Q 115.61 251.45 137.71 277.81   Q 152.15 295.04 172.14 307.10   A 1.20 1.20 0.0 0 0 173.93 305.78   Q 173.70 304.90 172.51 304.30   Q 171.39 303.73 170.88 303.23   Q 126.46 260.20 133.58 198.63   Q 137.05 168.68 155.59 143.44   C 160.63 136.58 167.26 130.15 173.62 123.95   A 0.62 0.62 0.0 0 0 173.15 122.88   Q 171.86 122.96 170.34 123.87   Z   M 351.51 227.25   C 348.79 257.45 334.47 285.18 311.84 305.34   Q 310.24 306.77 312.29 307.40   Q 312.51 307.47 313.85 306.64   Q 333.18 294.69 347.83 277.33   C 373.90 246.42 377.73 202.64 357.79 167.71   C 348.69 151.76 334.79 137.77 319.59 127.40   Q 315.97 124.93 311.96 123.19   Q 310.71 122.65 310.99 124.11   A 0.70 0.70 0.0 0 0 311.24 124.52   Q 316.86 129.08 321.68 134.58   Q 356.30 174.13 351.51 227.25   Z"/>
@@ -2097,7 +2097,7 @@
     <rect fill="#000000" x="2192.00" y="111.00" width="31.00" height="208.00" rx="0.64"/>
     <path fill="#000000" d="   M 2303.00 140.61   L 2303.00 196.39   A 0.61 0.61 0.0 0 0 2303.61 197.00   L 2421.39 197.00   A 0.61 0.61 0.0 0 1 2422.00 197.61   L 2422.00 225.39   A 0.61 0.61 0.0 0 1 2421.39 226.00   L 2303.61 226.00   A 0.61 0.61 0.0 0 0 2303.00 226.61   L 2303.00 289.39   A 0.61 0.61 0.0 0 0 2303.61 290.00   L 2437.39 290.00   A 0.61 0.61 0.0 0 1 2438.00 290.61   L 2438.00 318.39   A 0.61 0.61 0.0 0 1 2437.39 319.00   L 2272.61 319.00   A 0.61 0.61 0.0 0 1 2272.00 318.39   L 2272.00 111.60   A 0.61 0.61 0.0 0 1 2272.61 110.99   L 2435.39 111.01   A 0.61 0.61 0.0 0 1 2436.00 111.62   L 2436.00 139.39   A 0.61 0.61 0.0 0 1 2435.39 140.00   L 2303.61 140.00   A 0.61 0.61 0.0 0 0 2303.00 140.61   Z"/>
   </svg>
-  <text x="138.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">10 $bn</text>
+  <text x="138.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$10B</text>
   <svg x="258.00" y="2751.38" width="70.15" height="16.50" viewBox="29.926 29.892 306.667 72.116" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="MUFG">
     <title>MUFG</title>
     <defs/>
@@ -2105,12 +2105,12 @@
     <path d="M185.9,89.94V58.68L172.59,78.94h-.27l-13.42-20V89.94h-10v-48h11.18l12.51,20.13L185.1,41.94h10.8v48Zm38.36.55c-12.79,0-20.36-7.14-20.36-21.12V41.94h10V69.09c0,7.76,4.13,11.75,10.49,11.75S234.9,77,234.9,69.44V41.94h10V69C244.9,83.42,237,90.49,224.26,90.49ZM262.9,51.94v10h21v10h-21v18h-10v-48h37v10Zm53.84,38.61c-14.81,0-24.84-10.4-24.84-24.46V66a24.29,24.29,0,0,1,24.78-24.6c8.57,0,13.66,2.31,18.62,6.56l-6.65,7.91C325,52.8,321.9,51,316.4,51c-7.63,0-13.5,6.76-13.5,14.82V66c0,8.73,5.83,15.1,14.27,15.1a17,17,0,0,0,9.73-2.87V71.94h-11v-10h21V83A30.58,30.58,0,0,1,316.74,90.55Z" style="fill:#5a5a5a"/>
     <path d="M95.33,30a35.59,35.59,0,0,0-14.68,3.14,36,36,0,1,0,0,65.73A36,36,0,1,0,95.33,30ZM80.65,98.5A32.55,32.55,0,1,1,113.19,66,32.55,32.55,0,0,1,80.65,98.5ZM95.62,66a15,15,0,1,1-15-15A15,15,0,0,1,95.62,66Z" style="fill:#e60000"/>
   </svg>
-  <text x="258.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">5.8 $bn</text>
+  <text x="258.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$5.8B</text>
   <svg x="378.00" y="2752.85" width="85.36" height="13.56" viewBox="25.534 96.535 444.931 70.679" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Blackstone">
     <title>Blackstone</title>
     <path id="blackstone-Blackstone" d="m316.91 837.79c3.24 0 6.43 1.09 6.43 4.31 0 2.52-2.48 3.96-3.94 4.32 2.88 0.35 5.75 1.78 5.75 4.65 0 3.58-2.87 5.37-6.46 5.37h-9.31v-0.7h1.43c1.07-0.35 1.07-0.35 1.07-1.44v-3.58-7.18-3.58c0-1.08 0-1.08-1.07-1.08-1.43-0.35-1.43-0.35-1.43-0.35v-0.74h7.53zm-2.16 1.09v7.54h1.81c2.49 0 3.94-1.09 3.94-3.96 0-2.15-1.45-3.93-3.94-3.93-0.74 0-1.81 0.35-1.81 0.35zm0 8.24v6.48c0 1.79 1.07 2.14 3.23 2.14 2.88 0 4.3-1.79 4.3-4.67 0-2.87-2.88-3.95-5.72-3.95h-1.81zm16.12 3.6v3.58c0 1.09 0.36 1.09 1.1 1.44h1.07v0.7h-6.46v-0.7h0.71c1.09-0.35 1.09-0.35 1.09-1.44v-3.58-11.14c0-1.05-0.35-1.44-1.45-1.44h-1.07v-0.7c1.78 0 3.59-0.35 5.01-0.7v5.36 8.62zm10.05 4.28c-1.06 0.74-2.16 1.44-3.58 1.44-1.81 0-2.88-1.44-2.88-2.84 0-2.88 3.24-3.61 6.46-3.96v-3.22c0-1.09-0.7-1.8-1.8-1.8-1.07 0-1.42 0.36-1.78 1.06-0.36 1.09-0.71 1.44-1.43 1.44-0.73 0-1.09-0.35-1.09-0.7 0-1.44 2.88-2.53 4.65-2.53 2.88 0 3.94 0.73 3.94 2.88v6.83c0 0.7 0.39 1.05 1.1 1.05s1.07-0.35 1.42-0.35l0.36 0.35c-1.07 1.09-2.13 1.79-3.59 1.79-1.06 0-1.42-0.7-1.78-1.44zm0-4.66c-2.16 0-4.29 0.73-4.29 2.52 0 1.09 1.07 2.14 2.13 2.14 1.1 0 1.81-0.35 2.16-0.7v-3.96zm16.13-4.66c0 0.74-0.36 1.09-1.06 1.09-0.75 0-1.1-0.71-1.46-1.09-0.35-0.7-1.07-1.06-1.78-1.06-2.16 0-3.59 1.8-3.59 4.67 0 3.22 1.78 5.36 4.66 5.36 1.42 0 2.52-0.35 3.23-1.05l0.36 0.35c-1.42 1.79-3.23 2.49-5.01 2.49-3.24 0-5.4-2.84-5.4-6.1 0-3.57 2.16-6.45 6.11-6.45 2.13 0 3.94 0.73 3.94 1.79zm5.72 5.04v3.58c0 1.09 0.36 1.09 1.1 1.44h1.07v0.7h-6.82v-0.7h1.06c1.1-0.35 1.1-0.35 1.1-1.44v-3.58-11.14c0-1.05-0.35-1.44-1.45-1.44h-1.07v-0.7c1.81 0 3.59-0.35 5.01-0.7v5.36 7.89l4.69-4.31c0.35-0.35 0-0.7-0.39-1.06h-1.06v-0.73h5.39v0.73c-1.45 0-1.81 0.36-2.52 1.06l-3.94 3.61c5.01 5.36 5.01 5.36 5.01 5.36 0.71 0.74 1.07 1.09 2.16 1.09v0.7h-6.1v-0.7h1.06c0.39 0 0.39-0.35 0-0.74-1.78-2.14-1.78-2.14-1.78-2.14-1.42-1.43-2.16-2.52-2.52-2.52v0.38zm11.83 5.37s-0.36 0-0.71 0.35h-0.35v-4.28h0.35c0.71 2.49 1.81 3.58 3.59 3.58 1.8 0 2.52-0.74 2.52-1.79 0-1.09-0.36-1.79-2.88-2.52-1.78-0.71-3.23-1.79-3.23-3.93 0-2.52 2.17-3.61 4.3-3.61 1.45 0 2.16 0.35 2.52 0.35l0.71-0.35h0.35v3.96h-0.71c-0.35-2.17-1.06-3.23-2.87-3.23-1.43 0-2.49 0.71-2.49 1.8 0 1.43 0.71 1.78 2.84 2.49 2.17 1.08 3.59 1.81 3.59 3.6 0 2.88-2.13 3.93-4.65 3.93-1.42 0-2.14-0.35-2.88-0.35zm10.76-2.14v-8.62h-1.42v-0.35c1.42-1.09 2.49-2.14 3.58-3.96h0.36v3.22h3.95v1.09h-3.95v7.89c0 1.43 0.71 1.78 1.78 1.78 0.71 0 1.07 0 2.17-0.7v0.35c-1.1 1.44-2.17 1.79-3.59 1.79-1.81 0-2.88-1.05-2.88-2.49zm7.53-3.61c0-3.92 3.23-6.45 6.47-6.45 3.19 0 6.43 2.53 6.43 6.45 0 3.61-3.24 6.1-6.43 6.1-3.24 0-6.47-2.14-6.47-6.1zm10.05 0c0-3.22-1.45-5.72-3.94-5.72-2.17 0-3.23 2.5-3.23 5.37 0 3.23 1.06 5.75 3.59 5.75 2.49 0 3.58-2.52 3.58-5.4zm13.96-2.14c0-1.78-0.71-2.87-2.13-2.87-1.81 0-2.52 0.73-3.23 1.09v4.3 3.58c0 1.09 0.36 1.09 1.06 1.44h1.07v0.7h-6.79v-0.7h1.07c1.07-0.35 1.07-0.35 1.07-1.44v-3.58-3.22c0-1.44-0.36-2.17-1.43-2.17h-0.71v-0.71c1.78 0 3.2-0.38 4.66-1.08v2.14c1.42-1.06 2.84-1.79 4.65-1.79 2.13 0 3.59 1.44 3.59 3.61v3.22 3.58c0 1.09 0 1.09 1.06 1.44h0.72v0.7h-6.44v-0.7h0.72c1.06-0.35 1.06-0.35 1.06-1.44v-3.58-2.52zm5.72 2.14c0-3.22 2.17-6.45 5.75-6.45 2.88 0 4.66 2.17 5.01 5.02h-8.59c0 3.25 1.42 5.74 4.65 5.74 1.81 0 3.23-0.7 3.59-1.05l0.35 0.35c-1.42 1.44-3.23 2.49-5.36 2.49-3.23 0-5.4-2.84-5.4-6.1zm2.52-2.14h5.76c0-1.78-1.1-3.58-2.88-3.58-1.81 0-2.88 1.8-2.88 3.58z" transform="matrix(3.5864 0 0 3.5864 -1083.9 -2904.4)" fill="#000"/>
   </svg>
-  <text x="378.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">3.9 $bn</text>
+  <text x="378.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$3.9B</text>
   <svg x="498.00" y="2753.48" width="82.05" height="12.30" viewBox="-0.025 -0.024 240.050 35.981" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Brookfield">
     <title>Brookfield</title>
     <defs>
@@ -2187,5 +2187,5 @@
       </g>
     </g>
   </svg>
-  <text x="498.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">255 $m</text>
+  <text x="498.00" y="2786.62" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="start" fill="#261F1F">$255M</text>
 </svg>

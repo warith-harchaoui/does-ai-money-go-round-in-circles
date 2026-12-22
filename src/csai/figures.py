@@ -93,7 +93,7 @@ def name(i: str, lang: str, nd: pd.DataFrame) -> str:
 
 
 def money(x: float, lang: str, nd: int | None = None, approx=False) -> str:
-    """Format an amount in billions of US dollars, with its unit: "1 400 Md$" in French, "1,400 $bn" in English.
+    """Format an amount in billions of US dollars using compact notation (``2,5G$`` in French, ``$2.5B`` in English).
 
     Parameters
     ----------
@@ -102,7 +102,7 @@ def money(x: float, lang: str, nd: int | None = None, approx=False) -> str:
     lang : str
         ``"fr"`` or ``"en"``.
     nd : int, optional
-        Number of decimals. Default None: none from 10 upward, one below 10.
+        Number of decimals. Default None.
     approx : bool, optional
         True puts ``"≈ "`` in front. Default False.
 
@@ -111,10 +111,7 @@ def money(x: float, lang: str, nd: int | None = None, approx=False) -> str:
     str
         The formatted amount with its unit.
     """
-    if nd is None:
-        nd = 0 if x >= 10 else 1        # no decimal from 10 up (121), one below (4.5)
-    unit = tr("common.bn", lang)        # "Md$" or "$bn", joined to the number by a no-break space
-    return f"{fmt(x, lang, nd, approx)} {unit}"
+    return S.money_compact(x, lang, nd=nd, approx=approx)
 
 
 
@@ -264,11 +261,12 @@ def amount_label(v: float, lang: str, approx: bool = False, ceiling: bool = Fals
     str
         The label.
     """
-    if nd is None:
-        nd = 0 if v >= 10 else 1
-    txt = fmt(v, lang, nd, approx)
     if unit:
-        txt += " " + tr("common.bn", lang)
+        txt = S.money_compact(v, lang, nd=nd, approx=approx)
+    else:
+        if nd is None:
+            nd = 0 if v >= 10 else 1
+        txt = fmt(v, lang, nd, approx)
     if ceiling:
         txt = tr("common.nature.up_to", lang) + " " + txt
     elif floor:
@@ -1335,14 +1333,12 @@ def debt_note(ab: pd.DataFrame, lang: str, nd: pd.DataFrame) -> str:
 
 
 def debt_amount(bn: float, lang: str) -> str:
-    """Display small positive debts in millions and larger ones in billions."""
+    """Display positive debts in compact notation (millions/billions/trillions)."""
     if bn == 0:
         return "0"
-    if bn >= 1:
-        return money(bn, lang)
-    m = bn * 1000
-    amount = "< 1" if m < 1 else fmt(m, lang, 1 if m < 10 and not m.is_integer() else 0)
-    return f"{amount} {tr('dette.million', lang)}"
+    if bn < 0.001:
+        return "<1M$" if lang == "fr" else "<$1M"
+    return S.money_compact(bn, lang)
 
 
 def debt_scale(bb: pd.DataFrame, x0: float, x1: float) -> tuple[Callable[[float], float], list[float]]:
@@ -1363,8 +1359,7 @@ def debt_grid(s: S.Svg, position: Callable[[float], float], ticks: list[float],
     for bn in [0.0, *ticks]:
         x = position(bn)
         s.line(x, y0, x, y1, stroke=S.RULE_SOFT, sw=0.8)
-        unit = tr("dette.million" if bn < 1 else "common.bn", lang).replace("$", "")
-        tick = "0" if bn == 0 else f"{fmt(bn * 1000 if bn < 1 else bn, lang)}{unit}"
+        tick = "0" if bn == 0 else S.money_compact(bn, lang)
         s.text(x, y0 - 5, tick, size=10, role="mono", anchor="middle")
 
 

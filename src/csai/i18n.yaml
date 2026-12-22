@@ -32,11 +32,11 @@
 common:
   # unit of every amount: billions of US dollars
   bn:
-    fr: "Md$"
-    en: "$bn"
+    fr: "G$"
+    en: "$B"
   bn_per_year:
-    fr: "Md$ par an"
-    en: "$bn a year"
+    fr: "G$ par an"
+    en: "$B a year"
   # the nature of an amount (csai.nature, csai.svg.nature_style): the legend shared by every figure of flows, with the
   # motifs of the labels
   nature:
@@ -300,12 +300,12 @@ promesses:
   note:
     fr:
       - "Anthropic : document déposé auprès du régulateur boursier américain (S-1/A du 10 nov. 2026)."
-      - "OpenAI : 1 400 Md$ sur huit ans annoncés par son patron (nov. 2025) ; rythme annuel"
-      - "d'environ 50 Md$ fin novembre 2026 (WSJ, repris par CNBC). Aucun compte audité publié."
+      - "OpenAI : 1,4T$ sur huit ans annoncés par son patron (nov. 2025) ; rythme annuel"
+      - "d'environ 50G$ fin novembre 2026 (WSJ, repris par CNBC). Aucun compte audité publié."
     en:
       - "Anthropic: filing with the US securities regulator (Form S-1/A, Nov. 10, 2026)."
-      - "OpenAI: $1,400bn over eight years announced by its chief executive (Nov. 2025); annualized"
-      - "revenue of about $50bn at the end of Nov. 2026 (WSJ via CNBC). No audited accounts published."
+      - "OpenAI: $1.4T over eight years announced by its chief executive (Nov. 2025); annualized"
+      - "revenue of about $50B at the end of Nov. 2026 (WSJ via CNBC). No audited accounts published."
 
 # =============================================================================== 5. who carries the promise
 exposition:
@@ -524,7 +524,7 @@ dette:
     en: "Lenders (%)"
   million:
     fr: "M$"
-    en: "$m"
+    en: "$M"
   # column heads: share secured on chips or data centers, share off the balance sheet (desktop, then phone)
   secured_head:
     fr: ["gagée puces", "ou centres"]
@@ -646,8 +646,8 @@ cascade:
     fr: "Recettes annuelles perdues par chaque entreprise touchée avec la part des tirages où elle fait défaut dans l'année, selon la part des échéances de dette que le marché accepte de refinancer"
     en: "Yearly revenue lost by each company hit with the share of draws in which it fails within the year, by the share of the debt falling due that the market agrees to roll over"
   lost:
-    fr: "recettes perdues, Md$ par an (échelle logarithmique)"
-    en: "revenue lost, $bn a year (logarithmic scale)"
+    fr: "recettes perdues, G$ par an (échelle logarithmique)"
+    en: "revenue lost, $B a year (logarithmic scale)"
   fail:
     fr: "défaut dans l'année"
     en: "failure within the year"
@@ -697,8 +697,8 @@ cascade:
     fr: "La dette en défaut, scénario par scénario"
     en: "The debt in default, scenario by scenario"
   b_sub:
-    fr: "Dette des entreprises que le choc fait tomber dans l'année, Md$, médiane des tirages et étendue de 5 à 95 % ; la dette propre du laboratoire défaillant est donnée à part"
-    en: "Debt of the companies the shock brings down within the year, $bn, median of the draws and 5 to 95 % range; the failing lab's own debt is given apart"
+    fr: "Dette des entreprises que le choc fait tomber dans l'année, G$, médiane des tirages et étendue de 5 à 95 % ; la dette propre du laboratoire défaillant est donnée à part"
+    en: "Debt of the companies the shock brings down within the year, $B, median of the draws and 5 to 95 % range; the failing lab's own debt is given apart"
   scen:
     openai:
       fr: "OpenAI cesse de payer"
@@ -714,14 +714,14 @@ cascade:
       en: "OpenAI pays half"
   # x is the amount, formatted by figcascade._n
   own:
-    fr: "dette propre du laboratoire défaillant : {x} Md$"
-    en: "failing lab's own debt: ${x} bn"
+    fr: "dette propre du laboratoire défaillant : {x}"
+    en: "failing lab's own debt: {x}"
   b_note:
     fr: "Lecture centrale de la base de la dette (dette directe et dette émise depuis septembre 2025, au montant annoncé). Les porteurs de la plus grande part de cette dette ne sont pas publiés."
     en: "Central reading of the debt base (direct debt and debt issued since September 2025, at the headline amount). The holders of most of this debt are not published."
   unit:
-    fr: "Md$"
-    en: "$bn"
+    fr: "G$"
+    en: "$B"
 
 # =============================================================================== dependence ratio (csai.figdependence)
 dependence:

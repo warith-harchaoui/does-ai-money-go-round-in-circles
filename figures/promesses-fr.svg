@@ -27,9 +27,9 @@
   </svg>
   <text x="128.59" y="70.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">dû dans les 12 mois suivant le 30 sept. 2026</text>
   <rect x="24.00" y="78.00" width="175.18" height="20.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.0"/>
-  <text x="207.18" y="93.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">71 Md$/an</text>
+  <text x="207.18" y="93.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">71G$/an</text>
   <rect x="24.00" y="102.00" width="200.70" height="20.00" rx="0.0" fill="#14B880" stroke="#14B880" stroke-width="1.0"/>
-  <text x="232.70" y="117.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">81 Md$/an</text>
+  <text x="232.70" y="117.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">81G$/an</text>
   <text x="616.00" y="108.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="17" font-weight="bold" text-anchor="end" fill="#261F1F">× 0,87</text>
   <svg x="24.00" y="133.83" width="94.59" height="10.63" viewBox="-0.083 -0.081 1024.362 115.161" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Anthropic">
     <title>Anthropic</title>
@@ -46,9 +46,9 @@
   </svg>
   <text x="128.59" y="144.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">moyenne annuelle jusqu'à fin 2030</text>
   <rect x="24.00" y="152.00" width="263.29" height="20.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.0"/>
-  <text x="295.29" y="167.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">106 Md$/an</text>
+  <text x="295.29" y="167.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">106G$/an</text>
   <rect x="24.00" y="176.00" width="200.70" height="20.00" rx="0.0" fill="#14B880" stroke="#14B880" stroke-width="1.0"/>
-  <text x="232.70" y="191.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">81 Md$/an</text>
+  <text x="232.70" y="191.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">81G$/an</text>
   <text x="616.00" y="182.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="17" font-weight="bold" text-anchor="end" fill="#261F1F">× 1,3</text>
   <svg x="24.00" y="204.01" width="66.63" height="18.26" viewBox="0.592 -0.379 1166.576 319.777" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="OpenAI">
     <title>OpenAI</title>
@@ -62,9 +62,9 @@
   </svg>
   <text x="100.63" y="218.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="14.0" text-anchor="start" fill="#261F1F">moyenne annuelle sur huit ans</text>
   <rect x="24.00" y="226.00" width="433.61" height="20.00" rx="0.0" fill="#FFFFFF" stroke="#437DB5" stroke-width="1.0"/>
-  <text x="465.61" y="241.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">175 Md$/an</text>
+  <text x="465.61" y="241.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">175G$/an</text>
   <rect x="24.00" y="250.00" width="123.89" height="20.00" rx="0.0" fill="#14B880" stroke="#14B880" stroke-width="1.0"/>
-  <text x="155.89" y="265.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">50 Md$/an</text>
+  <text x="155.89" y="265.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="start" fill="#261F1F">50G$/an</text>
   <text x="616.00" y="256.00" font-family="Latin Modern Mono Light, Courier, monospace" font-size="17" font-weight="bold" text-anchor="end" fill="#261F1F">× 3,5</text>
   <line x1="24.00" y1="280.00" x2="470.00" y2="280.00" stroke="#818690" stroke-width="0.9"/>
   <line x1="24.00" y1="280.00" x2="24.00" y2="284.00" stroke="#818690" stroke-width="0.9"/>
@@ -81,10 +81,10 @@
   <text x="395.67" y="298.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">150</text>
   <line x1="470.00" y1="280.00" x2="470.00" y2="284.00" stroke="#818690" stroke-width="0.9"/>
   <text x="470.00" y="298.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">180</text>
-  <text x="470.00" y="316.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">Md$ par an</text>
+  <text x="470.00" y="316.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">G$ par an</text>
   <text x="24.00" y="342.00" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">Anthropic : document déposé auprès du régulateur boursier américain (S-1/A du 10 nov. 2026).</text>
-  <text x="24.00" y="358.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">OpenAI : 1 400 Md$ sur huit ans annoncés par son patron (nov. 2025) ; rythme annuel</text>
-  <text x="24.00" y="375.75" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">d'environ 50 Md$ fin novembre 2026 (WSJ, repris par CNBC). Aucun compte audité publié.</text>
+  <text x="24.00" y="358.88" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">OpenAI : 1,4T$ sur huit ans annoncés par son patron (nov. 2025) ; rythme annuel</text>
+  <text x="24.00" y="375.75" font-family="Latin Modern Roman, Georgia, serif" font-size="13.5" text-anchor="start" fill="#261F1F">d'environ 50G$ fin novembre 2026 (WSJ, repris par CNBC). Aucun compte audité publié.</text>
   <rect x="24.00" y="395.75" width="20.00" height="12.00" rx="0.0" fill="#437DB5" stroke="#437DB5" stroke-width="1.1"/>
   <text x="50.00" y="405.75" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">versé</text>
   <rect x="97.81" y="395.75" width="20.00" height="12.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>

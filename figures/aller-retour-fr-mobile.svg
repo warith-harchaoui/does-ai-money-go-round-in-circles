@@ -3,10 +3,10 @@
   Version téléphone, 360 de large. Nombres : results/tables/roundtrip_pairs.csv.
   « L'argent de l'IA tourne-t-il en rond ? », Warith Harchaoui, 2026. Licence CC BY 4.0.
 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1326" viewBox="0 0 360 1326" role="img" lang="fr">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1309" viewBox="0 0 360 1309" role="img" lang="fr">
   <title>Ce que chaque aller-retour rend au vendeur</title>
   <desc>Pour chaque paire où un vendeur détient une participation chez son client : ce que le client lui achète, puis la part que la participation couvre.</desc>
-  <rect x="0" y="0" width="360" height="1326" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="360" height="1309" fill="#FFFFFF"/>
   <rect x="18.00" y="12.00" width="22.00" height="12.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.0"/>
   <text x="48.00" y="23.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">achats du client à l'investisseur</text>
   <rect x="18.00" y="37.00" width="22.00" height="7.00" rx="0.0" fill="#F88D38" stroke="none" stroke-width="1.0"/>
@@ -516,15 +516,14 @@
   <text x="207.14" y="1156.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">150</text>
   <text x="270.19" y="1156.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">200</text>
   <text x="333.24" y="1156.00" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="middle" fill="#261F1F">250</text>
-  <text x="342.00" y="1174.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">Md$</text>
+  <text x="342.00" y="1174.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="end" fill="#261F1F">G$</text>
   <text x="18.00" y="1202.00" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">Sur tout le réseau, les participations des vendeurs</text>
-  <text x="18.00" y="1219.50" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">couvrent 206 Md$ des 3 680 Md$ d'achats en cours :</text>
-  <text x="18.00" y="1237.00" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">5,6 %.</text>
-  <rect x="18.00" y="1257.00" width="20.00" height="12.00" rx="0.0" fill="#437DB5" stroke="#437DB5" stroke-width="1.1"/>
-  <text x="44.00" y="1267.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">versé</text>
-  <rect x="91.81" y="1257.00" width="20.00" height="12.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
-  <text x="117.81" y="1267.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">promis par contrat</text>
-  <rect x="18.00" y="1278.60" width="20.00" height="12.00" rx="0.0" fill="#FFFFFF" stroke="#437DB5" stroke-width="1.1"/>
-  <text x="44.00" y="1288.60" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">rien de ferme : plafond ou annonce</text>
-  <text x="18.00" y="1310.20" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">≈ : estimé pour moitié au moins</text>
+  <text x="18.00" y="1219.50" font-family="Latin Modern Roman, Georgia, serif" font-size="14.0" text-anchor="start" fill="#261F1F">couvrent 206G$ des 3,7T$ d'achats en cours : 5,6 %.</text>
+  <rect x="18.00" y="1239.50" width="20.00" height="12.00" rx="0.0" fill="#437DB5" stroke="#437DB5" stroke-width="1.1"/>
+  <text x="44.00" y="1249.50" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">versé</text>
+  <rect x="91.81" y="1239.50" width="20.00" height="12.00" rx="0.0" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
+  <text x="117.81" y="1249.50" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">promis par contrat</text>
+  <rect x="18.00" y="1261.10" width="20.00" height="12.00" rx="0.0" fill="#FFFFFF" stroke="#437DB5" stroke-width="1.1"/>
+  <text x="44.00" y="1271.10" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">rien de ferme : plafond ou annonce</text>
+  <text x="18.00" y="1292.70" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">≈ : estimé pour moitié au moins</text>
 </svg>

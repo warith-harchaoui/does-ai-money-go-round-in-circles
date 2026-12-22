@@ -1,5 +1,5 @@
 id,label,layer,region,country,value_measure,value_bn_usd,value_date,value_stale,n_flows,n_flows_current
-nvidia,Nvidia,hardware,usa,usa,market cap,3030.0,2026-11-20,False,304,275
+nvidia,Nvidia,hardware,usa,usa,market cap,3030.0,2026-11-20,False,322,293
 amd,AMD,hardware,usa,usa,market cap,702.4,2026-11-20,False,75,66
 broadcom,Broadcom,hardware,usa,usa,market cap,1450.0,2026-11-20,False,18,16
 intel,Intel,hardware,usa,usa,market cap,272.6,2026-11-20,False,70,50
@@ -8,7 +8,7 @@ groq,Groq,compute,usa,usa,valuation,3.5,2026-08-17,False,11,11
 arista,Arista,hardware,usa,usa,market cap,211.77,2026-11-20,False,11,8
 cerebras,Cerebras,hardware,usa,usa,market cap,20.1,2026-11-20,False,19,18
 cisco,Cisco,hardware,usa,usa,market cap,357.34,2026-11-20,False,22,21
-microsoft,Microsoft,compute,usa,usa,market cap,3600.0,2026-11-20,False,142,135
+microsoft,Microsoft,compute,usa,usa,market cap,3600.0,2026-11-20,False,143,136
 amazon,Amazon,compute,usa,usa,market cap,2670.0,2026-11-20,False,123,109
 oracle,Oracle,compute,usa,usa,market cap,315.5,2026-11-20,False,47,35
 google,Google,compute,usa,usa,market cap,3260.0,2026-11-20,False,176,168
@@ -816,7 +816,7 @@ roche,Roche,uses,europe,suisse,"market cap (321.81 bn CHF at the ECB rate of Dec
 bloomberg,Bloomberg,uses,usa,usa,"revenue (estimate by BCG Expand, via the Financial Times)",14.4,2025,False,1,0
 adept,Adept,models,usa,usa,valuation,1.0,2023-03-14,True,1,0
 covariant,Covariant,models,usa,usa,"valuation (Series C extension, post-money, Sacra), old value (decision 7)",0.625,2023-04,False,1,0
-field_ai,FieldAI,models,usa,usa,valuation,2.0,2025-08-20,False,2,2
+field_ai,FieldAI,models,usa,usa,"valuation (round under a signed letter of intent, not closed)",10.0,2026-10-02,False,2,2
 luminary_cloud,Luminary Cloud,models,usa,usa,valuation estimated from the round size,0.522,2025-09-15,False,1,1
 boston_consulting_group,Boston Consulting Group (BCG X),uses,usa,usa,revenue,14.4,2026-04-23,False,1,1
 formation_bio,Formation Bio,uses,usa,usa,valuation,1.0,2021-09-30,True,1,1
@@ -1016,7 +1016,7 @@ whiting_turner,Whiting-Turner,hardware,usa,usa,"revenue floor (sum of ENR 2026 E
 engie,Engie,hardware,europe,france,"market cap (62.94 bn EUR at the ECB rate of the last published day before Dec. 21, 2026, 1.0704 USD per EUR)",67.37,2026-12-21,False,1,1
 iberdrola,Iberdrola,hardware,europe,espagne,"market cap (156.61 bn EUR at the ECB rate of the last published day before Dec. 21, 2026, 1.0704 USD per EUR)",167.64,2026-12-21,False,3,3
 rwe,RWE,hardware,europe,allemagne,"market cap (42.17 bn EUR at the ECB rate of the last published day before Dec. 21, 2026, 1.0704 USD per EUR)",45.14,2026-12-21,False,2,2
-edp_renewables,EDP Renováveis (EDPR),hardware,europe,espagne,none,,,False,2,2
+edp_renewables,EDP Renováveis (EDPR),hardware,europe,espagne,"market cap (€14.67 bn at ECB rate of Dec. 21, 2026, 1.0707 USD/EUR)",15.71,2026-12-21,False,2,2
 orsted,Ørsted,hardware,europe,danemark,"market cap (203.58 bn DKK at the ECB rate of the last published day before Dec. 21, 2026, 0.143186 USD per DKK)",29.15,2026-12-21,False,1,1
 statkraft,Statkraft,hardware,europe,norvege,revenue,7.873,2025-12-31,False,1,1
 fortum,Fortum,hardware,europe,finlande,"market cap (20.01 bn EUR at the ECB rate of the last published day before Dec. 21, 2026, 1.0704 USD per EUR)",21.42,2026-12-21,False,1,1
@@ -1121,7 +1121,7 @@ assort_health,Assort Health,uses,usa,usa,valuation (CB Insights unicorn list),1.
 ccc_intelligent_solutions,CCC Intelligent Solutions,uses,usa,usa,market cap,4.57,2026-12-21,False,1,1
 innodisk,Innodisk,hardware,taiwan,taiwan,market cap,2.24,2026-12-18,False,0,0
 acbel,AcBel Polytech,hardware,taiwan,taiwan,market cap,0.85,2026-12-18,False,1,1
-sandboxaq,SandboxAQ,uses,usa,usa,valuation,5.6,2024-12-18,True,1,1
+sandboxaq,SandboxAQ,uses,usa,usa,"valuation (Series E of 2025), old value (decision 7)",5.75,2025,False,1,1
 lumilens,Lumilens,hardware,usa,usa,valuation,5.5,2026-08-06,False,0,0
 hongxin,Xiamen Hongxin Electronics,hardware,chine,chine,market cap,2.1,2026-12-21,False,1,1
 hangjin,Hangjin Technology,hardware,chine,chine,market cap,1.22,2026-12-21,False,0,0
@@ -1161,7 +1161,7 @@ brookfield,Brookfield,finance,canada,canada,market cap,81.46,2026-12-21,False,2,
 blackstone,Blackstone,finance,usa,usa,market cap,143.75,2026-12-21,False,5,5
 apollo,Apollo (with Apterra),finance,usa,usa,market cap,68.5,2026-12-21,False,2,1
 kkr,KKR,finance,usa,usa,market cap,83.66,2026-12-21,False,2,2
-macquarie_am,Macquarie Asset Management,finance,australie,australie,"assets under management (AUM), not a market value",633.7,2025-01-15,False,2,2
+macquarie_am,Macquarie Asset Management,finance,australie,australie,"assets under management (AUM), not a market value",516.46,2026-09-30,False,2,2
 silver_lake,Silver Lake,finance,usa,usa,"assets under management (AUM), not a market value",131.0,2026-09-30,False,2,1
 stonepeak,Stonepeak,finance,usa,usa,"assets under management (AUM), not a market value",98.0,2026-06-30,False,2,2
 tpg,TPG,finance,usa,usa,market cap,18.2,2026-12-21,False,3,3
@@ -1174,12 +1174,12 @@ dst_global,DST Global,finance,europe,royaume_uni,none,,,False,11,11
 founders_fund,Founders Fund,finance,usa,usa,"assets under management (AUM), not a market value",58.93,2026-03-30,False,8,8
 greenoaks,Greenoaks,finance,usa,usa,"assets under management (AUM), not a market value",18.27,2026-11,False,8,8
 iconiq,ICONIQ,finance,usa,usa,"assets under management (AUM), not a market value",117.53,2026-10-23,False,7,7
-insight_partners,Insight Partners,finance,usa,usa,"assets under management (AUM), not a market value",90.0,2025-12-31,False,7,7
+insight_partners,Insight Partners,finance,usa,usa,"assets under management (AUM), not a market value",92.18,2026-09-09,False,7,7
 d1_capital,D1 Capital Partners,finance,usa,usa,"assets under management (AUM), not a market value",40.16,2026-03-31,False,6,6
-general_catalyst,General Catalyst,finance,usa,usa,"assets under management (AUM), not a market value",43.0,2025-09-30,False,15,15
+general_catalyst,General Catalyst,finance,usa,usa,"assets under management (AUM), not a market value",45.5,2026-10-05,False,15,15
 thrive_capital,Thrive Capital,finance,usa,usa,"assets under management (AUM), not a market value",65.0,2026-08,False,9,9
-lightspeed,Lightspeed Venture Partners,finance,usa,usa,"assets under management (AUM), not a market value",40.0,2025-12-15,False,13,13
-sequoia,Sequoia Capital,finance,usa,usa,"assets under management (AUM), not a market value",56.0,2025-01,False,14,14
+lightspeed,Lightspeed Venture Partners,finance,usa,usa,"assets under management (AUM), not a market value",50.01,2026-05-06,False,13,13
+sequoia,Sequoia Capital,finance,usa,usa,"assets under management (AUM), not a market value",82.17,2026-11-04,False,14,14
 menlo_ventures,Menlo Ventures,finance,usa,usa,"assets under management (AUM), not a market value",9.3,2026-12-21,False,6,6
 blue_owl,Blue Owl Capital,finance,usa,usa,market cap,14.6,2026-12-21,False,4,4
 pimco,Pimco,finance,usa,usa,"assets under management (AUM), not a market value",2290.0,2026-09-30,False,0,0
@@ -1188,7 +1188,7 @@ valor,Valor Equity Partners,finance,usa,usa,"assets under management (AUM), not 
 magnetar,Magnetar Capital,finance,usa,usa,"assets under management (AUM), not a market value",17.0,2026-09-30,False,4,4
 fidelity,Fidelity Investments,finance,usa,usa,"assets under management (AUM), not a market value",7000.0,2026-03-31,False,16,16
 capital_group,Capital Group,finance,usa,usa,"assets under management (AUM), not a market value",3600.0,2026-06-30,False,1,1
-xn,XN,finance,usa,usa,"assets under management (AUM), not a market value",4.46,2025-10-30,False,3,3
+xn,XN,finance,usa,usa,"assets under management (AUM), not a market value",7.41,2026-03-31,False,3,3
 t_rowe_price,T. Rowe Price,finance,usa,usa,market cap,19.98,2026-12-21,False,8,8
 jane_street,Jane Street,finance,usa,usa,"net trading revenue 2025 (Reuters, via Hedgeweek; a trading firm, no AUM, no market value)",39.6,2025-12-31,False,11,11
 hans_cnc,Han's CNC,hardware,chine,chine,"market cap (60.29 bn CNY at the ECB rate of the last published day before Dec. 21, 2026, 0.14917 USD per CNY)",8.99,2026-12-21,False,4,4
@@ -1226,7 +1226,7 @@ standard_ai,Standard AI,uses,usa,usa,"valuation (CB Insights unicorn list, old v
 grameenphone,Grameenphone,uses,asie_sud,bangladesh,"market cap (314.08 bn BDT on Dec. 18, 2026, at the Bangladesh Bank reference rate of Dec. 22, 2026, 124.98 BDT per USD)",2.51,2026-12-18,False,1,1
 standard_bank,Standard Bank Group,uses,afrique,afrique_du_sud,"market cap (463.32 bn ZAR at the ECB rate of the last published day before Dec. 21, 2026, 0.0564331 USD per ZAR)",26.15,2026-12-21,False,1,1
 vodafone,Vodafone,uses,europe,royaume_uni,"market cap (28.92 bn GBP at the ECB rate of the last published day before Dec. 21, 2026, 1.27965 USD per GBP)",37.01,2026-12-21,False,2,2
-araico,Araico,compute,amerique_latine,paraguay,none,,,False,1,1
+araico,Araico,compute,amerique_latine,paraguay,"last round (valuation not published: the amount raised, a floor; Form D)",0.037,2026-11-16,False,1,1
 credicorp,Credicorp,uses,amerique_latine,perou,market cap,27.62,2026-12-21,False,1,1
 xero,Xero,uses,australie,nouvelle_zelande,"market cap (13.58 bn AUD at the ECB rate of the last published day before Dec. 21, 2026, 0.646846 USD per AUD)",8.784,2026-12-21,False,1,1
 pldt,PLDT,uses,asie_sud_est,philippines,market cap,3.193,2026-12-22,False,1,1
@@ -1240,16 +1240,35 @@ kuwait_international_bank,Kuwait International Bank (KIB),uses,golfe,koweit,"mar
 freedom_holding,Freedom Holding Corp.,uses,usa,usa,market cap,12.33,2026-12-21,False,1,1
 novo_nordisk,Novo Nordisk,uses,europe,danemark,market cap,170.0,2026-12-21,False,2,2
 allegro,Allegro,uses,europe,pologne,"market cap (73.43 bn PLN at the ECB rate of the last published day before Dec. 21, 2026, 0.241173 USD per PLN)",17.71,2026-12-21,False,1,1
-gic,GIC,finance,singapour,singapour,none,,,False,0,0
-qia,Qatar Investment Authority (QIA),finance,golfe,qatar,none,,,False,0,0
-mgx,MGX,finance,golfe,emirats,none,,,False,0,0
-adia,Abu Dhabi Investment Authority (ADIA),finance,golfe,emirats,none,,,False,0,0
-pif,Public Investment Fund (PIF),finance,golfe,arabie,none,,,False,0,0
+gic,GIC,finance,singapour,singapour,"assets under management (AUM) estimated by Global SWF, not a market value (not officially disclosed)",1161.0,2026-12-22,False,0,0
+qia,Qatar Investment Authority (QIA),finance,golfe,qatar,"assets under management (AUM) estimated by Global SWF, not a market value (not officially disclosed)",574.0,2026-12-22,False,0,0
+mgx,MGX,finance,golfe,emirats,"assets under management (AUM), not a market value; MGX Fund I final close",49.0,2026-07-01,False,0,0
+adia,Abu Dhabi Investment Authority (ADIA),finance,golfe,emirats,"assets under management (AUM) estimated by Global SWF, not a market value (not officially disclosed)",1156.0,2026-12-22,False,0,0
+pif,Public Investment Fund (PIF),finance,golfe,arabie,"assets under management (AUM), not a market value; PIF 2025 annual report (3.4 trillion riyals, via Asia Asset Management)",906.42,2025-12-31,False,0,0
 cpp,CPP Investments,finance,canada,canada,"assets under management (AUM), not a market value",610.7,2026-09-30,False,0,0
-temasek,Temasek,finance,singapour,singapour,none,,,False,0,0
-kia,Kuwait Investment Authority (KIA),finance,golfe,koweit,none,,,False,0,0
+temasek,Temasek,finance,singapour,singapour,"assets under management (AUM), not a market value; net portfolio value (S$518 bn, Temasek Review 2026 via CNA)",401.0,2026-03-31,False,0,0
+kia,Kuwait Investment Authority (KIA),finance,golfe,koweit,"assets under management (AUM) estimated by Global SWF, not a market value (not officially disclosed)",1085.0,2026-12-22,False,0,0
 big_fund,"China IC Industry Investment Fund (Big Fund I, II, III)",finance,chine,chine,"assets under management (AUM), not a market value; registered capital of phases I to III (¥98.72 + 204.15 + 344 bn)",88.8,2025-01-21,False,0,0
 nssf,National Council for Social Security Fund (NSSF),finance,chine,chine,"assets under management (AUM), not a market value; total assets at end-2025 (¥3,808.37 bn)",544.0,2025-12-31,False,0,0
 china_life,China Life Insurance,finance,chine,chine,"market cap (1010 bn HKD, A and H shares as given by stockanalysis, at the ECB rate of the last published day before Dec. 21, 2026, 0.127629 USD per HKD)",128.9,2026-12-21,False,0,0
 hillhouse,Hillhouse Investment,finance,singapour,singapour,"assets under management (AUM), not a market value (estimate reported by The National, April 2026)",100.0,2026-04-02,False,6,6
 asbis,ASBIS,hardware,europe,chypre,revenue,3.862999,2025-12-31,False,1,1
+bmw,BMW Group,uses,europe,allemagne,market cap,37.0,2026-12-21,False,1,1
+gm,General Motors,uses,usa,usa,market cap,71.0,2026-12-21,False,1,1
+mercedes_benz,Mercedes-Benz,uses,europe,allemagne,market cap,37.5,2026-12-21,False,1,1
+hyundai,Hyundai Motor Group,uses,coree,coree,market cap (Hyundai Motor),61.0,2026-12-21,False,1,1
+volvo_cars,Volvo Cars,uses,europe,suede,market cap,2.6,2026-12-21,False,1,1
+isuzu,Isuzu Motors,uses,japon,japon,market cap,8.7,2026-12-21,False,1,1
+lucid,Lucid,uses,usa,usa,market cap,1.17,2026-12-21,False,1,1
+im_motors,IM Motors (Zhiji),uses,chine,chine,valuation (Series B),4.3,2024-12-25,False,1,1
+magna,Magna,uses,canada,canada,market cap,15.5,2026-12-21,False,1,1
+zf,ZF Group,uses,europe,allemagne,revenue 2025 (decision 76),41.5,2025-12-31,False,1,1
+desay_sv,Desay SV,uses,chine,chine,market cap,7.07,2026-12-21,False,1,1
+ningbo_joyson,Ningbo Joyson Electronic,uses,chine,chine,market cap,4.3,2026-12-21,False,1,1
+soundhound,SoundHound,uses,usa,usa,market cap,1.35,2026-12-21,False,1,1
+phonepe,PhonePe,uses,inde,inde,valuation,14.5,2025-11-01,False,1,1
+momenta,Momenta,models,chine,chine,market cap,4.65,2026-12-21,False,1,1
+deeproute,DeepRoute.ai,models,chine,chine,valuation,1.0,2024-11-05,True,1,1
+zyt,ZYT (Zhuoyu),models,chine,chine,valuation,1.4,2025-11-20,False,1,1
+plus,Plus,models,usa,usa,valuation (SPAC pre-money),0.8,2026-09-15,False,1,1
+gatik,Gatik,models,usa,usa,valuation (Forge Global est.),0.94,2026-08-20,False,1,1
