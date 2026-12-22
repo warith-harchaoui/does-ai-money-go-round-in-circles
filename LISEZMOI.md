@@ -11,7 +11,7 @@
 
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
 données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit
-<!-- n:nodes -->1 293<!-- /n --> entreprises et fonds dans 55 pays, ainsi que les États qui financent l'IA.
+<!-- n:nodes -->1 328<!-- /n --> entreprises et fonds dans 55 pays, ainsi que les États qui financent l'IA.
 Les tables reflètent la mise à jour du recensement du 22 décembre 2026, après la version 2.0.0.
 
 - [METHODE.md](METHODE.md) définit chaque mesure par sa formule, ses hypothèses et un exemple chiffré.
@@ -33,7 +33,7 @@ Chaque nombre de l'étude vient avec sa source, son statut de preuve et sa méth
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte <!-- n:flows_companies -->2 630<!-- /n --> flux d'argent entre entreprises, dont <!-- n:flows_companies_current -->2 376<!-- /n --> en cours au 22 décembre 2026. S'y ajoutent <!-- n:flows_states -->390<!-- /n -->
+Le relevé compte <!-- n:flows_companies -->2 700<!-- /n --> flux d'argent entre entreprises, dont <!-- n:flows_companies_current -->2 420<!-- /n --> en cours au 22 décembre 2026. S'y ajoutent <!-- n:flows_states -->390<!-- /n -->
 flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne),
 son statut et son montant, à défaut la mention « non communiqué ». Les participations des vendeurs chez leurs
 clients couvrent 5,6 % des 3 680 milliards de dollars d'achats en cours. Deux laboratoires d'IA, OpenAI et Anthropic,
@@ -43,7 +43,7 @@ médiane. Chaque nombre est marqué publié, estimé ou non communiqué.
 
 ## Le recensement
 
-L'étude suit <!-- n:nodes -->1 293<!-- /n --> entreprises et fonds dans 55 pays répartis entre les 18 zones d'étude.
+L'étude suit <!-- n:nodes -->1 328<!-- /n --> entreprises et fonds dans 55 pays répartis entre les 18 zones d'étude.
 Les États-Unis en comptent 494, l'Europe 190 et la Chine 185, Hong Kong compris. Les dernières entrées comprennent
 des entreprises dont le siège est en Afrique du Sud, en Nouvelle-Zélande, au Bangladesh et à Chypre. Chaque entreprise garde à
 la fois son pays et sa zone d'étude. Une zone d'étude est un pays ou un groupe de pays que la recherche a parcouru
@@ -160,14 +160,14 @@ GitHub affiche chaque fichier CSV du tableau suivant comme un tableau consultabl
 
 | table | lignes | contenu |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2 630<!-- /n --> | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2 700<!-- /n --> | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
 | [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->390<!-- /n --> | chaque flux entre un État (ou un fonds public) et une entreprise |
-| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1 293<!-- /n --> | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
-| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1 293<!-- /n --> | la raison d'entrée de chaque entreprise : la règle de seuil qu'elle passe, le chiffre qui la passe, sa source, s'il est estimé |
-| [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2 678<!-- /n --> | les entreprises examinées et laissées dehors : le seuil manqué, le chiffre trouvé, les sources cherchées, le motif, la date |
-| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->3 020<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->701<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
-| [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->2 529<!-- /n --> | les copies archivées des sources (Wayback Machine), remplies une requête à la fois |
+| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1 328<!-- /n --> | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
+| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1 328<!-- /n --> | la raison d'entrée de chaque entreprise : la règle de seuil qu'elle passe, le chiffre qui la passe, sa source, s'il est estimé |
+| [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2 643<!-- /n --> | les entreprises examinées et laissées dehors : le seuil manqué, le chiffre trouvé, les sources cherchées, le motif, la date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->3 090<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->708<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
+| [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->2 634<!-- /n --> | les copies archivées des sources (Wayback Machine), remplies une requête à la fois |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->413<!-- /n --> | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | <!-- n:debt_tranches -->408<!-- /n --> | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |

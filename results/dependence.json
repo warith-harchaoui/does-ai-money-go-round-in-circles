@@ -1,18 +1,18 @@
 {
-  "relations": 1556,
-  "rows_both_directions": 3112,
-  "exposed_buyers_on_sellers": 1285,
-  "exposed_sellers_on_clients": 220,
+  "relations": 1600,
+  "rows_both_directions": 3200,
+  "exposed_buyers_on_sellers": 1320,
+  "exposed_sellers_on_clients": 225,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 271,
-      "0": 596,
-      "1": 480,
-      "2": 209
+      "-1": 280,
+      "0": 613,
+      "1": 491,
+      "2": 216
     },
     "seller_on_client": {
-      "-1": 1338,
-      "0": 217,
+      "-1": 1377,
+      "0": 222,
       "1": 0,
       "2": 1
     }
@@ -57,14 +57,14 @@
     {
       "scenario": "us_cloud_cut_eu",
       "description": "US cloud cut for European clients",
-      "relations_cut": 40,
-      "dependants": "almawave, arm, asml, bfl, bmw, bosch, browserstack, capgemini, datasnipper, devoteam, ecovadis, elastic, experian, general_intuition, globant, jetbrains, kyivstar, latent_labs, lovable, mews, mistral, novartis, odoo, parloa, poolside, proximus, sap, synthesia, temenos, tractable, visma, vodafone, wayve",
-      "exposed_p50": 40,
-      "exposed_in_90pct_draws": 40,
-      "ratio_p50_median": 299.4347571416,
+      "relations_cut": 41,
+      "dependants": "almawave, arm, asml, bfl, bmw, bosch, browserstack, capgemini, cradle, datasnipper, devoteam, ecovadis, elastic, experian, general_intuition, globant, jetbrains, kyivstar, latent_labs, lovable, mews, mistral, novartis, odoo, parloa, poolside, proximus, sap, synthesia, temenos, tractable, visma, vodafone, wayve",
+      "exposed_p50": 41,
+      "exposed_in_90pct_draws": 41,
+      "ratio_p50_median": 299.7056191801,
       "ratio_p50_min": 82.435026444,
       "ratio_p50_max": 309.2654826827,
-      "deprivation_p50_median_days": 298.4347571416
+      "deprivation_p50_median_days": 298.7056191801
     }
   ],
   "backlog_allocation": {
@@ -73,7 +73,7 @@
     "revenue_share": 1
   },
   "allocation_sensitivity": {
-    "seller_relations": 58,
+    "seller_relations": 59,
     "above_1_hierarchy": 3,
     "above_1_equal": 1
   },
