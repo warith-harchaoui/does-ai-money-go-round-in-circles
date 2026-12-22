@@ -118,7 +118,7 @@ Compares the financing and losses of the dot-com bubble, the 2008 crisis and AI 
 
 ### Who borrows for AI, how much and from whom
 
-AI-related debt owed today by each final borrower, split by type of lender, with a line from the low to the high reading, the share secured on chips or data centers and the share off the balance sheet.
+AI-related debt by final borrower. The logarithmic scale shows the central amount and its range, with amounts below $1 billion labelled in millions. A separate bar shows the shares by lender type, alongside the shares secured on chips or data centers and held off balance sheet.
 
 [![Who borrows for AI, how much and from whom](figures/dette-en.png)](figures/dette-en.svg)
 

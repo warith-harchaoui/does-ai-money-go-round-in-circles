@@ -19,6 +19,7 @@ __license__ = "BSD-3-Clause"
 
 import json
 import math
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -1146,6 +1147,7 @@ def fig_bulles(lang: str) -> S.Svg:
 # kinds of lender, in the order the bars stack them from the left
 LENDER_TYPES = ["bond_market", "bank", "private_credit", "supplier", "undisclosed"]
 LENDER_COL = {"bond_market": BLUE, "bank": PURPLE, "private_credit": ORANGE, "supplier": BROWN, "undisclosed": NEUTRAL}
+DEBT_LENDER_COL = LENDER_COL | {"lessor": "#626f35", "public": TURQUOISE}
 # their legend labels are the common.lender_type texts of i18n.yaml
 # lenders the sources name, whose logo may stand for them in the strip under the bars
 NAMED_LENDERS = ["jpmorgan", "pimco", "goldman_sachs", "citi", "valor", "macquarie", "morgan_stanley", "mufg",
@@ -1217,7 +1219,8 @@ def logo_entry(nid: str, label: str, anchor: str = "end") -> tuple[str, str | No
     return nid, (label if anchor == "end" and S.logo_ratio(nid) < 1.5 else None)
 
 
-def col_size(items: list[tuple[str, str]], h: float, anchor: str = "end") -> float:
+def col_size(items: list[tuple[str, str]], h: float, anchor: str = "end",
+             *, max_width: float | None = None) -> float:
     """Return the shared size of a column of logos facing bars (svg.column_size), each in a slot of height h.
 
     Actors without a logo are left out of the computation.
@@ -1231,13 +1234,15 @@ def col_size(items: list[tuple[str, str]], h: float, anchor: str = "end") -> flo
     anchor : str, optional
         Alignment of the logos in their slots; ``"end"`` lets an emblem carry its name (see ``logo_entry``).
         Default ``"end"``.
+    max_width : float, optional
+        Width available to every logo.
 
     Returns
     -------
     float
         The shared size.
     """
-    return S.column_size([logo_entry(i, lab, anchor) for i, lab in items if S.has_logo(i)], h)
+    return S.column_size([logo_entry(i, lab, anchor) for i, lab in items if S.has_logo(i)], h, max_width=max_width)
 
 
 def logo_or_name(s: S.Svg, nid: str, label: str, x: float, y: float, w: float, h: float, anchor="end",
@@ -1329,11 +1334,84 @@ def debt_note(ab: pd.DataFrame, lang: str, nd: pd.DataFrame) -> str:
               openai_undrawn=money(ab.loc["openai", "undrawn_high"], lang))
 
 
+def debt_amount(bn: float, lang: str) -> str:
+    """Display small positive debts in millions and larger ones in billions."""
+    if bn == 0:
+        return "0"
+    if bn >= 1:
+        return money(bn, lang)
+    m = bn * 1000
+    amount = "< 1" if m < 1 else fmt(m, lang, 1 if m < 10 and not m.is_integer() else 0)
+    return f"{amount} {tr('dette.million', lang)}"
+
+
+def debt_scale(bb: pd.DataFrame, x0: float, x1: float) -> tuple[Callable[[float], float], list[float]]:
+    """Fit the positive debt readings to a log axis, with zero just to its left."""
+    bounds = bb[["debt_low", "debt_mid", "debt_high"]]
+    lo = math.floor(math.log10(bounds.where(bounds > 0).min().min()))
+    hi = max(lo + 1, math.ceil(2 * math.log10(bounds.max().max())) / 2)
+
+    def position(bn: float) -> float:
+        return x0 - 20 if bn == 0 else x0 + (x1 - x0) * (math.log10(bn) - lo) / (hi - lo)
+
+    return position, [10.0**p for p in range(lo, math.floor(hi) + 1)]
+
+
+def debt_grid(s: S.Svg, position: Callable[[float], float], ticks: list[float],
+              y0: float, y1: float, lang: str) -> None:
+    """Draw the log scale and label the separate zero reference."""
+    for bn in [0.0, *ticks]:
+        x = position(bn)
+        s.line(x, y0, x, y1, stroke=S.RULE_SOFT, sw=0.8)
+        unit = tr("dette.million" if bn < 1 else "common.bn", lang).replace("$", "")
+        tick = "0" if bn == 0 else f"{fmt(bn * 1000 if bn < 1 else bn, lang)}{unit}"
+        s.text(x, y0 - 5, tick, size=10, role="mono", anchor="middle")
+
+
+def debt_interval(s: S.Svg, position: Callable[[float], float], ticks: list[float],
+                  y: float, low: float, mid: float, high: float) -> None:
+    """Draw the low-to-high range and its central reading on the log scale."""
+    a, b = position(low), position(high)
+    start = position(ticks[0]) if low == 0 else a
+    if low == 0:
+        s.line(a, y, start, y, sw=0.9, dash="2 2")
+    s.line(start, y, b, y, sw=1.1)
+    s.line(a, y - 4, a, y + 4, sw=1.1)
+    s.line(b, y - 4, b, y + 4, sw=1.1)
+    s.circle(position(mid), y, 3.2, fill=INK, stroke="#fff", sw=0.6)
+
+
+def debt_mix(s: S.Svg, amounts: pd.Series, total: float, x: float, y: float, width: float) -> None:
+    """Show the lender mix as shares of the central debt reading."""
+    for kind, colour in DEBT_LENDER_COL.items():
+        part = width * amounts.get(kind, 0.0) / total
+        if part > 0:
+            s.rect(x, y - 4, part, 8, fill=colour)
+            x += part
+
+
+def debt_legend(s: S.Svg, left: float, right: float, lang: str) -> float:
+    """Draw the lender key, wrapping it to the space available."""
+    y = 20
+    heading = tr("dette.lender_head", lang)
+    s.text(left, y, heading, size=SMALL, bold=True)
+    x = left + S.width(heading, SMALL, "sans", True) + 10
+    for kind, colour in DEBT_LENDER_COL.items():
+        label = tr(f"common.lender_type.{kind}", lang)
+        item_width = 23 + S.width(label, SMALL)
+        if x + item_width > right:
+            x, y = left, y + 20
+        s.rect(x, y - 10, 18, 11, fill=colour)
+        s.text(x + 23, y, label, size=SMALL)
+        x += item_width + 14
+    return y
+
+
 def fig_dette(lang: str) -> S.Svg:
     """Draw figure 8, who borrows for AI, how much, and from whom.
 
-    One row per final borrower, sorted by its AI-linked debt (mid reading). The bar is split by type of lender;
-    a line runs from the low reading to the high one. Three columns give the amount in billions of US dollars, the
+    One row per final borrower, sorted by its AI-linked debt (mid reading). The log axis shows the debt range
+    and its central reading, and a separate bar shows the shares by lender type. Three columns give the amount, the
     share secured on chips or data centers and the share off the balance sheet. A total, a note on the labs'
     borrowing through vehicles, and a strip of the lenders the sources name, with their amounts, close the figure.
 
@@ -1361,74 +1439,53 @@ def fig_dette(lang: str) -> S.Svg:
     secured = m[m.collateral.isin(["gpu", "data_center"])].groupby("final_borrower").bn_mid.sum()
     bb = bb[bb.debt_mid > 0].sort_values("debt_mid", ascending=False)  # borrowers with debt, the largest first
     # the bars are rebuilt from the rows; they must add up to the published reading
-    assert np.allclose(by_type.sum(axis=1).reindex(bb.index), bb.debt_mid, atol=1e-6)
+    assert np.allclose(by_type.reindex(columns=DEBT_LENDER_COL, fill_value=0).sum(axis=1).reindex(bb.index),
+                       bb.debt_mid, atol=1e-6)
     nd = nodes()
     nm = lambda i: debt_name(i, lang, nd)
-    row_h, top = 32, 92
+    row_h = 32
     # the lenders named by the sources, by amount lent, largest first
     lt = pd.read_csv(TAB / "debt_by_lender.csv")
     lt = lt[lt.lender_id.isin(NAMED_LENDERS)].groupby("lender_id", sort=False).bn_mid.sum().sort_values(ascending=False)
-    H = top + row_h * len(bb) + 214
-    s = S.Svg(W, H, tr("dette.title", lang), tr("dette.desc", lang), lang)
-    x0, x1 = 128, 418
-    vmax = 50 * math.ceil(bb.debt_high.max() / 50)     # axis maximum: the highest reading, rounded up to 50
-    sc = (x1 - x0) / vmax
+    s = S.Svg(W, 100, tr("dette.title", lang), tr("dette.desc", lang), lang)
+    x0, x1 = 145, 327
+    mix_x, mix_w = 348, 60
+    position, ticks = debt_scale(bb, x0, x1)
     # legend: lender types, then the interval
-    lx, ly = 18, 20
-    s.text(lx, ly, tr("dette.lender_head", lang), size=SMALL, bold=True)
-    lx += S.width(tr("dette.lender_head", lang), SMALL, "sans", True) + 10
-    for ty in LENDER_TYPES:
-        lab = tr(f"common.lender_type.{ty}", lang)
-        s.rect(lx, ly - 10, 18, 11, fill=LENDER_COL[ty])
-        s.text(lx + 23, ly, lab, size=SMALL)
-        lx += 23 + S.width(lab, SMALL) + 14
-    ly2 = ly + 21
+    ly2 = debt_legend(s, 18, W - 18, lang) + 21
+    top = ly2 + 75
     # the interval's legend: a horizontal line with a short vertical tick at each end
     s.line(18, ly2 - 4, 44, ly2 - 4, stroke=INK, sw=1.1)
     s.line(18, ly2 - 9, 18, ly2 + 1, stroke=INK, sw=1.1)
     s.line(44, ly2 - 9, 44, ly2 + 1, stroke=INK, sw=1.1)
-    itv = tr("dette.interval", lang)    # two lines: what the low reading counts, what the high one adds
-    s.text(52, ly2, itv[0], size=SMALL)
-    s.text(52, ly2 + 17, itv[1], size=SMALL)
+    s.circle(31, ly2 - 4, 3.2, fill=INK, stroke="#fff", sw=0.6)
+    s.lines(52, ly2, tr("dette.interval", lang), size=SMALL, lead=1.2)
     # column heads
-    cA, cB, cC = 442, 512, 598          # centers of the three right columns: amount, secured share, off-balance
-    hy = top - 12
-    s.text(cA, hy, tr("common.bn", lang), size=SMALL, anchor="middle")
+    cA, cB, cC = 447, 520, 598
+    hy = top - 16
+    s.text(x0, hy - 13, tr("dette.scale", lang), size=SMALL)
+    s.text(mix_x + mix_w / 2, hy, tr("dette.mix", lang), size=11, anchor="middle")
+    s.text(cA, hy, tr("dette.central", lang), size=11, anchor="middle")
     s.lines(cB, hy - 15, tr("dette.secured_head", lang), size=SMALL, anchor="middle", lead=1.1)
     s.lines(cC, hy - 15, tr("dette.off_balance_head", lang), size=SMALL, anchor="middle", lead=1.1)
-    for gx in range(0, int(vmax) + 1, 50):
-        s.line(x0 + gx * sc, top - 4, x0 + gx * sc, top + row_h * len(bb) - 4, stroke=S.RULE_SOFT, sw=0.8)
+    yb = top + row_h * len(bb) - 2
+    debt_grid(s, position, ticks, top - 4, yb, lang)
     dash = "–"                          # an en dash, the same in every language
-    col = col_size([(i, nm(i)) for i in bb.index], 28)      # one size for the column of borrowers
+    logo_w = 94
+    col = col_size([(i, nm(i)) for i in bb.index], 28, max_width=logo_w)
     for n, (i, r) in enumerate(bb.iterrows()):
         y = top + n * row_h
-        logo_or_name(s, i, nm(i), 18, y - 2, x0 - 30, 28, anchor="end", col=col)
-        xx = x0
-        # stacked bar: one segment per kind of lender, each starting where the previous one ended
-        for ty in LENDER_TYPES:
-            v = by_type.loc[i].get(ty, 0.0) if i in by_type.index else 0.0
-            if v > 0:
-                s.rect(xx, y + 4, v * sc, 16, fill=LENDER_COL[ty])
-                xx += v * sc
-        ym = y + 12                     # the interval line crosses the middle of the bar
-        a, b = x0 + r.debt_low * sc, x0 + r.debt_high * sc
-        s.line(a, ym, b, ym, stroke=INK, sw=1.1)
-        s.line(a, ym - 6, a, ym + 6, stroke=INK, sw=1.1)
-        s.line(b, ym - 6, b, ym + 6, stroke=INK, sw=1.1)
-        s.text(cA, y + 16, fmt(r.debt_mid, lang, 0 if r.debt_mid >= 10 else 1), size=SMALL, role="mono", anchor="middle")
+        logo_or_name(s, i, nm(i), 18, y - 2, logo_w, 28, anchor="end", col=col)
+        debt_interval(s, position, ticks, y + 12, r.debt_low, r.debt_mid, r.debt_high)
+        debt_mix(s, by_type.loc[i], r.debt_mid, mix_x, y + 12, mix_w)
+        s.text(cA, y + 16, debt_amount(r.debt_mid, lang), size=12, role="mono", anchor="middle")
         sec = secured.get(i, 0.0) / r.debt_mid
         off = r.off_balance_mid / r.debt_mid
         # a share under 0.5 % would print as 0 %: an en dash is written instead
         s.text(cB, y + 16, pct(sec, lang) if sec > 0.005 else dash, size=SMALL, role="mono", anchor="middle")
         s.text(cC, y + 16, pct(off, lang) if off > 0.005 else dash, size=SMALL, role="mono", anchor="middle")
-    yb = top + row_h * len(bb) - 2
-    s.line(x0, yb, x1, yb, stroke=NEUTRAL, sw=0.9)
-    for gx in range(0, int(vmax) + 1, 50):
-        s.line(x0 + gx * sc, yb, x0 + gx * sc, yb + 4, stroke=NEUTRAL, sw=0.9)
-        s.text(x0 + gx * sc, yb + 18, fmt(gx, lang), size=SMALL, role="mono", anchor="middle")
-    s.text(x1, yb + 34, tr("common.bn", lang), size=SMALL, anchor="end")
     tot, sh = dj["totals"]["ai_debt"], dj["shares_mid"]        # totals (low, mid, high) and shares, results/debt.json
-    ty = yb + 60
+    ty = yb + 28
     tot_txt = debt_total(tot, sh, lang)
     s.lines(18, ty, tot_txt, size=LABEL, role="serif")
     ab = pd.read_csv(TAB / "debt_by_borrower.csv").set_index("final_borrower")
@@ -1440,12 +1497,12 @@ def fig_dette(lang: str) -> S.Svg:
     labels = pd.read_csv(TAB / "debt_by_lender.csv").drop_duplicates("lender_id").set_index("lender_id").lender_label
     labels = labels.str.replace(" Asset Management", "", regex=False)    # shorter names for narrow cells
     xx, yy, cellw = 18, sy + 12, 120    # five cells of 120 units per row
-    lcol = col_size([(i, labels[i]) for i in lt.index], 30, "start")   # one size for every lender
+    lcol = col_size([(i, labels[i]) for i in lt.index], 30, "start", max_width=cellw - 30)
     for k, (i, v) in enumerate(lt.items()):
         cx = 18 + (k % 5) * cellw       # left to right, then the next row, 50 units lower
         cy = yy + (k // 5) * 50
         logo_or_name(s, i, labels[i], cx, cy, cellw - 30, 30, anchor="start", size=SMALL, col=lcol)
-        s.text(cx, cy + 42, money(v, lang, 0 if v >= 10 else 1), size=12.5, role="mono")
+        s.text(cx, cy + 42, debt_amount(v, lang), size=12.5, role="mono")
     s.h = yy + 50 * ((len(lt) + 4) // 5) + 4    # number of lender rows, rounded up
     return s
 

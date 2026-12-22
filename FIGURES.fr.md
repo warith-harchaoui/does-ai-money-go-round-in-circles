@@ -118,7 +118,7 @@ Compare les modes de financement et les pertes de la bulle internet, de la crise
 
 ### Qui emprunte pour l'IA, combien et auprès de qui
 
-La dette liée à l'IA due aujourd'hui par chaque emprunteur final, découpée par type de prêteur, avec un trait de la lecture basse à la haute, la part gagée sur des puces ou des centres de données puis la part hors bilan.
+La dette liée à l’IA par emprunteur final. L’échelle logarithmique montre le montant central et sa fourchette, avec les montants inférieurs à un milliard de dollars affichés en millions. Une barre séparée montre la répartition des prêteurs, à côté des parts gagées sur des puces ou des centres de données et hors bilan.
 
 [![Qui emprunte pour l'IA, combien et auprès de qui](figures/dette-fr.png)](figures/dette-fr.svg)
 

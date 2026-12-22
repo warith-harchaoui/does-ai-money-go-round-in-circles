@@ -150,6 +150,12 @@ common:
     undisclosed:
       fr: "non publié"
       en: "not published"
+    lessor:
+      fr: "bailleurs"
+      en: "lessors"
+    public:
+      fr: "prêteurs publics"
+      en: "public lenders"
 
 # =============================================================================== 1. the open loop
 boucle:
@@ -493,8 +499,8 @@ dette:
     fr: "Qui emprunte pour l'IA, combien et auprès de qui"
     en: "Who borrows for AI, how much and from whom"
   desc:
-    fr: "Dette liée à l'IA due aujourd'hui, par emprunteur final, découpée par type de prêteur ; trait de la lecture basse à la haute ; part gagée sur des puces ou des centres de données ; part hors bilan."
-    en: "AI-linked debt owed today, by final borrower, split by type of lender; line from the low to the high reading; share secured on chips or data centers; share off the balance sheet."
+    fr: "Dette liée à l'IA par emprunteur final. Le montant central et la fourchette figurent sur une échelle logarithmique avec le zéro à part. La barre en couleurs indique la part de chaque type de prêteur. Deux colonnes donnent les parts gagées et hors bilan."
+    en: "AI-linked debt by final borrower. The central amount and range use a logarithmic scale with zero shown separately. The coloured bar shows the share by lender type. Two columns show the secured and off-balance-sheet shares."
   # printed names of the debt figure that differ from the usual ones (common.names, data/nodes.csv)
   names:
     softbank:
@@ -503,10 +509,22 @@ dette:
   lender_head:
     fr: "Prêteur :"
     en: "Lender:"
-  # legend of the low-to-high line, two lines on the desktop figure (the phone joins them with a space)
+  # Legend of the low-to-high line and the central dot.
   interval:
-    fr: ["de la lecture basse (dette directement liée à l'IA, montants fermes) à la haute", "(avec la dette plus ancienne des mêmes bilans et les lignes non tirées)"]
-    en: ["from the low reading (debt tied directly to AI, firm amounts) to the high one", "(with the older debt of the same balance sheets and undrawn lines)"]
+    fr: ["Le point indique la lecture centrale. Le trait va des montants fermes liés à l’IA", "jusqu’à la lecture haute qui inclut la dette ancienne et les lignes non tirées."]
+    en: ["The dot marks the central reading. The line runs from firm debt directly linked to AI", "to the high reading, which includes older debt and undrawn lines."]
+  scale:
+    fr: "Dette totale en dollars (échelle log)"
+    en: "Total debt in USD (log scale)"
+  central:
+    fr: "Montant"
+    en: "Amount"
+  mix:
+    fr: "Prêteurs (%)"
+    en: "Lenders (%)"
+  million:
+    fr: "M$"
+    en: "$m"
   # column heads: share secured on chips or data centers, share off the balance sheet (desktop, then phone)
   secured_head:
     fr: ["gagée puces", "ou centres"]

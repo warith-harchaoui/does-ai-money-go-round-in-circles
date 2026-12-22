@@ -213,11 +213,12 @@ def text_size(font_size: float, emblem: float = EMBLEM) -> tuple[float, float]:
     return emblem * cap, FLOOR * cap
 
 
-def column_size(entries: list[tuple[str, str | None]], h: float, fill: float = FILL) -> float:
+def column_size(entries: list[tuple[str, str | None]], h: float, fill: float = FILL,
+                *, max_width: float | None = None) -> float:
     """Return the shared size of a column of logos facing bars.
 
-    Each logo stands in a slot of height h; ``place`` handles the width. A logo of median aspect and weight fills ``fill`` of the slot's height,
-    unless a logo would then be taller than its slot.
+    A logo of median aspect and weight fills ``fill`` of the slot's height unless another logo needs more room.
+    With ``max_width``, both slot dimensions constrain the shared size.
 
     Parameters
     ----------
@@ -227,6 +228,8 @@ def column_size(entries: list[tuple[str, str | None]], h: float, fill: float = F
         Height of each slot, in user units.
     fill : float, optional
         Share of the slot's height filled by a logo of median aspect and weight. Default FILL = 0.65.
+    max_width : float, optional
+        Width available to every logo.
 
     Returns
     -------
@@ -234,7 +237,11 @@ def column_size(entries: list[tuple[str, str | None]], h: float, fill: float = F
         The shared size.
     """
     # cap: the size at which a logo of median aspect is fill x h tall (its height at size 1 is MEDIAN_UNIT_H)
-    return M.common_size([logo_source(i, n) for i, n in entries], h, fill * h / MEDIAN_UNIT_H)
+    inks = [logo_source(i, n) for i, n in entries]
+    cap = fill * h / MEDIAN_UNIT_H
+    if max_width is not None:
+        cap = min([cap, *(max_width / ink.unit()[0] for ink in inks)])
+    return M.common_size(inks, h, cap)
 
 
 def logo_markup(nid: str, x: float, y: float, w: float, h: float, alt: str | None, anchor: str = "start",
