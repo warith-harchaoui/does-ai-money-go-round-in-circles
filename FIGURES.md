@@ -222,6 +222,8 @@ Debt of the companies the shock brings down within the year, median of the draws
 
 ## Census maps
 
+Both maps use a Lambert azimuthal equal-area projection centred on the North Pole. All 55 countries in the census are represented, and transpacific arrows can be followed across the map in one piece.
+
 ### Companies and funds in the census
 
 Circles show the number of registered headquarters per country. Each circle sits at a representative point for its country. [Census nodes](data/nodes.csv).

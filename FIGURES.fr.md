@@ -222,6 +222,8 @@ Dette des entreprises que le choc fait tomber dans l’année, avec la médiane 
 
 ## Cartes du recensement
 
+Les deux cartes utilisent une projection azimutale équivalente de Lambert centrée sur le pôle Nord. Les 55 pays du recensement sont représentés et les flèches transpacifiques se suivent d’un seul trait.
+
 ### Les entreprises et fonds du recensement
 
 La surface des cercles représente le nombre de sièges recensés par pays. Chaque cercle est placé sur un point représentatif du pays. [Entités recensées](data/nodes.csv).

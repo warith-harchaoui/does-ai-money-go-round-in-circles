@@ -17,7 +17,11 @@ from csai.measures import in_system, value
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures" / "maps"
 DATA = ROOT / "data"
-FRAME = {"bbox": [-180, -60, 180, 85], "projection": "Equal Earth"}
+# Keep the southernmost census anchors in view and turn the Arctic toward the main trade corridors.
+FRAME = {
+    "bbox": [-180, -49, 180, 90],
+    "projection": {"name": "Lambert azimuthal equal-area", "center": [-25, 90]},
+}
 FLOW_COUNT = 12
 ALIASES = {
     "Czech Republic": "CZE",
@@ -87,6 +91,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for lang in ("en", "fr"):
         is_fr = lang == "fr"
+        projection_label = "LAMBERT AZIMUTALE · PÔLE NORD" if is_fr else "LAMBERT AZIMUTHAL · NORTH POLE"
         node_count = f"{len(nodes):,}".replace(",", " ") if is_fr else f"{len(nodes):,}"
         labels = {name: french.get(name, name) if is_fr else name for name in counts}
         points = [{"lon": places[name][0], "lat": places[name][1], "value": count, "label": labels[name]}
@@ -97,7 +102,7 @@ def main() -> None:
             "title": "Les entreprises et fonds du recensement" if is_fr else "Companies and funds in the census",
             "subtitle": (f"{node_count} nœuds dans {len(counts)} pays. La surface suit le nombre de sièges."
                          if is_fr else f"{node_count} nodes across {len(counts)} countries. Circle area follows the headquarters count."),
-            "caption": f"{args.snapshot} · DATA/NODES.CSV · NATURAL EARTH · CC BY 4.0",
+            "caption": f"{args.snapshot} · {projection_label} · DATA/NODES.CSV · NATURAL EARTH · CC BY 4.0",
             "unit": "nœuds" if is_fr else "nodes",
         }, out=company_map, width=1280)
         exports(company_map)
@@ -111,7 +116,7 @@ def main() -> None:
             "subtitle": (f"{len(leading)} directions, soit {share:.0f} % des achats transfrontaliers chiffrés. Du payeur au payé."
                          if is_fr else
                          f"{len(leading)} directions account for {share:.0f}% of priced cross-border purchases. From payer to payee."),
-            "caption": f"{args.snapshot} · DATA/FLOWS_COMPANIES.CSV · NATURAL EARTH · CC BY 4.0",
+            "caption": f"{args.snapshot} · {projection_label} · DATA/FLOWS_COMPANIES.CSV · NATURAL EARTH · CC BY 4.0",
             "unit": "Md$" if is_fr else "USD bn",
         }, out=flow_map, width=1280)
         exports(flow_map)
