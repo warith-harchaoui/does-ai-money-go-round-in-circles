@@ -1,7 +1,7 @@
 id,label,layer,region,country,value_measure,value_bn_usd,value_date,value_stale,n_flows,n_flows_current
-nvidia,Nvidia,hardware,usa,usa,market cap,3030.0,2026-11-20,False,322,293
+nvidia,Nvidia,hardware,usa,usa,market cap,3030.0,2026-11-20,False,324,295
 amd,AMD,hardware,usa,usa,market cap,702.4,2026-11-20,False,75,66
-broadcom,Broadcom,hardware,usa,usa,market cap,1450.0,2026-11-20,False,18,16
+broadcom,Broadcom,hardware,usa,usa,market cap,1450.0,2026-11-20,False,19,17
 intel,Intel,hardware,usa,usa,market cap,272.6,2026-11-20,False,70,50
 micron,Micron,hardware,usa,usa,market cap,672.6,2026-11-20,False,20,18
 groq,Groq,compute,usa,usa,valuation,3.5,2026-08-17,False,11,11
@@ -9,9 +9,9 @@ arista,Arista,hardware,usa,usa,market cap,211.77,2026-11-20,False,11,8
 cerebras,Cerebras,hardware,usa,usa,market cap,20.1,2026-11-20,False,19,18
 cisco,Cisco,hardware,usa,usa,market cap,357.34,2026-11-20,False,22,21
 microsoft,Microsoft,compute,usa,usa,market cap,3600.0,2026-11-20,False,143,136
-amazon,Amazon,compute,usa,usa,market cap,2670.0,2026-11-20,False,123,109
+amazon,Amazon,compute,usa,usa,market cap,2670.0,2026-11-20,False,126,112
 oracle,Oracle,compute,usa,usa,market cap,315.5,2026-11-20,False,47,35
-google,Google,compute,usa,usa,market cap,3260.0,2026-11-20,False,176,168
+google,Google,compute,usa,usa,market cap,3260.0,2026-11-20,False,177,169
 coreweave,CoreWeave,compute,usa,usa,market cap,22.0,2026-11-20,False,36,33
 supermicro,Supermicro,hardware,usa,usa,market cap,14.27,2026-11-20,False,12,8
 softbank,SoftBank (with SB Energy),compute,japon,japon,market cap,108.7,2026-11-20,False,32,27
@@ -19,7 +19,7 @@ hpe,HPE,hardware,usa,usa,market cap,54.31,2026-11-20,False,18,14
 crusoe,Crusoe,compute,usa,usa,valuation,30.9,2026-09-17,False,26,24
 dell,Dell,hardware,usa,usa,market cap,176.8,2026-11-20,False,25,20
 openai,OpenAI,models,usa,usa,valuation,852.0,2026-03-31,False,163,152
-anthropic,Anthropic,models,usa,usa,market cap,1170.0,2026-11-23,False,206,200
+anthropic,Anthropic,models,usa,usa,market cap,1170.0,2026-11-23,False,207,201
 musk,Musk group,models,usa,usa,market cap,3330.0,2026-11-23,False,59,55
 scale,Scale AI,uses,usa,usa,valuation,29.0,2025-06-12,False,13,11
 thinkingmachines,Thinking Machines,models,usa,usa,valuation,12.0,2025-07-15,False,10,10
@@ -29,7 +29,7 @@ salesforce,Salesforce,uses,usa,usa,market cap,148.7,2026-11-20,False,25,25
 databricks,Databricks,uses,usa,usa,valuation,190.0,2026-08-13,False,32,31
 palantir,Palantir,uses,usa,usa,market cap,345.74,2026-11-20,False,11,11
 tsmc,TSMC,hardware,taiwan,taiwan,market cap,1570.0,2026-11-20,False,81,72
-foxconn,Foxconn,hardware,taiwan,taiwan,market cap,89.7,2026-11-20,False,12,10
+foxconn,Foxconn,hardware,taiwan,taiwan,market cap,89.7,2026-11-20,False,13,11
 skhynix,SK hynix,hardware,coree,coree,market cap,590.9,2026-11-20,False,32,28
 samsung,Samsung,hardware,coree,coree,market cap,868.2,2026-11-20,False,58,53
 asml,ASML,hardware,europe,pays_bas,market cap,490.4,2026-11-20,False,20,14
@@ -48,17 +48,17 @@ schwarz,Schwarz,uses,europe,allemagne,revenue,214.13,2026-02-28,False,5,5
 sap,SAP,uses,europe,allemagne,market cap,232.8,2026-11-20,False,17,17
 bosch,Bosch,uses,europe,allemagne,revenue 2025,107.22,2025-12-31,False,8,6
 cxmt,CXMT,hardware,chine,chine,market cap,357.7,2026-11-20,False,23,20
-huawei,Huawei,hardware,chine,chine,revenue 2025,127.66,2025-12-31,False,37,24
+huawei,Huawei,hardware,chine,chine,revenue 2025,127.66,2025-12-31,False,43,30
 cambricon,Cambricon,hardware,chine,chine,market cap,86.6,2026-11-20,False,5,2
 smic,SMIC,hardware,chine,chine,market cap,85.6,2026-11-20,False,10,10
 lenovo,Lenovo,hardware,chine,hong_kong,market cap,26.8,2026-11-20,False,15,11
 deepseek,DeepSeek,models,chine,chine,valuation,92.0,2026-10-30,False,7,6
 moonshot,Moonshot,models,chine,chine,valuation,35.0,2026-07-29,False,7,7
 minimax,MiniMax,models,chine,chine,market cap,4.6,2026-11-20,False,6,6
-zhipu,Zhipu,models,chine,chine,market cap,19.8,2026-11-20,False,8,8
-bytedance,ByteDance,uses,chine,chine,valuation,400.0,2026-11-13,False,28,23
+zhipu,Zhipu,models,chine,chine,market cap,19.8,2026-11-20,False,9,9
+bytedance,ByteDance,uses,chine,chine,valuation,400.0,2026-11-13,False,29,24
 tencent,Tencent,compute,chine,chine,market cap,394.2,2026-11-20,False,42,37
-alibaba,Alibaba (Qwen),compute,chine,chine,market cap,201.5,2026-11-20,False,56,49
+alibaba,Alibaba (Qwen),compute,chine,chine,market cap,201.5,2026-11-20,False,58,51
 jd,JD.com,uses,chine,chine,market cap,33.5,2026-11-20,False,11,9
 didi,Didi,uses,chine,chine,market cap,13.7,2026-11-20,False,6,4
 baidu,Baidu,uses,chine,chine,market cap,20.4,2026-11-20,False,21,17
@@ -67,7 +67,7 @@ g42,G42,compute,golfe,emirats,none,,,False,15,12
 humain,Humain,compute,golfe,arabie,"valuation estimated from the stake price (Aramco paid about 2.6 bn$ of cash for 49%, contributed assets left out); a transfer between two state-controlled companies, so a floor rather than a market price",5.306,2026-11-01,False,20,19
 cohere,Cohere,models,canada,canada,valuation,25.7,2026-10-29,False,25,24
 reliance,Reliance (Jio),uses,inde,inde,market cap,201.1,2026-11-20,False,11,8
-tata,Tata,uses,inde,inde,revenue,169.42,2026-03-31,False,11,10
+tata,Tata,uses,inde,inde,revenue,169.42,2026-03-31,False,12,11
 lambda,Lambda,compute,usa,usa,valuation,5.9,2025-11-18,False,10,9
 core_scientific,Core Scientific,compute,usa,usa,market cap,3.64,2026-11-20,False,3,2
 iren,IREN,compute,australie,australie,market cap,5.02,2026-11-20,False,17,17
@@ -89,7 +89,7 @@ celestica,Celestica,hardware,canada,canada,market cap,25.51,2026-12-13,False,9,9
 waabi,Waabi,models,canada,canada,valuation estimated from the round size,2.0,2026-01-28,False,4,4
 deep_genomics,Deep Genomics,models,canada,canada,valuation estimated from the round size,1.3,2021-07-28,True,2,2
 ideogram,Ideogram,models,canada,canada,valuation estimated from the round size,0.58,2024-02-28,True,2,1
-china_mobile,China Mobile,compute,chine,chine,market cap,220.9,2026-12-11,False,27,25
+china_mobile,China Mobile,compute,chine,chine,market cap,220.9,2026-12-11,False,30,28
 china_telecom,China Telecom,compute,chine,chine,market cap,86.8,2026-12-11,False,18,18
 china_unicom,China Unicom,compute,chine,chine,market cap,19.7,2026-12-11,False,11,11
 range_intelligent,Range Intelligent Computing,compute,chine,chine,market cap,11.6,2026-12-11,False,7,3
@@ -102,7 +102,7 @@ kingsoft_cloud,Kingsoft Cloud,compute,chine,chine,market cap,2.14,2026-12-11,Fal
 sunevision,SUNeVision (iAdvantage),compute,chine,hong_kong,market cap,2.1,2026-12-11,False,0,0
 vnet,VNET Group,compute,chine,chine,market cap,0.58,2026-12-11,False,3,2
 infinigence,Infinigence AI,compute,chine,chine,valuation estimated from the round size,1.99,2026-10-12,False,4,4
-innolight,Zhongji Innolight,hardware,chine,chine,market cap,73.9,2026-12-11,False,10,9
+innolight,Zhongji Innolight,hardware,chine,chine,market cap,73.9,2026-12-11,False,12,11
 hygon,Hygon,hardware,chine,chine,market cap,69.3,2026-12-11,False,1,1
 naura,Naura,hardware,chine,chine,market cap,56.3,2026-12-11,False,1,1
 luxshare,Luxshare,hardware,chine,chine,market cap,52.0,2026-12-11,False,3,3
@@ -131,8 +131,8 @@ yuanjie,Yuanjie Semiconductor,hardware,chine,chine,market cap,13.4,2026-12-11,Fa
 etown_semi,Beijing E-Town Semiconductor,hardware,chine,chine,market cap,12.91,2026-12-14,False,1,1
 accelink,Accelink,hardware,chine,chine,market cap,12.6,2026-12-11,False,3,1
 ruijie,Ruijie Networks,hardware,chine,chine,market cap,12.5,2026-12-11,False,10,9
-unisplendour,Unisplendour (H3C),hardware,chine,chine,market cap,10.7,2026-12-11,False,5,4
-inspur,Inspur Information,hardware,chine,chine,market cap,10.3,2026-12-11,False,6,4
+unisplendour,Unisplendour (H3C),hardware,chine,chine,market cap,10.7,2026-12-11,False,6,5
+inspur,Inspur Information,hardware,chine,chine,market cap,10.3,2026-12-11,False,8,6
 huagong,HGTech,hardware,chine,chine,market cap,10.2,2026-12-11,False,1,0
 tongfu,Tongfu Microelectronics,hardware,chine,chine,market cap,10.1,2026-12-11,False,4,4
 kingsemi,Kingsemi,hardware,chine,chine,market cap,9.47,2026-12-14,False,1,0
@@ -382,7 +382,7 @@ lg_corp,LG,uses,coree,coree,market cap,12.0,2026-12-11,False,4,4
 kakao,Kakao,uses,coree,coree,market cap,10.6,2026-12-11,False,5,5
 ncsoft,NCSoft (NC AI),uses,coree,coree,market cap,2.82,2026-12-11,False,1,0
 mediatek,MediaTek,hardware,taiwan,taiwan,market cap,166.49,2026-12-11,False,4,4
-delta_electronics,Delta Electronics,hardware,taiwan,taiwan,market cap,73.78,2026-12-11,False,2,1
+delta_electronics,Delta Electronics,hardware,taiwan,taiwan,market cap,73.78,2026-12-11,False,4,3
 ase_technology,ASE Technology,hardware,taiwan,taiwan,market cap,67.24,2026-12-11,False,9,6
 elite_material,Elite Material,hardware,taiwan,taiwan,market cap,39.63,2026-12-11,False,1,1
 quanta,Quanta Computer,hardware,taiwan,taiwan,market cap,32.82,2026-12-11,False,4,3
@@ -466,10 +466,10 @@ corning,Corning,hardware,usa,usa,market cap,87.76,2026-12-11,False,6,6
 synopsys,Synopsys,hardware,usa,usa,market cap,82.88,2026-12-11,False,2,1
 cadence,Cadence,hardware,usa,usa,market cap,82.39,2026-12-11,False,2,1
 monolithic_power,Monolithic Power Systems,hardware,usa,usa,market cap,66.38,2026-12-11,False,1,1
-vertiv,Vertiv,hardware,usa,usa,market cap,66.34,2026-12-11,False,2,1
+vertiv,Vertiv,hardware,usa,usa,market cap,66.34,2026-12-11,False,3,2
 lumentum,Lumentum,hardware,usa,usa,market cap,52.12,2026-12-11,False,4,3
 bloom_energy,Bloom Energy,hardware,usa,usa,market cap,52.02,2026-12-11,False,9,9
-coherent,Coherent,hardware,usa,usa,market cap,50.39,2026-12-11,False,3,2
+coherent,Coherent,hardware,usa,usa,market cap,50.39,2026-12-11,False,5,4
 teradyne,Teradyne,hardware,usa,usa,market cap,35.25,2026-12-11,False,4,2
 ciena,Ciena,hardware,usa,usa,market cap,34.45,2026-12-11,False,3,2
 astera_labs,Astera Labs,hardware,usa,usa,market cap,32.7,2026-12-11,False,4,4
@@ -1253,7 +1253,7 @@ nssf,National Council for Social Security Fund (NSSF),finance,chine,chine,"asset
 china_life,China Life Insurance,finance,chine,chine,"market cap (1010 bn HKD, A and H shares as given by stockanalysis, at the ECB rate of the last published day before Dec. 21, 2026, 0.127629 USD per HKD)",128.9,2026-12-21,False,0,0
 hillhouse,Hillhouse Investment,finance,singapour,singapour,"assets under management (AUM), not a market value (estimate reported by The National, April 2026)",100.0,2026-04-02,False,6,6
 asbis,ASBIS,hardware,europe,chypre,revenue,3.862999,2025-12-31,False,1,1
-bmw,BMW Group,uses,europe,allemagne,market cap,37.0,2026-12-21,False,1,1
+bmw,BMW Group,uses,europe,allemagne,market cap,37.0,2026-12-21,False,2,2
 gm,General Motors,uses,usa,usa,market cap,71.0,2026-12-21,False,1,1
 mercedes_benz,Mercedes-Benz,uses,europe,allemagne,market cap,37.5,2026-12-21,False,1,1
 hyundai,Hyundai Motor Group,uses,coree,coree,market cap (Hyundai Motor),61.0,2026-12-21,False,1,1
@@ -1267,8 +1267,28 @@ desay_sv,Desay SV,uses,chine,chine,market cap,7.07,2026-12-21,False,1,1
 ningbo_joyson,Ningbo Joyson Electronic,uses,chine,chine,market cap,4.3,2026-12-21,False,1,1
 soundhound,SoundHound,uses,usa,usa,market cap,1.35,2026-12-21,False,1,1
 phonepe,PhonePe,uses,inde,inde,valuation,14.5,2025-11-01,False,1,1
-momenta,Momenta,models,chine,chine,market cap,4.65,2026-12-21,False,1,1
+momenta,Momenta,models,chine,chine,market cap,4.65,2026-12-21,False,2,2
 deeproute,DeepRoute.ai,models,chine,chine,valuation,1.0,2024-11-05,True,1,1
 zyt,ZYT (Zhuoyu),models,chine,chine,valuation,1.4,2025-11-20,False,1,1
 plus,Plus,models,usa,usa,valuation (SPAC pre-money),0.8,2026-09-15,False,1,1
 gatik,Gatik,models,usa,usa,valuation (Forge Global est.),0.94,2026-08-20,False,1,1
+doushen_education,Doushen Education,uses,chine,chine,market cap,1.03,2026-12-21,False,2,2
+capital_one,Capital One,uses,usa,usa,market cap,102.48,2026-12-21,False,1,1
+hui_lyu_ecological_technology_groups,Hui Lyu Ecological Technology (Junheng),hardware,chine,chine,market cap,2.32,2026-12-21,False,1,1
+moon_environment_technology,Moon Environment Technology,hardware,chine,chine,market cap,3.24,2026-12-21,False,1,1
+jwipc_technology,Jwipc Technology,hardware,chine,chine,market cap,2.97,2026-12-21,False,1,1
+dhc_software,DHC Software,uses,chine,chine,market cap,3.09,2026-12-21,False,1,1
+dahua,Zhejiang Dahua Technology,uses,chine,chine,market cap,7.3,2026-12-21,False,2,2
+beijing_ultrapower_software,Beijing Ultrapower Software,uses,chine,chine,market cap,2.19,2026-12-21,False,1,1
+winning_health_technology_group,Winning Health Technology,uses,chine,chine,market cap,2.1,2026-12-21,False,1,1
+gloryview_technology,Gloryview Technology,compute,chine,chine,market cap,3.27,2026-12-21,False,2,2
+guangzhou_sie_consulting,Guangzhou SIE Consulting,compute,chine,chine,market cap,1.57,2026-12-21,False,2,2
+hangzhou_steel,Hangzhou Iron & Steel,compute,chine,chine,market cap,3.17,2026-12-21,False,1,1
+china_state_construction,China State Construction Engineering,hardware,chine,chine,revenue,289.81,2025-12-31,False,1,1
+robotechnik_intelligent_technology,RoboTechnik Intelligent Technology (ficonTEC),hardware,chine,chine,market cap,6.53,2026-12-21,False,3,3
+suzhou_lieqi_intelligent_equipment,Suzhou Lieqi Intelligent Equipment,hardware,chine,chine,market cap,4.4,2026-12-21,False,1,1
+shenzhen_zesum_technology,Shenzhen Zesum Technology,hardware,chine,chine,market cap,2.49,2026-12-21,False,2,2
+jiangxi_welgao_electronics,Jiangxi Welgao Electronics,hardware,chine,chine,market cap,1.4,2026-12-21,False,2,2
+shen_zhen_jove_enterprise,Shen Zhen Jove Enterprise,hardware,chine,chine,market cap,2.81,2026-12-21,False,2,2
+csg_digital_power_grid_research_institute,CSG Digital Power Grid Research Institute,uses,chine,chine,market cap,9.13,2026-12-21,False,1,1
+state_grid_info_telecom,State Grid Information & Telecommunication,uses,chine,chine,market cap,2.42,2026-12-21,False,1,1

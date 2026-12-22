@@ -7,9 +7,9 @@ A version is frozen on one date, the date its tables reflect. The counting rules
 ## 2.0.0, frozen on 20 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
-that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,273<!-- /n --> companies in 18 study zones
-and 55 countries, <!-- n:flows_companies -->2,598<!-- /n --> flows between companies
-(<!-- n:flows_companies_current -->2,344<!-- /n --> current), <!-- n:flows_states -->390<!-- /n --> rows of public
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,293<!-- /n --> companies in 18 study zones
+and 55 countries, <!-- n:flows_companies -->2,630<!-- /n --> flows between companies
+(<!-- n:flows_companies_current -->2,376<!-- /n --> current), <!-- n:flows_states -->390<!-- /n --> rows of public
 money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
 
 ### Data

@@ -1,18 +1,18 @@
 {
-  "relations": 1524,
-  "rows_both_directions": 3048,
-  "exposed_buyers_on_sellers": 1258,
-  "exposed_sellers_on_clients": 219,
+  "relations": 1556,
+  "rows_both_directions": 3112,
+  "exposed_buyers_on_sellers": 1285,
+  "exposed_sellers_on_clients": 220,
   "orders_of_magnitude": {
     "buyer_on_seller": {
-      "-1": 266,
-      "0": 577,
-      "1": 477,
-      "2": 204
+      "-1": 271,
+      "0": 596,
+      "1": 480,
+      "2": 209
     },
     "seller_on_client": {
-      "-1": 1307,
-      "0": 216,
+      "-1": 1338,
+      "0": 217,
       "1": 0,
       "2": 1
     }
@@ -57,14 +57,14 @@
     {
       "scenario": "us_cloud_cut_eu",
       "description": "US cloud cut for European clients",
-      "relations_cut": 39,
-      "dependants": "almawave, arm, asml, bfl, bosch, browserstack, capgemini, datasnipper, devoteam, ecovadis, elastic, experian, general_intuition, globant, jetbrains, kyivstar, latent_labs, lovable, mews, mistral, novartis, odoo, parloa, poolside, proximus, sap, synthesia, temenos, tractable, visma, vodafone, wayve",
-      "exposed_p50": 39,
-      "exposed_in_90pct_draws": 39,
-      "ratio_p50_median": 299.1638951031,
+      "relations_cut": 40,
+      "dependants": "almawave, arm, asml, bfl, bmw, bosch, browserstack, capgemini, datasnipper, devoteam, ecovadis, elastic, experian, general_intuition, globant, jetbrains, kyivstar, latent_labs, lovable, mews, mistral, novartis, odoo, parloa, poolside, proximus, sap, synthesia, temenos, tractable, visma, vodafone, wayve",
+      "exposed_p50": 40,
+      "exposed_in_90pct_draws": 40,
+      "ratio_p50_median": 299.4347571416,
       "ratio_p50_min": 82.435026444,
       "ratio_p50_max": 309.2654826827,
-      "deprivation_p50_median_days": 298.1638951031
+      "deprivation_p50_median_days": 298.4347571416
     }
   ],
   "backlog_allocation": {
