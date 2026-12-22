@@ -7,9 +7,9 @@ A version is frozen on one date, the date its tables reflect. The counting rules
 ## 2.0.0, frozen on 20 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
-that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,253<!-- /n --> companies in 18 study zones
-and 54 countries, <!-- n:flows_companies -->2,578<!-- /n --> flows between companies
-(<!-- n:flows_companies_current -->2,324<!-- /n --> current), <!-- n:flows_states -->390<!-- /n --> rows of public
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,254<!-- /n --> companies in 18 study zones
+and 55 countries, <!-- n:flows_companies -->2,579<!-- /n --> flows between companies
+(<!-- n:flows_companies_current -->2,325<!-- /n --> current), <!-- n:flows_states -->390<!-- /n --> rows of public
 money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
 
 ### Data
@@ -112,6 +112,12 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
   A letter of intent, a warrant out of the money and a guarantee not called stay without an amount, since no money
   has moved (decisions 8, 66 and 68).
 
+- **22 December 2026.** The country follow-up adds ASBIS in Cyprus. Its interim report records $2.317 billion in
+  server and data-center infrastructure revenue in the first nine months of 2026. ASBIS names Supermicro among its
+  suppliers. The recorded purchase uses an estimated supplier share. The debt register adds the outstanding
+  maturities of the two ASML facilities for ZEISS and the representatives of an Applied Digital note placement.
+  The evidence tables recover 58 archived URLs and fill the last two missing exclusion values.
+
 ### Measures
 
 - **Default cascade.** Sellers that file outside the SEC take the test on their filed accounts
@@ -133,9 +139,9 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
-`results/debt.json`. The run of 21 December 2026 with 1,253 companies gives $3,679 billion of current purchases, a
+`results/debt.json`. The run of 22 December 2026 with 1,254 nodes gives $3,680 billion of current purchases, a
 round-trip share of 5.6%, 54.7% of purchases by the two labs and $1,077 billion of AI-related debt at the mid
-reading. Earlier runs gave $3,670 billion, 5.6% and 54.8% with 1,207 companies earlier that day; $3,668 billion, 5.6% and 54.8% with 1,157 companies earlier that day; $3,664 billion, 5.6% and 54.9% with 1,121 companies earlier that day; $3,667 billion, 5.6% and 54.9% with 1,122 companies earlier that day; $3,659 billion, 5.6% and 55.0% with 1,067 companies earlier that day; $3,644 billion, 5.7% and 55.2% with 998 companies earlier that day; $3,643 billion, 5.7% and 55.2% with 935 companies earlier that day; $3,633 billion, 5.7% and 55.4% with 935 companies earlier that day; $3,607 billion, 5.7% and 55.1% with 807 companies earlier that day; $3,605 billion, 5.7% and 55.1% with 801 companies earlier that day; $3,612 billion, 5.7% and 55.0% with 801 companies earlier that day; $3,603 billion, 5.7% and 55.1% with 798 companies earlier that day; $3,594 billion, 5.7% and 55.2% with 792 companies earlier that day; $3,585 billion, 5.7% and 55.4% with 765 companies earlier that day; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
+reading. Earlier runs gave $3,679 billion, 5.6% and 54.7% with 1,253 nodes on 21 December; $3,670 billion, 5.6% and 54.8% with 1,207 companies on 21 December; $3,668 billion, 5.6% and 54.8% with 1,157 companies on 21 December; $3,664 billion, 5.6% and 54.9% with 1,121 companies on 21 December; $3,667 billion, 5.6% and 54.9% with 1,122 companies on 21 December; $3,659 billion, 5.6% and 55.0% with 1,067 companies on 21 December; $3,644 billion, 5.7% and 55.2% with 998 companies on 21 December; $3,643 billion, 5.7% and 55.2% with 935 companies on 21 December; $3,633 billion, 5.7% and 55.4% with 935 companies on 21 December; $3,607 billion, 5.7% and 55.1% with 807 companies on 21 December; $3,605 billion, 5.7% and 55.1% with 801 companies on 21 December; $3,612 billion, 5.7% and 55.0% with 801 companies on 21 December; $3,603 billion, 5.7% and 55.1% with 798 companies on 21 December; $3,594 billion, 5.7% and 55.2% with 792 companies on 21 December; $3,585 billion, 5.7% and 55.4% with 765 companies on 21 December; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
 56.0% with 742 companies that same day; $3,441
 billion, 5.9% and 57.6% with 732 companies; $3,432 billion and 57.7% with 724 companies on 19 December. On 1 December
 2026, with 80 companies, the yearly round-trip share stood at 16.6%.
@@ -149,7 +155,7 @@ date.
 ### Résumé en français
 
 Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
-passe le seuil écrit de sa couche. Elle en compte 1 207 dans 18 zones d'étude et 54 pays, avec leurs flux, l'argent public qu'elles
+passe le seuil écrit de sa couche. Elle en compte 1 254 dans 18 zones d'étude et 55 pays, avec leurs flux, l'argent public qu'elles
 reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
 consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
 Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La

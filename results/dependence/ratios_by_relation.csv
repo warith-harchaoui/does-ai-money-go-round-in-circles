@@ -294,7 +294,7 @@ samsung_electro_mechanics,apple,seller_on_client,foundry,coree,usa,7,seller:foun
 apple,sitime,buyer_on_seller,chip_design,usa,usa,4,R11,S06,,84.803,52.22,0.844,1.618,3.041,0,32.583,0.82
 sitime,apple,seller_on_client,chip_design,usa,usa,0,seller:chip_design,V01,,203.319,177.051,0.585,1.125,2.137,0,26.268,0.588
 apple,supermicro,buyer_on_seller,systems,usa,usa,6,R11,S05,,84.147,52.085,0.847,1.647,3.058,0,32.063,0.817
-supermicro,apple,seller_on_client,systems,usa,usa,3,seller:systems,V03,,96.604,784.94,0.054,0.117,0.247,-1,0.0,0.0
+supermicro,apple,seller_on_client,systems,usa,usa,4,seller:systems,V03,,96.604,784.94,0.054,0.117,0.247,-1,0.0,0.0
 apple,tsmc,buyer_on_seller,foundry,usa,taiwan,2,R11,S08,,86.351,104.497,0.423,0.81,1.56,-1,0.0,0.348
 tsmc,apple,seller_on_client,foundry,taiwan,usa,22,seller:foundry,V03,,207.73,822.442,0.122,0.247,0.507,-1,0.0,0.0
 applied_compute,modal,buyer_on_seller,cloud,usa,usa,0,R02,S03,,303.866,1.0,146.379,303.866,535.161,2,302.866,1.0
@@ -347,6 +347,8 @@ asana,anthropic,buyer_on_seller,model,usa,usa,0,R01,S01,,47.389,1.0,29.024,47.38
 anthropic,asana,seller_on_client,model,usa,usa,114,seller:model,V03,,204.993,832.833,0.122,0.243,0.51,-1,0.0,0.0
 asapp,anthropic,buyer_on_seller,model,usa,usa,0,R01,S01,,47.0,1.0,28.523,47.0,70.299,1,46.0,1.0
 anthropic,asapp,seller_on_client,model,usa,usa,114,seller:model,V03,,206.651,819.256,0.121,0.247,0.509,-1,0.0,0.0
+asbis,supermicro,buyer_on_seller,systems,europe,usa,0,R04,S05,,167.095,51.093,1.958,3.267,5.474,0,116.001,1.0
+supermicro,asbis,seller_on_client,systems,usa,europe,4,seller:systems,V03,,97.022,836.383,0.053,0.113,0.247,-1,0.0,0.0
 asml,google,buyer_on_seller,cloud,europe,usa,1,R11,S03,,83.549,1.0,51.184,83.549,139.621,1,82.549,1.0
 google,asml,seller_on_client,cloud,usa,europe,78,seller:cloud,V03,,411.805,793.603,0.248,0.523,1.007,-1,0.0,0.106
 asml,jenoptik,buyer_on_seller,equipment,europe,europe,1,R11,S16,,86.936,180.31,0.226,0.479,0.999,-1,0.0,0.1
@@ -788,7 +790,7 @@ inventec,datasection,seller_on_client,systems,taiwan,japon,1,seller:systems,V02,
 datasnipper,microsoft,buyer_on_seller,cloud,europe,usa,0,R02,S03,,302.364,1.0,147.048,302.364,550.795,2,301.364,1.0
 microsoft,datasnipper,seller_on_client,cloud,usa,europe,75,seller:cloud,V03,,417.818,806.185,0.247,0.506,1.059,-1,0.0,0.123
 datavolt,supermicro,buyer_on_seller,systems,golfe,usa,0,R04,S05,,169.813,52.182,1.938,3.255,5.486,0,117.631,1.0
-supermicro,datavolt,seller_on_client,systems,usa,golfe,3,seller:systems,V03,,98.588,806.309,0.057,0.119,0.245,-1,0.0,0.0
+supermicro,datavolt,seller_on_client,systems,usa,golfe,4,seller:systems,V03,,98.588,806.309,0.057,0.119,0.245,-1,0.0,0.0
 decagon,anthropic,buyer_on_seller,model,usa,usa,2,R11,S01,,46.939,1.0,27.939,46.939,71.153,1,45.939,1.0
 anthropic,decagon,seller_on_client,model,usa,usa,114,seller:model,V03,,208.528,829.311,0.124,0.255,0.52,-1,0.0,0.0
 decagon,cohere,buyer_on_seller,model,usa,canada,2,R11,S01,,48.234,1.0,29.055,48.234,70.529,1,47.234,1.0
@@ -1830,7 +1832,7 @@ scale,musk,seller_on_client,data_services,usa,usa,2,seller:data_services,V02,,97
 musk,solaris_energy,buyer_on_seller,power_cooling,usa,usa,1,R11,S17,,84.25,363.786,0.111,0.232,0.476,-1,0.0,0.0
 solaris_energy,musk,seller_on_client,power_cooling,usa,usa,0,seller:power_cooling,V01,,153.128,180.359,0.336,0.83,1.848,-1,0.0,0.385
 musk,supermicro,buyer_on_seller,systems,usa,usa,5,R11,S05,,86.006,51.343,0.855,1.655,3.098,0,34.662,0.834
-supermicro,musk,seller_on_client,systems,usa,usa,3,seller:systems,V03,,98.533,812.907,0.053,0.117,0.254,-1,0.0,0.0
+supermicro,musk,seller_on_client,systems,usa,usa,4,seller:systems,V03,,98.533,812.907,0.053,0.117,0.254,-1,0.0,0.0
 musk,tsmc,buyer_on_seller,foundry,usa,taiwan,1,R11,S08,,85.517,104.1,0.425,0.815,1.571,-1,0.0,0.346
 tsmc,musk,seller_on_client,foundry,taiwan,usa,22,seller:foundry,V03,,206.605,827.393,0.121,0.242,0.505,-1,0.0,0.0
 musk,vast_data,buyer_on_seller,systems,usa,usa,5,R11,S05,,84.555,52.471,0.825,1.613,3.033,0,32.083,0.811
@@ -2872,7 +2874,7 @@ wec_energy,vantage,seller_on_client,power_cooling,usa,usa,1,seller:power_cooling
 vercel,anthropic,buyer_on_seller,model,usa,usa,0,R01,S01,,47.459,1.0,28.064,47.459,70.46,1,46.459,1.0
 anthropic,vercel,seller_on_client,model,usa,usa,114,seller:model,V03,,203.912,816.897,0.12,0.251,0.503,-1,0.0,0.0
 verda,supermicro,buyer_on_seller,systems,europe,usa,0,R04,S05,,169.221,52.272,1.911,3.29,5.319,0,116.95,1.0
-supermicro,verda,seller_on_client,systems,usa,europe,3,seller:systems,V03,,96.764,818.615,0.054,0.115,0.248,-1,0.0,0.0
+supermicro,verda,seller_on_client,systems,usa,europe,4,seller:systems,V03,,96.764,818.615,0.054,0.115,0.248,-1,0.0,0.0
 victory_giant,hans_cnc,buyer_on_seller,equipment,chine,chine,0,R12,S16,,438.035,185.2,1.074,2.339,4.967,0,252.835,0.918
 hans_cnc,victory_giant,seller_on_client,equipment,chine,chine,3,seller:equipment,V03,,202.595,835.866,0.122,0.244,0.492,-1,0.0,0.0
 viettel,nvidia,buyer_on_seller,chip_design,asie_sud_est,usa,0,R05,S06,,452.993,51.772,4.918,8.542,14.5,0,401.221,1.0

@@ -7,12 +7,12 @@
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
-<p align="center"><em>The AI money loop is open: purchases (blue, $3,679 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
+<p align="center"><em>The AI money loop is open: purchases (blue, $3,680 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
-data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->1,253<!-- /n -->
-companies that make or buy AI in 40 countries, along with the governments that fund them. The tables are frozen on
-20 December 2026 (version 2.0.0).
+data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->1,254<!-- /n -->
+companies and funds in 55 countries, along with the governments that fund AI. The tables reflect the census update
+of 22 December 2026, following version 2.0.0.
 
 - [METHODS.md](METHODS.md) defines every measure with its formula, its assumptions and a worked example.
 - [RULES.md](RULES.md) gives the counting rules, each with a row of `data/` that applies it.
@@ -33,19 +33,19 @@ repository:
 
 ## What the data says, in one paragraph
 
-The dataset holds <!-- n:flows_companies -->2,578<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,324<!-- /n --> of them current on 20 December 2026. Another <!-- n:flows_states -->390<!-- /n --> flows
+The dataset holds <!-- n:flows_companies -->2,579<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,325<!-- /n --> of them current on 22 December 2026. Another <!-- n:flows_states -->390<!-- /n --> flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.6% of the
-$3,679 billion of current purchases. Two AI labs, OpenAI and Anthropic, account for 54.7% of these purchases.
+$3,680 billion of current purchases. Two AI labs, OpenAI and Anthropic, account for 54.7% of these purchases.
 The compute renters in the middle
 borrow to build, $1,077 billion of AI-related debt at the mid reading. Each number is marked as published,
 estimated or not disclosed.
 
 ## The census
 
-The study follows <!-- n:nodes -->1,253<!-- /n --> companies and funds in 54 countries across the study's 18 zones.
-The United States accounts for 494, Europe 189 and China 185, including Hong Kong. The latest additions include
-companies headquartered in South Africa, New Zealand and Bangladesh. Each company keeps both its country and its
+The study follows <!-- n:nodes -->1,254<!-- /n --> companies and funds in 55 countries across the study's 18 zones.
+The United States accounts for 494, Europe 190 and China 185, including Hong Kong. The latest additions include
+companies headquartered in South Africa, New Zealand, Bangladesh and Cyprus. Each company keeps both its country and its
 study zone. A study zone is a country or a group of countries that the search covered as one batch.
 
 A company enters when it passes the written threshold of its layer:
@@ -121,9 +121,9 @@ both. Shares are computed on the number of flows, not on dollars.
 
 | study zone | flows | published | estimated | not disclosed | source is a filing |
 |---|---|---|---|---|---|
-| United States | 1,922 | 10% | 85% | 5% | 16% |
+| United States | 1,923 | 10% | 85% | 5% | 16% |
 | China | 422 | 10% | 82% | 7% | 41% |
-| Europe | 451 | 8% | 88% | 3% | 15% |
+| Europe | 452 | 8% | 88% | 3% | 15% |
 | Japan | 186 | 23% | 70% | 8% | 24% |
 | Taiwan | 199 | 17% | 66% | 17% | 29% |
 | South Korea | 170 | 11% | 84% | 5% | 35% |
@@ -139,7 +139,7 @@ both. Shares are computed on the number of flows, not on dollars.
 | South Asia | 1 | 0% | 100% | 0% | 0% |
 | Middle East and Central Asia | 0 | 0% | 0% | 0% | 0% |
 | Africa | 1 | 0% | 100% | 0% | 0% |
-| **all flows** | **2,578** | **10%** | **85%** | **5%** | **21%** |
+| **all flows** | **2,579** | **10%** | **85%** | **5%** | **21%** |
 
 Read on 22 December 2026 from `data/flows_companies.csv` and `data/nodes.csv`. In numbers of rows, SEC filings are
 the largest group of sources (303 flows). As a share, flows touching the United States rest on a filing less often
@@ -151,13 +151,13 @@ GitHub shows every CSV file listed next as a searchable table: click its name to
 
 | table | rows | what it holds |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2,578<!-- /n --> | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2,579<!-- /n --> | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
 | [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->390<!-- /n --> | every flow between a government (or a public fund) and a company |
-| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1,253<!-- /n --> | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
-| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1,253<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
+| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1,254<!-- /n --> | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
+| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1,254<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
 | [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2,682<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
-| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2,968<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->685<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2,969<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->687<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->1,598<!-- /n --> | archived copies of the sources (Wayback Machine), filled one request at a time |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->413<!-- /n --> | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
@@ -175,6 +175,8 @@ and `debt.json`. The tables the figures read are in `results/tables/` (round-tri
 flows between layers and regions, debt by borrower and by lender, the 2,000 draws of each Monte Carlo scenario).
 
 ## The figures
+
+[Open the full figure gallery](FIGURES.md).
 
 [`figures/`](figures/) holds the eleven figures of the study in French and in English, each as SVG, PDF and PNG. Ten
 of them, all but the robustness figure, also come in a phone version 360 wide (`-mobile`). The dependence and the

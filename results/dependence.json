@@ -1,17 +1,17 @@
 {
-  "relations": 1504,
-  "rows_both_directions": 3008,
-  "exposed_buyers_on_sellers": 1238,
+  "relations": 1505,
+  "rows_both_directions": 3010,
+  "exposed_buyers_on_sellers": 1239,
   "exposed_sellers_on_clients": 219,
   "orders_of_magnitude": {
     "buyer_on_seller": {
       "-1": 266,
-      "0": 558,
+      "0": 559,
       "1": 477,
       "2": 203
     },
     "seller_on_client": {
-      "-1": 1287,
+      "-1": 1288,
       "0": 216,
       "1": 0,
       "2": 1

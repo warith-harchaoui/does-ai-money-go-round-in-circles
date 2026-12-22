@@ -7,12 +7,12 @@
 
 <p align="center"><a href="figures/boucle-fr.svg"><img src="figures/boucle-fr.png" width="100%" alt="La boucle de l'argent de l'IA est ouverte : les achats (en bleu) écrasent les participations des vendeurs (en orange) entre modèles, calcul et matériel"></a></p>
 
-<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 679 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
+<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 680 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
 
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
 données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit
-<!-- n:nodes -->1 253<!-- /n --> entreprises de 40 pays qui fabriquent ou achètent l'IA, ainsi que les États qui les
-financent. Les tables sont gelées au 20 décembre 2026 (version 2.0.0).
+<!-- n:nodes -->1 254<!-- /n --> entreprises et fonds dans 55 pays, ainsi que les États qui financent l'IA.
+Les tables reflètent la mise à jour du recensement du 22 décembre 2026, après la version 2.0.0.
 
 - [METHODE.md](METHODE.md) définit chaque mesure par sa formule, ses hypothèses et un exemple chiffré.
 - [REGLES.md](REGLES.md) donne les règles de comptage, chacune avec une ligne de `data/` qui l'applique.
@@ -33,19 +33,19 @@ Chaque nombre de l'étude vient avec sa source, son statut de preuve et sa méth
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte <!-- n:flows_companies -->2 578<!-- /n --> flux d'argent entre entreprises, dont <!-- n:flows_companies_current -->2 324<!-- /n --> en cours au 20 décembre 2026. S'y ajoutent <!-- n:flows_states -->390<!-- /n -->
+Le relevé compte <!-- n:flows_companies -->2 579<!-- /n --> flux d'argent entre entreprises, dont <!-- n:flows_companies_current -->2 325<!-- /n --> en cours au 22 décembre 2026. S'y ajoutent <!-- n:flows_states -->390<!-- /n -->
 flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne),
 son statut et son montant, à défaut la mention « non communiqué ». Les participations des vendeurs chez leurs
-clients couvrent 5,6 % des 3 679 milliards de dollars d'achats en cours. Deux laboratoires d'IA, OpenAI et Anthropic,
+clients couvrent 5,6 % des 3 680 milliards de dollars d'achats en cours. Deux laboratoires d'IA, OpenAI et Anthropic,
 paient ou promettent 54,7 % de ces achats. Les loueurs de
 calcul du milieu empruntent pour construire. La dette liée à l'IA atteint 1 077 milliards de dollars en lecture
 médiane. Chaque nombre est marqué publié, estimé ou non communiqué.
 
 ## Le recensement
 
-L'étude suit <!-- n:nodes -->1 253<!-- /n --> entreprises et fonds dans 54 pays répartis entre les 18 zones d'étude.
-Les États-Unis en comptent 494, l'Europe 189 et la Chine 185, Hong Kong compris. Les dernières entrées comprennent
-des entreprises dont le siège est en Afrique du Sud, en Nouvelle-Zélande et au Bangladesh. Chaque entreprise garde à
+L'étude suit <!-- n:nodes -->1 254<!-- /n --> entreprises et fonds dans 55 pays répartis entre les 18 zones d'étude.
+Les États-Unis en comptent 494, l'Europe 190 et la Chine 185, Hong Kong compris. Les dernières entrées comprennent
+des entreprises dont le siège est en Afrique du Sud, en Nouvelle-Zélande, au Bangladesh et à Chypre. Chaque entreprise garde à
 la fois son pays et sa zone d'étude. Une zone d'étude est un pays ou un groupe de pays que la recherche a parcouru
 d'un seul tenant.
 
@@ -130,9 +130,9 @@ dollars.
 
 | zone d'étude | flux | publié | estimé | non communiqué | source déposée |
 |---|---|---|---|---|---|
-| États-Unis | 1 922 | 10 % | 85 % | 5 % | 16 % |
+| États-Unis | 1 923 | 10 % | 85 % | 5 % | 16 % |
 | Chine | 422 | 10 % | 82 % | 7 % | 41 % |
-| Europe | 451 | 8 % | 88 % | 3 % | 15 % |
+| Europe | 452 | 8 % | 88 % | 3 % | 15 % |
 | Japon | 186 | 23 % | 70 % | 8 % | 24 % |
 | Taïwan | 199 | 17 % | 66 % | 17 % | 29 % |
 | Corée du Sud | 170 | 11 % | 84 % | 5 % | 35 % |
@@ -148,7 +148,7 @@ dollars.
 | Asie du Sud | 1 | 0 % | 100 % | 0 % | 0 % |
 | Moyen-Orient et Asie centrale | 0 | 0 % | 0 % | 0 % | 0 % |
 | Afrique | 1 | 0 % | 100 % | 0 % | 0 % |
-| **tous les flux** | **2 578** | **10 %** | **85 %** | **5 %** | **21 %** |
+| **tous les flux** | **2 579** | **10 %** | **85 %** | **5 %** | **21 %** |
 
 Lu le 22 décembre 2026 dans `data/flows_companies.csv` et `data/nodes.csv`. En nombre de lignes, les dépôts à la SEC
 forment le plus gros groupe de sources (303 flux). En part, les flux qui touchent les États-Unis reposent moins
@@ -160,13 +160,13 @@ GitHub affiche chaque fichier CSV du tableau suivant comme un tableau consultabl
 
 | table | lignes | contenu |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2 578<!-- /n --> | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2 579<!-- /n --> | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
 | [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->390<!-- /n --> | chaque flux entre un État (ou un fonds public) et une entreprise |
-| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1 253<!-- /n --> | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
-| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1 253<!-- /n --> | la raison d'entrée de chaque entreprise : la règle de seuil qu'elle passe, le chiffre qui la passe, sa source, s'il est estimé |
+| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1 254<!-- /n --> | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
+| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1 254<!-- /n --> | la raison d'entrée de chaque entreprise : la règle de seuil qu'elle passe, le chiffre qui la passe, sa source, s'il est estimé |
 | [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2 682<!-- /n --> | les entreprises examinées et laissées dehors : le seuil manqué, le chiffre trouvé, les sources cherchées, le motif, la date |
-| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2 968<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->685<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2 969<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->687<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->1 598<!-- /n --> | les copies archivées des sources (Wayback Machine), remplies une requête à la fois |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->413<!-- /n --> | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
@@ -185,6 +185,8 @@ d'aller-retour, exposition de chaque vendeur, flux entre couches et entre zones,
 prêteur, les 2 000 tirages de chaque scénario de Monte-Carlo).
 
 ## Les figures
+
+[Ouvrir la galerie complète des figures](FIGURES.fr.md).
 
 [`figures/`](figures/) contient les onze figures de l'étude en français et en anglais, chacune en SVG, PDF et PNG.
 Dix d'entre elles, toutes sauf la figure de robustesse, ont aussi une version téléphone de 360 de large (`-mobile`).

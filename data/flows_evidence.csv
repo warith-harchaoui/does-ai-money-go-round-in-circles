@@ -749,7 +749,7 @@ C679,estimate,"partnering with strategic investors, including Deutsche Telekom, 
 C680,estimate,"partnering with strategic investors, including Deutsche Telekom, LG Technology Ventures, HubSpot Ventures, NTT DOCOMO Ventures",link,not_in_filings,2026-12-19
 C681,estimate,"Existing investors Sequoia Capital, Salesforce Ventures, Smash Capital, SV Angel, NFDG, BroadLight Capital are also increasing their support.",link,confirmed_filing,2026-12-22
 C682,estimate,"we are piloting a number of partnerships involving artificial intelligence applications and capabilities, which include knowledge transfer, creative image processing, generation of podcasts and much more, for example with Perplexity, OpenAI, ElevenLabs, or Black Forest Labs.",link,source_upgraded,2026-12-19
-C683,estimate,new investor NVIDIA and existing investor Microsoft,link,not_in_filings,2026-12-19
+C683,estimate,a $1.05 billion Series C investment round led by SoftBank Group,input,confirmed_second_reader,2026-12-22
 C684,estimate,new investor NVIDIA and existing investor Microsoft,link,not_in_filings,2026-12-19
 C685,estimate,new investor NVIDIA and existing investor Microsoft,link,not_in_filings,2026-12-19
 C686,estimate,"already includes SoftBank Vision Fund 2, Eclipse, Balderton, Microsoft, NVIDIA, Uber",link,not_in_filings,2026-12-19
@@ -792,7 +792,7 @@ C722,filing,"The total purchases from Carl Zeiss SMT Holding GmbH & Co. KG and i
 C723,company_release,"Equity method investments consists of a 24.9% equity interest acquired on June 29, 2017, in Carl Zeiss SMT Holding GmbH & Co. KG",link,confirmed_filing,2026-12-19
 C724,company_release,Schneider Electric and Switch Expand Partnership with $1.9 Billion Supply Capacity Agreement to Power AI Factories,amount,source_upgraded,2026-12-19
 C725,company_release,has signed a $373 million Supply Capacity Agreement (SCA) for Uninterruptible Power Supply (UPS) [...] Pre-Fabricated Skids,amount,confirmed_filing,2026-12-19
-C726,estimate,Financial details of the partnership were not disclosed.,link,not_in_filings,2026-12-19
+C726,estimate,"Applied Digital’s new Polaris Forge 2 campus near Harwood, North Dakota covers 300 MW of AI data centers",input,confirmed_second_reader,2026-12-22
 C727,estimate,"large volumes of ultra-pure nitrogen and other gases for Micron Technology, Inc.",link,confirmed_filing,2026-12-19
 C728,estimate,"Leoben, June 15, 2026 – AT&S announced the expansion of its Kulim manufacturing site, based on agreements with its customer AMD and another leading technology company.",link,confirmed_filing,2026-12-21
 C729,filing,"On February 9, 2026, we announced an expanded strategic collaboration with Amazon Web Services (AWS) through a multi-year, multi-billion USD commercial engagement",amount,confirmed_filing,2026-12-19
@@ -1859,7 +1859,7 @@ C1806,estimate,"With the addition of 2,176 NVIDIA Blackwell GPUs, Roche now oper
 C1807,estimate,"We deployed MHS across all three devices, using Claude to orchestrate the protocol and act as a central communication hub for the hardware.",input,confirmed_filing,2026-12-22
 C1808,estimate,We start with a total compute budget of 1.3M GPU hours on 40GB A100 GPUs.,input,confirmed_filing,2026-12-22
 C1809,estimate,"New investors joining the round include Nvidia, Illumina Ventures, Gradiant Corporation, and independent board member Bill Rastetter.",input,confirmed_second_reader,2026-12-22
-C1810,estimate,,,not_checked,
+C1810,estimate,has selected Lambda to provide an NVIDIA HGX B200 cluster,link,confirmed_second_reader,2026-12-22
 C1811,press,"Adept, which still retains about a third of its employees, will receive around $25 million, while investors like Greylock and General Catalyst, who put $414 million into the company, will roughly recoup their investment.",amount,confirmed_second_reader,2026-12-22
 C1812,press,,,not_checked,
 C1813,estimate,"Investors include Bezos Expeditions, BHP Ventures, Canaan Partners, Emerson Collective, Intel Capital, Khosla Ventures, NVentures (NVIDIA’s venture capital arm), Prysm, Temasek, and others.",input,confirmed_filing,2026-12-22
@@ -1884,7 +1884,7 @@ C1831,estimate,"The product is built around the Super Agent, which uses Claude t
 C1832,estimate,"Speak leverages OpenAI models to power its language learning curriculum across modalities such as audio and text, providing interactive speaking exercises, personalized tutors, and more.",link,confirmed_filing,2026-12-22
 C1833,estimate,"See how Cresta built Conductor, an agent that builds other agents, on the Claude Agent SDK, and how the team evaluates it with every new Claude model.",link,confirmed_filing,2026-12-22
 C1834,estimate,"GKE's ability to autoscale on multi-host Tensor Processing Units (TPUs), Google's specialized processing units for machine learning workloads, was critical to Moloco's success, allowing Moloco to harness TPUs at scale, resulting in significant enhancements in training speed and efficiency.",link,confirmed_filing,2026-12-22
-C1835,estimate,,,not_checked,
+C1835,estimate,Seekr has entered a multi-year agreement with Oracle Cloud Infrastructure (OCI),link,confirmed_second_reader,2026-12-22
 C1836,estimate,Ambience trained its new AI model using OpenAI's reinforcement fine-tuning technology.,link,confirmed_second_reader,2026-12-22
 C1837,estimate,"Typeface is built with Azure OpenAI Service , which helps Typeface ensure that each company’s information is used only for their own model and not to train others.",link,source_upgraded,2026-12-22
 C1838,estimate,"By adopting Vertex AI, BigQuery, Gemini Pro, Imagen 3, and Veo 3 models, Typeface is helping customers modernize complex content marketing operations with agentic workflows while reducing production time and infrastructure costs.",link,confirmed_filing,2026-12-22
@@ -2967,3 +2967,4 @@ S401,estimate,,,not_checked,
 S402,estimate,,,not_checked,
 S403,estimate,,,not_checked,
 S404,estimate,,,not_checked,
+C2531,estimate,ASBIS is official distributor and authorized partner of Supermicro,link,confirmed_second_reader,2026-12-22

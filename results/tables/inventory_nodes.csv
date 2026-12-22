@@ -13,7 +13,7 @@ amazon,Amazon,compute,usa,usa,market cap,2670.0,2026-11-20,False,123,109
 oracle,Oracle,compute,usa,usa,market cap,315.5,2026-11-20,False,47,35
 google,Google,compute,usa,usa,market cap,3260.0,2026-11-20,False,176,168
 coreweave,CoreWeave,compute,usa,usa,market cap,22.0,2026-11-20,False,36,33
-supermicro,Supermicro,hardware,usa,usa,market cap,14.27,2026-11-20,False,11,7
+supermicro,Supermicro,hardware,usa,usa,market cap,14.27,2026-11-20,False,12,8
 softbank,SoftBank (with SB Energy),compute,japon,japon,market cap,108.7,2026-11-20,False,32,27
 hpe,HPE,hardware,usa,usa,market cap,54.31,2026-11-20,False,18,14
 crusoe,Crusoe,compute,usa,usa,valuation,30.9,2026-09-17,False,26,24
@@ -1252,3 +1252,4 @@ big_fund,"China IC Industry Investment Fund (Big Fund I, II, III)",finance,chine
 nssf,National Council for Social Security Fund (NSSF),finance,chine,chine,"assets under management (AUM), not a market value; total assets at end-2025 (¥3,808.37 bn)",544.0,2025-12-31,False,0,0
 china_life,China Life Insurance,finance,chine,chine,"market cap (1010 bn HKD, A and H shares as given by stockanalysis, at the ECB rate of the last published day before Dec. 21, 2026, 0.127629 USD per HKD)",128.9,2026-12-21,False,0,0
 hillhouse,Hillhouse Investment,finance,singapour,singapour,"assets under management (AUM), not a market value (estimate reported by The National, April 2026)",100.0,2026-04-02,False,6,6
+asbis,ASBIS,hardware,europe,chypre,revenue,3.862999,2025-12-31,False,1,1
