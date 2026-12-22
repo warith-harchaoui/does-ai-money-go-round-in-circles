@@ -240,6 +240,24 @@ Arrows show the 12 largest country-to-country totals, from the payer to the reci
 
 [SVG](figures/maps/purchase-flows-en.svg) · [PDF](figures/maps/purchase-flows-en.pdf) · [PNG](figures/maps/purchase-flows-en.png)
 
+## Data quality and concentration
+
+### Evidence quality by target region
+
+Share of current company flows by pricing proof (`reported`, `estimated`, or `undisclosed`) across target regions. [Company flows](data/flows_companies.csv).
+
+[![Evidence quality by target region](figures/extra/evidence-by-zone-en.png)](figures/extra/evidence-by-zone-en.svg)
+
+[SVG](figures/extra/evidence-by-zone-en.svg) · [PDF](figures/extra/evidence-by-zone-en.pdf) · [PNG](figures/extra/evidence-by-zone-en.png)
+
+### Top 10 AI flows
+
+Central one-year reading ($B) of the 10 largest current flows in the dataset. [Company flows](data/flows_companies.csv).
+
+[![Top 10 AI flows](figures/extra/concentration-top12-en.png)](figures/extra/concentration-top12-en.svg)
+
+[SVG](figures/extra/concentration-top12-en.svg) · [PDF](figures/extra/concentration-top12-en.pdf) · [PNG](figures/extra/concentration-top12-en.png)
+
 ## Reproduce the figures
 
 Run `make figures` for the eleven study figures, `make dependence` for the time-based figures and `make cascade` for the default scenarios. [Reproduction steps](README.md#recompute-everything).

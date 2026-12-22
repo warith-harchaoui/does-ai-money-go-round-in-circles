@@ -240,6 +240,24 @@ Les flèches représentent les 12 plus grands totaux entre pays, du payeur au b�
 
 [SVG](figures/maps/purchase-flows-fr.svg) · [PDF](figures/maps/purchase-flows-fr.pdf) · [PNG](figures/maps/purchase-flows-fr.png)
 
+## Qualité des preuves et concentration
+
+### Qualité de la preuve par zone de la cible
+
+Part des flux en cours selon le mode de chiffrage (`reported`, `estimated` ou `undisclosed`) par zone géographique de la cible. [Flux entre entreprises](data/flows_companies.csv).
+
+[![Qualité de la preuve par zone de la cible](figures/extra/evidence-by-zone-fr.png)](figures/extra/evidence-by-zone-fr.svg)
+
+[SVG](figures/extra/evidence-by-zone-fr.svg) · [PDF](figures/extra/evidence-by-zone-fr.pdf) · [PNG](figures/extra/evidence-by-zone-fr.png)
+
+### Les 10 plus grands flux d’IA
+
+Lecture centrale sur un an (G$) des 10 plus grands flux en cours dans le jeu de données. [Flux entre entreprises](data/flows_companies.csv).
+
+[![Les 10 plus grands flux d’IA](figures/extra/concentration-top12-fr.png)](figures/extra/concentration-top12-fr.svg)
+
+[SVG](figures/extra/concentration-top12-fr.svg) · [PDF](figures/extra/concentration-top12-fr.pdf) · [PNG](figures/extra/concentration-top12-fr.png)
+
 ## Reproduire les figures
 
 Lancer `make figures` pour les onze figures de l’étude, `make dependence` pour les figures de dépendance dans le temps et `make cascade` pour les scénarios de défaut. [Étapes de reproduction](LISEZMOI.md#tout-recalculer).

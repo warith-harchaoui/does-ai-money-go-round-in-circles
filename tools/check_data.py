@@ -53,29 +53,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from csai import nature  # noqa: E402
 from csai.amounts import parse  # noqa: E402
-
-# Accepted values of the categorical columns. In a purchase a buyer pays a seller for goods or services; in an
-# investment an investor pays an investee.
-KINDS = {"purchase", "investment"}
-STATUS = {"active", "reduced", "announced", "mentioned", "talks", "past"}
-# Statuses that make a flow current (the `current` column must equal membership in this set); mentioned, talks and past
-# flows stay out of every current total.
-CURRENT = {"active", "reduced", "announced"}
-# What the `date` of a flow refers to.
-DATE_KINDS = {"announced", "signed", "closed", "filed", "reported", "awarded"}
-# Study zones of nodes.csv (``region``) with their English label (``region_en``).
-REGIONS = {"usa": "USA", "canada": "Canada", "amerique_latine": "Latin America", "europe": "Europe", "golfe": "Gulf",
-           "inde": "India", "chine": "China", "taiwan": "Taiwan", "coree": "South Korea", "japon": "Japan",
-           "singapour": "Singapore", "asie_sud_est": "Southeast Asia", "israel": "Israel", "australie": "Australia and New Zealand",
-           "russie": "Russia", "turquie": "Turkey",
-           # zones of the countries outside the first sixteen (decision 92, 22/12/2026)
-           "asie_sud": "South Asia", "moyen_orient": "Middle East and Central Asia", "afrique": "Africa"}
-# Layers of the AI stack (``layer``) with their French label (``layer_fr``), then the funds and asset managers, whose
-# money comes from their own investors (decision 82 of the census).
-LAYERS = {"hardware": "matériel", "compute": "calcul", "models": "modèles", "uses": "usages", "finance": "finance"}
-# Date at which the tables are frozen, and the age beyond which a company value is old (decision 7 of the census).
-STUDY_DATE = "2026-12-20"
-STALE_YEARS = 2
+from csai.conventions import (  # noqa: E402
+    CURRENT,
+    DATE_KINDS,
+    KINDS,
+    LAYERS,
+    REGIONS,
+    STATUS,
+    STALE_YEARS,
+    STUDY_DATE,
+)
 # Words that name a round, a tranche or a distinct deal in a flow's note: two flows of the same (payer, payee, kind,
 # year) are told apart when each note holds one of them.
 ROUND_WORDS = re.compile(r"\b(?:round|tranche|series [a-z0-9]|seed|ipo|pre-ipo|phase|first|second|third|follow-on|"
@@ -603,6 +590,41 @@ def covered(rel: str, toks: set[str], basenames: dict[str, int]) -> bool:
     return False
 
 
+def evidence_and_exclusions(node_ids: set[str]) -> None:
+    """Validate inclusion.csv, excluded.csv, flows_evidence.csv, and ambiguous thousands commas."""
+    inc = pd.read_csv(ROOT / "data" / "inclusion.csv")
+    inc_ids = set(inc["id"].astype(str))
+    if inc_ids != node_ids:
+        problems.append(f"inclusion.csv: id mismatch with nodes.csv (extra={len(inc_ids - node_ids)}, missing={len(node_ids - inc_ids)})")
+
+    exc = pd.read_csv(ROOT / "data" / "excluded.csv")
+    bad_exc = [str(i) for i in exc["id"] if re.match(r"^[ACS]\d+$", str(i))]
+    if bad_exc:
+        problems.append(f"excluded.csv: flow-like ids present: {bad_exc[:5]}")
+    bad_st = set(exc["status"].dropna()) - {"out", "to_reopen"}
+    if bad_st:
+        problems.append(f"excluded.csv: unexpected status values {sorted(bad_st)}")
+    empty_country = int(exc["country"].isna().sum() + (exc["country"].astype(str).str.strip() == "").sum())
+    if empty_country:
+        problems.append(f"excluded.csv: {empty_country} rows with empty country")
+
+    fc = pd.read_csv(ROOT / "data" / "flows_companies.csv")
+    fs = pd.read_csv(ROOT / "data" / "flows_states.csv")
+    flow_ids = set(fc["flow_id"].astype(str)) | set(fs["flow_id"].astype(str))
+    ev = pd.read_csv(ROOT / "data" / "flows_evidence.csv")
+    orphan_ev = set(ev["flow_id"].astype(str)) - flow_ids
+    if orphan_ev:
+        problems.append(f"flows_evidence.csv: orphan flow_ids {sorted(orphan_ev)[:5]}")
+    empty_q = int(ev["quote"].isna().sum() + (ev["quote"].astype(str).str.strip() == "").sum())
+    if empty_q:
+        problems.append(f"flows_evidence.csv: {empty_q} rows with empty quote")
+
+    for tbl_name, df in (("flows_companies.csv", fc), ("flows_states.csv", fs)):
+        bad_comma = df["amount_text_en"].astype(str).str.contains(r"\d,\d{3}", regex=True, na=False)
+        if bad_comma.any():
+            problems.append(f"{tbl_name}: ambiguous thousands comma in amount_text_en: {df.loc[bad_comma, 'flow_id'].tolist()[:5]}")
+
+
 def dictionary_gaps(dictionary: str) -> list[str]:
     """List the files and the columns of ``data/`` and ``results/`` that one dictionary does not name.
 
@@ -664,6 +686,7 @@ if __name__ == "__main__":
     warnings.extend(w_)
     overrides()
     other_tables(set(n.id))
+    evidence_and_exclusions(set(n.id))
     for dic in DICTIONARIES:
         problems.extend(dictionary_gaps(dic))
     print(f"dictionaries: {len(documented_files())} files of data/ and results/ looked up")

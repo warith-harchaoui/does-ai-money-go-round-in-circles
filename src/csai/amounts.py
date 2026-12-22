@@ -174,9 +174,8 @@ def _part(p: str) -> tuple[dict, str, str, bool]:
     Raises
     ------
     ValueError
-        When the part matches none of the accepted forms.
-    AssertionError
-        When the high reading of « X (up to Y) » is below its headline X.
+        When the part matches none of the accepted forms, or when the high reading of
+        « X (up to Y) » is below its headline X.
 
     Notes
     -----
@@ -198,7 +197,8 @@ def _part(p: str) -> tuple[dict, str, str, bool]:
         key = "yearly" if m.group(3) else "stock"
         vals[f"{key}_high"] = _num(m.group(2))
         # The high reading must not fall below the headline: such a string is a typo in the dataset.
-        assert vals[f"{key}_high"] >= vals[f"{key}_mid"], p
+        if vals[f"{key}_high"] < vals[f"{key}_mid"]:
+            raise ValueError(f"high bound below headline in {p!r}")
         return vals, proof, "with_high", nd
     # A trailing « /yr » (English) or « /an » (French) marks a yearly amount, in billions of US dollars per year; strip
     # it before matching the number.

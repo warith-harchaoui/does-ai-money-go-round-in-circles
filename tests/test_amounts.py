@@ -87,5 +87,5 @@ def test_unparsed_text_raises():
 
 def test_high_below_headline_raises():
     """« X (up to Y) » with Y below X is a typo of the dataset: the parser refuses it."""
-    with pytest.raises(AssertionError):
+    with pytest.raises(ValueError):
         parse("10 (up to 5)")

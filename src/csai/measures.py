@@ -67,10 +67,7 @@ FINANCE = "finance"
 # per setting, enough for stable 5th and 95th percentiles.
 RNG_SEED = 20261122
 N_DRAWS = 2000
-# Date at which the study's tables are frozen; a company value dated more than STALE_YEARS before it is flagged
-# ``value_stale`` in results/tables/inventory_nodes.csv (decision 7 of the census: an old value is said to be old).
-STUDY_DATE = "2026-12-20"
-STALE_YEARS = 2
+from .conventions import STALE_YEARS, STUDY_DATE
 
 
 # --------------------------------------------------------------------------- loading and valuing
