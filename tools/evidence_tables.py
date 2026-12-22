@@ -592,6 +592,12 @@ def excluded_dossiers() -> list[dict]:
         # a lender's note written from the debt table (motif "lenders.csv, …") is not a company left out either
         if r["motif_origine"].startswith("lenders.csv"):
             continue
+        # a country marked as examined (verdict pays_examine, session q-5) is not a company left out
+        if r["verdict"] == "pays_examine":
+            continue
+        # a note on a data cell ("cascade/finances.csv:…", "dependence/…") or a free label is not a company id either
+        if re.search(r"[:/ ]", r["_id"]):
+            continue
         if r["_id"] and not FLOW_OR_DEBT_ID.match(r["_id"]):
             add(r["_id"], {"lot": r["_lot"], "date": lot_date(r["_lot"]), "verdict": r["verdict"] or "reste_dehors",
                            "motif_origine": r["motif_origine"], "sources": r["sources"],

@@ -7,11 +7,11 @@
 
 <p align="center"><a href="figures/boucle-fr.svg"><img src="figures/boucle-fr.png" width="100%" alt="La boucle de l'argent de l'IA est ouverte : les achats (en bleu) écrasent les participations des vendeurs (en orange) entre modèles, calcul et matériel"></a></p>
 
-<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 668 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
+<p align="center"><em>La boucle de l'argent de l'IA est ouverte : les achats (en bleu, 3 670 milliards de dollars) écrasent les participations des vendeurs chez leurs clients (en orange). L'épaisseur est proportionnelle au montant.</em></p>
 
 Nvidia investit chez OpenAI, qui lui achète des puces : l'argent de l'IA tournerait-il en rond ? Ce dépôt réunit les
 données, le code et les figures d'une étude qui mesure ce mouvement flux par flux. Elle suit
-<!-- n:nodes -->1 157<!-- /n --> entreprises de 40 pays qui fabriquent ou achètent l'IA, ainsi que les États qui les
+<!-- n:nodes -->1 207<!-- /n --> entreprises de 40 pays qui fabriquent ou achètent l'IA, ainsi que les États qui les
 financent. Les tables sont gelées au 20 décembre 2026 (version 2.0.0).
 
 - [METHODE.md](METHODE.md) définit chaque mesure par sa formule, ses hypothèses et un exemple chiffré.
@@ -33,17 +33,17 @@ Chaque nombre de l'étude vient avec sa source, son statut de preuve et sa méth
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte <!-- n:flows_companies -->2 264<!-- /n --> flux d'argent entre entreprises, dont <!-- n:flows_companies_current -->2 016<!-- /n --> en cours au 20 décembre 2026. S'y ajoutent <!-- n:flows_states -->369<!-- /n -->
+Le relevé compte <!-- n:flows_companies -->2 525<!-- /n --> flux d'argent entre entreprises, dont <!-- n:flows_companies_current -->2 273<!-- /n --> en cours au 20 décembre 2026. S'y ajoutent <!-- n:flows_states -->369<!-- /n -->
 flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne),
 son statut et son montant, à défaut la mention « non communiqué ». Les participations des vendeurs chez leurs
-clients couvrent 5,7 % des 3 668 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite.
+clients couvrent 5,7 % des 3 670 milliards de dollars d'achats en cours : la boucle existe, mais elle est petite.
 Deux laboratoires d'IA, OpenAI et Anthropic, paient ou promettent à eux seuls 56 % de ces achats. Les loueurs de
 calcul du milieu empruntent pour construire. La dette liée à l'IA atteint 1 077 milliards de dollars en lecture
 médiane. Chaque nombre est marqué publié, estimé ou non communiqué.
 
 ## Le recensement
 
-L'étude suit <!-- n:nodes -->1 157<!-- /n --> entreprises dans 16 zones d'étude et 40 pays. Les États-Unis en
+L'étude suit <!-- n:nodes -->1 207<!-- /n --> entreprises dans 16 zones d'étude et 40 pays. Les États-Unis en
 comptent 210, la Chine 130 (Hong Kong compris), l'Europe 112, le Japon 69, Taïwan 69, la Corée du Sud 47, l'Inde 16,
 Israël 15, le Canada 14, le Golfe 12, Singapour 12, l'Asie du Sud-Est 9, l'Australie 8, l'Amérique latine 6 (le
 Brésil seul), la Russie 2 puis la Turquie 1. Aucune entreprise ne passe le seuil en Afrique, en Nouvelle-Zélande ni
@@ -68,7 +68,7 @@ date. Une valeur vieille de plus de deux ans est signalée comme ancienne. La ra
 dans [`data/inclusion.csv`](data/inclusion.csv), les entreprises restées dehors dans
 [`data/excluded.csv`](data/excluded.csv).
 
-<!-- n:nodes_without_flows -->68<!-- /n --> de ces entreprises n'apparaissent encore dans aucun flux entre
+<!-- n:nodes_without_flows -->70<!-- /n --> de ces entreprises n'apparaissent encore dans aucun flux entre
 entreprises. Elles passent le seuil de leur couche, mais aucun flux sourcé ne les relie pour l'instant à une autre
 entreprise du relevé. La plupart fabriquent du matériel (Daikin, Eaton, Texas Instruments, GlobalFoundries) ;
 d'autres vendent du logiciel ou des services de cloud (Adobe, IBM, Cloudflare). Certaines entrent dans l'étude par
@@ -122,7 +122,7 @@ décrit la méthode en entier.
 
 ## Publié, estimé, non communiqué : par zone d'étude
 
-Seuls 11 % des flux entre entreprises ont un montant publié. Nous estimons 83 % d'entre eux ; 6 % n'ont aucun montant. Le tableau donne, pour chaque zone d'étude, la part
+Seuls 10 % des flux entre entreprises ont un montant publié. Nous estimons 84 % d'entre eux ; 5 % n'ont aucun montant. Le tableau donne, pour chaque zone d'étude, la part
 de ses flux dont le montant est publié, estimé ou non communiqué. La dernière colonne donne la part dont la source
 est un document remis à un régulateur de marché ou à une bourse (SEC, cninfo, HKEXnews, EDINET, KIND, MOPS, Tadawul
 et leurs semblables). Un flux compte dans la zone de son payeur comme dans celle de son payé, lues dans `nodes.csv`.
@@ -131,22 +131,22 @@ dollars.
 
 | zone d'étude | flux | publié | estimé | non communiqué | source déposée |
 |---|---|---|---|---|---|
-| États-Unis | 1 638 | 11 % | 83 % | 6 % | 18 % |
-| Chine | 396 | 11 % | 81 % | 8 % | 44 % |
-| Europe | 407 | 9 % | 87 % | 4 % | 17 % |
-| Japon | 185 | 23 % | 70 % | 8 % | 24 % |
+| États-Unis | 1 876 | 10 % | 84 % | 6 % | 16 % |
+| Chine | 419 | 11 % | 82 % | 8 % | 42 % |
+| Europe | 440 | 9 % | 88 % | 3 % | 15 % |
+| Japon | 186 | 23 % | 70 % | 8 % | 24 % |
 | Taïwan | 197 | 17 % | 66 % | 17 % | 29 % |
-| Corée du Sud | 169 | 11 % | 84 % | 5 % | 35 % |
-| Inde | 64 | 3 % | 88 % | 9 % | 2 % |
-| Israël | 33 | 3 % | 88 % | 9 % | 12 % |
-| Canada | 61 | 2 % | 97 % | 2 % | 30 % |
+| Corée du Sud | 170 | 11 % | 84 % | 5 % | 35 % |
+| Inde | 66 | 3 % | 88 % | 9 % | 2 % |
+| Israël | 36 | 3 % | 89 % | 8 % | 11 % |
+| Canada | 65 | 3 % | 95 % | 2 % | 28 % |
 | Golfe | 45 | 18 % | 78 % | 4 % | 16 % |
-| Singapour | 24 | 12 % | 88 % | 0 % | 25 % |
+| Singapour | 27 | 15 % | 85 % | 0 % | 22 % |
 | Asie du Sud-Est | 17 | 12 % | 88 % | 0 % | 29 % |
-| Australie | 29 | 17 % | 83 % | 0 % | 59 % |
-| Amérique latine | 11 | 0 % | 100 % | 0 % | 9 % |
+| Australie | 36 | 17 % | 83 % | 0 % | 47 % |
+| Amérique latine | 12 | 0 % | 100 % | 0 % | 8 % |
 | Russie, Turquie | 3 | 0 % | 100 % | 0 % | 0 % |
-| **tous les flux** | **2 264** | **11 %** | **83 %** | **6 %** | **24 %** |
+| **tous les flux** | **2 525** | **10 %** | **84 %** | **5 %** | **22 %** |
 
 Lu le 21 décembre 2026 dans `data/flows_companies.csv` et `data/nodes.csv`. En nombre de lignes, les dépôts à la SEC
 forment le plus gros groupe de sources (303 flux). En part, les flux qui touchent les États-Unis reposent moins
@@ -158,16 +158,16 @@ GitHub affiche chaque fichier CSV du tableau suivant comme un tableau consultabl
 
 | table | lignes | contenu |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2 264<!-- /n --> | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2 525<!-- /n --> | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
 | [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->369<!-- /n --> | chaque flux entre un État (ou un fonds public) et une entreprise |
-| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1 157<!-- /n --> | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
-| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1 157<!-- /n --> | la raison d'entrée de chaque entreprise : la règle de seuil qu'elle passe, le chiffre qui la passe, sa source, s'il est estimé |
-| [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2 194<!-- /n --> | les entreprises examinées et laissées dehors : le seuil manqué, le chiffre trouvé, les sources cherchées, le motif, la date |
-| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2 633<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->637<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
+| [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1 207<!-- /n --> | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
+| [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1 207<!-- /n --> | la raison d'entrée de chaque entreprise : la règle de seuil qu'elle passe, le chiffre qui la passe, sa source, s'il est estimé |
+| [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2 702<!-- /n --> | les entreprises examinées et laissées dehors : le seuil manqué, le chiffre trouvé, les sources cherchées, le motif, la date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->2 894<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->640<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->1 598<!-- /n --> | les copies archivées des sources (Wayback Machine), remplies une requête à la fois |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |
-| [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->412<!-- /n --> | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
+| [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->413<!-- /n --> | la dette liée à l'IA : obligations, prêts, véhicules de centres de données, garanties, avec la citation exacte de la source |
 | [`data/debt/tranches.csv`](data/debt/tranches.csv) | <!-- n:debt_tranches -->407<!-- /n --> | les tranches d'obligations, recopiées des fiches de prix et des avis d'émission |
 | [`data/debt/lenders.csv`](data/debt/lenders.csv) | <!-- n:debt_lenders -->82<!-- /n --> | les prêteurs et leur type |
 | [`data/debt/maturities.csv`](data/debt/maturities.csv) | <!-- n:data/debt/maturities.csv -->24<!-- /n --> | les échéanciers des comptes déposés |
@@ -272,7 +272,7 @@ Pour chacune des limites connues de l'étude, le paragraphe précise ce qui a é
   au Chili, en Argentine, en Colombie et en Uruguay, la capacité d'IA appartient à des opérateurs étrangers. Les
   projets locaux y manquent d'engagement (QRO3 de KIO, campus de Fermaca, Stargate Argentine, encore à l'état de
   lettre d'intention).
-- **Des entreprises sans flux.** <!-- n:nodes_without_flows -->68<!-- /n --> entreprises passent le seuil sans
+- **Des entreprises sans flux.** <!-- n:nodes_without_flows -->70<!-- /n --> entreprises passent le seuil sans
   aucun flux sourcé vers une autre entreprise du relevé (voir [Le recensement](#le-recensement)).
 - **Des avances de clients traitées de deux façons.** Les avances de Datasection sortent de son flux d'exploitation
   dans la cascade, celles de CoreWeave y restent, car elles suivent des livraisons en cours ([REGLES.md](REGLES.md),

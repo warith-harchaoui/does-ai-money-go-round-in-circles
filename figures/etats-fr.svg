@@ -68,8 +68,8 @@
   <text x="209.00" y="294.03" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">34 Md$</text>
   <text x="209.00" y="338.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">35 flux</text>
   <text x="209.00" y="352.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">34 chiffrés</text>
-  <circle cx="283.00" cy="304.00" r="6.87" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.1"/>
-  <text x="283.00" y="292.13" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">66 Md$</text>
+  <circle cx="283.00" cy="304.00" r="6.62" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.1"/>
+  <text x="283.00" y="292.38" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">61 Md$</text>
   <text x="283.00" y="338.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">28 flux</text>
   <text x="283.00" y="352.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">27 chiffrés</text>
   <circle cx="357.00" cy="304.00" r="2.50" fill="#FEE8D7" stroke="#F88D38" stroke-width="1.1"/>
@@ -323,44 +323,7 @@
   <text x="78.00" y="739.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Chine</text>
   <text x="312.00" y="739.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">87</text>
   <line x1="24.00" y1="746.88" x2="312.00" y2="746.88" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="50.00" y="752.88" width="24.00" height="12.00" viewBox="0 0 12 6" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="drapeau : Émirats arabes unis">
-    <title>drapeau : Émirats arabes unis</title>
-    <rect width="12" height="6" fill="#00843d" id="flag-emirats-green"/>
-    <rect width="12" height="4" y="2" fill="#fff"/>
-    <rect width="12" height="2" y="4"/>
-    <rect width="3" height="6" fill="#c8102e" id="flag-emirats-red"/>
-  </svg>
-  <text x="78.00" y="763.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Émirats</text>
-  <svg x="129.06" y="753.82" width="30.54" height="9.73" viewBox="-0.049 -0.050 94.815 30.217" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="ADIA">
-    <title>ADIA</title>
-    <defs id="adia-defs3310"/>
-    <path d="M 65.92575,0.00412 L 60.5345,0.00412 L 60.53575,30.117873 L 65.922,30.117873 L 65.92575,0.00412 z" id="adia-path2950" style="fill:#8a7859;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
-    <path d="M 40.34875,0.00412 L 28.8025,0.00412 L 28.79625,30.117873 L 40.49125,30.117873 C 51.50625,30.117873 55.4225,22.789123 55.4225,15.08162 C 55.4225,5.98537 50.27875,0.00412 40.34875,0.00412 M 39.565,29.065373 L 34.18875,29.065373 L 34.18875,1.05787 L 39.75375,1.05787 C 46.84875,1.05787 50.32125,6.78537 50.32125,15.08162 C 50.32125,22.410373 46.70625,29.065373 39.565,29.065373" id="adia-path2962" style="fill:#8a7859;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
-    <path d="M 12.6925,-1.4210855e-14 L 11.3725,-1.4210855e-14 L 0,30.117498 L 1.6325,30.117498 L 10,7.5425 L 10.09625,7.5425 L 17.83625,30.117498 L 23.81625,30.117498 L 12.6925,-1.4210855e-14 z" id="adia-path2966" style="fill:#8a7859;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
-    <path d="M 83.71575,-1.4210855e-14 L 82.39575,-1.4210855e-14 L 71.027,30.117498 L 72.652,30.117498 L 81.0245,7.5425 L 81.1195,7.5425 L 88.8495,30.117498 L 94.8495,30.117498 L 83.71575,-1.4210855e-14 z" id="adia-path2970" style="fill:#8a7859;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
-  </svg>
-  <svg x="165.60" y="753.84" width="26.86" height="9.71" viewBox="0.018 0.020 88.819 32.102" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="MGX">
-    <title>MGX</title>
-    <g style="fill:none">
-      <g clip-path="url(#mgx-clip0_1359_6867)">
-        <path d="M80.2474 0.963379L62.9385 31.0344H70.6569L75.9471 21.8457L81.2343 31.0344H88.9528L79.7779 15.1889L87.9629 0.963379H80.2474Z" fill="#00004B"/>
-        <path d="M63.1582 0.963379L67.8473 9.11112L72.5364 0.963379H63.1582Z" fill="#00004B"/>
-        <path d="M52.7029 15.1885L49.6406 20.5103H55.1581L52.027 25.9431H58.1516L64.3389 15.1885H52.7029Z" fill="#00004B"/>
-        <path d="M49.0329 26.3495C43.7248 26.3495 39.3228 22.6326 38.5183 17.7698L34.8311 24.1776C37.4268 28.8574 42.2774 31.9983 48.0819 31.9983C48.2374 31.9983 48.3899 31.9983 48.5454 31.9923L52.0264 25.9415C51.0784 26.2085 50.0736 26.3495 49.0329 26.3495Z" fill="#00004B"/>
-        <path d="M48.0341 5.9803C51.21 5.9803 54.0599 7.30925 56.0097 9.41819L59.072 4.09935C56.4284 1.75043 52.9594 0.334473 49.0628 0.334473C48.8894 0.334473 48.7159 0.334473 48.5395 0.343472L45.0615 6.38528C46.0065 6.12429 47.0024 5.9833 48.0371 5.9833" fill="#00004B"/>
-        <path d="M33.3046 -0.000976562L15.4424 31.033H23.1608L37.1623 6.70381L33.3046 -0.000976562Z" fill="#00004B"/>
-        <path d="M17.8622 -0.000976562L0 31.033H7.71846L21.7199 6.70381L17.8622 -0.000976562Z" fill="#00004B"/>
-      </g>
-      <defs>
-        <clipPath id="mgx-clip0_1359_6867">
-          <rect width="97" height="32" fill="white"/>
-        </clipPath>
-      </defs>
-    </g>
-  </svg>
-  <text x="312.00" y="763.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">69</text>
-  <line x1="24.00" y1="770.88" x2="312.00" y2="770.88" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="56.00" y="776.88" width="18.00" height="12.00" viewBox="0 0 54 36" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="drapeau : Singapour">
+  <svg x="56.00" y="752.88" width="18.00" height="12.00" viewBox="0 0 54 36" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="drapeau : Singapour">
     <title>drapeau : Singapour</title>
     <g style="fill:#fff">
       <path d="M0 0h54v36H0z"/>
@@ -388,9 +351,9 @@
       </g>
     </g>
   </svg>
-  <rect x="56.00" y="776.88" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
-  <text x="78.00" y="787.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Singapour</text>
-  <svg x="142.43" y="776.60" width="24.41" height="12.18" viewBox="-0.835 -0.825 592.099 295.350" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="GIC">
+  <rect x="56.00" y="752.88" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
+  <text x="78.00" y="763.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Singapour</text>
+  <svg x="142.43" y="752.60" width="24.41" height="12.18" viewBox="-0.835 -0.825 592.099 295.350" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="GIC">
     <title>GIC</title>
     <g>
       <path d="M303,161.8h38.9l-0.4,1.8c-4.5,18.5-21.6,31-42.6,31c-27.1,0-47.6-20.6-47.6-47.8c0-27.2,20.5-47.8,47.8-47.8   c14.9,0,28.5,6.2,37.5,17.1l19.2-15.3c-12.6-16.4-33.9-26.1-57.3-26.1c-41.9,0-73.5,31-73.5,72.1c0,41.1,31.3,72.1,72.9,72.1   c40.9,0,70.6-29.9,70.6-71.1v-8.4H303V161.8z"/>
@@ -408,7 +371,7 @@
       <path d="M165.9,138.9c-0.2,0-0.4,0.1-0.4,0.3c0,0.1,0,0.3,0.2,0.4c5.9,2.5,7.5,4.9,7.5,6.6c0,3.7-6.4,7-16.8,9.7v-19.4   c-3.7-0.8-7.8-1.5-12-2.2v99.2h9.2c1.6,0,2.8-1.3,2.8-2.8v-64.5c17.3-3.8,28-9,28-14.8C184.4,147.6,179.9,142.9,165.9,138.9z"/>
     </g>
   </svg>
-  <svg x="172.84" y="779.41" width="48.03" height="6.56" viewBox="-0.064 -0.064 265.442 36.248" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Temasek">
+  <svg x="172.84" y="755.41" width="48.03" height="6.56" viewBox="-0.064 -0.064 265.442 36.248" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="Temasek">
     <title>Temasek</title>
     <defs id="temasek-defs3167"/>
     <g id="temasek-layer1" transform="translate(-303.78286,-483.507)">
@@ -435,8 +398,45 @@
       </g>
     </g>
   </svg>
-  <text x="226.86" y="787.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#818690">+1</text>
-  <text x="312.00" y="787.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">66</text>
+  <text x="226.86" y="763.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#818690">+1</text>
+  <text x="312.00" y="763.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">66</text>
+  <line x1="24.00" y1="770.88" x2="312.00" y2="770.88" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="50.00" y="776.88" width="24.00" height="12.00" viewBox="0 0 12 6" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="drapeau : Émirats arabes unis">
+    <title>drapeau : Émirats arabes unis</title>
+    <rect width="12" height="6" fill="#00843d" id="flag-emirats-green"/>
+    <rect width="12" height="4" y="2" fill="#fff"/>
+    <rect width="12" height="2" y="4"/>
+    <rect width="3" height="6" fill="#c8102e" id="flag-emirats-red"/>
+  </svg>
+  <text x="78.00" y="787.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Émirats</text>
+  <svg x="129.06" y="777.82" width="30.54" height="9.73" viewBox="-0.049 -0.050 94.815 30.217" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="ADIA">
+    <title>ADIA</title>
+    <defs id="adia-defs3310"/>
+    <path d="M 65.92575,0.00412 L 60.5345,0.00412 L 60.53575,30.117873 L 65.922,30.117873 L 65.92575,0.00412 z" id="adia-path2950" style="fill:#8a7859;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
+    <path d="M 40.34875,0.00412 L 28.8025,0.00412 L 28.79625,30.117873 L 40.49125,30.117873 C 51.50625,30.117873 55.4225,22.789123 55.4225,15.08162 C 55.4225,5.98537 50.27875,0.00412 40.34875,0.00412 M 39.565,29.065373 L 34.18875,29.065373 L 34.18875,1.05787 L 39.75375,1.05787 C 46.84875,1.05787 50.32125,6.78537 50.32125,15.08162 C 50.32125,22.410373 46.70625,29.065373 39.565,29.065373" id="adia-path2962" style="fill:#8a7859;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
+    <path d="M 12.6925,-1.4210855e-14 L 11.3725,-1.4210855e-14 L 0,30.117498 L 1.6325,30.117498 L 10,7.5425 L 10.09625,7.5425 L 17.83625,30.117498 L 23.81625,30.117498 L 12.6925,-1.4210855e-14 z" id="adia-path2966" style="fill:#8a7859;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
+    <path d="M 83.71575,-1.4210855e-14 L 82.39575,-1.4210855e-14 L 71.027,30.117498 L 72.652,30.117498 L 81.0245,7.5425 L 81.1195,7.5425 L 88.8495,30.117498 L 94.8495,30.117498 L 83.71575,-1.4210855e-14 z" id="adia-path2970" style="fill:#8a7859;fill-opacity:1;fill-rule:nonzero;stroke:none"/>
+  </svg>
+  <svg x="165.60" y="777.84" width="26.86" height="9.71" viewBox="0.018 0.020 88.819 32.102" preserveAspectRatio="xMidYMid meet" overflow="hidden" role="img" aria-label="MGX">
+    <title>MGX</title>
+    <g style="fill:none">
+      <g clip-path="url(#mgx-clip0_1359_6867)">
+        <path d="M80.2474 0.963379L62.9385 31.0344H70.6569L75.9471 21.8457L81.2343 31.0344H88.9528L79.7779 15.1889L87.9629 0.963379H80.2474Z" fill="#00004B"/>
+        <path d="M63.1582 0.963379L67.8473 9.11112L72.5364 0.963379H63.1582Z" fill="#00004B"/>
+        <path d="M52.7029 15.1885L49.6406 20.5103H55.1581L52.027 25.9431H58.1516L64.3389 15.1885H52.7029Z" fill="#00004B"/>
+        <path d="M49.0329 26.3495C43.7248 26.3495 39.3228 22.6326 38.5183 17.7698L34.8311 24.1776C37.4268 28.8574 42.2774 31.9983 48.0819 31.9983C48.2374 31.9983 48.3899 31.9983 48.5454 31.9923L52.0264 25.9415C51.0784 26.2085 50.0736 26.3495 49.0329 26.3495Z" fill="#00004B"/>
+        <path d="M48.0341 5.9803C51.21 5.9803 54.0599 7.30925 56.0097 9.41819L59.072 4.09935C56.4284 1.75043 52.9594 0.334473 49.0628 0.334473C48.8894 0.334473 48.7159 0.334473 48.5395 0.343472L45.0615 6.38528C46.0065 6.12429 47.0024 5.9833 48.0371 5.9833" fill="#00004B"/>
+        <path d="M33.3046 -0.000976562L15.4424 31.033H23.1608L37.1623 6.70381L33.3046 -0.000976562Z" fill="#00004B"/>
+        <path d="M17.8622 -0.000976562L0 31.033H7.71846L21.7199 6.70381L17.8622 -0.000976562Z" fill="#00004B"/>
+      </g>
+      <defs>
+        <clipPath id="mgx-clip0_1359_6867">
+          <rect width="97" height="32" fill="white"/>
+        </clipPath>
+      </defs>
+    </g>
+  </svg>
+  <text x="312.00" y="787.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">64</text>
   <line x1="24.00" y1="794.88" x2="312.00" y2="794.88" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="51.20" y="800.88" width="22.80" height="12.00" viewBox="0 0 7410 3900" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="drapeau : États-Unis">
     <title>drapeau : États-Unis</title>

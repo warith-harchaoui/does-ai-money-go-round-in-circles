@@ -5,7 +5,7 @@ computes the tables of `results/` from `data/`; nobody edits `results/` by hand.
 counts of this file from the tables. `make check` lists each file or column that this dictionary or its French
 twin, `DICTIONNAIRE.md`, leaves out.
 
-## `nodes.csv` (<!-- n:nodes -->1,157<!-- /n --> rows, one per company)
+## `nodes.csv` (<!-- n:nodes -->1,207<!-- /n --> rows, one per company)
 
 | column | meaning |
 |---|---|
@@ -17,10 +17,10 @@ twin, `DICTIONNAIRE.md`, leaves out.
 | `layer`, `layer_fr` | hardware / matériel, compute / calcul, models / modèles, uses / usages, finance / finance (funds and asset managers, whose money comes from their own investors) |
 | `layer_note` | why the layer was chosen |
 | `value_measure` | market cap, valuation (last private round), last round (valuation not published: the amount raised, a floor), revenue, none |
-| `value_bn_usd` | value in billions of US dollars, at `value_date` (closing prices of 2026-11-20 for listed firms) |
+| `value_bn_usd` | value in billions of US dollars, at `value_date` (closing prices of 2026-11-20 for listed firms); a value taken from revenue carries the closing date of the last published fiscal year, so it stays before 2026 until the 2026 accounts are out; an older value is kept with its date when no 2026 measure was found, the search being written in the batch that looked |
 | `value_source_url` | source of the value |
 
-## `flows_companies.csv` (one row per documented flow between two companies, <!-- n:flows_companies -->2,264<!-- /n -->)
+## `flows_companies.csv` (one row per documented flow between two companies, <!-- n:flows_companies -->2,525<!-- /n -->)
 
 | column | meaning |
 |---|---|
@@ -39,7 +39,7 @@ twin, `DICTIONNAIRE.md`, leaves out.
 | `date_kind` | what the date marks: `announced`, `signed`, `closed`, `filed` (a filing, its period may be the year before), `reported` (first dated press report), `awarded` (public contract or grant) |
 | `date_source_url` | the source that carries the date (often the row's own source) |
 | `status` | active, reduced, announced, mentioned, talks, past |
-| `current` | True for active, reduced and announced (<!-- n:flows_companies_current -->2,016<!-- /n --> rows) |
+| `current` | True for active, reduced and announced (<!-- n:flows_companies_current -->2,273<!-- /n --> rows) |
 | `confidence` | high, medium, low: the dataset's confidence that the flow exists as described |
 | `cross_border` | True when the two companies are in different regions |
 | `source_region`, `target_region`, `source_layer`, `target_layer` | copied from `nodes.csv` (`make check` fails when a copy differs) |
@@ -67,7 +67,7 @@ the rules classify badly, one row per flow. An empty cell keeps the value of the
 | `quote` | the words that decide, copied from the flow's `calculation_en`, which quotes or reads the source (`make check` finds them there) |
 | `reason` | why the rules got it wrong |
 
-## `results/tables/flows_nature.csv` (one row per company flow, <!-- n:flows_companies -->2,264<!-- /n -->)
+## `results/tables/flows_nature.csv` (one row per company flow, <!-- n:flows_companies -->2,525<!-- /n -->)
 
 Written by `make results` (`csai.nature`). The columns copied from `flows_companies.csv` (`flow_id`, `source`,
 `target`, `kind`, `status`, `current`, `amount_text_en`, `amount_text_fr`, `stock_mid`, `yearly_mid`) keep their
@@ -172,7 +172,7 @@ in a sum or a matrix.
 
 `results/measures.json` holds every headline number, under the conventions of the result tables. Its `finance` block counts the funds of `nodes.csv` (`nodes`) and their current investments in the other companies (`investments_current`, `investments_disclosed`, `bn_mid_H1`). The core measures (purchases, round trips, Finn, Leontief, the labs' coverage) leave those investments out: a fund's money enters the system from outside.
 
-## `debt/instruments.csv` (<!-- n:debt_instruments -->412<!-- /n --> rows, one per debt instrument, facility, guarantee or lease commitment)
+## `debt/instruments.csv` (<!-- n:debt_instruments -->413<!-- /n --> rows, one per debt instrument, facility, guarantee or lease commitment)
 
 | column | meaning |
 |---|---|
@@ -199,6 +199,15 @@ in a sum or a matrix.
 | `quote_checked` | `document_read` (the page was opened) or `search_snippet` (quote from a search result) |
 | `source_title`, `source_url`, `source_date`, `quote` | the source and a short exact quotation |
 | `note_en`, `note_fr` | how the amount was obtained, in English and in French |
+
+Other cells empty by construction (22/12/2026). A row's date, maturity, rate or lenders stay empty in these cases, each cell naming its rule in the batch that closed it:
+
+- R1: empty when the row is not yet executed (status talks or announced); no loan or commitment is signed, so there is no date, maturity, rate or syndicate.
+- R2: empty for a guarantee, backstop or buyback commitment when the source does not date the start of the covered obligation (lease or delivery not yet begun) or gives only an open bound.
+- R3: empty for a cap or balance that adds up several guarantees, leases or borrowings read in a periodic filing; it has no single issue date.
+- R4: empty when the published schedule ends with an open bucket (thereafter, more than five years, 2031 and after); the last year is not published.
+- R5: empty when the maturity runs from an event not yet dated (first draw, listing, agreement to come) or the contract marks it N/A.
+- R6: empty for a commercial paper balance; each note carries its own rate and rolls over.
 
 ## Other debt files
 
@@ -258,12 +267,12 @@ clients), which `results/tables/seller_concentration.csv` measures in money and 
 | file | one row per | columns |
 |---|---|---|
 | `stages.csv` | actor of `nodes.csv` | `node`, `stage` (materials, lithography, equipment, foundry, memory, chip_design, systems, power_cooling, datacenter_host, cloud, model, data_services, application), `note_en`, `note_fr` |
-| `recovery_times.csv` | recovery duration | `id`, `scope` (`stage`: the default of a stage; `shift`: moving volume to a seller of the same stage already in use; `case`: an observed or declared case kept as an anchor), `stage`, `case_en`, `case_fr`, `t_recovery_low_days`, `t_recovery_mid_days`, `t_recovery_high_days`, `status` (observed, declared, estimated), `money_not_limiting` (True when more money would not shorten the duration), `basis_en`, `basis_fr`, `source_url` |
-| `survival_factors.csv` | survival mechanism | `id`, `side` (buyer, seller, reference), `stage`, `mechanism_en`, `mechanism_fr`, `t_survival_low_days`, `t_survival_high_days`, `status`, `basis_en`, `basis_fr`, `source_url` |
+| `recovery_times.csv` | recovery duration | `id`, `scope` (`stage`: the default of a stage; `shift`: moving volume to a seller of the same stage already in use; `case`: an observed or declared case kept as an anchor), `stage`, `case_en`, `case_fr`, `t_recovery_low_days`, `t_recovery_mid_days`, `t_recovery_high_days`, `status` (observed, declared, estimated), `money_not_limiting` (True when more money would not shorten the duration), `basis_en`, `basis_fr`, `source_url` (empty for a convention of ours, R11) |
+| `survival_factors.csv` | survival mechanism | `id`, `side` (buyer, seller, reference), `stage`, `mechanism_en`, `mechanism_fr`, `t_survival_low_days`, `t_survival_high_days`, `status`, `basis_en`, `basis_fr`, `source_url` (empty for a convention of ours: S15, V01 to V03) |
 | `seller_recovery_times.csv` | stage of the seller | time to replace a lost client's demand or to reduce capacity: `t_recovery_low_days`, `t_recovery_mid_days`, `t_recovery_high_days`, `status`, `basis_en`, `basis_fr` |
-| `vendor_survival.csv` | seller filing with the SEC | a seller's survival when it loses a client, from its latest quarterly filing (written by `tools/vendor_survival.py` from `data/sec/`, or read by hand when XBRL does not hold the period: Nebius's 6-K, Nscale's S-1/A, Galaxy's data-center segment, whose cash counts as zero): `vendor`, `covered` (no: `reason_en`, `reason_fr` say why, `source_url` gives the page read for it), `period_end`, `form`, `period_months`, `cash_months` (unrestricted cash, less the customer prepayments to refund within a year, ÷ monthly expenses, revenue minus operating income), `backlog_months` (remaining performance obligations or lease payments still to be received, the larger, ÷ monthly revenue), `backlog_concept`, the amounts behind both (`cash_bn`, `monthly_expenses_bn`, `monthly_revenue_bn`, `backlog_bn`, billions of USD, for checking only), `accession`, `source_url` |
-| `backlog_allocation.csv` | (client, covered seller) pair | the share of the seller's filed backlog that leaves with that client (written by `tools/vendor_survival.py`): `buyer`, `seller`, `allocation_rule` (`contract`: the client's contract is known, or an estimated yearly purchase is taken over the study's default horizon of five years, so that a small client never inherits an equal share of a large backlog; `revenue_share`: the filing names its share of revenue, applied to the backlog; `equal`: what the first two rules leave, shared equally among the remaining clients), `contract_bn`, `revenue_share`, `lost_backlog_bn` (bounded by the backlog), `whole_amount` (`yes`: the dates do not separate the part of the contract the filed backlog holds, so the whole amount is taken), `allocation_source` |
-| `holder_returns.csv` | cut decided by a holder | `id`, `holder`, `dependant`, `resource`, `cut_date`, `return_date`, `days`, `scope_en`, `scope_fr`, `source_url`; the holder's return is recorded here and never enters the ratio |
+| `vendor_survival.csv` | seller filing with the SEC | a seller's survival when it loses a client, from its latest quarterly filing (written by `tools/vendor_survival.py` from `data/sec/`, or read by hand when XBRL does not hold the period: Nebius's 6-K, Nscale's S-1/A, Galaxy's data-center segment, whose cash counts as zero): `vendor`, `covered` (no: `reason_en`, `reason_fr` say why, `source_url` gives the page read for it), `period_end`, `form`, `period_months`, `cash_months` (unrestricted cash, less the customer prepayments to refund within a year, ÷ monthly expenses, revenue minus operating income), `backlog_months` (remaining performance obligations or lease payments still to be received, the larger, ÷ monthly revenue), `backlog_concept`, the amounts behind both (`cash_bn`, `monthly_expenses_bn`, `monthly_revenue_bn`, `backlog_bn`, billions of USD, for checking only), `accession`, `source_url`; a covered seller leaves `reason_en` and `reason_fr` empty, a seller not covered leaves the period and amount columns empty |
+| `backlog_allocation.csv` | (client, covered seller) pair | the share of the seller's filed backlog that leaves with that client (written by `tools/vendor_survival.py`): `buyer`, `seller`, `allocation_rule` (`contract`: the client's contract is known, or an estimated yearly purchase is taken over the study's default horizon of five years, so that a small client never inherits an equal share of a large backlog; `revenue_share`: the filing names its share of revenue, applied to the backlog; `equal`: what the first two rules leave, shared equally among the remaining clients), `contract_bn`, `revenue_share`, `lost_backlog_bn` (bounded by the backlog), `whole_amount` (`yes`: the dates do not separate the part of the contract the filed backlog holds, so the whole amount is taken), `allocation_source`; `contract_bn` and `whole_amount` stay empty outside the `contract` rule, `revenue_share` outside the `revenue_share` rule |
+| `holder_returns.csv` | cut decided by a holder | `id`, `holder`, `dependant`, `resource`, `cut_date`, `return_date`, `days`, `scope_en`, `scope_fr`, `source_url` (`cut_date` and `days` stay empty for a resource never delivered before the rule, H06); the holder's return is recorded here and never enters the ratio |
 | `SOURCES_METHOD.csv` | method reference | `key`, `url` |
 
 `python -m csai.dependence` (or `make dependence`) writes `results/dependence/`. A dependant is exposed when its median
@@ -288,7 +297,7 @@ A measure of concentration and debt, distinct from the dependence ratio of `depe
 
 | file | one row per | columns |
 |---|---|---|
-| `finances.csv` | seller with filed accounts | written by `tools/cascade_finances.py` from `data/sec/` and from `finances_filed.csv` (converted at the ECB rate of the period end): `company` (node), `filer`, `period_end`, `span` (last four quarters, or last fiscal year), `revenue_bn`, `ocf_bn` (net cash from operating activities; for IREN, less the four-quarter increase of its contract liabilities, customer prepayments that do not recur), `cash_bn` (cash and cash equivalents), `liquidity_bn` (cash plus short-term investments or current marketable securities), `cash_date`, `form`, `accession`, `source_url`, `prepay_next_bn` (customer prepayments and deposits announced for the coming quarter, CoreWeave only), `prepay_source_url`; billions of USD |
+| `finances.csv` | seller with filed accounts | written by `tools/cascade_finances.py` from `data/sec/` and from `finances_filed.csv` (converted at the ECB rate of the period end): `company` (node), `filer`, `period_end`, `span` (last four quarters, or last fiscal year), `revenue_bn`, `ocf_bn` (net cash from operating activities; for IREN, less the four-quarter increase of its contract liabilities, customer prepayments that do not recur), `cash_bn` (cash and cash equivalents), `liquidity_bn` (cash plus short-term investments or current marketable securities), `cash_date`, `form`, `accession`, `source_url`, `prepay_next_bn` (customer prepayments and deposits announced for the coming quarter, CoreWeave only), `prepay_source_url`, both empty for a seller that announces no such amount; billions of USD |
 | `finances_filed.csv` | seller filing outside the SEC (Al Moammar, Larsen & Toubro, Datasection) | entered by hand from the filed accounts: `company`, `filer`, `period_end`, `span`, `currency`, `revenue_m`, `ocf_m`, `cash_m`, `liquidity_m` (millions of the filing's currency), `cash_date`, `form`, `source_url`, `quote` |
 
 `python -m csai.cascade` (or `make cascade`) writes `results/cascade/` and `results/cascade.json`. A scenario is
@@ -327,7 +336,7 @@ docstring).
 
 | file | one row per | columns |
 |---|---|---|
-| `inclusion.csv` | company of `nodes.csv` (<!-- n:nodes -->1,157<!-- /n -->) | `id`; `inclusion_rule`, the threshold it passes (`legacy_80` for the 80 companies chosen before the thresholds were written, `models_release`, `models_raise`, `compute_mw`, `compute_funding`, `compute_tenant`, `compute_telecom` for a telecom operator whose AI compute is published in EFLOPS or kept by the study's ruling on telecom operators, `hardware_share` for an AI share of revenue of 20 % or more, `hardware_value` for AI revenue of $1 billion or more, `hardware_exposure` for a value above $1 billion with an AI data-center exposure no figure measures, `uses_buyer` for an AI application that buys from a tracked company, `uses_seller` for a seller of training data that a tracked lab buys from, `uses_own_model`, `finance_commitment` for a fund that has committed at least $1 billion to tracked companies, in equity or debt, on source, `unknown`); `inclusion_evidence_en`, `inclusion_evidence_fr`, the figure and its source; `estimated`, True when the figure is our estimate; `source_url` |
-| `excluded.csv` | company examined and left out (<!-- n:data/excluded.csv -->2,194<!-- /n -->) | `id`, `name`, `country`, `layer`; `threshold_missed` (`hardware_share`, `hardware_value`, `hardware_exposure` for a utility with no contract named with a tracked company (decision 80), `uses_buyer` for a software maker or carmaker with no sourced purchase (decisions 71, 77, 79), `compute_mw_or_funding`, `compute_tenant`, `models_release_or_raise`, `models_own_model`, `subsidiary` for a company counted at its parent, `public_body` for a public lab or vehicle kept in `flows_states.csv`, `out_of_layers`, `headquarters_elsewhere`, `no_value_found`); `value_found`, the figure found or estimated; `sources_searched`; `reason_en`, `reason_fr`; `examined_on`, the day of the last examination; `status`, `out` or `to_reopen` when the last search asks for another look |
-| `flows_evidence.csv` | flow of `flows_companies.csv` then of `flows_states.csv` (<!-- n:data/flows_evidence.csv -->2,633<!-- /n -->) | `flow_id`; `source_type` (`filing`, `official_text`, `company_release`, `press`, `estimate` when `proof` is estimated, `other` for an encyclopedia or a deal database), read from the domain of `source_url`; `quote`, the sentence of the source when a check quotes it; `quote_of`, what that sentence proves (`amount`, `link` between the two parties, `input` of an estimate such as a price, a volume or a share of revenue; empty when the check does not say or the sentence comes from the calculation); `verification`, the last verdict of the check against the primary source (`confirmed_filing`, `source_upgraded`, `corrected`, `not_in_filings`, `filing_unreachable`, `still_undisclosed`, `confirmed_second_reader`, `not_checked`); `checked_on` |
+| `inclusion.csv` | company of `nodes.csv` (<!-- n:nodes -->1,207<!-- /n -->) | `id`; `inclusion_rule`, the threshold it passes (`legacy_80` for the 80 companies chosen before the thresholds were written, `models_release`, `models_raise`, `compute_mw`, `compute_funding`, `compute_tenant`, `compute_telecom` for a telecom operator whose AI compute is published in EFLOPS or kept by the study's ruling on telecom operators, `hardware_share` for an AI share of revenue of 20 % or more, `hardware_value` for AI revenue of $1 billion or more, `hardware_exposure` for a value above $1 billion with an AI data-center exposure no figure measures, `uses_buyer` for an AI application that buys from a tracked company, `uses_seller` for a seller of training data that a tracked lab buys from, `uses_own_model`, `finance_commitment` for a fund that has committed at least $1 billion to tracked companies, in equity or debt, on source, `unknown`); `inclusion_evidence_en`, `inclusion_evidence_fr`, the figure and its source; `estimated`, True when the figure is our estimate; `source_url` |
+| `excluded.csv` | company examined and left out (<!-- n:data/excluded.csv -->2,702<!-- /n -->) | `id`, `name`, `country`, `layer`; `threshold_missed` (`hardware_share`, `hardware_value`, `hardware_exposure` for a utility with no contract named with a tracked company (decision 80), `uses_buyer` for a software maker or carmaker with no sourced purchase (decisions 71, 77, 79), `compute_mw_or_funding`, `compute_tenant`, `models_release_or_raise`, `models_own_model`, `subsidiary` for a company counted at its parent, `public_body` for a public lab or vehicle kept in `flows_states.csv`, `out_of_layers`, `headquarters_elsewhere`, `no_value_found`); `value_found`, the figure found or estimated; `sources_searched`; `reason_en`, `reason_fr`; `examined_on`, the day of the last examination; `status`, `out` or `to_reopen` when the last search asks for another look |
+| `flows_evidence.csv` | flow of `flows_companies.csv` then of `flows_states.csv` (<!-- n:data/flows_evidence.csv -->2,894<!-- /n -->) | `flow_id`; `source_type` (`filing`, `official_text`, `company_release`, `press`, `estimate` when `proof` is estimated, `other` for an encyclopedia or a deal database), read from the domain of `source_url`; `quote`, the sentence of the source when a check quotes it; `quote_of`, what that sentence proves (`amount`, `link` between the two parties, `input` of an estimate such as a price, a volume or a share of revenue; empty when the check does not say or the sentence comes from the calculation); `verification`, the last verdict of the check against the primary source (`confirmed_filing`, `source_upgraded`, `corrected`, `not_in_filings`, `filing_unreachable`, `still_undisclosed`, `confirmed_second_reader`, `not_checked`); `checked_on` |
 | `errata.csv` | substantive cell changed on a published row | `table`, `row_id`, `column` (`row` for a row removed), `old_value`, `new_value`, `reason_en`, `reason_fr`, `source_url`, `date` of the commit that published the change |
