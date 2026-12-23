@@ -138,9 +138,12 @@ def main():
         if c:
             priv_totals[c] += amt
 
-    total_pub_bn = sum(pub_totals.values())
-    total_priv_bn = sum(priv_totals.values())
-    all_countries = {c for pair, _ in leading for c in pair} | set(pub_totals) | set(priv_totals)
+    # 4. Pays actifs dans nodes.csv sans aucun flux chiffré en cours (ex. Russie bloquée par sanctions, Hongrie, Lettonie)
+    priced_countries = {c for pair, _ in leading for c in pair} | set(pub_totals) | set(priv_totals)
+    all_node_countries = {r["country_en"] for r in nodes.values() if r["country_en"]}
+    unpriced_countries = sorted(all_node_countries - priced_countries)
+
+    all_countries = priced_countries | set(unpriced_countries)
     places, french = geography(all_countries)
 
     arrows = [
@@ -154,6 +157,8 @@ def main():
         for (a, b), v in leading
     ]
 
+    total_pub_bn = sum(pub_totals.values())
+    total_priv_bn = sum(priv_totals.values())
     flow_countries = {c for pair, _ in leading for c in pair}
     seen_sym_labels = set()
     points = []
@@ -172,6 +177,15 @@ def main():
                 "category": cat,
             })
 
+    for c in unpriced_countries:
+        points.append({
+            "lon": places[c][0],
+            "lat": places[c][1],
+            "value": 0.5,
+            "label": french.get(c, c) if c == "Russia" else "",
+            "category": "non_publie",
+        })
+
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         f_svg_path = tmp / "flows.svg"
@@ -188,7 +202,7 @@ def main():
                 "title": "Achats transfrontaliers, argent public et participations privées dans l’IA",
                 "subtitle": (
                     f"Flèches bleues : les {len(leading)} flux d’achats entre pays ({fr(total_flow_bn, 0)} Md$, 100 %). "
-                    f"Cercles : {fr(total_pub_bn, 0)} Md$ d’argent public et {fr(total_priv_bn, 0)} Md$ de participations privées."
+                    f"Cercles : {fr(total_pub_bn, 0)} Md$ publics, {fr(total_priv_bn, 0)} Md$ privés, et {len(unpriced_countries)} pays sans flux chiffré en cours."
                 ),
                 "caption": "2026-12-22 · LAMBERT AZIMUTALE · PÔLE NORD · DOES-AI-MONEY-GO-ROUND-IN-CIRCLES · NATURAL EARTH",
                 "unit": "Md$",
@@ -204,9 +218,10 @@ def main():
                 "categories": [
                     ["public", "#1b7858", "Argent public en cours"],
                     ["prive", "#d9822b", "Participations privées en cours"],
+                    ["non_publie", "#7c7e83", "Flux non publiés / passés"],
                 ],
                 "language": "fr",
-                "labels": 10,
+                "labels": 13,
                 "max_radius": 38,
                 "title": "Argent public et participations privées",
                 "unit": "Md$",
@@ -221,10 +236,18 @@ def main():
     symbols_g = _extract_group(s_svg, "symbols")
     symbols_g = symbols_g.replace('<g id="symbols">', '<g id="symbols" opacity="0.72">', 1)
     labels_g = _extract_group(s_svg, "labels").replace('id="labels"', 'id="public-labels"', 1)
-    sym_legend = _extract_group(s_svg, "legend").replace('<g id="legend">', '<g id="legend-public" transform="translate(155, 0)">', 1)
+    sym_legend = _extract_group(s_svg, "legend").replace('<g id="legend">', '<g id="legend-public" transform="translate(150, 26)">', 1)
 
     merged = f_svg.replace('<g id="flows"', f"{symbols_g}\n  <g id=\"flows\"", 1)
     merged = merged.replace('<g id="legend"', f"{labels_g}\n  {sym_legend}\n  <g id=\"legend\"", 1)
+    # Allonger légèrement le bas de la planche pour que la légende à trois lignes ne touche pas la pointe sud-américaine
+    m_vb = re.search(r'viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"', merged)
+    if m_vb:
+        w_vb, h_vb = float(m_vb.group(1)), float(m_vb.group(2))
+        merged = merged.replace(m_vb.group(0), f'viewBox="0 0 {w_vb:g} {h_vb + 24:g}"', 1)
+        merged = re.sub(r'(<svg [^>]*height=")(\d+(?:\.\d+)?)(")', lambda m: f"{m.group(1)}{float(m.group(2)) + 24:g}{m.group(3)}", merged, count=1)
+        merged = re.sub(r'(<rect [^>]*width="1280"[^>]*height=")(\d+(?:\.\d+)?)(")', lambda m: f"{m.group(1)}{float(m.group(2)) + 24:g}{m.group(3)}", merged, count=1)
+        merged = re.sub(r'(<g id="caption">.*?y=")(\d+(?:\.\d+)?)(")', lambda m: f"{m.group(1)}{float(m.group(2)) + 24:g}{m.group(3)}", merged, count=1, flags=re.S)
     merged = _enlarge_small_arrowheads(merged, min_len=9.0)
     out.write_text(merged, encoding="utf-8")
     print(f"wrote {out} ({len(leading)} corridors, {len(points)} pays publics, total pub={total_pub_bn:.1f})")

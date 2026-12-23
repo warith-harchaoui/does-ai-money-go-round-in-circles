@@ -126,7 +126,9 @@ def main():
 
     total_pub = sum(pub_src.values())
     total_priv = sum(priv_src.values())
-    all_countries = set(pub_src) | set(priv_src)
+    node_countries = {r["country_en"] for r in nodes.values() if r["country_en"]}
+    unpriced_inv = sorted(node_countries - (set(pub_src) | set(priv_src)))
+    all_countries = set(pub_src) | set(priv_src) | set(unpriced_inv)
     places, french = geography(all_countries)
 
     seen_labels = set()
@@ -146,6 +148,16 @@ def main():
             "label": lbl,
             "category": cat,
         })
+    # Pays actifs dans nodes.csv sans investissement chiffré en cours (ex. Russie, Brésil, Irlande, Afrique du Sud...)
+    PRIORITY_UNPRICED = {"Russia", "Brazil", "South Africa", "Ireland", "Spain", "Norway", "Malaysia", "Indonesia", "Thailand"}
+    for c in unpriced_inv:
+        points.append({
+            "lon": places[c][0],
+            "lat": places[c][1],
+            "value": 2.5 if c in PRIORITY_UNPRICED else 1.5,
+            "label": french.get(c, c) if c in PRIORITY_UNPRICED else "",
+            "category": "non_publie",
+        })
 
     make_symbol_map(
         {
@@ -154,14 +166,15 @@ def main():
             "categories": [
                 ["public", "#1b7858", "Investissements publics émis"],
                 ["prive", "#d9822b", "Investissements privés émis"],
+                ["non_publie", "#7c7e83", "Actifs dans l’IA, montants non publiés / passés"],
             ],
             "language": "fr",
-            "labels": 14,
+            "labels": 22,
             "max_radius": 44,
             "title": "Qui investit dans l’IA ? Capitaux publics et privés par pays d’origine",
             "subtitle": (
-                f"Disques concentriques (le plus petit devant), sans seuil : "
-                f"{fr(total_pub, 0)} Md$ publics ({len(pub_src)} pays) et {fr(total_priv, 0)} Md$ privés ({len(priv_src)} pays)."
+                f"Disques concentriques (le plus petit devant) : {fr(total_pub, 0)} Md$ publics ({len(pub_src)} pays), "
+                f"{fr(total_priv, 0)} Md$ privés ({len(priv_src)} pays), et {len(unpriced_inv)} pays actifs sans montant publié."
             ),
             "caption": "2026-12-22 · LAMBERT AZIMUTALE · PÔLE NORD · DOES-AI-MONEY-GO-ROUND-IN-CIRCLES · NATURAL EARTH",
             "unit": "Md$",
