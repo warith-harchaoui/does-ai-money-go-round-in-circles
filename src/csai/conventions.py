@@ -1,6 +1,8 @@
 """Shared dataset conventions used across calculation, validation, and figure modules."""
 from __future__ import annotations
 
+import os
+
 KINDS = {"purchase", "investment"}
 STATUS = {"active", "reduced", "announced", "mentioned", "talks", "past"}
 CURRENT = {"active", "reduced", "announced"}
@@ -36,5 +38,5 @@ LAYERS = {
     "finance": "finance",
 }
 
-STUDY_DATE = "2026-12-20"
+STUDY_DATE = os.environ.get("CSAI_STUDY_DATE", "2026-12-20")
 STALE_YEARS = 2

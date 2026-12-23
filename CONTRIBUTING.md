@@ -29,6 +29,25 @@ and figure recomputed. The issue is closed with the commit that brings the flow 
 read as a proposal and copied in by hand. Fixes to the code, the docs or the figures' text are welcome as pull
 requests. Please run `make check` first.
 
+### Updating the dataset over time
+
+To add new entries or update existing rows in a future cycle (for example, monthly):
+
+1. Place an incremental batch in a folder (e.g. `updates/2027-01/`) with any of `nodes_new.csv`, `stages_new.csv`,
+   `flows_companies.csv`, `flows_states.csv`, `edits.csv`, `inclusion.csv`, `excluded.csv`, `flows_evidence.csv`, or
+   `logos/`.
+2. Preview and apply safely (assigning permanent `C`/`S` IDs and recomputing parsed amount columns and flags):
+   ```bash
+   python3 tools/update_dataset.py updates/2027-01          # dry-run
+   python3 tools/update_dataset.py updates/2027-01 --apply  # writes data/ and runs check_data.py
+   ```
+3. Archive any new source URLs and recompute with the new study date:
+   ```bash
+   python3 tools/archive_sources.py --checked-on YYYY-MM-DD
+   CSAI_STUDY_DATE=YYYY-MM-DD MAPS_DATE=YYYY-MM-DD make everything maps extra-figures counts
+   ```
+4. Review `git diff results/`, then update the reproducibility manifest with `make manifest && make verify`.
+
 ### Logos in figures
 
 When a figure contains two or more logos, give logos with the same role comparable visual weight, including across
@@ -60,6 +79,25 @@ puis les mesures et les figures sont recalculées. Le ticket est fermé par le c
 **Pull requests.** Les tables de `data/` sont exportées des fichiers de travail de l'étude : une pull request qui
 les modifie est lue comme une proposition et reportée à la main. Les corrections du code, de la documentation ou des
 textes des figures sont bienvenues en pull request. Lancez d'abord `make check`.
+
+### Mettre à jour les données dans le temps
+
+Pour ajouter de nouvelles entrées ou actualiser des lignes existantes lors d'un cycle ultérieur (par exemple chaque mois) :
+
+1. Préparer un dossier incrémental (ex. `updates/2027-01/`) contenant tout ou partie de `nodes_new.csv`, `stages_new.csv`,
+   `flows_companies.csv`, `flows_states.csv`, `edits.csv`, `inclusion.csv`, `excluded.csv`, `flows_evidence.csv` ou
+   `logos/`.
+2. Prévisualiser puis appliquer proprement (attribution des IDs permanents `C`/`S`, recalcul automatique des montants parsés et des indicateurs) :
+   ```bash
+   python3 tools/update_dataset.py updates/2027-01          # essai à blanc
+   python3 tools/update_dataset.py updates/2027-01 --apply  # écrit dans data/ et lance check_data.py
+   ```
+3. Archiver les nouvelles URLs et tout recalculer à la nouvelle date d'étude :
+   ```bash
+   python3 tools/archive_sources.py --checked-on AAAA-MM-JJ
+   CSAI_STUDY_DATE=AAAA-MM-JJ MAPS_DATE=AAAA-MM-JJ make everything maps extra-figures counts
+   ```
+4. Relire `git diff results/`, puis figer le manifeste avec `make manifest && make verify`.
 
 ### Logos dans les figures
 
