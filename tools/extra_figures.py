@@ -16,7 +16,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures" / "extra"
-DEFAULT_DATE = "2026-12-22"
+DEFAULT_DATE = os.environ.get("CSAI_STUDY_DATE", "2026-12-22")
 
 sys.path.insert(0, str(ROOT / "src"))
 from csai.conventions import CURRENT, REGIONS  # noqa: E402

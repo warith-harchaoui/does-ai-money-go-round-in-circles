@@ -44,8 +44,9 @@ To add new entries or update existing rows in a future cycle (for example, month
 3. Archive any new source URLs and recompute with the new study date:
    ```bash
    python3 tools/archive_sources.py --checked-on YYYY-MM-DD
-   CSAI_STUDY_DATE=YYYY-MM-DD MAPS_DATE=YYYY-MM-DD make everything maps extra-figures counts
+   CSAI_STUDY_DATE=YYYY-MM-DD make refresh
    ```
+   (To redraw only all figures—study charts, phone variants, maps, and `sprezzature-figures` extras—run `CSAI_STUDY_DATE=YYYY-MM-DD make all-figures`.)
 4. Review `git diff results/`, then update the reproducibility manifest with `make manifest && make verify`.
 
 ### Logos in figures
@@ -95,8 +96,9 @@ Pour ajouter de nouvelles entrées ou actualiser des lignes existantes lors d'un
 3. Archiver les nouvelles URLs et tout recalculer à la nouvelle date d'étude :
    ```bash
    python3 tools/archive_sources.py --checked-on AAAA-MM-JJ
-   CSAI_STUDY_DATE=AAAA-MM-JJ MAPS_DATE=AAAA-MM-JJ make everything maps extra-figures counts
+   CSAI_STUDY_DATE=AAAA-MM-JJ make refresh
    ```
+   (Pour ne redessiner que l'ensemble des figures — graphiques de l'étude, variantes mobiles, cartes et graphiques `sprezzature-figures` — lancer `CSAI_STUDY_DATE=AAAA-MM-JJ make all-figures`.)
 4. Relire `git diff results/`, puis figer le manifeste avec `make manifest && make verify`.
 
 ### Logos dans les figures

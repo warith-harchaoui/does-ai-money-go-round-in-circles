@@ -1,0 +1,11 @@
+episode,mesure,definition,debut,valeur_debut,fin,valeur_fin,variation,source
+internet,bourse,"Euro Stoxx 50, moyenne mensuelle des clôtures, points",2000-03-01,5317.1,2003-03-01,2086.5,-60.8,"BCE, portail de données, FM.M.U2.EUR.DS.EI.DJES50I.HSTA (DataStream), consulté le 14 décembre 2026"
+internet,fenetre,du mois du sommet boursier au mois du creux boursier plus deux ans,2000-03-01,,2005-03-01,,,
+internet,pib,"PIB réel, Mio EUR chaînés 2010, CVS-CJO, EA20",2002-Q4,2218775.1,2003-Q1,2212678.3,-0.27,"Eurostat namq_10_gdp, consulté le 14 décembre 2026"
+internet,emploi_sans_recul,"emploi, milliers de personnes, CVS, EA20 : aucun recul",2000-Q1,141713,2005-Q1,148273,4.63,"Eurostat namq_10_pe, consulté le 14 décembre 2026"
+internet,chomage,"taux de chômage mensuel, % de la population active, CVS, EA21",2001-03,8.7,2004-02,9.5,0.8,"Eurostat une_rt_m, consulté le 14 décembre 2026"
+credit,bourse,"Euro Stoxx 50, moyenne mensuelle des clôtures, points",2007-06-01,4470.2,2009-03-01,1993.9,-55.4,"BCE, portail de données, FM.M.U2.EUR.DS.EI.DJES50I.HSTA (DataStream), consulté le 14 décembre 2026"
+credit,fenetre,du mois du sommet boursier au mois du creux boursier plus deux ans,2007-06-01,,2011-03-01,,,
+credit,pib,"PIB réel, Mio EUR chaînés 2010, CVS-CJO, EA20",2008-Q1,2497780.4,2009-Q2,2354670.7,-5.73,"Eurostat namq_10_gdp, consulté le 14 décembre 2026"
+credit,emploi,"emploi, milliers de personnes, CVS, EA20",2008-Q1,156104,2010-Q2,151843,-2.73,"Eurostat namq_10_pe, consulté le 14 décembre 2026"
+credit,chomage,"taux de chômage mensuel, % de la population active, CVS, EA21",2008-02,7.3,2010-04,10.4,3.1,"Eurostat une_rt_m, consulté le 14 décembre 2026"

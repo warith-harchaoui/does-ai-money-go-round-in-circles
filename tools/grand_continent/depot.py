@@ -1,0 +1,223 @@
+"""Les nombres du papier 2, lus dans le dépôt does-ai-money-go-round-in-circles.
+
+Le dépôt fait foi : les figures et la vérification du texte (verifier_nombres.py) prennent ici chacun
+de leurs nombres, sans en recopier aucun. Le chemin du dépôt vient de la variable CSAI_DEPOT, sinon
+~/does-ai-money-go-round-in-circles. Après un « make results debt cascade » dans le dépôt, relancer
+build.py suffit à mettre les figures à jour ; la vérification signale toute phrase que le dépôt dément.
+"""
+import csv
+import json
+import os
+from pathlib import Path
+
+DEPOT = Path(os.environ.get("CSAI_DEPOT", Path(__file__).resolve().parents[2]))
+RES = DEPOT / "results"
+
+
+def _json(nom):
+    with open(RES / nom, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _csv(chemin):
+    with open(chemin, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def fr(x, nd=1):
+    """Nombre à la française : virgule décimale, espace fine insécable pour les milliers."""
+    s = f"{x:,.{nd}f}".replace(",", " ").replace(".", ",")
+    return s
+
+
+def pct(x, nd=1):
+    """Part (entre 0 et 1) en pourcentage à la française, sans le signe."""
+    return fr(100 * x, nd)
+
+
+M = _json("measures.json")
+D = _json("debt.json")
+C = _json("cascade.json")
+H1 = M["deterministic"]["H1_mid"]
+MC = M["montecarlo"]
+
+# Flux du relevé, pour les montants du circuit de la figure 1.
+FLUX = {r["flow_id"]: r for r in _csv(DEPOT / "data" / "flows_companies.csv")}
+COUCHE_DE = {r["id"]: r["layer"] for r in _csv(DEPOT / "data" / "nodes.csv")}
+COUCHES = {}
+for r in _csv(DEPOT / "data" / "nodes.csv"):
+    COUCHES[r["layer"]] = COUCHES.get(r["layer"], 0) + 1
+
+
+def flux(fid):
+    """Montant central d'un flux du relevé, en milliards de dollars."""
+    return float(FLUX[fid]["stock_mid"] or 0) + float(FLUX[fid]["yearly_mid"] or 0)
+
+
+# Achats d'une couche à l'autre (lignes : acheteur, colonnes : vendeur), en milliards de dollars.
+ACHATS = {r["source_layer"]: {k: float(v) for k, v in r.items() if k != "source_layer"}
+          for r in _csv(RES / "tables" / "layers_purchase_H1_mid.csv")}
+PARTICIPATIONS = {r["source_layer"]: {k: float(v) for k, v in r.items() if k != "source_layer"}
+                  for r in _csv(RES / "tables" / "layers_investment_H1_mid.csv")}
+
+# Argent public en cours, par nature et par couche : nombre de flux et montants.
+PUBLIC_N = {r["money_type"]: {k: int(v) for k, v in r.items() if k != "money_type"}
+            for r in _csv(RES / "tables" / "states_count_type_layer.csv")}
+PUBLIC_BN = {r["money_type"]: {k: float(v) for k, v in r.items() if k != "money_type"}
+             for r in _csv(RES / "tables" / "states_by_type_layer.csv")}
+
+# Exposition des vendeurs : promesses reçues des deux laboratoires et valeur de l'entreprise.
+EXPO = {r["target"]: {k: float(v) if k not in ("label", "layer", "region", "value_measure") else v
+                      for k, v in r.items() if k != "target" and v != ""}
+        for r in _csv(RES / "tables" / "exposure_sellers_H1.csv")}
+
+# Défauts simulés quand OpenAI cesse de payer, horizon d'un an, par entreprise et niveau de marché.
+DEFAUTS = {}
+# Comment chaque entreprise est testée : sur ses comptes publiés, ou par la règle de concentration faute de comptes.
+TEST = {}
+for r in _csv(RES / "cascade" / "firms.csv"):
+    if r["scenario"] == "openai":
+        TEST[r["company"]] = {"accounts": "comptes publiés", "concentration rule": "règle de concentration"}.get(
+            r["tested"], r["tested"])
+    if r["horizon_years"] == "1":
+        DEFAUTS.setdefault(r["scenario"], {}).setdefault(r["company"], {})[float(r["refi"])] = (
+            float(r["share_failed"]), float(r["lost_revenue_mean_bn_per_year"]))
+
+
+def defaut(scenario, entreprise, refi):
+    """Part des tirages où l'entreprise fait défaut dans l'année (0 si elle n'apparaît pas)."""
+    return DEFAUTS.get(scenario, {}).get(entreprise, {}).get(refi, (0.0, 0.0))[0]
+
+
+def perdu(scenario, entreprise):
+    """Commandes perdues par an, en milliards de dollars, au plus fort des trois niveaux de marché."""
+    return max(v[1] for v in DEFAUTS[scenario][entreprise].values())
+
+
+def scenario(nom, refi, horizon=1):
+    """Résultats agrégés d'un scénario de la cascade."""
+    for s in C["scenarios"]:
+        if s["scenario"] == nom and s["refi"] == refi and s["horizon_years"] == horizon:
+            return s
+    raise KeyError((nom, refi, horizon))
+
+
+def _bornes(cle):
+    """Plus petite et plus grande valeur d'une mesure sur les quatre jeux d'hypothèses (5e et 95e centiles)."""
+    return (min(MC[h][cle]["p05"] for h in MC), max(MC[h][cle]["p95"] for h in MC))
+
+
+LEND = {r["lender_id"]: r for r in _csv(RES / "debt" / "lenders.csv")}
+_regions = {}
+for r in LEND.values():
+    _regions[r["region"]] = _regions.get(r["region"], 0.0) + float(r["bn_mid_counted"] or 0)
+# dette directe (rattachée à l'IA) dont les créanciers ne sont pas publiés, région « world » du dépôt
+_directe_non_publiee = sum(
+    float(r["bn_mid"] or 0) for r in _csv(RES / "debt" / "instruments.csv")
+    if r["counted"] == "True" and r["ai_link"] == "direct" and LEND[r["lender_id"]]["region"] == "world")
+
+# Les nombres que le texte et les figures citent, chacun avec sa provenance dans le dépôt.
+N = {
+    "flux": M["inventory"]["flows"],
+    "flux_en_cours": M["inventory"]["current"],
+    "entreprises": M["inventory"]["companies"],
+    "flux_publies": M["inventory"]["proof_counts_current"]["reported"],
+    "flux_estimes": M["inventory"]["proof_counts_current"]["estimated"],
+    "flux_muets": M["inventory"]["proof_counts_current"]["undisclosed"],
+    "achats": H1["total_purchases"],
+    "aller_retour_bn": H1["roundtrip_dollars"],
+    "aller_retour": H1["roundtrip_share_of_purchases"],
+    "aller_retour_bornes": _bornes("roundtrip_share_of_purchases"),
+    "aller_retour_an": M["roundtrip_variants"]["yearly"]["roundtrip_share_default_5y"],
+    "aller_retour_an_3": M["roundtrip_variants"]["yearly"]["roundtrip_share_default_3y"],
+    "aller_retour_an_8": M["roundtrip_variants"]["yearly"]["roundtrip_share_default_8y"],
+    "duree_publiee_bn": M["roundtrip_variants"]["yearly"]["published_duration_promises_bn"],
+    "garantie_nvidia_bn": M["roundtrip_variants"]["nvidia_guarantee_bn"],
+    "aller_retour_garantie": M["roundtrip_variants"]["roundtrip_share_with_nvidia_guarantee"],
+    "finn_max": max(_bornes("fci_all_money")[1], H1["fci_all_money"]),
+    "finn_achats_max": max(M["deterministic"][k]["fci_purchases_only"] for k in M["deterministic"]),
+    "leontief": H1["leontief_roundtrip_share"],
+    "leontief_bornes": _bornes("leontief_roundtrip_share"),
+    "multiplicateur": H1["leontief_multiplier"],
+    "tirages": M["conventions"]["n_draws"],
+    "investissements": M["investment_links"]["investments_current"],
+    "investissements_lies": M["investment_links"]["linked_by_trade"],
+    "investissements_lies_dollars": M["investment_links"]["linked_share_dollars"],
+    "anthropic_promesses": M["labs_balance"]["anthropic"]["declared_commitments_bn"],
+    "anthropic_12m": M["labs_balance"]["anthropic"]["due_next_12m_bn"],
+    "anthropic_rythme": M["labs_balance"]["anthropic"]["run_rate_revenue_bn"],
+    "anthropic_9m": M["labs_balance"]["anthropic"]["revenue_9m_bn"],
+    "anthropic_9m_an": M["labs_balance"]["anthropic"]["revenue_9m_annualised_bn"],
+    "anthropic_12m_sur_9m_an": M["labs_balance"]["anthropic"]["due_12m_over_revenue_9m_annualised"],
+    "openai_promesses": M["labs_balance"]["openai"]["declared_commitments_bn"],
+    "openai_rythme": M["labs_balance"]["openai"]["run_rate_revenue_bn"],
+    "openai_annee_sur_revenu": M["labs_balance"]["openai"]["yearly_commitment_over_run_rate"],
+    "oracle_part_labs": EXPO["oracle"]["labs_share_of_inflow"],
+    "expo_nvidia": EXPO["nvidia"]["labs_over_value_mid"],
+    "lignes_dette": D["inventory"]["rows"],
+    "lignes_comptees_dette": D["inventory"]["rows_counted_as_debt"],
+    "expo_coreweave": EXPO["coreweave"]["labs_over_value_mid"],
+    "expo_coreweave_ferme": EXPO["coreweave"]["labs_over_value_low"],
+    "dette": D["totals"]["ai_debt"]["mid"],
+    "dette_bas": D["totals"]["ai_debt"]["low"],
+    "dette_haut": D["totals"]["ai_debt"]["high"],
+    "dette_directe": D["totals"]["ai_debt_direct_mid"],
+    "part_obligataire": D["shares_mid"]["by_lender_type"]["bond_market"],
+    "part_banques": D["shares_mid"]["by_lender_type"]["bank"],
+    "banques_directe": D["shares_mid"]["direct_only"]["by_lender_type"]["bank"],
+    "credit_prive_directe": D["shares_mid"]["direct_only"]["private_credit_strict"],
+    "gages_directe": D["shares_mid"]["direct_only"]["gpu_or_data_center"],
+    "jpmorgan_bn": float(LEND["jpmorgan"]["bn_mid_counted"]),
+    "jpmorgan_prets": int(float(LEND["jpmorgan"]["n_rows"])),
+    "prets_puces_bn": D["gpu_secured"]["bn_mid"],
+    "prets_puces_duree": D["gpu_secured"]["weighted_tenor_years"],
+    "coreweave_dette": D["maturities"]["filings"]["coreweave"]["total"],
+    "coreweave_avant_2031": D["maturities"]["filings"]["coreweave"]["share_by_end_2030"],
+    "coreweave_avec_promoteurs": D["by_borrower"]["coreweave"]["debt_mid"],
+    "coreweave_promoteurs": D["by_borrower"]["coreweave"]["off_balance_mid"],
+    "coreweave_dette_sur_valeur": D["by_borrower"]["coreweave"]["debt_mid_over_value"],
+    "coreweave_dette_sur_promesses": D["by_borrower"]["coreweave"]["debt_mid_over_labs_promises_mid"],
+    "oracle_dette": D["by_borrower"]["oracle"]["debt_mid"],
+    "oracle_hors_bilan": D["by_borrower"]["oracle"]["off_balance_mid"],
+    "anthropic_dette": D["by_borrower"]["anthropic"]["debt_mid"],
+    "anthropic_non_tire": D["by_borrower"]["anthropic"]["undrawn_high"],
+    "preteurs_europeens": _regions.get("europe", 0.0),
+    "porteurs_non_publies": _regions.get("world", 0.0),
+    "directe_non_publiee": _directe_non_publiee,
+    "labos_materiel": ACHATS["models"]["hardware"],
+    "labos_calcul": ACHATS["models"]["compute"],
+    "calcul_materiel": ACHATS["compute"]["hardware"],
+    "participations_calcul_labos": PARTICIPATIONS["compute"]["models"],
+    "participations_materiel_labos": PARTICIPATIONS["hardware"]["models"],
+    "achats_hors_figure": H1["total_purchases"] - ACHATS["models"]["hardware"] - ACHATS["models"]["compute"]
+    - ACHATS["compute"]["hardware"],
+    "couches": COUCHES,
+    "publics_en_cours": sum(sum(v.values()) for v in PUBLIC_N.values()),
+    "subventions_materiel_bn": PUBLIC_BN["subsidy"]["hardware"],
+    "subventions_materiel_n": PUBLIC_N["subsidy"]["hardware"],
+    "subventions_n": sum(PUBLIC_N["subsidy"].values()),
+    "participations_publiques_labos_n": PUBLIC_N["equity_or_commitment"]["models"],
+    "participations_publiques_labos_bn": PUBLIC_BN["equity_or_commitment"]["models"],
+    # dont le montant est publié ou estimé à partir des sources
+    "participations_publiques_labos_chiffrees": sum(
+        1 for r in _csv(DEPOT / "data" / "flows_states.csv")
+        if r["current"] == "True" and r["money_type"] == "equity_or_commitment" and r["proof"] != "undisclosed"
+        and COUCHE_DE.get(r["company"]) == "models"),
+    "chine_vers_usa": {r["source_region"]: float(r["usa"]) for r in _csv(RES / "tables" / "regions_all_H1_mid.csv")}["chine"],
+    "recettes_an": M["roundtrip_variants"]["yearly"]["receipts_per_year_bn"],
+    "materiel_perdu_an": scenario("openai", 1.0)["lost_hardware_bn_per_year_p50"],
+    "dette_en_defaut": scenario("openai", 0.0)["debt_in_default_mid_p5_p50_p95"][1],
+    "dette_en_defaut_non_publiee": scenario("openai", 0.0)["unpublished_holders_mid_p50"],
+    # les deux laboratoires en défaut, marché fermé, un an : dette en défaut (médiane, 95e centile)
+    "dette_en_defaut_deux": scenario("both", 0.0)["debt_in_default_mid_p5_p50_p95"][1],
+    "dette_en_defaut_deux_p95": scenario("both", 0.0)["debt_in_default_mid_p5_p50_p95"][2],
+    # paiements anticipés annoncés par CoreWeave pour le trimestre suivant, et le défaut de CoreWeave sans eux
+    "prepaiements_coreweave": float(next(r for r in _csv(DEPOT / "data" / "cascade" / "finances.csv")
+                                         if r["company"] == "coreweave")["prepay_next_bn"]),
+    "coreweave_sans_prepaiements": next(w for w in C["without_prepayments"]
+                                        if w["scenario"] == "openai")["share_failed"]["coreweave"],
+    # part des achats en cours écrite par OpenAI et Anthropic (montants centraux, comme total_purchases)
+    "deux_labos_part_achats": sum(flux(i) for i, r in FLUX.items() if r["kind"] == "purchase" and r["current"] == "True"
+                                  and r["source"] in ("openai", "anthropic"))
+    / sum(flux(i) for i, r in FLUX.items() if r["kind"] == "purchase" and r["current"] == "True"),
+}

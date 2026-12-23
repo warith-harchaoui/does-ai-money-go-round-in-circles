@@ -2,10 +2,10 @@
 PY ?= python3
 MAPS_ROOT ?= $(HOME)/sprezzature-maps
 MAPS_FIGURES_ROOT ?= $(HOME)/sprezzature-figures
-MAPS_DATE ?= 2026-12-22
+MAPS_DATE ?= $(or $(CSAI_STUDY_DATE),2026-12-22)
 export PYTHONPATH := src
 
-.PHONY: all everything results debt dependence cascade figures maps extra-figures evidence check counts test test-fast verify manifest lint
+.PHONY: all everything results debt dependence cascade figures maps extra-figures all-figures refresh evidence check counts test test-fast verify manifest lint
 all: results debt
 # everything checks data/, recomputes every result, redraws every figure, and runs the fast tests.
 # Run `make manifest` explicitly after an intended result change, and `make verify` for full reproducibility.
@@ -20,6 +20,8 @@ cascade: dependence ; $(PY) -m csai.cascade && $(PY) -m csai.figcascade
 figures:  ; $(PY) -m csai.figures && $(PY) -m csai.figmobile && $(PY) tools/tidy_svg.py
 maps:     ; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$(MAPS_ROOT):$(MAPS_FIGURES_ROOT)" $(PY) tools/maps.py "$(MAPS_ROOT)" "$(MAPS_DATE)"
 extra-figures: ; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$(MAPS_FIGURES_ROOT)" $(PY) tools/extra_figures.py "$(MAPS_FIGURES_ROOT)" "$(MAPS_DATE)"
+all-figures: figures maps extra-figures
+refresh:  everything maps extra-figures counts
 evidence: ; $(PY) tools/evidence_tables.py
 check:    ; $(PY) tools/check_data.py
 # counts rewrites the row counts marked <!-- n:KEY -->…<!-- /n --> in the Markdown documents, from data/
