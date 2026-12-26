@@ -5,7 +5,7 @@
 For each measure of the study, this note gives the formula, the assumptions and a worked example on real rows of
 `data/`. It then describes how the data was gathered. The definitions come from the code of `src/csai/`, which
 stays the reference when the two disagree. [RULES.md](RULES.md) gives the counting rules, which decide what becomes
-a row. The tables are frozen on 20 December 2026.
+a row. The tables reflect the census update of 22 December 2026.
 
 ## Words used throughout
 

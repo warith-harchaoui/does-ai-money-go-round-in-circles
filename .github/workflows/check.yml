@@ -2,16 +2,21 @@ name: check
 # Fast checks on every push: the lint of the code, the tables of data/, every test but the recomputation of
 # results/. The full recomputation runs once a day and on demand (full.yml).
 on: [push, pull_request]
+# a newer push of the same branch cancels the run it makes stale
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt pytest ruff==0.16.10
+      - run: pip install -r requirements.txt pytest==9.1.1 ruff==0.16.10
       # ruff pinned to the version the code was cleaned with, so a new release adds no rule unannounced
       - run: make lint
       - run: make check

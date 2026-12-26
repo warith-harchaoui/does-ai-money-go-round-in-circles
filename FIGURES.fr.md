@@ -2,7 +2,7 @@
 
 [English version](FIGURES.md) · [Retour au LISEZMOI](LISEZMOI.md)
 
-La galerie réunit 17 figures et cartes. Chaque image mène à son fichier SVG. La version mobile se déplie quand elle est disponible.
+La galerie réunit 19 figures et cartes. Chaque image mène à son fichier SVG. La version mobile se déplie quand elle est disponible.
 
 ## L’étude
 

@@ -2,7 +2,7 @@
 
 [Version française](FIGURES.fr.md) · [Back to the README](README.md)
 
-The gallery includes 17 figures and maps. Select an image for its SVG and expand the phone version where available.
+The gallery includes 19 figures and maps. Select an image for its SVG and expand the phone version where available.
 
 ## The study
 

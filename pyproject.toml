@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "does-ai-money-go-round-in-circles"
 version = "2.0.0"
-description = "Who pays whom in AI: a sourced census of the money flows among 732 companies in 40 countries and the governments funding them, with the measures drawn from it"
+description = "Who pays whom in AI: a sourced census of the money flows among 1,328 companies and funds in 55 countries and the governments funding them, with the measures drawn from it"
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
@@ -25,4 +25,4 @@ csai = ["i18n.yaml"]
 
 # make test-fast runs every test but the slow ones (-m "not slow"); make test runs them all
 [tool.pytest.ini_options]
-markers = ["slow: recomputes every result from data/ (about 8 minutes), run by make test and the daily CI"]
+markers = ["slow: recomputes every result from data/ (about 8 minutes), run by make test (alias make verify) and the daily CI"]

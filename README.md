@@ -7,11 +7,11 @@
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
-<p align="center"><em>The AI money loop is open: purchases (blue, $3,680 billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
+<p align="center"><em>The AI money loop is open: purchases (blue, $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,693<!-- /n --> billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
 data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->1,328<!-- /n -->
-companies and funds in 55 countries, along with the governments that fund AI. The tables reflect the census update
+companies and funds in <!-- n:countries -->55<!-- /n --> countries, along with the governments that fund AI. The tables reflect the census update
 of 22 December 2026, following version 2.0.0.
 
 - [METHODS.md](METHODS.md) defines every measure with its formula, its assumptions and a worked example.
@@ -35,16 +35,16 @@ repository:
 
 The dataset holds <!-- n:flows_companies -->2,700<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,420<!-- /n --> of them current on 22 December 2026. Another <!-- n:flows_states -->390<!-- /n --> flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
-status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover 5.6% of the
-$3,680 billion of current purchases. Two AI labs, OpenAI and Anthropic, account for 54.7% of these purchases.
+status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->% of the
+$<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,693<!-- /n --> billion of current purchases. Two AI labs, OpenAI and Anthropic, account for <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.5<!-- /n -->% of these purchases.
 The compute renters in the middle
-borrow to build, $1,077 billion of AI-related debt at the mid reading. Each number is marked as published,
+borrow to build, $<!-- n:results/debt.json:totals.ai_debt.mid|int -->1,077<!-- /n --> billion of AI-related debt at the mid reading. Each number is marked as published,
 estimated or not disclosed.
 
 ## The census
 
-The study follows <!-- n:nodes -->1,328<!-- /n --> companies and funds in 55 countries across the study's 18 zones.
-The United States accounts for 494, Europe 190 and China 185, including Hong Kong. The latest additions include
+The study follows <!-- n:nodes -->1,328<!-- /n --> companies and funds in <!-- n:countries -->55<!-- /n --> countries across the study's <!-- n:zones -->18<!-- /n --> zones.
+The United States accounts for <!-- n:nodes_in:usa -->521<!-- /n -->, Europe <!-- n:nodes_in:europe -->198<!-- /n --> and China <!-- n:nodes_in:chine -->217<!-- /n -->, including Hong Kong. The latest additions include
 companies headquartered in South Africa, New Zealand, Bangladesh and Cyprus. Each company keeps both its country and its
 study zone. A study zone is a country or a group of countries that the search covered as one batch.
 
@@ -113,36 +113,37 @@ already published in [`data/errata.csv`](data/errata.csv). [METHODS.md](METHODS.
 
 ## Published, estimated, not disclosed: by study zone
 
-Only 10% of the flows between companies have a published amount. We estimate 85% of them; 5% have no amount at all. The table gives, for each study zone, the share of its
+Only <!-- n:proof_pct:reported|int -->10<!-- /n -->% of the flows between companies have a published amount. We estimate <!-- n:proof_pct:estimated|int -->85<!-- /n -->% of them; <!-- n:proof_pct:undisclosed|int -->5<!-- /n -->% have no amount at all. The table gives, for each study zone, the share of its
 flows whose amount is published, estimated or not disclosed. The last column gives the share whose source is a filing
 with a market regulator or a stock exchange (SEC, cninfo, HKEXnews, EDINET, KIND, MOPS, Tadawul and the like). A flow
 counts in the zone of its payer and in that of its payee, read in `nodes.csv`, so a flow between two zones counts in
 both. Shares are computed on the number of flows, not on dollars.
 
+<!-- table:zones -->
 | study zone | flows | published | estimated | not disclosed | source is a filing |
 |---|---|---|---|---|---|
-| United States | 1,923 | 10% | 85% | 5% | 16% |
-| China | 422 | 10% | 82% | 7% | 41% |
-| Europe | 452 | 8% | 88% | 3% | 15% |
-| Japan | 186 | 23% | 70% | 8% | 24% |
-| Taiwan | 199 | 17% | 66% | 17% | 29% |
-| South Korea | 170 | 11% | 84% | 5% | 35% |
-| India | 66 | 3% | 88% | 9% | 2% |
+| United States | 2,005 | 10% | 85% | 5% | 15% |
+| China | 479 | 10% | 84% | 6% | 37% |
+| Europe | 461 | 9% | 88% | 3% | 14% |
+| Japan | 189 | 22% | 70% | 7% | 23% |
+| Taiwan | 204 | 16% | 67% | 17% | 29% |
+| South Korea | 171 | 11% | 84% | 5% | 35% |
+| India | 68 | 3% | 88% | 9% | 1% |
 | Israel | 36 | 3% | 92% | 6% | 11% |
-| Canada | 65 | 3% | 95% | 2% | 28% |
+| Canada | 66 | 3% | 95% | 2% | 27% |
 | Gulf | 48 | 17% | 79% | 4% | 15% |
-| Singapore | 33 | 12% | 88% | 0% | 18% |
-| Southeast Asia | 18 | 11% | 89% | 0% | 28% |
-| Australia and New Zealand | 37 | 16% | 84% | 0% | 46% |
-| Latin America | 14 | 0% | 100% | 0% | 7% |
+| Singapore | 34 | 12% | 88% | 0% | 18% |
+| Southeast Asia | 19 | 11% | 89% | 0% | 26% |
+| Australia and New Zealand | 37 | 19% | 81% | 0% | 46% |
+| Latin America | 15 | 0% | 100% | 0% | 7% |
 | Russia, Turkey | 3 | 0% | 100% | 0% | 0% |
 | South Asia | 1 | 0% | 100% | 0% | 0% |
-| Middle East and Central Asia | 0 | 0% | 0% | 0% | 0% |
 | Africa | 1 | 0% | 100% | 0% | 0% |
-| **all flows** | **2,579** | **10%** | **85%** | **5%** | **21%** |
+| **all flows** | **2,700** | **10%** | **85%** | **5%** | **20%** |
+<!-- /table -->
 
 Read on 22 December 2026 from `data/flows_companies.csv` and `data/nodes.csv`. In numbers of rows, SEC filings are
-the largest group of sources (303 flows). As a share, flows touching the United States rest on a filing less often
+the largest group of sources (<!-- n:flows_sec -->303<!-- /n --> flows). As a share, flows touching the United States rest on a filing less often
 than those touching China or South Korea. Every comparison between zones inherits this bias.
 
 ## The tables
@@ -262,13 +263,13 @@ The measures, the debt layer, the dependence and the cascade are recomputed from
 ```bash
 conda env create -f environment.yaml      # or: pip install -r requirements.txt
 conda activate does-ai-money-go-round-in-circles
-make everything                           # every result, every figure, the manifest, then the tests (20 to 60 minutes)
+make everything                           # every result and every figure, then the fast tests (20 to 60 minutes)
 make all                                  # results/ and results/debt/ only
 make figures                              # every figure, SVG, PDF and PNG (needs rsvg-convert and the fonts of fonts/)
 make check                                # consistency checks on every table of data/
 make dependence                           # the dependence ratio in time: results/dependence/ and its figures
 make cascade                              # the default cascade in money: results/cascade/ and its figures
-make counts                               # rewrites the row counts written in the Markdown files, from data/
+make counts                               # rewrites the numbers and tables marked in the Markdown files
 make test                                 # the tests; every file of results/ against its published hash
 make test-fast                            # the tests without the recomputation of results/ (a minute)
 ```
@@ -317,9 +318,9 @@ that decide. The result, [`results/tables/flows_nature.csv`](results/tables/flow
   states the duration, `end_date` when it gives the end date, `default` for the study's five years when neither is
   known.
 
-Among the current flows, mid reading, a yearly amount counted one year, $634 billion is paid, $2,773 billion
-committed and $218 billion announced. A ceiling (“up to”) holds $545 billion of these amounts, an estimate (“≈”)
-$2,061 billion and yearly flows $381 billion. `results/measures.json` keeps these sums under `amount_nature`.
+Among the current flows, mid reading, a yearly amount counted one year, $<!-- n:results/measures.json:amount_nature.by_nature_bn.paid|int -->905<!-- /n --> billion is paid, $<!-- n:results/measures.json:amount_nature.by_nature_bn.committed|int -->3,099<!-- /n --> billion
+committed and $<!-- n:results/measures.json:amount_nature.by_nature_bn.announced|int -->214<!-- /n --> billion announced. A ceiling (“up to”) holds $<!-- n:results/measures.json:amount_nature.ceiling_bn|int -->731<!-- /n --> billion of these amounts, an estimate (“≈”)
+$<!-- n:results/measures.json:amount_nature.estimated_bn|int -->2,520<!-- /n --> billion and yearly flows $<!-- n:results/measures.json:amount_nature.yearly_bn|int -->672<!-- /n --> billion. `results/measures.json` keeps these sums under `amount_nature`.
 
 The measures and the cascade read every published duration and every published end date. A promise with neither a
 duration nor an end date takes each calculation's convention: five years in the cascade, three, five or eight in

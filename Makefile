@@ -21,16 +21,19 @@ figures:  ; $(PY) -m csai.figures && $(PY) -m csai.figmobile && $(PY) tools/tidy
 maps:     ; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$(MAPS_ROOT):$(MAPS_FIGURES_ROOT)" $(PY) tools/maps.py "$(MAPS_ROOT)" "$(MAPS_DATE)"
 extra-figures: ; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$(MAPS_FIGURES_ROOT)" $(PY) tools/extra_figures.py "$(MAPS_FIGURES_ROOT)" "$(MAPS_DATE)"
 all-figures: figures maps extra-figures
-refresh:  everything maps extra-figures counts
+# refresh rewrites the counts of the documents before the tests, which compare them with data/ and results/
+refresh:  check all dependence cascade figures maps extra-figures counts test-fast
 evidence: ; $(PY) tools/evidence_tables.py
 check:    ; $(PY) tools/check_data.py
-# counts rewrites the row counts marked <!-- n:KEY -->…<!-- /n --> in the Markdown documents, from data/
+# counts rewrites the numbers marked <!-- n:KEY -->…<!-- /n --> and the tables marked <!-- table:NAME --> in the
+# Markdown documents, from data/ and results/
 counts:   ; $(PY) tools/doc_counts.py $(wildcard *.md)
-test:     ; $(PY) -m pytest -q -m "not slow" tests
+# test runs every test, the recomputation of every result against tests/results.sha256 included (the daily CI)
+test:     ; $(PY) -m pytest -q tests
 # test-fast skips the tests marked slow (the recomputation of every result): the CI of every push runs it
 test-fast: ; $(PY) -m pytest -q -m "not slow" tests
-# verify runs the full suite including slow reproducibility against tests/results.sha256
-verify:   ; $(PY) -m pytest -q tests
+# verify is another name for test
+verify:   test
 # manifest rewrites tests/results.sha256, after a change of results that is meant
 manifest: ; $(PY) tests/test_results_unchanged.py
 lint:     ; $(PY) -m ruff check src tests tools

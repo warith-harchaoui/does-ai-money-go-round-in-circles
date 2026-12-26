@@ -5,7 +5,7 @@
 Pour chaque mesure de l'étude, cette note donne la formule, les hypothèses et un exemple chiffré sur des lignes
 réelles de `data/`. Elle décrit ensuite comment les données ont été réunies. Les définitions viennent du code de
 `src/csai/`, qui fait foi quand les deux divergent. [REGLES.md](REGLES.md) donne les règles de comptage, qui
-décident de ce qui devient une ligne. Les tables sont gelées au 20 décembre 2026.
+décident de ce qui devient une ligne. Les tables reflètent la mise à jour du recensement du 22 décembre 2026.
 
 ## Les mots de la note
 

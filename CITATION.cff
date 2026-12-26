@@ -2,8 +2,9 @@ cff-version: 1.2.0
 message: "If you use these data, results or figures, please cite them as below."
 title: "Does AI money go round in circles?"
 abstract: >-
-  A sourced census of the money flows (purchases, investments, public money, debt) among 732 companies that make or buy
-  AI in 40 countries and the governments that fund them, frozen on 20 December 2026. The code shipped with it measures
+  A sourced census of the money flows (purchases, investments, public money, debt) among 1,328 companies and funds that
+  make, buy or finance AI in 55 countries and the governments that fund them, as of the census update of
+  22 December 2026. The code shipped with it measures
   how much of that money goes round in circles and how much rests on two AI labs. It also measures how long each company
   would take to recover from losing a supplier or a client and which sellers a lab's default would bring down. The
   figures drawn from it come in English and French.

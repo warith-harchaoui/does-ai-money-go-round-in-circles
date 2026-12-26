@@ -9,9 +9,22 @@ A count is marked with two HTML comments, invisible once the Markdown is rendere
     <!-- n:nodes -->732<!-- /n --> companies
     <!-- n:data/debt/lenders.csv -->78<!-- /n --> lenders
 
-The key is either a name of ``COUNTS`` (a count that needs a filter, such as the current flows) or a path, relative to
-the repository root, of a CSV file whose data rows are counted. French documents (``FRENCH``) group thousands with a
-narrow no-break space (U+202F), English ones with a comma.
+The key is a name of ``COUNTS`` (a count that needs a filter, such as the current flows), a name of ``COUNTS`` with
+an argument after a colon (``nodes_in:usa``, ``proof_pct:reported``), a path, relative to the repository root, of a
+CSV file whose data rows are counted, or a value of a result file followed by a format::
+
+    <!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,693<!-- /n --> billion
+    <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->%
+
+The formats are ``int`` (rounded to a whole number), ``pct`` (a share written as a percentage with one decimal) and
+``pct0`` (a whole percentage). French documents (``FRENCH``) group thousands with a narrow no-break space (U+202F) and
+write a decimal comma, English ones group with a comma and write a decimal point.
+
+A table is marked the same way, on lines of its own; ``TABLES`` names the tables the script rebuilds::
+
+    <!-- table:zones -->
+    | study zone | flows | ...
+    <!-- /table -->
 
 Author
 ------
@@ -28,6 +41,7 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import argparse
+import json
 import re
 import sys
 from collections.abc import Callable
@@ -42,6 +56,12 @@ DATA = ROOT / "data"
 FRENCH = {"DICTIONNAIRE.md", "LISEZMOI.md", "METHODE.md", "REGLES.md", "JOURNAL.md"}
 # A marked number: the key, then the number as written, up to the closing comment.
 MARK = re.compile(r"<!-- n:([^ ]+) -->(.*?)<!-- /n -->")
+# A marked table: its name, then the lines of the table, up to the closing comment.
+TABLE = re.compile(r"(<!-- table:([a-z_]+) -->\n)(.*?)(<!-- /table -->)", re.DOTALL)
+# Sources filed with a market regulator or a stock exchange, read in the domain of a flow's source_url.
+FILING = re.compile(r"sec\.gov|cninfo\.com\.cn|hkexnews\.hk|edinet-fsa\.go\.jp|kind\.krx\.co\.kr|dart\.fss\.or\.kr|"
+                    r"twse\.com\.tw|saudiexchange\.sa|tase\.co\.il|szse\.cn|sse\.com\.cn|sgx\.com|asx\.com\.au|"
+                    r"nseindia\.com|bseindia\.com|sedarplus\.ca")
 
 
 def _csv(name: str) -> pd.DataFrame:
@@ -69,51 +89,154 @@ COUNTS: dict[str, Callable[[], int]] = {
     "debt_tranches": lambda: len(_csv("debt/tranches.csv")),
     # companies of nodes.csv that no flow between companies names
     "nodes_without_flows": lambda: len(set(_csv("nodes.csv").id) - _named(_csv("flows_companies.csv"))),
+    "countries": lambda: _csv("nodes.csv").country.nunique(),
+    "zones": lambda: _csv("nodes.csv").region.nunique(),
+    # flows between companies whose source is an SEC filing
+    "flows_sec": lambda: int(_csv("flows_companies.csv").source_url.fillna("").str.contains(r"sec\.gov").sum()),
 }
 
+# Counts that take an argument after a colon, by key: the companies of one study zone, the share (in %) of the flows
+# between companies with one proof status (reported, estimated, undisclosed).
+COUNTS_OF: dict[str, Callable[[str], float]] = {
+    "nodes_in": lambda zone: int((_csv("nodes.csv").region == zone).sum()),
+    "proof_pct": lambda proof: 100 * (_csv("flows_companies.csv").proof == proof).mean(),
+}
 
-def count(key: str) -> int:
-    """Return the count a key stands for.
+# Rows of the table of study zones, in the order of the documents: the regions of nodes.csv each row gathers, then its
+# label in English and in French. A row without any flow is left out.
+ZONES = [
+    (("usa",), "United States", "États-Unis"),
+    (("chine",), "China", "Chine"),
+    (("europe",), "Europe", "Europe"),
+    (("japon",), "Japan", "Japon"),
+    (("taiwan",), "Taiwan", "Taïwan"),
+    (("coree",), "South Korea", "Corée du Sud"),
+    (("inde",), "India", "Inde"),
+    (("israel",), "Israel", "Israël"),
+    (("canada",), "Canada", "Canada"),
+    (("golfe",), "Gulf", "Golfe"),
+    (("singapour",), "Singapore", "Singapour"),
+    (("asie_sud_est",), "Southeast Asia", "Asie du Sud-Est"),
+    (("australie",), "Australia and New Zealand", "Australie et Nouvelle-Zélande"),
+    (("amerique_latine",), "Latin America", "Amérique latine"),
+    (("russie", "turquie"), "Russia, Turkey", "Russie, Turquie"),
+    (("asie_sud",), "South Asia", "Asie du Sud"),
+    (("moyen_orient",), "Middle East and Central Asia", "Moyen-Orient et Asie centrale"),
+    (("afrique",), "Africa", "Afrique"),
+]
+
+
+def _result(ref: str) -> float:
+    """Read one value of a result file, such as ``results/measures.json:deterministic.H1_mid.total_purchases``."""
+    path, _, dotted = ref.partition(":")
+    value = json.loads((ROOT / path).read_text(encoding="utf-8"))
+    for part in dotted.split("."):
+        value = value[part]
+    return float(value)
+
+
+def count(key: str) -> float:
+    """Return the number a key stands for.
 
     Parameters
     ----------
     key : str
-        A name of ``COUNTS``, or a CSV path relative to the repository root (``data/debt/lenders.csv``).
+        A name of ``COUNTS``, a name of ``COUNTS_OF`` with its argument (``nodes_in:usa``), a CSV path relative to the
+        repository root (``data/debt/lenders.csv``) or a JSON path followed by the keys of a value
+        (``results/debt.json:totals.ai_debt.mid``), without the format.
 
     Returns
     -------
-    int
-        The count; for a path, the number of data rows of the file.
+    float
+        The number; for a CSV path, the number of data rows of the file.
 
     Raises
     ------
     KeyError
-        When the key is neither a name of ``COUNTS`` nor an existing CSV file.
+        When the key names no count, no CSV file and no value of a JSON file.
     """
     if key in COUNTS:
         return COUNTS[key]()
-    path = ROOT / key
+    name, _, arg = key.partition(":")
+    if name in COUNTS_OF and arg:
+        return COUNTS_OF[name](arg)
+    path = ROOT / name
     if path.suffix == ".csv" and path.is_file():
         return len(pd.read_csv(path))
+    if path.suffix == ".json" and path.is_file() and arg:
+        return _result(key)
     raise KeyError(f"unknown count key {key!r}")
 
 
-def fmt(n: int, french: bool) -> str:
-    """Write a count with its thousands grouped.
+def fmt(n: float, french: bool, kind: str = "int") -> str:
+    """Write a number with its thousands grouped, the way a format asks.
 
     Parameters
     ----------
-    n : int
-        The count.
+    n : float
+        The number; a share (between 0 and 1) for the formats ``pct`` and ``pct0``.
     french : bool
-        True for a narrow no-break space (U+202F) between groups, False for a comma.
+        True for a narrow no-break space (U+202F) between groups and a decimal comma, False for a comma and a point.
+    kind : str
+        ``int`` rounds to a whole number, ``pct`` writes a share in % with one decimal, ``pct0`` a whole percentage.
 
     Returns
     -------
     str
-        For instance ``1 503`` (French) or ``1,503`` (English).
+        For instance ``1 503`` (French) or ``1,503`` (English); ``5,6`` or ``5.6`` for a share of 0.056 under
+        ``pct``.
     """
-    return f"{n:,}".replace(",", " " if french else ",")
+    if kind == "pct":
+        text = f"{100 * n:,.1f}"
+    elif kind == "pct0":
+        text = f"{round(100 * n):,}"
+    else:
+        text = f"{round(n):,}"
+    if not french:
+        return text
+    return text.replace(",", "\u202f").replace(".", ",")
+
+
+def zones_table(french: bool) -> str:
+    """Build the table of study zones: per zone, its flows and their shares by proof status and by filed source.
+
+    A flow between companies counts in the zone of its payer and in that of its payee, read in ``nodes.csv``; a flow
+    inside one zone counts once. Shares are of numbers of flows. The last row covers every flow once.
+
+    Parameters
+    ----------
+    french : bool
+        True for the French headers, labels and number format.
+
+    Returns
+    -------
+    str
+        The Markdown table, one line per row, ending with a newline.
+    """
+    flows, region = _csv("flows_companies.csv"), _csv("nodes.csv").set_index("id").region
+    flows["filed"] = flows.source_url.fillna("").str.contains(FILING)
+    pct = "\u00a0%" if french else "%"
+
+    def row(label: str, sub: pd.DataFrame, bold: bool = False) -> str:
+        shares = [(sub.proof == p).mean() for p in ("reported", "estimated", "undisclosed")] + [sub.filed.mean()]
+        cells = [fmt(len(sub), french)] + [fmt(x, french, "pct0") + pct for x in shares]
+        if bold:
+            label, cells = f"**{label}**", [f"**{c}**" for c in cells]
+        return "| " + " | ".join([label, *cells]) + " |"
+
+    head = (["| zone d'étude | flux | publié | estimé | non communiqué | source déposée |"] if french else
+            ["| study zone | flows | published | estimated | not disclosed | source is a filing |"])
+    lines = [*head, "|---|---|---|---|---|---|"]
+    for regions, en, fr in ZONES:
+        sub = flows[flows.source.map(region).isin(regions) | flows.target.map(region).isin(regions)]
+        if len(sub):
+            lines.append(row(fr if french else en, sub))
+    lines.append(row("tous les flux" if french else "all flows", flows, bold=True))
+    return "\n".join(lines) + "\n"
+
+
+# Tables rebuilt from the disk, by name.
+TABLES: dict[str, Callable[[bool], str]] = {"zones": zones_table}
 
 
 def rewrite(text: str, french: bool) -> tuple[str, list[tuple[str, str, str]]]:
@@ -139,12 +262,20 @@ def rewrite(text: str, french: bool) -> tuple[str, list[tuple[str, str, str]]]:
     def sub(m: re.Match) -> str:
         key, written = m.group(1), m.group(2)
         if key not in cache:
-            cache[key] = fmt(count(key), french)
+            name, _, kind = key.partition("|")
+            cache[key] = fmt(count(name), french, kind or "int")
         if written != cache[key]:
             changes.append((key, written, cache[key]))
         return f"<!-- n:{key} -->{cache[key]}<!-- /n -->"
 
-    return MARK.sub(sub, text), changes
+    def table(m: re.Match) -> str:
+        name, written = m.group(2), m.group(3)
+        now = TABLES[name](french)
+        if written != now:
+            changes.append((f"table:{name}", f"{written.count(chr(10))} lines", f"{now.count(chr(10))} lines"))
+        return m.group(1) + now + m.group(4)
+
+    return TABLE.sub(table, MARK.sub(sub, text)), changes
 
 
 def is_french(path: Path) -> bool:

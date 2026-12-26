@@ -5,16 +5,21 @@ on:
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
+# a second full run waits for the first instead of computing alongside it
+concurrency:
+  group: full
+  cancel-in-progress: false
 jobs:
   full:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt pytest
+      - run: pip install -r requirements.txt pytest==9.1.1
       - run: make check
       - run: make all
       - name: the nature of the amounts is classified as reviewed, and every result keeps its published hash
