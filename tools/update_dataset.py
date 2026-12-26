@@ -3,6 +3,9 @@
 Usage:
     python3 tools/update_dataset.py updates/2027-01          # dry-run (reads only, prints summary)
     python3 tools/update_dataset.py updates/2027-01 --apply  # writes to data/ and runs check_data.py
+
+When ``check_data.py`` fails after ``--apply`` on ``data/``, the tables written are put back as they were and the
+script exits with the status of the check.
 """
 from __future__ import annotations
 
@@ -11,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pandas as pd
@@ -67,8 +71,10 @@ def _sync_flow_metadata(fc: pd.DataFrame, nodes: pd.DataFrame) -> None:
         if tgt in nd.index:
             fc.at[i, "target_region"] = nd.at[tgt, "region"]
             fc.at[i, "target_layer"] = nd.at[tgt, "layer"]
-        if src in nd.index and tgt in nd.index:
-            fc.at[i, "cross_border"] = "True" if nd.at[src, "country"] != nd.at[tgt, "country"] else "False"
+        if src in nd.index and tgt in nd.index and not str(fc.at[i, "cross_border"]).strip():
+            # a flow crosses a border when its two companies sit in different study zones, the rule check_data
+            # applies; a flag the batch writes is kept, since it sometimes follows the entity that signs
+            fc.at[i, "cross_border"] = "True" if nd.at[src, "region"] != nd.at[tgt, "region"] else "False"
         fc.at[i, "current"] = "True" if fc.at[i, "status"] in CURRENT else "False"
 
 
@@ -255,11 +261,22 @@ def main() -> None:
     parser.add_argument("--apply", action="store_true", help="Write changes to disk (default is dry-run)")
     args = parser.parse_args()
 
-    summary = apply_update(args.batch_dir, args.data_dir, apply=args.apply)
-    mode = "APPLIED" if args.apply else "DRY-RUN"
-    print(f"[{mode}] {args.batch_dir}: {summary}")
-    if args.apply and args.data_dir.resolve() == (ROOT / "data").resolve():
-        subprocess.run([sys.executable, str(ROOT / "tools" / "check_data.py")], cwd=ROOT, check=True)
+    checked = args.apply and args.data_dir.resolve() == (ROOT / "data").resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        # a copy of data/ before writing, put back when the check fails
+        backup = Path(tmp) / "data"
+        if checked:
+            shutil.copytree(args.data_dir, backup)
+        summary = apply_update(args.batch_dir, args.data_dir, apply=args.apply)
+        mode = "APPLIED" if args.apply else "DRY-RUN"
+        print(f"[{mode}] {args.batch_dir}: {summary}")
+        if checked:
+            res = subprocess.run([sys.executable, str(ROOT / "tools" / "check_data.py")], cwd=ROOT, check=False)
+            if res.returncode:
+                shutil.rmtree(args.data_dir)
+                shutil.copytree(backup, args.data_dir)
+                print("check_data.py failed: data/ is back as it was before the update", file=sys.stderr)
+                sys.exit(res.returncode)
 
 
 if __name__ == "__main__":

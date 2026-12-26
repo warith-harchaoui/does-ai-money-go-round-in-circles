@@ -118,3 +118,24 @@ def test_study_date_env_override(monkeypatch):
     monkeypatch.delenv("CSAI_STUDY_DATE", raising=False)
     importlib.reload(conv)
     assert conv.STUDY_DATE == "2026-12-20"
+
+
+def test_cross_border_follows_the_study_zones(tmp_path):
+    """A new flow between two countries of one study zone does not cross a border; a flag the batch writes is kept."""
+    data_dir = _seed_data(tmp_path)
+    batch = tmp_path / "updates_zone"
+    batch.mkdir()
+    pd.DataFrame([{
+        "id": "cerebras_ca", "label": "Cerebras CA", "role_en": "chips", "region": "usa", "role_fr": "puces",
+        "layer": "hardware", "value_measure": "valuation", "value_bn_usd": "8", "value_date": "2027-01-10",
+        "value_source_url": "https://example.com", "country": "canada", "country_en": "Canada",
+    }]).to_csv(batch / "nodes_new.csv", index=False)
+    row = {"source": "cerebras_ca", "target": "nvidia", "kind": "purchase", "amount_text_en": "1",
+           "amount_text_fr": "1", "year": "2027", "date": "2027-01-15", "date_kind": "announced",
+           "date_source_url": "https://example.com", "status": "active", "confidence": "high",
+           "source_url": "https://example.com"}
+    pd.DataFrame([{**row, "flow_id": "TMP_1"}, {**row, "flow_id": "TMP_2", "cross_border": "True"}]).to_csv(
+        batch / "flows_companies.csv", index=False)
+    update_dataset.apply_update(batch, data_dir, apply=True)
+    fc = pd.read_csv(data_dir / "flows_companies.csv").set_index("flow_id")
+    assert list(fc.loc[["C2", "C3"], "cross_border"].astype(str)) == ["False", "True"]

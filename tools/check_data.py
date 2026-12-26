@@ -198,6 +198,11 @@ def flows(path: str, actor_cols: tuple[str, ...]) -> None:
             check(a[k] == getattr(r, k), f"{path}: {r.flow_id} {k} differs from its amount text")
         for k in ("disclosed", "partial"):
             check(str(bool(a[k])) == str(getattr(r, k)), f"{path}: {r.flow_id} {k} differs from its amount text")
+    # Rule 58: an estimate gives a range. An estimate written as one figure ("≈ 2") is a warning, not a failure,
+    # until each is reopened.
+    point = f[(f.proof == "estimated") & (f.bound == "exact")]
+    if len(point):
+        warnings.append(f"{path}: {len(point)} estimates without a range (rule 58), such as {list(point.flow_id)[:10]}")
     print(f"{path}: {len(f)} rows checked")
 
 
