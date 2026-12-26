@@ -195,7 +195,7 @@ def yearly(f: dict) -> tuple[float, dict, str]:
     years = [(k, x) for k, x in f.items() if 350 <= (day(k[1]) - day(k[0])).days <= 380]
     if not years:
         raise ValueError("neither four consecutive quarters nor a fiscal year are filed")
-    k, x = max(years, key=lambda kx: kx[0][1])
+    _, x = max(years, key=lambda kx: kx[0][1])
     return x["val"], x, "last fiscal year"
 
 
@@ -246,7 +246,7 @@ def filed_elsewhere() -> list[dict]:
         for r in csv.DictReader(fh):
             # US dollars per unit at the period end, then millions to billions
             k = dbt.usd_per_unit(fx, r["currency"], r["period_end"]) / 1e3
-            bn = lambda col: round(float(r[col]) * k, 3)
+            bn = lambda col, r=r, k=k: round(float(r[col]) * k, 3)
             rows.append({"company": r["company"], "filer": r["filer"], "period_end": r["period_end"], "span": r["span"],
                          "revenue_bn": bn("revenue_m"), "ocf_bn": bn("ocf_m"), "cash_bn": bn("cash_m"),
                          "liquidity_bn": bn("liquidity_m") if r["liquidity_m"] else bn("cash_m"),
@@ -276,7 +276,7 @@ def main() -> None:
         found = total_revenue(g)
         if found is None:
             raise ValueError(f"{fname}: no revenue concept filed ({', '.join(REVENUE)})")
-        rev, xr, span = found
+        rev, _, _ = found
         # the revenue's span is not written: period_end and span come from the operating cash flow
         f_ocf = facts(g, OCF)
         if not f_ocf:

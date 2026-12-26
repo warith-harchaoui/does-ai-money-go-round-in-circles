@@ -59,33 +59,33 @@ CIK = {"coreweave": 1769628, "applied_digital": 1144879, "core_scientific": 1839
 REVENUE = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"]
 # sellers left out, with the reason in English and in French, and the page read for it (empty when none)
 NOT_COVERED = {
-    "hut8": ("Q3 2026 operating income (318 M) carries bitcoin gains larger than revenue (71 M), so monthly "
+    "hut8": (("Q3 2026 operating income (318 M) carries bitcoin gains larger than revenue (71 M), so monthly "
              "expenses cannot be read; no lease receivable is tagged; its AI leases (about 26.6 bn of base-term "
-             "contract value) have not commenced, the first data hall at River Bend being due in Q2 2027",
-             "le résultat d'exploitation du troisième trimestre 2026 (318 M) porte des gains en bitcoin supérieurs "
+             "contract value) have not commenced, the first data hall at River Bend being due in Q2 2027"),
+             ("le résultat d'exploitation du troisième trimestre 2026 (318 M) porte des gains en bitcoin supérieurs "
              "aux recettes (71 M) : les dépenses mensuelles ne se lisent pas ; aucun loyer à recevoir n'est balisé ; "
              "ses baux d'IA (environ 26,6 Md de valeur contractuelle sur la durée de base) n'ont pas commencé, la "
-             "première salle de River Bend étant attendue au deuxième trimestre 2027",
+             "première salle de River Bend étant attendue au deuxième trimestre 2027"),
              "https://investingnews.com/hut-8-reports-third-quarter-2026-results/"),
 }
 # sellers read by hand from a filing, amounts in billions of US dollars over ``period_months`` (decision 85)
 BY_HAND = {
-    "nebius": dict(period_end="2026-09-30", form="6-K", period_months=3, cash=7.4256, revenue=0.9808,
-                   expenses=0.9304, backlog=38.7, backlog_concept="RevenueRemainingPerformanceObligation",
-                   accession="0001104659-26-126238",
-                   source_url="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm"),
+    "nebius": {"period_end": "2026-09-30", "form": "6-K", "period_months": 3, "cash": 7.4256, "revenue": 0.9808,
+                   "expenses": 0.9304, "backlog": 38.7, "backlog_concept": "RevenueRemainingPerformanceObligation",
+                   "accession": "0001104659-26-126238",
+                   "source_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm"},
     # six months to 30 June 2026; the unaudited cash estimated at 30 September (3.58 bn) is left out
-    "nscale": dict(period_end="2026-06-30", form="S-1/A", period_months=6, cash=1.4784, revenue=0.1406,
-                   expenses=0.1406 + 0.492, backlog=56.4, backlog_concept="RevenueRemainingPerformanceObligation",
-                   accession="0001193125-26-458722",
-                   source_url="https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"),
+    "nscale": {"period_end": "2026-06-30", "form": "S-1/A", "period_months": 6, "cash": 1.4784, "revenue": 0.1406,
+                   "expenses": 0.1406 + 0.492, "backlog": 56.4, "backlog_concept": "RevenueRemainingPerformanceObligation",
+                   "accession": "0001193125-26-458722",
+                   "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"},
     # the data-center segment alone; it has no cash of its own in the filing, so its cash counts as zero (the
     # group's cash also serves trading), and 75.4 M of notes interest charged to the segment stays out of expenses,
     # as for every seller
-    "galaxy": dict(period_end="2026-09-30", form="10-Q", period_months=3, cash=0.0, revenue=0.088995,
-                   expenses=0.038359, backlog=4.684354, backlog_concept="LessorOperatingLeasePaymentsToBeReceived",
-                   accession="0001859392-26-000112",
-                   source_url="https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm"),
+    "galaxy": {"period_end": "2026-09-30", "form": "10-Q", "period_months": 3, "cash": 0.0, "revenue": 0.088995,
+                   "expenses": 0.038359, "backlog": 4.684354, "backlog_concept": "LessorOperatingLeasePaymentsToBeReceived",
+                   "accession": "0001859392-26-000112",
+                   "source_url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm"},
 }
 # customer prepayments a seller must refund within a year, taken out of its cash: bn USD, source
 REFUNDS = {"oracle": (6.5, "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm")}
@@ -107,8 +107,8 @@ CONTRACT = {
     "A81": (5.0, None, "200 MW at Polaris Forge 2 over 15 years (A81)"),
     "C1214": (7.5, None, "300 MW at Delta Forge 1, 7.5 over about 15 years, signed in April 2026 (C1214)"),
     "C207": (4.5, 4.5, "multiyear agreement signed in April 2026, capacity online from late 2026 (C207)"),
-    "C253": (14.9, 2.9, "firm part 2.9 + 12, the option up to 15 left out; only the 2.9 of November 2025 precede "
-                        "the 20-F's year end (C253)"),
+    "C253": (14.9, 2.9, ("firm part 2.9 + 12, the option up to 15 left out; only the 2.9 of November 2025 precede "
+                        "the 20-F's year end (C253)")),
 }
 # horizon of a yearly purchase whose term is not published: the study's five years (DATA_DICTIONARY, horizon_source)
 DEFAULT_YEARS = 5
@@ -230,25 +230,25 @@ def main() -> None:
         # backlog: remaining performance obligations or lease payments still to be received, whichever is larger
         back = max([b for b in (rpo, lease) if b], key=lambda b: b["val"])
         url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{rev['accn'].replace('-', '')}/"
-        rows.append(dict(
+        rows.append({
             # durations in months; amounts in billions of US dollars
-            vendor=co, covered="yes", period_end=rev["end"], form=rev["form"], period_months=n,
-            cash_months=round(cash["val"] / monthly_exp, 1), backlog_months=round(back["val"] / monthly_rev, 1),
-            backlog_concept=back["concept"], cash_bn=round(cash["val"] / 1e9, 3),
-            monthly_expenses_bn=round(monthly_exp / 1e9, 3), monthly_revenue_bn=round(monthly_rev / 1e9, 3),
-            backlog_bn=round(back["val"] / 1e9, 3), accession=rev["accn"], source_url=url,
-            reason_en="", reason_fr=""))
+            "vendor": co, "covered": "yes", "period_end": rev["end"], "form": rev["form"], "period_months": n,
+            "cash_months": round(cash["val"] / monthly_exp, 1), "backlog_months": round(back["val"] / monthly_rev, 1),
+            "backlog_concept": back["concept"], "cash_bn": round(cash["val"] / 1e9, 3),
+            "monthly_expenses_bn": round(monthly_exp / 1e9, 3), "monthly_revenue_bn": round(monthly_rev / 1e9, 3),
+            "backlog_bn": round(back["val"] / 1e9, 3), "accession": rev["accn"], "source_url": url,
+            "reason_en": "", "reason_fr": ""})
     for co, h in BY_HAND.items():
         n = h["period_months"]
-        rows.append(dict(
-            vendor=co, covered="yes", period_end=h["period_end"], form=h["form"], period_months=n,
-            cash_months=round(h["cash"] / (h["expenses"] / n), 1), backlog_months=round(h["backlog"] / (h["revenue"] / n), 1),
-            backlog_concept=h["backlog_concept"], cash_bn=round(h["cash"], 3),
-            monthly_expenses_bn=round(h["expenses"] / n, 3), monthly_revenue_bn=round(h["revenue"] / n, 3),
-            backlog_bn=round(h["backlog"], 3), accession=h["accession"], source_url=h["source_url"],
-            reason_en="", reason_fr=""))
+        rows.append({
+            "vendor": co, "covered": "yes", "period_end": h["period_end"], "form": h["form"], "period_months": n,
+            "cash_months": round(h["cash"] / (h["expenses"] / n), 1), "backlog_months": round(h["backlog"] / (h["revenue"] / n), 1),
+            "backlog_concept": h["backlog_concept"], "cash_bn": round(h["cash"], 3),
+            "monthly_expenses_bn": round(h["expenses"] / n, 3), "monthly_revenue_bn": round(h["revenue"] / n, 3),
+            "backlog_bn": round(h["backlog"], 3), "accession": h["accession"], "source_url": h["source_url"],
+            "reason_en": "", "reason_fr": ""})
     for co, (en, fr, url) in NOT_COVERED.items():
-        rows.append(dict(vendor=co, covered="no", source_url=url, reason_en=en, reason_fr=fr))
+        rows.append({"vendor": co, "covered": "no", "source_url": url, "reason_en": en, "reason_fr": fr})
     cols = list(rows[0])
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
@@ -329,25 +329,25 @@ def allocate(vend: list[dict]) -> list[dict]:
                 src.append(note)
                 ids.append(f["flow_id"])
             if ids:
-                known.append(dict(buyer=buyer, seller=seller, allocation_rule="contract", contract_bn=round(total, 3),
+                known.append({"buyer": buyer, "seller": seller, "allocation_rule": "contract", "contract_bn": round(total, 3),
                                   # bounded by the backlog: a client never takes away more than the seller holds
-                                  revenue_share="", lost_backlog_bn=round(min(todo, b), 3),
-                                  whole_amount="yes" if whole else "no", allocation_source="; ".join(src)))
+                                  "revenue_share": "", "lost_backlog_bn": round(min(todo, b), 3),
+                                  "whole_amount": "yes" if whole else "no", "allocation_source": "; ".join(src)})
             # rule 2, revenue_share: the client's published share of revenue applied to the backlog
             elif (buyer, seller) in REVENUE_SHARE:
                 sh, note = REVENUE_SHARE[(buyer, seller)]
-                known.append(dict(buyer=buyer, seller=seller, allocation_rule="revenue_share", contract_bn="",
-                                  revenue_share=sh, lost_backlog_bn=round(sh * b, 3), whole_amount="",
-                                  allocation_source=note))
+                known.append({"buyer": buyer, "seller": seller, "allocation_rule": "revenue_share", "contract_bn": "",
+                                  "revenue_share": sh, "lost_backlog_bn": round(sh * b, 3), "whole_amount": "",
+                                  "allocation_source": note})
             else:
                 rest.append(buyer)
         # rule 3, equal: what the first two rules leave, shared equally among the remaining clients
         left = max(b - sum(k["lost_backlog_bn"] for k in known), 0.0)
         for buyer in rest:
-            known.append(dict(buyer=buyer, seller=seller, allocation_rule="equal", contract_bn="", revenue_share="",
-                              lost_backlog_bn=round(left / len(rest), 3), whole_amount="",
-                              allocation_source=f"backlog left by the first two rules, shared among {len(rest)} "
-                                                f"clients"))
+            known.append({"buyer": buyer, "seller": seller, "allocation_rule": "equal", "contract_bn": "", "revenue_share": "",
+                              "lost_backlog_bn": round(left / len(rest), 3), "whole_amount": "",
+                              "allocation_source": f"backlog left by the first two rules, shared among {len(rest)} "
+                                                f"clients"})
         rows += known
     rows.sort(key=lambda r: (r["seller"], r["buyer"]))
     with ALLOC.open("w", newline="", encoding="utf-8") as fh:

@@ -241,7 +241,8 @@ def git_csv(rev: str, rel: str) -> list[dict] | None:
     list of dict or None
         The rows, or None when the file is absent at that commit.
     """
-    r = subprocess.run(["git", "show", f"{rev}:data/{rel}"], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(["git", "show", f"{rev}:data/{rel}"], cwd=ROOT, capture_output=True, text=True,
+                       check=False)
     if r.returncode:
         return None
     return list(csv.DictReader(io.StringIO(r.stdout)))
@@ -539,7 +540,7 @@ def inclusion() -> list[dict]:
                                        " ".join(r["estimation"] for r in rx)) if x)
         rule = "legacy_80" if d["legacy"] else rule_from_text(d["layer"], text_en + " " + text_fr)
         est = any(r["verdict"] == "entre_sur_estimation" for r in rx) or bool(
-            re.search(r"decision 59|décision 59|estimat", text_en + text_fr, re.I))
+            re.search(r"decision 59|décision 59|estimat", text_en + text_fr, re.IGNORECASE))
         rows.append({"id": d["id"], "inclusion_rule": rule, "inclusion_evidence_en": clean(text_en, "en"),
                      "inclusion_evidence_fr": clean(text_fr, "fr"), "estimated": str(est),
                      "source_url": first_url(c.get("notes", ""), text_en, text_fr) or d["value_source_url"]})
@@ -612,7 +613,7 @@ def excluded_dossiers() -> list[dict]:
 
 
 REOPEN = re.compile(r"à reprendre|à rouvrir|reste à reprendre|budget (de recherche )?(s'est )?épuisé|"
-                    r"budget épuisé|plafond de recherche|recherche bloquée|aucune recherche possible", re.I)
+                    r"budget épuisé|plafond de recherche|recherche bloquée|aucune recherche possible", re.IGNORECASE)
 
 
 def excluded() -> list[dict]:
@@ -812,7 +813,7 @@ def history(rel: str) -> list[tuple[str, str, dict]]:
     """
     col = next(c for r_, c, _ in TABLES.values() if r_ == rel)
     revs = subprocess.run(["git", "rev-list", "--reverse", f"{BASE}^..HEAD", "--", f"data/{rel}"], cwd=ROOT,
-                          capture_output=True, text=True).stdout.split()
+                          capture_output=True, text=True, check=True).stdout.split()
     if BASE not in [r[:7] for r in revs]:
         revs = [BASE] + revs
     out = []
@@ -821,7 +822,7 @@ def history(rel: str) -> list[tuple[str, str, dict]]:
         if rows is None:
             continue
         day = subprocess.run(["git", "show", "-s", "--format=%ad", "--date=short", rev], cwd=ROOT,
-                             capture_output=True, text=True).stdout.strip()
+                             capture_output=True, text=True, check=True).stdout.strip()
         out.append((rev, day, {r[col]: r for r in rows}))
     out.append(("worktree", "2026-12-20", {r[col]: r for r in read(DATA / rel)}))
     return out
@@ -848,7 +849,7 @@ def errata() -> list[dict]:
         for e in read(ENR / lot / "edits.csv"):
             if e["file"] not in TABLES:
                 continue
-            rel, col, ident = TABLES[e["file"]]
+            rel, _, ident = TABLES[e["file"]]
             g = "row" if e["column"] == "_supprimer" else group_of(e["column"], e["file"])
             if not g:
                 continue
@@ -905,8 +906,7 @@ def main() -> None:
         out.mkdir(parents=True, exist_ok=True)
         for name, items in (("inclusion", inclusion_dossiers()), ("excluded", excluded_dossiers())):
             with open(out / f"{name}.jsonl", "w", encoding="utf-8") as f:
-                for d in items:
-                    f.write(json.dumps(d, ensure_ascii=False) + "\n")
+                f.writelines(json.dumps(d, ensure_ascii=False) + "\n" for d in items)
             print(f"{out}/{name}.jsonl: {len(items)} dossiers")
         return
     write("inclusion.csv", ["id", "inclusion_rule", "inclusion_evidence_en", "inclusion_evidence_fr", "estimated",

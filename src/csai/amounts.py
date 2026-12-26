@@ -55,7 +55,7 @@ __license__ = "BSD-3-Clause"
 
 import math
 import re
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 
 # Value of every field of an undisclosed amount: NaN, never 0, so that a sum over flows shows the gap until the caller
 # decides to count it as 0.
@@ -186,11 +186,11 @@ def _part(p: str) -> tuple[dict, str, str, bool]:
     p = p.strip().replace("†", "").replace("‡", "").strip()
     # Undisclosed part: « n.d. » (not disclosed), « n.p. » (its French spelling) or « share of X » / « part de X »
     # (a share of a total whose dollar value is not given). The part adds no value and makes the whole amount partial.
-    if re.fullmatch(r"(n\.\s?[dp]\.?|share of \d+(?:[.,]\d+)?|part de \d+(?:[.,]\d+)?)", p, flags=re.I):
+    if re.fullmatch(r"(n\.\s?[dp]\.?|share of \d+(?:[.,]\d+)?|part de \d+(?:[.,]\d+)?)", p, flags=re.IGNORECASE):
         return {}, "undisclosed", "partial", True
     # Form « X (up to Y) »: a headline X plus a separate high reading Y; a « /yr » or « /an » inside the parentheses
     # makes Y yearly.
-    m = re.fullmatch(r"(.+?)\s*\((?:up to|jusqu'à|jusqu’à)\s*(?:≈\s*)?" + _NUM + r"(\s*/\s?(?:yr|an))?\)", p, flags=re.I)
+    m = re.fullmatch(r"(.+?)\s*\((?:up to|jusqu'à|jusqu’à)\s*(?:≈\s*)?" + _NUM + r"(\s*/\s?(?:yr|an))?\)", p, flags=re.IGNORECASE)
     if m:  # a headline plus a separate high reading
         # Parse the headline X by recursion: it gives the low and mid readings and the proof status of the whole part.
         vals, proof, _, nd = _part(m.group(1))
@@ -210,13 +210,13 @@ def _part(p: str) -> tuple[dict, str, str, bool]:
     p = p.replace("≈", "").replace("~", "").strip()
     # Try the forms from the most specific to the plainest: ceiling, floor, range, then a bare number (exact).
     bound = "exact"
-    m = re.fullmatch(r"(?:up to|jusqu'à|jusqu’à)\s*(?:≈\s*)?" + _NUM, p, flags=re.I)
+    m = re.fullmatch(r"(?:up to|jusqu'à|jusqu’à)\s*(?:≈\s*)?" + _NUM, p, flags=re.IGNORECASE)
     if m:
         hi = _num(m.group(1))
         # Ceiling « up to X »: nothing is firm (low = 0), the headline and the face value are both X.
         lo, mid, bound = 0.0, hi, "ceiling"
     else:
-        m = re.fullmatch(r"(?:at least|over|more than|au moins|plus de)\s*(?:≈\s*)?" + _NUM, p, flags=re.I)
+        m = re.fullmatch(r"(?:at least|over|more than|au moins|plus de)\s*(?:≈\s*)?" + _NUM, p, flags=re.IGNORECASE)
         if m:
             # Floor « at least X »: X is firm and nothing documents more, so the three readings are X.
             lo = mid = hi = _num(m.group(1))
@@ -265,7 +265,7 @@ def parse(text: str) -> Amount:
     """
     # An empty cell (None or blank) and a whole-string « n.d. » or « n.p. » give the undisclosed amount: NaN everywhere.
     t = (text or "").strip()
-    if not t or re.fullmatch(r"n\.\s?[dp]\.?", t, flags=re.I):
+    if not t or re.fullmatch(r"n\.\s?[dp]\.?", t, flags=re.IGNORECASE):
         return Amount(stock_low=NAN, stock_mid=NAN, stock_high=NAN, yearly_low=NAN, yearly_mid=NAN,
                       yearly_high=NAN, disclosed=False, proof="undisclosed", bound="none")
     # Accumulate the parts into a zero amount; proofs and bounds collect the status of each disclosed part.

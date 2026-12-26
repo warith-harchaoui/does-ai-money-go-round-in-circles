@@ -1,8 +1,9 @@
 """Figure 1 : le dollar compté deux fois existe, mais il pèse peu."""
 import math
 import sys
-from svg import *
+
 from depot import N, flux, fr, pct
+from svg import *
 
 NV_OA, OA_OR, OR_NV = flux("C017"), flux("C183"), flux("C130")  # circuit : investissement, promesse, commandes
 PART = N["aller_retour"]          # participations des vendeurs chez leurs clients, sur les achats en cours
@@ -54,7 +55,6 @@ def flow(p0, ctrl, p1, amount, color, trim0=48, trim1=60):
     tip = (p1[0] - u1[0] * trim1, p1[1] - u1[1] * trim1)
     s.path(f"M{a[0]:.1f},{a[1]:.1f} Q{ctrl[0]:.1f},{ctrl[1]:.1f} {b[0]:.1f},{b[1]:.1f}",
            stroke=color, sw=sw)
-    ang = math.degrees(math.atan2(u1[1], u1[0]))
     # pointe : triangle plus large que le trait
     hw = max(sw * 0.95, 11)
     px, py = -u1[1], u1[0]
@@ -143,7 +143,7 @@ s.lines(X0 + 14, Y1 + 94,
          f"La part vaut {pct(AN3)} % avec trois ans supposés, {pct(AN8)} % avec huit."],
         size=12.5, fill=INK2)
 
-s.footer([f"Sources : relevé de {fr(N['flux'], 0)} flux, dont {fr(N['flux_en_cours'], 0)} en cours, entre {fr(N['entreprises'], 0)} entreprises au 22 décembre 2026, publié avec son code sur GitHub "
-          "(does-ai-money-go-round-in-circles) ;",
+s.footer([(f"Sources : relevé de {fr(N['flux'], 0)} flux, dont {fr(N['flux_en_cours'], 0)} en cours, entre {fr(N['entreprises'], 0)} entreprises au 22 décembre 2026, publié avec son code sur GitHub "
+          "(does-ai-money-go-round-in-circles) ;"),
           "Reuters et OpenAI pour le circuit. Épaisseur des flèches proportionnelle au montant. ≈ : estimation à partir de montants publiés."])
 s.save(sys.argv[1])

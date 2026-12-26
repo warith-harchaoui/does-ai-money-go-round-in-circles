@@ -37,10 +37,10 @@ from csai import measures as m
 def toy_flows() -> pd.DataFrame:
     """The toy network of the module docstring, one flow per row, amounts in the ``stock_mid`` column."""
     return pd.DataFrame([
-        dict(flow_id="T1", source="openai", target="oracle", kind="purchase", stock_mid=10.0, yearly_mid=0.0),
-        dict(flow_id="T2", source="openai", target="nvidia", kind="purchase", stock_mid=2.0, yearly_mid=0.0),
-        dict(flow_id="T3", source="oracle", target="nvidia", kind="purchase", stock_mid=6.0, yearly_mid=0.0),
-        dict(flow_id="T4", source="nvidia", target="openai", kind="investment", stock_mid=4.0, yearly_mid=0.0),
+        {"flow_id": "T1", "source": "openai", "target": "oracle", "kind": "purchase", "stock_mid": 10.0, "yearly_mid": 0.0},
+        {"flow_id": "T2", "source": "openai", "target": "nvidia", "kind": "purchase", "stock_mid": 2.0, "yearly_mid": 0.0},
+        {"flow_id": "T3", "source": "oracle", "target": "nvidia", "kind": "purchase", "stock_mid": 6.0, "yearly_mid": 0.0},
+        {"flow_id": "T4", "source": "nvidia", "target": "openai", "kind": "investment", "stock_mid": 4.0, "yearly_mid": 0.0},
     ])
 
 
@@ -78,7 +78,7 @@ def test_finn_toy_network():
 # ---------------------------------------------------------------- matrices, round trips, Leontief
 def test_matrices_sum_repeated_pairs():
     """Two flows between the same pair go into one cell; an undisclosed flow (NaN) counts 0."""
-    fc = pd.DataFrame(dict(source=["a", "a", "a"], target=["b", "b", "b"], kind=["purchase"] * 3))
+    fc = pd.DataFrame({"source": ["a", "a", "a"], "target": ["b", "b", "b"], "kind": ["purchase"] * 3})
     P, I = m.matrices(fc, pd.Series([1.0, 2.0, np.nan]), ["a", "b"])
     assert P[0, 1] == pytest.approx(3.0)
     assert I.sum() == 0
@@ -135,7 +135,7 @@ def test_core_toy_network():
 
 def test_value_counts_yearly_part_h_years():
     """``value`` adds the yearly part H times to the one-off part."""
-    df = pd.DataFrame(dict(stock_mid=[2.0, np.nan], yearly_mid=[1.0, np.nan]))
+    df = pd.DataFrame({"stock_mid": [2.0, np.nan], "yearly_mid": [1.0, np.nan]})
     v = m.value(df, "mid", 5)
     assert v.iloc[0] == pytest.approx(7.0)
     assert np.isnan(v.iloc[1])
@@ -144,11 +144,11 @@ def test_value_counts_yearly_part_h_years():
 # ---------------------------------------------------------------- the inventory of the companies
 def test_node_inventory():
     """Flows counted per company, a self-flow once; a value older than two years at the study date is stale."""
-    nodes = pd.DataFrame(dict(
-        id=["a", "b", "c"], label=["A", "B", "C"], layer=["models", "compute", "hardware"],
-        region=["usa"] * 3, country=["usa"] * 3, value_measure=["valuation", "market cap", "none"],
-        value_bn_usd=[1.0, 2.0, np.nan], value_date=["2024-12-19", "2024-12-20", np.nan]))
-    fc = pd.DataFrame(dict(source=["a", "a", "b"], target=["b", "a", "a"], current=[True, False, True]))
+    nodes = pd.DataFrame({
+        "id": ["a", "b", "c"], "label": ["A", "B", "C"], "layer": ["models", "compute", "hardware"],
+        "region": ["usa"] * 3, "country": ["usa"] * 3, "value_measure": ["valuation", "market cap", "none"],
+        "value_bn_usd": [1.0, 2.0, np.nan], "value_date": ["2024-12-19", "2024-12-20", np.nan]})
+    fc = pd.DataFrame({"source": ["a", "a", "b"], "target": ["b", "a", "a"], "current": [True, False, True]})
     t = m.node_inventory(nodes, fc, as_of="2026-12-20").set_index("id")
     assert t.n_flows.to_dict() == {"a": 3, "b": 2, "c": 0}
     assert t.n_flows_current.to_dict() == {"a": 2, "b": 2, "c": 0}
@@ -160,8 +160,8 @@ def test_node_inventory():
 def with_fund() -> pd.DataFrame:
     """The toy network with layers, plus a fund that puts 6 into OpenAI: money that enters from outside."""
     lay = {"openai": "models", "oracle": "compute", "nvidia": "hardware", "fund": "finance"}
-    fc = pd.concat([toy_flows(), pd.DataFrame([dict(flow_id="T5", source="fund", target="openai", kind="investment",
-                                                    stock_mid=6.0, yearly_mid=0.0)])], ignore_index=True)
+    fc = pd.concat([toy_flows(), pd.DataFrame([{"flow_id": "T5", "source": "fund", "target": "openai", "kind": "investment",
+                                                    "stock_mid": 6.0, "yearly_mid": 0.0}])], ignore_index=True)
     return fc.assign(source_layer=fc.source.map(lay), target_layer=fc.target.map(lay))
 
 
@@ -195,8 +195,8 @@ def test_layer_matrix_has_a_finance_row():
 def test_state_fund_investments():
     """A state fund's row under its vehicle counts in the finance block; a vehicle that is not a fund does not."""
     nodes = pd.DataFrame({"id": ["f", "c", "g"], "layer": ["finance", "models", "compute"]})
-    row = dict(kind="investment", current=True, direction="pays_vers_entreprise", disclosed=True,
-               stock_mid=1.0, yearly_mid=0.0)
+    row = {"kind": "investment", "current": True, "direction": "pays_vers_entreprise", "disclosed": True,
+               "stock_mid": 1.0, "yearly_mid": 0.0}
     fs = pd.DataFrame([dict(row, vehicle="f", company="c"), dict(row, vehicle="etat", company="g", stock_mid=2.0)])
     out = m.state_fund_investments(fs, nodes)
     assert out["state_fund_investments_current"] == 1

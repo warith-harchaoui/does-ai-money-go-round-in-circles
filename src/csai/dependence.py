@@ -308,9 +308,9 @@ def draws(t: dict[str, pd.DataFrame], r: pd.DataFrame, cut: set[tuple[str, str]]
         tr = _tri(rng, lo, mid, hi, N_DRAWS)
         ts = np.maximum(_logu(rng, s["t_survival_low_days"], s["t_survival_high_days"], N_DRAWS), 1.0)
         ratios[key] = tr / ts
-        rows.append(dict(dependant=x.buyer, holder=x.seller, direction="buyer_on_seller", stage=x.seller_stage,
-                         dependant_region=x.buyer_region, holder_region=x.seller_region, alternatives=alt,
-                         recovery_row=rkey, survival_row=skey, allocation_rule="", _tr=tr, _ts=ts, key=key))
+        rows.append({"dependant": x.buyer, "holder": x.seller, "direction": "buyer_on_seller", "stage": x.seller_stage,
+                         "dependant_region": x.buyer_region, "holder_region": x.seller_region, "alternatives": alt,
+                         "recovery_row": rkey, "survival_row": skey, "allocation_rule": "", "_tr": tr, "_ts": ts, "key": key})
         # seller depends on its client
         # the seller's other clients: as for ``alt``, the relation itself is taken out only when nothing is cut
         others = int(clients_by_seller.get(x.seller, 0)) - (1 if cut is None else 0)
@@ -351,14 +351,14 @@ def draws(t: dict[str, pd.DataFrame], r: pd.DataFrame, cut: set[tuple[str, str]]
             s = surv.loc[skey]
             ts = np.maximum(_logu(rng, s["t_survival_low_days"], s["t_survival_high_days"], N_DRAWS), 1.0)
         ratios[key] = tr / ts
-        rows.append(dict(dependant=x.seller, holder=x.buyer, direction="seller_on_client", stage=x.seller_stage,
-                         dependant_region=x.seller_region, holder_region=x.buyer_region, alternatives=others,
-                         recovery_row=f"seller:{x.seller_stage}", survival_row=skey, allocation_rule=arule,
-                         _tr=tr, _ts=ts, key=key))
+        rows.append({"dependant": x.seller, "holder": x.buyer, "direction": "seller_on_client", "stage": x.seller_stage,
+                         "dependant_region": x.seller_region, "holder_region": x.buyer_region, "alternatives": others,
+                         "recovery_row": f"seller:{x.seller_stage}", "survival_row": skey, "allocation_rule": arule,
+                         "_tr": tr, "_ts": ts, "key": key})
     # statistics of each row's draws: medians in days, quantiles of the ratio, order of magnitude, deprivation, share of
     # draws exposed
     d = pd.DataFrame(rows)
-    q = lambda col, p: d[col].map(lambda a: float(np.percentile(a, p)))  # noqa: E731
+    q = lambda col, p: d[col].map(lambda a: float(np.percentile(a, p)))
     d["t_recovery_p50_days"] = q("_tr", 50)
     d["t_survival_p50_days"] = q("_ts", 50)
     rr = d["key"].map(ratios)
@@ -417,18 +417,18 @@ def stress(t: dict[str, pd.DataFrame], r: pd.DataFrame, d: pd.DataFrame) -> pd.D
         detail.append(s.assign(scenario=name)[["scenario", "dependant", "holder", "direction", "stage",
                                                 "alternatives", "t_survival_p50_days", "t_recovery_p50_days",
                                                 "ratio_p50", "deprivation_p50_days"]])
-        out.append(dict(
-            scenario=name, description=SCENARIOS[name], relations_cut=int(len(s)),
-            dependants=", ".join(sorted(s["dependant"].unique())),
+        out.append({
+            "scenario": name, "description": SCENARIOS[name], "relations_cut": len(s),
+            "dependants": ", ".join(sorted(s["dependant"].unique())),
             # exposed: median recovery longer than median survival; the stricter count asks for at least 90 % of the
             # draws
-            exposed_p50=int((s["t_recovery_p50_days"] > s["t_survival_p50_days"]).sum()),
-            exposed_in_90pct_draws=int((s["share_draws_recovery_exceeds_survival"] >= 0.9).sum()),
-            ratio_p50_median=float(s["ratio_p50"].median()) if len(s) else None,
-            ratio_p50_min=float(s["ratio_p50"].min()) if len(s) else None,
-            ratio_p50_max=float(s["ratio_p50"].max()) if len(s) else None,
-            deprivation_p50_median_days=float(s["deprivation_p50_days"].median()) if len(s) else None,
-        ))
+            "exposed_p50": int((s["t_recovery_p50_days"] > s["t_survival_p50_days"]).sum()),
+            "exposed_in_90pct_draws": int((s["share_draws_recovery_exceeds_survival"] >= 0.9).sum()),
+            "ratio_p50_median": float(s["ratio_p50"].median()) if len(s) else None,
+            "ratio_p50_min": float(s["ratio_p50"].min()) if len(s) else None,
+            "ratio_p50_max": float(s["ratio_p50"].max()) if len(s) else None,
+            "deprivation_p50_median_days": float(s["deprivation_p50_days"].median()) if len(s) else None,
+        })
     # relation by relation detail, read by the stress figure and by csai.cascade
     pd.concat(detail).round(3).to_csv(OUT / "stress_relations.csv", index=False)
     return pd.DataFrame(out)
@@ -527,22 +527,22 @@ def main() -> None:
     sens = sensitivity(t, r, d)
     sens.to_csv(OUT / "allocation_sensitivity.csv", index=False)
     # headline counts of results/dependence.json; exposed means median recovery longer than median survival
-    summary = dict(
-        relations=int(len(r)),
-        rows_both_directions=int(len(d)),
-        exposed_buyers_on_sellers=int(((d["direction"] == "buyer_on_seller")
+    summary = {
+        "relations": len(r),
+        "rows_both_directions": len(d),
+        "exposed_buyers_on_sellers": int(((d["direction"] == "buyer_on_seller")
                                        & (d["t_recovery_p50_days"] > d["t_survival_p50_days"])).sum()),
-        exposed_sellers_on_clients=int(((d["direction"] == "seller_on_client")
+        "exposed_sellers_on_clients": int(((d["direction"] == "seller_on_client")
                                         & (d["t_recovery_p50_days"] > d["t_survival_p50_days"])).sum()),
-        orders_of_magnitude={k: {str(c): int(v) for c, v in row.items()} for k, row in mag.iterrows()},
-        stress_test=json.loads(st.to_json(orient="records")),
-        backlog_allocation={k: int(v) for k, v in t["alloc"]["allocation_rule"].value_counts().items()},
-        allocation_sensitivity=dict(
-            seller_relations=int(sens["relations"].sum()),
-            above_1_hierarchy=int(sens["above_1_hierarchy"].sum()), above_1_equal=int(sens["above_1_equal"].sum())),
-        seed=RNG_SEED, draws=N_DRAWS,
-        unit_note="durations in days; no aggregate in dollars",
-    )
+        "orders_of_magnitude": {k: {str(c): int(v) for c, v in row.items()} for k, row in mag.iterrows()},
+        "stress_test": json.loads(st.to_json(orient="records")),
+        "backlog_allocation": {k: int(v) for k, v in t["alloc"]["allocation_rule"].value_counts().items()},
+        "allocation_sensitivity": {
+            "seller_relations": int(sens["relations"].sum()),
+            "above_1_hierarchy": int(sens["above_1_hierarchy"].sum()), "above_1_equal": int(sens["above_1_equal"].sum())},
+        "seed": RNG_SEED, "draws": N_DRAWS,
+        "unit_note": "durations in days; no aggregate in dollars",
+    }
     (ROOT / "results" / "dependence.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
                                                       encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("relations", "rows_both_directions", "exposed_buyers_on_sellers",

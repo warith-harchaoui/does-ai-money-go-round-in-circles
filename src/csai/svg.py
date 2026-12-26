@@ -27,7 +27,7 @@ __license__ = "BSD-3-Clause"
 import math
 import os
 import subprocess
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -137,7 +137,7 @@ def _glyph_paths(text: str, x0: float, baseline: float) -> tuple[str, float]:
     return f'<g fill="{INK}">{"".join(out)}</g>', x
 
 
-@lru_cache(maxsize=None)
+@cache
 def logo_source(nid: str, named: str | None = None) -> M.Ink:
     """Return an actor's logo, measured on its ink (cached).
 
@@ -373,7 +373,7 @@ def flag_markup(cid: str, x: float, y: float, h: float, alt: str) -> tuple[str, 
     return M.flag(doc, ratio, x, y, h, alt, attrs={"data-marque": f"flag-{cid}"})
 
 
-@lru_cache(maxsize=None)
+@cache
 def _flag(cid: str) -> tuple[str, float, str]:
     """Read and sanitize a flag file (cached).
 
@@ -447,7 +447,7 @@ LAYER_COLOR = {"hardware": BROWN, "compute": TURQUOISE, "models": PINK, "uses": 
 KIND_COLOR = {"purchase": BLUE, "investment": ORANGE}
 
 
-@lru_cache(maxsize=None)
+@cache
 def _font(role: str, bold: bool, size_tenths: int):
     """Open a Latin Modern font file with Pillow (cached).
 
@@ -985,7 +985,7 @@ def dominant(parts: dict) -> str:
     return best if parts.get(best, 0.0) > 0 else "committed"
 
 
-def nature_bar(svg: "Svg", x: float, y: float, h: float, parts: dict, colour: str, sw: float = 1.1) -> float:
+def nature_bar(svg: Svg, x: float, y: float, h: float, parts: dict, colour: str, sw: float = 1.1) -> float:
     """Draw a horizontal bar split into its paid, committed and open parts, in that order from the left.
 
     Parameters
@@ -1017,7 +1017,7 @@ def nature_bar(svg: "Svg", x: float, y: float, h: float, parts: dict, colour: st
     return x
 
 
-def nature_band(svg: "Svg", path_at, parts: dict, colour: str, sw: float = 1.1) -> None:
+def nature_band(svg: Svg, path_at, parts: dict, colour: str, sw: float = 1.1) -> None:
     """Draw a band along a path as parallel strips: paid, then committed, then open, from one edge to the other.
 
     Each strip is as wide as its part and drawn in its style (``nature_style``): a stroke in the hue, then, for a
@@ -1059,7 +1059,7 @@ def nature_band(svg: "Svg", path_at, parts: dict, colour: str, sw: float = 1.1) 
         edge += w
 
 
-def nature_swatch(svg: "Svg", x: float, y: float, part: str, colour: str, w: float = 20, h: float = 12) -> None:
+def nature_swatch(svg: Svg, x: float, y: float, part: str, colour: str, w: float = 20, h: float = 12) -> None:
     """Draw the legend swatch of one part: a small rectangle in the part's style.
 
     Parameters

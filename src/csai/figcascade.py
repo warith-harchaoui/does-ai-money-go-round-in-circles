@@ -27,7 +27,20 @@ from pathlib import Path
 import pandas as pd
 
 from .i18n import tr
-from .svg import BLUE, INK, LAYER_COLOR, LIGHT, NEUTRAL, RED, RULE, RULE_SOFT, Svg, money_compact, save, wrap
+from .svg import (
+    BLUE,
+    INK,
+    LAYER_COLOR,
+    LIGHT,
+    NEUTRAL,
+    RED,
+    RULE,
+    RULE_SOFT,
+    Svg,
+    money_compact,
+    save,
+    wrap,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results" / "cascade"
@@ -77,7 +90,7 @@ def openai(lang: str) -> None:
     lang : str
         ``"fr"`` or ``"en"``, the language of the labels (``cascade`` texts of i18n.yaml).
     """
-    t = lambda key, **fields: tr(f"cascade.{key}", lang, **fields)    # noqa: E731
+    t = lambda key, **fields: tr(f"cascade.{key}", lang, **fields)
     nodes = pd.read_csv(ROOT / "data" / "nodes.csv").set_index("id")
     f = pd.read_csv(RES / "firms.csv")
     # OpenAI stops paying, over one year
@@ -103,7 +116,7 @@ def openai(lang: str) -> None:
     x0, x1 = 360, 780
     # axis from 10**-1 to 10**2: 0.1 to 100 billion US dollars a year, logarithmic; values outside are drawn at its ends
     lo, hi = -1.0, 2.0
-    X = lambda v: x0 + (math.log10(min(max(v, 10 ** lo), 10 ** hi)) - lo) / (hi - lo) * (x1 - x0)  # noqa: E731
+    X = lambda v: x0 + (math.log10(min(max(v, 10 ** lo), 10 ** hi)) - lo) / (hi - lo) * (x1 - x0)
     # x position of the failure column of each roll-over level, in pixels
     cols = {r: 870 + i * 115 for i, r in enumerate(REFI)}
     y1 = top + len(keep) * row_h
@@ -174,7 +187,7 @@ def debt(lang: str) -> None:
     lang : str
         ``"fr"`` or ``"en"``, the language of the labels (``cascade`` texts of i18n.yaml).
     """
-    t = lambda key, **fields: tr(f"cascade.{key}", lang, **fields)    # noqa: E731
+    t = lambda key, **fields: tr(f"cascade.{key}", lang, **fields)
     d = pd.read_csv(RES / "scenarios.csv")
     # one-year horizon only
     d = d[d["horizon_years"] == 1]
@@ -188,7 +201,7 @@ def debt(lang: str) -> None:
     s.lines(40, 80, wrap(t("b_sub"), W - 80, 15), size=15, role="serif")
     # end of the axis, billions of US dollars; a longer bar is cut there
     vmax = 125.0
-    X = lambda v: left + min(v, vmax) / vmax * (W - left - right)  # noqa: E731
+    X = lambda v: left + min(v, vmax) / vmax * (W - left - right)
     y1 = top + len(scen) * block
     for v in range(0, int(vmax) + 1, 25):
         for i in range(len(scen)):

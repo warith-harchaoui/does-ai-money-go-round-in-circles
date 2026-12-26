@@ -181,9 +181,9 @@ def main(argv: list[str]) -> int:
         tmp = SEC / f".{name}.json.part"
         tmp.write_bytes(body)
         tmp.replace(SEC / f"{name}.json")
-        rows[f"{name}.json"] = dict(local_name=f"{name}.json", cik=cik, url=url,
-                                    accessed=dt.datetime.now(dt.timezone.utc).date().isoformat(),
-                                    bytes=len(body), sha256=hashlib.sha256(body).hexdigest())
+        rows[f"{name}.json"] = {"local_name": f"{name}.json", "cik": cik, "url": url,
+                                    "accessed": dt.datetime.now(dt.UTC).date().isoformat(),
+                                    "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
         record(rows)
     return 0
 

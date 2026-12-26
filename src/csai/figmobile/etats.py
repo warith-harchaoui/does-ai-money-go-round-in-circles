@@ -25,8 +25,26 @@ import math
 import pandas as pd
 
 from .. import svg as S
-from ..figures import (DATA_CLEAN, BLUE, priced_count, BROWN, LIGHT, ORANGE, OTHER_COMPUTE, PURPLE, RED, RENTERS, SMALL, TURQUOISE,
-                       VEHICLE_NAMES, fmt, logo_row, money, net_of_tranches, nodes)
+from ..figures import (
+    BLUE,
+    BROWN,
+    DATA_CLEAN,
+    LIGHT,
+    ORANGE,
+    OTHER_COMPUTE,
+    PURPLE,
+    RED,
+    RENTERS,
+    SMALL,
+    TURQUOISE,
+    VEHICLE_NAMES,
+    fmt,
+    logo_row,
+    money,
+    net_of_tranches,
+    nodes,
+    priced_count,
+)
 from ..i18n import has, tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is

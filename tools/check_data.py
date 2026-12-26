@@ -51,22 +51,23 @@ import pandas as pd
 # the csai package.
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from csai import nature  # noqa: E402
-from csai.amounts import parse  # noqa: E402
-from csai.conventions import (  # noqa: E402
+from csai import nature
+from csai.amounts import parse
+from csai.conventions import (
     CURRENT,
     DATE_KINDS,
     KINDS,
     LAYERS,
     REGIONS,
-    STATUS,
     STALE_YEARS,
+    STATUS,
     STUDY_DATE,
 )
+
 # Words that name a round, a tranche or a distinct deal in a flow's note: two flows of the same (payer, payee, kind,
 # year) are told apart when each note holds one of them.
 ROUND_WORDS = re.compile(r"\b(?:round|tranche|series [a-z0-9]|seed|ipo|pre-ipo|phase|first|second|third|follow-on|"
-                         r"extension|expansion|additional|top-up|new order|second order|batch)\b", re.I)
+                         r"extension|expansion|additional|top-up|new order|second order|batch)\b", re.IGNORECASE)
 # Required columns of the tables checked for their structure; extra columns are left to the dictionary check.
 COLUMNS = {
     "external_anchors.csv": ["key", "value", "unit", "date", "proof", "source_title", "source_url", "quote_or_note"],
@@ -415,8 +416,8 @@ def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.
     loans = loans[loans.fund.isin(fund)]
     equity = set(zip(f[f.kind == "investment"].source, f[f.kind == "investment"].target))
     twice = loans[[(a, b) in equity for a, b in zip(loans.fund, loans.final_borrower)]]
-    warnings_ = [f"debt/instruments.csv: loan of a fund that also invests in the borrower through a flow, check the "
-                 f"flow holds only equity in {list(twice.debt_id)[:10]}"] if len(twice) else []
+    warnings_ = [(f"debt/instruments.csv: loan of a fund that also invests in the borrower through a flow, check the "
+                 f"flow holds only equity in {list(twice.debt_id)[:10]}")] if len(twice) else []
     if fs is not None:
         both = set(zip(fs.vehicle, fs.company, fs.year.astype(str), fs.amount_text_en)) & \
             set(zip(f.source, f.target, f.year.astype(str), f.amount_text_en))

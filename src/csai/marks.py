@@ -32,7 +32,7 @@ import math
 import subprocess
 import tempfile
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -120,7 +120,7 @@ def _render(doc: str, height: int) -> Image.Image:
         return Image.open(out).convert("RGB")
 
 
-@lru_cache(maxsize=None)
+@cache
 def _measure(doc: str) -> Ink:
     """Measure the ink of a standalone SVG document (cached on its content).
 
@@ -337,7 +337,7 @@ def row(inks: list[Ink], box: tuple[float, float, float, float], gap: float = 0.
     return size, slots
 
 
-@lru_cache(maxsize=None)
+@cache
 def edge_fades(doc: str) -> bool:
     """Tell whether the border of a drawing fades into the white page (cached).
 

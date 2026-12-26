@@ -22,8 +22,23 @@ import math
 import pandas as pd
 
 from .. import svg as S
-from ..figures import (GREEN, INK, LABEL, LIGHT, NEUTRAL, RED, SMALL, cash_order, cash_rows, cash_text, col_size, fmt,
-                       logo_or_name, name, nodes)
+from ..figures import (
+    GREEN,
+    INK,
+    LABEL,
+    LIGHT,
+    NEUTRAL,
+    RED,
+    SMALL,
+    cash_order,
+    cash_rows,
+    cash_text,
+    col_size,
+    fmt,
+    logo_or_name,
+    name,
+    nodes,
+)
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
 # built to fit this width.

@@ -1,6 +1,6 @@
 name: check
-# Fast checks on every push: the tables of data/ and every test but the recomputation of results/. The full
-# recomputation runs once a day and on demand (full.yml).
+# Fast checks on every push: the lint of the code, the tables of data/, every test but the recomputation of
+# results/. The full recomputation runs once a day and on demand (full.yml).
 on: [push, pull_request]
 jobs:
   check:
@@ -11,7 +11,9 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt pytest
+      - run: pip install -r requirements.txt pytest ruff==0.16.10
+      # ruff pinned to the version the code was cleaned with, so a new release adds no rule unannounced
+      - run: make lint
       - run: make check
       - name: every test but the recomputation of results/
         run: make test-fast

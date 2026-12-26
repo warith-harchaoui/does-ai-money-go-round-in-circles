@@ -33,31 +33,31 @@ def nat() -> pd.DataFrame:
 
 def row(**kw) -> dict:
     """Return a synthetic flow: a current, disclosed, active purchase of 10 billion, overridden by ``kw``."""
-    base = dict(flow_id="T", kind="purchase", status="active", amount_text_en="10", calculation_en="",
-                stock_mid=10.0, yearly_mid=0.0, disclosed=True, date="2026-01", year=2026)
+    base = {"flow_id": "T", "kind": "purchase", "status": "active", "amount_text_en": "10", "calculation_en": "",
+                "stock_mid": 10.0, "yearly_mid": 0.0, "disclosed": True, "date": "2026-01", "year": 2026}
     base.update(kw)
     return base
 
 
 # ---------------------------------------------------------------- the rules, on synthetic rows
 @pytest.mark.parametrize("kw, expected", [
-    (dict(status="talks", calculation_en="talks for about 20"), ("announced", "r1")),
-    (dict(calculation_en="letter of intent for wafers"), ("announced", "r1")),
-    (dict(calculation_en="a scale target, not an order"), ("announced", "r1")),
+    ({"status": "talks", "calculation_en": "talks for about 20"}, ("announced", "r1")),
+    ({"calculation_en": "letter of intent for wafers"}, ("announced", "r1")),
+    ({"calculation_en": "a scale target, not an order"}, ("announced", "r1")),
     # « talks » in the note of a running flow speaks of something else: the flow stays a promise
-    (dict(calculation_en="a deal; talks on a second phase"), ("committed", "r6")),
-    (dict(status="past"), ("paid", "r2")),
-    (dict(kind="investment", calculation_en="round closed in March"), ("paid", "r3")),
-    (dict(kind="investment", amount_text_en="up to 5"), ("committed", "r3")),
-    (dict(kind="investment", calculation_en="will invest 1.5"), ("committed", "r3")),
-    (dict(status="announced", calculation_en="signs a lease"), ("committed", "r4")),
-    (dict(status="announced", calculation_en="a partnership, no amount"), ("announced", "r4")),
-    (dict(stock_mid=0.0, yearly_mid=3.0, calculation_en="19% of the seller's revenue"), ("paid", "r5")),
-    (dict(stock_mid=0.0, yearly_mid=0.5, calculation_en="245 MW leased for 15 years"), ("committed", "r5")),
+    ({"calculation_en": "a deal; talks on a second phase"}, ("committed", "r6")),
+    ({"status": "past"}, ("paid", "r2")),
+    ({"kind": "investment", "calculation_en": "round closed in March"}, ("paid", "r3")),
+    ({"kind": "investment", "amount_text_en": "up to 5"}, ("committed", "r3")),
+    ({"kind": "investment", "calculation_en": "will invest 1.5"}, ("committed", "r3")),
+    ({"status": "announced", "calculation_en": "signs a lease"}, ("committed", "r4")),
+    ({"status": "announced", "calculation_en": "a partnership, no amount"}, ("announced", "r4")),
+    ({"stock_mid": 0.0, "yearly_mid": 3.0, "calculation_en": "19% of the seller's revenue"}, ("paid", "r5")),
+    ({"stock_mid": 0.0, "yearly_mid": 0.5, "calculation_en": "245 MW leased for 15 years"}, ("committed", "r5")),
     # a contract manufacturer is no contract
-    (dict(stock_mid=0.0, yearly_mid=0.5, calculation_en="contract-manufacturer invoices"), ("paid", "r5")),
-    (dict(calculation_en="about 10,000 H200 delivered (FT)"), ("paid", "r6")),
-    (dict(calculation_en="commits to deploy 1 GW; part may be bought through clouds"), ("committed", "r6")),
+    ({"stock_mid": 0.0, "yearly_mid": 0.5, "calculation_en": "contract-manufacturer invoices"}, ("paid", "r5")),
+    ({"calculation_en": "about 10,000 H200 delivered (FT)"}, ("paid", "r6")),
+    ({"calculation_en": "commits to deploy 1 GW; part may be bought through clouds"}, ("committed", "r6")),
 ])
 def test_rules(kw, expected):
     """Each rule gives the expected nature on a row written for it."""

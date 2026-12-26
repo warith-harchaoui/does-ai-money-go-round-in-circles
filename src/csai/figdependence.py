@@ -26,7 +26,20 @@ import numpy as np
 import pandas as pd
 
 from .i18n import tr
-from .svg import BLUE, INK, LIGHT, NEUTRAL, ORANGE, RED, RULE, RULE_SOFT, GREEN, Svg, save, wrap
+from .svg import (
+    BLUE,
+    GREEN,
+    INK,
+    LIGHT,
+    NEUTRAL,
+    ORANGE,
+    RED,
+    RULE,
+    RULE_SOFT,
+    Svg,
+    save,
+    wrap,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results" / "dependence"
@@ -74,7 +87,7 @@ def ratios(lang: str) -> None:
         ``"fr"`` or ``"en"``, the language of the labels (``dependence`` texts of i18n.yaml).
     """
     d = pd.read_csv(RES / "ratios_by_relation.csv")
-    t = lambda key: tr(f"dependence.{key}", lang)    # noqa: E731
+    t = lambda key: tr(f"dependence.{key}", lang)
     W, left, right, top = 1200, 230, 40, 118
     row_h, n = 46, len(STAGES)
     H = top + n * row_h + 150
@@ -83,7 +96,7 @@ def ratios(lang: str) -> None:
     s.lines(40, 80, wrap(t("r_sub"), W - 80, 15), size=15, role="serif")
     # ratio axis from 0.1 to 1000, logarithmic; the line at 1 (recovery equals survival) is drawn darker
     lo, hi = -1.0, 3.0
-    X = lambda v: left + (math.log10(v) - lo) / (hi - lo) * (W - left - right)  # noqa: E731
+    X = lambda v: left + (math.log10(v) - lo) / (hi - lo) * (W - left - right)
     y0, y1 = top, top + n * row_h
     for k in range(int(lo), int(hi) + 1):
         v = 10.0 ** k
@@ -132,7 +145,7 @@ def stress(lang: str) -> None:
     """
     rel = pd.read_csv(RES / "stress_relations.csv")
     st = pd.read_csv(RES / "stress_test.csv")
-    t = lambda key: tr(f"dependence.{key}", lang)    # noqa: E731
+    t = lambda key: tr(f"dependence.{key}", lang)
     W, left, right, top = 1200, 330, 50, 122
     row_h = 92
     H = top + 4 * row_h + 150
@@ -141,7 +154,7 @@ def stress(lang: str) -> None:
     s.lines(40, 80, wrap(t("s_sub"), W - 80, 15), size=15, role="serif")
     # axis from 1 day to 36,500 days (100 years), logarithmic; a duration below one day is drawn at one day
     lo, hi = 0.0, math.log10(36500)
-    X = lambda v: left + (math.log10(max(v, 1)) - lo) / (hi - lo) * (W - left - right)  # noqa: E731
+    X = lambda v: left + (math.log10(max(v, 1)) - lo) / (hi - lo) * (W - left - right)
     y1 = top + 4 * row_h
     for v in DAY_TICKS:
         lab = t(f"days.d{v}")

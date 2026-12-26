@@ -23,9 +23,29 @@ import numpy as np
 import pandas as pd
 
 from .. import svg as S
-from ..figures import (DEBT_LENDER_COL, INK, LABEL, NAMED_LENDERS, RES, SMALL, TAB, col_size, debt_amount,
-                       debt_grid, debt_interval, debt_legend, debt_mix, debt_name, debt_note, debt_rows, debt_scale,
-                       debt_total, logo_or_name, nodes, pct)
+from ..figures import (
+    DEBT_LENDER_COL,
+    INK,
+    LABEL,
+    NAMED_LENDERS,
+    RES,
+    SMALL,
+    TAB,
+    col_size,
+    debt_amount,
+    debt_grid,
+    debt_interval,
+    debt_legend,
+    debt_mix,
+    debt_name,
+    debt_note,
+    debt_rows,
+    debt_scale,
+    debt_total,
+    logo_or_name,
+    nodes,
+    pct,
+)
 from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is

@@ -25,8 +25,21 @@ import math
 import pandas as pd
 
 from .. import svg as S
-from ..figures import (DATA_CLEAN, LABEL, LOOP_LOGOS, SMALL, TAB, current_flows, logo_row, money, mostly_estimated,
-                       nature_legend, nodes, parts_of, scaled)
+from ..figures import (
+    DATA_CLEAN,
+    LABEL,
+    LOOP_LOGOS,
+    SMALL,
+    TAB,
+    current_flows,
+    logo_row,
+    money,
+    mostly_estimated,
+    nature_legend,
+    nodes,
+    parts_of,
+    scaled,
+)
 from ..i18n import tr
 from ..svg import BLUE, LIGHT, NEUTRAL, ORANGE
 

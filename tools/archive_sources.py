@@ -40,7 +40,6 @@ __license__ = "BSD-3-Clause"
 
 import argparse
 import csv
-import datetime as dt
 import json
 import random
 import sys

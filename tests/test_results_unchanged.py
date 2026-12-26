@@ -138,7 +138,7 @@ def published_bytes(path: str, digest: str) -> bytes | None:
         The first of the two whose hash is ``digest``, or None when neither is.
     """
     disk = (ROOT / path).read_bytes() if (ROOT / path).is_file() else b""
-    head = subprocess.run(["git", "show", f"HEAD:{path}"], cwd=ROOT, capture_output=True).stdout
+    head = subprocess.run(["git", "show", f"HEAD:{path}"], cwd=ROOT, capture_output=True, check=False).stdout
     return next((b for b in (disk, head) if hashlib.sha256(b).hexdigest() == digest), None)
 
 

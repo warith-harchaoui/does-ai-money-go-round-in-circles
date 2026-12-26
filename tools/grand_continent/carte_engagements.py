@@ -19,19 +19,20 @@ import sys
 
 sys.dont_write_bytecode = True   # aucun __pycache__ écrit sous ~/ai_dangers en important le générateur du livre
 
-import csv  # noqa: E402
-import importlib.util  # noqa: E402
-import math  # noqa: E402
-import os  # noqa: E402
-import re  # noqa: E402
-import subprocess  # noqa: E402
-from html import escape  # noqa: E402
-from pathlib import Path  # noqa: E402
+import csv
+import importlib.util
+import io
+import math
+import os
+import re
+import subprocess
+from html import escape
+from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
-from depot import DEPOT, flux, FLUX, fr  # noqa: E402
-from svg import BLUE, BLUE_L, RED, RED_L  # noqa: E402
+from depot import DEPOT, FLUX, flux, fr
+from svg import BLUE, BLUE_L, RED, RED_L
 
 LIVRE = Path(os.environ.get("LIVRE", Path.home() / "ai_dangers"))
 MONDE_MAKE = LIVRE / "figures" / "graphe_flux_monde" / "make.py"
@@ -49,7 +50,7 @@ SEUILS = (1.0, 0.5)
 REFS_AIRE = (100, 500)           # cercles de référence de la clé des aires, en Md$, ceux de la planche du livre
 
 # --- les deux mesures, lues dans le dépôt -----------------------------------------------------------------------
-NOEUDS = {r["id"]: r for r in csv.DictReader(open(DEPOT / "data" / "nodes.csv", encoding="utf-8"))}
+NOEUDS = {r["id"]: r for r in csv.DictReader(io.StringIO((DEPOT / "data" / "nodes.csv").read_text(encoding="utf-8")))}
 ACHATS = [(r["source"], r["target"], flux(i)) for i, r in FLUX.items()
           if r["kind"] == "purchase" and r["current"] == "True"]
 
@@ -99,7 +100,7 @@ def charge_generateur():
         _parts(ids, *a, **kw) if all(i in _F for i in (ids.split(";") if isinstance(ids, str) else ids) if i) else None)
     eng = engagements()
     # plus aucun carré « sans valorisation » : chaque entreprise a une mesure, 0 garde le rayon minimal du générateur
-    mod.rz.lire_valorisations = lambda _chemin: {i: dict(id=i, nom=NOEUDS[i]["label"], v=eng[i]) for i in NOEUDS}
+    mod.rz.lire_valorisations = lambda _chemin: {i: {"id": i, "nom": NOEUDS[i]["label"], "v": eng[i]} for i in NOEUDS}
     # La clé du livre pose ses cercles de référence dans une bande de trois rangées : avec les engagements pour mesure,
     # le cercle de 500 Md$ n'y tient plus (« cercle de référence trop grand »). Le générateur ne dessine donc que le
     # libellé des aires ; post_traite pose les cercles dans la bande agrandie, à l'échelle k_aire du générateur.
@@ -186,7 +187,7 @@ def post_traite(mod, svg, scene, dep, n):
     ma = re.search(r'<text [^>]*x="([\d.]+)" y="([\d.]+)"[^>]*>' + re.escape(TXT["aire"]) + "<", svg)
     xa, ya = float(ma.group(1)), float(ma.group(2))
     police = re.search(r'font-family="[^"]*"', ma.group(0)).group(0)   # la police des clés, posée par roles_flux
-    texte = lambda *a, **kw: rz.texte(*a, **kw).replace("<text ", f"<text {police} ", 1)  # noqa: E731
+    texte = lambda *a, **kw: rz.texte(*a, **kw).replace("<text ", f"<text {police} ", 1)
     t = rz.CLE["fr"]
     x0 = 2.0
     x_items = x0 + max(rz.larg(t["bloc_couleur"], rz.ETI, "b"), rz.larg(t["bloc_trait"], rz.ETI, "b"),
@@ -244,8 +245,8 @@ def post_traite(mod, svg, scene, dep, n):
             "Le remplissage suit les engagements reçus d’OpenAI et d’Anthropic divisés par la valeur de marché "
             "des fonds propres ; les disques rouges, où ce rapport atteint " + TXT["rouge"] + ", sont "
             + ", ".join(f"{NOEUDS[i]['label']} ({fr(dep[i], 1)})" for i in rouges) + ".")
-    svg = re.sub(r"<title id=\"t\">.*?</title>", f'<title id="t">{escape(titre)}</title>', svg, count=1, flags=re.S)
-    svg = re.sub(r"<desc id=\"d\">.*?</desc>", f'<desc id="d">{escape(desc)}</desc>', svg, count=1, flags=re.S)
+    svg = re.sub(r"<title id=\"t\">.*?</title>", f'<title id="t">{escape(titre)}</title>', svg, count=1, flags=re.DOTALL)
+    svg = re.sub(r"<desc id=\"d\">.*?</desc>", f'<desc id="d">{escape(desc)}</desc>', svg, count=1, flags=re.DOTALL)
     return svg, cl
 
 
@@ -270,7 +271,7 @@ def main():
     sortie.write_text(svg, encoding="utf-8")
     import json
     sortie.with_name("carte-engagements-ids.json").write_text(json.dumps(sorted(scene["pos"])), encoding="utf-8")
-    r = subprocess.run([mod.rz.OUTIL, "check", str(sortie)], capture_output=True, text=True)
+    r = subprocess.run([mod.rz.OUTIL, "check", str(sortie)], capture_output=True, text=True, check=False)
     print(f"graine {graine} ; {len(scene['pos'])} entreprises, {n} flèches ; hors page : {sorted(hors) or 'aucune'}")
     for c in ("labo", "rouge", "rose", "sans"):
         print(c, ":", ", ".join(f"{NOEUDS[i]['label']} {dep[i] if dep[i] is None else round(dep[i], 3)}"

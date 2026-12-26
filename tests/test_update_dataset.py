@@ -10,7 +10,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import update_dataset  # noqa: E402
+import update_dataset
 
 
 def _seed_data(tmp_path: Path) -> Path:

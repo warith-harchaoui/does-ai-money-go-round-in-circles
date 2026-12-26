@@ -7,11 +7,12 @@ does-ai-money-go-round-in-circles : la composition du total central (dette direc
 vendeurs, qui restent hors du total central.
 """
 import csv
+import io
 import math
 import sys
-from svg import *
 
-from depot import D, DEPOT, LEND, N, fr, pct
+from depot import DEPOT, LEND, D, N, fr, pct
+from svg import *
 
 MOIS = {"01": "janvier", "02": "février", "03": "mars", "04": "avril", "05": "mai", "06": "juin",
         "07": "juillet", "08": "août", "09": "septembre", "10": "octobre", "11": "novembre", "12": "décembre"}
@@ -49,7 +50,7 @@ AU_BILAN = TOTAL - HORS_BILAN
 GARANTS = {"nvidia": "Nvidia", "google": "Google", "broadcom": "Broadcom", "meta": "Meta", "amd": "AMD",
            "amazon": "Amazon"}
 # un garant absent de la liste prend le nom que lui donne le dépôt (GDS au 19/12/2026)
-GARANTS.update({r["id"]: r["label"] for r in csv.DictReader(open(DEPOT / "data" / "nodes.csv", encoding="utf-8"))
+GARANTS.update({r["id"]: r["label"] for r in csv.DictReader(io.StringIO((DEPOT / "data" / "nodes.csv").read_text(encoding="utf-8")))
                 if r["id"] not in GARANTS})
 GARANTIES = sorted(((GARANTS[k], v) for k, v in D["contingent"]["by_guarantor_high"].items()), key=lambda t: -t[1])
 GARANTIES_TOTAL = sum(v for _, v in GARANTIES)
@@ -80,7 +81,7 @@ s = SVG(W, H, TITRE,
         f"{md(AVANT_2031)} sont dus avant fin {BORNE}, {md(SANS_ECHEANCE)} n'ont pas d'échéance "
         f"publiée. {md(HORS_BILAN)} sont hors bilan. Les garanties des vendeurs, {md(GARANTIES_TOTAL)} "
         f"en valeur haute, restent hors du total.")
-s.header("Figure 5", TITRE, f"Dette liée à l'IA dans la lecture centrale de notre base, au 22 décembre 2026")
+s.header("Figure 5", TITRE, "Dette liée à l'IA dans la lecture centrale de notre base, au 22 décembre 2026")
 s.text(40, 138, f"Lecture centrale : dette directe plus emprunts généraux des grands investisseurs depuis {ERE}. "
        "Garanties et lignes non tirées exclues.", size=13, fill=INK3)
 
@@ -174,8 +175,8 @@ def entete(py, num, titre, gloses):
 py = TOP0
 entete(py, "1", "Composition du total central",
        ["Dette directe : campus, puces et sociétés de projet, au nom de l'IA.",
-        f"Emprunts généraux : obligations et prêts des grands investisseurs du secteur, émis depuis {ERE}, "
-        "sans affectation publiée.",
+        (f"Emprunts généraux : obligations et prêts des grands investisseurs du secteur, émis depuis {ERE}, "
+        "sans affectation publiée."),
         "Lecture haute : y ajoute les dettes antérieures et les lignes de crédit non tirées."])
 y = py + 44
 x = segment(X(0), y, DIRECTE, RED, f"{md(DIRECTE)} Md$", "dette directement rattachée à l'IA")
@@ -191,8 +192,8 @@ s.text(X(0) + 1, y + BH + 50, f"Les trois lectures : {md(BAS)}, {fr(TOTAL, 0)} o
 # --- 2. porteurs --------------------------------------------------------------------------------------------------
 py = TOP0 + PH
 entete(py, "2", "Qui prête, qui détient la dette",
-       ["Obligation : titre de dette vendu à des investisseurs, qui le revendent. Ses porteurs ne sont "
-        "pas publiés.",
+       [("Obligation : titre de dette vendu à des investisseurs, qui le revendent. Ses porteurs ne sont "
+        "pas publiés."),
         "Crédit privé : fonds qui prêtent sans passer par une banque ni par le marché.",
         "Non publié : les documents ne nomment pas le prêteur."])
 y = py + 44
@@ -220,8 +221,8 @@ s.text(X(0) + 1, y2 + BH + 20, "Les plus gros prêteurs nommés : " +
 py = TOP0 + 2 * PH
 entete(py, "3", "Remboursés quand",
        ["Échéance : date à laquelle l'emprunt doit être remboursé ou remplacé par un autre.",
-        f"Prêt gagé sur des puces : le prêteur saisit les puces en cas de défaut. Elles sont amorties en "
-        f"{VIE_PUCES[0]} à {VIE_PUCES[1]} ans."])
+        (f"Prêt gagé sur des puces : le prêteur saisit les puces en cas de défaut. Elles sont amorties en "
+        f"{VIE_PUCES[0]} à {VIE_PUCES[1]} ans.")])
 y = py + 44
 x = segment(X(0), y, AVANT_2031, RED, f"{md(AVANT_2031)} Md$", f"avant fin {BORNE}")
 x = segment(x, y, APRES_2030, RED_L, f"{md(APRES_2030)} Md$", f"après {BORNE}", stroke=RED, sw=1)
@@ -236,10 +237,10 @@ s.text(x + 8, y2 + BH / 2 + 5, f"{md(PUCES)} Md$, remboursés en {fr(PUCES_DUREE
 # --- 4. véhicules et garanties ------------------------------------------------------------------------------------
 py = TOP0 + 3 * PH
 entete(py, "4", "Véhicules et garanties",
-       ["Hors bilan : dette d'une société de projet, remboursée par les loyers du campus et par rien d'autre, "
-        "absente des comptes du client.",
-        "Garantie : le vendeur promet de payer les loyers ou de racheter les puces à leur valeur résiduelle si "
-        "le client fait défaut."])
+       [("Hors bilan : dette d'une société de projet, remboursée par les loyers du campus et par rien d'autre, "
+        "absente des comptes du client."),
+        ("Garantie : le vendeur promet de payer les loyers ou de racheter les puces à leur valeur résiduelle si "
+        "le client fait défaut.")])
 y = py + 44
 x = segment(X(0), y, AU_BILAN, RED, f"{md(AU_BILAN)} Md$", "au bilan de l'emprunteur")
 x = segment(x, y, HORS_BILAN, RED_L, f"{md(HORS_BILAN)} Md$, soit {pct(HORS_BILAN / TOTAL, 0)} %",
@@ -267,11 +268,11 @@ lx += 24 + text_w("pointillé : hors du total central, ou qui ne pèse que sur u
 s.rect(lx, ly - 12, 16, 13, INK2)
 s.text(lx + 24, ly, "gris : non publié", size=13, fill=INK)
 
-s.footer([f"Lecture basse : dette directe seule, au bas de chaque fourchette. Lecture haute : dettes antérieures à {ERE} et lignes de "
-          "crédit non tirées ajoutées, en valeur haute.",
-          "Devises converties au taux de référence de la BCE à la date de chaque ligne. Parts par type de prêteur, "
-          "échéances et part hors bilan calculées sur la lecture centrale.",
-          f"Source : base de la dette des auteurs ({D['inventory']['rows']} instruments et engagements de "
+s.footer([(f"Lecture basse : dette directe seule, au bas de chaque fourchette. Lecture haute : dettes antérieures à {ERE} et lignes de "
+          "crédit non tirées ajoutées, en valeur haute."),
+          ("Devises converties au taux de référence de la BCE à la date de chaque ligne. Parts par type de prêteur, "
+          "échéances et part hors bilan calculées sur la lecture centrale."),
+          (f"Source : base de la dette des auteurs ({D['inventory']['rows']} instruments et engagements de "
           f"financement, dont {D['inventory']['rows_counted_as_debt']} comptés comme dette), publiée avec son code "
-          "sur GitHub (does-ai-money-go-round-in-circles)."])
+          "sur GitHub (does-ai-money-go-round-in-circles).")])
 s.save(sys.argv[1])

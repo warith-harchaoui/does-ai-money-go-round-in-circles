@@ -42,13 +42,13 @@ def test_usd_per_unit():
 
 def instruments() -> pd.DataFrame:
     """Four rows of one borrower: direct debt, AI-era debt, legacy debt and an undrawn line."""
-    return pd.DataFrame(dict(
-        debt_id=["D1", "D2", "D3", "D4"], final_borrower=["x"] * 4,
-        layer=["debt", "debt", "debt", "undrawn"], status=["active"] * 4,
-        ai_link=["direct", "ai_era", "legacy", "direct"], off_balance=[True, False, False, False],
-        bn_low=[0.0, 2.0, 4.0, 0.0], bn_mid=[1.0, 2.0, 4.0, 3.0], bn_high=[1.5, 2.0, 4.0, 3.0],
-        proof=["reported", "estimated", "reported", "reported"],
-        source_type=["primary", "press", "primary", "primary"])).assign(
+    return pd.DataFrame({
+        "debt_id": ["D1", "D2", "D3", "D4"], "final_borrower": ["x"] * 4,
+        "layer": ["debt", "debt", "debt", "undrawn"], "status": ["active"] * 4,
+        "ai_link": ["direct", "ai_era", "legacy", "direct"], "off_balance": [True, False, False, False],
+        "bn_low": [0.0, 2.0, 4.0, 0.0], "bn_mid": [1.0, 2.0, 4.0, 3.0], "bn_high": [1.5, 2.0, 4.0, 3.0],
+        "proof": ["reported", "estimated", "reported", "reported"],
+        "source_type": ["primary", "press", "primary", "primary"]}).assign(
         counted=lambda d: (d.layer == "debt") & (d.status == "active"))
 
 
@@ -79,11 +79,11 @@ def test_split_shares():
 
 def test_maturity_shares(tmp_path, monkeypatch):
     """Share due by 2030: from the tranches when given, else 1 or 0 from the maturity years, else unknown."""
-    pd.DataFrame(dict(offering_key=["k", "k"], maturity_year=[2028, 2035],
-                      principal_ccy_bn=[1.0, 3.0])).to_csv(tmp_path / "tranches.csv", index=False)
+    pd.DataFrame({"offering_key": ["k", "k"], "maturity_year": [2028, 2035],
+                      "principal_ccy_bn": [1.0, 3.0]}).to_csv(tmp_path / "tranches.csv", index=False)
     monkeypatch.setattr(dbt, "CUR", tmp_path)
-    d = pd.DataFrame(dict(tranche_keys=["k", np.nan, np.nan, np.nan], maturity_first=[np.nan, 2027, 2031, 2028],
-                          maturity_last=[np.nan, 2029, 2035, 2033]))
+    d = pd.DataFrame({"tranche_keys": ["k", np.nan, np.nan, np.nan], "maturity_first": [np.nan, 2027, 2031, 2028],
+                          "maturity_last": [np.nan, 2029, 2035, 2033]})
     s = dbt.maturity_shares(d)
     assert s.iloc[0] == pytest.approx(0.25)
     assert s.iloc[1] == 1.0
@@ -95,24 +95,24 @@ def test_maturity_shares(tmp_path, monkeypatch):
 def dep_tables() -> dict[str, pd.DataFrame]:
     """One buyer, two cloud sellers; every range is empty, so each draw repeats its value and ratios are exact."""
     rec = pd.DataFrame([
-        dict(id="R02", scope="stage", stage="cloud", t_recovery_low_days=180, t_recovery_mid_days=180,
-             t_recovery_high_days=180),
-        dict(id=dep.SHIFT, scope="shift", stage="", t_recovery_low_days=30, t_recovery_mid_days=30,
-             t_recovery_high_days=30)])
-    srec = pd.DataFrame([dict(stage="cloud", t_recovery_low_days=90, t_recovery_mid_days=90, t_recovery_high_days=90)])
+        {"id": "R02", "scope": "stage", "stage": "cloud", "t_recovery_low_days": 180, "t_recovery_mid_days": 180,
+             "t_recovery_high_days": 180},
+        {"id": dep.SHIFT, "scope": "shift", "stage": "", "t_recovery_low_days": 30, "t_recovery_mid_days": 30,
+             "t_recovery_high_days": 30}])
+    srec = pd.DataFrame([{"stage": "cloud", "t_recovery_low_days": 90, "t_recovery_mid_days": 90, "t_recovery_high_days": 90}])
     surv = pd.DataFrame([
-        dict(id="S03", t_survival_low_days=10, t_survival_high_days=10),
-        dict(id="V01", t_survival_low_days=45, t_survival_high_days=45),
-        dict(id="V02", t_survival_low_days=90, t_survival_high_days=90),
-        dict(id="V03", t_survival_low_days=180, t_survival_high_days=180)])
-    flows = pd.DataFrame(dict(source=["b", "b", "b", "b"], target=["s1", "s2", "s1", "b"],
-                              kind=["purchase", "purchase", "purchase", "purchase"],
-                              current=[True, True, False, True]))
-    return dict(
-        nodes=pd.DataFrame(dict(id=["b", "s1", "s2"], region=["europe", "usa", "usa"])), flows=flows,
-        stages=pd.DataFrame(dict(node=["s1", "s2"], stage=["cloud", "cloud"])), rec=rec, srec=srec, surv=surv,
-        vend=pd.DataFrame(columns=["vendor", "covered"]),
-        alloc=pd.DataFrame(columns=["buyer", "seller", "lost_backlog_bn", "allocation_rule"]))
+        {"id": "S03", "t_survival_low_days": 10, "t_survival_high_days": 10},
+        {"id": "V01", "t_survival_low_days": 45, "t_survival_high_days": 45},
+        {"id": "V02", "t_survival_low_days": 90, "t_survival_high_days": 90},
+        {"id": "V03", "t_survival_low_days": 180, "t_survival_high_days": 180}])
+    flows = pd.DataFrame({"source": ["b", "b", "b", "b"], "target": ["s1", "s2", "s1", "b"],
+                              "kind": ["purchase", "purchase", "purchase", "purchase"],
+                              "current": [True, True, False, True]})
+    return {
+        "nodes": pd.DataFrame({"id": ["b", "s1", "s2"], "region": ["europe", "usa", "usa"]}), "flows": flows,
+        "stages": pd.DataFrame({"node": ["s1", "s2"], "stage": ["cloud", "cloud"]}), "rec": rec, "srec": srec, "surv": surv,
+        "vend": pd.DataFrame(columns=["vendor", "covered"]),
+        "alloc": pd.DataFrame(columns=["buyer", "seller", "lost_backlog_bn", "allocation_rule"])}
 
 
 def test_relations_keep_current_purchases_between_two_companies():

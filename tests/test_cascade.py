@@ -30,25 +30,25 @@ from csai import cascade as cs
 
 def promise(source: str, target: str, yearly: float) -> dict:
     """One current, firm, reported yearly promise of ``yearly`` billions a year, with the columns the cascade reads."""
-    return dict(source=source, target=target, firm=True, stock_low=0.0, stock_mid=0.0, stock_high=0.0,
-                yearly_low=yearly, yearly_mid=yearly, yearly_high=yearly, years_published=np.nan,
-                proof="reported", disclosed=True, source_layer="x", target_layer="y")
+    return {"source": source, "target": target, "firm": True, "stock_low": 0.0, "stock_mid": 0.0, "stock_high": 0.0,
+                "yearly_low": yearly, "yearly_mid": yearly, "yearly_high": yearly, "years_published": np.nan,
+                "proof": "reported", "disclosed": True, "source_layer": "x", "target_layer": "y"}
 
 
 def tables(extra: list[dict] | None = None, fin: dict | None = None, ins: list[dict] | None = None) -> dict:
     """The tables of ``csai.cascade.load``, for the toy chain of the module docstring plus ``extra`` promises."""
     p = pd.DataFrame([promise("openai", "nscale", 10.0), promise("nscale", "lambda", 5.0),
                       promise("lambda", "nvidia", 1.0), promise("meta", "nvidia", 100.0)] + (extra or []))
-    fin = fin or {"nvidia": dict(liquidity_bn=50.0, ocf_bn=60.0, revenue_bn=100.0, prepay_next_bn=np.nan)}
+    fin = fin or {"nvidia": {"liquidity_bn": 50.0, "ocf_bn": 60.0, "revenue_bn": 100.0, "prepay_next_bn": np.nan}}
     ins_cols = ["counted", "final_borrower", "bn_mid", "bn_high", "maturity_first", "maturity_last", "layer",
                 "status", "guarantor"]
-    return dict(
-        p=p,
-        nodes=pd.DataFrame(dict(value_bn_usd=[3000.0], region=["usa"], layer=["hardware"]), index=["nvidia"]),
-        fin=pd.DataFrame.from_dict(fin, orient="index"),
-        ins=pd.DataFrame(ins or [], columns=ins_cols),
-        sched=pd.DataFrame(columns=["borrower", "as_of", "period", "period_end", "principal_bn_usd"]),
-        alloc={}, backlog=pd.Series(dtype=float))
+    return {
+        "p": p,
+        "nodes": pd.DataFrame({"value_bn_usd": [3000.0], "region": ["usa"], "layer": ["hardware"]}, index=["nvidia"]),
+        "fin": pd.DataFrame.from_dict(fin, orient="index"),
+        "ins": pd.DataFrame(ins or [], columns=ins_cols),
+        "sched": pd.DataFrame(columns=["borrower", "as_of", "period", "period_end", "principal_bn_usd"]),
+        "alloc": {}, "backlog": pd.Series(dtype=float)}
 
 
 def cascade(t: dict, shock: dict, h: float = 1.0, refi: float = 1.0) -> dict:
@@ -84,9 +84,9 @@ def test_half_payment_is_not_a_failure():
 
 def test_seller_with_accounts_fails_on_its_cover():
     """A seller with accounts and no cushion fails when the debt falling due is not rolled over (refi = 0)."""
-    fin = {"nvidia": dict(liquidity_bn=0.0, ocf_bn=0.0, revenue_bn=1.0, prepay_next_bn=np.nan)}
-    ins = [dict(counted=True, final_borrower="nvidia", bn_mid=10.0, bn_high=10.0, maturity_first=2027.0,
-                maturity_last=2027.0, layer="debt", status="active", guarantor=np.nan)]
+    fin = {"nvidia": {"liquidity_bn": 0.0, "ocf_bn": 0.0, "revenue_bn": 1.0, "prepay_next_bn": np.nan}}
+    ins = [{"counted": True, "final_borrower": "nvidia", "bn_mid": 10.0, "bn_high": 10.0, "maturity_first": 2027.0,
+                "maturity_last": 2027.0, "layer": "debt", "status": "active", "guarantor": np.nan}]
     t = tables(fin=fin, ins=ins)
     assert "nvidia" not in cascade(t, {"openai": 1.0}, refi=1.0)["failed"]
     assert cascade(t, {"openai": 1.0}, refi=0.0)["failed"]["nvidia"][0] == 3
@@ -94,10 +94,10 @@ def test_seller_with_accounts_fails_on_its_cover():
 
 def test_principal_due_spreads_each_instrument():
     """10 maturing in 2027 is spread over 2027; at one year from T0 (Dec. 2026) the part due is 10 × 11/12."""
-    ins = [dict(counted=True, final_borrower="x", bn_mid=10.0, bn_high=10.0, maturity_first=2027.0,
-                maturity_last=2027.0, layer="debt", status="active", guarantor=np.nan),
-           dict(counted=True, final_borrower="y", bn_mid=10.0, bn_high=10.0, maturity_first=np.nan,
-                maturity_last=np.nan, layer="debt", status="active", guarantor=np.nan)]
+    ins = [{"counted": True, "final_borrower": "x", "bn_mid": 10.0, "bn_high": 10.0, "maturity_first": 2027.0,
+                "maturity_last": 2027.0, "layer": "debt", "status": "active", "guarantor": np.nan},
+           {"counted": True, "final_borrower": "y", "bn_mid": 10.0, "bn_high": 10.0, "maturity_first": np.nan,
+                "maturity_last": np.nan, "layer": "debt", "status": "active", "guarantor": np.nan}]
     t = tables(ins=ins)
     assert cs.principal_due(t, "x", 1.0) == pytest.approx(10.0 * (cs.T0 + 1 - 2027))
     # no known maturity: spread over five years from T0, one fifth falls due in a year

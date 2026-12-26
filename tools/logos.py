@@ -201,7 +201,7 @@ def assainit(brut: str, prefixe: str, viewbox: str | None = None) -> tuple[str, 
         raise ValueError(f"{prefixe}: entity declaration refused")
     # currentColor would take the color of the page's text: white in dark
     # mode, on the white badge. The logo keeps its black.
-    brut = re.sub(r"currentColor", "#000000", brut, flags=re.I)
+    brut = re.sub(r"currentColor", "#000000", brut, flags=re.IGNORECASE)
     # The DOCTYPE is dropped before parsing; ElementTree then reads the document.
     racine = ET.fromstring(re.sub(r"<!DOCTYPE[^>]*>", "", brut))
     # Class rules of every <style> block, cleaned, keyed by class name; a rule for several classes
@@ -353,6 +353,7 @@ def _logo_bitmap(nid: str) -> tuple[str, float, str]:
     """
     # Imported here so that the SVG-only paths need neither module.
     import base64
+
     from PIL import Image
     chemin = ICI / f"{nid}.png"
     w, h = Image.open(chemin).size
@@ -408,8 +409,8 @@ def _groupe_musk() -> tuple[str, float, str]:
     # in the "musk" one stays recognized as a logo by the style-guide guard,
     # which leaves it alone (Warith's decision of 2026-11-21: logos keep
     # their brand colors, in print as on the site).
-    parts = [f'<svg data-marque="spacex" x="{(W - w1) / 2:.2f}" y="0" width="{w1:.2f}" height="{h1:.2f}" viewBox="{vb}" '
-             f'preserveAspectRatio="xMidYMid meet" overflow="hidden">{d}</svg>']
+    parts = [(f'<svg data-marque="spacex" x="{(W - w1) / 2:.2f}" y="0" width="{w1:.2f}" height="{h1:.2f}" viewBox="{vb}" '
+             f'preserveAspectRatio="xMidYMid meet" overflow="hidden">{d}</svg>')]
     # The row below: xAI, X and Tesla, each 22 units high, 12 units apart, the row centered, 7 units under
     # the wordmark.
     hs, gap = 22.0, 12.0

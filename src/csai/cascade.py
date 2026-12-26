@@ -160,8 +160,8 @@ def load() -> dict:
     backlog = vend[vend["covered"] == "yes"].set_index("vendor")["backlog_bn"].astype(float)
     # (buyer, seller) -> backlog that leaves with the buyer, billions of US dollars
     alloc = {(b, s): float(x) for b, s, x in zip(alloc["buyer"], alloc["seller"], alloc["lost_backlog_bn"])}
-    return dict(p=p, nodes=nodes, fin=fin, ins=instruments, readings=readings, sched=sched, lenders=lenders,
-                alloc=alloc, backlog=backlog)
+    return {"p": p, "nodes": nodes, "fin": fin, "ins": instruments, "readings": readings, "sched": sched, "lenders": lenders,
+                "alloc": alloc, "backlog": backlog}
 
 
 def principal_due(t: dict, company: str, h: float, unknown_years: float = 5.0) -> float:
@@ -365,7 +365,7 @@ def run(ctx: dict, val: np.ndarray, a: dict, shock: dict, h: float, refi: float)
                 new[v] = (rnd, reason)
         # no new failure: the cascade has stopped
         if not new:
-            return dict(failed=failed, lost=dict(lost), half=half)
+            return {"failed": failed, "lost": dict(lost), "half": half}
         failed.update(new)
         # a company that fails stops paying all its promises from the next round on
         for v in new:
@@ -406,7 +406,7 @@ def make_context(t: dict) -> dict:
     value = t["nodes"]["value_bn_usd"].fillna(0.0).to_dict()
     fins = {c: r for c, r in fin.to_dict("index").items()}
     bl = backlog.to_dict()
-    ctx = dict(src=src, tgt=tgt, due=due, guar=guar, arr=promise_arrays(p))
+    ctx = {"src": src, "tgt": tgt, "due": due, "guar": guar, "arr": promise_arrays(p)}
 
     def test(v, l, a, h, refi, missing):
         """Test whether seller ``v`` fails, and say why.
@@ -539,9 +539,9 @@ def _debt_in_default(t: dict, failed: set) -> dict:
     # debt of the failed companies based in Europe
     eu_b = [b for b in failed if t["nodes"]["region"].get(b) == "europe"]
     eub = float(r.reindex(eu_b)["debt_mid"].sum()) if eu_b else 0.0
-    return dict(low=float(r["debt_low"].sum()), mid=float(r["debt_mid"].sum()), high=float(r["debt_high"].sum()),
-                unpublished_holders_mid=float(unpub), european_lenders_mid=float(eu), european_borrowers_mid=eub,
-                off_balance_mid=float(off))
+    return {"low": float(r["debt_low"].sum()), "mid": float(r["debt_mid"].sum()), "high": float(r["debt_high"].sum()),
+                "unpublished_holders_mid": float(unpub), "european_lenders_mid": float(eu), "european_borrowers_mid": eub,
+                "off_balance_mid": float(off)}
 
 
 def gpu_loss(t: dict, failed: set, life: float, h: float) -> tuple[float, float]:
@@ -714,11 +714,11 @@ def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.D
                           gpu_secured=g_tot, gpu_uncovered=g_loss,
                           **{f"lost_{k}": lay.get(k, 0.0) for k in GROUPS}))
     d = pd.DataFrame(draws)
-    f = pd.DataFrame([dict(company=c, layer=layer_of(t, c), region=str(t["nodes"]["region"].get(c, "")),
-                           share_failed=firms[c] / N_DRAWS, share_failed_without_shock=base_fail[c] / N_DRAWS,
-                           lost_revenue_mean_bn_per_year=lost_tot[c] / N_DRAWS,
-                           tested=("accounts" if c in t["fin"].index else "concentration rule"
-                                   if c in DATASET_ONLY else "not tested"))
+    f = pd.DataFrame([{"company": c, "layer": layer_of(t, c), "region": str(t["nodes"]["region"].get(c, "")),
+                           "share_failed": firms[c] / N_DRAWS, "share_failed_without_shock": base_fail[c] / N_DRAWS,
+                           "lost_revenue_mean_bn_per_year": lost_tot[c] / N_DRAWS,
+                           "tested": ("accounts" if c in t["fin"].index else "concentration rule"
+                                   if c in DATASET_ONLY else "not tested")}
                       for c in sorted(set(lost_tot) | set(firms))])
     return d, f
 
@@ -754,15 +754,15 @@ def central_path(t: dict, ctx: dict, name: str, h: float, refi: float, a: dict |
     rows = []
     for c, l in sorted(res["lost"].items(), key=lambda kv: -kv[1]):
         r, why = res["failed"].get(c, (None, ""))
-        rows.append(dict(company=c, layer=layer_of(t, c), region=str(t["nodes"]["region"].get(c, "")),
-                         lost_bn_per_year=round(l, 3), failed=c in res["failed"], round=r, reason=why,
-                         tested=("accounts" if c in t["fin"].index else "concentration rule"
-                                 if c in DATASET_ONLY else "not tested")))
+        rows.append({"company": c, "layer": layer_of(t, c), "region": str(t["nodes"]["region"].get(c, "")),
+                         "lost_bn_per_year": round(l, 3), "failed": c in res["failed"], "round": r, "reason": why,
+                         "tested": ("accounts" if c in t["fin"].index else "concentration rule"
+                                 if c in DATASET_ONLY else "not tested")})
     # failed companies that lose no revenue (the labs of the shock) go first
     for c, (r, why) in res["failed"].items():
         if c not in res["lost"]:
-            rows.insert(0, dict(company=c, layer=layer_of(t, c), region=str(t["nodes"]["region"].get(c, "")),
-                                lost_bn_per_year=0.0, failed=True, round=r, reason=why, tested="shock"))
+            rows.insert(0, {"company": c, "layer": layer_of(t, c), "region": str(t["nodes"]["region"].get(c, "")),
+                                "lost_bn_per_year": 0.0, "failed": True, "round": r, "reason": why, "tested": "shock"})
     return pd.DataFrame(rows)
 
 
@@ -784,7 +784,7 @@ def summarize(d: pd.DataFrame) -> dict:
     """
     # 5th, 50th and 95th percentiles across the draws; the labs' own debt is the same in every draw, so the first row
     # gives it
-    q = lambda s: [round(float(np.percentile(s, x)), 3) for x in (5, 50, 95)]  # noqa: E731
+    q = lambda s: [round(float(np.percentile(s, x)), 3) for x in (5, 50, 95)]
     return dict(n_failed_p5_p50_p95=q(d["n_failed"]), rounds_p50=float(np.median(d["rounds"])),
                 share_draws_chipmaker_failed=round(float(d["chipmaker_failed"].mean()), 3),
                 debt_of_failed_labs_mid=round(float(d["debt_of_failed_labs_mid"].iloc[0]), 3),
@@ -825,14 +825,14 @@ def sensitivity(t: dict, ctx: dict) -> pd.DataFrame:
     for refi in REFI:
         for h in HORIZONS:
             base = central_path(t, ctx, "openai", h, refi)
-            rows.append(dict(assumption="central", value="", horizon=h, refi=refi,
-                             failed=";".join(sorted(base[base.failed & (base.tested != "shock")].company))))
+            rows.append({"assumption": "central", "value": "", "horizon": h, "refi": refi,
+                             "failed": ";".join(sorted(base[base.failed & (base.tested != "shock")].company))})
             # move one assumption at a time to each end, the others at their central value
             for k, (lo, _, hi) in ASSUME.items():
                 for v in (lo, hi):
                     pth = central_path(t, ctx, "openai", h, refi, central({k: v}))
-                    rows.append(dict(assumption=k, value=v, horizon=h, refi=refi,
-                                     failed=";".join(sorted(pth[pth.failed & (pth.tested != "shock")].company))))
+                    rows.append({"assumption": k, "value": v, "horizon": h, "refi": refi,
+                                     "failed": ";".join(sorted(pth[pth.failed & (pth.tested != "shock")].company))})
     s = pd.DataFrame(rows)
     s["n_failed"] = s["failed"].map(lambda x: len(x.split(";")) if x else 0)
     return s
@@ -891,13 +891,13 @@ def time_vs_money(firms: pd.DataFrame) -> pd.DataFrame:
                    "dollars that the failed buyer held: few dollars elsewhere, many clients by name")
         else:
             why = ""
-        rows.append(dict(company=c, ratio_time_p50=None if exposed is None else round(ratio, 3),
-                         exposed_in_time=exposed,
-                         share_failed_refi_100=round(s[1.0], 3), share_failed_refi_50=round(s[0.5], 3),
-                         share_failed_refi_0=round(s[0.0], 3), tested_in_money=how,
-                         diverge=bool(exposed is not None and how != "not tested"
+        rows.append({"company": c, "ratio_time_p50": None if exposed is None else round(ratio, 3),
+                         "exposed_in_time": exposed,
+                         "share_failed_refi_100": round(s[1.0], 3), "share_failed_refi_50": round(s[0.5], 3),
+                         "share_failed_refi_0": round(s[0.0], 3), "tested_in_money": how,
+                         "diverge": bool(exposed is not None and how != "not tested"
                                       and (exposed != open_fail or exposed != closed_fail)),
-                         reason=why))
+                         "reason": why})
     return pd.DataFrame(rows)
 
 
@@ -954,18 +954,18 @@ def main() -> None:
     for name in ("openai", "both"):
         d0, f0 = simulate(t0, ctx0, name, 1, 0.0)
         s0 = summarize(d0)
-        without.append(dict(scenario=name, horizon_years=1, refi=0.0,
-                            share_failed=f0.set_index("company")["share_failed"].round(3).to_dict(),
-                            debt_in_default_mid_p5_p50_p95=s0["debt_in_default_mid_p5_p50_p95"]))
+        without.append({"scenario": name, "horizon_years": 1, "refi": 0.0,
+                            "share_failed": f0.set_index("company")["share_failed"].round(3).to_dict(),
+                            "debt_in_default_mid_p5_p50_p95": s0["debt_in_default_mid_p5_p50_p95"]})
     tvm = time_vs_money(firms)
     tvm.to_csv(OUT / "time_vs_money_openai.csv", index=False)
-    out = dict(seed=RNG_SEED, draws=N_DRAWS, t0="2026-12-01", horizons_years=list(HORIZONS), refi_levels=list(REFI),
-               assumptions={k: list(v) for k, v in ASSUME.items()}, dataset_only=list(DATASET_ONLY),
-               tested_with_accounts=sorted(t["fin"].index),
-               scenarios=json.loads(summary.to_json(orient="records")),
-               without_prepayments=json.loads(json.dumps(without, default=float)),
-               unit_note="billions of US dollars; a concentration and debt measure, distinct from the dependence "
-                         "ratio in time")
+    out = {"seed": RNG_SEED, "draws": N_DRAWS, "t0": "2026-12-01", "horizons_years": list(HORIZONS), "refi_levels": list(REFI),
+               "assumptions": {k: list(v) for k, v in ASSUME.items()}, "dataset_only": list(DATASET_ONLY),
+               "tested_with_accounts": sorted(t["fin"].index),
+               "scenarios": json.loads(summary.to_json(orient="records")),
+               "without_prepayments": json.loads(json.dumps(without, default=float)),
+               "unit_note": "billions of US dollars; a concentration and debt measure, distinct from the dependence "
+                         "ratio in time"}
     (ROOT / "results" / "cascade.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n",
                                                    encoding="utf-8")
     cols = ["scenario", "horizon_years", "refi", "n_failed_p50", "debt_in_default_mid_p50",

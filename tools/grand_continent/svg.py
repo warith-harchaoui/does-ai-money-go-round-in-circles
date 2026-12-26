@@ -134,7 +134,12 @@ def logos(s, items, anchor="end", background=PAPER):
     """Place des logos à poids égal. items : liste de (id du dépôt, nom, (x, y, largeur, hauteur)).
 
     La taille commune est la plus grande qui tienne dans chaque case ; un logo sans fichier est sauté."""
-    from sprezzature_figures.logos import common_size, fit_logo, load_logo, placement_svg
+    from sprezzature_figures.logos import (
+        common_size,
+        fit_logo,
+        load_logo,
+        placement_svg,
+    )
     pres = [(load_logo(logo_source(c), name=n), slot) for c, n, slot in items if logo_source(c)]
     if not pres:
         return

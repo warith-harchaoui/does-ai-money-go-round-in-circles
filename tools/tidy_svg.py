@@ -13,7 +13,9 @@ BSD 3-Clause (see LICENSE). Data, results and figures: CC BY 4.0 (see LICENSE-DA
 __author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
-import re, glob
+import glob
+import re
+from pathlib import Path
 from xml.dom import minidom
 
 # Where the numbers of each figure come from, keyed by the figure's base name (the file name without its
@@ -29,11 +31,11 @@ SRC = {"boucle": "results/tables/layers_purchase_H1_mid.csv, layers_investment_H
        "asml": "data/flows_companies.csv, data/nodes.csv"}
 # Paths are relative: the script runs from the repository root (``make figures`` calls it there).
 for p in sorted(glob.glob("figures/*.svg")):
-    s = open(p).read()
+    s = Path(p).read_text()
     # Drop the drawing's private data-* attributes (data-marque, for one): they only serve the build passes.
     s = re.sub(r'\s+data-[a-z-]+="[^"]*"', "", s)
     # Drop every comment, the header of an earlier run included, so a rerun never stacks two headers.
-    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.DOTALL)
     # Remove the blanks left before ">" and "/>" by the removed attributes.
     s = re.sub(r"\s+>", ">", s); s = re.sub(r"\s+/>", "/>", s)
     # File names follow <base>-<fr|en>[-mobile].svg; a name outside that pattern makes ``name`` None and the next
@@ -52,5 +54,5 @@ for p in sorted(glob.glob("figures/*.svg")):
     else:
         head = f"<!--\n  {title}\n  {'Phone version, 360 wide. ' if mob else ''}Numbers: {SRC[base]}.\n  \"Does AI money go round in circles?\", Warith Harchaoui, 2026. License CC BY 4.0.\n-->"
     # Overwrite the file in place; the XML declaration is gone (documentElement only), the header comes first.
-    open(p, "w").write(head + "\n" + xml + "\n")
+    Path(p).write_text(head + "\n" + xml + "\n")
 print("tidied", len(glob.glob("figures/*.svg")), "SVG")

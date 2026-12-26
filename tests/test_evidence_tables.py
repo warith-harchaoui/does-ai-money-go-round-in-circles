@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import evidence_tables  # noqa: E402
+import evidence_tables
 
 
 def check(citation: str, scope: str = "") -> dict:

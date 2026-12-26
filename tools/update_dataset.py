@@ -18,8 +18,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from csai.amounts import parse  # noqa: E402
-from csai.conventions import CURRENT, LAYERS, REGIONS  # noqa: E402
+from csai.amounts import parse
+from csai.conventions import CURRENT, LAYERS, REGIONS
 
 NUM_COLS = ("stock_low", "stock_mid", "stock_high", "yearly_low", "yearly_mid", "yearly_high",
             "disclosed", "proof", "bound", "partial")

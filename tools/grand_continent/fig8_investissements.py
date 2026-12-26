@@ -8,14 +8,14 @@ Disques concentriques (le plus petit devant), sans seuil :
 Usage : python3 fig8_investissements.py ../figures/fig8-investissements.svg
 """
 import csv
+import io
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-from sprezzature_maps import make_symbol_map
-
 from depot import DEPOT, FLUX, flux, fr
+from sprezzature_maps import make_symbol_map
 
 MAPS_ROOT = Path.home() / "sprezzature-maps"
 FRAME = {
@@ -94,7 +94,7 @@ def geography(countries):
 
 def main():
     out = Path(sys.argv[1])
-    nodes = {r["id"]: r for r in csv.DictReader(open(DEPOT / "data" / "nodes.csv", encoding="utf-8"))}
+    nodes = {r["id"]: r for r in csv.DictReader(io.StringIO((DEPOT / "data" / "nodes.csv").read_text(encoding="utf-8")))}
 
     # 1. Investissements et soutiens publics émis par chaque État (flows_states.csv)
     pub_src = defaultdict(float)

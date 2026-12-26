@@ -71,46 +71,46 @@ NATURES = ("paid", "committed", "announced")
 DEFAULT_YEARS = 5.0
 
 # A published duration written in figures: "over 5 years", "for about 3 years", "for ≈ 4 years" or "10-year".
-NUM_YEARS = re.compile(r"(?:over|for)\s+(?:about\s+|≈\s*)?(\d+(?:\.\d+)?)\s*years?|(\d+)-year", re.I)
+NUM_YEARS = re.compile(r"(?:over|for)\s+(?:about\s+|≈\s*)?(\d+(?:\.\d+)?)\s*years?|(\d+)-year", re.IGNORECASE)
 # Numbers written as words in a duration ("five-year agreement", "over seven years").
 _WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
           "twelve": 12, "fifteen": 15, "twenty": 20}
-_WORD_YEARS = re.compile(r"\b(" + "|".join(_WORDS) + r")(?:[- ]and[- ]a[- ]half)?[- ](?:contract[- ])?years?\b", re.I)
+_WORD_YEARS = re.compile(r"\b(" + "|".join(_WORDS) + r")(?:[- ]and[- ]a[- ]half)?[- ](?:contract[- ])?years?\b", re.IGNORECASE)
 # A duration in months: "$920M/month × 33 months".
-_MONTHS = re.compile(r"(\d+)\s+months\b", re.I)
+_MONTHS = re.compile(r"(\d+)\s+months\b", re.IGNORECASE)
 _MONTH_NAMES = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
                                             "september", "october", "november", "december"), start=1)}
 _MON = r"(?:(" + "|".join(_MONTH_NAMES) + r")\s+)?"
 # An end date: "through 2031", "through October 2030", "through end-2033", "to April 2036", "until 2030".
-_END = re.compile(r"\b(?:through|until|to)\s+(?:end-)?" + _MON + r"(20[2-4]\d)\b", re.I)
+_END = re.compile(r"\b(?:through|until|to)\s+(?:end-)?" + _MON + r"(20[2-4]\d)\b", re.IGNORECASE)
 # An explicit start in "April 2026 to July 2033" or "May 2026 to April 2036".
-_SPAN = re.compile(_MON + r"(20[2-4]\d)\s+to\s+" + _MON + r"(20[2-4]\d)\b", re.I)
+_SPAN = re.compile(_MON + r"(20[2-4]\d)\s+to\s+" + _MON + r"(20[2-4]\d)\b", re.IGNORECASE)
 
 # Rule 1, an announcement without a contract, whatever the status: the note says so in these words.
 ANNOUNCED_CUES = re.compile(
     r"letter of intent|memorandum of understanding|not an order|scale target|unconfirmed plan|"
     r"preliminary deal|a bid, not|takeover bid|planned participation|not cash (?:paid|in)|no cash paid|"
     r"announced then (?:abandoned|dropped)|export authori[sz]|no order confirmed|framework|customer demand|"
-    r"under appraisal|“could”", re.I)
+    r"under appraisal|“could”", re.IGNORECASE)
 # Rule 1 also reads « talks », but only for a flow that is not running: the note of a running flow often mentions
 # talks about something else (a later round, another supply deal).
-TALKS = re.compile(r"\btalks\b", re.I)
+TALKS = re.compile(r"\btalks\b", re.IGNORECASE)
 # Rule 4 and 5, a promise to pay: the note names a contract, a lease, an order or a commitment.
 CONTRACT_CUES = re.compile(
     r"\bcontract(?:s|ed)?\b(?!-)|agreement|\blease|leased|leases|commitment|\bcommit(?:s|ted)?\b|obligations|must spend|"
     r"\bordered\b|order of|\border\b|statements? of work|\bsigns?\b|signed|non-cancelable|notes priced|will invest|"
-    + NUM_YEARS.pattern, re.I)
+    + NUM_YEARS.pattern, re.IGNORECASE)
 # Rule 5, a yearly purchase is a promise only when the note names a contract or a lease running for years: an order
 # named in passing does not turn spending measured on a past period into a promise.
 YEARLY_CONTRACT_CUES = re.compile(
     r"\bcontract(?:s|ed)?\b(?!-)|agreement|\blease|leased|leases|commitment|obligations|must spend|"
-    + NUM_YEARS.pattern, re.I)
+    + NUM_YEARS.pattern, re.IGNORECASE)
 # Rule 5, a one-off purchase already paid: delivered, bought or booked in the accounts of a past period.
 PAID_CUES = re.compile(
     r"\d\s+\w+\s+delivered\b|purchase completed|capital purchases|cost of (?:revenue|sales)|\bbought\b|"
-    r"\bshipped\b|stockpiled|\bsupplies\b|\bsold\b|license of the|added in 20", re.I)
+    r"\bshipped\b|stockpiled|\bsupplies\b|\bsold\b|license of the|added in 20", re.IGNORECASE)
 # Rule 3, an investment already paid in.
-PAID_IN = re.compile(r"paid in|cumulative investment|converted|closed", re.I)
+PAID_IN = re.compile(r"paid in|cumulative investment|converted|closed", re.IGNORECASE)
 
 
 def _decimal_year(year: int, month: int | None, end: bool) -> float:
@@ -285,7 +285,7 @@ def nature(row: dict) -> tuple[str, str]:
     if row["kind"] == "investment":
         if PAID_IN.search(note) and "up to" not in text:
             return "paid", "r3"
-        if "up to" in text or re.search(r"will invest|committed to|commitment", note, re.I) \
+        if "up to" in text or re.search(r"will invest|committed to|commitment", note, re.IGNORECASE) \
                 or row["status"] == "announced":
             return "committed", "r3"
         return "paid", "r3"
@@ -346,8 +346,8 @@ def classify(row: dict) -> dict:
     """
     nat, rule = nature(row)
     yrs, src = horizon(row, nat)
-    return dict(amount_nature=nat, nature_rule=rule, periodicity=periodicity(row), horizon_years=yrs,
-                horizon_source=src)
+    return {"amount_nature": nat, "nature_rule": rule, "periodicity": periodicity(row), "horizon_years": yrs,
+                "horizon_source": src}
 
 
 def load_overrides() -> pd.DataFrame:

@@ -28,13 +28,13 @@ from svg import *
 LIVRE = Path(os.environ.get("LIVRE", Path.home() / "ai_dangers"))
 PLANCHE = Path(sys.argv[1]).with_name("carte-engagements-planche.svg")
 sys.path.insert(0, str(LIVRE / "web"))
-from sync_figures import vers_roboto  # noqa: E402
+from sync_figures import vers_roboto
 
 brut = vers_roboto(PLANCHE.read_text(encoding="utf-8"))
 m = re.search(r'<svg\b[^>]*viewBox="0 0 ([\d.]+) ([\d.]+)"[^>]*>', brut)
 pw, ph = float(m.group(1)), float(m.group(2))
 corps = brut[m.end():brut.rindex("</svg>")]
-corps = re.sub(r"<title\b[^>]*>.*?</title>|<desc\b[^>]*>.*?</desc>", "", corps, flags=re.S)
+corps = re.sub(r"<title\b[^>]*>.*?</title>|<desc\b[^>]*>.*?</desc>", "", corps, flags=re.DOTALL)
 # le « ≈ » de la légende est dessiné par deux vagues placées pour les largeurs du livre : en Roboto,
 # le texte se décale et les vagues tombent à côté ; le vrai caractère les remplace
 corps, n = re.subn(r'\(<tspan fill-opacity="0">~</tspan>\)(, pâle</text>)'
@@ -69,22 +69,27 @@ n_fleches = int(re.search(r"(\d+) flèches bleues", PLANCHE.read_text(encoding="
 n_acteurs = int(re.search(r"Graphe orienté de (\d+) entreprises", PLANCHE.read_text(encoding="utf-8")).group(1))
 
 # les entreprises du relevé que la planche ne dessine pas, lues dans le dépôt par identifiant exact
-import csv, json  # noqa: E402
-from depot import DEPOT, FLUX  # noqa: E402
+import csv
+import io
+import json
+
+from depot import DEPOT, FLUX
+
 _SUR_PLANCHE = set(json.loads(PLANCHE.with_name("carte-engagements-ids.json").read_text(encoding="utf-8")))
 _RELIEES = {r["source"] for r in FLUX.values()} | {r["target"] for r in FLUX.values()}
-ABSENTS = sorted(r["label"] for r in csv.DictReader(open(DEPOT / "data" / "nodes.csv", encoding="utf-8"))
+ABSENTS = sorted(r["label"] for r in csv.DictReader(io.StringIO((DEPOT / "data" / "nodes.csv").read_text(encoding="utf-8")))
                  if r["id"] in _RELIEES and r["id"] not in _SUR_PLANCHE)
 assert len(ABSENTS) == N["entreprises"] - len(_SUR_PLANCHE), (len(ABSENTS), N["entreprises"], len(_SUR_PLANCHE))
 
 # les deux mesures de la planche, recalculées depuis le dépôt pour la description et le pied
-from carte_engagements import FOND, LABOS, NOEUDS, TXT, classe, dependance, engagements  # noqa: E402
+from carte_engagements import NOEUDS, TXT, classe, dependance, engagements
+
 _ENG, _DEP = engagements(), dependance()
 _SUR_PAGE = sorted(_SUR_PLANCHE)
 _GROS = sorted(_SUR_PAGE, key=lambda i: -_ENG[i])[:5]
 _ROUGES = sorted((i for i in _SUR_PAGE if classe(i, _DEP) == "rouge"), key=lambda i: -_DEP[i])
 _ROSES = sorted((i for i in _SUR_PAGE if classe(i, _DEP) == "rose"), key=lambda i: -_DEP[i])
-_nom = lambda i: NOEUDS[i]["label"]  # noqa: E731
+_nom = lambda i: NOEUDS[i]["label"]
 
 
 def _liste(noms):
@@ -124,15 +129,16 @@ _absents = (f"{_LETTRES.get(len(ABSENTS), len(ABSENTS))} entreprises du relevé 
             f"le relevé public donne les {fr(len(ABSENTS), 0)} autres." if ABSENTS
             else f"Les {N['entreprises']} entreprises du relevé figurent toutes sur la carte.")
 s.footer(["Aire d'un disque : les engagements d'achat en cours dont l'entreprise est partie, qu'elle les signe ou les reçoive.",
-          f"Remplissage : les engagements reçus d'OpenAI et d'Anthropic divisés par la valeur de marché des fonds propres, "
-          f"en rouge à {TXT['rouge']}, en rouge clair {TXT['rose']} ; OpenAI et Anthropic, qui signent, sont en bleu clair.",
-          f"Les {n_fleches} flèches vont de l'acheteur au vendeur, bleues pour un achat en cours au montant publié ou estimé, "
-          "grises pour un achat passé ou seulement évoqué. Les investissements ne figurent pas sur cette carte.",
+          (f"Remplissage : les engagements reçus d'OpenAI et d'Anthropic divisés par la valeur de marché des fonds propres, "
+          f"en rouge à {TXT['rouge']}, en rouge clair {TXT['rose']} ; OpenAI et Anthropic, qui signent, sont en bleu clair."),
+          (f"Les {n_fleches} flèches vont de l'acheteur au vendeur, bleues pour un achat en cours au montant publié ou estimé, "
+          "grises pour un achat passé ou seulement évoqué. Les investissements ne figurent pas sur cette carte."),
           _absents,
-          "Source : relevé des auteurs au 22 décembre 2026, publié sur GitHub (does-ai-money-go-round-in-circles) ; "
-          "placement par zones, faisceaux entre zones."])
+          ("Source : relevé des auteurs au 22 décembre 2026, publié sur GitHub (does-ai-money-go-round-in-circles) ; "
+          "placement par zones, faisceaux entre zones.")])
 s.save(sys.argv[1])
-import subprocess  # noqa: E402
+import subprocess
+
 _svg = Path(sys.argv[1])
 subprocess.run(["rsvg-convert", "-z", "1.5", "-o", str(_svg.with_suffix(".png")), str(_svg)], check=True)
 subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(_svg.with_suffix(".pdf")), str(_svg)], check=True)

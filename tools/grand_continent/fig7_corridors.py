@@ -9,6 +9,7 @@ azimutale équivalente de Lambert (pôle Nord au centre) :
 Usage : python3 fig7_corridors.py ../figures/fig7-corridors.svg
 """
 import csv
+import io
 import json
 import math
 import re
@@ -17,9 +18,8 @@ import tempfile
 from collections import defaultdict
 from pathlib import Path
 
-from sprezzature_maps import make_flow_map, make_symbol_map
-
 from depot import DEPOT, FLUX, flux, fr
+from sprezzature_maps import make_flow_map, make_symbol_map
 
 MAPS_ROOT = Path.home() / "sprezzature-maps"
 FRAME = {
@@ -64,7 +64,7 @@ def geography(countries):
 
 
 def _extract_group(svg, gid):
-    m = re.search(rf'(<g id="{gid}"[^>]*>.*?</g>)', svg, flags=re.S)
+    m = re.search(rf'(<g id="{gid}"[^>]*>.*?</g>)', svg, flags=re.DOTALL)
     return m.group(1) if m else ""
 
 
@@ -85,12 +85,12 @@ def _enlarge_small_arrowheads(svg, min_len=9.0):
             d = f"M {x0:.1f},{y0:.1f} L {pts[0][0]:.1f},{pts[0][1]:.1f} L {pts[1][0]:.1f},{pts[1][1]:.1f} L {pts[2][0]:.1f},{pts[2][1]:.1f} Z"
             return mp.group(0).replace(mp.group(1), d, 1).replace('stroke-width="0.9"', 'stroke-width="0.6"')
         return re.sub(r'd="(M [^"]+Z)"', _fix_path, grp)
-    return re.sub(r'<g id="arrowheads">.*?</g>', _enlarge_small_arrowheads_sub := _fix_group, svg, count=1, flags=re.S)
+    return re.sub(r'<g id="arrowheads">.*?</g>', _enlarge_small_arrowheads_sub := _fix_group, svg, count=1, flags=re.DOTALL)
 
 
 def main():
     out = Path(sys.argv[1])
-    nodes = {r["id"]: r for r in csv.DictReader(open(DEPOT / "data" / "nodes.csv", encoding="utf-8"))}
+    nodes = {r["id"]: r for r in csv.DictReader(io.StringIO((DEPOT / "data" / "nodes.csv").read_text(encoding="utf-8")))}
 
     # 1. Corridors transfrontaliers d'achats privés (tous >= 1 Md$)
     flow_totals = defaultdict(float)
@@ -108,7 +108,6 @@ def main():
     ranked_flows = sorted(flow_totals.items(), key=lambda kv: -kv[1])
     leading = [(pair, v) for pair, v in ranked_flows if v > MIN_CORRIDOR_BN]
     total_flow_bn = sum(flow_totals.values())
-    flow_share = 100 * sum(v for _, v in leading) / total_flow_bn
 
     # 2. Tout l'argent public en cours chiffré reçu par pays (flows_states.csv)
     pub_totals = defaultdict(float)
@@ -247,7 +246,7 @@ def main():
         merged = merged.replace(m_vb.group(0), f'viewBox="0 0 {w_vb:g} {h_vb + 24:g}"', 1)
         merged = re.sub(r'(<svg [^>]*height=")(\d+(?:\.\d+)?)(")', lambda m: f"{m.group(1)}{float(m.group(2)) + 24:g}{m.group(3)}", merged, count=1)
         merged = re.sub(r'(<rect [^>]*width="1280"[^>]*height=")(\d+(?:\.\d+)?)(")', lambda m: f"{m.group(1)}{float(m.group(2)) + 24:g}{m.group(3)}", merged, count=1)
-        merged = re.sub(r'(<g id="caption">.*?y=")(\d+(?:\.\d+)?)(")', lambda m: f"{m.group(1)}{float(m.group(2)) + 24:g}{m.group(3)}", merged, count=1, flags=re.S)
+        merged = re.sub(r'(<g id="caption">.*?y=")(\d+(?:\.\d+)?)(")', lambda m: f"{m.group(1)}{float(m.group(2)) + 24:g}{m.group(3)}", merged, count=1, flags=re.DOTALL)
     merged = _enlarge_small_arrowheads(merged, min_len=9.0)
     out.write_text(merged, encoding="utf-8")
     print(f"wrote {out} ({len(leading)} corridors, {len(points)} pays publics, total pub={total_pub_bn:.1f})")

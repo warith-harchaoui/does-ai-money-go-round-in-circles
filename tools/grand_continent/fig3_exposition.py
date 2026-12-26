@@ -1,9 +1,9 @@
 """Figure 3 : le plus regardé n'est pas le plus exposé."""
 import math
 import sys
-from svg import *
 
 from depot import EXPO, N, fr
+from svg import *
 
 # id du dépôt, nom affiché, couche, mention ; montants et rapports lus dans results/measures.json (exposure_top)
 CHOIX = [("lambda", "Lambda", "loueur", ""), ("tensorwave", "TensorWave", "loueur", "prix estimé"),

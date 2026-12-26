@@ -29,7 +29,20 @@ from . import nature as NAT
 from . import svg as S
 from .i18n import has, tr
 from .measures import net_of_tranches
-from .svg import BLUE, BROWN, GREEN, INK, LIGHT, NEUTRAL, ORANGE, PURPLE, RED, TURQUOISE, fmt, pct
+from .svg import (
+    BLUE,
+    BROWN,
+    GREEN,
+    INK,
+    LIGHT,
+    NEUTRAL,
+    ORANGE,
+    PURPLE,
+    RED,
+    TURQUOISE,
+    fmt,
+    pct,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
@@ -1491,7 +1504,7 @@ def fig_dette(lang: str) -> S.Svg:
     s.text(18, sy, tr("dette.lenders_head", lang), size=SMALL, bold=True)
     labels = pd.read_csv(TAB / "debt_by_lender.csv").drop_duplicates("lender_id").set_index("lender_id").lender_label
     labels = labels.str.replace(" Asset Management", "", regex=False)    # shorter names for narrow cells
-    xx, yy, cellw = 18, sy + 12, 120    # five cells of 120 units per row
+    yy, cellw = sy + 12, 120    # five cells of 120 units per row
     lcol = col_size([(i, labels[i]) for i in lt.index], 30, "start", max_width=cellw - 30)
     for k, (i, v) in enumerate(lt.items()):
         cx = 18 + (k % 5) * cellw       # left to right, then the next row, 50 units lower
@@ -1668,8 +1681,8 @@ def fig_chaine(lang: str) -> S.Svg:
         c = S.LAYER_COLOR[r.layer]
         t = max(r.promised_mid * k, 1.2)   # band thickness, never under 1.2 units
         ym = y + 10
-        a0, a1 = y0, y0 + t                       # band edge at the node
-        b0, b1 = ym - t / 2, ym + t / 2           # band edge at the seller
+        a0 = y0                                   # band edge at the node
+        b0 = ym - t / 2                           # band edge at the seller
         xm = (xn + 7 + xl0 - 6) / 2
         # a ribbon: two cubic curves (control points at mid-distance xm, so each leaves and arrives horizontal)
         # joined by vertical edges at the seller and at the node; it is cut lengthwise into the parts of the promise

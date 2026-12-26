@@ -20,7 +20,6 @@ Séries attendues dans fig6_sources/ (toutes téléchargées le 14 décembre 202
 """
 import csv
 import json
-import sys
 from datetime import date
 from pathlib import Path
 
@@ -32,7 +31,7 @@ EPISODES = [("internet", 2000), ("credit", 2007)]
 
 def eurostat(path):
     """Série {période: valeur} d'une réponse JSON-stat d'Eurostat à une seule série."""
-    d = json.load(open(path, encoding="utf-8"))
+    d = json.loads(Path(path).read_text(encoding="utf-8"))
     idx = d["dimension"]["time"]["category"]["index"]
     periods = {v: k for k, v in idx.items()}
     n = len(idx)
@@ -139,8 +138,6 @@ def main():
             rows.append([ep, "emploi", "emploi, milliers de personnes, CVS, EA20", dd[1], f"{dd[2]:.0f}", dd[3],
                          f"{dd[4]:.0f}", f"{dd[0] * 100:.2f}", "Eurostat namq_10_pe, consulté le 14 décembre 2026"])
         else:
-            lo = min(eq, key=lambda kv: kv[1])
-            hi = max(eq, key=lambda kv: kv[1])
             rows.append([ep, "emploi_sans_recul", "emploi, milliers de personnes, CVS, EA20 : aucun recul", eq[0][0],
                          f"{eq[0][1]:.0f}", eq[-1][0], f"{eq[-1][1]:.0f}", f"{(eq[-1][1] / eq[0][1] - 1) * 100:.2f}",
                          "Eurostat namq_10_pe, consulté le 14 décembre 2026"])

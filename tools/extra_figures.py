@@ -19,8 +19,8 @@ OUT = ROOT / "figures" / "extra"
 DEFAULT_DATE = os.environ.get("CSAI_STUDY_DATE", "2026-12-22")
 
 sys.path.insert(0, str(ROOT / "src"))
-from csai.conventions import CURRENT, REGIONS  # noqa: E402
-from csai.measures import value  # noqa: E402
+from csai.conventions import CURRENT, REGIONS
+from csai.measures import value
 
 
 def exports(svg: Path) -> None:
@@ -90,7 +90,7 @@ def main() -> None:
             subtitle=("Part des flux en cours (%) selon le mode de chiffrage : publié, estimé ou non communiqué."
                       if is_fr else "Share of current company flows (%) by pricing proof: reported, estimated, or undisclosed."),
             caption=f"{args.snapshot} · DATA/FLOWS_COMPANIES.CSV · CC BY 4.0",
-            y_label="%" if is_fr else "%",
+            y_label="%",
         )
         exports(ev_svg)
 

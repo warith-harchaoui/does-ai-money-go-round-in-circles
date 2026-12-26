@@ -10,9 +10,9 @@ elles (results/cascade.json, without_prepayments, marché fermé seulement).
 """
 import math
 import sys
-from svg import *
 
-from depot import N, TEST, defaut, fr, perdu
+from depot import TEST, N, defaut, fr, perdu
+from svg import *
 
 # id du dépôt, nom affiché, couche ; les commandes perdues et les parts de tirages en défaut sont lues dans
 # results/cascade/firms.csv ; le bloc de chaque entreprise est vérifié sur la colonne tested du même fichier
@@ -29,8 +29,8 @@ REFIS = (1.0, 0.5, 0.0)
 
 
 def ligne(k, nom, couche, note="", logo=True):
-    return dict(k=k, nom=nom, couche=couche, note=note, logo=logo, perdu=perdu("openai", k),
-                parts=tuple(defaut("openai", k, r) for r in REFIS))
+    return {"k": k, "nom": nom, "couche": couche, "note": note, "logo": logo, "perdu": perdu("openai", k),
+                "parts": tuple(defaut("openai", k, r) for r in REFIS)}
 
 
 # nom, couche, note, commandes perdues (Md$ par an), parts de tirages en défaut (ouvert, à moitié, fermé) ;
@@ -39,8 +39,8 @@ BLOCS = [
     (["Entreprises testées sur leurs comptes publiés : défaut de liquidité simulé"],
      [ligne(k, n, c) for k, n, c in COMPTES[:-1]]
      + [ligne("coreweave", "CoreWeave", "loueur", f"avec les avances annoncées (≈ {fr(N['prepaiements_coreweave'], 0)} Md$)"),
-        dict(k="coreweave", nom="CoreWeave", couche="loueur", note="sans elles", logo=False, perdu=None,
-             parts=(None, None, N["coreweave_sans_prepaiements"]))]),
+        {"k": "coreweave", "nom": "CoreWeave", "couche": "loueur", "note": "sans elles", "logo": False, "perdu": None,
+             "parts": (None, None, N["coreweave_sans_prepaiements"])}]),
     (["Entreprises sans comptes publiés : règle de concentration (elles tombent quand les clients",
       "défaillants tiennent au moins la moitié de leurs engagements reçus)"],
      [ligne(k, n, c) for k, n, c in SANS_COMPTES]),
@@ -185,8 +185,8 @@ s.text(40, ly + 24, "L'aire du cercle ou du carré suit la part des tirages où 
 # ce que la figure ne range pas : le total des fabricants et le scénario des deux laboratoires
 s.lines(40, ly + 58,
         [f"Ensemble, les fabricants de puces perdent environ {fr(round(N['materiel_perdu_an'], -1), 0)} Md$ de commandes par an.",
-         f"Si les deux laboratoires cessent de payer, marché fermé : Broadcom tombe dans {round(100 * defaut('both', 'broadcom', 0.0))} % des tirages, "
-         f"CoreWeave dans {round(100 * defaut('both', 'coreweave', 0.0))} % ;",
+         (f"Si les deux laboratoires cessent de payer, marché fermé : Broadcom tombe dans {round(100 * defaut('both', 'broadcom', 0.0))} % des tirages, "
+         f"CoreWeave dans {round(100 * defaut('both', 'coreweave', 0.0))} % ;"),
          f"environ {fr(N['dette_en_defaut_deux'], 0)} Md$ de dette font alors défaut (jusqu'à {fr(N['dette_en_defaut_deux_p95'], 0)} Md$ dans les 5 % de tirages les plus sombres)."],
         size=13.5, fill=INK, lh=1.4)
 

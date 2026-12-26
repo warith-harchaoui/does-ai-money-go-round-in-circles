@@ -26,7 +26,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import doc_counts  # noqa: E402
+import doc_counts
 
 
 def test_format_both_languages():

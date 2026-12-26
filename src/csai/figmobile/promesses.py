@@ -18,7 +18,19 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 from .. import svg as S
-from ..figures import BLUE, GREEN, LABEL, LIGHT, NEUTRAL, SMALL, M, amount_label, col_size, fmt, money, nature_legend
+from ..figures import (
+    BLUE,
+    GREEN,
+    LABEL,
+    LIGHT,
+    NEUTRAL,
+    SMALL,
+    M,
+    amount_label,
+    col_size,
+    fmt,
+    nature_legend,
+)
 from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is

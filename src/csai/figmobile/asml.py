@@ -18,8 +18,25 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 from .. import svg as S
-from ..figures import (BROWN, LABEL, LIGHT, NEUTRAL, ORANGE, SMALL, amount_label, asml_flows, asml_rows, asml_text,
-                       col_size, logo_or_name, mostly_estimated, name, nature_legend, nodes, parts_of, scaled)
+from ..figures import (
+    BROWN,
+    LABEL,
+    NEUTRAL,
+    ORANGE,
+    SMALL,
+    amount_label,
+    asml_flows,
+    asml_rows,
+    asml_text,
+    col_size,
+    logo_or_name,
+    mostly_estimated,
+    name,
+    nature_legend,
+    nodes,
+    parts_of,
+    scaled,
+)
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is
 # built to fit this width.

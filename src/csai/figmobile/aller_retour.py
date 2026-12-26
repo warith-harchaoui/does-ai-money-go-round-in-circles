@@ -20,8 +20,28 @@ __license__ = "BSD-3-Clause"
 import pandas as pd
 
 from .. import svg as S
-from ..figures import (BLUE, LABEL, LIGHT, M, NEUTRAL, ORANGE, SMALL, TAB, col_size, current_flows, fmt,
-                       logo_or_name, money, mostly_estimated, name, nature_legend, nodes, parts_of, pct, scaled)
+from ..figures import (
+    BLUE,
+    LABEL,
+    LIGHT,
+    NEUTRAL,
+    ORANGE,
+    SMALL,
+    TAB,
+    M,
+    col_size,
+    current_flows,
+    fmt,
+    logo_or_name,
+    money,
+    mostly_estimated,
+    name,
+    nature_legend,
+    nodes,
+    parts_of,
+    pct,
+    scaled,
+)
 from ..i18n import tr
 
 # Canvas width in SVG units, as in every phone variant; text keeps its desktop size, so the layout is

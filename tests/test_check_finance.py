@@ -24,7 +24,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import check_data  # noqa: E402
+import check_data
 
 NODES = pd.DataFrame({"id": ["openai", "nvidia", "fund"], "layer": ["models", "hardware", "finance"]})
 LENDERS = pd.DataFrame({"lender_id": ["fund_credit", "bank_x"], "dataset_node": ["fund", None]})

@@ -6,8 +6,9 @@ extrémités, puis les prêteurs en bas : la dette liée à l'IA de chaque couch
 """
 import csv
 import sys
-from svg import *
+
 from depot import DEPOT, D, N, fr
+from svg import *
 
 NC = N["couches"]
 
