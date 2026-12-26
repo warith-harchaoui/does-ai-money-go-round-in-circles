@@ -33,3 +33,11 @@ def test_money_compact_formatting():
     assert money_compact(1400.0, "en") == "$1.4T"
     assert money_compact(2.5, "en", currency="€") == "€2.5B"
     assert money_compact(0.000025, "en", currency="€") == "€25K"
+
+
+def test_money_compact_rounds_into_the_next_unit():
+    """An amount that rounds up to 1000 of its unit is written in the next one: $1T, never $1000B."""
+    assert money_compact(999.6, "en") == "$1T"
+    assert money_compact(999.6, "fr") == "1T$"
+    assert money_compact(0.9996, "en") == "$1B"
+    assert money_compact(0.0009996, "fr") == "1M$"

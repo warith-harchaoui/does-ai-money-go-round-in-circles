@@ -383,7 +383,7 @@ def fig_boucle(lang: str) -> S.Svg:
     paid = fs[(fs.money_type == "subsidy") & fs.current & (fs.direction != "entreprise_vers_pays")]
     subs = (paid.stock_mid.fillna(0) + paid.yearly_mid.fillna(0)).sum()
     H = 548                             # height before the final 44-unit crop at the top
-    s = S.Svg(W, H, tr("boucle.title", lang), tr("boucle.desc", lang, n=len(nodes())), lang)
+    s = S.Svg(W, H, tr("boucle.title", lang), tr("boucle.desc", lang, n=S.fmt(len(nodes()), lang)), lang)
     k = 56.0 / P.loc["models", "compute"]          # arrow width per billion: the largest flow is 56 units wide
     X = {"models": (24, 160), "compute": (252, 388), "hardware": (480, 616)}     # left and right edge of each box
     y0, y1 = 170, 312                   # top and bottom of the three boxes

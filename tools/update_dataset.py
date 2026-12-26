@@ -213,6 +213,14 @@ def apply_update(batch_dir: Path, data_dir: Path, *, apply: bool = False) -> dic
                             amt_touched_fs.add(eid)
                     if e["column"] == "status" and "current" in df.columns:
                         df.loc[mask, "current"] = "True" if e["value"] in CURRENT else "False"
+        # an edit of a company's layer or study zone reaches the flows that already name it
+        moved = set(edits.loc[(edits["file"] == "nodes.csv") & edits["column"].isin(["region", "layer"]), "id"])
+        if moved:
+            nd = nodes.set_index("id")
+            for side in ("source", "target"):
+                rows = fc[side].isin(moved)
+                fc.loc[rows, f"{side}_region"] = fc.loc[rows, side].map(nd["region"])
+                fc.loc[rows, f"{side}_layer"] = fc.loc[rows, side].map(nd["layer"])
         if amt_touched_fc:
             _recompute_amounts(fc, fc["flow_id"].isin(amt_touched_fc))
         if amt_touched_fs:

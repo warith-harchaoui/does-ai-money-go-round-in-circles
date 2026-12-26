@@ -553,6 +553,10 @@ def money_compact(x_bn: float, lang: str, nd: int | None = None, approx: bool = 
         v, mult = ax * 1e6, ("k" if lang == "fr" else "K")
     if nd is None:
         nd = 1 if v < 10 and abs(v - round(v)) > 1e-9 else 0
+    # an amount just under a unit that rounds up to 1000 of it is written in the next unit: $1T, not $1000B
+    if round(v, nd) >= 1000.0 and mult != "T":
+        v, mult = v / 1000.0, {"k": "M", "K": "M", "M": "G" if lang == "fr" else "B"}.get(mult, "T")
+        nd = 1 if v < 10 and abs(v - round(v)) > 1e-9 and abs(round(v, 1) - round(v)) > 1e-9 else 0
     num = f"{v:.{nd}f}"
     if lang == "fr":
         num = num.replace(".", ",")

@@ -139,3 +139,15 @@ def test_cross_border_follows_the_study_zones(tmp_path):
     update_dataset.apply_update(batch, data_dir, apply=True)
     fc = pd.read_csv(data_dir / "flows_companies.csv").set_index("flow_id")
     assert list(fc.loc[["C2", "C3"], "cross_border"].astype(str)) == ["False", "True"]
+
+
+def test_node_edit_reaches_existing_flows(tmp_path):
+    """An edit of a company's layer in nodes.csv rewrites the layer the flows that name it carry."""
+    data_dir = _seed_data(tmp_path)
+    batch = tmp_path / "updates_layer"
+    batch.mkdir()
+    pd.DataFrame([{"file": "nodes.csv", "id": "nvidia", "column": "layer", "value": "compute"}]).to_csv(
+        batch / "edits.csv", index=False)
+    update_dataset.apply_update(batch, data_dir, apply=True)
+    fc = pd.read_csv(data_dir / "flows_companies.csv").set_index("flow_id")
+    assert (fc.loc["C001", "source_layer"], fc.loc["C001", "target_layer"]) == ("compute", "compute")
