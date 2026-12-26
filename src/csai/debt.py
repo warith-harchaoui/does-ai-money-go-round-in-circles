@@ -514,7 +514,7 @@ def main() -> None:
     cont.to_csv(TAB / "debt_contingent_leases_undrawn.csv", index=False)
 
     eqc = equity_compare(r)
-    eqc.to_csv(TAB / "debt_vs_equity.csv")
+    eqc.to_csv(TAB / "debt_vs_equity.csv", float_format="%.12g")
 
     # the BIS cross-check: 2026 bond issuance of the five hyperscalers, January to September
     # Bonds issued by the parent company itself (no vehicle), from January to September 2026, the window of the BIS

@@ -1053,7 +1053,8 @@ def main() -> None:
 
     # nature, periodicity and horizon of every amount (csai.nature), written once for the figures and the book
     nat = nature.table(fc)
-    nat.to_csv(TAB / "flows_nature.csv", index=False)
+    # Twelve significant digits, so that the last bit of a midpoint does not change the file between macOS and Linux
+    nat.to_csv(TAB / "flows_nature.csv", index=False, float_format="%.12g")
 
     # deterministic measures at three valuations and two horizons
     det = {}
