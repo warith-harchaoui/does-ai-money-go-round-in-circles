@@ -42,7 +42,7 @@ BLOCS = [
         {"k": "coreweave", "nom": "CoreWeave", "couche": "loueur", "note": "sans elles", "logo": False, "perdu": None,
              "parts": (None, None, N["coreweave_sans_prepaiements"])}]),
     (["Entreprises sans comptes publiés : règle de concentration (elles tombent quand les clients",
-      "défaillants tiennent au moins la moitié de leurs engagements reçus)"],
+      "défaillants tiennent 40, 50 ou 60 % de leurs engagements reçus, seuil fixé au hasard à chaque tirage)"],
      [ligne(k, n, c) for k, n, c in SANS_COMPTES]),
 ]
 COL = {"loueur": RED, "materiel": BLUE, "geant": INK2}
@@ -187,7 +187,7 @@ s.lines(40, ly + 58,
         [f"Ensemble, les fabricants de puces perdent environ {fr(round(N['materiel_perdu_an'], -1), 0)} Md$ de commandes par an.",
          (f"Si les deux laboratoires cessent de payer, marché fermé : Broadcom tombe dans {round(100 * defaut('both', 'broadcom', 0.0))} % des tirages, "
          f"CoreWeave dans {round(100 * defaut('both', 'coreweave', 0.0))} % ;"),
-         f"environ {fr(N['dette_en_defaut_deux'], 0)} Md$ de dette font alors défaut (jusqu'à {fr(N['dette_en_defaut_deux_p95'], 0)} Md$ dans les 5 % de tirages les plus sombres)."],
+         f"les entreprises qui tombent alors, laboratoires exclus, doivent environ {fr(N['dette_en_defaut_deux'], 0)} Md$ (jusqu'à {fr(N['dette_en_defaut_deux_p95'], 0)} Md$ dans les 5 % de tirages les plus sombres), avant tout recouvrement."],
         size=13.5, fill=INK, lh=1.4)
 
 s.footer(["Commandes perdues : la part annuelle des promesses d'achat d'OpenAI, au second tour comprise, surtout des livraisons encore à venir. Mille tirages à graine aléatoire fixe, horizon d'un an.",

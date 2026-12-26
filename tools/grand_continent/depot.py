@@ -116,6 +116,39 @@ _directe_non_publiee = sum(
     float(r["bn_mid"] or 0) for r in _csv(RES / "debt" / "instruments.csv")
     if r["counted"] == "True" and r["ai_link"] == "direct" and LEND[r["lender_id"]]["region"] == "world")
 
+
+# Cartes 1 et 2 : corridors d'achats entre pays, argent public reçu (carte 1) ou émis (carte 2), participations privées.
+_PAYS = {r["id"]: r["country_en"] for r in _csv(DEPOT / "data" / "nodes.csv")}
+CORRIDORS = {}
+for _i, _r in FLUX.items():
+    if _r["kind"] == "purchase" and _r["current"] == "True" and flux(_i) > 0:
+        _a, _b = _PAYS[_r["source"]], _PAYS[_r["target"]]
+        if _a and _b and _a != _b:
+            CORRIDORS[(_a, _b)] = CORRIDORS.get((_a, _b), 0.0) + flux(_i)
+PUBLIC_RECU, PUBLIC_EMIS, ETAT_A_ETAT = {}, {}, {}
+for _r in _csv(DEPOT / "data" / "flows_states.csv"):
+    _m = float(_r["stock_mid"] or 0) + float(_r["yearly_mid"] or 0)
+    if _r["current"] != "True" or _m <= 0:
+        continue
+    _c = {"United States": "USA"}.get(_r["country_en"], _r["country_en"])
+    for _e in (("France", "United Arab Emirates") if _c == "France and UAE" else (_c,)):
+        PUBLIC_EMIS[_e] = PUBLIC_EMIS.get(_e, 0.0) + _m / (2 if _c == "France and UAE" else 1)
+    if _r["company"] == "etats_unis":   # promesse d'un État à un autre, sans entreprise du relevé
+        ETAT_A_ETAT[_c] = ETAT_A_ETAT.get(_c, 0.0) + _m
+    elif _PAYS.get(_r["company"]):
+        PUBLIC_RECU[_PAYS[_r["company"]]] = PUBLIC_RECU.get(_PAYS[_r["company"]], 0.0) + _m
+PRIVE_RECU, PRIVE_EMIS = {}, {}
+for _i, _r in FLUX.items():
+    if _r["kind"] == "investment" and _r["current"] == "True" and flux(_i) > 0:
+        for _d, _n in ((PRIVE_RECU, _r["target"]), (PRIVE_EMIS, _r["source"])):
+            if _PAYS[_n]:
+                _d[_PAYS[_n]] = _d.get(_PAYS[_n], 0.0) + flux(_i)
+_ACTIFS = {c for c in _PAYS.values() if c}
+EUROPE = {"France", "Germany", "Netherlands", "Italy", "Spain", "United Kingdom", "European Union", "Sweden", "Finland",
+          "Denmark", "Belgium", "Austria", "Ireland", "Poland", "Czech Republic", "Portugal", "Norway", "Switzerland",
+          "Luxembourg", "Malta", "Slovenia", "Serbia", "Albania"}
+GOLFE = {"Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait", "Oman"}
+
 # Les nombres que le texte et les figures citent, chacun avec sa provenance dans le dépôt.
 N = {
     "flux": M["inventory"]["flows"],
@@ -220,4 +253,31 @@ N = {
     "deux_labos_part_achats": sum(flux(i) for i, r in FLUX.items() if r["kind"] == "purchase" and r["current"] == "True"
                                   and r["source"] in ("openai", "anthropic"))
     / sum(flux(i) for i, r in FLUX.items() if r["kind"] == "purchase" and r["current"] == "True"),
+    # cartes 1 et 2
+    "corridors": CORRIDORS,
+    "corridors_n": len(CORRIDORS),
+    "corridors_bn": sum(CORRIDORS.values()),
+    "public_recu_bn": sum(PUBLIC_RECU.values()),
+    "public_recu_pays": len(PUBLIC_RECU),
+    "prive_recu_bn": sum(PRIVE_RECU.values()),
+    "prive_recu_pays": len(PRIVE_RECU),
+    "public_emis_bn": sum(PUBLIC_EMIS.values()),
+    "public_emis_pays": len(PUBLIC_EMIS),
+    "prive_emis_bn": sum(PRIVE_EMIS.values()),
+    "prive_emis_pays": len(PRIVE_EMIS),
+    "pays_sans_investissement": len(_ACTIFS - set(PUBLIC_EMIS) - set(PRIVE_EMIS)),
+    "pays_sans_flux_carte1": len(_ACTIFS - {c for k in CORRIDORS for c in k} - set(PUBLIC_RECU) - set(PRIVE_RECU)),
+    "public_emis": PUBLIC_EMIS,
+    "prive_emis": PRIVE_EMIS,
+    "etat_a_etat": ETAT_A_ETAT,
+    "europe_public_emis": sum(v for c, v in PUBLIC_EMIS.items() if c in EUROPE),
+    "europe_prive_emis": sum(v for c, v in PRIVE_EMIS.items() if c in EUROPE),
+    "golfe_public_emis": sum(v for c, v in PUBLIC_EMIS.items() if c in GOLFE),
+    "golfe_prive_emis": sum(v for c, v in PRIVE_EMIS.items() if c in GOLFE),
+    # sensibilité de la part d'aller-retour : médianes extrêmes des quatre jeux d'hypothèses, part estimée en valeur
+    "aller_retour_medianes": (min(MC[h]["roundtrip_share_of_purchases"]["median"] for h in MC),
+                              max(MC[h]["roundtrip_share_of_purchases"]["median"] for h in MC)),
+    "jeux_hypotheses": len(MC),
+    "achats_estimes": M["proof_mix_current_purchases_H1"]["estimated_share"],
+    "participations_estimees": M["proof_mix_current_investments"]["estimated_share"],
 }
