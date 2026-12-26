@@ -36,7 +36,6 @@ from PIL import ImageFont
 from . import marks as M
 
 ROOT = Path(__file__).resolve().parents[2]       # the repository: src/csai/svg.py, two folders up
-LOGO_DIR = ROOT / "data" / "logos"
 FLAG_DIR = ROOT / "data" / "flags"
 
 
@@ -444,7 +443,6 @@ RULE, RULE_SOFT = "#D4D2D2", "#E6E7E9"           # gray of rules and of the soft
 # one color per layer of the AI chain, and one per kind of money: purchases in blue, stakes in orange; the funds
 # (finance layer) in yellow, the hue farthest from the five others under the three colour blindnesses (sprezzature-colors)
 LAYER_COLOR = {"hardware": BROWN, "compute": TURQUOISE, "models": PINK, "uses": NEUTRAL, "finance": YELLOW}
-KIND_COLOR = {"purchase": BLUE, "investment": ORANGE}
 
 
 @cache

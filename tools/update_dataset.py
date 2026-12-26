@@ -31,7 +31,7 @@ def _read_csv(path: Path) -> pd.DataFrame:
     return pd.read_csv(path, dtype=str, keep_default_na=False)
 
 
-def _next_id(series: pd.Series, prefix: str, width: int = 3) -> int:
+def _next_id(series: pd.Series, prefix: str) -> int:
     nums = [int(m.group(1)) for s in series.astype(str) if (m := re.fullmatch(rf"{prefix}(\d+)", s))]
     return max(nums, default=0) + 1
 

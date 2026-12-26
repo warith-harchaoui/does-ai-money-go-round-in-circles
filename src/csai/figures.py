@@ -1878,8 +1878,6 @@ def fig_tresorerie(lang: str) -> S.Svg:
 
 
 # =========================================================================== 11. ASML: the passage every chip takes
-# companies the figure states pay ASML nothing directly
-ASML_PAYERS_NONE = ["openai", "anthropic", "microsoft", "nvidia"]
 
 
 def asml_rows() -> tuple[pd.Series, pd.Series]:

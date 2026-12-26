@@ -35,16 +35,16 @@ Huit flux en cours les relient dans `data/`, lus en lecture médiane.
 
 | flux | payeur | payé | nature | montant écrit | valeur médiane, H1 (Md$) |
 |---|---|---|---|---|---|
-| C175 | OpenAI | Nvidia | achat | ≈ 200 | 200 |
+| C175 | OpenAI | Nvidia | achat | ≈ 200–250 | 225 |
 | C185 | OpenAI | CoreWeave | achat | jusqu'à ≈ 22,4 | 22,4 |
-| C167 | CoreWeave | Nvidia | achat | ≈ 15 | 15 |
+| C167 | CoreWeave | Nvidia | achat | ≈ 13–18 | 15,5 |
 | C012 | Nvidia | CoreWeave | achat | 6,3 | 6,3 |
-| C016 | Nvidia | OpenAI | achat | ≈ 0,12/an | 0,12 |
+| C016 | Nvidia | OpenAI | achat | ≈ 0,096–0,14/an | 0,118 |
 | C017 | Nvidia | OpenAI | investissement | 30 | 30 |
 | C013 | Nvidia | CoreWeave | investissement | ≈ 2,35 | 2,35 |
 | C186 | OpenAI | CoreWeave | investissement | 0,35 | 0,35 |
 
-Les achats entre les trois somment à 243,82 milliards de dollars sous H1, les investissements à 32,70 milliards.
+Les achats entre les trois somment à 269,32 milliards de dollars sous H1, les investissements à 32,70 milliards.
 Les nombres qui suivent sortent des fonctions de l'étude appliquées à ces huit lignes seules. Sur le réseau entier,
 les mêmes formules donnent les résultats phares de `results/measures.json`.
 
@@ -70,11 +70,11 @@ donne sous H1 et sous H5, aux lectures basse, médiane et haute (`deterministic`
 est donc une lecture haute de l'aller-retour. La lecture de Leontief, plus bas, dépense le dollar investi comme le
 reste de l'argent de l'investi, ce qui donne un chiffre plus faible.
 
-**Exemple.** Nvidia a investi 30 chez OpenAI (C017) pendant qu'OpenAI lui achète 200 (C175) : l'aller-retour vaut
-min(30, 200) = 30. Nvidia a investi 2,35 chez CoreWeave (C013), qui lui achète 15 (C167), d'où un aller-retour de
+**Exemple.** Nvidia a investi 30 chez OpenAI (C017) pendant qu'OpenAI lui achète 225 (C175) : l'aller-retour vaut
+min(30, 225) = 30. Nvidia a investi 2,35 chez CoreWeave (C013), qui lui achète 15,5 (C167), d'où un aller-retour de
 2,35. OpenAI a investi 0,35 chez CoreWeave (C186), qui ne lui achète rien, d'où un aller-retour nul. Sur les trois
-entreprises, 32,35 / 243,82 = 13,3 % sous H1. Sous H5, le flux annuel C016 compte 0,6 au lieu de 0,12 ; les achats
-montent à 244,30 et la part descend à 13,2 %.
+entreprises, 32,35 / 269,32 = 12,0 % sous H1. Sous H5, le flux annuel C016 compte 0,59 au lieu de 0,118 ; les achats
+montent à 269,79 et la part reste à 12,0 %.
 
 **Deux variantes.** Une lecture **annuelle** étale chaque promesse d'achat sur sa durée, celle que publie la source
 ou celle qui mène à une date de fin publiée (lue par `csai.nature`), à défaut 3, 5 ou 8 ans. Les participations
@@ -101,9 +101,9 @@ L'indice se calcule sur tout l'argent (achats et investissements, `fci_all_money
 (`fci_purchases_only`). Une entreprise sans débit sort avant l'inversion. Une boucle fermée, deux entreprises qui se
 paient la même somme sans rien d'autre en entrée ni en sortie, compte à sa limite de 1.
 
-**Exemple.** Sur tout l'argent, les débits valent 31,4 pour CoreWeave, 215 pour Nvidia, 222,75 pour OpenAI. Les
-parts de retour r_j valent 3,0 %, 15,2 % et 13,5 %. Pondérées par le débit, elles donnent un indice de 13,6 %. Sur
-les seuls achats, la boucle tombe à 0,9 %, car les achats qui redescendent la chaîne sont petits : 0,12 de Nvidia à
+**Exemple.** Sur tout l'argent, les débits valent 31,4 pour CoreWeave, 240,5 pour Nvidia, 247,75 pour OpenAI. Les
+parts de retour r_j valent 2,6 %, 13,7 % et 12,2 %. Pondérées par le débit, elles donnent un indice de 12,3 %. Sur
+les seuls achats, la boucle tombe à 0,8 %, car les achats qui redescendent la chaîne sont petits : 0,118 de Nvidia à
 OpenAI (C016) et 6,3 de Nvidia à CoreWeave (C012).
 
 ## La lecture de Leontief
@@ -130,12 +130,12 @@ Finn en lit la diagonale, la lecture de Leontief les colonnes. `results/tables/l
 **Hypothèse.** L'argent est fongible. Les fonds propres que Nvidia met chez OpenAI se dépensent comme chaque autre
 dollar d'OpenAI, si bien qu'une partie seulement revient à Nvidia.
 
-**Exemple.** OpenAI ne vend presque rien entre les trois entreprises (0,12). Sur ses 222,4 de débit, 222,28 entrent
-donc de l'extérieur. Les 30 de Nvidia en font 30 / 222,28 = 13,5 %. Chaque dollar entré chez OpenAI devient 0,967
-de ventes pour Nvidia par tous les chemins, 0,899 directement (200 / 222,4), le reste par CoreWeave. L'argent qui
-revient à Nvidia vaut donc 30 × 0,967 = 29,0. Dans l'exemple, rien n'entre chez CoreWeave de l'extérieur (e = 0) :
+**Exemple.** OpenAI ne vend presque rien entre les trois entreprises (0,118). Sur ses 247,4 de débit, 247,28 entrent
+donc de l'extérieur. Les 30 de Nvidia en font 30 / 247,28 = 12,1 %. Chaque dollar entré chez OpenAI devient 0,973
+de ventes pour Nvidia par tous les chemins, 0,909 directement (225 / 247,4), le reste par CoreWeave. L'argent qui
+revient à Nvidia vaut donc 30 × 0,973 = 29,2. Dans l'exemple, rien n'entre chez CoreWeave de l'extérieur (e = 0) :
 les 2,35 de Nvidia chez CoreWeave ne lui rapportent rien. La part d'aller-retour de Leontief vaut
-29,0 / 243,82 = 11,9 %, contre 13,3 % pour la borne par paire. Le multiplicateur vaut 243,82 / 222,28 = 1,10.
+29,2 / 269,32 = 10,8 %, contre 12,0 % pour la borne par paire. Le multiplicateur vaut 269,32 / 247,28 = 1,09.
 
 ## Les tirages de Monte-Carlo
 
@@ -159,8 +159,9 @@ Quatre réglages croisent les deux horizons avec les deux traitements : `H1_zero
 Les tirages sont dans `results/tables/montecarlo_H{1,5}_{impute,zero}.csv`, un tirage par ligne. `measures.json`
 garde le 5e centile, la médiane puis le 95e centile de chaque mesure sous `montecarlo`.
 
-**Exemple.** C017 (Nvidia → OpenAI, 30, publié) reste à 30 dans chaque tirage. C175 (OpenAI → Nvidia, ≈ 200) tombe
-entre 100 et 400 dans neuf tirages sur dix. C185 (OpenAI → CoreWeave, jusqu'à ≈ 22,4) se tire d'abord uniformément
+**Exemple.** C017 (Nvidia → OpenAI, 30, publié) reste à 30 dans chaque tirage. C175 (OpenAI → Nvidia, ≈ 200–250) se
+tire d'abord uniformément entre 200 et 250, puis reçoit le facteur log-normal : il tombe entre 110 et 450 dans neuf
+tirages sur dix. C185 (OpenAI → CoreWeave, jusqu'à ≈ 22,4) se tire d'abord uniformément
 entre 0 et 22,4, puis reçoit le facteur log-normal, puisqu'il est à la fois un plafond et une estimation. Hors des
 trois entreprises, C1006 (Nvidia → Victory Giant, `n.d.`) compte zéro sous `zero`. Sous `impute`, il emprunte la
 valeur d'un achat publié d'une entreprise de matériel à une autre.

@@ -27,7 +27,6 @@ __author__ = "Warith Harchaoui"
 __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
-import hashlib
 import math
 import subprocess
 import tempfile
@@ -404,20 +403,3 @@ def flag(doc: str, ratio: float, x: float, y: float, h: float, title: str, attrs
         mk += (f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" fill="none" stroke="{HAIRLINE}" '
                f'stroke-width="0.5"/>')
     return mk, w
-
-
-def digest(doc: str) -> str:
-    """Return a short fingerprint of an SVG document.
-
-    Parameters
-    ----------
-    doc : str
-        The document.
-
-    Returns
-    -------
-    str
-        The first 10 hexadecimal characters of the SHA-1 hash of the document in UTF-8.
-    """
-    # SHA-1 serves as a fingerprint here, not as security; 10 hexadecimal characters tell the logos apart
-    return hashlib.sha1(doc.encode("utf-8")).hexdigest()[:10]

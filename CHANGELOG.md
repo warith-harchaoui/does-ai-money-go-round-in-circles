@@ -1,10 +1,10 @@
 # Changelog
 
 Each version gives what changed in the data, in the measures and in the headline numbers, then a summary in French.
-A version is frozen on one date, the date its tables reflect. The counting rules cited by number are in
-[RULES.md](RULES.md), the measures in [METHODS.md](METHODS.md).
+A version names the date its tables reflect; the census keeps being updated after it, without a freeze. The
+counting rules cited by number are in [RULES.md](RULES.md), the measures in [METHODS.md](METHODS.md).
 
-## 2.0.0, frozen on 20 December 2026
+## 2.0.0, 20 December 2026, census updated on 22 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
 that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,328<!-- /n --> companies in 18 study zones
@@ -138,24 +138,45 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
 
 ### Headline numbers
 
-The headline numbers are recomputed at the freeze from the tables above, in `results/measures.json` and
-`results/debt.json`. The run of 22 December 2026 with 1,254 nodes gives $3,680 billion of current purchases, a
-round-trip share of 5.6%, 54.7% of purchases by the two labs and $1,077 billion of AI-related debt at the mid
-reading. Earlier runs gave $3,679 billion, 5.6% and 54.7% with 1,253 nodes on 21 December; $3,670 billion, 5.6% and 54.8% with 1,207 companies on 21 December; $3,668 billion, 5.6% and 54.8% with 1,157 companies on 21 December; $3,664 billion, 5.6% and 54.9% with 1,121 companies on 21 December; $3,667 billion, 5.6% and 54.9% with 1,122 companies on 21 December; $3,659 billion, 5.6% and 55.0% with 1,067 companies on 21 December; $3,644 billion, 5.7% and 55.2% with 998 companies on 21 December; $3,643 billion, 5.7% and 55.2% with 935 companies on 21 December; $3,633 billion, 5.7% and 55.4% with 935 companies on 21 December; $3,607 billion, 5.7% and 55.1% with 807 companies on 21 December; $3,605 billion, 5.7% and 55.1% with 801 companies on 21 December; $3,612 billion, 5.7% and 55.0% with 801 companies on 21 December; $3,603 billion, 5.7% and 55.1% with 798 companies on 21 December; $3,594 billion, 5.7% and 55.2% with 792 companies on 21 December; $3,585 billion, 5.7% and 55.4% with 765 companies on 21 December; $3,580 billion, 5.7% and 55.4% with 764 companies that morning; $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December; $3,543 billion, 5.8% and
-56.0% with 742 companies that same day; $3,441
-billion, 5.9% and 57.6% with 732 companies; $3,432 billion and 57.7% with 724 companies on 19 December. On 1 December
-2026, with 80 companies, the yearly round-trip share stood at 16.6%.
+The headline numbers are recomputed from the tables above at each update, in `results/measures.json` and
+`results/debt.json`. The run on the tables of 22 December 2026, with <!-- n:nodes -->1,328<!-- /n --> nodes, gives $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,693<!-- /n --> billion of
+current purchases, a round-trip share of <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->%, <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.5<!-- /n -->% of purchases by the two labs and $<!-- n:results/debt.json:totals.ai_debt.mid|int -->1,077<!-- /n --> billion of
+AI-related debt at the mid reading. Earlier runs, from the latest back:
+
+- $3,680 billion, 5.6% and 54.7% with 1,254 nodes on 22 December;
+- $3,679 billion, 5.6% and 54.7% with 1,253 nodes on 21 December;
+- $3,670 billion, 5.6% and 54.8% with 1,207 companies on 21 December;
+- $3,668 billion, 5.6% and 54.8% with 1,157 companies on 21 December;
+- $3,664 billion, 5.6% and 54.9% with 1,121 companies on 21 December;
+- $3,667 billion, 5.6% and 54.9% with 1,122 companies on 21 December;
+- $3,659 billion, 5.6% and 55.0% with 1,067 companies on 21 December;
+- $3,644 billion, 5.7% and 55.2% with 998 companies on 21 December;
+- $3,643 billion, 5.7% and 55.2% with 935 companies on 21 December;
+- $3,633 billion, 5.7% and 55.4% with 935 companies on 21 December;
+- $3,607 billion, 5.7% and 55.1% with 807 companies on 21 December;
+- $3,605 billion, 5.7% and 55.1% with 801 companies on 21 December;
+- $3,612 billion, 5.7% and 55.0% with 801 companies on 21 December;
+- $3,603 billion, 5.7% and 55.1% with 798 companies on 21 December;
+- $3,594 billion, 5.7% and 55.2% with 792 companies on 21 December;
+- $3,585 billion, 5.7% and 55.4% with 765 companies on 21 December;
+- $3,580 billion, 5.7% and 55.4% with 764 companies on the morning of 21 December;
+- $3,576 billion, 5.7% and 55.5% with 758 companies on 20 December;
+- $3,543 billion, 5.8% and 56.0% with 742 companies on 20 December;
+- $3,441 billion, 5.9% and 57.6% with 732 companies;
+- $3,432 billion and 57.7% with 724 companies on 19 December.
+
+On 1 December 2026, with 80 companies, the yearly round-trip share stood at 16.6%.
 
 ### Documentation
 
 [METHODS.md](METHODS.md) defines every measure with a worked example. [RULES.md](RULES.md) gives the counting rules,
-each with a row of `data/`. The README states the study's limits, the proof mix by study zone and a single freeze
-date.
+each with a row of `data/`. The README states the study's limits, the proof mix by study zone and the date its tables
+reflect.
 
 ### Résumé en français
 
 Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
-passe le seuil écrit de sa couche. Elle en compte 1 254 dans 18 zones d'étude et 55 pays, avec leurs flux, l'argent public qu'elles
+passe le seuil écrit de sa couche. Elle en compte <!-- n:nodes|int,fr -->1 328<!-- /n --> dans <!-- n:zones -->18<!-- /n --> zones d'étude et <!-- n:countries -->55<!-- /n --> pays, avec leurs flux, l'argent public qu'elles
 reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
 consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
 Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La
@@ -167,7 +188,9 @@ de la confiance basse grâce à une seconde source ; elle ajoute 41 flux, dont l
 puis Humanoid. Un serveur acheté à un assembleur se compte une fois, GPU compris (règle 74). Une cinquième passe relit mot pour mot la citation de chaque flux ; 27 entreprises de plus entrent, dont Hugging Face, Canva,
 OpenRouter, Infosys et NIO. Désormais 10 % des flux entre
 entreprises ont un montant publié, 85 % une estimation, 5 % aucun montant. Une neuvième passe relit les montants restés vides après deux recherches ; elle en estime trois et clôt les autres sur un motif écrit. Le test de survie des vendeurs lit leurs derniers dépôts : la trésorerie d'Oracle perd les 6,5 Md$ d'avances qu'il doit rembourser après une règle américaine de novembre 2026, le bail de Tencent chez Oracle passe au passé. Une dixième passe relit l'arithmétique des estimations sur les pages déjà citées et écrit le taux BCE de chaque conversion ; six entreprises chinoises entrent, dont Megvii, Geely et TAL. Une onzième passe fait entrer les grandes entreprises hors du secteur qui achètent de l'IA à une entreprise suivie (décision 86), de Novartis et Roche à ExxonMobil, Netflix et Spotify. Un montant manquant s'estime désormais toujours par une méthode écrite, sauf règle de comptage contraire (décision 87). Une douzième passe estime les montants restés vides après deux recherches et une relecture ; le dépôt de SpaceX ramène les ventes de l'API de xAI à leur vrai niveau. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
-nombres phares sont recalculés au gel.
+nombres phares sont recalculés à chaque mise à jour des tables. Sur celles du 22 décembre 2026, les achats en cours
+atteignent <!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int,fr -->3 693<!-- /n --> Md$, la part d'aller-retour <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct,fr -->5,6<!-- /n --> %, la part des deux laboratoires <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct,fr -->54,5<!-- /n --> % et la dette liée à
+l'IA <!-- n:results/debt.json:totals.ai_debt.mid|int,fr -->1 077<!-- /n --> Md$ en lecture médiane.
 
 ## 1.1, 1 December 2026
 

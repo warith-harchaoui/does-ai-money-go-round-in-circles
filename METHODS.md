@@ -34,16 +34,16 @@ Three companies serve as the example for the money measures: Nvidia (chips), Ope
 
 | flow | payer | payee | kind | written amount | mid value, H1 ($bn) |
 |---|---|---|---|---|---|
-| C175 | OpenAI | Nvidia | purchase | ≈ 200 | 200 |
+| C175 | OpenAI | Nvidia | purchase | ≈ 200–250 | 225 |
 | C185 | OpenAI | CoreWeave | purchase | up to ≈ 22.4 | 22.4 |
-| C167 | CoreWeave | Nvidia | purchase | ≈ 15 | 15 |
+| C167 | CoreWeave | Nvidia | purchase | ≈ 13–18 | 15.5 |
 | C012 | Nvidia | CoreWeave | purchase | 6.3 | 6.3 |
-| C016 | Nvidia | OpenAI | purchase | ≈ 0.12/yr | 0.12 |
+| C016 | Nvidia | OpenAI | purchase | ≈ 0.096–0.14/yr | 0.118 |
 | C017 | Nvidia | OpenAI | investment | 30 | 30 |
 | C013 | Nvidia | CoreWeave | investment | ≈ 2.35 | 2.35 |
 | C186 | OpenAI | CoreWeave | investment | 0.35 | 0.35 |
 
-The purchases among the three sum to $243.82 billion under H1, the investments to $32.70 billion. The numbers
+The purchases among the three sum to $269.32 billion under H1, the investments to $32.70 billion. The numbers
 below come from the study's own functions run on these eight rows alone. On the whole network the same formulas
 give the headline results of `results/measures.json`.
 
@@ -69,11 +69,11 @@ the low, mid and high readings (`deterministic` in `measures.json`).
 bound is therefore an upper reading of the round trip. The Leontief reading below spreads the invested dollar
 like the rest of the investee's money, which gives a lower figure.
 
-**Example.** Nvidia invested 30 in OpenAI (C017) while OpenAI buys 200 from Nvidia (C175): the round trip is
-min(30, 200) = 30. Nvidia invested 2.35 in CoreWeave (C013) while CoreWeave buys 15 from Nvidia (C167), so the
+**Example.** Nvidia invested 30 in OpenAI (C017) while OpenAI buys 225 from Nvidia (C175): the round trip is
+min(30, 225) = 30. Nvidia invested 2.35 in CoreWeave (C013) while CoreWeave buys 15.5 from Nvidia (C167), so the
 round trip is 2.35. OpenAI invested 0.35 in CoreWeave (C186) while CoreWeave buys nothing from OpenAI, so the round
-trip is 0. Over the three companies, 32.35 / 243.82 = 13.3% under H1. Under H5 the yearly flow C016 counts 0.6
-instead of 0.12, the purchases rise to 244.30 and the share to 13.2%.
+trip is 0. Over the three companies, 32.35 / 269.32 = 12.0% under H1. Under H5 the yearly flow C016 counts 0.59
+instead of 0.118, the purchases rise to 269.79 and the share stays at 12.0%.
 
 **Two variants.** A **yearly** reading spreads each purchase promise over its duration: the published duration or
 the time to a published end date (read by `csai.nature`), otherwise 3, 5 or 8 years. Stakes keep their full amount
@@ -100,9 +100,9 @@ The index is computed on all money (purchases plus investments, `fci_all_money`)
 (`fci_purchases_only`). A company with no throughflow is dropped before the inversion. A closed loop, two companies
 paying each other the same sum with nothing else in or out, counts at its limit of 1.
 
-**Example.** On all money, the throughflows are 31.4 for CoreWeave, 215 for Nvidia and 222.75 for OpenAI. The return
-shares r_j are 3.0%, 15.2% and 13.5%. Weighted by throughflow they give an index of 13.6%. On purchases alone the
-loop shrinks to 0.9%, because the purchases that run back down the chain are small: Nvidia's 0.12 to OpenAI (C016)
+**Example.** On all money, the throughflows are 31.4 for CoreWeave, 240.5 for Nvidia and 247.75 for OpenAI. The return
+shares r_j are 2.6%, 13.7% and 12.2%. Weighted by throughflow they give an index of 12.3%. On purchases alone the
+loop shrinks to 0.8%, because the purchases that run back down the chain are small: Nvidia's 0.118 to OpenAI (C016)
 and 6.3 to CoreWeave (C012).
 
 ## Leontief reading
@@ -130,12 +130,12 @@ sales in the network), `own_money_back_bn` (back_k) and `share` (back_k over sal
 **Assumption.** Money is fungible. The equity Nvidia puts into OpenAI is spent like every other dollar OpenAI
 holds, so only part of it comes back to Nvidia.
 
-**Example.** OpenAI sells almost nothing inside the three companies (0.12), so 222.28 of its 222.4 of throughflow
-enters from outside. Nvidia's 30 is 30 / 222.28 = 13.5% of that money. Each dollar entering OpenAI becomes 0.967 of
-sales for Nvidia by every path: 0.899 directly (200 / 222.4), the rest through CoreWeave. Nvidia's money back is
-therefore 30 × 0.967 = 29.0. CoreWeave receives nothing from outside in this example (e = 0), so Nvidia's 2.35 in
-CoreWeave brings nothing back. The Leontief round-trip share is 29.0 / 243.82 = 11.9%, against 13.3% for the pairwise
-bound. The multiplier is 243.82 / 222.28 = 1.10.
+**Example.** OpenAI sells almost nothing inside the three companies (0.118), so 247.28 of its 247.4 of throughflow
+enters from outside. Nvidia's 30 is 30 / 247.28 = 12.1% of that money. Each dollar entering OpenAI becomes 0.973 of
+sales for Nvidia by every path: 0.909 directly (225 / 247.4), the rest through CoreWeave. Nvidia's money back is
+therefore 30 × 0.973 = 29.2. CoreWeave receives nothing from outside in this example (e = 0), so Nvidia's 2.35 in
+CoreWeave brings nothing back. The Leontief round-trip share is 29.2 / 269.32 = 10.8%, against 12.0% for the pairwise
+bound. The multiplier is 269.32 / 247.28 = 1.09.
 
 ## Monte Carlo draws
 
@@ -159,8 +159,9 @@ setting runs 2,000 draws from a fixed seed, so two runs write the same files. Th
 `results/tables/montecarlo_H{1,5}_{impute,zero}.csv`, one row per draw. `measures.json` keeps the 5th percentile,
 the median and the 95th percentile of each measure under `montecarlo`.
 
-**Example.** C017 (Nvidia → OpenAI, 30, published) stays at 30 in every draw. C175 (OpenAI → Nvidia, ≈ 200) falls
-between 100 and 400 in nine draws out of ten. C185 (OpenAI → CoreWeave, up to ≈ 22.4) is first drawn uniformly
+**Example.** C017 (Nvidia → OpenAI, 30, published) stays at 30 in every draw. C175 (OpenAI → Nvidia, ≈ 200–250) is
+first drawn uniformly between 200 and 250, then multiplied by the log-normal factor: it falls between 110 and 450
+in nine draws out of ten. C185 (OpenAI → CoreWeave, up to ≈ 22.4) is first drawn uniformly
 between 0 and 22.4, then multiplied by the log-normal factor, since it is both a ceiling and an estimate. Outside
 the three companies, C1006 (Nvidia → Victory Giant, `n.d.`) counts zero under `zero`. Under `impute` it borrows the
 value of a disclosed purchase from one hardware company to another.

@@ -17,7 +17,8 @@ CSV file whose data rows are counted, or a value of a result file followed by a 
     <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->%
 
 The formats are ``int`` (rounded to a whole number), ``pct`` (a share written as a percentage with one decimal) and
-``pct0`` (a whole percentage). French documents (``FRENCH``) group thousands with a narrow no-break space (U+202F) and
+``pct0`` (a whole percentage); ``int,fr`` or ``pct,fr`` writes one number the French way inside an English
+document. French documents (``FRENCH``) group thousands with a narrow no-break space (U+202F) and
 write a decimal comma, English ones group with a comma and write a decimal point.
 
 A table is marked the same way, on lines of its own; ``TABLES`` names the tables the script rebuilds::
@@ -53,7 +54,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 # Markdown files written in French: their thousands are grouped with a narrow no-break space.
-FRENCH = {"DICTIONNAIRE.md", "LISEZMOI.md", "METHODE.md", "REGLES.md", "JOURNAL.md"}
+FRENCH = {"DICTIONNAIRE.md", "LISEZMOI.md", "METHODE.md", "REGLES.md"}
 # A marked number: the key, then the number as written, up to the closing comment.
 MARK = re.compile(r"<!-- n:([^ ]+) -->(.*?)<!-- /n -->")
 # A marked table: its name, then the lines of the table, up to the closing comment.
@@ -263,7 +264,9 @@ def rewrite(text: str, french: bool) -> tuple[str, list[tuple[str, str, str]]]:
         key, written = m.group(1), m.group(2)
         if key not in cache:
             name, _, kind = key.partition("|")
-            cache[key] = fmt(count(name), french, kind or "int")
+            # a format ending in ",fr" writes the French way inside an English document (its French summary)
+            kind, _, lang = kind.partition(",")
+            cache[key] = fmt(count(name), french or lang == "fr", kind or "int")
         if written != cache[key]:
             changes.append((key, written, cache[key]))
         return f"<!-- n:{key} -->{cache[key]}<!-- /n -->"
