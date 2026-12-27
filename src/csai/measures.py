@@ -370,7 +370,9 @@ def core(fc: pd.DataFrame, v: pd.Series, ids: list[str]) -> dict:
         ``total_purchases``, ``total_investments``, ``seller_effective_buyers`` (seller id to 1 / HHI
         of its buyers' shares, NaN without sales), ``labs_share_of_purchases``, ``hhi_buyers``,
         ``effective_buyers``, ``hhi_sellers``, ``effective_sellers``, ``roundtrip_dollars``,
-        ``roundtrip_share_of_purchases``, ``roundtrip_share_of_investments``, ``fci_all_money``,
+        ``roundtrip_share_of_purchases``, ``roundtrip_share_of_investments``, ``investments_with_trade_share`` and
+        ``investment_pairs_with_trade_share`` (the share of the investments, by value and by pair, between two companies
+        that also trade in either direction, the reading of BIS Bulletin 137), ``fci_all_money``,
         ``fci_purchases_only``, ``leontief_multiplier``, ``leontief_roundtrip_dollars``,
         ``leontief_roundtrip_share`` (see :func:`leontief_money`) and ``lab_coverage`` (lab id to a dict of
         the equity it receives from its suppliers and investors against the purchases it promises them).
@@ -392,6 +394,10 @@ def core(fc: pd.DataFrame, v: pd.Series, ids: list[str]) -> dict:
     # (each invested dollar is spent like the rest of the investee's money).
     back = round_trips(P, I)
     leo = leontief_money(P, I)
+    # The reading of BIS Bulletin 137 (Frost et al, 2026): an investment is circular when the two companies also trade,
+    # in either direction, whatever the amounts; it counts whole. Flows are counted present, priced or not.
+    Pn, In = matrices(fc[keep], np.ones(int(keep.sum())), ids)
+    trade = (Pn > 0) | (Pn.T > 0)
     buyers = P.sum(axis=1)
     # Herfindahl-Hirschman index (HHI) of the buyers' and of the sellers' shares of all purchases; 1 / HHI is the number
     # of equal companies that would concentrate the market as much.
@@ -427,6 +433,8 @@ def core(fc: pd.DataFrame, v: pd.Series, ids: list[str]) -> dict:
         "roundtrip_dollars": back.sum(),
         "roundtrip_share_of_purchases": back.sum() / tot_p,
         "roundtrip_share_of_investments": back.sum() / tot_i if tot_i else np.nan,
+        "investments_with_trade_share": I[trade].sum() / tot_i if tot_i else np.nan,
+        "investment_pairs_with_trade_share": float(((In > 0) & trade).sum() / (In > 0).sum()) if (In > 0).any() else np.nan,
         # Finn's index on all money (purchases plus investments) and on purchases alone.
         "fci_all_money": finn_cycling_index(P + I),
         "fci_purchases_only": finn_cycling_index(P),
@@ -580,6 +588,7 @@ def monte_carlo(fc, ids, H: float, impute: bool, n: int = N_DRAWS) -> pd.DataFra
             "labs_share_of_purchases": c["labs_share_of_purchases"],
             "roundtrip_share_of_purchases": c["roundtrip_share_of_purchases"],
             "roundtrip_share_of_investments": c["roundtrip_share_of_investments"],
+            "investments_with_trade_share": c["investments_with_trade_share"],
             "fci_all_money": c["fci_all_money"],
             "leontief_roundtrip_share": c["leontief_roundtrip_share"],
             "leontief_multiplier": c["leontief_multiplier"],

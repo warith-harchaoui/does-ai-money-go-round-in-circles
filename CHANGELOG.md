@@ -4,7 +4,7 @@ Each version gives what changed in the data, in the measures and in the headline
 A version names the date its tables reflect; the census keeps being updated after it, without a freeze. The
 counting rules cited by number are in [RULES.md](RULES.md), the measures in [METHODS.md](METHODS.md).
 
-## 2.0.0, 20 December 2026, census updated on 22 December 2026
+## 2.0.0, 20 December 2026, census updated on 27 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
 that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,328<!-- /n --> companies in 18 study zones
@@ -117,6 +117,14 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
   suppliers. The recorded purchase uses an estimated supplier share. The debt register adds the outstanding
   maturities of the two ASML facilities for ZEISS and the representatives of an Applied Digital note placement.
   The evidence tables recover 58 archived URLs and fill the last two missing exclusion values.
+- **27 December 2026.** The 310 estimates written as a single point (rule 58) are reopened one by one. 116 become
+  the published amount, read in the filing or the release already cited, or a sum of published terms. 183 take a
+  range whose bounds come from the method: lowest and highest exchange rate of the period, published pace,
+  rounding of a published share, analysts' readings, first and last rent of a lease. 11 become a ceiling or a floor,
+  among them CEC's stake in Montage, worth at most $0.16 billion since CEC left the ten largest shareholders.
+  `tools/check_data.py` no longer flags any estimate without a range. The shares of a seller's backlog that its
+  clients take away no longer sum above the backlog (`backlog_allocation.csv`). IREN's clients took 2.27 times its
+  backlog, TeraWulf's 1.63 times.
 
 ### Measures
 
@@ -127,6 +135,13 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
 - **Dependence in time.** The stages `equipment`, `power_cooling` and `materials` join the chain. The stage
   `lithography` keeps ASML alone (rules 32, 34, 48, 49).
 - **Finn cycling index.** It is now defined for a closed loop, counted at its limit of 1.
+- **27 December 2026, guarantees, study date and BIS reading.** A guarantee counts in the cascade at what it exposes
+  at the end of the horizon, read in the filings (`data/debt/guarantee_exposure.csv`), not at its cap. When
+  Anthropic stops paying without roll-over, Broadcom fails over one year in 10.9% of draws instead of 33.9%. Nvidia,
+  whose guarantees of OpenAI's leases start in 2028, no longer fails in any scenario. The study date, 27 December
+  2026, is written once in `csai.conventions`; the cascade, the stale values and the captions read it.
+  `results/measures.json` adds the reading of BIS Bulletin 137: <!-- n:results/measures.json:deterministic.H1_mid.investments_with_trade_share|pct -->80.9<!-- /n -->% of the value of current investments is made
+  between two companies that also trade (README, « Next to BIS Bulletin 137 »).
 - **14 December 2026, nature and horizon of every amount.** `csai.nature` labels each amount as paid, committed or
   announced, with its periodicity and its horizon. The measures and the cascade read every published duration and
   every published end date. Twenty current purchases with a one-off amount gained a horizon. The yearly round-trip
@@ -139,10 +154,11 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed from the tables above at each update, in `results/measures.json` and
-`results/debt.json`. The run on the tables of 22 December 2026, with <!-- n:nodes -->1,328<!-- /n --> nodes, gives $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,693<!-- /n --> billion of
-current purchases, a round-trip share of <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->%, <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.5<!-- /n -->% of purchases by the two labs and $<!-- n:results/debt.json:totals.ai_debt.mid|int -->1,077<!-- /n --> billion of
+`results/debt.json`. The run on the tables of 27 December 2026, with <!-- n:nodes -->1,328<!-- /n --> nodes, gives $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,700<!-- /n --> billion of
+current purchases, a round-trip share of <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->%, <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.6<!-- /n -->% of purchases by the two labs and $<!-- n:results/debt.json:totals.ai_debt.mid|int -->1,077<!-- /n --> billion of
 AI-related debt at the mid reading. Earlier runs, from the latest back:
 
+- $3,693 billion, 5.6% and 54.5% with 1,328 nodes on 22 December;
 - $3,680 billion, 5.6% and 54.7% with 1,254 nodes on 22 December;
 - $3,679 billion, 5.6% and 54.7% with 1,253 nodes on 21 December;
 - $3,670 billion, 5.6% and 54.8% with 1,207 companies on 21 December;
@@ -187,9 +203,9 @@ Sierra, Lovable, OpenEvidence, Apptronik, Higgsfield AI et Browave. Une quatriè
 de la confiance basse grâce à une seconde source ; elle ajoute 41 flux, dont les achats de TSMC nommés dans ses budgets d'usines,
 puis Humanoid. Un serveur acheté à un assembleur se compte une fois, GPU compris (règle 74). Une cinquième passe relit mot pour mot la citation de chaque flux ; 27 entreprises de plus entrent, dont Hugging Face, Canva,
 OpenRouter, Infosys et NIO. Désormais 10 % des flux entre
-entreprises ont un montant publié, 85 % une estimation, 5 % aucun montant. Une neuvième passe relit les montants restés vides après deux recherches ; elle en estime trois et clôt les autres sur un motif écrit. Le test de survie des vendeurs lit leurs derniers dépôts : la trésorerie d'Oracle perd les 6,5 Md$ d'avances qu'il doit rembourser après une règle américaine de novembre 2026, le bail de Tencent chez Oracle passe au passé. Une dixième passe relit l'arithmétique des estimations sur les pages déjà citées et écrit le taux BCE de chaque conversion ; six entreprises chinoises entrent, dont Megvii, Geely et TAL. Une onzième passe fait entrer les grandes entreprises hors du secteur qui achètent de l'IA à une entreprise suivie (décision 86), de Novartis et Roche à ExxonMobil, Netflix et Spotify. Un montant manquant s'estime désormais toujours par une méthode écrite, sauf règle de comptage contraire (décision 87). Une douzième passe estime les montants restés vides après deux recherches et une relecture ; le dépôt de SpaceX ramène les ventes de l'API de xAI à leur vrai niveau. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
-nombres phares sont recalculés à chaque mise à jour des tables. Sur celles du 22 décembre 2026, les achats en cours
-atteignent <!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int,fr -->3 693<!-- /n --> Md$, la part d'aller-retour <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct,fr -->5,6<!-- /n --> %, la part des deux laboratoires <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct,fr -->54,5<!-- /n --> % et la dette liée à
+entreprises ont un montant publié, 85 % une estimation, 5 % aucun montant. Une neuvième passe relit les montants restés vides après deux recherches ; elle en estime trois et clôt les autres sur un motif écrit. Le test de survie des vendeurs lit leurs derniers dépôts : la trésorerie d'Oracle perd les 6,5 Md$ d'avances qu'il doit rembourser après une règle américaine de novembre 2026, le bail de Tencent chez Oracle passe au passé. Une dixième passe relit l'arithmétique des estimations sur les pages déjà citées et écrit le taux BCE de chaque conversion ; six entreprises chinoises entrent, dont Megvii, Geely et TAL. Une onzième passe fait entrer les grandes entreprises hors du secteur qui achètent de l'IA à une entreprise suivie (décision 86), de Novartis et Roche à ExxonMobil, Netflix et Spotify. Un montant manquant s'estime désormais toujours par une méthode écrite, sauf règle de comptage contraire (décision 87). Une douzième passe estime les montants restés vides après deux recherches et une relecture ; le dépôt de SpaceX ramène les ventes de l'API de xAI à leur vrai niveau. Le 27 décembre, les 310 estimations écrites en un seul point reçoivent un montant publié ou une fourchette. Dans la cascade, une garantie compte désormais pour l'exposition que donnent les dépôts. La part du carnet qu'emportent les clients d'un vendeur ne dépasse plus ce carnet. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
+nombres phares sont recalculés à chaque mise à jour des tables. Sur celles du 27 décembre 2026, les achats en cours
+atteignent <!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int,fr -->3 700<!-- /n --> Md$, la part d'aller-retour <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct,fr -->5,6<!-- /n --> %, la part des deux laboratoires <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct,fr -->54,6<!-- /n --> % et la dette liée à
 l'IA <!-- n:results/debt.json:totals.ai_debt.mid|int,fr -->1 077<!-- /n --> Md$ en lecture médiane.
 
 ## 1.1, 1 December 2026

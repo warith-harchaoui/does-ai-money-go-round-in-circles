@@ -75,6 +75,7 @@ import pandas as pd
 
 from . import debt as dbt
 from . import nature
+from .conventions import STUDY_DATE
 
 # repository root: this file is src/csai/cascade.py, two levels below it
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,7 +85,8 @@ OUT = ROOT / "results" / "cascade"
 RNG_SEED = 20261210
 # Monte Carlo draws for each scenario, horizon and roll-over level
 N_DRAWS = 1000
-T0 = 2026 + 11 / 12          # 1 December 2026, the date of the record
+# the study date as a decimal year, the convention of the maturity schedules below
+T0 = pd.Timestamp(STUDY_DATE).year + pd.Timestamp(STUDY_DATE).dayofyear / 365.25
 # horizons of the test, in years from T0
 HORIZONS = (1, 2)
 REFI = (1.0, 0.5, 0.0)       # share of the principal falling due that the market rolls over, once hit
@@ -160,8 +162,12 @@ def load() -> dict:
     backlog = vend[vend["covered"] == "yes"].set_index("vendor")["backlog_bn"].astype(float)
     # (buyer, seller) -> backlog that leaves with the buyer, billions of US dollars
     alloc = {(b, s): float(x) for b, s, x in zip(alloc["buyer"], alloc["seller"], alloc["lost_backlog_bn"])}
+    # what a guarantee exposes at the end of each horizon when the filings give less than its cap (racks not yet
+    # delivered, leases not yet commenced): (debt_id, horizon in years) -> billions of US dollars
+    gexp = pd.read_csv(DATA / "debt" / "guarantee_exposure.csv")
+    gexp = {(d, int(h)): float(x) for d, h, x in zip(gexp["debt_id"], gexp["horizon_years"], gexp["exposure_bn_usd"])}
     return {"p": p, "nodes": nodes, "fin": fin, "ins": instruments, "readings": readings, "sched": sched, "lenders": lenders,
-                "alloc": alloc, "backlog": backlog}
+                "alloc": alloc, "backlog": backlog, "gexp": gexp}
 
 
 def principal_due(t: dict, company: str, h: float, unknown_years: float = 5.0) -> float:
@@ -179,7 +185,7 @@ def principal_due(t: dict, company: str, h: float, unknown_years: float = 5.0) -
     company : str
         The id of the borrower.
     h : float
-        The horizon, in years from T0 (1 December 2026).
+        The horizon, in years from T0 (the study date, csai.conventions.STUDY_DATE).
     unknown_years : float, optional
         The span, in years from T0, over which an instrument without a known maturity falls due. Default 5.0.
 
@@ -385,8 +391,9 @@ def make_context(t: dict) -> dict:
     dict
         ``src`` and ``tgt`` (numpy.ndarray): the buyer and the seller of each promise; ``due`` (dict[tuple[str, int,
         float], float]): the principal due by (company, horizon in years, years assumed when no maturity is known),
-        billions of US dollars; ``guar`` (list[tuple[str, str, float]]): each active guarantee as (borrower, guarantor,
-        high amount in billions of US dollars); ``arr``: the arrays of ``promise_arrays``; ``test``: the failure test of
+        billions of US dollars; ``guar`` (list[tuple[str, str, dict[int, float]]]): each active guarantee as (borrower,
+        guarantor, amount exposed at the end of each horizon in billions of US dollars: the row of
+        ``data/debt/guarantee_exposure.csv``, else the high amount); ``arr``: the arrays of ``promise_arrays``; ``test``: the failure test of
         one seller. The caller sets ``ctx["val"]`` (the yearly values of the promises) before any cascade runs.
     """
     p, fin = t["p"], t["fin"]
@@ -395,10 +402,11 @@ def make_context(t: dict) -> dict:
     # undated instruments (3, 5 or 7 years), computed once; billions of US dollars
     due = {(c, h, u): principal_due(t, c, h, u) for c in set(fin.index) | set(DATASET_ONLY) | set(LABS)
            for h in HORIZONS for u in (3.0, 5.0, 7.0)}
-    # active guarantees: (borrower, guarantor, high amount in billions of US dollars); a company guaranteeing itself is
-    # left out
+    # active guarantees: (borrower, guarantor, amount exposed at the end of each horizon in billions of US dollars); the
+    # exposure filed for a horizon when there is one, else the high amount; a company guaranteeing itself is left out
     g = t["ins"][(t["ins"]["layer"] == "contingent") & t["ins"]["status"].eq("active")]
-    guar = [(x.final_borrower, x.guarantor, x.bn_high) for x in g.itertuples()
+    guar = [(x.final_borrower, x.guarantor, {h: t["gexp"].get((x.debt_id, h), x.bn_high) for h in HORIZONS})
+            for x in g.itertuples()
             if isinstance(x.guarantor, str) and not np.isnan(x.bn_high) and x.final_borrower != x.guarantor]
     firm_mask = p["firm"].to_numpy()
     alloc, backlog = t["alloc"], t["backlog"]
@@ -459,7 +467,7 @@ def make_context(t: dict) -> dict:
             # the seller's own firm yearly purchases; the share ``share`` of them served the failed buyers
             firm = val[(src == v) & firm_mask].sum()
             # what it pays under its guarantees of borrowers that no longer pay
-            paid = sum(b * a["payout"] for fb, gu, b in guar if gu == v and fb in missing)
+            paid = sum(b[h] * a["payout"] for fb, gu, b in guar if gu == v and fb in missing)
             # the cover of the module docstring, billions of US dollars: ``k`` is the recurring share of the operating
             # cash flow, ``unk`` the maturity assumed for undated debt
             cover = (f["liquidity_bn"] + h * a["k"] * f["ocf_bn"] - h * m * cur_net
@@ -959,7 +967,7 @@ def main() -> None:
                             "debt_in_default_mid_p5_p50_p95": s0["debt_in_default_mid_p5_p50_p95"]})
     tvm = time_vs_money(firms)
     tvm.to_csv(OUT / "time_vs_money_openai.csv", index=False)
-    out = {"seed": RNG_SEED, "draws": N_DRAWS, "t0": "2026-12-01", "horizons_years": list(HORIZONS), "refi_levels": list(REFI),
+    out = {"seed": RNG_SEED, "draws": N_DRAWS, "t0": STUDY_DATE, "horizons_years": list(HORIZONS), "refi_levels": list(REFI),
                "assumptions": {k: list(v) for k, v in ASSUME.items()}, "dataset_only": list(DATASET_ONLY),
                "tested_with_accounts": sorted(t["fin"].index),
                "scenarios": json.loads(summary.to_json(orient="records")),

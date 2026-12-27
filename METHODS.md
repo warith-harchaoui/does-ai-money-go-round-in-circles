@@ -5,7 +5,7 @@
 For each measure of the study, this note gives the formula, the assumptions and a worked example on real rows of
 `data/`. It then describes how the data was gathered. The definitions come from the code of `src/csai/`, which
 stays the reference when the two disagree. [RULES.md](RULES.md) gives the counting rules, which decide what becomes
-a row. The tables reflect the census update of 22 December 2026.
+a row. The tables reflect the census update of 27 December 2026.
 
 ## Words used throughout
 
@@ -245,6 +245,13 @@ held. `due(h)` reads the maturity schedule the company filed, otherwise its coun
 their first and last maturities. These accounts come from the SEC for most sellers. Al Moammar (Tadawul), Larsen &
 Toubro (SEBI filings, whole group) and Datasection (EDINET) take the same test on the accounts they file at home
 ([`data/cascade/finances_filed.csv`](data/cascade/finances_filed.csv)), converted at the ECB rate of the period end.
+
+**Guarantees.** A guarantee counts at what it exposes at the end of the horizon, times the payout drawn. Where a
+filing gives less than the cap, `data/debt/guarantee_exposure.csv` holds the exposure. Broadcom's residual value
+guarantees of Anthropic's rack leases rise from 1.5 at 1 November 2026 to a peak of 28 (D362), or from nothing
+deployed to a peak of about 40 (D148). The guarantees Nvidia gives OpenAI's leases (D086) take effect only from
+February 2028, with the first of nine phases. Each of these guarantees covers only the gap between part of the
+lease still owed and the resale value of the racks. Without such a row, the cap counts.
 
 **Concentration rule.** A compute company without published accounts (Nscale, Fluidstack, Lambda, Crusoe,
 TensorWave, Vultr, Together, Hut 8, Cerebras, Volta, Start Campus, Yotta) fails when its failed buyers held at least

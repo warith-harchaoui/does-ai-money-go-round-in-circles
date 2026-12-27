@@ -27,7 +27,10 @@ share of each covered seller's backlog that leaves with each client of the datas
 2. ``revenue_share``: the filing names the client's share of the quarter's revenue, applied to the backlog, flagged;
 3. ``equal``: otherwise, what the first two rules leave of the backlog, shared equally among the remaining clients.
 
-Each share is bounded by the backlog, so a lost client never takes away more than the seller holds.
+The shares of a seller never sum above its backlog, so the lost clients never take away more than the seller holds.
+The published contracts and shares of revenue take the backlog first; the estimated yearly purchases share what they
+leave. When the contracts of one of these two tiers ask for more than is left, each keeps its share of the tier,
+scaled to what is left (written in ``allocation_source``). Shares are rounded down to a million dollars.
 
 Author
 ------
@@ -46,6 +49,7 @@ __license__ = "BSD-3-Clause"
 import csv
 import datetime as dt
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -261,6 +265,11 @@ def main() -> None:
         print(a["seller"], a["buyer"], a["allocation_rule"], a["lost_backlog_bn"])
 
 
+def floor3(x: float) -> float:
+    """Round ``x`` down to three decimals, so that shares rounded one by one never sum above the backlog."""
+    return math.floor(x * 1000 + 1e-9) / 1000
+
+
 def allocate(vend: list[dict]) -> list[dict]:
     """Share each covered seller's backlog among its clients of the dataset (see the module docstring).
 
@@ -303,6 +312,8 @@ def allocate(vend: list[dict]) -> list[dict]:
             # dollars)
             total, todo, src, ids = 0.0, 0.0, [], []
             whole = False
+            # tier 1: a contract amount published or read from a filing; tier 2: only estimated yearly purchases
+            tier = 2
             for f in fs:
                 if f["flow_id"] in NOT_A_CONTRACT:
                     continue
@@ -310,8 +321,10 @@ def allocate(vend: list[dict]) -> list[dict]:
                 # after the filing's period
                 if f["flow_id"] in CONTRACT:
                     c, left, note = CONTRACT[f["flow_id"]]
+                    tier = 1
                 elif f["stock_mid"] and float(f["stock_mid"]) > 0:
                     c, left, note = float(f["stock_mid"]), None, f"stock_mid of {f['flow_id']}"
+                    tier = 1
                     if f["date"] > period[seller]:
                         left, note = 0.0, f"{note}, signed after the filing's period ({f['date']})"
                 elif f["yearly_mid"] and float(f["yearly_mid"]) > 0 and (buyer, s) not in REVENUE_SHARE:
@@ -330,22 +343,35 @@ def allocate(vend: list[dict]) -> list[dict]:
                 ids.append(f["flow_id"])
             if ids:
                 known.append({"buyer": buyer, "seller": seller, "allocation_rule": "contract", "contract_bn": round(total, 3),
-                                  # bounded by the backlog: a client never takes away more than the seller holds
-                                  "revenue_share": "", "lost_backlog_bn": round(min(todo, b), 3),
+                                  "revenue_share": "", "lost_backlog_bn": todo, "tier": tier,
                                   "whole_amount": "yes" if whole else "no", "allocation_source": "; ".join(src)})
             # rule 2, revenue_share: the client's published share of revenue applied to the backlog
             elif (buyer, seller) in REVENUE_SHARE:
                 sh, note = REVENUE_SHARE[(buyer, seller)]
                 known.append({"buyer": buyer, "seller": seller, "allocation_rule": "revenue_share", "contract_bn": "",
-                                  "revenue_share": sh, "lost_backlog_bn": round(sh * b, 3), "whole_amount": "",
+                                  "revenue_share": sh, "lost_backlog_bn": sh * b, "tier": 1, "whole_amount": "",
                                   "allocation_source": note})
             else:
                 rest.append(buyer)
+        # the clients never take away more than the seller holds: the published contracts and shares (tier 1) take the
+        # backlog first, the estimated yearly purchases (tier 2) what is left; when a tier asks for more than is left,
+        # each of its clients keeps its share of the tier, scaled to what is left
+        left = b
+        tiers = [k.pop("tier") for k in known]
+        for t in (1, 2):
+            group = [k for k, kt in zip(known, tiers) if kt == t]
+            want = sum(k["lost_backlog_bn"] for k in group)
+            scale = min(1.0, left / want) if want > 0 else 1.0
+            for k in group:
+                if scale < 1.0 and k["lost_backlog_bn"] > 0:
+                    k["allocation_source"] += (f"; scaled by {scale:.3f} to the {left:.3f} of backlog left" if scale > 0
+                                               else "; nothing left of the backlog after the published contracts")
+                k["lost_backlog_bn"] = floor3(k["lost_backlog_bn"] * scale)
+            left = max(left - want * scale, 0.0)
         # rule 3, equal: what the first two rules leave, shared equally among the remaining clients
-        left = max(b - sum(k["lost_backlog_bn"] for k in known), 0.0)
         for buyer in rest:
             known.append({"buyer": buyer, "seller": seller, "allocation_rule": "equal", "contract_bn": "", "revenue_share": "",
-                              "lost_backlog_bn": round(left / len(rest), 3), "whole_amount": "",
+                              "lost_backlog_bn": floor3(left / len(rest)), "whole_amount": "",
                               "allocation_source": f"backlog left by the first two rules, shared among {len(rest)} "
                                                 f"clients"})
         rows += known

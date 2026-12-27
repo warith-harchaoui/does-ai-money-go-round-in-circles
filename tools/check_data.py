@@ -211,7 +211,8 @@ def debt() -> None:
 
     Notes
     -----
-    Checks unique ``debt_id``, an http ``source_url`` and an ``amount_text`` that parses. Problems go to
+    Checks unique ``debt_id``, an http ``source_url`` and an ``amount_text`` that parses, then each row of
+    ``guarantee_exposure.csv`` against the guarantee it reads (horizon 1 or 2, between 0 and the cap). Problems go to
     ``problems``.
     """
     # Same checks for the debt instruments: unique id, a web source and an amount text that parses.
@@ -225,6 +226,17 @@ def debt() -> None:
         except ValueError as e:
             problems.append(f"debt/instruments.csv: {r.debt_id} amount does not parse: {e}")
     print(f"debt/instruments.csv: {len(d)} rows checked")
+    # Exposure of a guarantee at a horizon: an existing guarantee, a horizon of the cascade, never above the cap.
+    g = pd.read_csv(ROOT / "data" / "debt" / "guarantee_exposure.csv")
+    cap = {r.debt_id: parse(r.amount_text).stock_high for r in d[d.layer == "contingent"].itertuples()}
+    check(not g.duplicated(["debt_id", "horizon_years"]).any(), "debt/guarantee_exposure.csv: duplicate row")
+    for r in g.itertuples():
+        check(r.debt_id in cap, f"debt/guarantee_exposure.csv: {r.debt_id} is not a guarantee of instruments.csv")
+        check(r.horizon_years in (1, 2), f"debt/guarantee_exposure.csv: {r.debt_id} horizon {r.horizon_years} not 1 or 2")
+        check(0 <= r.exposure_bn_usd <= cap.get(r.debt_id, float("inf")),
+              f"debt/guarantee_exposure.csv: {r.debt_id} exposure {r.exposure_bn_usd} outside 0 to its cap")
+        check(str(r.source_url).startswith("http") and isinstance(r.method_en, str) and isinstance(r.method_fr, str),
+              f"debt/guarantee_exposure.csv: {r.debt_id} needs a source and a method in both languages")
 
 
 def overrides() -> None:

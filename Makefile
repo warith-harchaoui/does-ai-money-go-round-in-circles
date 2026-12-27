@@ -2,7 +2,8 @@
 PY ?= python3
 MAPS_ROOT ?= $(HOME)/sprezzature-maps
 MAPS_FIGURES_ROOT ?= $(HOME)/sprezzature-figures
-MAPS_DATE ?= $(or $(CSAI_STUDY_DATE),2026-12-22)
+# the study date of csai.conventions, read once (CSAI_STUDY_DATE overrides it there)
+MAPS_DATE ?= $(shell PYTHONPATH=src $(PY) -c "from csai.conventions import STUDY_DATE; print(STUDY_DATE)")
 export PYTHONPATH := src
 
 .PHONY: all everything results debt dependence cascade figures maps extra-figures all-figures refresh evidence check counts test test-fast verify manifest lint

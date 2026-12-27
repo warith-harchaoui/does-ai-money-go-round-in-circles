@@ -5,7 +5,7 @@
 Pour chaque mesure de l'étude, cette note donne la formule, les hypothèses et un exemple chiffré sur des lignes
 réelles de `data/`. Elle décrit ensuite comment les données ont été réunies. Les définitions viennent du code de
 `src/csai/`, qui fait foi quand les deux divergent. [REGLES.md](REGLES.md) donne les règles de comptage, qui
-décident de ce qui devient une ligne. Les tables reflètent la mise à jour du recensement du 22 décembre 2026.
+décident de ce qui devient une ligne. Les tables reflètent la mise à jour du recensement du 27 décembre 2026.
 
 ## Les mots de la note
 
@@ -249,6 +249,14 @@ l'entreprise a déposé, à défaut ses instruments de dette comptés, étalés 
 (dépôts SEBI, groupe entier) et Datasection (EDINET) passent le même test sur les comptes qu'ils déposent chez eux
 ([`data/cascade/finances_filed.csv`](data/cascade/finances_filed.csv)), convertis au taux de la BCE de la fin de
 période.
+
+**Garanties.** Une garantie compte pour ce qu'elle expose à la fin de l'horizon, multiplié par le versement tiré.
+Quand un dépôt donne moins que le plafond, `data/debt/guarantee_exposure.csv` donne l'exposition. Les garanties de
+valeur résiduelle de Broadcom sur les baux de baies d'Anthropic montent de 1,5 au 1er novembre 2026 à un pic de 28
+(D362), ou de zéro baie livrée à un pic d'environ 40 (D148). Les garanties que Nvidia donne aux baux d'OpenAI
+(D086) ne prennent effet qu'à partir de février 2028, avec la première de neuf phases. Chacune de ces garanties ne
+couvre que l'écart entre une part du loyer encore dû et la valeur de revente des baies. Sans ligne, le plafond
+compte.
 
 **Règle de concentration.** Un loueur de calcul sans comptes publiés (Nscale, Fluidstack, Lambda, Crusoe,
 TensorWave, Vultr, Together, Hut 8, Cerebras, Volta, Start Campus, Yotta) tombe quand ses acheteurs défaillants

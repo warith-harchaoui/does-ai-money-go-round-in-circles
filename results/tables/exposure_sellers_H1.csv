@@ -4,33 +4,33 @@ volta,10.0,10.0,10.0,10.0,1,0,Volta,compute,europe,2.4,valuation,4.1666666666666
 tensorwave,4.85,4.4,4.85,4.4,1,0,TensorWave,compute,usa,1.55,valuation,3.129032258064516,2.838709677419355,3.129032258064516,1.0
 nscale,86.4,41.800000000000004,44.6,0.0,3,0,Nscale,compute,europe,14.6,valuation,3.0547945205479454,0.0,5.917808219178083,0.5162037037037037
 fluidstack,50.1085,0.047,50.0,0.0,4,0,Fluidstack,compute,europe,18.0,valuation,2.7777777777777777,0.0,2.7838055555555554,0.9978346987038127
-coreweave,73.663,12.686,26.9,2.0,10,0,CoreWeave,compute,usa,22.0,market cap,1.2227272727272727,0.09090909090909091,3.3483181818181817,0.3651765472489581
+coreweave,73.583,12.496,26.9,2.0,10,0,CoreWeave,compute,usa,22.0,market cap,1.2227272727272727,0.09090909090909091,3.3446818181818183,0.365573569982197
 oracle,301.82455,301.2151,300.0,300.0,14,2,Oracle,compute,usa,315.5,market cap,0.9508716323296355,0.9508716323296355,0.9566546751188589,0.9939549317641657
 cerebras,10.41825,10.173,10.0,10.0,9,0,Cerebras,hardware,usa,20.1,market cap,0.49751243781094523,0.49751243781094523,0.518320895522388,0.9598541021764692
 surge_ai,0.7350000000000001,0.35000000000000003,0.455,0.21000000000000002,3,0,Surge AI,uses,usa,1.0,revenue,0.455,0.21000000000000002,0.7350000000000001,0.619047619047619
-riot,1.93,1.93,1.88,1.88,3,0,Riot Platforms,compute,usa,6.18,market cap,0.3042071197411003,0.3042071197411003,0.3122977346278317,0.9740932642487047
-broadcom,398.845,242.54,371.0,221.0,10,0,Broadcom,hardware,usa,1450.0,market cap,0.2558620689655172,0.15241379310344827,0.27506551724137934,0.9301859118203812
-terawulf,2.23,2.23,0.95,0.95,4,0,TeraWulf,compute,usa,4.97,market cap,0.19114688128772636,0.19114688128772636,0.448692152917505,0.4260089686098655
-amd,197.87035,124.0427,110.0,110.0,21,2,AMD,hardware,usa,702.4,market cap,0.15660592255125286,0.15660592255125286,0.28170607915717544,0.5559195705672931
-macquarie_technology,0.12,0.12,0.12,0.12,1,0,Macquarie Technology (Macquarie Data Centres),compute,australie,1.16,market cap,0.10344827586206896,0.10344827586206896,0.10344827586206896,1.0
-amazon,261.87528499999996,257.29527,248.0,248.0,47,1,Amazon,compute,usa,2670.0,market cap,0.09288389513108614,0.09288389513108614,0.0980806310861423,0.9470156758015559
-microsoft,310.77097899999995,307.21835799999997,305.15,303.5,79,1,Microsoft,compute,usa,3600.0,market cap,0.08476388888888889,0.08430555555555555,0.08632527194444443,0.9819127930861267
-nvidia,741.22386,522.96822,225.0,200.0,120,1,Nvidia,hardware,usa,3030.0,market cap,0.07425742574257425,0.066006600660066,0.24462833663366335,0.303552020033462
+riot,2.323,1.928,2.272,1.877,3,0,Riot Platforms,compute,usa,6.18,market cap,0.3676375404530744,0.30372168284789647,0.37588996763754046,0.9780456306500215
+broadcom,398.345,240.54,371.0,221.0,10,0,Broadcom,hardware,usa,1450.0,market cap,0.2558620689655172,0.15241379310344827,0.27472068965517243,0.9313534750028242
+terawulf,2.2649999999999997,1.91,0.975,0.71,4,0,TeraWulf,compute,usa,4.97,market cap,0.19617706237424548,0.14285714285714285,0.4557344064386317,0.43046357615894043
+amd,205.42035,123.6427,117.5,110.0,21,2,AMD,hardware,usa,702.4,market cap,0.16728359908883828,0.15660592255125286,0.2924549402050114,0.5719978570769644
+macquarie_technology,0.122,0.122,0.122,0.122,1,0,Macquarie Technology (Macquarie Data Centres),compute,australie,1.16,market cap,0.10517241379310345,0.10517241379310345,0.10517241379310345,1.0
+amazon,261.875685,257.29567,248.0,248.0,47,1,Amazon,compute,usa,2670.0,market cap,0.09288389513108614,0.09288389513108614,0.0980807808988764,0.9470142292897488
+microsoft,310.77097899999995,307.198358,305.15,303.5,79,1,Microsoft,compute,usa,3600.0,market cap,0.08476388888888889,0.08430555555555555,0.08632527194444443,0.9819127930861267
+nvidia,740.45436,521.42122,225.0,200.0,120,1,Nvidia,hardware,usa,3030.0,market cap,0.07425742574257425,0.066006600660066,0.24437437623762376,0.3038674794216892
 softbank,7.43,6.07,7.35,6.0,3,0,SoftBank (with SB Energy),compute,japon,108.7,market cap,0.06761729530818766,0.05519779208831647,0.06835326586936522,0.9892328398384926
 nextdc,0.3,0.15,0.3,0.15,1,0,NEXTDC,compute,australie,6.53,market cap,0.04594180704441041,0.022970903522205204,0.04594180704441041,1.0
-google,188.32775099999998,180.35418199999998,123.55,122.6,86,0,Google,compute,usa,3260.0,market cap,0.03789877300613497,0.03760736196319018,0.05776924877300613,0.656037144520459
+google,185.82775099999998,175.35418199999998,123.55,122.6,86,0,Google,compute,usa,3260.0,market cap,0.03789877300613497,0.03760736196319018,0.05700237760736196,0.664863021454745
 musk,157.9676,0.8122,120.5,0.0,8,0,Musk group,models,usa,3330.0,market cap,0.03618618618618619,0.0,0.047437717717717716,0.7628146531314016
 fractile,0.25,0.25,0.25,0.25,1,0,Fractile,hardware,europe,7.0,valuation,0.03571428571428571,0.03571428571428571,0.03571428571428571,1.0
 mercor,0.275,0.17,0.275,0.17,1,0,Mercor,uses,usa,20.0,valuation,0.013750000000000002,0.0085,0.013750000000000002,1.0
 southern_company,1.5,1.0,1.5,1.0,1,0,Southern Company (Georgia Power),hardware,usa,110.53,market cap,0.013570976205555052,0.009047317470370035,0.013570976205555052,1.0
 cloudflare,1.24,1.24,1.24,1.24,1,0,Cloudflare,compute,usa,134.34,market cap,0.009230311150811374,0.009230311150811374,0.009230311150811374,1.0
 livekit,0.0085,0.001,0.0085,0.001,1,0,LiveKit,uses,usa,1.0,valuation (Series C),0.0085,0.001,0.0085,1.0
-gaon_cable,2.709,1.949,0.039,0.039,3,0,Gaon Cable,hardware,coree,5.24,market cap,0.007442748091603053,0.007442748091603053,0.5169847328244275,0.014396456256921373
+gaon_cable,2.70985,1.9489,0.03985,0.0389,3,0,Gaon Cable,hardware,coree,5.24,market cap,0.007604961832061068,0.0074236641221374034,0.5171469465648855,0.014705611011679613
 irregular,0.006,0.002,0.006,0.002,2,0,Irregular,uses,israel,1.5,valuation,0.004,0.0013333333333333333,0.004,1.0
-skhynix,68.35,44.4,1.5,0.5,6,0,SK hynix,hardware,coree,590.9,market cap,0.002538500592316805,0.0008461668641056016,0.11567101032323573,0.02194586686174104
+skhynix,71.0,30.9,1.5,0.5,6,0,SK hynix,hardware,coree,590.9,market cap,0.002538500592316805,0.0008461668641056016,0.12015569470299543,0.02112676056338028
 samsung,62.04,46.94,1.5,0.5,10,0,Samsung,hardware,coree,868.2,market cap,0.0017277125086385624,0.0005759041695461874,0.07145818935729094,0.024177949709864605
 tata,0.55,0.42,0.15,0.12,3,1,Tata,uses,inde,169.42,revenue,0.0008853736276708771,0.0007082989021367017,0.00324636996812655,0.2727272727272727
-arm,2.1875,1.541,0.0505,0.038,13,0,Arm,hardware,europe,162.9,market cap,0.0003100061387354205,0.0002332719459791283,0.013428483732351134,0.023085714285714286
+arm,2.1681500000000002,1.4979,0.0505,0.038,13,0,Arm,hardware,europe,162.9,market cap,0.0003100061387354205,0.0002332719459791283,0.013309699201964396,0.02329174641975878
 apple,0.56,0.45,0.56,0.45,1,0,Apple,uses,usa,4980.0,market cap,0.00011244979919678717,9.036144578313253e-05,0.00011244979919678717,1.0
 meta,1.235,0.975,0.145,0.11,3,0,Meta,uses,usa,1430.0,market cap,0.00010139860139860139,7.692307692307693e-05,0.0008636363636363637,0.11740890688259108
 abb,0.18,0.07,0.0,0.0,2,0,ABB,hardware,europe,143.3,market cap,0.0,0.0,0.001256106071179344,0.0
@@ -40,7 +40,7 @@ accton,9.0,7.199999999999999,0.0,0.0,2,0,Accton,hardware,taiwan,27.95,market cap
 acm_shanghai,0.275,0.275,0.0,0.0,3,0,ACM Research Shanghai,hardware,chine,18.2,market cap,0.0,0.0,0.015109890109890112,0.0
 acs,3.1799999999999997,2.005,0.0,0.0,2,0,ACS (Coravel),compute,europe,24.21,market cap,0.0,0.0,0.13135068153655513,0.0
 adaniconnex,0.625,0.5,0.0,0.0,1,0,AdaniConneX,compute,inde,2.953,valuation estimated from MW × price per MW of a comparable purchase,0.0,0.0,0.2116491703352523,0.0
-advanced_energy,0.548,0.548,0.0,0.0,2,0,Advanced Energy,hardware,usa,8.5,market cap,0.0,0.0,0.06447058823529413,0.0
+advanced_energy,0.5485,0.534,0.0,0.0,2,0,Advanced Energy,hardware,usa,8.5,market cap,0.0,0.0,0.06452941176470588,0.0
 advanced_fiber,,,0.0,0.0,1,1,Advanced Fiber Resources,hardware,chine,7.49,market cap,0.0,0.0,,
 advantest,2.311,2.311,0.0,0.0,2,0,Advantest,hardware,japon,118.4,market cap,0.0,0.0,0.01951858108108108,0.0
 aem,0.12,0.0,0.0,0.0,1,0,AEM Holdings,hardware,singapour,1.17,market cap,0.0,0.0,0.10256410256410256,0.0
@@ -51,7 +51,7 @@ afterquery,0.096,0.022,0.0,0.0,3,0,AfterQuery,uses,usa,3.2,valuation (CB Insight
 air_liquide,0.05,0.04,0.0,0.0,1,0,Air Liquide,hardware,europe,126.66,market cap,0.0,0.0,0.0003947576188220433,0.0
 airtrunk,0.09,0.03,0.0,0.0,1,0,AirTrunk,compute,australie,16.12,valuation,0.0,0.0,0.005583126550868486,0.0
 aixtron,0.094,0.053000000000000005,0.0,0.0,4,0,Aixtron,hardware,europe,3.52,market cap,0.0,0.0,0.026704545454545453,0.0
-al_moammar,2.4539999999999997,2.4539999999999997,0.0,0.0,3,0,Al Moammar Information Systems (MIS),compute,golfe,2.29,market cap,0.0,0.0,1.0716157205240173,0.0
+al_moammar,2.4518999999999997,2.4518999999999997,0.0,0.0,3,0,Al Moammar Information Systems (MIS),compute,golfe,2.29,market cap,0.0,0.0,1.0706986899563318,0.0
 alchip,1.7999999999999998,1.7,0.0,0.0,1,0,Alchip,hardware,taiwan,10.54,market cap,0.0,0.0,0.17077798861480076,0.0
 aleph,0.00395,0.0015,0.0,0.0,2,0,Aleph Alpha,models,europe,2.0,valuation,0.0,0.0,0.001975,0.0
 alibaba,1.1446499999999997,0.4293,0.0,0.0,15,0,Alibaba (Qwen),compute,chine,201.5,market cap,0.0,0.0,0.005680645161290321,0.0
@@ -60,19 +60,19 @@ allete,0.075,0.05,0.0,0.0,1,0,ALLETE (Minnesota Power),hardware,usa,6.2,valuatio
 alliant_energy,0.595,0.19,0.0,0.0,1,0,Alliant Energy,hardware,usa,18.0,market cap,0.0,0.0,0.03305555555555555,0.0
 ameren,0.24,0.16,0.0,0.0,1,0,Ameren (Ameren Missouri),hardware,usa,29.48,market cap,0.0,0.0,0.008141112618724558,0.0
 amkor,2.035,2.02,0.0,0.0,3,0,Amkor,hardware,usa,7.57,market cap,0.0,0.0,0.26882430647291944,0.0
-anthropic,26.270180999999997,16.562952,0.0,0.0,118,0,Anthropic,models,usa,1170.0,market cap,0.0,0.0,0.02245314615384615,0.0
+anthropic,26.494180999999998,16.018952,0.0,0.0,118,0,Anthropic,models,usa,1170.0,market cap,0.0,0.0,0.022644599145299142,0.0
 aofei,0.14,0.08,0.0,0.0,2,0,Aofei Data,compute,chine,2.2,market cap,0.0,0.0,0.06363636363636364,0.0
-applied_digital,1.56,1.56,0.0,0.0,3,0,Applied Digital,compute,usa,3.5,market cap,0.0,0.0,0.44571428571428573,0.0
+applied_digital,1.585,1.26,0.0,0.0,3,0,Applied Digital,compute,usa,3.5,market cap,0.0,0.0,0.45285714285714285,0.0
 applied_materials,8.700000000000001,6.7,0.0,0.0,2,0,Applied Materials,hardware,usa,243.91,market cap,0.0,0.0,0.035668894264277815,0.0
 applied_optoelectronics,4.13,0.13,0.0,0.0,2,0,Applied Optoelectronics,hardware,usa,3.18,market cap,0.0,0.0,1.2987421383647797,0.0
 araico,0.159,0.106,0.0,0.0,1,0,Araico,compute,amerique_latine,0.037,"last round (valuation not published: the amount raised, a floor; Form D)",0.0,0.0,4.297297297297297,0.0
 ardentec,0.06,0.03,0.0,0.0,1,0,Ardentec,hardware,taiwan,2.18,market cap,0.0,0.0,0.027522935779816512,0.0
-arista,5.04,4.05,0.0,0.0,4,0,Arista,hardware,usa,211.77,market cap,0.0,0.0,0.02379940501487463,0.0
+arista,5.05,3.9699999999999998,0.0,0.0,4,0,Arista,hardware,usa,211.77,market cap,0.0,0.0,0.023846626056570806,0.0
 ark,0.0355,0.025,0.0,0.0,1,0,Ark Data Centres,compute,europe,5.0,"valuation (sale talks, no signed deal)",0.0,0.0,0.0070999999999999995,0.0
 ase_technology,2.8419999999999996,2.35,0.0,0.0,6,0,ASE Technology,hardware,taiwan,67.24,market cap,0.0,0.0,0.042266508030933965,0.0
 asmi,0.9,0.54,0.0,0.0,2,0,ASM International,hardware,europe,32.35,market cap,0.0,0.0,0.027820710973724884,0.0
-asml,28.75,27.7,0.0,0.0,7,0,ASML,hardware,europe,490.4,market cap,0.0,0.0,0.05862561174551387,0.0
-asmpt,0.02,0.02,0.0,0.0,1,0,ASMPT,hardware,singapour,4.61,market cap,0.0,0.0,0.004338394793926247,0.0
+asml,28.01,25.57,0.0,0.0,7,0,ASML,hardware,europe,490.4,market cap,0.0,0.0,0.05711663947797717,0.0
+asmpt,0.0195,0.019,0.0,0.0,1,0,ASMPT,hardware,singapour,4.61,market cap,0.0,0.0,0.00422993492407809,0.0
 assemblyai,0.00275,0.0005,0.0,0.0,1,0,AssemblyAI,models,usa,0.362,valuation estimated from the round size,0.0,0.0,0.007596685082872928,0.0
 astera_labs,0.4,0.2,0.0,0.0,1,0,Astera Labs,hardware,usa,32.7,market cap,0.0,0.0,0.012232415902140673,0.0
 atandt_s,0.6399999999999999,0.35,0.0,0.0,2,0,AT&S,hardware,europe,4.3,market cap,0.0,0.0,0.14883720930232555,0.0
@@ -90,15 +90,15 @@ beijing_haitian_ruisheng_science_technology,0.01,0.004,0.0,0.0,4,0,Haitian Ruish
 bellwether,0.0425,0.02,0.0,0.0,5,0,BellWether,hardware,taiwan,1.03,market cap,0.0,0.0,0.0412621359223301,0.0
 berkshire_hathaway_energy,0.095,0.07,0.0,0.0,1,0,"Berkshire Hathaway Energy (NV Energy, PacifiCorp)",hardware,usa,26.198,"revenue (2025, 10-K; the company is not listed)",0.0,0.0,0.0036262310100007634,0.0
 bfl,0.15455000000000002,0.1421,0.0,0.0,4,0,Black Forest,models,europe,3.25,valuation,0.0,0.0,0.04755384615384616,0.0
-bitdeer,0.29,0.29,0.0,0.0,1,0,Bitdeer,compute,singapour,0.82,market cap,0.0,0.0,0.35365853658536583,0.0
+bitdeer,0.295,0.23,0.0,0.0,1,0,Bitdeer,compute,singapour,0.82,market cap,0.0,0.0,0.3597560975609756,0.0
 bizlink,0.355,0.24,0.0,0.0,2,0,BizLink,hardware,taiwan,7.93,market cap,0.0,0.0,0.04476670870113493,0.0
 bloom_energy,4.085,2.77,0.0,0.0,4,0,Bloom Energy,hardware,usa,52.02,market cap,0.0,0.0,0.0785274894271434,0.0
 bosch,0.0225,0.015,0.0,0.0,1,0,Bosch,uses,europe,107.22,revenue 2025,0.0,0.0,0.00020984890878567432,0.0
 bridge_dc,0.265,0.13,0.0,0.0,1,0,Bridge Data Centres,compute,singapour,4.0,"valuation (sale talks, no signed deal)",0.0,0.0,0.06625,0.0
 bright_horizon_energy,0.585,0.33,0.0,0.0,3,0,"Bright Horizon Energy (Black Hills, NorthWestern)",hardware,usa,10.34,market cap,0.0,0.0,0.05657640232108317,0.0
 browave,,,0.0,0.0,1,1,Browave,hardware,taiwan,1.09,market cap,0.0,0.0,,
-bytedance,0.10500000000000001,0.019,0.0,0.0,5,0,ByteDance,uses,chine,400.0,valuation,0.0,0.0,0.00026250000000000004,0.0
-cambricon,0.24,0.24,0.0,0.0,1,0,Cambricon,hardware,chine,86.6,market cap,0.0,0.0,0.002771362586605081,0.0
+bytedance,0.10575000000000001,0.0155,0.0,0.0,5,0,ByteDance,uses,chine,400.0,valuation,0.0,0.0,0.000264375,0.0
+cambricon,0.238,0.232,0.0,0.0,1,0,Cambricon,hardware,chine,86.6,market cap,0.0,0.0,0.002748267898383372,0.0
 camtek,0.0275,0.015,0.0,0.0,1,0,Camtek,hardware,israel,3.97,market cap,0.0,0.0,0.0069269521410579345,0.0
 canon,0.175,0.09,0.0,0.0,1,0,Canon,hardware,japon,25.6,market cap,0.0,0.0,0.006835937499999999,0.0
 caterpillar,0.7950000000000002,0.49,0.0,0.0,2,0,Caterpillar,hardware,usa,261.11,market cap,0.0,0.0,0.0030446938072076907,0.0
@@ -110,13 +110,13 @@ cfs,0.185,0.13,0.0,0.0,1,0,Commonwealth Fusion Systems,hardware,usa,7.65,valuati
 changchuan,0.13,0.04,0.0,0.0,2,0,Changchuan Technology,hardware,chine,21.89,market cap,0.0,0.0,0.005938784833257195,0.0
 chenbro,,,0.0,0.0,1,1,Chenbro,hardware,taiwan,1.52,market cap,0.0,0.0,,
 china_state_construction,0.2,0.1,0.0,0.0,1,0,China State Construction Engineering,hardware,chine,289.81,revenue,0.0,0.0,0.0006901073116869674,0.0
-chindata,0.58,0.58,0.0,0.0,1,0,Chindata China,compute,chine,4.0,valuation,0.0,0.0,0.145,0.0
+chindata,0.585,0.55,0.0,0.0,1,0,Chindata China,compute,chine,4.0,valuation,0.0,0.0,0.14625,0.0
 chroma,0.35,0.22000000000000003,0.0,0.0,3,0,Chroma ATE,hardware,taiwan,12.68,market cap,0.0,0.0,0.027602523659305992,0.0
 ciena,0.0115,0.003,0.0,0.0,1,0,Ciena,hardware,usa,34.45,market cap,0.0,0.0,0.00033381712626995644,0.0
-cipher,0.75,0.75,0.0,0.0,2,0,Cipher Digital,compute,usa,2.46,market cap,0.0,0.0,0.3048780487804878,0.0
-cisco,1.84525,1.5805,0.0,0.0,6,2,Cisco,hardware,usa,357.34,market cap,0.0,0.0,0.005163849555045615,0.0
+cipher,0.76,0.63,0.0,0.0,2,0,Cipher Digital,compute,usa,2.46,market cap,0.0,0.0,0.3089430894308943,0.0
+cisco,1.8452499999999998,1.2805,0.0,0.0,6,2,Cisco,hardware,usa,357.34,market cap,0.0,0.0,0.005163849555045614,0.0
 clayco,0.255,0.17,0.0,0.0,1,0,Clayco,hardware,usa,4.71,"revenue floor (ENR 2026 telecommunications-sector revenue, 2025)",0.0,0.0,0.054140127388535034,0.0
-cleanspark,0.33,0.33,0.0,0.0,1,0,CleanSpark,compute,usa,1.19,market cap,0.0,0.0,0.2773109243697479,0.0
+cleanspark,0.3399999999999999,0.25,0.0,0.0,1,0,CleanSpark,compute,usa,1.19,market cap,0.0,0.0,0.28571428571428564,0.0
 clearway,0.205,0.11,0.0,0.0,1,0,Clearway Energy (Clearway Energy Group),hardware,usa,6.67,market cap,0.0,0.0,0.03073463268365817,0.0
 cloudwalk,0.0009,0.0009,0.0,0.0,1,0,CloudWalk,models,chine,1.37,market cap,0.0,0.0,0.000656934306569343,0.0
 cohere,0.0473,0.0151,0.0,0.0,7,0,Cohere,models,canada,25.7,valuation,0.0,0.0,0.001840466926070039,0.0
@@ -125,7 +125,7 @@ comet,0.073,0.016,0.0,0.0,1,0,Comet,hardware,europe,2.46,market cap,0.0,0.0,0.02
 compal,0.325,0.325,0.0,0.0,1,0,Compal Electronics,hardware,taiwan,3.16,market cap,0.0,0.0,0.10284810126582278,0.0
 constellation,1.3250000000000002,1.1,0.0,0.0,2,0,Constellation Energy,hardware,usa,96.22,market cap,0.0,0.0,0.013770525878195803,0.0
 coolit,,,0.0,0.0,1,1,CoolIT Systems,hardware,canada,4.75,valuation,0.0,0.0,,
-core_scientific,19.3,19.3,0.0,0.0,2,0,Core Scientific,compute,usa,3.64,market cap,0.0,0.0,5.302197802197802,0.0
+core_scientific,19.284,19.284,0.0,0.0,2,0,Core Scientific,compute,usa,3.64,market cap,0.0,0.0,5.297802197802198,0.0
 corning,11.5,5.5,0.0,0.0,4,0,Corning,hardware,usa,87.76,market cap,0.0,0.0,0.13103919781221512,0.0
 cotech,,,0.0,0.0,1,1,Co-Tech,hardware,taiwan,1.88,market cap,0.0,0.0,,
 crusoe,5.7825,4.97,0.0,0.0,6,1,Crusoe,compute,usa,30.9,valuation,0.0,0.0,0.1871359223300971,0.0
@@ -141,7 +141,7 @@ databricks,0.15275,0.0505,0.0,0.0,2,0,Databricks,uses,usa,190.0,valuation,0.0,0.
 datasection,1.2,1.2,0.0,0.0,1,0,Datasection,compute,japon,0.5824,compute investment (signed GPU server purchase agreements),0.0,0.0,2.0604395604395602,0.0
 ddn,0.175,0.1,0.0,0.0,1,0,DDN,hardware,usa,5.0,valuation,0.0,0.0,0.034999999999999996,0.0
 decart,7.516249999999999,7.5035,0.0,0.0,3,0,Decart,models,israel,4.0,valuation,0.0,0.0,1.8790624999999999,0.0
-dell,29.186500000000002,26.7,0.0,0.0,14,1,Dell,hardware,usa,176.8,market cap,0.0,0.0,0.16508201357466062,0.0
+dell,29.3015,26.490000000000002,0.0,0.0,14,1,Dell,hardware,usa,176.8,market cap,0.0,0.0,0.1657324660633484,0.0
 delton,0.558,0.346,0.0,0.0,5,0,Delton Technology (Guanghe),hardware,chine,5.81,market cap,0.0,0.0,0.09604130808950087,0.0
 deutsche_telekom,0.0185,0.007,0.0,0.0,1,0,Deutsche Telekom,compute,europe,140.4,market cap,0.0,0.0,0.00013176638176638176,0.0
 digital_china,0.3349999999999999,0.32,0.0,0.0,1,0,Digital China,hardware,chine,3.49,market cap,0.0,0.0,0.0959885386819484,0.0
@@ -149,7 +149,7 @@ digital_realty,0.728,0.704,0.0,0.0,6,0,Digital Realty,compute,usa,62.62,market c
 digitalocean,0.0035,0.001,0.0,0.0,1,0,DigitalOcean,compute,usa,8.73,market cap,0.0,0.0,0.0004009163802978236,0.0
 disco,0.592,0.302,0.0,0.0,2,0,Disco,hardware,japon,29.9,market cap,0.0,0.0,0.01979933110367893,0.0
 dominion,0.825,0.35,0.0,0.0,1,0,Dominion Energy,hardware,usa,57.51,market cap,0.0,0.0,0.014345331246739697,0.0
-dongjin_semichem,0.12,0.12,0.0,0.0,1,0,Dongjin Semichem,hardware,coree,1.33,market cap,0.0,0.0,0.09022556390977443,0.0
+dongjin_semichem,0.12,0.11,0.0,0.0,1,0,Dongjin Semichem,hardware,coree,1.33,market cap,0.0,0.0,0.09022556390977443,0.0
 dongshan,,,0.0,0.0,1,1,Dongshan Precision,hardware,chine,21.1,market cap,0.0,0.0,,
 doosan,0.6,0.44,0.0,0.0,1,0,Doosan,hardware,coree,6.91,market cap,0.0,0.0,0.08683068017366136,0.0
 doosan_enerbility,0.75,0.5,0.0,0.0,1,0,Doosan Enerbility,hardware,coree,23.95,market cap,0.0,0.0,0.031315240083507306,0.0
@@ -172,12 +172,12 @@ enchanted_rock,0.425,0.35,0.0,0.0,1,0,Enchanted Rock (ERock),hardware,usa,2.27,m
 eneco,0.0685,0.027,0.0,0.0,1,0,Eneco,hardware,europe,7.669,revenue,0.0,0.0,0.008932064154387796,0.0
 enel,0.1,0.07,0.0,0.0,1,0,Enel,hardware,europe,105.5,market cap,0.0,0.0,0.0009478672985781991,0.0
 energy_transfer,0.65,0.1,0.0,0.0,1,0,Energy Transfer,hardware,usa,66.25,market cap,0.0,0.0,0.009811320754716982,0.0
-enflame,0.1505,0.13,0.0,0.0,2,0,Enflame,hardware,chine,26.1,market cap,0.0,0.0,0.005766283524904214,0.0
+enflame,0.15149999999999988,0.128,0.0,0.0,2,0,Enflame,hardware,chine,26.1,market cap,0.0,0.0,0.0058045977011494205,0.0
 engie,0.2,0.09,0.0,0.0,1,0,Engie,hardware,europe,67.37,"market cap (62.94 bn EUR at the ECB rate of the last published day before Dec. 21, 2026, 1.0704 USD per EUR)",0.0,0.0,0.0029686804215526197,0.0
 entegris,0.51,0.51,0.0,0.0,1,0,Entegris,hardware,usa,24.44,market cap,0.0,0.0,0.020867430441898527,0.0
 entergy,0.8,0.5,0.0,0.0,1,0,Entergy,hardware,usa,49.29,market cap,0.0,0.0,0.016230472712517752,0.0
 envicool,0.1595,0.08700000000000001,0.0,0.0,7,0,Envicool,hardware,chine,6.6,market cap,0.0,0.0,0.02416666666666667,0.0
-eo_technics,0.094,0.068,0.0,0.0,2,0,EO Technics,hardware,coree,2.66,market cap,0.0,0.0,0.035338345864661655,0.0
+eo_technics,0.0945,0.065,0.0,0.0,2,0,EO Technics,hardware,coree,2.66,market cap,0.0,0.0,0.035526315789473684,0.0
 eoptolink,1.395,0.77,0.0,0.0,3,0,Eoptolink,hardware,chine,38.4,market cap,0.0,0.0,0.036328125,0.0
 equinix,0.004,0.0015,0.0,0.0,2,0,Equinix,compute,usa,97.58,market cap,0.0,0.0,4.099200655872105e-05,0.0
 erg,0.0085,0.004,0.0,0.0,1,0,ERG,hardware,europe,3.68,"market cap (3.44 bn EUR at the ECB rate of the last published day before Dec. 21, 2026, 1.0704 USD per EUR)",0.0,0.0,0.0023097826086956523,0.0
@@ -186,8 +186,8 @@ eugene_technology,0.219,0.128,0.0,0.0,2,0,Eugene Technology,hardware,coree,1.27,
 evergy,0.825,0.38,0.0,0.0,3,0,Evergy,hardware,usa,19.21,market cap,0.0,0.0,0.042946382092660065,0.0
 everpure,0.125,0.05,0.0,0.0,1,0,Everpure (ex-Pure Storage),hardware,usa,44.72,market cap,0.0,0.0,0.002795169946332737,0.0
 ezconn,0.425,0.4,0.0,0.0,1,0,EZconn,hardware,taiwan,2.15,market cap,0.0,0.0,0.19767441860465115,0.0
-fabrinet,2.67,2.67,0.0,0.0,4,0,Fabrinet,hardware,asie_sud_est,13.84,market cap,0.0,0.0,0.19291907514450868,0.0
-ferrotec,0.248,0.248,0.0,0.0,1,0,Ferrotec,hardware,japon,2.33,market cap,0.0,0.0,0.10643776824034334,0.0
+fabrinet,2.6639999999999997,2.654,0.0,0.0,4,0,Fabrinet,hardware,asie_sud_est,13.84,market cap,0.0,0.0,0.19248554913294796,0.0
+ferrotec,0.25,0.233,0.0,0.0,1,0,Ferrotec,hardware,japon,2.33,market cap,0.0,0.0,0.1072961373390558,0.0
 fervo,0.3,0.2,0.0,0.0,1,0,Fervo Energy,hardware,usa,5.19,market cap,0.0,0.0,0.05780346820809248,0.0
 flex,0.475,0.15,0.0,0.0,1,0,Flex,hardware,usa,26.2,market cap,0.0,0.0,0.01812977099236641,0.0
 fluor,2.9,1.8,0.0,0.0,1,0,Fluor,hardware,usa,6.7,market cap,0.0,0.0,0.43283582089552236,0.0
@@ -197,7 +197,7 @@ fortum,0.26,0.15,0.0,0.0,1,0,Fortum,hardware,europe,21.42,"market cap (20.01 bn 
 fortune_electric,0.061,0.035,0.0,0.0,1,0,Fortune Electric,hardware,taiwan,5.1,market cap,0.0,0.0,0.01196078431372549,0.0
 fositek,,,0.0,0.0,1,1,Fositek,hardware,taiwan,2.86,market cap,0.0,0.0,,
 foxconn,17.85,8.1,0.0,0.0,5,0,Foxconn,hardware,taiwan,89.7,market cap,0.0,0.0,0.19899665551839466,0.0
-fujimi,0.08,0.08,0.0,0.0,1,0,Fujimi,hardware,japon,1.36,market cap,0.0,0.0,0.058823529411764705,0.0
+fujimi,0.0804999999999999,0.075,0.0,0.0,1,0,Fujimi,hardware,japon,1.36,market cap,0.0,0.0,0.059191176470588164,0.0
 furiosaai,0.0908,0.0156,0.0,0.0,4,0,FuriosaAI,hardware,coree,2.9,valuation,0.0,0.0,0.03131034482758621,0.0
 galaxy,1.0,1.0,0.0,0.0,1,0,Galaxy Digital,compute,usa,4.27,market cap,0.0,0.0,0.234192037470726,0.0
 ge_vernova,6.65,3.8,0.0,0.0,3,0,GE Vernova,hardware,usa,180.33,market cap,0.0,0.0,0.03687683691010924,0.0
@@ -215,7 +215,7 @@ groq,17.085,17.02,0.0,0.0,3,0,Groq,compute,usa,3.5,valuation,0.0,0.0,4.881428571
 guc,0.0083,0.0083,0.0,0.0,1,0,Global Unichip,hardware,taiwan,24.23,market cap,0.0,0.0,0.00034255055716054476,0.0
 gulf_development,0.0575,0.046,0.0,0.0,1,0,Gulf Development,compute,asie_sud_est,25.99,market cap,0.0,0.0,0.002212389380530974,0.0
 hangzhou_steel,0.105,0.06,0.0,0.0,1,0,Hangzhou Iron & Steel,compute,chine,3.17,market cap,0.0,0.0,0.033123028391167195,0.0
-hanmi_semiconductor,0.047,0.047,0.0,0.0,2,0,Hanmi Semiconductor,hardware,coree,11.8,market cap,0.0,0.0,0.003983050847457627,0.0
+hanmi_semiconductor,0.048749999999999905,0.046299999999999994,0.0,0.0,2,0,Hanmi Semiconductor,hardware,coree,11.8,market cap,0.0,0.0,0.004131355932203381,0.0
 hans_cnc,0.4599999999999996,0.2,0.0,0.0,4,0,Han's CNC,hardware,chine,8.99,"market cap (60.29 bn CNY at the ECB rate of the last published day before Dec. 21, 2026, 0.14917 USD per CNY)",0.0,0.0,0.05116796440489428,0.0
 hd_hyundai_electric,,,0.0,0.0,1,1,HD Hyundai Electric,hardware,coree,13.9,market cap,0.0,0.0,,
 helion,0.045,0.03,0.0,0.0,1,0,Helion,hardware,usa,15.5,valuation,0.0,0.0,0.0029032258064516127,0.0
@@ -223,16 +223,16 @@ helsing,0.6599999999999999,0.12,0.0,0.0,1,0,Helsing,uses,europe,18.0,valuation,0
 hengdongguang,0.3665,0.222,0.0,0.0,5,0,Hengdongguang,hardware,chine,5.04,market cap (34.19 bn CNY at 6.7878 CNY/USD),0.0,0.0,0.07271825396825396,0.0
 hitt,0.5499999999999999,0.16,0.0,0.0,1,0,HITT Contracting,hardware,usa,13.0,"revenue (2025, ENR 2026 via Construction Dive)",0.0,0.0,0.0423076923076923,0.0
 holder_construction,1.16,0.72,0.0,0.0,1,0,Holder Construction,hardware,usa,10.28,revenue estimated from ENR data-center revenue and its 83 % share (2025),0.0,0.0,0.11284046692607004,0.0
-hon_precision,0.043,0.043,0.0,0.0,1,0,Hon Precision,hardware,taiwan,14.95,market cap,0.0,0.0,0.0028762541806020064,0.0
+hon_precision,0.0429,0.0429,0.0,0.0,1,0,Hon Precision,hardware,taiwan,14.95,market cap,0.0,0.0,0.0028695652173913043,0.0
 horiba,0.2,0.13,0.0,0.0,1,0,Horiba,hardware,japon,5.41,market cap,0.0,0.0,0.036968576709796676,0.0
 hpe,5.1192565,2.177502,0.0,0.0,8,0,HPE,hardware,usa,54.31,market cap,0.0,0.0,0.09425992450745718,0.0
 hpsp,0.078,0.044,0.0,0.0,4,0,HPSP,hardware,coree,2.54,market cap,0.0,0.0,0.030708661417322834,0.0
 huakun_zhenyu,3.135,3.062,0.0,0.0,3,0,Huakun Zhenyu,hardware,chine,1.75,order (revenue not published),0.0,0.0,1.7914285714285714,0.0
-huawei,16.394299999999998,13.059099999999999,0.0,0.0,19,0,Huawei,hardware,chine,127.66,revenue 2025,0.0,0.0,0.12842158859470468,0.0
+huawei,16.4943,13.1591,0.0,0.0,19,0,Huawei,hardware,chine,127.66,revenue 2025,0.0,0.0,0.12920491931693562,0.0
 hui_lyu_ecological_technology_groups,0.03,0.015,0.0,0.0,1,0,Hui Lyu Ecological Technology (Junheng),hardware,chine,2.32,market cap,0.0,0.0,0.01293103448275862,0.0
 humain,4.25,2.56,0.0,0.0,4,0,Humain,compute,golfe,5.306,"valuation estimated from the stake price (Aramco paid about 2.6 bn$ of cash for 49%, contributed assets left out); a transfer between two state-controlled companies, so a floor rather than a market price",0.0,0.0,0.8009800226159065,0.0
 hume,0.19,0.08,0.0,0.0,1,0,Hume AI,models,usa,0.364,valuation estimated from the round size,0.0,0.0,0.521978021978022,0.0
-hut8,1.77,1.77,0.0,0.0,2,0,Hut 8,compute,usa,5.54,market cap,0.0,0.0,0.3194945848375451,0.0
+hut8,1.7850000000000001,1.69,0.0,0.0,2,0,Hut 8,compute,usa,5.54,market cap,0.0,0.0,0.322202166064982,0.0
 hwatsing,0.22,0.12,0.0,0.0,2,0,Hwatsing,hardware,chine,15.8,market cap,0.0,0.0,0.013924050632911392,0.0
 hyosung_heavy,0.09,0.08,0.0,0.0,1,0,Hyosung Heavy Industries,hardware,coree,14.4,market cap,0.0,0.0,0.0062499999999999995,0.0
 hypertec,0.63,0.42,0.0,0.0,1,0,Hypertec (5C Group),compute,canada,1.969,valuation estimated from MW × price per MW of a comparable purchase,0.0,0.0,0.31995937023869986,0.0
@@ -245,11 +245,11 @@ inficon,0.0795,0.034,0.0,0.0,3,0,Inficon,hardware,europe,4.14,market cap,0.0,0.0
 infineon,0.02975,0.0085,0.0,0.0,1,0,Infineon,hardware,europe,63.51,market cap,0.0,0.0,0.00046843016847740514,0.0
 innolight,3.1999999999999997,2.0300000000000002,0.0,0.0,5,0,Zhongji Innolight,hardware,chine,73.9,market cap,0.0,0.0,0.043301759133964814,0.0
 innostar,0.0138,0.0138,0.0,0.0,1,0,Innostar,hardware,taiwan,1.55,market cap,0.0,0.0,0.008903225806451613,0.0
-inspur,0.23450000000000001,0.168,0.0,0.0,3,0,Inspur Information,hardware,chine,10.3,market cap,0.0,0.0,0.022766990291262137,0.0
+inspur,0.2375,0.168,0.0,0.0,3,0,Inspur Information,hardware,chine,10.3,market cap,0.0,0.0,0.023058252427184463,0.0
 intel,16.721999999999998,4.407,0.0,0.0,7,0,Intel,hardware,usa,272.6,market cap,0.0,0.0,0.061342626559060885,0.0
 intellifusion,,,0.0,0.0,1,1,Intellifusion,hardware,chine,2.73,market cap,0.0,0.0,,
 inventec,2.6950000000000003,1.25,0.0,0.0,2,0,Inventec,hardware,taiwan,4.28,market cap,0.0,0.0,0.6296728971962617,0.0
-iren,3.528,2.981,0.0,0.0,12,0,IREN,compute,australie,5.02,market cap,0.0,0.0,0.702788844621514,0.0
+iren,3.548,2.981,0.0,0.0,12,0,IREN,compute,australie,5.02,market cap,0.0,0.0,0.706772908366534,0.0
 isc,0.0575,0.05,0.0,0.0,1,0,ISC,hardware,coree,1.78,market cap,0.0,0.0,0.032303370786516857,0.0
 isu_petasys,0.385,0.0,0.0,0.0,3,1,ISU Petasys,hardware,coree,4.16,market cap,0.0,0.0,0.09254807692307693,0.0
 jabil,1.3475000000000001,0.5449999999999999,0.0,0.0,3,0,Jabil,hardware,usa,23.92,market cap,0.0,0.0,0.05633361204013378,0.0
@@ -287,13 +287,13 @@ lighton,0.00035,0.0001,0.0,0.0,1,0,LightOn,models,europe,0.0101,market cap,0.0,0
 linde,0.15,0.05,0.0,0.0,1,0,Linde,hardware,europe,226.86,market cap,0.0,0.0,0.0006612007405448294,0.0
 lotes,,,0.0,0.0,1,1,Lotes,hardware,taiwan,4.79,market cap,0.0,0.0,,
 lotte_energy_materials,0.0335,0.007,0.0,0.0,1,0,Lotte Energy Materials,hardware,coree,1.87,market cap,0.0,0.0,0.017914438502673796,0.0
-ls_electric,0.332,0.332,0.0,0.0,2,0,LS Electric,hardware,coree,16.2,market cap,0.0,0.0,0.02049382716049383,0.0
+ls_electric,0.331,0.329,0.0,0.0,2,0,LS Electric,hardware,coree,16.2,market cap,0.0,0.0,0.020432098765432102,0.0
 luxshare,0.12,0.04,0.0,0.0,1,0,Luxshare,hardware,chine,52.0,market cap,0.0,0.0,0.0023076923076923075,0.0
 marvell,1.75,1.0,0.0,0.0,1,0,Marvell,hardware,usa,130.73,market cap,0.0,0.0,0.01338636885183202,0.0
 mdu_resources,0.33999999999999997,0.22,0.0,0.0,2,0,MDU Resources (Montana-Dakota Utilities),hardware,usa,3.85,market cap,0.0,0.0,0.0883116883116883,0.0
 mediatek,1.5,1.0,0.0,0.0,1,0,MediaTek,hardware,taiwan,166.49,market cap,0.0,0.0,0.009009550123130518,0.0
 meeza,0.002,0.0006,0.0,0.0,1,0,MEEZA,compute,golfe,0.563,"market cap (2.05 bn QAR at the dollar peg, 0.274725 USD per QAR)",0.0,0.0,0.0035523978685612794,0.0
-mega_or,0.361,0.359,0.0,0.0,4,0,Mega Or (Mega DC),compute,israel,5.61,market cap,0.0,0.0,0.064349376114082,0.0
+mega_or,0.364,0.353,0.0,0.0,4,0,Mega Or (Mega DC),compute,israel,5.61,market cap,0.0,0.0,0.06488413547237076,0.0
 merck_kgaa,0.99,0.6699999999999999,0.0,0.0,3,0,Merck KGaA,hardware,europe,71.79,market cap,0.0,0.0,0.013790221479314666,0.0
 merlin,0.0775,0.045,0.0,0.0,2,0,Merlin Properties,compute,europe,7.52,market cap,0.0,0.0,0.010305851063829788,0.0
 metax,0.021,0.021,0.0,0.0,1,0,MetaX,hardware,chine,26.8,market cap,0.0,0.0,0.0007835820895522388,0.0
@@ -328,9 +328,9 @@ nuvoton,,,0.0,0.0,1,1,Nuvoton,hardware,taiwan,1.4,market cap,0.0,0.0,,
 nxtra,0.255,0.16,0.0,0.0,1,0,Nxtra (Airtel),compute,inde,3.1,valuation,0.0,0.0,0.08225806451612903,0.0
 oklo,0.3,0.1,0.0,0.0,1,0,Oklo,hardware,usa,4.27,market cap,0.0,0.0,0.07025761124121781,0.0
 omnia,0.3,0.2,0.0,0.0,1,0,Omnia,compute,amerique_latine,2.812,valuation estimated from MW × price per MW of a comparable purchase,0.0,0.0,0.10668563300142248,0.0
-onto_innovation,0.493,0.493,0.0,0.0,3,0,Onto Innovation,hardware,usa,8.46,market cap,0.0,0.0,0.05827423167848699,0.0
-openai,6.656299999999999,4.94965,0.0,0.0,101,0,OpenAI,models,usa,852.0,valuation,0.0,0.0,0.007812558685446008,0.0
-organo,0.297,0.297,0.0,0.0,1,0,Organo,hardware,japon,2.63,market cap,0.0,0.0,0.11292775665399239,0.0
+onto_innovation,0.493,0.478,0.0,0.0,3,0,Onto Innovation,hardware,usa,8.46,market cap,0.0,0.0,0.05827423167848699,0.0
+openai,6.661299999999999,4.78965,0.0,0.0,101,0,OpenAI,models,usa,852.0,valuation,0.0,0.0,0.007818427230046948,0.0
+organo,0.3,0.28,0.0,0.0,1,0,Organo,hardware,japon,2.63,market cap,0.0,0.0,0.11406844106463879,0.0
 orsted,0.0675,0.035,0.0,0.0,1,0,Ørsted,hardware,europe,29.15,"market cap (203.58 bn DKK at the ECB rate of the last published day before Dec. 21, 2026, 0.143186 USD per DKK)",0.0,0.0,0.0023156089193825044,0.0
 owkin,0.01,0.005,0.0,0.0,1,0,Owkin,models,europe,1.0,valuation,0.0,0.0,0.01,0.0
 pacifico_energy,1.7,0.4,0.0,0.0,1,0,Pacifico Energy,hardware,usa,1.9,"power sales to Amazon (estimated, revenue not published)",0.0,0.0,0.8947368421052632,0.0
@@ -368,7 +368,7 @@ runze,0.595,0.5,0.0,0.0,1,0,Runze Technology,compute,chine,11.66,market cap,0.0,
 rwe,0.425,0.19,0.0,0.0,2,0,RWE,hardware,europe,45.14,"market cap (42.17 bn EUR at the ECB rate of the last published day before Dec. 21, 2026, 1.0704 USD per EUR)",0.0,0.0,0.009415152857775808,0.0
 samsung_electro_mechanics,0.675,0.37,0.0,0.0,8,1,Samsung Electro-Mechanics,hardware,coree,50.8,market cap,0.0,0.0,0.013287401574803152,0.0
 samsung_sds,0.21,0.12,0.0,0.0,1,0,Samsung SDS,compute,coree,16.2,market cap,0.0,0.0,0.012962962962962963,0.0
-sanil_electric,0.034,0.034,0.0,0.0,1,0,Sanil Electric,hardware,coree,3.21,market cap,0.0,0.0,0.010591900311526481,0.0
+sanil_electric,0.034,0.0339,0.0,0.0,1,0,Sanil Electric,hardware,coree,3.21,market cap,0.0,0.0,0.010591900311526481,0.0
 sanmina,1.53,0.45999999999999996,0.0,0.0,2,0,Sanmina,hardware,usa,8.39,market cap,0.0,0.0,0.18235995232419547,0.0
 sap,0.03,0.01,0.0,0.0,1,0,SAP,uses,europe,232.8,market cap,0.0,0.0,0.00012886597938144327,0.0
 scale,0.5514999999999999,0.47600000000000003,0.0,0.0,3,0,Scale AI,uses,usa,29.0,valuation,0.0,0.0,0.01901724137931034,0.0
@@ -387,13 +387,13 @@ shell,0.13,0.05,0.0,0.0,1,0,Shell,hardware,europe,268.66,market cap,0.0,0.0,0.00
 shen_zhen_jove_enterprise,0.05500000000000001,0.03,0.0,0.0,2,0,Shen Zhen Jove Enterprise,hardware,chine,2.81,market cap,0.0,0.0,0.019572953736654807,0.0
 shenling,0.3388,0.0896,0.0,0.0,18,0,Shenling,hardware,chine,3.8,market cap,0.0,0.0,0.0891578947368421,0.0
 shenzhen_zesum_technology,0.05,0.025,0.0,0.0,2,0,Shenzhen Zesum Technology,hardware,chine,2.49,market cap,0.0,0.0,0.020080321285140562,0.0
-shibaura_mechatronics,0.229,0.229,0.0,0.0,1,0,Shibaura Mechatronics,hardware,japon,1.07,market cap,0.0,0.0,0.21401869158878503,0.0
+shibaura_mechatronics,0.2309999999999999,0.216,0.0,0.0,1,0,Shibaura Mechatronics,hardware,japon,1.07,market cap,0.0,0.0,0.21588785046728962,0.0
 shin_etsu,0.65,0.5,0.0,0.0,1,0,Shin-Etsu Chemical,hardware,japon,61.5,market cap,0.0,0.0,0.01056910569105691,0.0
 sicarrier,0.345,0.19,0.0,0.0,2,0,SiCarrier,hardware,chine,9.05,valuation,0.0,0.0,0.03812154696132596,0.0
 siemens_energy,0.215,0.16,0.0,0.0,1,0,Siemens Energy,hardware,europe,112.53,market cap,0.0,0.0,0.0019106016173464854,0.0
 siltronic,0.15,0.1,0.0,0.0,1,0,Siltronic,hardware,europe,1.59,market cap,0.0,0.0,0.09433962264150943,0.0
 simmtech,0.7399999999999999,0.65,0.0,0.0,3,0,Simmtech,hardware,coree,3.13,market cap,0.0,0.0,0.23642172523961658,0.0
-sitime,0.056,0.056,0.0,0.0,1,0,SiTime,hardware,usa,13.39,market cap,0.0,0.0,0.004182225541448843,0.0
+sitime,0.0555,0.054,0.0,0.0,1,0,SiTime,hardware,usa,13.39,market cap,0.0,0.0,0.00414488424197162,0.0
 sk_telecom,0.14500000000000002,0.062,0.0,0.0,2,0,SK Telecom,compute,coree,11.7,market cap,0.0,0.0,0.012393162393162396,0.0
 smic,0.585,0.43,0.0,0.0,4,0,SMIC,hardware,chine,85.6,market cap,0.0,0.0,0.006834112149532711,0.0
 soitec,0.098,0.056,0.0,0.0,1,0,Soitec,hardware,europe,4.14,market cap,0.0,0.0,0.023671497584541065,0.0
@@ -409,11 +409,11 @@ sunonwealth,,,0.0,0.0,1,1,Sunonwealth,hardware,taiwan,1.02,market cap,0.0,0.0,,
 sunway_construction,0.125,0.05,0.0,0.0,1,0,Sunway Construction,hardware,asie_sud_est,1.2,revenue,0.0,0.0,0.10416666666666667,0.0
 supermicro,23.314999999999998,22.12,0.0,0.0,5,0,Supermicro,hardware,usa,14.27,market cap,0.0,0.0,1.6338472319551505,0.0
 suzhou_lieqi_intelligent_equipment,0.0575,0.05,0.0,0.0,1,0,Suzhou Lieqi Intelligent Equipment,hardware,chine,4.4,market cap,0.0,0.0,0.013068181818181817,0.0
-talen,1.06,1.06,0.0,0.0,1,0,Talen Energy,hardware,usa,17.8,market cap,0.0,0.0,0.05955056179775281,0.0
+talen,1.16,1.06,0.0,0.0,1,0,Talen Energy,hardware,usa,17.8,market cap,0.0,0.0,0.06516853932584268,0.0
 tdk,0.55,0.25,0.0,0.0,2,0,TDK,hardware,japon,29.0,market cap,0.0,0.0,0.018965517241379314,0.0
 technoprobe,0.0778,0.0428,0.0,0.0,2,0,Technoprobe,hardware,europe,12.93,market cap,0.0,0.0,0.006017014694508893,0.0
-tekscend_photomask,0.1,0.1,0.0,0.0,1,0,Tekscend Photomask,hardware,japon,1.75,market cap,0.0,0.0,0.05714285714285715,0.0
-tencent,0.0326,0.0126,0.0,0.0,2,0,Tencent,compute,chine,394.2,market cap,0.0,0.0,8.269913749365804e-05,0.0
+tekscend_photomask,0.1005,0.094,0.0,0.0,1,0,Tekscend Photomask,hardware,japon,1.75,market cap,0.0,0.0,0.05742857142857143,0.0
+tencent,0.0326,0.0125,0.0,0.0,2,0,Tencent,compute,chine,394.2,market cap,0.0,0.0,8.269913749365804e-05,0.0
 tepco,0.00105,0.0004,0.0,0.0,1,0,Tokyo Electric Power (TEPCO),hardware,japon,4.71,"market cap (760.32 bn JPY at the ECB rate of the last published day before Dec. 21, 2026, 0.00619194 USD per JPY)",0.0,0.0,0.00022292993630573248,0.0
 teradyne,,,0.0,0.0,1,1,Teradyne,hardware,usa,35.25,market cap,0.0,0.0,,
 terrapower,0.8500000000000001,0.1,0.0,0.0,1,0,TerraPower,hardware,usa,4.97,valuation estimated from the round size,0.0,0.0,0.17102615694164994,0.0
@@ -426,14 +426,14 @@ tokyo_seimitsu,,,0.0,0.0,1,1,Tokyo Seimitsu,hardware,japon,3.1,market cap,0.0,0.
 tongfu,2.09,0.0,0.0,0.0,1,0,Tongfu Microelectronics,hardware,chine,10.1,market cap,0.0,0.0,0.20693069306930692,0.0
 tract,0.75,0.5,0.0,0.0,1,0,Tract (Fleet Data Centers),compute,usa,3.58,valuation estimated from the round size,0.0,0.0,0.20949720670391062,0.0
 ts_communications,0.132,0.132,0.0,0.0,1,0,T&S Communications,hardware,chine,4.39,market cap,0.0,0.0,0.03006833712984055,0.0
-tsmc,80.5035,66.442,0.0,0.0,23,0,TSMC,hardware,taiwan,1570.0,market cap,0.0,0.0,0.05127611464968153,0.0
+tsmc,80.7035,64.042,0.0,0.0,23,0,TSMC,hardware,taiwan,1570.0,market cap,0.0,0.0,0.05140350318471338,0.0
 tuc,,,0.0,0.0,1,1,Taiwan Union Technology,hardware,taiwan,5.11,market cap,0.0,0.0,,
 tuowei,0.23729999999999998,0.23729999999999998,0.0,0.0,4,0,Talkweb (Tuowei),hardware,chine,4.82,market cap,0.0,0.0,0.04923236514522821,0.0
-ultra_clean,1.5699999999999998,1.5699999999999998,0.0,0.0,2,0,Ultra Clean,hardware,usa,1.97,market cap,0.0,0.0,0.7969543147208121,0.0
+ultra_clean,1.635,1.4100000000000001,0.0,0.0,2,0,Ultra Clean,hardware,usa,1.97,market cap,0.0,0.0,0.8299492385786802,0.0
 ulvac,0.155,0.09,0.0,0.0,2,0,ULVAC,hardware,japon,2.1,market cap,0.0,0.0,0.07380952380952381,0.0
 unimicron,0.7000000000000001,0.3,0.0,0.0,1,0,Unimicron,hardware,taiwan,30.03,market cap,0.0,0.0,0.023310023310023312,0.0
 unipat_ai,0.0172499999999999,0.0045,0.0,0.0,1,0,UniPat AI,uses,chine,2.5,valuation (CB Insights unicorn list),0.0,0.0,0.00689999999999996,0.0
-unisplendour,0.3095,0.223,0.0,0.0,4,0,Unisplendour (H3C),hardware,chine,10.7,market cap,0.0,0.0,0.028925233644859816,0.0
+unisplendour,0.3125,0.223,0.0,0.0,4,0,Unisplendour (H3C),hardware,chine,10.7,market cap,0.0,0.0,0.029205607476635517,0.0
 vantage,3.8,3.0,0.0,0.0,1,0,Vantage Data Centers,compute,usa,70.0,valuation estimated from the round size,0.0,0.0,0.054285714285714284,0.0
 vast_data,1.3499999999999999,1.23,0.0,0.0,2,0,VAST Data,hardware,usa,30.0,valuation,0.0,0.0,0.045,0.0
 vattenfall,0.051,0.012,0.0,0.0,1,0,Vattenfall,hardware,europe,24.0,revenue,0.0,0.0,0.0021249999999999997,0.0
@@ -448,25 +448,25 @@ voltagrid,1.4,0.7,0.0,0.0,1,0,VoltaGrid,hardware,usa,10.0,valuation,0.0,0.0,0.13
 vultr,0.004,0.001,0.0,0.0,1,0,Vultr,compute,usa,3.5,valuation,0.0,0.0,0.001142857142857143,0.0
 wec_energy,0.79,0.53,0.0,0.0,2,0,WEC Energy Group (We Energies),hardware,usa,37.47,market cap,0.0,0.0,0.021083533493461436,0.0
 weg,0.0125,0.005,0.0,0.0,1,0,WEG,hardware,amerique_latine,35.07,market cap,0.0,0.0,0.00035642999714856,0.0
-whitefiber,0.087,0.087,0.0,0.0,1,0,WhiteFiber,compute,usa,0.49,market cap,0.0,0.0,0.17755102040816326,0.0
+whitefiber,0.0865,0.075,0.0,0.0,1,0,WhiteFiber,compute,usa,0.49,market cap,0.0,0.0,0.17653061224489794,0.0
 whiting_turner,0.365,0.23,0.0,0.0,1,0,Whiting-Turner,hardware,usa,8.06,"revenue floor (sum of ENR 2026 East and Midwest regional revenue, 2025)",0.0,0.0,0.04528535980148883,0.0
 williams,0.355,0.3,0.0,0.0,1,0,Williams,hardware,usa,90.15,market cap,0.0,0.0,0.0039378813089295615,0.0
 winway,0.185,0.14,0.0,0.0,1,0,WinWay,hardware,taiwan,3.39,market cap,0.0,0.0,0.05457227138643068,0.0
 wistron,9.045,3.65,0.0,0.0,3,0,Wistron,hardware,taiwan,15.18,market cap,0.0,0.0,0.5958498023715415,0.0
 wiwynn,12.05,4.3,0.0,0.0,3,0,Wiwynn,hardware,taiwan,24.63,market cap,0.0,0.0,0.48924076329679256,0.0
 woer,0.08449999999999999,0.049,0.0,0.0,2,0,Woer Heat-Shrinkable,hardware,chine,2.66,market cap,0.0,0.0,0.031766917293233075,0.0
-wonik_ips,0.381,0.379,0.0,0.0,2,0,Wonik IPS,hardware,coree,2.48,market cap,0.0,0.0,0.1536290322580645,0.0
+wonik_ips,0.383,0.366,0.0,0.0,2,0,Wonik IPS,hardware,coree,2.48,market cap,0.0,0.0,0.15443548387096775,0.0
 x_energy,0.0012,0.0012,0.0,0.0,1,0,X-energy,hardware,usa,3.86,market cap,0.0,0.0,0.000310880829015544,0.0
 xcel,0.4499999999999999,0.3,0.0,0.0,1,0,Xcel Energy,hardware,usa,50.04,market cap,0.0,0.0,0.008992805755395681,0.0
 xfusion,1.8885,1.6989999999999998,0.0,0.0,3,0,xFusion,hardware,chine,8.31,revenue 2025,0.0,0.0,0.22725631768953067,0.0
-xiaomi,0.01,0.01,0.0,0.0,1,0,Xiaomi,uses,chine,90.7,market cap,0.0,0.0,0.00011025358324145535,0.0
+xiaomi,0.0102,0.0102,0.0,0.0,1,0,Xiaomi,uses,chine,90.7,market cap,0.0,0.0,0.00011245865490628446,0.0
 xsight_labs,,,0.0,0.0,1,1,Xsight Labs,hardware,israel,2.8,valuation,0.0,0.0,,
-yotta,0.2945,0.288,0.0,0.0,4,1,Yotta Data Services,compute,inde,3.844,valuation,0.0,0.0,0.07661290322580645,0.0
+yotta,0.29375,0.2864,0.0,0.0,4,1,Yotta Data Services,compute,inde,3.844,valuation,0.0,0.0,0.07641779396462019,0.0
 zeiss,5.0,5.0,0.0,0.0,1,0,Carl Zeiss (Zeiss SMT),hardware,europe,14.0,revenue,0.0,0.0,0.35714285714285715,0.0
-zhipu,0.008,0.004,0.0,0.0,2,0,Zhipu,models,chine,19.8,market cap,0.0,0.0,0.00040404040404040404,0.0
+zhipu,0.0075,0.003,0.0,0.0,2,0,Zhipu,models,chine,19.8,market cap,0.0,0.0,0.00037878787878787873,0.0
 zhongbei,0.023,0.008,0.0,0.0,2,0,Zhongbei Communications,compute,chine,1.18,market cap,0.0,0.0,0.019491525423728815,0.0
 zhongheng,0.024,0.009000000000000001,0.0,0.0,3,0,Zhongheng Electric,hardware,chine,2.19,market cap,0.0,0.0,0.010958904109589041,0.0
-zte,0.6,0.6,0.0,0.0,2,0,ZTE,hardware,chine,18.0,market cap,0.0,0.0,0.03333333333333333,0.0
+zte,0.607,0.607,0.0,0.0,2,0,ZTE,hardware,chine,18.0,market cap,0.0,0.0,0.03372222222222222,0.0
 adani_green_energy,0.0155,0.005,0.0,0.0,1,0,Adani Green Energy,hardware,inde,,none,,,,0.0
 bulk,0.044,0.012,0.0,0.0,1,0,Bulk Infrastructure,compute,europe,,none,,,,0.0
 chirisa,0.185,0.06,0.0,0.0,1,0,Chirisa Technology Parks,compute,usa,,none,,,,0.0

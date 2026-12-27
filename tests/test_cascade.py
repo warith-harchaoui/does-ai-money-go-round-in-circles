@@ -35,12 +35,13 @@ def promise(source: str, target: str, yearly: float) -> dict:
                 "proof": "reported", "disclosed": True, "source_layer": "x", "target_layer": "y"}
 
 
-def tables(extra: list[dict] | None = None, fin: dict | None = None, ins: list[dict] | None = None) -> dict:
+def tables(extra: list[dict] | None = None, fin: dict | None = None, ins: list[dict] | None = None,
+           gexp: dict | None = None) -> dict:
     """The tables of ``csai.cascade.load``, for the toy chain of the module docstring plus ``extra`` promises."""
     p = pd.DataFrame([promise("openai", "nscale", 10.0), promise("nscale", "lambda", 5.0),
                       promise("lambda", "nvidia", 1.0), promise("meta", "nvidia", 100.0)] + (extra or []))
     fin = fin or {"nvidia": {"liquidity_bn": 50.0, "ocf_bn": 60.0, "revenue_bn": 100.0, "prepay_next_bn": np.nan}}
-    ins_cols = ["counted", "final_borrower", "bn_mid", "bn_high", "maturity_first", "maturity_last", "layer",
+    ins_cols = ["debt_id", "counted", "final_borrower", "bn_mid", "bn_high", "maturity_first", "maturity_last", "layer",
                 "status", "guarantor"]
     return {
         "p": p,
@@ -48,7 +49,7 @@ def tables(extra: list[dict] | None = None, fin: dict | None = None, ins: list[d
         "fin": pd.DataFrame.from_dict(fin, orient="index"),
         "ins": pd.DataFrame(ins or [], columns=ins_cols),
         "sched": pd.DataFrame(columns=["borrower", "as_of", "period", "period_end", "principal_bn_usd"]),
-        "alloc": {}, "backlog": pd.Series(dtype=float)}
+        "alloc": {}, "backlog": pd.Series(dtype=float), "gexp": gexp or {}}
 
 
 def cascade(t: dict, shock: dict, h: float = 1.0, refi: float = 1.0) -> dict:
@@ -56,6 +57,18 @@ def cascade(t: dict, shock: dict, h: float = 1.0, refi: float = 1.0) -> dict:
     ctx = cs.make_context(t)
     ctx["val"] = cs.yearly_values(ctx["arr"], None)
     return cs.run(ctx, ctx["val"], cs.central(), shock, h, refi)
+
+
+def test_guarantee_counts_what_it_exposes_at_each_horizon():
+    """A guarantee counts at its filed exposure for a horizon, and at its cap where none is filed."""
+    g = {"debt_id": "D1", "counted": False, "final_borrower": "openai", "bn_mid": 40.0, "bn_high": 40.0,
+         "maturity_first": np.nan, "maturity_last": np.nan, "layer": "contingent", "status": "active",
+         "guarantor": "nvidia"}
+    ctx = cs.make_context(tables(ins=[g], gexp={("D1", 1): 0.0}))
+    assert ctx["guar"] == [("openai", "nvidia", {1: 0.0, 2: 40.0})]
+    # paid at one year: nothing, so Nvidia's cover is the same as without the guarantee
+    t = tables(ins=[g], gexp={("D1", 1): 0.0})
+    assert "nvidia" not in cascade(t, {"openai": 1.0})["failed"]
 
 
 def test_chain_of_two_failures_then_stops():

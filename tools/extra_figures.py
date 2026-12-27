@@ -16,10 +16,10 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures" / "extra"
-DEFAULT_DATE = os.environ.get("CSAI_STUDY_DATE", "2026-12-22")
-
 sys.path.insert(0, str(ROOT / "src"))
-from csai.conventions import CURRENT, REGIONS
+from csai.conventions import CURRENT, REGIONS, STUDY_DATE
+
+DEFAULT_DATE = STUDY_DATE
 from csai.measures import value
 
 
@@ -115,7 +115,10 @@ def main() -> None:
                       if is_fr else "Central one-year reading ($B) of the 10 largest current flows."),
             caption=f"{args.snapshot} · DATA/FLOWS_COMPANIES.CSV · CC BY 4.0",
             x_label="",
-            y_label="G$" if is_fr else "$B",
+            y_label="",
+            # each bar carries its amount, written $148B in English and 148G$ in French
+            value_prefix="" if is_fr else "$",
+            value_suffix="G$" if is_fr else "B",
         )
         exports(p_svg)
 

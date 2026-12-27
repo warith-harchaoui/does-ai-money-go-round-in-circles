@@ -7,12 +7,12 @@
 
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
-<p align="center"><em>The AI money loop is open: purchases (blue, $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,693<!-- /n --> billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
+<p align="center"><em>The AI money loop is open: purchases (blue, $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,700<!-- /n --> billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>
 
 Nvidia invests in OpenAI, which buys its chips: does AI money just go round in circles? This repository holds the
 data, the code and the figures behind the study that measures it, flow by flow, among <!-- n:nodes -->1,328<!-- /n -->
 companies and funds in <!-- n:countries -->55<!-- /n --> countries, along with the governments that fund AI. The tables reflect the census update
-of 22 December 2026, following version 2.0.0.
+of 27 December 2026, following version 2.0.0.
 
 - [METHODS.md](METHODS.md) defines every measure with its formula, its assumptions and a worked example.
 - [RULES.md](RULES.md) gives the counting rules, each with a row of `data/` that applies it.
@@ -33,13 +33,27 @@ repository:
 
 ## What the data says, in one paragraph
 
-The dataset holds <!-- n:flows_companies -->2,700<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,420<!-- /n --> of them current on 22 December 2026. Another <!-- n:flows_states -->390<!-- /n --> flows
+The dataset holds <!-- n:flows_companies -->2,700<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,420<!-- /n --> of them current on 27 December 2026. Another <!-- n:flows_states -->390<!-- /n --> flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->% of the
-$<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,693<!-- /n --> billion of current purchases. Two AI labs, OpenAI and Anthropic, account for <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.5<!-- /n -->% of these purchases.
+$<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,700<!-- /n --> billion of current purchases. Two AI labs, OpenAI and Anthropic, account for <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.6<!-- /n -->% of these purchases.
 The compute renters in the middle
 borrow to build, $<!-- n:results/debt.json:totals.ai_debt.mid|int -->1,077<!-- /n --> billion of AI-related debt at the mid reading. Each number is marked as published,
 estimated or not disclosed.
+
+### Next to BIS Bulletin 137
+
+The Bank for International Settlements also measures the circularity of AI money, on another base (Frost, Kansal,
+Rishabh, Shreeti and Zhang, "Circular relationships among AI firms", BIS Bulletin no 137, 1 October 2026). Its sample
+holds 1,246 AI firms with their PitchBook and FactSet deals of 2021 to 2025. Measured in dollars, 46.4% of the
+investments between two AI firms go to a firm that also trades with its investor, in either direction, each round
+counted whole. By count, 16.1% of these deals do. Under the BIS definition, <!-- n:results/measures.json:deterministic.H1_mid.investments_with_trade_share|pct -->80.9<!-- /n -->% of the dollars of current
+investments in the census join two companies that also trade. By pair, <!-- n:results/measures.json:deterministic.H1_mid.investment_pairs_with_trade_share|pct -->17.1<!-- /n -->% of the investing pairs trade too
+(`investments_with_trade_share` and `investment_pairs_with_trade_share` in `results/measures.json`). The shares by
+count agree. The dollar shares differ, since the census values every commitment current in December 2026 while the
+BIS adds up the disclosed value of rounds closed from 2021 to 2025. The <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->% above is a narrower reading. Of each
+stake, it keeps only the part matched by what the customer buys from its investor, over the current purchases of the
+census.
 
 ## The census
 
@@ -113,7 +127,7 @@ already published in [`data/errata.csv`](data/errata.csv). [METHODS.md](METHODS.
 
 ## Published, estimated, not disclosed: by study zone
 
-Only <!-- n:proof_pct:reported|int -->10<!-- /n -->% of the flows between companies have a published amount. We estimate <!-- n:proof_pct:estimated|int -->85<!-- /n -->% of them; <!-- n:proof_pct:undisclosed|int -->5<!-- /n -->% have no amount at all. The table gives, for each study zone, the share of its
+Only <!-- n:proof_pct:reported|int -->13<!-- /n -->% of the flows between companies have a published amount. We estimate <!-- n:proof_pct:estimated|int -->82<!-- /n -->% of them; <!-- n:proof_pct:undisclosed|int -->5<!-- /n -->% have no amount at all. The table gives, for each study zone, the share of its
 flows whose amount is published, estimated or not disclosed. The last column gives the share whose source is a filing
 with a market regulator or a stock exchange (SEC, cninfo, HKEXnews, EDINET, KIND, MOPS, Tadawul and the like). A flow
 counts in the zone of its payer and in that of its payee, read in `nodes.csv`, so a flow between two zones counts in
@@ -122,27 +136,27 @@ both. Shares are computed on the number of flows, not on dollars.
 <!-- table:zones -->
 | study zone | flows | published | estimated | not disclosed | source is a filing |
 |---|---|---|---|---|---|
-| United States | 2,005 | 10% | 85% | 5% | 15% |
-| China | 479 | 10% | 84% | 6% | 37% |
-| Europe | 461 | 9% | 88% | 3% | 14% |
-| Japan | 189 | 22% | 70% | 7% | 23% |
-| Taiwan | 204 | 16% | 67% | 17% | 29% |
+| United States | 2,005 | 12% | 83% | 5% | 15% |
+| China | 479 | 18% | 76% | 6% | 37% |
+| Europe | 461 | 10% | 87% | 3% | 14% |
+| Japan | 189 | 25% | 67% | 7% | 23% |
+| Taiwan | 204 | 19% | 65% | 17% | 29% |
 | South Korea | 171 | 11% | 84% | 5% | 35% |
-| India | 68 | 3% | 88% | 9% | 1% |
-| Israel | 36 | 3% | 92% | 6% | 11% |
+| India | 68 | 10% | 81% | 9% | 1% |
+| Israel | 36 | 8% | 86% | 6% | 11% |
 | Canada | 66 | 3% | 95% | 2% | 27% |
-| Gulf | 48 | 17% | 79% | 4% | 15% |
+| Gulf | 48 | 21% | 75% | 4% | 15% |
 | Singapore | 34 | 12% | 88% | 0% | 18% |
 | Southeast Asia | 19 | 11% | 89% | 0% | 26% |
-| Australia and New Zealand | 37 | 19% | 81% | 0% | 46% |
+| Australia and New Zealand | 37 | 22% | 78% | 0% | 46% |
 | Latin America | 15 | 0% | 100% | 0% | 7% |
 | Russia, Turkey | 3 | 0% | 100% | 0% | 0% |
 | South Asia | 1 | 0% | 100% | 0% | 0% |
 | Africa | 1 | 0% | 100% | 0% | 0% |
-| **all flows** | **2,700** | **10%** | **85%** | **5%** | **20%** |
+| **all flows** | **2,700** | **13%** | **82%** | **5%** | **20%** |
 <!-- /table -->
 
-Read on 22 December 2026 from `data/flows_companies.csv` and `data/nodes.csv`. In numbers of rows, SEC filings are
+Read on 27 December 2026 from `data/flows_companies.csv` and `data/nodes.csv`. In numbers of rows, SEC filings are
 the largest group of sources (<!-- n:flows_sec -->303<!-- /n --> flows). As a share, flows touching the United States rest on a filing less often
 than those touching China or South Korea. Every comparison between zones inherits this bias.
 
@@ -285,6 +299,7 @@ make test-fast                            # the tests without the recomputation 
   in them.
 - `src/csai/i18n.yaml` holds every French and English text of the figures, one key per text; `src/csai/i18n.py`
   reads it (`tr(key, lang)`). Adding a language means adding one entry under each key.
+- `tools/grand_continent/` draws the figures and reads the numbers of paper 2 for *Le Grand Continent*, whose text lives in another repository ([its README](tools/grand_continent/README.md)).
 - `tools/sec_cash.py` rebuilds `data/hyperscaler_cash.csv` from the SEC's XBRL facts kept in `data/sec/`.
 - `tools/vendor_survival.py` rebuilds `data/dependence/vendor_survival.csv` (sellers' cash and order backlog, in months) from the same `data/sec/`, plus three filings read by hand (Nebius, Nscale, Galaxy's data-center segment). It also rebuilds `data/dependence/backlog_allocation.csv`, the share of each seller's backlog held by each client.
 - `src/csai/dependence.py` and `src/csai/cascade.py` compute the dependence ratio in time and the default cascade
@@ -318,9 +333,9 @@ that decide. The result, [`results/tables/flows_nature.csv`](results/tables/flow
   states the duration, `end_date` when it gives the end date, `default` for the study's five years when neither is
   known.
 
-Among the current flows, mid reading, a yearly amount counted one year, $<!-- n:results/measures.json:amount_nature.by_nature_bn.paid|int -->905<!-- /n --> billion is paid, $<!-- n:results/measures.json:amount_nature.by_nature_bn.committed|int -->3,099<!-- /n --> billion
+Among the current flows, mid reading, a yearly amount counted one year, $<!-- n:results/measures.json:amount_nature.by_nature_bn.paid|int -->905<!-- /n --> billion is paid, $<!-- n:results/measures.json:amount_nature.by_nature_bn.committed|int -->3,106<!-- /n --> billion
 committed and $<!-- n:results/measures.json:amount_nature.by_nature_bn.announced|int -->214<!-- /n --> billion announced. A ceiling (“up to”) holds $<!-- n:results/measures.json:amount_nature.ceiling_bn|int -->731<!-- /n --> billion of these amounts, an estimate (“≈”)
-$<!-- n:results/measures.json:amount_nature.estimated_bn|int -->2,520<!-- /n --> billion and yearly flows $<!-- n:results/measures.json:amount_nature.yearly_bn|int -->672<!-- /n --> billion. `results/measures.json` keeps these sums under `amount_nature`.
+$<!-- n:results/measures.json:amount_nature.estimated_bn|int -->2,471<!-- /n --> billion and yearly flows $<!-- n:results/measures.json:amount_nature.yearly_bn|int -->675<!-- /n --> billion. `results/measures.json` keeps these sums under `amount_nature`.
 
 The measures and the cascade read every published duration and every published end date. A promise with neither a
 duration nor an end date takes each calculation's convention: five years in the cascade, three, five or eight in

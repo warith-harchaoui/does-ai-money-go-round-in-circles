@@ -117,7 +117,7 @@ def test_study_date_env_override(monkeypatch):
     assert conv.STUDY_DATE == "2027-02-01"
     monkeypatch.delenv("CSAI_STUDY_DATE", raising=False)
     importlib.reload(conv)
-    assert conv.STUDY_DATE == "2026-12-20"
+    assert conv.STUDY_DATE == "2026-12-27"
 
 
 def test_cross_border_follows_the_study_zones(tmp_path):

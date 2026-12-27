@@ -136,7 +136,7 @@ nvidia,amazon,seller_on_client,chip_design,usa,usa,116,seller:chip_design,V03,,2
 amazon,openai,buyer_on_seller,model,usa,usa,3,R11,S01,,47.538,1.0,28.276,47.538,71.814,1,46.538,1.0
 openai,amazon,seller_on_client,model,usa,usa,100,seller:model,V03,,205.245,810.344,0.12,0.253,0.513,-1,0.0,0.0
 amazon,oracle,buyer_on_seller,cloud,usa,usa,3,R11,S03,,82.958,1.0,50.68,82.958,136.751,1,81.958,1.0
-oracle,amazon,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,equal,408.709,596.909,0.231,0.667,1.902,-1,0.0,0.345
+oracle,amazon,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,equal,408.709,595.696,0.232,0.668,1.903,-1,0.0,0.346
 amazon,orsted,buyer_on_seller,power_cooling,usa,europe,13,R11,S17,,87.712,374.315,0.113,0.232,0.494,-1,0.0,0.0
 orsted,amazon,seller_on_client,power_cooling,europe,usa,0,seller:power_cooling,V01,,148.617,179.738,0.346,0.807,1.778,-1,0.0,0.374
 amazon,pacifico_energy,buyer_on_seller,power_cooling,usa,usa,13,R11,S17,,86.789,362.735,0.115,0.238,0.493,-1,0.0,0.0
@@ -688,11 +688,11 @@ google,cognizant,seller_on_client,cloud,usa,usa,84,seller:cloud,V03,,409.613,793
 cohere,bce,buyer_on_seller,datacenter_host,canada,canada,0,R03,S04,,1641.169,73.34,10.034,22.007,49.312,1,1567.829,1.0
 bce,cohere,seller_on_client,datacenter_host,canada,canada,3,seller:datacenter_host,V03,,830.72,796.304,0.494,1.028,2.081,0,34.416,0.52
 cohere,coreweave,buyer_on_seller,cloud,canada,usa,4,R11,S03,,86.132,1.0,50.236,86.132,137.558,1,85.132,1.0
-coreweave,cohere,seller_on_client,cloud,usa,canada,9,seller:cloud,vendor:coreweave,contract,417.104,588.273,0.167,0.694,2.703,-1,0.0,0.394
+coreweave,cohere,seller_on_client,cloud,usa,canada,9,seller:cloud,vendor:coreweave,contract,417.104,588.431,0.167,0.693,2.703,-1,0.0,0.394
 cohere,humain,buyer_on_seller,cloud,canada,golfe,4,R11,S03,,83.674,1.0,50.359,83.674,137.076,1,82.674,1.0
 humain,cohere,seller_on_client,cloud,golfe,canada,3,seller:cloud,V03,,412.795,796.706,0.246,0.518,1.027,-1,0.0,0.11
 cohere,iren,buyer_on_seller,cloud,canada,australie,4,R11,S03,,83.991,1.0,52.125,83.991,138.339,1,82.991,1.0
-iren,cohere,seller_on_client,cloud,australie,canada,11,seller:cloud,vendor:iren,contract,414.165,1582.684,0.133,0.26,0.495,-1,0.0,0.0
+iren,cohere,seller_on_client,cloud,australie,canada,11,seller:cloud,vendor:iren,contract,414.165,1633.979,0.127,0.251,0.49,-1,0.0,0.0
 cohere,nebius,buyer_on_seller,cloud,canada,europe,4,R11,S03,,84.779,1.0,52.224,84.779,137.665,1,83.779,1.0
 nebius,cohere,seller_on_client,cloud,europe,canada,8,seller:cloud,vendor:nebius,contract,413.584,1627.825,0.123,0.25,0.517,-1,0.0,0.0
 cohere,oracle,buyer_on_seller,cloud,canada,usa,4,R11,S03,,85.078,1.0,52.346,85.078,139.391,1,84.078,1.0
@@ -984,7 +984,7 @@ tfc,fabrinet,seller_on_client,systems,chine,asie_sud_est,0,seller:systems,V01,,9
 factory_ai,anthropic,buyer_on_seller,model,usa,usa,0,R01,S01,,46.693,1.0,28.616,46.693,70.73,1,45.693,1.0
 anthropic,factory_ai,seller_on_client,model,usa,usa,115,seller:model,V03,,204.185,822.675,0.118,0.243,0.509,-1,0.0,0.0
 fal,iren,buyer_on_seller,cloud,usa,australie,0,R02,S03,,290.741,1.0,151.105,290.741,537.117,2,289.741,1.0
-iren,fal,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,412.233,1522.656,0.14,0.27,0.507,-1,0.0,0.0
+iren,fal,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,412.233,1569.287,0.133,0.262,0.502,-1,0.0,0.0
 fanatics,openai,buyer_on_seller,model,usa,usa,0,R01,S01,,47.343,1.0,29.414,47.343,70.77,1,46.343,1.0
 openai,fanatics,seller_on_client,model,usa,usa,100,seller:model,V03,,205.723,817.089,0.124,0.249,0.52,-1,0.0,0.0
 fanuc,nvidia,buyer_on_seller,chip_design,japon,usa,0,R05,S06,,457.444,52.091,4.99,8.415,14.546,0,405.353,1.0
@@ -998,7 +998,7 @@ anthropic,figma,seller_on_client,model,usa,usa,115,seller:model,V03,,207.116,832
 figma,openai,buyer_on_seller,model,usa,usa,1,R11,S01,,47.372,1.0,27.973,47.372,71.228,1,46.372,1.0
 openai,figma,seller_on_client,model,usa,usa,100,seller:model,V03,,205.042,825.93,0.122,0.25,0.517,-1,0.0,0.0
 figure,iren,buyer_on_seller,cloud,usa,australie,0,R02,S03,,305.012,1.0,152.859,305.012,548.293,2,304.012,1.0
-iren,figure,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,408.909,1561.848,0.137,0.263,0.498,-1,0.0,0.0
+iren,figure,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,408.909,1611.511,0.13,0.255,0.492,-1,0.0,0.0
 finanz_informatik,nvidia,buyer_on_seller,chip_design,europe,usa,0,R05,S06,,453.99,52.802,4.901,8.275,14.334,0,401.188,1.0
 nvidia,finanz_informatik,seller_on_client,chip_design,usa,europe,116,seller:chip_design,V03,,207.373,812.89,0.12,0.255,0.507,-1,0.0,0.0
 firebird,dell,buyer_on_seller,systems,usa,usa,0,R04,S05,,99.301,51.144,1.041,1.91,3.329,0,48.157,0.918
@@ -1006,7 +1006,7 @@ dell,firebird,seller_on_client,systems,usa,usa,10,seller:systems,V03,,98.06,815.
 fireflies,google,buyer_on_seller,cloud,usa,usa,0,R02,S03,,308.058,1.0,152.129,308.058,539.524,2,307.058,1.0
 google,fireflies,seller_on_client,cloud,usa,usa,84,seller:cloud,V03,,415.451,820.986,0.25,0.496,1.008,-1,0.0,0.104
 fireworks,iren,buyer_on_seller,cloud,usa,australie,0,R02,S03,,300.919,1.0,151.771,300.919,541.701,2,299.919,1.0
-iren,fireworks,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,411.751,1539.826,0.139,0.263,0.49,-1,0.0,0.0
+iren,fireworks,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,411.751,1593.079,0.131,0.255,0.483,-1,0.0,0.0
 firmus,cdc_data_centres,buyer_on_seller,datacenter_host,australie,australie,0,R03,S04,,1655.708,73.181,10.246,22.553,50.222,1,1582.527,1.0
 cdc_data_centres,firmus,seller_on_client,datacenter_host,australie,australie,0,seller:datacenter_host,V01,,829.364,179.106,2.462,4.573,8.546,0,650.258,1.0
 firmus,nvidia,buyer_on_seller,chip_design,australie,usa,0,R05,S06,,454.584,52.406,4.879,8.506,14.428,0,402.178,1.0
@@ -1022,11 +1022,11 @@ eclairion,fluidstack,seller_on_client,datacenter_host,europe,europe,1,seller:dat
 fluidstack,hut8,buyer_on_seller,datacenter_host,europe,usa,3,R11,S04,,84.33,73.423,0.48,1.146,2.629,0,10.907,0.568
 hut8,fluidstack,seller_on_client,datacenter_host,usa,europe,1,seller:datacenter_host,V02,,825.415,362.608,1.155,2.277,4.443,0,462.807,0.944
 fluidstack,iren,buyer_on_seller,cloud,europe,australie,0,R02,S03,,297.808,1.0,147.032,297.808,538.294,2,296.808,1.0
-iren,fluidstack,seller_on_client,cloud,australie,europe,11,seller:cloud,vendor:iren,contract,418.709,1532.961,0.141,0.264,0.503,-1,0.0,0.0
+iren,fluidstack,seller_on_client,cloud,australie,europe,11,seller:cloud,vendor:iren,contract,418.709,1585.625,0.133,0.254,0.496,-1,0.0,0.0
 fluidstack,nvidia,buyer_on_seller,chip_design,europe,usa,0,R05,S06,,454.61,52.268,4.868,8.521,14.777,0,402.342,1.0
 nvidia,fluidstack,seller_on_client,chip_design,usa,europe,116,seller:chip_design,V03,,205.996,815.805,0.123,0.251,0.521,-1,0.0,0.0
 fluidstack,terawulf,buyer_on_seller,datacenter_host,europe,usa,3,R11,S04,,85.475,72.669,0.495,1.136,2.719,0,12.806,0.576
-terawulf,fluidstack,seller_on_client,datacenter_host,usa,europe,2,seller:datacenter_host,vendor:terawulf,contract,829.208,888.775,0.635,0.933,1.314,-1,0.0,0.416
+terawulf,fluidstack,seller_on_client,datacenter_host,usa,europe,2,seller:datacenter_host,vendor:terawulf,contract,829.208,987.526,0.568,0.842,1.19,-1,0.0,0.271
 formation_bio,openai,buyer_on_seller,model,usa,usa,0,R01,S01,,48.116,1.0,28.408,48.116,71.761,1,47.116,1.0
 openai,formation_bio,seller_on_client,model,usa,usa,100,seller:model,V03,,204.214,826.786,0.121,0.248,0.513,-1,0.0,0.0
 foxconn,bellwether,buyer_on_seller,systems,taiwan,taiwan,2,R11,S05,,85.053,52.603,0.826,1.627,3.14,0,32.451,0.826
@@ -1064,7 +1064,7 @@ microsoft,g42,seller_on_client,cloud,usa,golfe,78,seller:cloud,V03,,412.768,843.
 g42,nvidia,buyer_on_seller,chip_design,golfe,usa,2,R11,S06,,85.583,52.292,0.852,1.64,3.153,0,33.291,0.819
 nvidia,g42,seller_on_client,chip_design,usa,golfe,116,seller:chip_design,V03,,204.351,842.458,0.122,0.243,0.504,-1,0.0,0.0
 g42,terawulf,buyer_on_seller,datacenter_host,golfe,usa,0,R03,S04,,1676.449,72.997,10.271,22.305,49.579,1,1603.453,1.0
-terawulf,g42,seller_on_client,datacenter_host,usa,golfe,2,seller:datacenter_host,vendor:terawulf,contract,830.458,1178.165,0.458,0.705,1.058,-1,0.0,0.13
+terawulf,g42,seller_on_client,datacenter_host,usa,golfe,2,seller:datacenter_host,vendor:terawulf,contract,830.458,1485.992,0.331,0.558,0.933,-1,0.0,0.072
 gamma,anthropic,buyer_on_seller,model,usa,usa,0,R01,S01,,47.582,1.0,28.562,47.582,71.756,1,46.582,1.0
 anthropic,gamma,seller_on_client,model,usa,usa,115,seller:model,V03,,207.018,790.994,0.123,0.254,0.508,-1,0.0,0.0
 gatik,nvidia,buyer_on_seller,chip_design,usa,usa,0,R05,S06,,452.83,52.274,4.918,8.458,14.119,0,400.556,1.0
@@ -1192,7 +1192,7 @@ nxtra,google,seller_on_client,datacenter_host,inde,usa,0,seller:datacenter_host,
 google,openai,buyer_on_seller,model,usa,usa,3,R11,S01,,46.179,1.0,28.587,46.179,70.019,1,45.179,1.0
 openai,google,seller_on_client,model,usa,usa,100,seller:model,V03,,207.437,843.955,0.12,0.243,0.507,-1,0.0,0.0
 google,oracle,buyer_on_seller,cloud,usa,usa,1,R11,S03,,84.721,1.0,51.187,84.721,135.803,1,83.721,1.0
-oracle,google,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,equal,409.923,633.84,0.238,0.635,1.852,-1,0.0,0.326
+oracle,google,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,equal,409.923,632.489,0.239,0.637,1.854,-1,0.0,0.327
 google,reddit,buyer_on_seller,application,usa,usa,1,R11,S11,,84.206,5.408,3.956,15.474,62.601,1,78.798,1.0
 reddit,google,seller_on_client,application,usa,usa,0,seller:application,V01,,96.62,182.312,0.265,0.514,1.034,-1,0.0,0.116
 google,reliance,buyer_on_seller,application,usa,inde,1,R11,S11,,86.296,5.489,3.815,15.383,62.281,1,80.807,1.0
@@ -1244,7 +1244,7 @@ microsoft,gupshup,seller_on_client,cloud,usa,usa,78,seller:cloud,V03,,413.415,82
 h2o_ai,amazon,buyer_on_seller,cloud,usa,usa,1,R11,S03,,85.054,1.0,49.992,85.054,137.622,1,84.054,1.0
 amazon,h2o_ai,seller_on_client,cloud,usa,usa,46,seller:cloud,V03,,411.577,813.383,0.246,0.507,1.03,-1,0.0,0.112
 h2o_ai,oracle,buyer_on_seller,cloud,usa,usa,1,R11,S03,,84.648,1.0,51.641,84.648,137.36,1,83.648,1.0
-oracle,h2o_ai,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,equal,407.753,678.733,0.192,0.6,1.863,-1,0.0,0.308
+oracle,h2o_ai,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,407.753,678.703,0.192,0.6,1.863,-1,0.0,0.308
 harvey,openai,buyer_on_seller,model,usa,usa,0,R01,S01,,46.128,1.0,28.406,46.128,70.367,1,45.128,1.0
 openai,harvey,seller_on_client,model,usa,usa,100,seller:model,V03,,206.363,826.178,0.119,0.246,0.507,-1,0.0,0.0
 hcltech,openai,buyer_on_seller,model,inde,usa,0,R01,S01,,46.935,1.0,28.376,46.935,71.061,1,45.935,1.0
@@ -1262,7 +1262,7 @@ sensetime,hidream,seller_on_client,model,chine,chine,0,seller:model,V01,,202.034
 higgsfield,google,buyer_on_seller,cloud,usa,usa,1,R11,S03,,86.509,1.0,51.427,86.509,137.156,1,85.509,1.0
 google,higgsfield,seller_on_client,cloud,usa,usa,84,seller:cloud,V03,,415.341,808.085,0.249,0.511,1.047,-1,0.0,0.116
 higgsfield,iren,buyer_on_seller,cloud,usa,australie,1,R11,S03,,84.566,1.0,51.259,84.566,138.309,1,83.566,1.0
-iren,higgsfield,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,408.896,1536.833,0.138,0.264,0.5,-1,0.0,0.0
+iren,higgsfield,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,408.896,1584.556,0.131,0.257,0.494,-1,0.0,0.0
 hisense,alibaba,buyer_on_seller,cloud,chine,chine,0,R02,S03,,307.034,1.0,151.621,307.034,540.286,2,306.034,1.0
 alibaba,hisense,seller_on_client,cloud,chine,chine,14,seller:cloud,V03,,412.811,826.733,0.243,0.493,1.024,-1,0.0,0.109
 hitachi,microsoft,buyer_on_seller,cloud,japon,usa,0,R02,S03,,299.765,1.0,149.489,299.765,540.245,2,298.765,1.0
@@ -1334,7 +1334,7 @@ nvidia,humain,seller_on_client,chip_design,usa,golfe,116,seller:chip_design,V03,
 humain,qualcomm,buyer_on_seller,chip_design,golfe,usa,3,R11,S06,,85.432,52.394,0.83,1.609,3.067,0,33.038,0.826
 qualcomm,humain,seller_on_client,chip_design,usa,golfe,0,seller:chip_design,V01,,204.0,179.942,0.578,1.127,2.178,0,24.058,0.578
 hume,iren,buyer_on_seller,cloud,usa,australie,0,R02,S03,,306.969,1.0,155.314,306.969,546.923,2,305.969,1.0
-iren,hume,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,411.357,1618.927,0.134,0.253,0.49,-1,0.0,0.0
+iren,hume,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,411.357,1622.91,0.133,0.252,0.489,-1,0.0,0.0
 hypertec,nvidia,buyer_on_seller,chip_design,canada,usa,0,R05,S06,,454.53,51.575,5.056,8.689,14.781,0,402.955,1.0
 nvidia,hypertec,seller_on_client,chip_design,usa,canada,116,seller:chip_design,V03,,203.873,817.493,0.122,0.247,0.504,-1,0.0,0.0
 hyundai,nvidia,buyer_on_seller,chip_design,coree,usa,0,R05,S06,,453.555,52.279,4.835,8.3,14.327,0,401.276,1.0
@@ -1842,7 +1842,7 @@ iberdrola,microsoft,seller_on_client,power_cooling,europe,usa,2,seller:power_coo
 microsoft,intel,buyer_on_seller,chip_design,usa,usa,3,R11,S06,,87.109,51.373,0.836,1.663,3.207,0,35.736,0.835
 intel,microsoft,seller_on_client,chip_design,usa,usa,6,seller:chip_design,V03,,205.081,766.245,0.125,0.26,0.533,-1,0.0,0.0
 microsoft,iren,buyer_on_seller,cloud,usa,australie,9,R11,S03,,86.075,1.0,51.211,86.075,140.82,1,85.075,1.0
-iren,microsoft,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,417.039,776.156,0.356,0.537,0.763,-1,0.0,0.0
+iren,microsoft,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,417.039,1061.217,0.249,0.393,0.595,-1,0.0,0.0
 microsoft,isu_petasys,buyer_on_seller,systems,usa,coree,5,R11,S05,,84.975,52.126,0.835,1.618,3.122,0,32.849,0.828
 isu_petasys,microsoft,seller_on_client,systems,coree,usa,2,seller:systems,V02,,95.461,369.809,0.128,0.254,0.502,-1,0.0,0.0
 microsoft,kt,buyer_on_seller,cloud,usa,coree,9,R11,S03,,85.183,1.0,51.394,85.183,137.72,1,84.183,1.0
@@ -1902,7 +1902,7 @@ bfl,mistral,seller_on_client,model,europe,europe,3,seller:model,V03,,204.488,832
 mistral,cerebras,buyer_on_seller,chip_design,europe,usa,1,R11,S06,,85.918,51.571,0.858,1.648,3.082,0,34.348,0.838
 cerebras,mistral,seller_on_client,chip_design,usa,europe,8,seller:chip_design,V03,,206.131,819.814,0.121,0.25,0.522,-1,0.0,0.0
 mistral,coreweave,buyer_on_seller,cloud,europe,usa,1,R11,S03,,84.39,1.0,50.557,84.39,138.43,1,83.39,1.0
-coreweave,mistral,seller_on_client,cloud,usa,europe,9,seller:cloud,vendor:coreweave,contract,413.814,614.694,0.16,0.651,2.671,-1,0.0,0.392
+coreweave,mistral,seller_on_client,cloud,usa,europe,9,seller:cloud,vendor:coreweave,contract,413.814,614.717,0.16,0.651,2.671,-1,0.0,0.392
 mistral,dell,buyer_on_seller,systems,europe,usa,0,R04,S05,,98.105,52.38,0.997,1.849,3.266,0,45.725,0.898
 dell,mistral,seller_on_client,systems,usa,europe,10,seller:systems,V03,,98.684,816.751,0.054,0.115,0.243,-1,0.0,0.0
 mistral,digital_realty,buyer_on_seller,datacenter_host,europe,usa,2,R11,S04,,83.631,74.004,0.486,1.149,2.571,0,9.628,0.57
@@ -1918,7 +1918,7 @@ nvidia,mistral,seller_on_client,chip_design,usa,europe,116,seller:chip_design,V0
 mixi,openai,buyer_on_seller,model,japon,usa,0,R01,S01,,47.729,1.0,28.787,47.729,70.766,1,46.729,1.0
 openai,mixi,seller_on_client,model,usa,japon,100,seller:model,V03,,204.732,831.182,0.118,0.249,0.519,-1,0.0,0.0
 modal,oracle,buyer_on_seller,cloud,usa,usa,0,R02,S03,,303.953,1.0,151.977,303.953,536.44,2,302.953,1.0
-oracle,modal,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,414.983,679.009,0.187,0.599,1.84,-1,0.0,0.316
+oracle,modal,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,414.983,679.014,0.187,0.599,1.84,-1,0.0,0.316
 model_ml,openai,buyer_on_seller,model,usa,usa,0,R01,S01,,48.132,1.0,29.049,48.132,71.022,1,47.132,1.0
 openai,model_ml,seller_on_client,model,usa,usa,100,seller:model,V03,,202.202,853.89,0.116,0.241,0.51,-1,0.0,0.0
 moloco,google,buyer_on_seller,cloud,usa,usa,0,R02,S03,,296.735,1.0,146.369,296.735,532.774,2,295.735,1.0
@@ -1972,7 +1972,7 @@ nvidia,musk,seller_on_client,chip_design,usa,usa,116,seller:chip_design,V03,,205
 musk,openai,buyer_on_seller,model,usa,usa,1,R11,S01,,47.217,1.0,28.808,47.217,71.238,1,46.217,1.0
 openai,musk,seller_on_client,model,usa,usa,100,seller:model,V03,,206.403,814.563,0.122,0.247,0.512,-1,0.0,0.0
 musk,oracle,buyer_on_seller,cloud,usa,usa,3,R11,S03,,85.206,1.0,52.176,85.206,136.412,1,84.206,1.0
-oracle,musk,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,equal,411.83,705.36,0.185,0.592,1.87,-1,0.0,0.308
+oracle,musk,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,411.83,703.976,0.185,0.593,1.871,-1,0.0,0.309
 musk,pegatron,buyer_on_seller,systems,usa,taiwan,5,R11,S05,,85.17,52.968,0.843,1.609,3.104,0,32.203,0.83
 pegatron,musk,seller_on_client,systems,taiwan,usa,1,seller:systems,V02,,98.101,359.98,0.129,0.268,0.533,-1,0.0,0.0
 musk,samsung,buyer_on_seller,memory,usa,coree,1,R11,S07,,83.869,52.435,0.822,1.618,3.002,0,31.434,0.811
@@ -2154,7 +2154,7 @@ innolight,nvidia,seller_on_client,systems,chine,usa,4,seller:systems,V03,,98.86,
 nvidia,intel,buyer_on_seller,chip_design,usa,usa,3,R11,S06,,86.776,52.639,0.825,1.65,3.103,0,34.137,0.826
 intel,nvidia,seller_on_client,chip_design,usa,usa,6,seller:chip_design,V03,,205.541,821.211,0.12,0.244,0.497,-1,0.0,0.0
 nvidia,iren,buyer_on_seller,cloud,usa,australie,9,R11,S03,,85.441,1.0,50.724,85.441,138.325,1,84.441,1.0
-iren,nvidia,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,411.831,1236.26,0.199,0.333,0.542,-1,0.0,0.0
+iren,nvidia,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,411.831,1442.655,0.156,0.287,0.508,-1,0.0,0.0
 nvidia,isc,buyer_on_seller,equipment,usa,coree,5,R11,S16,,84.65,177.768,0.227,0.464,0.979,-1,0.0,0.095
 isc,nvidia,seller_on_client,equipment,coree,usa,0,seller:equipment,V01,,208.818,182.842,0.581,1.124,2.181,0,25.977,0.58
 nvidia,isu_petasys,buyer_on_seller,systems,usa,coree,12,R11,S05,,85.453,52.648,0.863,1.638,3.109,0,32.806,0.838
@@ -2184,7 +2184,7 @@ nscale,nvidia,seller_on_client,cloud,europe,usa,2,seller:cloud,vendor:nscale,con
 nvidia,openai,buyer_on_seller,model,usa,usa,2,R11,S01,,47.371,1.0,28.817,47.371,70.981,1,46.371,1.0
 openai,nvidia,seller_on_client,model,usa,usa,100,seller:model,V03,,207.844,810.187,0.123,0.252,0.51,-1,0.0,0.0
 nvidia,oracle,buyer_on_seller,cloud,usa,usa,9,R11,S03,,84.094,1.0,49.17,84.094,133.477,1,83.094,1.0
-oracle,nvidia,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,416.323,676.796,0.201,0.612,1.865,-1,0.0,0.316
+oracle,nvidia,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,416.323,676.821,0.201,0.612,1.865,-1,0.0,0.316
 nvidia,poolside,buyer_on_seller,model,usa,europe,2,R11,S01,,47.436,1.0,29.214,47.436,70.848,1,46.436,1.0
 poolside,nvidia,seller_on_client,model,europe,usa,0,seller:model,V01,,204.484,186.217,0.581,1.103,2.161,0,18.268,0.567
 nvidia,robotechnik_intelligent_technology,buyer_on_seller,equipment,usa,chine,5,R11,S16,,85.89,180.762,0.224,0.473,0.954,-1,0.0,0.084
@@ -2352,7 +2352,7 @@ microsoft,palantir,seller_on_client,cloud,usa,usa,78,seller:cloud,V03,,411.686,8
 palantir,nvidia,buyer_on_seller,chip_design,usa,usa,0,R05,S06,,456.273,51.506,4.927,8.564,14.527,0,404.767,1.0
 nvidia,palantir,seller_on_client,chip_design,usa,usa,116,seller:chip_design,V03,,205.076,828.57,0.119,0.248,0.51,-1,0.0,0.0
 palantir,oracle,buyer_on_seller,cloud,usa,usa,3,R11,S03,,84.72,1.0,51.347,84.72,135.332,1,83.72,1.0
-oracle,palantir,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,412.105,679.174,0.194,0.602,1.851,-1,0.0,0.304
+oracle,palantir,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,412.105,679.182,0.194,0.602,1.851,-1,0.0,0.304
 palebluedot_ai,digital_realty,buyer_on_seller,datacenter_host,usa,usa,0,R03,S04,,1655.717,71.583,10.221,23.061,49.982,1,1584.134,1.0
 digital_realty,palebluedot_ai,seller_on_client,datacenter_host,usa,usa,5,seller:datacenter_host,V03,,838.291,818.64,0.507,1.01,2.058,0,19.651,0.509
 palebluedot_ai,nvidia,buyer_on_seller,chip_design,usa,usa,0,R05,S06,,454.315,52.437,4.695,8.503,14.445,0,401.878,1.0
@@ -2376,7 +2376,7 @@ anthropic,perplexity,seller_on_client,model,usa,usa,115,seller:model,V03,,205.25
 perplexity,cerebras,buyer_on_seller,chip_design,usa,usa,0,R05,S06,,456.845,50.511,5.046,8.756,14.891,0,406.334,1.0
 cerebras,perplexity,seller_on_client,chip_design,usa,usa,8,seller:chip_design,V03,,207.45,816.874,0.126,0.256,0.526,-1,0.0,0.0
 perplexity,iren,buyer_on_seller,cloud,usa,australie,2,R11,S03,,84.895,1.0,51.505,84.895,138.264,1,83.895,1.0
-iren,perplexity,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,416.982,1547.432,0.144,0.267,0.517,-1,0.0,0.0
+iren,perplexity,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,416.982,1595.975,0.138,0.258,0.514,-1,0.0,0.0
 perplexity,microsoft,buyer_on_seller,cloud,usa,usa,2,R11,S03,,84.39,1.0,49.437,84.39,136.196,1,83.39,1.0
 microsoft,perplexity,seller_on_client,cloud,usa,usa,78,seller:cloud,V03,,412.128,816.383,0.252,0.499,1.03,-1,0.0,0.115
 perplexity,openai,buyer_on_seller,model,usa,usa,1,R11,S01,,47.58,1.0,28.713,47.58,72.114,1,46.58,1.0
@@ -2428,7 +2428,7 @@ google,president_chain_store,seller_on_client,cloud,usa,taiwan,84,seller:cloud,V
 profound,openai,buyer_on_seller,model,usa,usa,0,R01,S01,,47.366,1.0,28.136,47.366,71.065,1,46.366,1.0
 openai,profound,seller_on_client,model,usa,usa,100,seller:model,V03,,206.141,804.295,0.123,0.251,0.523,-1,0.0,0.0
 prometheus,iren,buyer_on_seller,cloud,usa,australie,0,R02,S03,,300.969,1.0,148.797,300.969,536.603,2,299.969,1.0
-iren,prometheus,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,415.612,1572.566,0.136,0.261,0.496,-1,0.0,0.0
+iren,prometheus,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,415.612,1623.068,0.129,0.253,0.492,-1,0.0,0.0
 proximus,amazon,buyer_on_seller,cloud,europe,usa,0,R02,S03,,300.102,1.0,149.898,300.102,534.536,2,299.102,1.0
 amazon,proximus,seller_on_client,cloud,usa,europe,46,seller:cloud,V03,,416.064,830.152,0.245,0.493,1.035,-1,0.0,0.114
 proximus,mistral,buyer_on_seller,model,europe,europe,0,R01,S01,,47.185,1.0,28.939,47.185,71.184,1,46.185,1.0
@@ -2634,7 +2634,7 @@ openai,scout24,seller_on_client,model,usa,europe,100,seller:model,V03,,206.09,82
 sea_limited,openai,buyer_on_seller,model,singapour,usa,0,R01,S01,,47.752,1.0,29.114,47.752,70.228,1,46.752,1.0
 openai,sea_limited,seller_on_client,model,usa,singapour,100,seller:model,V03,,206.454,817.564,0.123,0.248,0.515,-1,0.0,0.0
 seekr,oracle,buyer_on_seller,cloud,usa,usa,0,R02,S03,,305.29,1.0,156.044,305.29,543.072,2,304.29,1.0
-oracle,seekr,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,equal,408.388,708.865,0.184,0.589,1.861,-1,0.0,0.295
+oracle,seekr,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,408.388,708.838,0.184,0.589,1.861,-1,0.0,0.295
 sentinelone,openai,buyer_on_seller,model,usa,usa,0,R01,S01,,46.526,1.0,28.198,46.526,69.361,1,45.526,1.0
 openai,sentinelone,seller_on_client,model,usa,usa,100,seller:model,V03,,204.272,818.608,0.123,0.247,0.528,-1,0.0,0.0
 sentry,anthropic,buyer_on_seller,model,usa,usa,0,R01,S01,,46.844,1.0,27.738,46.844,68.97,1,45.844,1.0
@@ -2898,7 +2898,7 @@ anthropic,tines,seller_on_client,model,usa,europe,115,seller:model,V03,,202.83,8
 together,humain,buyer_on_seller,cloud,usa,golfe,1,R11,S03,,84.125,1.0,51.086,84.125,138.939,1,83.125,1.0
 humain,together,seller_on_client,cloud,golfe,usa,3,seller:cloud,V03,,408.528,794.118,0.247,0.502,1.064,-1,0.0,0.124
 together,iren,buyer_on_seller,cloud,usa,australie,1,R11,S03,,85.207,1.0,52.32,85.207,138.804,1,84.207,1.0
-iren,together,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,418.483,1579.93,0.137,0.263,0.501,-1,0.0,0.0
+iren,together,seller_on_client,cloud,australie,usa,11,seller:cloud,vendor:iren,contract,418.483,1631.009,0.13,0.256,0.494,-1,0.0,0.0
 together,larsen_toubro,buyer_on_seller,datacenter_host,usa,inde,0,R03,S04,,1682.528,71.782,10.359,22.769,50.185,1,1610.746,1.0
 larsen_toubro,together,seller_on_client,datacenter_host,inde,usa,0,seller:datacenter_host,V01,,841.177,174.379,2.46,4.738,9.048,0,666.798,1.0
 tongfu,changchuan,buyer_on_seller,equipment,chine,chine,0,R12,S16,,442.205,181.529,1.108,2.343,4.877,0,260.677,0.928
@@ -2910,7 +2910,7 @@ ibm,totalenergies,seller_on_client,model,usa,europe,1,seller:model,V02,,203.501,
 tractable,amazon,buyer_on_seller,cloud,europe,usa,0,R02,S03,,296.004,1.0,151.392,296.004,524.75,2,295.004,1.0
 amazon,tractable,seller_on_client,cloud,usa,europe,46,seller:cloud,V03,,418.093,806.929,0.255,0.514,1.04,-1,0.0,0.114
 tractian,oracle,buyer_on_seller,cloud,usa,usa,0,R02,S03,,311.001,1.0,154.542,311.001,542.134,2,310.001,1.0
-oracle,tractian,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,equal,412.746,689.475,0.192,0.591,1.83,-1,0.0,0.299
+oracle,tractian,seller_on_client,cloud,usa,usa,13,seller:cloud,vendor:oracle,contract,412.746,689.425,0.192,0.591,1.83,-1,0.0,0.299
 trane,modexus,buyer_on_seller,power_cooling,europe,usa,0,R13,S17,,878.652,368.503,1.26,2.355,4.442,0,510.149,0.964
 modexus,trane,seller_on_client,power_cooling,usa,europe,2,seller:power_cooling,V02,,147.712,355.038,0.168,0.41,0.902,-1,0.0,0.073
 trellix,google,buyer_on_seller,cloud,usa,usa,0,R02,S03,,297.29,1.0,148.209,297.29,528.406,2,296.29,1.0
