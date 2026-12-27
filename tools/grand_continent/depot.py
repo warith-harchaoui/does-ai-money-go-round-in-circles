@@ -128,7 +128,9 @@ for _i, _r in FLUX.items():
 PUBLIC_RECU, PUBLIC_EMIS, ETAT_A_ETAT = {}, {}, {}
 for _r in _csv(DEPOT / "data" / "flows_states.csv"):
     _m = float(_r["stock_mid"] or 0) + float(_r["yearly_mid"] or 0)
-    if _r["current"] != "True" or _m <= 0:
+    # une entreprise qui paie un État (SMIC rachetant en actions les parts publiques de SMNC) n'est pas de l'argent
+    # public, comme dans csai.measures.states et les figures du dépôt
+    if _r["current"] != "True" or _m <= 0 or _r["direction"] == "entreprise_vers_pays":
         continue
     _c = {"United States": "USA"}.get(_r["country_en"], _r["country_en"])
     for _e in (("France", "United Arab Emirates") if _c == "France and UAE" else (_c,)):

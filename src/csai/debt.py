@@ -454,19 +454,19 @@ def main() -> None:
     # clean layer
     # Clean copies of the inputs, with the dollar columns added; tranches are converted at the rate of their offering
     # date.
-    d.to_csv(OUT / "instruments.csv", index=False)
+    d.to_csv(OUT / "instruments.csv", index=False, float_format="%.12g")
     tr = pd.read_csv(CUR / "tranches.csv")
     tr["usd_per_unit"] = [usd_per_unit(fx, c, a) for c, a in zip(tr.currency, tr.offering_date)]
     tr["principal_bn_usd_at_issue"] = tr.principal_ccy_bn * tr.usd_per_unit
-    tr.to_csv(OUT / "tranches.csv", index=False)
-    pd.read_csv(CUR / "maturities.csv").to_csv(OUT / "maturities.csv", index=False)
+    tr.to_csv(OUT / "tranches.csv", index=False, float_format="%.12g")
+    pd.read_csv(CUR / "maturities.csv").to_csv(OUT / "maturities.csv", index=False, float_format="%.12g")
     c = d[d.counted]
     m = c[c.ai_link.isin(["direct", "ai_era"])]
     lt = lenders.set_index("lender_id")
     # Per lender: the counted AI-linked mid debt and the number of rows of any layer.
     lt["bn_mid_counted"] = m.groupby("lender_id").bn_mid.sum()
     lt["n_rows"] = d.groupby("lender_id").size()
-    lt.fillna({"bn_mid_counted": 0.0, "n_rows": 0}).to_csv(OUT / "lenders.csv")
+    lt.fillna({"bn_mid_counted": 0.0, "n_rows": 0}).to_csv(OUT / "lenders.csv", float_format="%.12g")
 
     # per borrower, with market value and the labs' promises
     r = readings(d)
@@ -489,29 +489,29 @@ def main() -> None:
 
     # splits of the AI-linked debt (mid, counted rows)
     by_type = split(m, "lender_type")
-    by_type.to_csv(TAB / "debt_by_lender_type.csv")
+    by_type.to_csv(TAB / "debt_by_lender_type.csv", float_format="%.12g")
     by_lender = split(m, ["lender_id", "lender_label", "lender_type"])
-    by_lender.to_csv(TAB / "debt_by_lender.csv")
+    by_lender.to_csv(TAB / "debt_by_lender.csv", float_format="%.12g")
     by_coll = split(m, "collateral")
-    by_coll.to_csv(TAB / "debt_by_collateral.csv")
+    by_coll.to_csv(TAB / "debt_by_collateral.csv", float_format="%.12g")
     by_instr = split(m, "instrument")
-    by_instr.to_csv(TAB / "debt_by_instrument.csv")
+    by_instr.to_csv(TAB / "debt_by_instrument.csv", float_format="%.12g")
     # The direct rows alone, for the shares computed without the AI-era bonds.
     direct = m[m.ai_link == "direct"]
 
     # maturities
     mat_rows, mat_filings = maturity_tables(d)
-    mat_rows.to_csv(TAB / "debt_maturities_rows.csv")
-    mat_filings.to_csv(TAB / "debt_maturities_filings.csv")
+    mat_rows.to_csv(TAB / "debt_maturities_rows.csv", float_format="%.12g")
+    mat_filings.to_csv(TAB / "debt_maturities_filings.csv", float_format="%.12g")
     gt = gpu_tenor(d)
-    gt.to_csv(TAB / "debt_gpu_tenor.csv", index=False)
+    gt.to_csv(TAB / "debt_gpu_tenor.csv", index=False, float_format="%.12g")
 
     # contingent guarantees and lease commitments, apart
     # Listed apart and never added to the debt: guarantees, rents of leases not yet commenced and undrawn commitments.
     cont = d[d.layer.isin(["contingent", "lease_commitment", "undrawn"])][
         ["debt_id", "layer", "final_borrower", "guarantor", "lender_id", "instrument", "amount_text", "bn_low", "bn_mid",
          "bn_high", "as_of", "source_type", "source_url"]]
-    cont.to_csv(TAB / "debt_contingent_leases_undrawn.csv", index=False)
+    cont.to_csv(TAB / "debt_contingent_leases_undrawn.csv", index=False, float_format="%.12g")
 
     eqc = equity_compare(r)
     eqc.to_csv(TAB / "debt_vs_equity.csv", float_format="%.12g")

@@ -939,8 +939,8 @@ def main() -> None:
         for i, p in enumerate(("p5", "p50", "p95")):
             flat[col.replace("_p5_p50_p95", "") + "_" + p] = flat[col].map(lambda x, i=i: x[i])
         flat = flat.drop(columns=col)
-    flat.to_csv(OUT / "scenarios.csv", index=False)
-    firms.to_csv(OUT / "firms.csv", index=False)
+    flat.to_csv(OUT / "scenarios.csv", index=False, float_format="%.12g")
+    firms.to_csv(OUT / "firms.csv", index=False, float_format="%.12g")
     paths = []
     # central paths: the same grid at central values, round by round
     for name in SCENARIOS:
@@ -951,9 +951,9 @@ def main() -> None:
                 pth.insert(0, "horizon_years", h)
                 pth.insert(0, "scenario", name)
                 paths.append(pth)
-    pd.concat(paths, ignore_index=True).to_csv(OUT / "central_paths.csv", index=False)
+    pd.concat(paths, ignore_index=True).to_csv(OUT / "central_paths.csv", index=False, float_format="%.12g")
     sens = sensitivity(t, ctx)
-    sens.to_csv(OUT / "sensitivity.csv", index=False)
+    sens.to_csv(OUT / "sensitivity.csv", index=False, float_format="%.12g")
     # the same draws without the announced customer prepayments, to show what the result owes them (one year, market
     # closed, the two scenarios where it matters)
     t0 = dict(t, fin=t["fin"].assign(prepay_next_bn=np.nan))
@@ -966,7 +966,7 @@ def main() -> None:
                             "share_failed": f0.set_index("company")["share_failed"].round(3).to_dict(),
                             "debt_in_default_mid_p5_p50_p95": s0["debt_in_default_mid_p5_p50_p95"]})
     tvm = time_vs_money(firms)
-    tvm.to_csv(OUT / "time_vs_money_openai.csv", index=False)
+    tvm.to_csv(OUT / "time_vs_money_openai.csv", index=False, float_format="%.12g")
     out = {"seed": RNG_SEED, "draws": N_DRAWS, "t0": STUDY_DATE, "horizons_years": list(HORIZONS), "refi_levels": list(REFI),
                "assumptions": {k: list(v) for k, v in ASSUME.items()}, "dataset_only": list(DATASET_ONLY),
                "tested_with_accounts": sorted(t["fin"].index),

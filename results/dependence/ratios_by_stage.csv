@@ -1,7 +1,7 @@
 direction,stage,relations,ratio_p50_median,t_recovery_p50_median_days,t_survival_p50_median_days,exposed
 buyer_on_seller,application,32,26.116,149.343,5.469,32
 buyer_on_seller,chip_design,228,8.4,452.28,51.866,228
-buyer_on_seller,cloud,336,297.077,297.077,1.0,336
+buyer_on_seller,cloud,336,297.077,297.077,1,336
 buyer_on_seller,data_services,20,16.867,96.445,5.495,20
 buyer_on_seller,datacenter_host,105,1.158,85.664,73.228,105
 buyer_on_seller,equipment,130,0.467,85.519,181.197,23
@@ -9,7 +9,7 @@ buyer_on_seller,foundry,56,0.824,86.203,104.172,19
 buyer_on_seller,lithography,7,8.045,2969.006,362.844,7
 buyer_on_seller,materials,47,1.42,86.554,60.159,47
 buyer_on_seller,memory,35,1.647,86.187,51.932,35
-buyer_on_seller,model,266,47.311,47.311,1.0,266
+buyer_on_seller,model,266,47.311,47.311,1,266
 buyer_on_seller,power_cooling,170,0.235,85.452,361.466,34
 buyer_on_seller,systems,168,1.647,85.575,51.923,168
 seller_on_client,application,32,0.255,98.049,371.8,0

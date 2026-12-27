@@ -6,6 +6,8 @@ recomputed, must match the published files to a relative 1e-9 instead of to the 
 rounds numbers read from them, to one unit of each number's last decimal. The test is marked slow: ``make test`` runs
 it, ``make test-fast`` (the CI of every push) leaves it to the daily CI. A change of a result that is
 meant becomes a new line of that file, written by ``make manifest``; review reads it like any other change.
+Every table of ``src/csai`` is written at twelve significant digits: at full precision the last bit of a sum
+differs between macOS and Linux.
 
 Author
 ------
@@ -163,3 +165,18 @@ if __name__ == "__main__":
     # python tests/test_results_unchanged.py writes the manifest from results/ as it stands (make manifest)
     MANIFEST.write_text("".join(f"{h}  {p}\n" for p, h in digests().items()))
     print(f"wrote {MANIFEST.relative_to(ROOT)}")
+
+
+def test_every_table_is_written_at_twelve_digits():
+    """A table written at full precision differs in its last bit between macOS and Linux and fails the daily hash."""
+    bare = []
+    for p in sorted((ROOT / "src" / "csai").glob("*.py")):
+        s = p.read_text(encoding="utf-8")
+        for m in re.finditer(r"\.to_csv\(", s):
+            depth, k = 1, m.end()
+            while depth:
+                depth += {"(": 1, ")": -1}.get(s[k], 0)
+                k += 1
+            if 'float_format="%.12g"' not in s[m.end():k]:
+                bare.append(f"{p.name}:{s.count(chr(10), 0, m.start()) + 1}")
+    assert not bare, f"to_csv without float_format=\"%.12g\": {bare}"

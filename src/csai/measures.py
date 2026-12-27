@@ -1050,9 +1050,9 @@ def main() -> None:
     # inventory
     inv = fc.assign(v=value(fc, "mid", 1)).groupby(["kind", "status"]).agg(
         n=("flow_id", "size"), disclosed=("disclosed", "sum"), bn_mid_H1=("v", "sum"))
-    inv.to_csv(TAB / "inventory_companies.csv")
+    inv.to_csv(TAB / "inventory_companies.csv", float_format="%.12g")
     # One row per company of nodes.csv: its number of flows between companies and whether its value is stale.
-    node_inventory(nodes, fc).to_csv(TAB / "inventory_nodes.csv", index=False)
+    node_inventory(nodes, fc).to_csv(TAB / "inventory_nodes.csv", index=False, float_format="%.12g")
     out["inventory"] = {
         "flows": len(fc), "current": int(cur.sum()), "companies": len(ids),
         "current_disclosed": int((cur & fc.disclosed).sum()),
@@ -1093,14 +1093,14 @@ def main() -> None:
     pairs = [{"investor": ids[a], "investee": ids[b], "investment_bn": I[a, b], "purchases_back_bn": P[b, a],
               "roundtrip_bn": back[a, b]} for a, b in zip(*np.nonzero(back))]
     rt = pd.DataFrame(pairs).sort_values("roundtrip_bn", ascending=False, kind="stable")
-    rt.to_csv(TAB / "roundtrip_pairs.csv", index=False)
+    rt.to_csv(TAB / "roundtrip_pairs.csv", index=False, float_format="%.12g")
     # Leontief: each seller's sales paid, by any path, with the money it invested itself (mid, H = 1)
     leo = leontief_money(P, I)
     lt = pd.DataFrame({"seller": ids, "sales_bn": leo["sales"], "own_money_back_bn": leo["seller_roundtrip"]})
     # Sellers without sales are dropped; share is the part of each seller's sales paid with its own invested money.
     lt = lt[lt.sales_bn > 0].assign(share=lambda d: d.own_money_back_bn / d.sales_bn)
     lt.sort_values("own_money_back_bn", ascending=False, kind="stable").round(6).to_csv(
-        TAB / "leontief_sellers_H1.csv", index=False)
+        TAB / "leontief_sellers_H1.csv", index=False, float_format="%.12g")
     # count-based circularity (comparable with the BIS ratio): investments whose investee also trades with investor;
     # the investments of the funds (finance layer) are given apart, since a fund sells nothing to its investee
     inv_e = fcc[(fcc.kind == "investment") & in_system(fcc)]
@@ -1138,18 +1138,18 @@ def main() -> None:
 
     # layer matrices, regions
     for kind in ("purchase", "investment"):
-        layer_matrix(fcc, v1, LAYERS, kind).to_csv(TAB / f"layers_{kind}_H1_mid.csv")
-        layer_matrix(fcc, value(fcc, "mid", 5), LAYERS, kind).to_csv(TAB / f"layers_{kind}_H5_mid.csv")
-    region_matrix(fcc, v1).to_csv(TAB / "regions_all_H1_mid.csv")
+        layer_matrix(fcc, v1, LAYERS, kind).to_csv(TAB / f"layers_{kind}_H1_mid.csv", float_format="%.12g")
+        layer_matrix(fcc, value(fcc, "mid", 5), LAYERS, kind).to_csv(TAB / f"layers_{kind}_H5_mid.csv", float_format="%.12g")
+    region_matrix(fcc, v1).to_csv(TAB / "regions_all_H1_mid.csv", float_format="%.12g")
     # The graph statistics take every flow and the current mask: network_stats keeps the current ones itself.
     out["network"] = network_stats(fc, cur)
 
     # exposure
     # Exposure, concentration and lab chains at H = 1; the JSON keeps the 15 most exposed sellers.
     ex = exposure_table(fc, nodes, cur, 1.0)
-    ex.to_csv(TAB / "exposure_sellers_H1.csv")
-    concentration_table(fcc, v1).to_csv(TAB / "seller_concentration.csv")
-    lab_chain_table(fcc, ex, 1.0).to_csv(TAB / "lab_chain_H1.csv", index=False)
+    ex.to_csv(TAB / "exposure_sellers_H1.csv", float_format="%.12g")
+    concentration_table(fcc, v1).to_csv(TAB / "seller_concentration.csv", float_format="%.12g")
+    lab_chain_table(fcc, ex, 1.0).to_csv(TAB / "lab_chain_H1.csv", index=False, float_format="%.12g")
     out["exposure_top"] = {i: {k: num(r[k]) for k in ("inflow_labs_mid", "inflow_labs_low", "value_bn_usd",
                                                       "labs_over_value_mid", "labs_over_value_low",
                                                       "labs_share_of_inflow", "all_over_value_mid")}
@@ -1166,7 +1166,7 @@ def main() -> None:
                                      undisclosed=("disclosed", lambda s: int((~s).sum())))
     buyers["share_H1"] = buyers.bn_H1 / buyers.bn_H1.sum()
     buyers["share_H5"] = buyers.bn_H5 / buyers.bn_H5.sum()
-    buyers.sort_values("bn_H1", ascending=False, kind="stable").to_csv(TAB / "buyers.csv")
+    buyers.sort_values("bn_H1", ascending=False, kind="stable").to_csv(TAB / "buyers.csv", float_format="%.12g")
 
     # external anchors: the two labs' own declared totals against what the dataset sees
     a = anchors.set_index("key")
@@ -1251,11 +1251,11 @@ def main() -> None:
     # name to the list of state money to exposed firms.
     exposed = list(ex[(ex.labs_over_value_mid >= 0.5)].index)
     st = states(fs, nodes, exposed + ["nebius", "coreweave"])
-    st["by_type"].to_csv(TAB / "states_by_type.csv")
-    st["by_type_layer"].to_csv(TAB / "states_by_type_layer.csv")
-    st["count_type_layer"].to_csv(TAB / "states_count_type_layer.csv")
-    st["by_country"].to_csv(TAB / "states_by_country.csv")
-    st["to_exposed"].to_csv(TAB / "states_to_exposed.csv", index=False)
+    st["by_type"].to_csv(TAB / "states_by_type.csv", float_format="%.12g")
+    st["by_type_layer"].to_csv(TAB / "states_by_type_layer.csv", float_format="%.12g")
+    st["count_type_layer"].to_csv(TAB / "states_count_type_layer.csv", float_format="%.12g")
+    st["by_country"].to_csv(TAB / "states_by_country.csv", float_format="%.12g")
+    st["to_exposed"].to_csv(TAB / "states_to_exposed.csv", index=False, float_format="%.12g")
     bt = st["by_type"]
     out["states"] = {
         "flows": len(fs), "current": int(fs.current.sum()),

@@ -531,7 +531,7 @@ def main() -> pd.DataFrame:
     """
     nat = table()
     TAB.mkdir(parents=True, exist_ok=True)
-    nat.to_csv(TAB / "flows_nature.csv", index=False)
+    nat.to_csv(TAB / "flows_nature.csv", index=False, float_format="%.12g")
     print(nat.groupby(["amount_nature", "nature_rule"]).size().to_string())
     return nat
 

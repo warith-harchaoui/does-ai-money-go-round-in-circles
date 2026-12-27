@@ -430,7 +430,7 @@ def stress(t: dict[str, pd.DataFrame], r: pd.DataFrame, d: pd.DataFrame) -> pd.D
             "deprivation_p50_median_days": float(s["deprivation_p50_days"].median()) if len(s) else None,
         })
     # relation by relation detail, read by the stress figure and by csai.cascade
-    pd.concat(detail).round(3).to_csv(OUT / "stress_relations.csv", index=False)
+    pd.concat(detail).round(3).to_csv(OUT / "stress_relations.csv", index=False, float_format="%.12g")
     return pd.DataFrame(out)
 
 
@@ -501,13 +501,13 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     # leave out the raw draws (columns starting with _) and the internal key
     keep = [c for c in d.columns if not c.startswith("_") and c != "key"]
-    d[keep].round(3).to_csv(OUT / "ratios_by_relation.csv", index=False)
+    d[keep].round(3).to_csv(OUT / "ratios_by_relation.csv", index=False, float_format="%.12g")
     # relations by order of magnitude of their median ratio; every order between the lowest and the highest is a column,
     # empty ones at 0
     mag = (d.groupby(["direction", "order_of_magnitude"]).size().unstack(fill_value=0)
            .reindex(columns=range(int(d["order_of_magnitude"].min()), int(d["order_of_magnitude"].max()) + 1),
                     fill_value=0))
-    mag.to_csv(OUT / "relations_by_order_of_magnitude.csv")
+    mag.to_csv(OUT / "relations_by_order_of_magnitude.csv", float_format="%.12g")
     # by stage: a relation counts as exposed when recovery exceeds survival in at least half of its draws
     by_stage = (d.groupby(["direction", "stage"])
                 .agg(relations=("ratio_p50", "size"), ratio_p50_median=("ratio_p50", "median"),
@@ -515,17 +515,17 @@ def main() -> None:
                      t_survival_p50_median_days=("t_survival_p50_days", "median"),
                      exposed=("share_draws_recovery_exceeds_survival", lambda a: int((a >= 0.5).sum())))
                 .reset_index().round(3))
-    by_stage.to_csv(OUT / "ratios_by_stage.csv", index=False)
+    by_stage.to_csv(OUT / "ratios_by_stage.csv", index=False, float_format="%.12g")
     # European dependants, by the region of the company they depend on
     eu = d[(d["dependant_region"] == "europe")]
     by_eu = (eu.groupby(["direction", "holder_region"])
              .agg(relations=("ratio_p50", "size"), ratio_p50_median=("ratio_p50", "median"))
              .reset_index().round(3))
-    by_eu.to_csv(OUT / "european_dependants.csv", index=False)
+    by_eu.to_csv(OUT / "european_dependants.csv", index=False, float_format="%.12g")
     st = stress(t, r, d)
-    st.round(3).to_csv(OUT / "stress_test.csv", index=False)
+    st.round(3).to_csv(OUT / "stress_test.csv", index=False, float_format="%.12g")
     sens = sensitivity(t, r, d)
-    sens.to_csv(OUT / "allocation_sensitivity.csv", index=False)
+    sens.to_csv(OUT / "allocation_sensitivity.csv", index=False, float_format="%.12g")
     # headline counts of results/dependence.json; exposed means median recovery longer than median survival
     summary = {
         "relations": len(r),

@@ -1,49 +1,49 @@
 lender_id,lender_label,lender_type,bn_mid,n,share_mid
-bond_market,Bond market (holders not published),bond_market,591.887239423878,113,0.5496185028505849
-bank_syndicate_undisclosed,Bank syndicate (not published),bank,85.16735548321218,12,0.07908525694520696
-bank_of_america,"Bank of America (with Citi, Morgan Stanley; Blackstone second lien)",bank,63.0,1,0.058500949797955656
-jpmorgan,JPMorgan Chase,bank,59.016999999999996,9,0.054802389749618236
-goldman_sachs,Goldman Sachs,bank,44.5,4,0.04132209946046074
-apollo,Apollo Global Management,private_credit,43.5,2,0.040393512955731285
-pimco,Pimco,bond_market,42.247,3,0.03922999406530528
-citi,Citibank,bank,24.935240762971855,3,0.02315452806467546
-undisclosed_lenders,Lenders not published,undisclosed,21.539209,7,0.020001018799947215
-morgan_stanley,Morgan Stanley,bank,21.144,6,0.019634033055999593
-valor,Valor Equity Partners,private_credit,12.897,1,0.01197598015149578
-macquarie,Macquarie,private_credit,10.105,2,0.009383366630291141
-oem_undisclosed,Equipment makers (not named),supplier,7.661,2,0.007113901212732353
-mufg,MUFG,bank,5.803,3,0.005388587486945026
-jpmorgan,JPMorgan Chase,bond_market,4.6,1,0.004271497921755492
-blackstone,Blackstone,private_credit,3.9349999999999996,2,0.0036539878961104042
-johor_banks,"Johor data-centre bank group (OCBC, Maybank, DBS, UOB, CIMB, Crédit Agricole CIB, Standard Chartered)",bank,3.67,1,0.003407912472357099
-smbc,SMBC (Sumitomo Mitsui Banking Corporation),bank,3.63434,2,0.0033747990775984467
-nvidia,Nvidia,supplier,3.5,1,0.003250052766553092
-citi,Citibank,bond_market,3.46,1,0.0032129093063639137
-natixis,"Natixis, MUFG, Société Générale",bank,3.0,1,0.0027857595141883647
-dell,Dell Financial Services,supplier,2.54,1,0.002358609722012815
-kdb,Korea Development Bank (Advanced Strategic Industry Fund) and five commercial banks,bank,1.75,1,0.001625026383276546
-deutsche_bank,Deutsche Bank (incl. Private Credit and Infrastructure),bank,1.561929693343306,2,0.0014503868345748098
-apterra,"Apterra Infrastructure Capital (with GIP, ING Capital)",private_credit,1.5,1,0.0013928797570941823
-pimco,Pimco,private_credit,1.4,1,0.0013000211066212367
-uob_syndicate,"UOB-led syndicate (UOB Malaysia, OCBC, Standard Chartered Malaysia, CIMB)",bank,1.37,1,0.0012721635114793532
-eagle_point,Eagle Point Credit Management,private_credit,1.3,1,0.0012071624561482914
-undisclosed_lenders,Lenders not published,lessor,1.0532327168072744,2,0.0009780176871667747
-bank_syndicate_fr,French-led bank syndicate,bank,0.83,1,0.0007707267989254475
-openai,OpenAI,supplier,0.829,1,0.000769798212420718
-abn_amro,ABN AMRO,bank,0.47207399999999994,1,0.0004383615456336526
-tether,Tether,private_credit,0.361089,1,0.0003353023724062541
-sbi,State Bank of India,bank,0.3570411202173255,4,0.00033154356586729536
-korea_development_bank,Korea Development Bank (KDB),public,0.3379792749101855,1,0.0003138429935598447
-iifcl,India Infrastructure Finance Company (IIFCL),public,0.3280317055963029,1,0.00030460581494011246
-indian_bank,Indian Bank,bank,0.27170594524646435,1,0.00025230247401062696
-brookfield,Brookfield Asset Management,private_credit,0.255,1,0.00023678955870601098
-standard_chartered,"Standard Chartered (with BNP Paribas, Crédit Agricole CIB, Société Générale)",bank,0.24775799999999998,1,0.00023006473523876024
-bank_syndicate_fr_ulis,"French bank syndicate (Mistral, Les Ulis)",bank,0.2457857,1,0.00022823328407548237
-magnetar,Magnetar,private_credit,0.195,1,0.0001810743684222437
-bank_of_maharashtra,Bank of Maharashtra,bank,0.13770468332706198,1,0.00012787071057555291
-axis_bank,Axis Bank,bank,0.13613985738016357,1,0.00012641763431901258
-keystone,Keystone National Group (Keystone Private Income Fund),private_credit,0.092,1,8.542995843510984e-05
-bndes,BNDES (Brazilian Development Bank),public,0.07117307941443192,1,6.609036104427926e-05
-beal_bank,"Beal Bank USA (CLMG Corp., agent)",bank,0.032,1,2.9714768151342556e-05
-nib,Nordic Investment Bank,public,0.025145999999999998,1,2.335023624792687e-05
-undisclosed_lenders,Lenders not published,bank,0.003416985658978134,1,3.1729667697811787e-06
+bond_market,Bond market (holders not published),bond_market,591.887239424,113,0.549618502851
+bank_syndicate_undisclosed,Bank syndicate (not published),bank,85.1673554832,12,0.0790852569452
+bank_of_america,"Bank of America (with Citi, Morgan Stanley; Blackstone second lien)",bank,63,1,0.058500949798
+jpmorgan,JPMorgan Chase,bank,59.017,9,0.0548023897496
+goldman_sachs,Goldman Sachs,bank,44.5,4,0.0413220994605
+apollo,Apollo Global Management,private_credit,43.5,2,0.0403935129557
+pimco,Pimco,bond_market,42.247,3,0.0392299940653
+citi,Citibank,bank,24.935240763,3,0.0231545280647
+undisclosed_lenders,Lenders not published,undisclosed,21.539209,7,0.0200010187999
+morgan_stanley,Morgan Stanley,bank,21.144,6,0.019634033056
+valor,Valor Equity Partners,private_credit,12.897,1,0.0119759801515
+macquarie,Macquarie,private_credit,10.105,2,0.00938336663029
+oem_undisclosed,Equipment makers (not named),supplier,7.661,2,0.00711390121273
+mufg,MUFG,bank,5.803,3,0.00538858748695
+jpmorgan,JPMorgan Chase,bond_market,4.6,1,0.00427149792176
+blackstone,Blackstone,private_credit,3.935,2,0.00365398789611
+johor_banks,"Johor data-centre bank group (OCBC, Maybank, DBS, UOB, CIMB, Crédit Agricole CIB, Standard Chartered)",bank,3.67,1,0.00340791247236
+smbc,SMBC (Sumitomo Mitsui Banking Corporation),bank,3.63434,2,0.0033747990776
+nvidia,Nvidia,supplier,3.5,1,0.00325005276655
+citi,Citibank,bond_market,3.46,1,0.00321290930636
+natixis,"Natixis, MUFG, Société Générale",bank,3,1,0.00278575951419
+dell,Dell Financial Services,supplier,2.54,1,0.00235860972201
+kdb,Korea Development Bank (Advanced Strategic Industry Fund) and five commercial banks,bank,1.75,1,0.00162502638328
+deutsche_bank,Deutsche Bank (incl. Private Credit and Infrastructure),bank,1.56192969334,2,0.00145038683457
+apterra,"Apterra Infrastructure Capital (with GIP, ING Capital)",private_credit,1.5,1,0.00139287975709
+pimco,Pimco,private_credit,1.4,1,0.00130002110662
+uob_syndicate,"UOB-led syndicate (UOB Malaysia, OCBC, Standard Chartered Malaysia, CIMB)",bank,1.37,1,0.00127216351148
+eagle_point,Eagle Point Credit Management,private_credit,1.3,1,0.00120716245615
+undisclosed_lenders,Lenders not published,lessor,1.05323271681,2,0.000978017687167
+bank_syndicate_fr,French-led bank syndicate,bank,0.83,1,0.000770726798925
+openai,OpenAI,supplier,0.829,1,0.000769798212421
+abn_amro,ABN AMRO,bank,0.472074,1,0.000438361545634
+tether,Tether,private_credit,0.361089,1,0.000335302372406
+sbi,State Bank of India,bank,0.357041120217,4,0.000331543565867
+korea_development_bank,Korea Development Bank (KDB),public,0.33797927491,1,0.00031384299356
+iifcl,India Infrastructure Finance Company (IIFCL),public,0.328031705596,1,0.00030460581494
+indian_bank,Indian Bank,bank,0.271705945246,1,0.000252302474011
+brookfield,Brookfield Asset Management,private_credit,0.255,1,0.000236789558706
+standard_chartered,"Standard Chartered (with BNP Paribas, Crédit Agricole CIB, Société Générale)",bank,0.247758,1,0.000230064735239
+bank_syndicate_fr_ulis,"French bank syndicate (Mistral, Les Ulis)",bank,0.2457857,1,0.000228233284075
+magnetar,Magnetar,private_credit,0.195,1,0.000181074368422
+bank_of_maharashtra,Bank of Maharashtra,bank,0.137704683327,1,0.000127870710576
+axis_bank,Axis Bank,bank,0.13613985738,1,0.000126417634319
+keystone,Keystone National Group (Keystone Private Income Fund),private_credit,0.092,1,8.54299584351e-05
+bndes,BNDES (Brazilian Development Bank),public,0.0711730794144,1,6.60903610443e-05
+beal_bank,"Beal Bank USA (CLMG Corp., agent)",bank,0.032,1,2.97147681513e-05
+nib,Nordic Investment Bank,public,0.025146,1,2.33502362479e-05
+undisclosed_lenders,Lenders not published,bank,0.00341698565898,1,3.17296676978e-06
