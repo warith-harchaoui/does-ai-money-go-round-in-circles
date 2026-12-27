@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from csai.conventions import CURRENT, REGIONS, STUDY_DATE
 
 DEFAULT_DATE = STUDY_DATE
+from csai.figures import name
 from csai.measures import value
 
 
@@ -43,7 +44,7 @@ def main() -> None:
     cur = fc[fc["status"].isin(CURRENT)].copy()
     cur["v_mid"] = value(cur, "mid", 1)
 
-    labels_map = dict(zip(nodes["id"], nodes["label"]))
+    nd = nodes.set_index("id")
 
     # 1. Evidence quality by region (top 7 regions by current flow count, rest grouped)
     reg_counts = cur["target_region"].value_counts()
@@ -97,8 +98,9 @@ def main() -> None:
         # Top 10 flows (clean labels, no x_label)
         rows_p = []
         for _, r in top12.head(10).iterrows():
-            src_name = str(labels_map.get(r["source"], r["source"])).split(" (")[0]
-            tgt_name = str(labels_map.get(r["target"], r["target"])).split(" (")[0]
+            # the names the house figures print, in the figure's language (« Groupe Musk », « Musk group »)
+            src_name = name(r["source"], lang, nd).split(" (")[0]
+            tgt_name = name(r["target"], lang, nd).split(" (")[0]
             rows_p.append({
                 "region": f"{src_name} → {tgt_name}",
                 "value": round(float(r["v_mid"]), 1),
@@ -119,6 +121,8 @@ def main() -> None:
             # each bar carries its amount, written $148B in English and 148G$ in French
             value_prefix="" if is_fr else "$",
             value_suffix="G$" if is_fr else "B",
+            # one bar per row, its name on the left: ten long « payer → payee » names do not fit under the bars
+            orientation="horizontal",
         )
         exports(p_svg)
 

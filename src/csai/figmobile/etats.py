@@ -81,9 +81,10 @@ def figure(lang: str) -> S.Svg:
     """
     fs = pd.read_csv(DATA_CLEAN / "flows_states.csv")
     nd = nodes()
-    # Current flows only. Each company goes to its layer's column, a company with no layer to "public" (state to
-    # state), and the compute renters to their own column.
-    fs = fs[fs.current].copy()
+    # Current money paid out by states only (a company paying a state, entreprise_vers_pays, is not public money,
+    # as on the desktop figure). Each company goes to its layer's column, a company with no layer to "public" (state
+    # to state), and the compute renters to their own column.
+    fs = fs[fs.current & (fs.direction != "entreprise_vers_pays")].copy()
     fs["col"] = fs.company.map(nd.layer).fillna("public")
     fs.loc[fs.company.isin(RENTERS), "col"] = "renters"
     # Amount of a flow: stock plus yearly money. A missing part counts as zero, so a flow that publishes only one
@@ -139,7 +140,7 @@ def figure(lang: str) -> S.Svg:
             if tot > 0:
                 s.circle(dx, cy, r, fill=LIGHT[TC[ty]], stroke=TC[ty], sw=1.1)
                 # Amount left of the disc, 8 units clear of it.
-                lab = money(tot, lang, 0 if tot >= 10 else 1)
+                lab = money(tot, lang, 0 if tot >= 10 or tot < 1 else 1)   # millions without a decimal
                 s.text(dx - max(r, 4) - 8, cy + 4.5, lab, size=SUB, role="mono", anchor="end")
             y += rh
         s.line(X0, y, X1, y, stroke=S.RULE_SOFT, sw=0.8)
@@ -171,7 +172,7 @@ def figure(lang: str) -> S.Svg:
     # Who pays: current public money only, China's purchases left out, stock and yearly amounts with blanks
     # counted as 0.
     al = pd.read_csv(DATA_CLEAN / "flows_states.csv")
-    al = al[al.current & (al.money_type != "national_purchases")].copy()
+    al = al[al.current & (al.money_type != "national_purchases") & (al.direction != "entreprise_vers_pays")].copy()
     al["v"] = al.stock_mid.fillna(0) + al.yearly_mid.fillna(0)
     al = net_of_tranches(al, "v")                     # Japan's tranche for SB Energy is inside its $550 bn pledge
     # Per country: its total, its number of flows and its name; largest total first, ties broken by the

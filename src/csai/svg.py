@@ -439,6 +439,9 @@ NEUTRAL, BROWN, INK = "#818690", "#A8704D", "#261F1F"
 LIGHT = {RED: "#FCDADB", ORANGE: "#FEE8D7", YELLOW: "#FDF8E1", GREEN: "#B8EAD9", BLUE: "#D9E5F0",
          TURQUOISE: "#DCF2F1", PURPLE: "#F2E1EE", PINK: "#FFE6EB", BROWN: "#EEE2DB", NEUTRAL: "#E6E7E9"}
 RULE, RULE_SOFT = "#D4D2D2", "#E6E7E9"           # gray of rules and of the softer grid lines
+# NEUTRAL clears only 3.65:1 on white: a text asked in NEUTRAL is printed in this darker gray of the same hue, which
+# clears 4.5:1 (WCAG AA) on white and on every light ground of LIGHT; lines and strokes keep NEUTRAL
+NEUTRAL_TEXT = "#5E636C"
 
 # one color per layer of the AI chain, and one per kind of money: purchases in blue, stakes in orange; the funds
 # (finance layer) in yellow, the hue farthest from the five others under the three colour blindnesses (sprezzature-colors)
@@ -524,7 +527,7 @@ def fmt(x: float, lang: str, nd: int = 0, approx: bool = False) -> str:
     str
         The formatted number.
     """
-    s = f"{x:,.{nd}f}"                  # English form first: comma for thousands, point for decimals
+    s = f"{x:,.{nd}f}".replace("-", "−")   # English form first, with a true minus sign: −34.8, not -34.8
     if lang == "fr":
         # swap to French: thousands get a no-break space, the decimal point becomes a comma
         s = s.replace(",", " ").replace(".", ",")
@@ -737,7 +740,7 @@ class Svg:
         anchor : str, optional
             Which point of the text stands at x: ``"start"``, ``"middle"`` or ``"end"``. Default ``"start"``.
         fill : str, optional
-            Text color. Default INK, the color of every label.
+            Text color. Default INK, the color of every label. NEUTRAL is printed as NEUTRAL_TEXT.
         italic : bool, optional
             True for italic. Default False.
         extra : str, optional
@@ -747,6 +750,7 @@ class Svg:
         fam = FAMILY["mono_bold"] if role == "mono" and bold else FAMILY[role]
         st = ' font-style="italic"' if italic else ""
         wt = ' font-weight="bold"' if bold else ""
+        fill = NEUTRAL_TEXT if fill == NEUTRAL else fill
         # Latin Modern's no-break space is as wide as a figure (a hole in « 121 Md$ »), and width() measures it as a
         # word space: the line is already laid out, so it is printed as the word space it was measured as.
         s = s.replace(" ", " ").replace(" ", " ")

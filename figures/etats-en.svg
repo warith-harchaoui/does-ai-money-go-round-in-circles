@@ -23,11 +23,11 @@
   <text x="209.00" y="162.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">62 flows</text>
   <text x="209.00" y="176.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">61 priced</text>
   <circle cx="283.00" cy="128.00" r="2.50" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
-  <text x="283.00" y="120.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">$699.0M</text>
+  <text x="283.00" y="120.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">$699M</text>
   <text x="283.00" y="162.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">5 flows</text>
   <text x="283.00" y="176.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">priced</text>
   <circle cx="357.00" cy="128.00" r="2.50" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
-  <text x="357.00" y="120.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">$45.0M</text>
+  <text x="357.00" y="120.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">$45M</text>
   <text x="357.00" y="162.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">1 flow</text>
   <text x="357.00" y="176.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">priced</text>
   <circle cx="431.00" cy="128.00" r="2.50" fill="#F2E1EE" stroke="#BC67AB" stroke-width="1.1"/>
@@ -50,11 +50,11 @@
   <text x="283.00" y="250.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">10 flows</text>
   <text x="283.00" y="264.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">priced</text>
   <circle cx="357.00" cy="216.00" r="2.50" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
-  <text x="357.00" y="208.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">$149.0M</text>
+  <text x="357.00" y="208.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">$149M</text>
   <text x="357.00" y="250.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">1 flow</text>
   <text x="357.00" y="264.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">priced</text>
   <circle cx="431.00" cy="216.00" r="2.50" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
-  <text x="431.00" y="208.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">$582.4M</text>
+  <text x="431.00" y="208.50" font-family="Latin Modern Mono, Courier, monospace" font-size="12.5" text-anchor="middle" fill="#261F1F">$582M</text>
   <text x="431.00" y="250.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">11 flows</text>
   <text x="431.00" y="264.00" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#261F1F">priced</text>
   <circle cx="505.00" cy="216.00" r="2.50" fill="#D9E5F0" stroke="#437DB5" stroke-width="1.1"/>
@@ -321,7 +321,7 @@
     </g>
   </svg>
   <text x="78.00" y="739.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">China</text>
-  <text x="312.00" y="739.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">84</text>
+  <text x="312.00" y="739.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">78</text>
   <line x1="24.00" y1="746.88" x2="312.00" y2="746.88" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="56.00" y="752.88" width="18.00" height="12.00" viewBox="0 0 54 36" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Singapore">
     <title>flag: Singapore</title>
@@ -398,8 +398,8 @@
       </g>
     </g>
   </svg>
-  <text x="225.78" y="763.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#818690">+1</text>
-  <text x="312.00" y="763.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">70</text>
+  <text x="225.78" y="763.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#5E636C">+1</text>
+  <text x="312.00" y="763.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">69</text>
   <line x1="24.00" y1="770.88" x2="312.00" y2="770.88" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="50.00" y="776.88" width="24.00" height="12.00" viewBox="0 0 12 6" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: United Arab Emirates">
     <title>flag: United Arab Emirates</title>
@@ -436,7 +436,7 @@
       </defs>
     </g>
   </svg>
-  <text x="312.00" y="787.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">57</text>
+  <text x="312.00" y="787.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">56</text>
   <line x1="24.00" y1="794.88" x2="312.00" y2="794.88" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="54.00" y="800.88" width="20.00" height="12.00" viewBox="0 0 5 3" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Germany">
     <title>flag: Germany</title>
@@ -1218,23 +1218,7 @@
   <text x="382.00" y="715.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">Canada</text>
   <text x="616.00" y="715.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">7.5</text>
   <line x1="328.00" y1="722.88" x2="616.00" y2="722.88" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="333.00" y="728.88" width="18.00" height="12.00" viewBox="0 0 900 600" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France and UAE">
-    <title>flag: France and UAE</title>
-    <path fill="#CE1126" d="M0 0h900v600H0"/>
-    <path fill="#fff" d="M0 0h600v600H0"/>
-    <path fill="#002654" d="M0 0h300v600H0"/>
-  </svg>
-  <svg x="354.00" y="728.88" width="24.00" height="12.00" viewBox="0 0 12 6" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France and UAE">
-    <title>flag: France and UAE</title>
-    <rect width="12" height="6" fill="#00843d" id="flag-emirats-green"/>
-    <rect width="12" height="4" y="2" fill="#fff"/>
-    <rect width="12" height="2" y="4"/>
-    <rect width="3" height="6" fill="#c8102e" id="flag-emirats-red"/>
-  </svg>
-  <text x="382.00" y="739.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">France and UAE</text>
-  <text x="616.00" y="739.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">6.3</text>
-  <line x1="328.00" y1="746.88" x2="616.00" y2="746.88" stroke="#E6E7E9" stroke-width="0.6"/>
-  <svg x="360.00" y="752.88" width="18.00" height="12.00" viewBox="-72 -48 144 96" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: South Korea">
+  <svg x="360.00" y="728.88" width="18.00" height="12.00" viewBox="-72 -48 144 96" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: South Korea">
     <title>flag: South Korea</title>
     <path fill="#fff" d="M-72-48v96H72v-96z"/>
     <g stroke="#000" stroke-width="4">
@@ -1246,9 +1230,25 @@
       <path fill="#0047a0" d="M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0"/>
     </g>
   </svg>
-  <rect x="360.00" y="752.88" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
-  <text x="382.00" y="763.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">South Korea</text>
-  <text x="616.00" y="763.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">6.1</text>
+  <rect x="360.00" y="728.88" width="18.00" height="12.00" fill="none" stroke="#D4D2D2" stroke-width="0.5"/>
+  <text x="382.00" y="739.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">South Korea</text>
+  <text x="616.00" y="739.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">6.1</text>
+  <line x1="328.00" y1="746.88" x2="616.00" y2="746.88" stroke="#E6E7E9" stroke-width="0.6"/>
+  <svg x="333.00" y="752.88" width="18.00" height="12.00" viewBox="0 0 900 600" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France and UAE">
+    <title>flag: France and UAE</title>
+    <path fill="#CE1126" d="M0 0h900v600H0"/>
+    <path fill="#fff" d="M0 0h600v600H0"/>
+    <path fill="#002654" d="M0 0h300v600H0"/>
+  </svg>
+  <svg x="354.00" y="752.88" width="24.00" height="12.00" viewBox="0 0 12 6" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: France and UAE">
+    <title>flag: France and UAE</title>
+    <rect width="12" height="6" fill="#00843d" id="flag-emirats-green"/>
+    <rect width="12" height="4" y="2" fill="#fff"/>
+    <rect width="12" height="2" y="4"/>
+    <rect width="3" height="6" fill="#c8102e" id="flag-emirats-red"/>
+  </svg>
+  <text x="382.00" y="763.38" font-family="Latin Modern Sans, Helvetica, sans-serif" font-size="13.5" text-anchor="start" fill="#261F1F">France and UAE</text>
+  <text x="616.00" y="763.38" font-family="Latin Modern Mono, Courier, monospace" font-size="13.5" text-anchor="end" fill="#261F1F">5.5</text>
   <line x1="328.00" y1="770.88" x2="616.00" y2="770.88" stroke="#E6E7E9" stroke-width="0.6"/>
   <svg x="360.00" y="776.88" width="18.00" height="12.00" viewBox="0 0 3 2" preserveAspectRatio="none" overflow="hidden" role="img" aria-label="flag: Italy">
     <title>flag: Italy</title>

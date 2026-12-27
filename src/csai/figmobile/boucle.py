@@ -72,7 +72,9 @@ def figure(lang: str) -> S.Svg:
     I = pd.read_csv(TAB / "layers_investment_H1_mid.csv", index_col=0)
     A = pd.read_csv(DATA_CLEAN / "external_anchors.csv").set_index("key").value
     fs = pd.read_csv(DATA_CLEAN / "flows_states.csv")
-    subs = (fs[(fs.money_type == "subsidy") & fs.current].stock_mid.fillna(0)).sum()
+    # as on the desktop figure: paid out by a state, one-off amounts plus one year of yearly ones
+    paid = fs[(fs.money_type == "subsidy") & fs.current & (fs.direction != "entreprise_vers_pays")]
+    subs = (paid.stock_mid.fillna(0) + paid.yearly_mid.fillna(0)).sum()
     nd = nodes()
     k = 56.0 / P.loc["models", "compute"]          # same scale as the desktop figure: the largest flow is 56 wide
     # Width of an amount set in the monospace font at label size, used to keep labels clear of the bands.

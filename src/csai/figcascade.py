@@ -178,7 +178,7 @@ def debt(lang: str) -> None:
     """Draw the figure of the debt in default, scenario by scenario, over one year.
 
     Reads ``results/cascade/scenarios.csv``. For each scenario and roll-over level, a bar gives the median of the draws
-    of the mid debt in default and a whisker its 5 to 95 % range, in billions of US dollars on an axis cut at 125; the
+    of the mid debt in default and a whisker its 5 to 95 % range, in billions of US dollars on an axis that reaches the largest 95th percentile; the
     own debt of the lab that stops paying is written apart (not for ``openai_half``, where OpenAI does not fail). Writes
     ``figures/cascade/debt-{lang}``.
 
@@ -199,8 +199,9 @@ def debt(lang: str) -> None:
     s = Svg(W, H, t("b_title"), t("b_sub"), lang)
     s.text(40, 48, t("b_title"), size=26, bold=True)
     s.lines(40, 80, wrap(t("b_sub"), W - 80, 15), size=15, role="serif")
-    # end of the axis, billions of US dollars; a longer bar is cut there
-    vmax = 125.0
+    # end of the axis, billions of US dollars: the multiple of 25 above the largest 95th percentile, so that no
+    # whisker is cut at the end of the axis
+    vmax = 25.0 * math.ceil(d[d["scenario"].isin(scen)]["debt_in_default_mid_p95"].max() / 25)
     X = lambda v: left + min(v, vmax) / vmax * (W - left - right)
     y1 = top + len(scen) * block
     for v in range(0, int(vmax) + 1, 25):

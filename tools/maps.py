@@ -118,6 +118,8 @@ def main() -> None:
                          f"{len(leading)} directions account for {share:.0f}% of priced cross-border purchases. From payer to payee."),
             "caption": f"{args.snapshot} · {projection_label} · DATA/FLOWS_COMPANIES.CSV · NATURAL EARTH · CC BY 4.0",
             "unit": "G$" if is_fr else "$B",
+            # amounts written 148G$ in French and $148B in English, as in the house figures
+            "value_prefix": "" if is_fr else "$", "value_suffix": "G$" if is_fr else "B",
         }, out=flow_map, width=1280)
         exports(flow_map)
 

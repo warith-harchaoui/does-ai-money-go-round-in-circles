@@ -27,6 +27,7 @@ import pandas as pd
 
 from . import nature as NAT
 from . import svg as S
+from .conventions import STUDY_DATE
 from .i18n import has, tr
 from .measures import net_of_tranches
 from .svg import (
@@ -103,6 +104,17 @@ def name(i: str, lang: str, nd: pd.DataFrame) -> str:
     if has(f"common.names.{i}"):
         return tr(f"common.names.{i}", lang)
     return nd.label.get(i, i)
+
+
+def study_date(lang: str) -> str:
+    """Write the study date (csai.conventions.STUDY_DATE) in full: "27 décembre 2026", "27 December 2026"."""
+    d = pd.Timestamp(STUDY_DATE)
+    months = {"fr": ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+                     "novembre", "décembre"),
+              "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                     "November", "December")}
+    day = "1er" if lang == "fr" and d.day == 1 else str(d.day)
+    return f"{day} {months[lang][d.month - 1]} {d.year}"
 
 
 def money(x: float, lang: str, nd: int | None = None, approx=False) -> str:
@@ -571,12 +583,15 @@ def fig_aller_retour(lang: str) -> S.Svg:
         """Return the parts of a row's purchases and its label "covered / purchases (share)"."""
         back = parts_of(cf[(cf.kind == "purchase") & (cf.source == r.investee) & (cf.target == r.investor)])
         txt = (f"{fmt(r.roundtrip_bn, lang, 0 if r.roundtrip_bn >= 10 else 1)} / "
-               f"{fmt(r.purchases_back_bn, lang, 0, mostly_estimated(back))}  "
+               f"{fmt(r.purchases_back_bn, lang, 0 if r.purchases_back_bn >= 10 else 1, mostly_estimated(back))}  "
                f"({pct(r.roundtrip_bn / r.purchases_back_bn, lang)})")
         return back, txt
 
-    # the axis ends early enough for the label of the longest bar to stay 8 units inside the figure
-    x1 = min(x1, W - 8 - 8 - S.width(row_label(rt.iloc[0])[1], SMALL, "mono"))
+    # the axis ends early enough for every row's label, written 8 units after its bar, to stay 8 units inside the
+    # figure: a bar a little shorter than the longest can carry a longer label
+    for _, r in rt.iterrows():
+        room = W - 8 - 8 - S.width(row_label(r)[1], SMALL, "mono") - x0
+        x1 = min(x1, x0 + room * vmax / r.purchases_back_bn)
     sc = (x1 - x0) / vmax               # user units per billion US dollars
     # legend: the two bar kinds, and the arrow "investor -> investee" over the logo columns
     s.rect(x0, 12, 22, 12, fill=LIGHT[BLUE], stroke=BLUE, sw=1.0)
@@ -1015,7 +1030,7 @@ def fig_etats(lang: str) -> S.Svg:
                 # area proportional to the amount, so the radius grows as its square root; never under 2.5
                 r = max(2.5, rmax * math.sqrt(tot / vmax))
                 s.circle(cx, cy, r, fill=LIGHT[TC[ty]], stroke=TC[ty], sw=1.1)
-                lab = money(tot, lang, 0 if tot >= 10 else 1)
+                lab = money(tot, lang, 0 if tot >= 10 or tot < 1 else 1)   # millions without a decimal
                 s.text(cx, cy - r - 5, lab, size=12.5, role="mono", anchor="middle")   # above, as in every cell
             n, k = len(g), int(g.disclosed.sum())
             s.text(cx, y + rh - 22, tr("etats.flows_many" if n > 1 else "etats.flows_one", lang, n=n), size=12.5,
@@ -1036,7 +1051,7 @@ def fig_etats(lang: str) -> S.Svg:
     ny += 26 + 24 * (len(groups) - 1)
     # who pays: each country's flag, its public vehicles' logos, its current public money
     al = pd.read_csv(DATA_CLEAN / "flows_states.csv")
-    al = al[al.current & (al.money_type != "national_purchases")].copy()
+    al = al[al.current & (al.money_type != "national_purchases") & (al.direction != "entreprise_vers_pays")].copy()
     # here an undisclosed amount counts as zero, so a country with only such flows totals 0 and shows "–"
     al["v"] = al.stock_mid.fillna(0) + al.yearly_mid.fillna(0)
     al = net_of_tranches(al, "v")                     # Japan's tranche for SB Energy is inside its $550 bn pledge
@@ -1471,9 +1486,9 @@ def fig_dette(lang: str) -> S.Svg:
     # column heads
     cA, cB, cC = 447, 520, 598
     hy = top - 16
-    s.text(x0, hy - 13, tr("dette.scale", lang), size=SMALL)
-    s.text(mix_x + mix_w / 2, hy, tr("dette.mix", lang), size=11, anchor="middle")
-    s.text(cA, hy, tr("dette.central", lang), size=11, anchor="middle")
+    s.text(x0, hy - 15, tr("dette.scale", lang), size=SMALL)      # on the first line of the two-line heads
+    s.text(mix_x + mix_w / 2, hy, tr("dette.mix", lang), size=SMALL, anchor="middle")
+    s.text(cA, hy, tr("dette.central", lang), size=SMALL, anchor="middle")
     s.lines(cB, hy - 15, tr("dette.secured_head", lang), size=SMALL, anchor="middle", lead=1.1)
     s.lines(cC, hy - 15, tr("dette.off_balance_head", lang), size=SMALL, anchor="middle", lead=1.1)
     yb = top + row_h * len(bb) - 2
@@ -1610,7 +1625,7 @@ def chain_text(lang: str, ch: pd.DataFrame, nd: pd.DataFrame) -> dict:
                             share=pct(it / g, lang))),
         "note": tr("chaine.note", lang, lab=lab, promised=money(o.promised_mid, lang),
                    share=pct(o.share_of_seller_inflow, lang), ratio=fmt(o.promised_over_value, lang, 2),
-                   debt=money(o.debt_mid, lang)),
+                   debt=money(o.debt_mid, lang), date=study_date(lang)),
     }
     d["g"], d["it"] = g, it
     return d

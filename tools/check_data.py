@@ -7,7 +7,7 @@ columns stored beside it. Every company of ``nodes.csv`` has a known zone, count
 that go with them, and a web source for its value. The region and layer that the company flows copy from
 ``nodes.csv`` must equal those of ``nodes.csv``. The debt files point to each other and to ``nodes.csv``. The other
 tables (``external_anchors.csv``, ``hyperscaler_cash.csv``, ``dependence/``, ``cascade/``) carry their columns and
-known identifiers. Every file of ``data/`` and ``results/``, and every column of each CSV, is named in
+known identifiers. No logo of ``data/logos`` is drawn in white ink. Every file of ``data/`` and ``results/``, and every column of each CSV, is named in
 ``DATA_DICTIONARY.md`` and in ``DICTIONNAIRE.md``.
 
 Notes
@@ -45,6 +45,7 @@ import re
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 # Repository root (this file lives in tools/), and src/ on the import path so that the script runs without installing
@@ -643,6 +644,45 @@ def evidence_and_exclusions(node_ids: set[str]) -> None:
             problems.append(f"{tbl_name}: ambiguous thousands comma in amount_text_en: {df.loc[bad_comma, 'flow_id'].tolist()[:5]}")
 
 
+def white_logos() -> list[str]:
+    """Return the logos of ``data/logos`` that draw almost nothing on the white page of a figure.
+
+    A logo taken in its dark-background version (« CLSK_Horizontal_White », « logo-dark-bg ») is white ink on a
+    transparent ground. The logo is laid on white, then its visible ink is counted: the pixels both opaque and
+    darker than near white. A logo fails when that ink covers less than 1 % of its box. PNGs are read directly; SVGs
+    are rendered by rsvg-convert when it is installed (the figures need it), else left out.
+
+    Returns
+    -------
+    list of str
+        The file names of the logos that fail.
+    """
+    import io
+    import shutil
+    import subprocess
+
+    from PIL import Image
+
+    rsvg = shutil.which("rsvg-convert")
+    bad = []
+    for f in sorted((ROOT / "data" / "logos").iterdir()):
+        if f.suffix == ".png":
+            im = Image.open(f)
+        elif f.suffix == ".svg" and rsvg:
+            out = subprocess.run([rsvg, "-h", "120", str(f)], capture_output=True, check=False)
+            if out.returncode:
+                continue
+            im = Image.open(io.BytesIO(out.stdout))
+        else:
+            continue
+        px = np.asarray(im.convert("RGBA")).astype(float)
+        a = px[..., 3:] / 255
+        on_white = px[..., :3] * a + 255 * (1 - a)          # the logo laid on the white page
+        if (on_white.min(axis=-1) < 200).mean() < 0.01:
+            bad.append(f.name)
+    return bad
+
+
 def dictionary_gaps(dictionary: str) -> list[str]:
     """List the files and the columns of ``data/`` and ``results/`` that one dictionary does not name.
 
@@ -705,6 +745,8 @@ if __name__ == "__main__":
     overrides()
     other_tables(set(n.id))
     evidence_and_exclusions(set(n.id))
+    for logo in white_logos():
+        problems.append(f"logos/{logo}: white ink, invisible on the white page of the figures")
     for dic in DICTIONARIES:
         problems.extend(dictionary_gaps(dic))
     print(f"dictionaries: {len(documented_files())} files of data/ and results/ looked up")

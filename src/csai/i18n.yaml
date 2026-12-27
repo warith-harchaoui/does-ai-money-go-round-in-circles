@@ -517,11 +517,11 @@ dette:
     fr: "Dette totale en dollars (échelle log)"
     en: "Total debt in USD (log scale)"
   central:
-    fr: "Montant"
-    en: "Amount"
+    fr: "montant"
+    en: "amount"
   mix:
-    fr: "Prêteurs (%)"
-    en: "Lenders (%)"
+    fr: "prêteurs (%)"
+    en: "lenders (%)"
   million:
     fr: "M$"
     en: "$M"
@@ -587,8 +587,8 @@ chaine:
     en: ["GDP growth: {growth}%", "of which IT equipment and software: {it} points, {share}"]
   # the reading note, on Oracle's row
   note:
-    fr: "Lecture : {lab} a promis {promised} à Oracle, {share} de tout ce que les acheteurs du relevé lui promettent, l'équivalent de {ratio} fois sa valeur en Bourse ; Oracle doit déjà {debt} de dette liée à l'IA. Le relevé ne prédit aucun défaut. Il montre qui attend l'argent d'{lab}, pour quel montant et ce que chacun doit déjà. La part de l'informatique compte aussi le matériel et le logiciel sans lien avec l'IA. Sources : relevé au 1er décembre 2026, base de la dette, Bureau of Economic Analysis."
-    en: "Reading: {lab} has promised {promised} to Oracle, {share} of everything the buyers in the dataset promise it, the equivalent of {ratio} times its market value; Oracle already owes {debt} of AI-linked debt. The dataset predicts no default. It shows who is waiting for {lab}'s money, how much and what each one already owes. The IT share also counts equipment and software unrelated to AI. Sources: dataset as of 1 December 2026, debt database, Bureau of Economic Analysis."
+    fr: "Lecture : {lab} a promis {promised} à Oracle, {share} de tout ce que les acheteurs du relevé lui promettent, l'équivalent de {ratio} fois sa valeur en Bourse ; Oracle doit déjà {debt} de dette liée à l'IA. Le relevé ne prédit aucun défaut. Il montre qui attend l'argent d'{lab}, pour quel montant et ce que chacun doit déjà. La part de l'informatique compte aussi le matériel et le logiciel sans lien avec l'IA. Sources : relevé au {date}, base de la dette, Bureau of Economic Analysis."
+    en: "Reading: {lab} has promised {promised} to Oracle, {share} of everything the buyers in the dataset promise it, the equivalent of {ratio} times its market value; Oracle already owes {debt} of AI-linked debt. The dataset predicts no default. It shows who is waiting for {lab}'s money, how much and what each one already owes. The IT share also counts equipment and software unrelated to AI. Sources: dataset as of {date}, debt database, Bureau of Economic Analysis."
   # phone: what the bars are; head is the debt column head on one line
   bars:
     fr: "Barres : {head}, par prêteur"
@@ -698,7 +698,7 @@ cascade:
     en: "The debt in default, scenario by scenario"
   b_sub:
     fr: "Dette des entreprises que le choc fait tomber dans l'année, G$, médiane des tirages et étendue de 5 à 95 % ; la dette propre du laboratoire défaillant est donnée à part"
-    en: "Debt of the companies the shock brings down within the year, $B, median of the draws and 5 to 95 % range; the failing lab's own debt is given apart"
+    en: "Debt of the companies the shock brings down within the year, $B, median of the draws and 5 to 95% range; the failing lab's own debt is given apart"
   scen:
     openai:
       fr: "OpenAI cesse de payer"
@@ -707,8 +707,8 @@ cascade:
       fr: "Anthropic cesse de payer"
       en: "Anthropic stops paying"
     both:
-      fr: "les deux cessent de payer"
-      en: "both stop paying"
+      fr: "Les deux laboratoires cessent de payer"
+      en: "Both labs stop paying"
     openai_half:
       fr: "OpenAI paie la moitié"
       en: "OpenAI pays half"

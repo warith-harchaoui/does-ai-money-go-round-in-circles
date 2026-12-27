@@ -33,7 +33,7 @@ repository:
 
 ## What the data says, in one paragraph
 
-The dataset holds <!-- n:flows_companies -->2,700<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,420<!-- /n --> of them current on 27 December 2026. Another <!-- n:flows_states -->390<!-- /n --> flows
+The dataset holds <!-- n:flows_companies -->2,699<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,419<!-- /n --> of them current on 27 December 2026. Another <!-- n:flows_states -->390<!-- /n --> flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->% of the
 $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,700<!-- /n --> billion of current purchases. Two AI labs, OpenAI and Anthropic, account for <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.6<!-- /n -->% of these purchases.
@@ -136,7 +136,7 @@ both. Shares are computed on the number of flows, not on dollars.
 <!-- table:zones -->
 | study zone | flows | published | estimated | not disclosed | source is a filing |
 |---|---|---|---|---|---|
-| United States | 2,005 | 12% | 83% | 5% | 15% |
+| United States | 2,004 | 12% | 83% | 5% | 15% |
 | China | 479 | 18% | 76% | 6% | 37% |
 | Europe | 461 | 10% | 87% | 3% | 14% |
 | Japan | 189 | 25% | 67% | 7% | 23% |
@@ -153,7 +153,7 @@ both. Shares are computed on the number of flows, not on dollars.
 | Russia, Turkey | 3 | 0% | 100% | 0% | 0% |
 | South Asia | 1 | 0% | 100% | 0% | 0% |
 | Africa | 1 | 0% | 100% | 0% | 0% |
-| **all flows** | **2,700** | **13%** | **82%** | **5%** | **20%** |
+| **all flows** | **2,699** | **13%** | **82%** | **5%** | **20%** |
 <!-- /table -->
 
 Read on 27 December 2026 from `data/flows_companies.csv` and `data/nodes.csv`. In numbers of rows, SEC filings are
@@ -166,13 +166,13 @@ GitHub shows every CSV file listed next as a searchable table: click its name to
 
 | table | rows | what it holds |
 |---|---|---|
-| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2,700<!-- /n --> | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
+| [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2,699<!-- /n --> | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
 | [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->390<!-- /n --> | every flow between a government (or a public fund) and a company |
 | [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1,328<!-- /n --> | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
 | [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1,328<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
 | [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2,643<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
-| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->3,090<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
-| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->708<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->3,089<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
+| [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->709<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->2,634<!-- /n --> | archived copies of the sources (Wayback Machine), filled one request at a time |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |
 | [`data/debt/instruments.csv`](data/debt/instruments.csv) | <!-- n:debt_instruments -->413<!-- /n --> | AI-related debt: bonds, loans, data-center vehicles, guarantees, with the exact wording of the source |
