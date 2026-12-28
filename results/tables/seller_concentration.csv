@@ -1,11 +1,11 @@
 ,buyers,sales_bn,hhi,effective_buyers,top_buyer,top_share
-nvidia,117,740.45436,0.165705365155,6.03480761811,openai,0.303867479422
+nvidia,119,741.23736,0.165356532788,6.04753851051,openai,0.303546491504
 broadcom,10,398.345,0.77738480141,1.2863642281,openai,0.878635353776
-microsoft,79,310.770979,0.707708695471,1.41301075767,openai,0.826814655689
+microsoft,81,310.779229,0.707671122443,1.41308577994,openai,0.826792706922
 oracle,14,301.82455,0.987956627385,1.01219018354,openai,0.993954931764
-amazon,47,261.875685,0.454593638274,2.19976681547,openai,0.526967595331
+amazon,51,261.912185,0.454466948759,2.20038003364,openai,0.526894157292
 amd,21,205.42035,0.324274847841,3.08380377528,openai,0.474636519702
-google,85,185.825001,0.470940360597,2.12341112308,anthropic,0.652764694456
+google,88,185.891001,0.470606055524,2.12491953357,anthropic,0.652532932458
 musk,8,157.9676,0.619579259672,1.61399850687,anthropic,0.762814653131
 nscale,3,86.4,0.487472136488,2.0513993009,anthropic,0.516203703704
 tsmc,23,80.7035,0.185766421603,5.38310417659,nvidia,0.289950249989
@@ -24,7 +24,7 @@ micron,4,18.9,0.372903894068,2.68165609399,apple,0.449735449735
 foxconn,5,17.85,0.377947257334,2.64587182628,nvidia,0.560224089636
 groq,3,17.085,0.99008794962,1.01001128272,nvidia,0.995024875622
 intel,7,16.722,0.397050947653,2.51856847568,apple,0.598014591556
-huawei,19,16.4943,0.232079565991,4.30886707207,bytedance,0.345573925538
+huawei,22,16.5538,0.23042051221,4.33989140293,bytedance,0.344331815052
 lam_research,5,14.62,0.210251590217,4.756206595,micron,0.222640218878
 cxmt,6,12.1,0.403948500785,2.47556309296,bytedance,0.578512396694
 wiwynn,3,12.05,0.508686145211,1.96584870536,amazon,0.672199170124
@@ -107,9 +107,9 @@ cloudflare,1,1.24,1,1,openai,1
 ibiden,2,1.24,0.528491155047,1.89217925494,nvidia,0.61935483871
 meta,3,1.235,0.778590044092,1.28437296057,amazon,0.874493927126
 datasection,1,1.2,1,1,tencent,1
+alibaba,17,1.1619,0.229627458537,4.35487988401,minimax,0.344263705999
 holder_construction,1,1.16,1,1,edgecore,1
 talen,1,1.16,1,1,amazon,1
-alibaba,15,1.14465,0.236434389657,4.22950316767,minimax,0.349451797493
 dte_energy,2,1.125,0.512098765432,1.95274831244,oracle,0.577777777778
 nanya_pcb,3,1.125,0.333333333333,3,amd,0.333333333333
 kyec,2,1.114,0.975181225403,1.02545042291,nvidia,0.987432675045
@@ -131,6 +131,7 @@ entergy,1,0.8,1,1,meta,1
 caterpillar,2,0.795,0.629761480954,1.58790276993,joule_capital,0.754716981132
 g42,4,0.795,0.476286539298,2.09957644714,openai,0.503144654088
 wec_energy,2,0.79,0.655103348822,1.52647670295,vantage,0.778481012658
+changjiang_computing,2,0.76,0.501385041551,1.99447513812,china_mobile,0.526315789474
 cipher,2,0.76,0.500086565097,1.99965379955,fluidstack,0.506578947368
 doosan_enerbility,1,0.75,1,1,musk,1
 tract,1,0.75,1,1,nvidia,1
@@ -143,6 +144,7 @@ unimicron,1,0.7,1,1,nvidia,1
 naura,1,0.7,1,1,smic,1
 kokusai_electric,3,0.678,0.364271978142,2.7452015527,samsung,0.473451327434
 samsung_electro_mechanics,8,0.675,0.158628257888,6.30404704255,broadcom,0.22962962963
+proenergy,1,0.665,1,1,crusoe,1
 helsing,1,0.66,1,1,saab,1
 energy_transfer,1,0.65,1,1,oracle,1
 shin_etsu,1,0.65,1,1,tsmc,1
@@ -175,7 +177,6 @@ tokyo_ohka,1,0.508,1,1,tsmc,1
 daeduck_electronics,4,0.505,0.262964415253,3.80279589935,samsung,0.306930693069
 globalwafers,1,0.5,1,1,micron,1
 kairos_power,1,0.5,1,1,google,1
-quanta_services,1,0.5,1,1,aep,1
 bce,4,0.497,0.353707759636,2.82719271137,cerebras,0.402414486922
 onto_innovation,3,0.493,0.341836419817,2.92537582899,tsmc,0.407707910751
 iberdrola,3,0.489,0.654568189327,1.52772471426,amazon,0.787321063395
@@ -212,6 +213,7 @@ volt,1,0.34,1,1,nebius,1
 shenling,18,0.3388,0.0887234478519,11.2709776751,huawei,0.165289256198
 psmc,3,0.3384,0.691934370616,1.44522377044,micron,0.812647754137
 digital_china,1,0.335,1,1,china_mobile,1
+wartsila,1,0.333,1,1,liberty_energy,1
 ls_electric,2,0.331,0.548415950931,1.82343346925,bloom_energy,0.655589123867
 compal,1,0.325,1,1,datasection,1
 dataone,1,0.3225,1,1,nebius,1
@@ -219,6 +221,7 @@ kingsoft_cloud,1,0.32,1,1,xiaomi,1
 micronics_japan,2,0.319,0.579249417753,1.72637204173,samsung,0.699059561129
 ppc,1,0.315,1,1,amazon,1
 unisplendour,4,0.3125,0.29965568,3.33716350713,china_telecom,0.4272
+yotta,4,0.306,0.679918781238,1.47076390239,nvidia,0.816993464052
 resonac,1,0.305,1,1,tsmc,1
 aes_corp,1,0.3,1,1,google,1
 fervo,1,0.3,1,1,google,1
@@ -227,7 +230,6 @@ oklo,1,0.3,1,1,meta,1
 omnia,1,0.3,1,1,bytedance,1
 organo,1,0.3,1,1,tsmc,1
 bitdeer,1,0.295,1,1,volta,1
-yotta,4,0.29375,0.736070258035,1.35856596444,nvidia,0.851063829787
 psk,4,0.286,0.25,4,intel,0.25
 acm_shanghai,3,0.275,0.339795041322,2.94295053897,smic,0.385454545455
 mercor,1,0.275,1,1,openai,1
@@ -257,6 +259,7 @@ hwatsing,2,0.22,0.51652892562,1.936,smic,0.590909090909
 jenoptik,1,0.22,1,1,asml,1
 eugene_technology,2,0.219,0.5,2,samsung,0.5
 siemens_energy,1,0.215,1,1,fermi,1
+insigma_technology,1,0.21,1,1,alibaba,1
 samsung_sds,1,0.21,1,1,samsung,1
 sembcorp,2,0.209,0.500412078478,1.99835304344,equinix,0.514354066986
 clearway,1,0.205,1,1,google,1
@@ -266,12 +269,12 @@ china_state_construction,1,0.2,1,1,china_mobile,1
 engie,1,0.2,1,1,meta,1
 horiba,1,0.2,1,1,lam_research,1
 statkraft,1,0.2,1,1,microsoft,1
+baidu,6,0.19635,0.317977069291,3.14488086272,tencent,0.458365164248
 hume,1,0.19,1,1,google,1
 cfs,1,0.185,1,1,google,1
 chirisa,1,0.185,1,1,coreweave,1
 dapustor,3,0.185,0.415631848064,2.40597539543,google,0.567567567568
 winway,1,0.185,1,1,nvidia,1
-baidu,5,0.18185,0.364349347195,2.74461861315,tencent,0.494913390157
 abb,2,0.18,0.555555555556,1.8,tsmc,0.666666666667
 canon,1,0.175,1,1,tsmc,1
 ddn,1,0.175,1,1,musk,1
@@ -311,9 +314,11 @@ macquarie_technology,1,0.122,1,1,anthropic,1
 aem,1,0.12,1,1,intel,1
 dongjin_semichem,1,0.12,1,1,skhynix,1
 luxshare,1,0.12,1,1,apple,1
+zelestra,1,0.115,1,1,meta,1
 estruxture,1,0.11,1,1,coreweave,1
 lenovo,2,0.11,0.501033057851,1.99587628866,petrobras,0.522727272727
 centec,1,0.1075,1,1,unisplendour,1
+ibm,3,0.1061,0.496464932252,2.01424095648,totalenergies,0.631479736098
 bytedance,5,0.10575,0.474070720789,2.10938992042,li_auto,0.624113475177
 hangzhou_steel,1,0.105,1,1,alibaba,1
 kstar,3,0.1005,0.333333333333,3,china_mobile,0.333333333333
@@ -321,7 +326,6 @@ tekscend_photomask,1,0.1005,1,1,samsung,1
 enel,1,0.1,1,1,meta,1
 serena,1,0.1,1,1,google,1
 stc,1,0.1,1,1,microsoft,1
-ibm,2,0.0995,0.560112118381,1.78535683693,totalenergies,0.673366834171
 soitec,1,0.098,1,1,globalfoundries,1
 afterquery,3,0.096,0.439019097222,2.27780523974,nvidia,0.572916666667
 berkshire_hathaway_energy,1,0.095,1,1,google,1
@@ -376,11 +380,13 @@ ecl,1,0.05125,1,1,lambda,1
 vattenfall,1,0.051,1,1,nscale,1
 air_liquide,1,0.05,1,1,micron,1
 generate_bio,1,0.05,1,1,novartis,1
+hygon,1,0.05,1,1,qi_an_xin,1
 shenzhen_zesum_technology,2,0.05,0.52,1.92307692308,innolight,0.6
 hanmi_semiconductor,2,0.04875,0.530548849441,1.88484057793,skhynix,0.62358974359
 elaser,1,0.048,1,1,oracle,1
 global_switch,1,0.0475,1,1,coreweave,1
 cohere,7,0.0473,0.189018857636,5.29047742912,oracle,0.306553911205
+soluna,1,0.046,1,1,applied_digital,1
 helion,1,0.045,1,1,microsoft,1
 kao_data,1,0.045,1,1,nebius,1
 bulk,1,0.044,1,1,coreweave,1
@@ -389,6 +395,7 @@ bellwether,5,0.0425,0.2,5,foxconn,0.2
 psk_holdings,3,0.0402,0.435666815178,2.29533204082,tsmc,0.594527363184
 robotechnik_intelligent_technology,2,0.04,0.5,2,broadcom,0.5
 schwarz,2,0.04,1,1,cohere,1
+tencent,3,0.0381,0.645497068772,1.54919371191,ke_holdings,0.787401574803
 verne,2,0.0375,0.52,1.92307692308,nscale,0.6
 ark,1,0.0355,1,1,nebius,1
 edf,1,0.035,1,1,data4,1
@@ -396,9 +403,10 @@ vicor,1,0.035,1,1,cerebras,1
 sanil_electric,1,0.034,1,1,bloom_energy,1
 aep,1,0.0335,1,1,amazon,1
 lotte_energy_materials,1,0.0335,1,1,doosan,1
+business_intelligence_of_oriental_nations,1,0.033,1,1,china_telecom,1
 greenergy_data_centers,1,0.033,1,1,nebius,1
 johnson_controls,1,0.033,1,1,tsmc,1
-tencent,2,0.0326,0.85321239038,1.17204111341,ke_holdings,0.920245398773
+mn8_energy,1,0.032,1,1,microsoft,1
 modal,3,0.03165,0.391048918238,2.55722482114,applied_compute,0.505529225908
 nidec,1,0.031,1,1,supermicro,1
 modexus,3,0.0305,0.351787153991,2.84262796028,trane,0.44262295082
@@ -415,6 +423,7 @@ bosch,1,0.0225,1,1,sitime,1
 sensetime,1,0.02165,1,1,hidream,1
 kehua,1,0.021,1,1,tencent,1
 metax,1,0.021,1,1,unisplendour,1
+redwood_materials,1,0.0205,1,1,crusoe,1
 moon_environment_technology,1,0.02,1,1,china_mobile,1
 asmpt,1,0.0195,1,1,skhynix,1
 deutsche_telekom,1,0.0185,1,1,physicsx,1
@@ -447,6 +456,7 @@ digitalocean,1,0.0035,1,1,ideogram,1
 kddi,1,0.0031,1,1,newmo,1
 assemblyai,1,0.00275,1,1,assort_health,1
 meeza,1,0.002,1,1,qai,1
+jinko_power_technology,1,0.0015,1,1,tencent,1
 x_energy,1,0.0012,1,1,amazon,1
 tepco,1,0.00105,1,1,equinix,1
 cloudwalk,1,0.0009,1,1,china_telecom,1

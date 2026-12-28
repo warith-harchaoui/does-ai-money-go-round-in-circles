@@ -11,7 +11,7 @@ C009,estimate,"Other non-inventory purchase obligations were $ 10.6 billion, inc
 C010,press,He found that Nvidia may be giving Oracle “credit support” in one of two ways.,link,confirmed_second_reader,2026-12-21
 C011,estimate,"Other non-inventory purchase obligations were $10.6 billion, including $8.8 billion of multi-year cloud service agreements.",input,confirmed_filing,2026-12-19
 C012,filing,"which has an initial value of $6.3 billion […] NVIDIA is obligated to purchase the residual unsold capacity through April 13, 2032",amount,confirmed_filing,2026-12-19
-C013,estimate,"In January 2026, we entered into a securities purchase agreement with NVIDIA Corporation for a private placement of approximately 23 million shares of our Class A common stock at a purchase price of $87.20 per share, for aggregate gross proceeds of $2.0 billion.",amount,source_upgraded,2026-12-19
+C013,filing,"In January 2026, we entered into a securities purchase agreement with NVIDIA Corporation for a private placement of approximately 23 million shares of our Class A common stock at a purchase price of $87.20 per share, for aggregate gross proceeds of $2.0 billion.",amount,source_upgraded,2026-12-19
 C014,press,"The Jensen Huang-led firm said on Monday it will also invest $1.5 billion in SB Energy, months after a $1 billion investment from OpenAI and SoftBank to expand data center infrastructure.",amount,confirmed_second_reader,2026-12-21
 C015,estimate,"The investment was led by Founders Fund, with participation from new and existing investors, including Fidelity, Long Journey Ventures, Mubadala, NVIDIA, Ribbit Capital, and Valor Equity Partners.",input,confirmed_filing,2026-12-21
 C016,estimate,"Over 10,000 NVIDIANs — across engineering, product, legal, marketing, finance, sales, HR, operations and developer programs — are already using GPT-5.5-powered Codex to achieve, in their words, “mind-blowing” and “life-changing” results.",input,confirmed_filing,2026-12-21
@@ -29,7 +29,7 @@ C027,estimate,"당분기 중 단일 외부고객으로부터의 매출액이 연
 C028,estimate,"UBS projects Nvidia's share of HBM demand will fall from 60 percent this year to 41 percent next year, while AMD's share rises from 7 percent to 13 percent and Google's climbs from 18 percent to 30 percent.",input,confirmed_second_reader,2026-12-21
 C029,estimate,"NVIDIA’s AI platforms pair their GPUs with Arm-based Grace CPUs and Arm-based Bluefield DPUs, and the transition to its Arm-based Vera platform delivering a 6x increase in DPU compute capability over the prior generation.",link,confirmed_filing,2026-12-21
 C031,estimate,"NVIDIA’s SAFE, with a principal amount of $300,000,000, converted into 16,346,160 Series C-3 preferred shares […] NVIDIA subscribed for 23,410,920 Series C-4 preferred shares in the Company at the Series C Subscription Price for an aggregate subscription price of $477,399,382.46",input,source_upgraded,2026-12-19
-C032,estimate,"we sold, in a private placement for aggregate gross proceeds of approximately $2 billion, a pre-funded Class A shares purchase warrant (the “Warrant”), exercisable to purchase an aggregate of 21,065,936 Class A shares",amount,source_upgraded,2026-12-19
+C032,filing,"we sold, in a private placement for aggregate gross proceeds of approximately $2 billion, a pre-funded Class A shares purchase warrant (the “Warrant”), exercisable to purchase an aggregate of 21,065,936 Class A shares",amount,source_upgraded,2026-12-19
 C033,filing,"In August 2026, we entered into a non-exclusive license agreement with Poolside, Inc. and hired certain employees. Total consideration was $ 6.6 billion, of which $ 4.0 billion is payable through November 2027",amount,corrected,2026-12-19
 C034,press,"(Reuters) -Artificial intelligence chip leader Nvidia will invest up to $1 billion in AI startup Poolside, Bloomberg News reported on Thursday.",amount,confirmed_second_reader,2026-12-21
 C035,estimate,"Il inclut la participation d’investisseurs existants : DST Global, Andreessen Horowitz, Bpifrance, General Catalyst, Index Ventures, Lightspeed et NVIDIA.",input,confirmed_filing,2026-12-21
@@ -50,7 +50,7 @@ C049,estimate,"TSMC 20-F 2025 : premier client 19 %, deuxième 17 % du revenu ; 
 C050,estimate,AMD said on Thursday that its newest MI350 Series accelerators are powered by 288GB HBM3E chips from Samsung Electronics,link,not_in_filings,2026-12-19
 C052,estimate,will be using Cohere internally as a customer,link,not_in_filings,2026-12-19
 C053,estimate,"$500 million in new cash from investors including Cisco, AMD and Fujitsu",input,confirmed_second_reader,2026-12-21
-C054,estimate,"Broadcom Inc. (“Broadcom”) would purchase 13,513,513 shares of our Class N common stock for approximately $1.0 billion",amount,confirmed_filing,2026-12-19
+C054,filing,"Broadcom Inc. (“Broadcom”) would purchase 13,513,513 shares of our Class N common stock for approximately $1.0 billion",amount,confirmed_filing,2026-12-19
 C055,estimate,"TSMC 20-F 2025 : premier client 19 %, deuxième 17 % du revenu ; les autres ne sont pas nommés.",input,not_in_filings,2026-12-19
 C056,estimate,"Meanwhile, Google's share is anticipated to surge from 19% in 2026 to 27% in 2027.",input,corrected,2026-12-21
 C057,estimate,"As Newsis reports, the two Korean chipmakers reportedly share Google’s HBM3E orders nearly evenly, each accounting for roughly 50% of supply.",input,confirmed_second_reader,2026-12-21
@@ -59,9 +59,9 @@ C059,estimate,"We also are excited to welcome new investors: Cisco Investments, 
 C060,estimate,"TSMC 20-F 2025 : premier client 19 %, deuxième 17 % du revenu ; les autres ne sont pas nommés.",input,not_in_filings,2026-12-19
 C061,estimate,"United States | 3,151.4 | 1,134.9 | 4,521.8 | 1,361.0 | 4,089.1 | 1,380.4",input,confirmed_filing,2026-12-21
 C062,estimate,"Intel [...] has committed to acquire up to a 15% equity ownership interest at a subscription price of EUR 39.91 per share [...] ASML will first issue new shares equivalent to 9.99% of ASML's issued share capital (the First Issuance), to Intel in exchange for EUR 1.7 billion in cash.",input,source_upgraded,2026-12-19
-C064,estimate,"Intel will inject $253.5 million into the company, which is valued at $65 billion, in exchange for 0.39% stake.",amount,confirmed_second_reader,2026-12-21
+C064,press,"Intel will inject $253.5 million into the company, which is valued at $65 billion, in exchange for 0.39% stake.",amount,confirmed_second_reader,2026-12-21
 C065,press,"As part of the Memorandum of Understanding (“MoU”), Intel and Tata intend to explore manufacturing and packaging of Intel products for local markets at Tata Electronics’ upcoming Fab and OSAT (Outsourced Semiconductor Assembly and Test) facilities, as well as a collaboration for advanced packaging in India.",link,confirmed_filing,2026-12-21
-C066,estimate,"the Company completed the private placement of an aggregate of 313,253,007 shares of its Class N common stock [...] to Advanced Micro Devices, Inc., Broadcom Inc., Google LLC, Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd.",link,confirmed_filing,2026-12-19
+C066,filing,"the Company completed the private placement of an aggregate of 313,253,007 shares of its Class N common stock [...] to Advanced Micro Devices, Inc., Broadcom Inc., Google LLC, Micron Technology, Inc., Microsoft Corporation, NVIDIA Corporation, and TSMC Partners, Ltd.",link,confirmed_filing,2026-12-19
 C067,estimate,"Q3 HBM revenue estimates have risen to $3.7 billion, up from $3.1 billion prior to the results, while full-year projections have increased to $13.2 billion from $11.7 billion.",input,corrected,2026-12-21
 C068,estimate,"Investments in capital expenditures, net(2) were $4.93 billion for the fourth quarter of 2025 and $13.80 billion for the full year of 2025.",input,confirmed_filing,2026-12-21
 C069,estimate,The combined investment by Micron and the 2 government entities over the course of both phases will be up to $2.75 billion.,input,confirmed_filing,2026-12-21
@@ -90,7 +90,7 @@ C092,estimate,Customer A 24 % 67 % 33 % 70 % [...] The customer references of A 
 C093,estimate,Each of the two new buildings is designed to deliver 336 MW of critical IT load,input,confirmed_filing,2026-12-21
 C094,estimate,"Microsoft also shares revenue with OpenAI, kicking back about 20% of the revenues from Bing and Azure OpenAI Service",input,confirmed_second_reader,2026-12-21
 C095,filing,"We have made total funding commitments of $ 13.0 billion related to our investment, of which $ 12.0 billion has been funded as of September 30, 2026.",amount,confirmed_filing,2026-12-19
-C096,estimate,A source tells The Information Microsoft is on track to pay Anthropic more than $2B per year for Copilot.,amount,confirmed_second_reader,2026-12-21
+C096,press,A source tells The Information Microsoft is on track to pay Anthropic more than $2B per year for Copilot.,amount,confirmed_second_reader,2026-12-21
 C097,company_release,"Microsoft Corporation (""Microsoft"") would purchase 13,513,513 shares of our Class N common stock for approximately $1.0 billion",amount,source_upgraded,2026-12-19
 C098,estimate,This increase was primarily due to an increase in advertising revenue of $116 million as advertising spend increased from advertising partners on X and an increase in AI solutions and infrastructure revenue of $465 million. The increase in AI solutions and infrastructure revenue is mainly due to an increase in X and Grok subscription revenue of $365 million and an increase in revenue from data licensing arrangements of $88 million.,input,corrected,2026-12-21
 C099,estimate,"Scale AI raked in $870 million in revenue in 2024, andGoogle spent some $150 million on Scale AI's services last year, sources said.",input,confirmed_second_reader,2026-12-21
@@ -149,7 +149,7 @@ C152,estimate,"revenue generated from sales through CSP marketplaces to customer
 C153,filing,"In March 2026, the Company entered into a financing arrangement, including a note purchase agreement (“Google 2026 NPA”) with Google under which Google purchased 38.6 million shares of the Company’s Series G-2 non-voting redeemable convertible preferred stock for approximately $10.0 billion and will provide up to $30.0 billion of debt and/or equity financing through December 31, 2030, subject to certain conditions.",amount,corrected,2026-12-19
 C154,estimate,"Pursuant to the agreement, the customer has agreed to pay us $920 million per month from October 2026 through June 2029, with capacity ramping up through September at a reduced fee.",amount,corrected,2026-12-19
 C155,filing,"Purchases of securities included our $900 million investment in SpaceX, a space exploration and space transport company, made during January 2015.",amount,source_upgraded,2026-12-19
-C156,estimate,"Google had planned to pay Scale AI about $200 million this year for the human-labeled training data that is crucial for developing technology, including the sophisticated AI models that power Gemini, its ChatGPT competitor, one of the sources said.",amount,confirmed_second_reader,2026-12-21
+C156,press,"Google had planned to pay Scale AI about $200 million this year for the human-labeled training data that is crucial for developing technology, including the sophisticated AI models that power Gemini, its ChatGPT competitor, one of the sources said.",amount,confirmed_second_reader,2026-12-21
 C157,estimate,"along with new strategic investors Amazon Web Services (AWS), CapitalG and Salesforce Ventures",link,not_in_filings,2026-12-19
 C158,estimate,Google is expected to ship 3.325 million TPUs in 2026,input,corrected,2026-12-21
 C159,estimate,plusieurs dizaines de billions de wons,input,not_in_filings,2026-12-19
@@ -165,7 +165,7 @@ C169,other,"The initial phase was expected to deliver 250MW of capacity under a 
 C170,estimate,"The solution, leveraging purpose-built HPE Juniper Networking hardware and software along with Broadcom’s Tomahawk 6 networking chip, is based on the open Ultra Accelerator Link over Ethernet (UALoE) standard and capable of supporting the traffic from trillion parameter model training, high inference throughput, and massive model sizes.",link,confirmed_filing,2026-12-21
 C171,estimate,Research by the trade press subsequently revealed that only 110 million euros of the total volume was genuine equity financing.,input,confirmed_second_reader,2026-12-21
 C172,estimate,"Independently recognized: a Gartner Magic Quadrant Visionary, #1 for inference speed on Artificial Analysis, and an NVIDIA Exemplar Cloud.",link,confirmed_filing,2026-12-21
-C173,estimate,"Crusoe plans to purchase about 13,000 AMD Instinct MI355X chips and use a liquid cooling system.",amount,confirmed_second_reader,2026-12-21
+C173,press,"Crusoe plans to purchase about 13,000 AMD Instinct MI355X chips and use a liquid cooling system.",amount,confirmed_second_reader,2026-12-21
 C174,estimate,"The funding round was supported by Astra Capital Management, Citadel, Dell, Jane Street, Lenovo, Linden Advisors, Nokia, NVIDIA, and Point72.",input,confirmed_second_reader,2026-12-21
 C175,estimate,"We are also expanding our long standing collaboration with NVIDIA, including the use of 3 GW of dedicated inference capacity and 2 GW of training on Vera Rubin systems.",input,confirmed_filing,2026-12-21
 C176,estimate,"full vesting for the 160 million shares contingent upon Warrantholder, its affiliates or Authorized Purchasers purchasing six (6) gigawatts of AMD Instinct GPU products",input,confirmed_filing,2026-12-19
@@ -180,7 +180,7 @@ C186,filing,"As part of the Commercial Agreement, the Company issued 8,750,000 s
 C187,estimate,OpenAI signs 1.2 GW data center lease for initial data center buildout,input,confirmed_filing,2026-12-21
 C188,company_release,"To support the partnership and as demand for AI compute accelerates, OpenAI and SoftBank Group are each investing $500 million into SB Energy.",amount,confirmed_filing,2026-12-21
 C189,estimate,"Anthropic has revoked OpenAI’s access to its Claude family of AI models, according to a report in Wired.",link,confirmed_second_reader,2026-12-21
-C190,estimate,Musk signed a licensing agreement with OpenAI to provide Twitter data,input,confirmed_second_reader,2026-12-21
+C190,company_release,Musk signed a licensing agreement with OpenAI to provide Twitter data,input,confirmed_second_reader,2026-12-21
 C191,estimate,"Scale AI raked in $870 million in revenue in 2024, andGoogle spent some $150 million on Scale AI's services last year, sources said.",input,confirmed_second_reader,2026-12-21
 C192,estimate,"OpenAI has run 3,504 Facebook and Instagram ads since May 2025, and 1,418 are live right now.",input,confirmed_second_reader,2026-12-21
 C193,estimate,"Worldwide, consumers spent an estimated $2.48 billion in the ChatGPT mobile app in 2025",input,confirmed_second_reader,2026-12-21
@@ -198,7 +198,7 @@ C206,filing,"In March 2026, we entered into a CSP hosting agreement with Google,
 C207,estimate,Customer A 24 % 67 % 33 % 70 % Customer B 30 % * 26 % *,input,not_in_filings,2026-12-19
 C208,estimate,"All evaluations involved public models over a public developer API, and because of this, many of our findings will not translate into behavior observed in the ChatGPT product",link,confirmed_filing,2026-12-21
 C209,filing,"Under the SpaceXAI Arrangements, we agreed to spend an aggregate of up to $120.5 billion over terms extending into 2029, consisting of approximately $3.1 billion in the aggregate per month once all capacity has been delivered, which we expect in December 2026",amount,confirmed_filing,2026-12-19
-C210,estimate,Anthropic is in very preliminary talks to lease computing power from Meta in a deal worth about $10 billion,input,confirmed_second_reader,2026-12-21
+C210,press,Anthropic is in very preliminary talks to lease computing power from Meta in a deal worth about $10 billion,input,confirmed_second_reader,2026-12-21
 C211,estimate,"Under the Nscale Services Agreements, we agreed to spend an aggregate of up to approximately $44.6 billion over terms extending into 2033, with fees accruing only as capacity is delivered to and accepted by us.",amount,confirmed_filing,2026-12-19
 C212,company_release,"we have entered into a colocation and services agreement with Fluidstack USA I Inc. (“Fluidstack”), under which Fluidstack provides data center development and operations services to us.",link,not_in_filings,2026-12-19
 C213,estimate,"Compute capacity provided includes approximately 325,000 NVIDIA GPUs",input,not_in_filings,2026-12-19
@@ -229,13 +229,13 @@ C238,company_release,We're excited to announce a collaboration with Cerebras and
 C239,estimate,"Hyperscaler AI infrastructure orders were $9.3 billion in FY26, which includes $4 billion in orders in Q4.",input,confirmed_second_reader,2026-12-21
 C240,estimate,Meta is spending hundreds of millions of dollars a year buying access to AI models through Microsoft's cloud.,input,confirmed_second_reader,2026-12-21
 C241,estimate,Meta has signed an agreement to deploy AWS Graviton processors at scale,link,not_in_filings,2026-12-19
-C242,estimate,"(Reuters) -Oracle is in talks with Meta for a multi-year cloud computing deal worth about $20 billion, underscoring the social media giant's drive to secure faster access to computing power, a person familiar with the matter told Reuters on Friday.",amount,confirmed_second_reader,2026-12-21
+C242,press,"(Reuters) -Oracle is in talks with Meta for a multi-year cloud computing deal worth about $20 billion, underscoring the social media giant's drive to secure faster access to computing power, a person familiar with the matter told Reuters on Friday.",amount,confirmed_second_reader,2026-12-21
 C243,press,"Google has struck a six-year cloud computing deal with Meta Platforms worth more than $10 billion, a source familiar with the matter told Reuters on Thursday, the search giant's second big agreement recently after one with OpenAI.",amount,confirmed_second_reader,2026-12-21
 C244,estimate,"Meta has initially committed to pay the Company up to approximately $14.2 billion through December 14, 2031 (8-K) ; Meta Platforms, Inc. (""Meta"") initially committed to pay us up to approximately $21.0 billion (10-Q)",amount,corrected,2026-12-19
 C245,estimate,Meta has placed strict limits on how engineers in its applied AI division use Anthropic's Claude Code and OpenAI's Codex,link,confirmed_second_reader,2026-12-21
 C246,estimate,"It is still spending hundreds of millions of dollars a month with the company, two people told the paper.",input,confirmed_second_reader,2026-12-21
-C247,estimate,The battery storage portion alone estimated to represent roughly US$200 million worth of Tesla Energy products.,amount,confirmed_second_reader,2026-12-21
-C248,estimate,Meta plans to pay Scale AI no less than $450M per year for five years for its AI products,input,confirmed_second_reader,2026-12-21
+C247,press,The battery storage portion alone estimated to represent roughly US$200 million worth of Tesla Energy products.,amount,confirmed_second_reader,2026-12-21
+C248,company_release,Meta plans to pay Scale AI no less than $450M per year for five years for its AI products,input,confirmed_second_reader,2026-12-21
 C249,estimate,"In June 2025, we completed an investment in Scale AI by acquiring a non-voting minority of its outstanding equity. Out of the total consideration, $ 13.79 billion was included in non-marketable equity investments",amount,source_upgraded,2026-12-19
 C250,estimate,has confirmed that it has closed a previously announced $10 billion in Series J equity financing at a $62 billion valuation.,input,confirmed_second_reader,2026-12-21
 C251,estimate,"Customer response to the Arm AGI CPU is already strong, with more than $2 billion of customer demand across FYE27 and FYE28 – more than double what was stated at Arm Everywhere.",input,source_upgraded,2026-12-21
@@ -243,7 +243,7 @@ C252,estimate,"customers such as Meta, Poolside, Blackforest Labs",link,not_in_f
 C253,filing,"Under the five-year agreement, Nebius will provide $12 billion of dedicated capacity [...] Meta has committed to purchase additional available compute capacity [...] up to a total of $15 billion over a five-year period ; The Order has a total contract value of approximately $2.9 billion (6-K, 12/11/2025)",amount,corrected,2026-12-19
 C254,press,"As part of the deal, Meta will commit $35 million to the German startup in the first year and $105 million in the second year, according to a person familiar with the matter, who spoke on condition of anonymity as the information is not public.",amount,confirmed_second_reader,2026-12-21
 C255,estimate,Reliance said the 168-megawatt facility will be ready within two years and can be expanded over time.,input,confirmed_second_reader,2026-12-21
-C256,estimate,"(approximately $100 million) under a 70/30 ownership split, respectively.",input,confirmed_second_reader,2026-12-21
+C256,press,"(approximately $100 million) under a 70/30 ownership split, respectively.",input,confirmed_second_reader,2026-12-21
 C257,estimate,"As reported by Investor's Business Daily , Loop Capital analyst Ananda Baruah said that the company's order represents around 250 servers sold at $3.7m to $4m each.",input,confirmed_second_reader,2026-12-21
 C258,company_release,AMD (NASDAQ: AMD) today announced availability of the new AMD Radeon™ PRO W6000X series GPUs for Mac Pro.,link,confirmed_filing,2026-12-21
 C259,estimate,Apple is working with semiconductor company Broadcom on its first server chip designed to handle AI applications.,link,confirmed_second_reader,2026-12-21
@@ -251,7 +251,7 @@ C260,estimate,"According to the BofA analyst, the partnership could ultimately d
 C261,estimate,"Enterprise and financials recorded at 32%, while AI and specialty providers, which now includes Apple, Oracle, and their initiatives, as well as emerging Neo Cloud, performed strongly at 20%.",input,confirmed_second_reader,2026-12-21
 C262,press,"The document doesn’t reveal anything about the change of cloud service provider, but the last update of the iOS Security Guide, in March 2017, still had Microsoft Azure listed alongside AWS.",link,confirmed_second_reader,2026-12-21
 C263,estimate,"In the past few months, Apple signed an agreement that includes a commitment to spend at least $1.5 billion on AWS over the course of five years, a source said.",amount,confirmed_second_reader,2026-12-21
-C264,estimate,"Apple is planning to use an AI model designed by Google to power the smarter version of Siri that's coming out in 2026, and the technology is going to cost Apple approximately $1 billion per year",input,confirmed_second_reader,2026-12-21
+C264,press,"Apple is planning to use an AI model designed by Google to power the smarter version of Siri that's coming out in 2026, and the technology is going to cost Apple approximately $1 billion per year",input,confirmed_second_reader,2026-12-21
 C265,estimate,"As reported by Investor's Business Daily , Loop Capital analyst Ananda Baruah said that the company's order represents around 250 servers sold at $3.7m to $4m each.",input,confirmed_second_reader,2026-12-21
 C266,estimate,"As reported by Investor's Business Daily , Loop Capital analyst Ananda Baruah said that the company's order represents around 250 servers sold at $3.7m to $4m each.",input,confirmed_second_reader,2026-12-21
 C267,press,"(Reuters) -Apple has left negotiations to participate in an OpenAI funding round expected to raise about $6.5 billion, the Wall Street Journal said on Friday.",link,confirmed_second_reader,2026-12-21
@@ -269,13 +269,13 @@ C279,company_release,"as part of a seven-year, $2.5 billion partnership agreemen
 C280,estimate,totalOfferingAmount 3901017922 ; totalAmountSold 3108543889 ; totalNumberAlreadyInvested 108,input,not_in_filings,2026-12-19
 C281,estimate,"similar to the one Databricks reached with Anthropic earlier this year, setting a revenue target of $100 million over five years.",input,corrected,2026-12-21
 C282,estimate,Salesforce is deploying Claude Code across its global engineering organization to augment developer workflows and increase productivity.,link,confirmed_filing,2026-12-21
-C283,estimate,including the Company’s investment in Anthropic which represented approximately $5.1 billion of the total strategic investments portfolio.,input,not_in_filings,2026-12-19
+C283,company_release,including the Company’s investment in Anthropic which represented approximately $5.1 billion of the total strategic investments portfolio.,input,not_in_filings,2026-12-19
 C284,estimate,"along with new strategic investors Amazon Web Services (AWS), CapitalG and Salesforce Ventures",link,source_upgraded,2026-12-19
 C285,estimate,"The €385 million round was led by Andreessen-Horowitz with LightSpeed Ventures, Salesforce, and Motier Ventures, the Parisian family office of the owners of the Galeries Lafayette Group participating.",input,confirmed_second_reader,2026-12-21
 C286,estimate,"That’s why today, we're excited to announce our Series B of $300M at a $3.25B post-money valuation.",input,confirmed_filing,2026-12-21
 C287,estimate,Cohere's latest $500 million raise at a $6.8 billion valuation,input,confirmed_filing,2026-12-21
 C288,estimate,Databricks and Microsoft expand partnership to help enterprises bring business context to enterprise AI (23/07/2026),link,not_in_filings,2026-12-19
-C289,estimate,"In October, Databricks and AWS “strengthened” their partnership, with Databricks consuming more than $1 billion this year on various AWS services to support its customers, which we presume also includes AWS capacity used by its customers, who we presume largely deploy their storage and compute on the Amazon cloud.",input,confirmed_second_reader,2026-12-21
+C289,press,"In October, Databricks and AWS “strengthened” their partnership, with Databricks consuming more than $1 billion this year on various AWS services to support its customers, which we presume also includes AWS capacity used by its customers, who we presume largely deploy their storage and compute on the Amazon cloud.",input,confirmed_second_reader,2026-12-21
 C290,estimate,Databricks Announces Strategic AI Partnership with Google Cloud to Bring Gemini Models Natively to the Data Intelligence Platform (12/06/2025),link,not_in_filings,2026-12-19
 C291,estimate,"Key customers of Crusoe today include Microsoft, Sony, Databricks, Codeium, Together AI, Luma AI, and Playground AI",link,confirmed_second_reader,2026-12-21
 C292,company_release,"This collaboration unites two of the world's most impactful technology companies, with a $100 million partnership",amount,source_upgraded,2026-12-19
@@ -283,13 +283,13 @@ C293,estimate,are expected to jointly generate $100 million in revenue over a fi
 C294,estimate,"As part of the partnership, Microsoft is investing €15 million ($16.3 million at today's exchange rate) in the French startup.",input,confirmed_second_reader,2026-12-21
 C295,estimate,Partnered with Palantir to bring sovereign AI intelligence and NVIDIA Nemotron™ open models to critical supply chains.,link,confirmed_filing,2026-12-19
 C296,estimate,"We rely on the technology, infrastructure, and software applications [...] of certain third parties, such as AWS and Microsoft Azure",link,confirmed_filing,2026-12-19
-C297,estimate,"Under one of its third-party cloud services agreements, as amended, the Company has committed to spend at least $ 1.95 billion over ten contract years through September 30, 2033",input,confirmed_filing,2026-12-19
+C297,filing,"Under one of its third-party cloud services agreements, as amended, the Company has committed to spend at least $ 1.95 billion over ten contract years through September 30, 2033",input,confirmed_filing,2026-12-19
 C298,estimate,"Palantir will move Foundry workloads to Oracle Cloud Infrastructure,",link,not_in_filings,2026-12-19
 C299,estimate,"Now, we're expanding this commitment by adding support for Palantir's FedStart platform, so public sector customers can utilize software and applications on Google Cloud’s accredited infrastructure through the Palantir FedStart platform.",link,confirmed_filing,2026-12-21
 C300,estimate,Anthropic on Thursday said it is teaming up with data analytics firm Palantir and Amazon Web Services (AWS) to provide U.S. intelligence and defense agencies access to Anthropic's Claude family of AI models.,link,confirmed_second_reader,2026-12-21
 C301,estimate,TechCrunch has learned that Palantir is also a Cohere partner.,link,confirmed_second_reader,2026-12-21
 C302,estimate,"With accelerated computing, 350 NVIDIA H100 systems can now replace 40,000 CPU systems, accelerating production time, while reducing costs, space and power.",input,confirmed_filing,2026-12-21
-C303,estimate,"TSMC Partners, Ltd. (“TSMC”) would purchase 6,756,756 shares of our Class N common stock for approximately $500 million",amount,confirmed_filing,2026-12-19
+C303,filing,"TSMC Partners, Ltd. (“TSMC”) would purchase 6,756,756 shares of our Class N common stock for approximately $500 million",amount,confirmed_filing,2026-12-19
 C304,estimate,"Total net sales to our largest customer amounted to €7,796.7 million , or 23.9% of total net sales in 2025",amount,confirmed_filing,2026-12-19
 C305,estimate,"ASML Holding NV announces today that TSMC has joined its Customer Co-Investment Program for Innovation, committing to invest EUR 276 million in research and development of next-generation lithography technologies, which include Extreme Ultraviolet (EUV) lithography technology and 450-millimeter lithography tools, over the next five years as well as EUR 838 million in a 5% ASML equity stake.",amount,corrected,2026-12-21
 C308,press,"Foxconn said on Friday that a US$1.4 billion supercomputing centre it is building with Nvidia will be ready by the first half of 2026, and when complete will be Taiwan's largest advanced GPU cluster.",amount,confirmed_second_reader,2026-12-21
@@ -308,7 +308,7 @@ C321,estimate,"In addition, AI is becoming increasingly vital for ASML, as evide
 C322,filing,"Net cash used in investing activities increased by €1,168.5 million compared to 2024, primarily due to the €1,302.2 million investment in Mistral in 2025.",amount,confirmed_filing,2026-12-19
 C323,estimate,"to bring approximately 200,000 Nvidia GB300 GPUs to three data centers in Europe and one in the U.S.",input,confirmed_second_reader,2026-12-21
 C324,estimate,"Supermicro AS-4124GQ-TNMI, AMD EPYC 7713 64C 3.7GHz, AMD Instinct MI250X, Ethernet, 4x 200Gb/s, Rocky Linux 8.9",input,corrected,2026-12-21
-C325,estimate,"As of September 4, 2026, we have entered into 40 payment schedules, of which 40 have been fully executed, incurring an aggregate initial-term rent of approximately $2.54 billion, including combined financing charges of approximately $34.8 million.",amount,corrected,2026-12-19
+C325,filing,"As of September 4, 2026, we have entered into 40 payment schedules, of which 40 have been fully executed, incurring an aggregate initial-term rent of approximately $2.54 billion, including combined financing charges of approximately $34.8 million.",amount,corrected,2026-12-19
 C326,estimate,"This is reflected in its work with Nscale, an AI infrastructure provider building a new AI factory in Iceland to support scalable and sustainable AI deployment. Nscale selected Lenovo and NVIDIA to help deploy the site",link,source_upgraded,2026-12-19
 C327,company_release,"To expand infrastructure in lockstep with industry needs, Fluidstack worked with Macquarie to secure financing for additional NVIDIA GPUs (graphic processing units), a central component powering the infrastructure it builds and manages.",link,source_upgraded,2026-12-22
 C328,estimate,grappes de plusieurs milliers de GPU,input,not_in_filings,2026-12-19
@@ -360,7 +360,7 @@ C373,estimate,"Konzern-Gewinn- und Verlustrechnung für 2025 … 1. Umsatzerlös
 C374,estimate,Aleph Alpha zufolge beläuft sich die Summe der Direkt-Investitionen auf 110 Mill. Euro.,input,confirmed_second_reader,2026-12-21
 C375,estimate,"China | 7,251.8 | 48.6 | 10,195.1 | 72.7 | 9,519.7 | 70.9",input,confirmed_filing,2026-12-21
 C376,press,"Intel has carried a license to ship laptop central processors to Huawei since 2020, while Qualcomm received a license for selling older 4G chips to handsets the same year.",link,confirmed_second_reader,2026-12-21
-C377,estimate,"This was a violation of export controls and Huawei ended up receiving more than 2.9M Ascend die, which can be used for both 910B and 910C.",input,confirmed_second_reader,2026-12-21
+C377,press,"This was a violation of export controls and Huawei ended up receiving more than 2.9M Ascend die, which can be used for both 910B and 910C.",input,confirmed_second_reader,2026-12-21
 C378,estimate,"The company had built up a large stockpile of HBM stacks — approximately 11.7 million units, with 7 million of those shipped in just one month by Samsung before U.S. export restrictions on HBM2E (and more advanced) were enforced in late 2024.",input,confirmed_second_reader,2026-12-21
 C379,estimate,报告期各期，发行人主营业务中向前五大客户合计销售额占当期主营业务收入的比例分别为 74.12%、67.30%和 68.08%，直接客户主要为半导体行业知名经销商，终端客户主要为服务器、移动设备、个人电脑等下游应用领域的大型厂商，包括阿里云、字节跳动、腾讯、联想、小米、传音、荣耀、OPPO、vivo 等。,input,not_in_filings,2026-12-19
 C380,estimate,"其中，本公司对华为海思终端智能处理器 IP 授权业务的销售金额为 771.27 万元、11,425.64 万元和 6,365.80 万元",amount,corrected,2026-12-19
@@ -369,7 +369,7 @@ C382,estimate,"The analysts also estimate that Cambricon can get 25 – 30 thous
 C383,estimate,reporting 2025 capex hit $8.1 billion—above early-year guidance—fueled by strong customer demand,input,confirmed_second_reader,2026-12-21
 C384,estimate,"The funding round was supported by Astra Capital Management, Citadel, Dell, Jane Street, Lenovo, Linden Advisors, Nokia, NVIDIA, and Point72.",input,confirmed_second_reader,2026-12-21
 C385,estimate,报告期各期，发行人主营业务中向前五大客户合计销售额占当期主营业务收入的比例分别为 74.12%、67.30%和 68.08%，直接客户主要为半导体行业知名经销商，终端客户主要为服务器、移动设备、个人电脑等下游应用领域的大型厂商，包括阿里云、字节跳动、腾讯、联想、小米、传音、荣耀、OPPO、vivo 等。,input,source_upgraded,2026-12-19
-C386,estimate,"The Company, Dr. Liu and Dr. Tang entered into convertible note agreements respectively with Lenovo Venture Capital on February 7, 2025…in the principal amount of RMB100 million",amount,confirmed_filing,2026-12-19
+C386,filing,"The Company, Dr. Liu and Dr. Tang entered into convertible note agreements respectively with Lenovo Venture Capital on February 7, 2025…in the principal amount of RMB100 million",amount,confirmed_filing,2026-12-19
 C387,estimate,"After experimentation with models with clusters of thousands of GPUs, High Flyer made an investment in 10,000 A100 GPUs in 2021 before any export restrictions.",input,confirmed_second_reader,2026-12-21
 C388,estimate,"DeepSeek plans to deploy at least 160,000 Huawei Ascend 950DT accelerators at a data center it is building in Inner Mongolia, according to people familiar with the matter.",input,confirmed_second_reader,2026-12-21
 C389,estimate,"Chinese AI champion Moonshot has a computing power agreement with Alibaba Group Holding Ltd. for the use of around 20,000 Nvidia Corp. chips, underscoring China’s continued reliance on Western semiconductors to fuel its AI development, according to people with knowledge of the companies’ operations.",input,confirmed_second_reader,2026-12-21
@@ -380,12 +380,12 @@ C394,press,spend more than $1bn a year on Microsoft's AI and cloud services,amou
 C395,estimate,"in April 2024, the U.S. President signed into law a bill that will make it unlawful to provide internet hosting services to TikTok",link,not_in_filings,2026-12-19
 C396,press,"Should the pair reach a deal, the customized chip would be made by Taiwan Semiconductor Manufacturing Co., Reuters reported.",link,confirmed_second_reader,2026-12-21
 C397,press,报告期各期，发行人主营业务中向前五大客户合计销售额占当期主营业务收入的比例分别为 74.12%、67.30%和 68.08%，直接客户主要为半导体行业知名经销商，终端客户主要为服务器、移动设备、个人电脑等下游应用领域的大型厂商，包括阿里云、字节跳动、腾讯、联想、小米、传音、荣耀、OPPO、vivo 等。,link,not_in_filings,2026-12-19
-C398,estimate,"Chinese tech giant ByteDance is reportedly planning to purchase more than RMB 40 billion ($5.6 billion) worth of Huawei’s Ascend AI chips in 2026, a sharp increase from nearly zero procurement this year.",amount,confirmed_second_reader,2026-12-21
+C398,press,"Chinese tech giant ByteDance is reportedly planning to purchase more than RMB 40 billion ($5.6 billion) worth of Huawei’s Ascend AI chips in 2026, a sharp increase from nearly zero procurement this year.",amount,confirmed_second_reader,2026-12-21
 C399,estimate,"第一、二、四、五名客户销售额分别为 170,305.04 万元、140,098.22 万元、76,355.15 万元、65,459.42 万元。",amount,source_upgraded,2026-12-19
 C400,estimate,"Alibaba Cloud reported about $2.61 billion in revenue for the quarter, representing 37 percent growth year over year",input,confirmed_second_reader,2026-12-21
 C401,estimate,此前有调研纪要称其全年营收预计在50亿元左右，较2024年的20亿元大幅增长。,input,confirmed_second_reader,2026-12-21
 C402,estimate,"ByteDance and Tencent each took delivery of roughly 10,000 units in recent weeks, with several other domestic tech firms slated for similar allocations.",input,confirmed_second_reader,2026-12-21
-C403,estimate,"The deal, signed this year, is worth about $7bn, and Tencent is paying about 30% upfront, Zijing Wu reported.",input,confirmed_second_reader,2026-12-21
+C403,press,"The deal, signed this year, is worth about $7bn, and Tencent is paying about 30% upfront, Zijing Wu reported.",input,confirmed_second_reader,2026-12-21
 C404,filing,"The 8,167,544 shares of Issuer common stock were acquired by the reporting persons in a registered offering of common stock by the Issuer on March 17, 2017 and through open market purchases, for an aggregate purchase price of $1,777,842,836 (including commission).",input,confirmed_filing,2026-12-19
 C405,press,终端客户主要为服务器、移动设备、个人电脑等下游应用领域的大型厂商，包括阿里云、字节跳动、腾讯、联想、小米……,link,not_in_filings,2026-12-19
 C406,estimate,"北京峰益 90,131.42 1.50 90,131.42 1.35",link,not_in_filings,2026-12-19
@@ -393,8 +393,8 @@ C407,estimate,"Huawei planned to ship around 750,000 units of the 950PR this yea
 C408,press,"It has supplied servers to Baidu, Tencent and Alibaba, which are building mega data centers in China.",link,confirmed_second_reader,2026-12-21
 C409,estimate,"Investors include Tencent (10B yuan), CATL (5B yuan), NetEase, and JD.com; founder Liang Wenfeng contributed 20B yuan.",amount,confirmed_second_reader,2026-12-21
 C410,estimate,The over $300 million funding values the Beijing-based startup at $3.3 billion,input,confirmed_second_reader,2026-12-21
-C411,estimate,"Image Frame Investment (HK) Limited … 7,232,084 … 2.58%; Image Frame … is a wholly owned subsidiary of Tencent Holdings Limited",input,confirmed_filing,2026-12-19
-C412,estimate,"Guangxi Tencent Venture Capital Co., Ltd. … (“Tencent Investment”) 694,854 200,000,000",amount,confirmed_filing,2026-12-19
+C411,filing,"Image Frame Investment (HK) Limited … 7,232,084 … 2.58%; Image Frame … is a wholly owned subsidiary of Tencent Holdings Limited",input,confirmed_filing,2026-12-19
+C412,filing,"Guangxi Tencent Venture Capital Co., Ltd. … (“Tencent Investment”) 694,854 200,000,000",amount,confirmed_filing,2026-12-19
 C413,estimate,"Tencent, Xiaomi Invested in TikTok's Parent, ByteDance",link,confirmed_second_reader,2026-12-21
 C414,filing,"for US$214.7 million in cash to us, we issued a total of 351,678,637 ordinary shares to Huang River Investment Limited, a wholly-owned subsidiary of Tencent, representing 15%",amount,source_upgraded,2026-12-19
 C415,estimate,raised $700m yesterday in a series D round featuring internet company Tencent.,input,confirmed_second_reader,2026-12-21
@@ -406,7 +406,7 @@ C420,estimate,"On May 27, SAP and Alibaba Group announced an extension of their 
 C421,estimate,报告期各期，发行人主营业务中向前五大客户合计销售额占当期主营业务收入的比例分别为 74.12%、67.30%和 68.08%，直接客户主要为半导体行业知名经销商，终端客户主要为服务器、移动设备、个人电脑等下游应用领域的大型厂商，包括阿里云、字节跳动、腾讯、联想、小米、传音、荣耀、OPPO、vivo 等。,input,source_upgraded,2026-12-19
 C422,estimate,"2025 年 6 月 24 日，长鑫科技召开 2025 年第一次临时股东大会……本次增资投资者的增资情况如下：1 阿里云计算 610,000.00 231,920.20",amount,source_upgraded,2026-12-19
 C423,estimate,"Huawei planned to ship around 750,000 units of the 950PR this year, with mass production beginning in April and full-scale shipments starting in the second half of 2026, according to people familiar with the plans.",input,confirmed_second_reader,2026-12-21
-C425,estimate,"阿里创投出资 10,000.00 万元，其中 2.35006 万元计入公司的注册资本；阿里创投出资 4,995.520833 万元，其中 0.51777 万元计入公司的注册资本",amount,corrected,2026-12-19
+C425,filing,"阿里创投出资 10,000.00 万元，其中 2.35006 万元计入公司的注册资本；阿里创投出资 4,995.520833 万元，其中 0.51777 万元计入公司的注册资本",amount,corrected,2026-12-19
 C426,estimate,从整体情况来看，华为以81.2万块的出货量排名第二，阿里巴巴平头哥以26.5万块的出货量排名第三，AMD排第四，出货量16万块。,input,confirmed_second_reader,2026-12-21
 C427,press,"It has supplied servers to Baidu, Tencent and Alibaba, which are building mega data centers in China.",link,confirmed_second_reader,2026-12-21
 C428,company_release,"During the fiscal year 2024, we invested a total of approximately US$0.8 billion for an approximately 36% equity interest, representing a preferred stock investment in Moonshot.",amount,confirmed_filing,2026-12-19
@@ -414,19 +414,19 @@ C429,estimate,"Alisoft China was interested in approximately 15.66% of our Compa
 C430,estimate,"Duoxiang Network is a limited company incorporated under the laws of the PRC, which is wholly owned by Hangzhou Zhenxi Investment Management Co., Ltd. … owned by each of Zheng Junfang (鄭俊芳), Wu Zeming (吳澤明), Jiang Fang (蔣芳) and Shao Xiaofeng (邵曉鋒) as to 25%, respectively. Each of Duoxiang Network and its ultimate beneficial owners is an Independent Third Party.",link,source_upgraded,2026-12-19
 C431,estimate,"Alibaba and Ant Financial would each provide $200m for the company, having previously partnered for a high-profile investment in online food delivery platform Ele.me.",amount,confirmed_second_reader,2026-12-21
 C432,estimate,"JD's Oxygen AI Item Center processes hundreds of millions of item updates per day on Huawei Ascend NPUs, serving over 700 million active users.",link,confirmed_second_reader,2026-12-21
-C433,estimate,"JD.com, NetEase and IDG Capital each contributed 3 billion RMB",amount,confirmed_second_reader,2026-12-21
+C433,press,"JD.com, NetEase and IDG Capital each contributed 3 billion RMB",amount,confirmed_second_reader,2026-12-21
 C434,estimate,DiDi will use NVIDIA® GPUs in the data center for training machine learning algorithms and NVIDIA DRIVE™ for inference on its Level 4 autonomous driving vehicles.,link,confirmed_filing,2026-12-21
 C435,estimate,"Neither Alibaba nor Baidu has fully abandoned Nvidia, the report said, with both companies using Nvidia chips to develop their most cutting-edge models.",link,confirmed_second_reader,2026-12-21
 C436,estimate,TSMC currently makes AI processors for chip giants like Alibaba and Baidu (which are mentioned specifically in the FT report) that produce their custom processors (such as Kunlun and Kunlun II) at TSMC.,link,confirmed_second_reader,2026-12-21
 C437,estimate,"Baidu KUNLUN chip is built on the company’s advanced XPU, a home-grown neural processor architecture for cloud, edge, and AI, as well as Samsung’s 14-nanometer (nm) process technology with its I-Cube™ (Interposer-Cube) package solution.",link,confirmed_filing,2026-12-21
-C438,estimate,The second person said that the order’s total value was approximately 450 million yuan (US$61.83 million) and that Huawei was to deliver all of the chips by the end of this year.,amount,confirmed_second_reader,2026-12-21
+C438,press,The second person said that the order’s total value was approximately 450 million yuan (US$61.83 million) and that Huawei was to deliver all of the chips by the end of this year.,amount,confirmed_second_reader,2026-12-21
 C439,estimate,单看国内企业的排名，华为的出货量占国内企业总出货量近一半，昆仑芯与寒武纪并列第三，均为11.6万块，海光、沐曦、天数智芯的市场份额分别为5%、4%、3%。,input,confirmed_second_reader,2026-12-21
 C440,press,"It has supplied servers to Baidu, Tencent and Alibaba, which are building mega data centers in China.",link,confirmed_second_reader,2026-12-21
 C441,estimate,12月26日，界面新闻独家获悉，小米正在着手搭建自己的GPU万卡集群，将对AI大模型大力投入。小米大模型团队在成立时已有6500张GPU资源。,input,confirmed_second_reader,2026-12-21
 C442,estimate,雷军公布数据：小米玄戒 O1 芯片已经出货超过一百万颗。,input,confirmed_second_reader,2026-12-21
 C443,estimate,雷军公布数据：小米玄戒 O1 芯片已经出货超过一百万颗。,input,confirmed_second_reader,2026-12-21
 C444,estimate,报告期各期，发行人主营业务中向前五大客户合计销售额占当期主营业务收入的比例分别为 74.12%、67.30%和 68.08%，直接客户主要为半导体行业知名经销商，终端客户主要为服务器、移动设备、个人电脑等下游应用领域的大型厂商，包括阿里云、字节跳动、腾讯、联想、小米、传音、荣耀、OPPO、vivo 等。,input,source_upgraded,2026-12-19
-C445,estimate,"17 武汉壹捌壹零企业管理有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,source_upgraded,2026-12-19
+C445,filing,"17 武汉壹捌壹零企业管理有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,source_upgraded,2026-12-19
 C447,estimate,"Both companies can purchase the equivalent of up to 35,000 of Nvidia's Blackwell chips (GB300s), the Commerce Department said",input,confirmed_second_reader,2026-12-21
 C448,estimate,could reach several hundred million euros,input,not_in_filings,2026-12-19
 C449,filing,"Group 42 Holding Ltd (together with its affiliates, “G42”) accounted for 24.0% and 85.0% of our total revenue for the years ended December 31, 2025 and 2024, respectively",input,corrected,2026-12-19
@@ -470,7 +470,7 @@ A09,estimate,"One supplier accounted for 63.1 %, 64.4 %, and 65.4 % of total pur
 A10,estimate,"Clarke said fiscal 2026 AI orders totaled $64.1 billion , with $25.2 billion shipped during the year.",input,confirmed_second_reader,2026-12-21
 A11,estimate,"Hewlett Packard Enterprise’s HPE AI Systems revenues hit $1.6 billion in the third quarter of fiscal 2025, which was also the all-time high since its introduction.",input,confirmed_second_reader,2026-12-21
 A12,estimate,"For fiscal 2025/26, ISG’s full-year revenue exceeded RMB 136 billion (USD 20 billion), up 32% from a year earlier and setting a record for the business.",input,confirmed_second_reader,2026-12-21
-A13,estimate,"For the fiscal years ended March 31, 2026 and 2025, revenue from the licensing and servicing arrangements was $704.4 million and $145.5 million, respectively",amount,source_upgraded,2026-12-19
+A13,filing,"For the fiscal years ended March 31, 2026 and 2025, revenue from the licensing and servicing arrangements was $704.4 million and $145.5 million, respectively",amount,source_upgraded,2026-12-19
 A14,estimate,"Customer response to the Arm AGI CPU is already strong, with more than $2 billion of customer demand across FYE27 and FYE28 – more than double what was stated at Arm Everywhere.",input,source_upgraded,2026-12-21
 A15,estimate,"Customer response to the Arm AGI CPU is already strong, with more than $2 billion of customer demand across FYE27 and FYE28 – more than double what was stated at Arm Everywhere.",input,source_upgraded,2026-12-21
 A16,estimate,"Customer response to the Arm AGI CPU is already strong, with more than $2 billion of customer demand across FYE27 and FYE28 – more than double what was stated at Arm Everywhere.",input,source_upgraded,2026-12-21
@@ -500,8 +500,8 @@ A40,estimate,Tesla is partnering with ByteDance’s Volcano Engine cloud service
 A41,estimate,"Alibaba Cloud reported about $2.61 billion in revenue for the quarter, representing 37 percent growth year over year – its slowest reported quarterly growth to date.",input,confirmed_second_reader,2026-12-21
 A42,filing,"a further $1.0 billion of unsecured convertible loan notes or Non-Voting Shares (as applicable) that will be issued to NVIDIA (the “NVIDIA Sale”). The NVIDIA Sale will close on or around November 16, 2026.",amount,confirmed_filing,2026-12-19
 A43,estimate,The EUV lithography order alone comprises about 20 units valued at more than 10 trillion won ($7.4 billion).,amount,confirmed_second_reader,2026-12-21
-A44,estimate,"上海灏裕信息科技有限公司 …… 18,244,803 0.27% 157,999,993.98 18",amount,source_upgraded,2026-12-19
-A45,estimate,"22 杭州阿里云飞天信息技术有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 36",amount,source_upgraded,2026-12-19
+A44,filing,"上海灏裕信息科技有限公司 …… 18,244,803 0.27% 157,999,993.98 18",amount,source_upgraded,2026-12-19
+A45,filing,"22 杭州阿里云飞天信息技术有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 36",amount,source_upgraded,2026-12-19
 A46,filing,"Under the NVIDIA MSA and related order forms, we provide reserved GPU cluster capacity with initial service terms ranging from 12 to 48 months, for an aggregate amount of $1.2 billion.",amount,confirmed_filing,2026-12-19
 A47,estimate,"connect 100,000 NVIDIA Hopper Tensor Core GPUs",input,confirmed_filing,2026-12-21
 A48,estimate,8GW-IT Secured in Ohio,input,not_in_filings,2026-12-19
@@ -517,9 +517,9 @@ A57,estimate,The HBM3E is upgraded to 12-high for Trainium3 which brings memory 
 A58,filing,"Under the Lambda Agreements, we agreed to spend an aggregate of approximately $41.3 billion over terms extending into 2034",amount,confirmed_filing,2026-12-19
 A59,filing,"Under our August 2026 agreement, which represents approximately $34.9 billion of the aggregate commitment, either party may terminate if Lambda does not secure the facility lease by a specific date.",amount,confirmed_filing,2026-12-19
 A60,estimate,announced a multibillion-dollar agreement with Microsoft to deploy AI infrastructure,input,confirmed_filing,2026-12-21
-A61,estimate,"reports suggest a four-year lease for 10,000 GPUs, valued at approximately $1.3 billion, followed by a separate $200 million deal for an additional 8,000 (likely lower-end/older) chips.",input,confirmed_second_reader,2026-12-21
+A61,press,"reports suggest a four-year lease for 10,000 GPUs, valued at approximately $1.3 billion, followed by a separate $200 million deal for an additional 8,000 (likely lower-end/older) chips.",input,confirmed_second_reader,2026-12-21
 A62,estimate,"Today, we’re excited to announce a $480M Series D co-led by Andra Capital and SGW with participation from new investors Andrej Karpathy, ARK Invest, Fincadia Advisors, G Squared, In-Q-Tel (IQT), KHK & Partners, NVIDIA, and others.",input,confirmed_filing,2026-12-21
-A63,estimate,"Total | $ | 7,484,422 | (1)Operating lease payments expected to be received exclude $1.8 billion in total future noncancellable operating lease payments expected to be received for CoreWeave operating leases that have not yet commenced as of September 30, 2026, which have initial lease terms of 12 years from commencement.",amount,confirmed_filing,2026-12-19
+A63,filing,"Total | $ | 7,484,422 | (1)Operating lease payments expected to be received exclude $1.8 billion in total future noncancellable operating lease payments expected to be received for CoreWeave operating leases that have not yet commenced as of September 30, 2026, which have initial lease terms of 12 years from commencement.",amount,confirmed_filing,2026-12-19
 A64,estimate,"On July 27, 2026, the Company entered into Lease Agreements (collectively, the “AMD Leases”) with Advanced Micro Devices, Inc. (“AMD”) for an aggregate of 377 MW of critical IT capacity [...] Each of the Leases is for a fifteen year term with three five-year options.",input,source_upgraded,2026-12-19
 A65,filing,"Core Scientific, Inc. (the “Company”) issued to Advanced Micro Devices, Inc. (“AMD”) a warrant (the “Warrant”) to purchase up to 30 million shares [...] at an exercise price of $23.47 per share",link,source_upgraded,2026-12-19
 A66,estimate,The total contract value is approximately $9.7 billion through 2031,amount,confirmed_filing,2026-12-19
@@ -531,11 +531,11 @@ A71,filing,Dell USA will supply to the Purchasers GPUs and ancillary products an
 A72,estimate,Total Contracted Revenue Across the Partnership Reaches ~$3.8 Billion Over Initial 10-Year Term,amount,source_upgraded,2026-12-19
 A73,estimate,"Cipher today announced an approximately $5.5 billion, 15-year lease agreement with Amazon Web Services to provide turnkey space and power for AI workloads. Under the terms of this lease agreement, Cipher will deliver 300 MW of capacity in 2026",amount,source_upgraded,2026-12-19
 A74,estimate,The lease is expected to generate approximately $19 billion of contracted lease revenue over the initial term and is expected to be supported by an investment-grade credit.,amount,source_upgraded,2026-12-19
-A75,estimate,"As of September 30, 2026, all of the Core42 HPC Leases have commenced",link,confirmed_filing,2026-12-19
+A75,filing,"As of September 30, 2026, all of the Core42 HPC Leases have commenced",link,confirmed_filing,2026-12-19
 A76,estimate,Total Contracted Capacity Increases to Over 360 MW of Critical IT Load Represents $6.7 Billion in Contracted Revenue,amount,source_upgraded,2026-12-19
-A77,estimate,"Proceeds from sale of equity in net assets of investee | 250,000 [...] Receivable for sale of equity in net assets of investee | 272,762 [...] Gain on sale of equity interest in investee | 94,995",amount,corrected,2026-12-19
+A77,filing,"Proceeds from sale of equity in net assets of investee | 250,000 [...] Receivable for sale of equity in net assets of investee | 272,762 [...] Gain on sale of equity interest in investee | 94,995",amount,corrected,2026-12-19
 A78,estimate,"Base-Term Contract Value: Total contract value of $7.0 billion over a 15-year base lease term, inclusive of a 3.0% annual base rent escalator.",amount,confirmed_filing,2026-12-19
-A79,estimate,"A second 352-megawatt lease was signed July 20, doubling the same tenant’s campus capacity to 704 megawatts. It lifted the campus base-term value to $19.6 billion, or as much as $50.2 billion if renewals are exercised.",input,confirmed_second_reader,2026-12-21
+A79,press,"A second 352-megawatt lease was signed July 20, doubling the same tenant’s campus capacity to 704 megawatts. It lifted the campus base-term value to $19.6 billion, or as much as $50.2 billion if renewals are exercised.",input,confirmed_second_reader,2026-12-21
 A80,estimate,"This new lease agreement with CoreWeave brings Applied Digital’s total anticipated contracted lease revenue to approximately $11B, which includes $7 billion in revenue from the initial two approximately 15-year leases executed in May of this year.",amount,source_upgraded,2026-12-19
 A81,estimate,This lease represents approximately $5 billion in total contracted revenue over an estimated 15-year lease term and covers 200 megawatts (MW) of critical IT load,amount,source_upgraded,2026-12-19
 A82,estimate,"In connection with certain data center leases with CoreWeave, the Company issued warrants to CoreWeave to purchase up to 13,062,521 and 8,393,611 shares of the Company’s common stock on May 28, 2025 and August 28, 2025, respectively, at an exercise price of $7.19 and $10.75 per share",input,confirmed_filing,2026-12-19
@@ -550,8 +550,8 @@ A90,estimate,"Under a six-year agreement, TensorWave will provide OpenAI with IT
 A91,filing,OpenAI Group PBC in an amount not to exceed US$500 million to acquire OpenAI’s preferred stock,amount,confirmed_filing,2026-12-19
 A92,estimate,"the Lessor will acquire and lease to the Company certain graphics processing unit pods and related equipment (the “Equipment”) for use at data centers selected by the Company, which the Lessor will purchase for an aggregate purchase price of up to approximately $51.3 billion",amount,corrected,2026-12-19
 C482,estimate,"The Frontier AI Lab will pay base rent of $ 130.0 per kilowatt of critical IT load capacity per month for each delivered block of capacity, escalating 3 % annually.",input,confirmed_filing,2026-12-19
-C483,estimate,20-year lease expected to generate $9.1B in total initial contract revenue,amount,confirmed_filing,2026-12-19
-C484,estimate,AMD (50 IT MW) [...] $51.0 million,amount,confirmed_filing,2026-12-19
+C483,filing,20-year lease expected to generate $9.1B in total initial contract revenue,amount,confirmed_filing,2026-12-19
+C484,filing,AMD (50 IT MW) [...] $51.0 million,amount,confirmed_filing,2026-12-19
 C485,estimate,"Twenty-year triple-net (NNN) lease totaling $6.6 billion in contracted revenue, with up to $11.6 billion after full extension options",amount,confirmed_filing,2026-12-19
 C486,estimate,"Phase one of the agreement includes 222 MW of total facility power, with total revenue of approximately $6.5 billion over the life of the contract. [10-Q:] The closing date passed without extension, and on November 10, 2026, the TensorWave Lease was terminated in accordance with its terms.",amount,confirmed_filing,2026-12-19
 C487,estimate,"In connection with the purchase of the Company's three Siemens SGT6-5000F gas turbines, the Company entered into a Rated Capacity Agreement (the “RCA”) with Siemens Energy, Inc.",link,confirmed_filing,2026-12-19
@@ -576,11 +576,11 @@ C505,estimate,entièrement loués par bail triple net de long terme à un hypers
 C506,estimate,"The one-gigawatt New Albany, Ohio cluster, known as Prometheus, is one of several massive data centres Meta is investing in to power its AI efforts.",input,confirmed_second_reader,2026-12-21
 C507,estimate,JP Morgan has underwritten a roughly USD 1bn construction loan for an EdgeConneX data center under lease with CoreWeave,input,confirmed_second_reader,2026-12-21
 C508,press,either company has the option to end the contract with 90 days’ notice after the first three months,link,not_in_filings,2026-12-19
-C509,estimate,Nvidia has put $800 million into the company in total,amount,not_in_filings,2026-12-19
+C509,press,Nvidia has put $800 million into the company in total,amount,not_in_filings,2026-12-19
 C510,estimate,Reuters could not determine the exact terms of Alphabet’s and Nvidia’s investment,link,not_in_filings,2026-12-19
 C511,estimate,Reuters could not determine the exact terms of Alphabet’s and Nvidia’s investment,link,not_in_filings,2026-12-19
 C512,estimate,is using Google Cloud’s TPU chips to power its AI research,link,not_in_filings,2026-12-19
-C513,estimate,NVIDIA has additionally made an investment in SSI,link,not_in_filings,2026-12-19
+C513,press,NVIDIA has additionally made an investment in SSI,link,not_in_filings,2026-12-19
 C514,estimate,"Skild AI Inc., a startup that develops artificial intelligence software for robots, has raised $1.4 billion from a group of prominent investors.",input,confirmed_second_reader,2026-12-21
 C515,estimate,"Skild AI Inc., a startup that develops artificial intelligence software for robots, has raised $1.4 billion from a group of prominent investors.",input,confirmed_second_reader,2026-12-21
 C516,estimate,"Skild AI Inc., a startup that develops artificial intelligence software for robots, has raised $1.4 billion from a group of prominent investors.",input,confirmed_second_reader,2026-12-21
@@ -781,7 +781,7 @@ C711,estimate,"It runs 80 Nvidia GB200 NVL72 systems, close to 6,000 Grace Black
 C712,estimate,"It runs 80 Nvidia GB200 NVL72 systems, close to 6,000 Grace Blackwell chips, drawing about 7MW",input,corrected,2026-12-21
 C713,estimate,"has raised $30m in a seed extension backed by chipmaker Nvidia, pushing its total seed funding past $100m",input,not_in_filings,2026-12-19
 C714,estimate,has advised NVIDIA […] on the US$50 million Series C financing of PolyAI,input,not_in_filings,2026-12-19
-C715,estimate,"In October, it received an investment of just under $50 million in the form of a convertible note from Intel Corp.",amount,not_in_filings,2026-12-19
+C715,press,"In October, it received an investment of just under $50 million in the form of a convertible note from Intel Corp.",amount,not_in_filings,2026-12-19
 C716,estimate,"was partially contingent upon Stability AI using the Intel processors in its computing over the coming months, according to two people familiar with the deal",link,not_in_filings,2026-12-19
 C717,estimate,investment firms AMD Ventures and Pacific Alliance Ventures,link,not_in_filings,2026-12-19
 C718,estimate,"Nventures, the venture arm of AI chip company Nvidia, which had previously invested in Orbital, joined the round",link,not_in_filings,2026-12-19
@@ -800,7 +800,7 @@ C730,filing,"Teradyne paid 483.1 million Euros, equivalent to $ 524.1 million, t
 C731,filing,Teradyne completed the sale of the Device Interface Solutions ('DIS') business [...] to Technoprobe S.p.A. [...] for $ 85.0 million in cash,amount,confirmed_filing,2026-12-19
 C732,estimate,"The round was led by New York VC Fundomo, with participation from chip giant Arm and quant trading firm Hudson River Trading, alongside angel investors including Reed Hastings, the co-founder of Netflix, with existing investors, which include the UK government's Sovereign AI fund, all increasing their commitments, Olix said.",link,confirmed_second_reader,2026-12-22
 C733,estimate,"CapitalG, Lightspeed and Redpoint are also investing",link,not_in_filings,2026-12-19
-C734,estimate,"It follows an initial deal to sell about $250 million of chips to Anthropic, with plans to expand the contract",amount,not_in_filings,2026-12-19
+C734,other,"It follows an initial deal to sell about $250 million of chips to Anthropic, with plans to expand the contract",amount,not_in_filings,2026-12-19
 C735,estimate,Recent examples of this approach include partnership and investment in Nscale for AI cloud infrastructure,link,confirmed_filing,2026-12-19
 C736,estimate,"As of June 30, 2026, we had outstanding purchase commitments for technology equipment not yet delivered of $24.0 billion across our sites payable primarily throughout 2026 and 2027.",input,confirmed_filing,2026-12-21
 C737,estimate,AI & Cloud and Mission Critical Enterprise & Defense | 3 085 | 2 180 | 42%,input,confirmed_filing,2026-12-21
@@ -811,10 +811,10 @@ C741,filing,"腾讯信达 1,610,541,728",amount,confirmed_filing,2026-12-19
 C742,filing,"3 百度鹏寰 1,024,890,190；发行价格确定为 6.83 元/股",amount,confirmed_filing,2026-12-19
 C743,filing,"4 京东三弘 732,064,421；发行价格确定为 6.83 元/股",amount,confirmed_filing,2026-12-19
 C744,filing,"5 阿里创投 633,254,734；本次非公开发行的发行价格确定为 6.83 元/股",amount,confirmed_filing,2026-12-19
-C745,estimate,中兴通讯（HK0763）是最大赢家，中标金额约8.85亿元，占到整体份额超50%。,amount,confirmed_second_reader,2026-12-21
+C745,press,中兴通讯（HK0763）是最大赢家，中标金额约8.85亿元，占到整体份额超50%。,amount,confirmed_second_reader,2026-12-21
 C746,estimate,结合各家报价以及中标份额，据C114粗略测算，中兴通讯本次集采中标金额约8.85亿元，新华三中标金额约5.48亿元，浪潮中标金额约2.97亿元,amount,confirmed_second_reader,2026-12-21
 C747,estimate,结合各家报价以及中标份额，据C114粗略测算，中兴通讯本次集采中标金额约8.85亿元，新华三中标金额约5.48亿元，浪潮中标金额约2.97亿元,amount,confirmed_second_reader,2026-12-21
-C748,estimate,标包2中标候选人为中兴通讯、新华三、浪潮计算机、联想信息技术。第一中标候选人为中兴通讯，投标报价为 32.87亿元 。,amount,confirmed_second_reader,2026-12-21
+C748,press,标包2中标候选人为中兴通讯、新华三、浪潮计算机、联想信息技术。第一中标候选人为中兴通讯，投标报价为 32.87亿元 。,amount,confirmed_second_reader,2026-12-21
 C749,estimate,C86服务器标包共6家投标人参与，其中中科可控因不满足实质性响应要求被否决，最终确定3家中标人。中标企业为中兴通讯、新华三和浪潮计算机，合计中标金额约33亿元。,input,confirmed_second_reader,2026-12-21
 C750,estimate,C86服务器标包共6家投标人参与，其中中科可控因不满足实质性响应要求被否决，最终确定3家中标人。中标企业为中兴通讯、新华三和浪潮计算机，合计中标金额约33亿元。,input,confirmed_second_reader,2026-12-21
 C752,estimate,"2021 年 1-10 月……1 北京字节跳动网络技术有限公司 电信 107,241.34 64.19%",amount,confirmed_filing,2026-12-19
@@ -827,14 +827,14 @@ C758,filing,"2020年度 2 中国联合网络通信有限公司 否 10,796.63 7.7
 C759,estimate,"Revenues from ByteDance accounted for 81.7%, 83.2% and 86.3% of our total revenues in 2020, 2021 and 2022 … Our total revenues increased from RMB2,852.3 million in 2021 to RMB4,551.7 million",amount,confirmed_filing,2026-12-19
 C760,filing,"we generated public cloud service revenues of RMB763.3 million, RMB1,091.5 million and RMB1,853.1 million (US$265.0 million), respectively, from Xiaomi … enterprise cloud service revenue of … RMB382.4 million (US$54.7 million)",amount,confirmed_filing,2026-12-19
 C761,filing,"As of March 31, 2026, Kingsoft Corporation beneficially owned 32.9% of our issued and outstanding shares and Xiaomi beneficially owned 10.3%",link,confirmed_filing,2026-12-19
-C762,estimate,"we purchased network hardware devices from Xiaomi of nil, nil and RMB29.6 million (US$4.2 million) … rental of building and office space from Xiaomi of … RMB42.3 million (US$6.0 million)",amount,confirmed_filing,2026-12-19
+C762,filing,"we purchased network hardware devices from Xiaomi of nil, nil and RMB29.6 million (US$4.2 million) … rental of building and office space from Xiaomi of … RMB42.3 million (US$6.0 million)",amount,confirmed_filing,2026-12-19
 C763,estimate,"In May 2022, we established DigitalLand Holdings Limited, now known as DayOne, as the holding company for GDS’s international data center assets…; we owned an equity interest in DayOne of approximately 19.9%.",input,confirmed_filing,2026-12-19
 C764,filing,"In January 2026, DayOne completed a US$385 million repurchase of DayOne shares from us.",amount,confirmed_filing,2026-12-19
 C765,filing,"On March 8, 2022, we issued and sold US$620 million in aggregate principal amount of convertible senior notes due in 2029, or the 2029 Notes, to Sequoia China Infrastructure Fund I, STT GDC […] an Asian sovereign wealth fund",link,confirmed_filing,2026-12-19
 C766,estimate,"All sales amounts from our services to customers are deposited into an escrow account which are jointly administered by Microsoft and us, and we settle the payments to Microsoft on a monthly basis.",link,confirmed_filing,2026-12-19
 C767,company_release,"the Investor Rights Agreement, dated January 15, 2015, among the Company, King Venture Holdings Limited, Xiaomi Ventures Limited and certain other parties",link,confirmed_filing,2026-12-19
-C768,estimate,"2017年12月29日亚马逊通出具了购买确认函，公司向亚马逊通购买设备不含税金额845,834,318.98元，2024年10月，该批设备已全部处置",amount,confirmed_filing,2026-12-19
-C769,estimate,公司2017年11月10日与亚马逊通技术服务（北京）有限公司（以下简称“亚马逊通”）签署了分期资产出售主协议,link,confirmed_filing,2026-12-19
+C768,filing,"2017年12月29日亚马逊通出具了购买确认函，公司向亚马逊通购买设备不含税金额845,834,318.98元，2024年10月，该批设备已全部处置",amount,confirmed_filing,2026-12-19
+C769,filing,公司2017年11月10日与亚马逊通技术服务（北京）有限公司（以下简称“亚马逊通”）签署了分期资产出售主协议,link,confirmed_filing,2026-12-19
 C770,estimate,公司与 NVIDIA、超聚变等 GPU 服务器制造商、机房、需求端的诸多头部企业建立起战略合作关系,link,confirmed_filing,2026-12-19
 C771,filing,目前已经与联想集团、安克创新、小米生态链企业（创米科技）、中国移动集团（下属专业公司）、360 集团、美国，日本等发达国家区域头部品牌等知名科技型企业以及国内知名电商建立了长期稳定的合作关系,link,confirmed_filing,2026-12-19
 C772,filing,目前已经与联想集团、安克创新、小米生态链企业（创米科技）、中国移动集团（下属专业公司）、360 集团、美国，日本等发达国家区域头部品牌等知名科技型企业以及国内知名电商建立了长期稳定的合作关系,link,confirmed_filing,2026-12-19
@@ -843,13 +843,13 @@ C774,estimate,人工智能基础设施(AI Infra)企业无问芯穹已完成23亿
 C775,estimate,人工智能基础设施(AI Infra)企业无问芯穹已完成23亿元的C轮融资，其成立以来的累计融资额达43亿元，单轮及累计融资额均创下中国AI原生基础设施赛道最高纪录。,input,confirmed_second_reader,2026-12-21
 C776,estimate,人工智能基础设施(AI Infra)企业无问芯穹已完成23亿元的C轮融资，其成立以来的累计融资额达43亿元，单轮及累计融资额均创下中国AI原生基础设施赛道最高纪录。,input,confirmed_second_reader,2026-12-21
 C777,estimate,人工智能基础设施(AI Infra)企业无问芯穹已完成23亿元的C轮融资，其成立以来的累计融资额达43亿元，单轮及累计融资额均创下中国AI原生基础设施赛道最高纪录。,input,confirmed_second_reader,2026-12-21
-C778,estimate,"杭州深度求索人工智能基础技术研究有限公司获配 933,399 股，获配金额为 140,756,569.20 元",amount,source_upgraded,2026-12-19
-C779,estimate,"2025 年 6 月 6 日……腾讯科技 1.7295 8,000.0833；上海启善投资有限公司获配 903,290 股，获配金额为 136,216,132.00 元……自腾讯科技（上海）有限公司首次取得发行人股份之日起 36 个月",amount,corrected,2026-12-19
-C780,estimate,"天翼资本控股有限公司获配 903,290 股，获配金额为 136,216,132.00 元",amount,source_upgraded,2026-12-19
-C781,estimate,"4 杭州灏月 1.2971 5,999.9468；杭州灏月为 Alibaba Group Holding Limited（“AGH”）的间接全资子公司",amount,corrected,2026-12-19
-C782,estimate,"上海云玚 0.6486 3,000.2047；上海云玚为蚂蚁科技集团股份有限公司（“蚂蚁集团”）的直接全资子公司",amount,corrected,2026-12-19
-C783,estimate,"1 中移和创 1.7295 8,000.0833；中移资本控股有限责任公司 298,200.00 43.7628%",amount,corrected,2026-12-19
-C784,estimate,"1 汉海信息 19.1926 24,802.7586；3 汉海信息 1.5612 2,277.5947；10 成都龙珠 0.2090 304.8474；11 Galaxy Z 0.2090 304.8474；7 汉海信息 1.2357 5,715.9312",amount,corrected,2026-12-19
+C778,filing,"杭州深度求索人工智能基础技术研究有限公司获配 933,399 股，获配金额为 140,756,569.20 元",amount,source_upgraded,2026-12-19
+C779,filing,"2025 年 6 月 6 日……腾讯科技 1.7295 8,000.0833；上海启善投资有限公司获配 903,290 股，获配金额为 136,216,132.00 元……自腾讯科技（上海）有限公司首次取得发行人股份之日起 36 个月",amount,corrected,2026-12-19
+C780,filing,"天翼资本控股有限公司获配 903,290 股，获配金额为 136,216,132.00 元",amount,source_upgraded,2026-12-19
+C781,filing,"4 杭州灏月 1.2971 5,999.9468；杭州灏月为 Alibaba Group Holding Limited（“AGH”）的间接全资子公司",amount,corrected,2026-12-19
+C782,filing,"上海云玚 0.6486 3,000.2047；上海云玚为蚂蚁科技集团股份有限公司（“蚂蚁集团”）的直接全资子公司",amount,corrected,2026-12-19
+C783,filing,"1 中移和创 1.7295 8,000.0833；中移资本控股有限责任公司 298,200.00 43.7628%",amount,corrected,2026-12-19
+C784,filing,"1 汉海信息 19.1926 24,802.7586；3 汉海信息 1.5612 2,277.5947；10 成都龙珠 0.2090 304.8474；11 Galaxy Z 0.2090 304.8474；7 汉海信息 1.2357 5,715.9312",amount,corrected,2026-12-19
 C785,press,Meituan Dragon Ball alone is contributing more than $200m,amount,not_in_filings,2026-12-19
 C786,estimate,is closing a $2bn funding round at a post-money valuation above $20bn,input,confirmed_second_reader,2026-12-21
 C787,estimate,"Others in the round included Chinese “super app” Meituan and Xiaohongshu (sometimes called China’s answer to Instagram), according to Chinese tech blog LatePost.",link,confirmed_second_reader,2026-12-22
@@ -897,7 +897,7 @@ C828,estimate,"同意由全资子公司长电科技管理有限公司以现金�
 C829,estimate,"和创数字私募股权基金管理（北京）有限公司－北京中移数字新经济产业基金合伙企业（有限合伙） 8,495,555 1.81",input,confirmed_filing,2026-12-19
 C830,estimate,"曙光信息产业股份有限公司 0 649,900,000 27.96 0 无 0 国有法人",link,confirmed_filing,2026-12-19
 C831,estimate,"中微半导体设备（上海）股份有限公司 0 20,516,305 7.30 境内非国有法人",link,confirmed_filing,2026-12-19
-C832,estimate,哈勃投资 指 哈勃科技创业投资有限公司；机构股东（……瞪羚金石、哈勃投资、先导光电……）,link,confirmed_filing,2026-12-19
+C832,filing,哈勃投资 指 哈勃科技创业投资有限公司；机构股东（……瞪羚金石、哈勃投资、先导光电……）,link,confirmed_filing,2026-12-19
 C833,estimate,哈勃投资 指 哈勃科技创业投资有限公司,link,confirmed_filing,2026-12-19
 C834,filing,"Samsung Electronics Co., Ltd. 368,079 15.1",amount,confirmed_filing,2026-12-19
 C835,filing,"Taiwan Semiconductor Manufacturing Company Ltd. 315,813 12.9",amount,confirmed_filing,2026-12-19
@@ -918,9 +918,9 @@ C849,filing,"Taiwan Semiconductor Manufacturing Company, Ltd. 9,817 7.9 19,522 1
 C850,filing,"Taiwan Semiconductor Manufacturing Company,Ltd. 79,631",amount,confirmed_filing,2026-12-19
 C851,filing,"Samsung Electronics Co., Ltd. 27,643 49.7 35,007 49.9",amount,confirmed_filing,2026-12-19
 C852,filing,"Micron Memory Taiwan Co., Ltd. 8,891 16.0 14,990 21.4",amount,confirmed_filing,2026-12-19
-C853,estimate,(2) Acquisition Cost USD 272 million (estimated),amount,corrected,2026-12-19
+C853,company_release,(2) Acquisition Cost USD 272 million (estimated),amount,corrected,2026-12-19
 C854,estimate,"2025年12月にINVENTEC CORPORATION（本社：台湾 台北市、代表者：President、Jack Tsai）との間で、NVIDIA製B300（10,000個）を搭載したGPUサーバー（1,250台）一式の固定資産取得に係る売買契約を締結いたしました。",input,confirmed_filing,2026-12-19
-C855,estimate,The total investment amounts to approximately USD 325 million (approximately JPY 51.6 billion).,amount,confirmed_filing,2026-12-19
+C855,company_release,The total investment amounts to approximately USD 325 million (approximately JPY 51.6 billion).,amount,confirmed_filing,2026-12-19
 C856,press,"effectively dedicated to Tencent, which reportedly secured three years of access",link,not_in_filings,2026-12-19
 C857,estimate,"Series A Funding Round We are thrilled to announce our Series A Funding Round, where we are proud to raise approximately $200M from key investors and partners who believe in our mission.",input,confirmed_filing,2026-12-21
 C858,estimate,"industry leaders: NEC , SBI Group",link,not_in_filings,2026-12-19
@@ -1001,7 +1001,7 @@ C935,company_release,The estimated minimum market value of the products contempl
 C936,company_release,signed a binding agreement with Group 42 Holding Ltd (“G42”) and Khazna Data Center Holdings Limited (“Khazna”) to divest its 40% stake in Khazna for a value of USD 2.2 billion (equivalent to AED 8.0 billion),amount,confirmed_filing,2026-12-19
 C937,estimate,e& will remain a key strategic partner and a major tenant of Khazna,link,confirmed_filing,2026-12-19
 C938,estimate,Contract Value Total value exceeding 689% of the Company’s total revenue for FY 2025 (including VAT).,input,source_upgraded,2026-12-19
-C939,estimate,"Contract Value (51,232,500.00) SAR including VAT. [...] Contract Duration 60 Months",amount,source_upgraded,2026-12-19
+C939,filing,"Contract Value (51,232,500.00) SAR including VAT. [...] Contract Duration 60 Months",amount,source_upgraded,2026-12-19
 C940,estimate,witnessed the announcement of a groundbreaking AED2 billion hyperscale data centre,input,confirmed_filing,2026-12-21
 C941,estimate,will be fully contracted to Microsoft,link,not_in_filings,2026-12-19
 C942,estimate,The contemplated offtake representing up to 50 MW,input,not_in_filings,2026-12-19
@@ -1013,11 +1013,11 @@ C947,estimate,"Mega Ultra-Mega Value in ₹ Cr 1,000 to 2,500 2,500 to 5,000 5,0
 C948,estimate,dirigera la construction des bâtiments du centre de données,link,not_in_filings,2026-12-19
 C949,estimate,la construction des bâtiments du centre de données et des infrastructures de liaison,link,not_in_filings,2026-12-19
 C950,estimate,une coentreprise à 50/50 entre Adani Enterprises et EdgeConneX,input,not_in_filings,2026-12-19
-C951,estimate,"Global technology giant NVIDIA will lead the round with an investment of Rs 238 crore ($25 million), followed by Glade Brook Capital, which will invest Rs 190.3 crore ($20 million).",amount,confirmed_second_reader,2026-12-21
+C951,press,"Global technology giant NVIDIA will lead the round with an investment of Rs 238 crore ($25 million), followed by Glade Brook Capital, which will invest Rs 190.3 crore ($20 million).",amount,confirmed_second_reader,2026-12-21
 C952,estimate,"Financial assistance for the selected organisations covers actual compute usage costs, with an additional 25% earmarked for ancillary expenses such as datasets and personnel. Total support includes Sarvam AI ₹246.72 crore, Gnani AI ₹177.27 crore, Gan AI ₹110.03 crore, Soket AI ₹177.08 crore, [...] Tech Mahindra ₹2.66 crore, Zenteq ₹206.49 crore",amount,source_upgraded,2026-12-19
 C953,estimate,"Financial assistance for the selected organisations covers actual compute usage costs, with an additional 25% earmarked for ancillary expenses such as datasets and personnel. Total support includes Sarvam AI ₹246.72 crore, Gnani AI ₹177.27 crore, Gan AI ₹110.03 crore, Soket AI ₹177.08 crore, [...] Tech Mahindra ₹2.66 crore, Zenteq ₹206.49 crore",input,not_in_filings,2026-12-19
-C954,press,"He adds that customers in this category include Sarvam AI, Zoho, and IIT Bombay.",link,confirmed_second_reader,2026-12-21
-C955,estimate,un investissement de 500 M$ dans des puces d'IA supplémentaires,amount,not_in_filings,2026-12-19
+C954,estimate,"He adds that customers in this category include Sarvam AI, Zoho, and IIT Bombay.",link,confirmed_second_reader,2026-12-21
+C955,press,un investissement de 500 M$ dans des puces d'IA supplémentaires,amount,not_in_filings,2026-12-19
 C956,estimate,déploiera 20 736 GPU Nvidia Blackwell Ultra refroidis par liquide,input,not_in_filings,2026-12-19
 C957,estimate,"On 11 September, Yotta told Nvidia it wanted 80,000 GPUs in two tranches",input,confirmed_second_reader,2026-12-21
 C958,company_release,dans un engagement de quatre ans d'une valeur de plus de 1 Md$,amount,not_in_filings,2026-12-19
@@ -1032,9 +1032,9 @@ C966,estimate,host Hewlett Packard Enterprise AI and HPC infrastructure,link,not
 C967,estimate,"New investors, AMD and Red Dot Capital, joined alongside existing investors Pitango and D1 Capital Partners.",input,confirmed_filing,2026-12-21
 C968,estimate,"Xsight Labs, a fabless semiconductor company providing intelligent connectivity solutions for next-generation hyperscale, edge, and AI data center networks, today announced the closing of a $300+ million funding round establishing a $2.8 billion post-money valuation.",input,confirmed_filing,2026-12-21
 C969,press,Xsight’s most notable customer so far is SpaceX Corp.,link,confirmed_second_reader,2026-12-21
-C970,estimate,Nvidia invests about $100m in Israel AI co Decart,amount,not_in_filings,2026-12-19
+C970,press,Nvidia invests about $100m in Israel AI co Decart,amount,not_in_filings,2026-12-19
 C971,estimate,Decart Reaches $30M ARR … Decart generates tens of millions of dollars in revenue,input,confirmed_second_reader,2026-12-21
-C972,estimate,an asset purchase and not a full company acquisition,link,not_in_filings,2026-12-19
+C972,press,an asset purchase and not a full company acquisition,link,not_in_filings,2026-12-19
 C973,estimate,has raised $155 million in a Series C funding round,input,confirmed_second_reader,2026-12-21
 C974,estimate,has raised $155 million in a Series C funding round,input,confirmed_second_reader,2026-12-21
 C975,estimate,"The round had participation from General Catalyst, SoftBank Vision Fund 2, and NVentures (NVIDIA’s venture capital arm).",input,confirmed_filing,2026-12-21
@@ -1114,7 +1114,7 @@ C1049,press,据悉，公司客户主要是华为、中兴、诺基亚、三星�
 C1050,press,招股书显示，新加坡淡马锡通过旗下太白投资和淡明资本认购3亿美元…阿里巴巴和腾讯各认购5000万美元，阿布扎比投资局（ADIA）…亦在其中,amount,corrected,2026-12-19
 C1051,press,招股书显示，新加坡淡马锡通过旗下太白投资和淡明资本认购3亿美元…阿里巴巴和腾讯各认购5000万美元，阿布扎比投资局（ADIA）…亦在其中,amount,corrected,2026-12-19
 C1052,estimate,Black Dragon及华勤新加坡订立基石投资协议，基石投资者已同意在若干条件规限下按发售价认购或促使其指定实体认购以合共约9.9675亿美元的发售股份。,input,confirmed_second_reader,2026-12-21
-C1053,estimate,re-invested a total of ¥350.5 billion in Pangea,amount,filing_unreachable,2026-12-19
+C1053,press,re-invested a total of ¥350.5 billion in Pangea,amount,filing_unreachable,2026-12-19
 C1054,estimate,この他、BainCapitalは2120億円、HOYAは270億円、SK hynixは3950億円、さらにApple、Seagate、Kingston Technology、Dell Technologies Capitalの米国4社が総額4155億円を、直接または間接的にPangeaに投資する。,amount,confirmed_second_reader,2026-12-21
 C1055,filing,"Samsung Electronics Co., Ltd. 52,675 11.9 43,687 10.3",amount,confirmed_filing,2026-12-19
 C1056,filing,"Hon Hai Technology Group 206,302 12.2 166,541 10.2",amount,source_upgraded,2026-12-19
@@ -1165,7 +1165,7 @@ C1100,estimate,"Today Suno announces its $250M Series C at a $2.45B post-money v
 C1101,estimate,today announced that it has raised $273 million in Series C financing,input,confirmed_filing,2026-12-21
 C1102,estimate,"He added that Hume AI would be releasing new models in the coming months, and is on track to bring in $100 million in revenue this year.",input,confirmed_second_reader,2026-12-21
 C1103,estimate,"We've raised $355 million after growing fivefold since September, surpassing $300 million in annualized revenue.",input,corrected,2026-12-21
-C1104,estimate,"and aerospace company Vast, launched a 501(c)(3) nonprofit that purchased 24,000 Nvidia H100 GPUs",input,confirmed_second_reader,2026-12-21
+C1104,press,"and aerospace company Vast, launched a 501(c)(3) nonprofit that purchased 24,000 Nvidia H100 GPUs",input,confirmed_second_reader,2026-12-21
 C1105,estimate,"alongside previous investors GV, F-Prime Capital and Eight Roads",input,confirmed_second_reader,2026-12-21
 C1106,estimate,General Intuition has a deal with CoreWeave,link,not_in_filings,2026-12-19
 C1107,estimate,we were able to effectively train on a reservation of thousands of TPU cores,input,not_in_filings,2026-12-19
@@ -1193,11 +1193,11 @@ C1128,estimate,"recently completed a new round of financing worth $500 million, 
 C1129,estimate,据招股书描述，客户A/供应商A为一家总部位于美国、在纳斯达克……上市的全球领先消费电子……品牌公司，2025年同时为立讯精密……最大客户及最大供应商 ; 界面新闻 : 去年，公司来自第一大客户的销售额为1884亿元，占年度销售总额的比例下降至56.68%。,input,not_in_filings,2026-12-19
 C1130,estimate,for $1.5 billion in cash and approximately 4.13 million shares of common stock,input,confirmed_filing,2026-12-19
 C1131,filing,"a warrant (the “Traditional Warrant”) to purchase up to 15 million shares of common stock of the Company [...] at an exercise price of $180.00 per share, and (ii) a pre-funded warrant [...] for an aggregate purchase price of $500 million",amount,confirmed_filing,2026-12-19
-C1132,estimate,"a $ 1.0 billion customer deposit under a long-term supply agreement extending through December 31, 2029, partially offset by $ 267 million for the long-term portion of a warrant issued to the customer",amount,confirmed_filing,2026-12-19
+C1132,filing,"a $ 1.0 billion customer deposit under a long-term supply agreement extending through December 31, 2029, partially offset by $ 267 million for the long-term portion of a warrant issued to the customer",amount,confirmed_filing,2026-12-19
 C1133,filing,"Amazon announced a multiyear, multibillion-dollar agreement under which Corning will supply the optical fiber, cable [...] connectivity solutions that power Amazon's expanding data center infrastructure across the United States",amount,confirmed_filing,2026-12-19
 C1134,filing,"for a total purchase price of 17.6 million Euros, equivalent to $ 18.3 million",amount,confirmed_filing,2026-12-19
 C1135,company_release,"By entering into a service agreement, Infineon secures continued manufacturing support as well as enhanced flexibility to respond to internal demand for this specialized test equipment",link,confirmed_filing,2026-12-19
-C1136,estimate,"The US chipmaker has invested Rs 218.60 crore in LTN Compute Private Limited, securing a 14.04% stake in the company.",amount,confirmed_second_reader,2026-12-21
+C1136,press,"The US chipmaker has invested Rs 218.60 crore in LTN Compute Private Limited, securing a 14.04% stake in the company.",amount,confirmed_second_reader,2026-12-21
 C1137,filing,Hitachi has exercised its call option that was agreed between the parties in December 2018. The call option’s exercise value is $1.679 billion.,amount,source_upgraded,2026-12-19
 C1138,estimate,global strategic partnership announced in April 2025 [...] Founding member of OpenAI Partner Network and OpenAI Advanced Partner,link,corrected,2026-12-19
 C1139,estimate,"Our CCS segment customers include Amazon Fulfillment Services, Inc.",link,confirmed_filing,2026-12-19
@@ -1240,7 +1240,7 @@ C1175,estimate,"Shin-Etsu Chemical Co., Ltd. – Distinguished Supplier Award",l
 C1176,estimate,Unimicron Technology Corp. – Distinguished Supplier Award,link,confirmed_filing,2026-12-19
 C1177,estimate,"Hitachi High-Tech Corporation – Valued Supplier Award, Technology",link,confirmed_filing,2026-12-19
 C1178,company_release,Murata – Distinguished Supplier Award,link,confirmed_filing,2026-12-19
-C1179,estimate,"Synopsys, Inc. – Distinguished Supplier Award",link,confirmed_filing,2026-12-19
+C1179,company_release,"Synopsys, Inc. – Distinguished Supplier Award",link,confirmed_filing,2026-12-19
 C1180,estimate,"Tokyo Ohka Kogyo Co., Ltd. – Distinguished Supplier Award",link,confirmed_filing,2026-12-19
 C1181,estimate,Carl Zeiss SMT GmbH – Distinguished Supplier Award,link,confirmed_filing,2026-12-19
 C1182,press,presented with Outstanding Supplier Performance Awards in the Semiconductor category and the Best in Quality – Assembly and Test category at the Micron Supplier Day 2026,link,confirmed_filing,2026-12-19
@@ -1277,15 +1277,15 @@ C1212,company_release,Unimicron Technology Corporation,link,confirmed_filing,202
 C1213,company_release,Wistron Corporation,link,confirmed_filing,2026-12-19
 C1214,estimate,"Delta Forge 1, the Company’s AI Factory campus in Boyce, Louisiana currently leased to a subsidiary of Meta Platforms, Inc.",link,confirmed_filing,2026-12-19
 C1215,company_release,approximately $8.5 billion in direct financial commitments,amount,confirmed_filing,2026-12-19
-C1216,estimate,in talks with lenders to raise about $17 billion to buy chips from Nvidia Corp.,amount,not_in_filings,2026-12-19
-C1217,estimate,"8 上海澜起红利企业管理合伙企业（有限合伙） 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
-C1218,estimate,"10 拓荆科技股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
-C1219,estimate,"12 通富微电子股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
-C1220,estimate,"13 中微半导体（上海）有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
-C1221,estimate,"14 北京屹唐半导体科技股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
-C1222,estimate,"15 华勤技术股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
-C1223,estimate,"20 深圳三快网络科技有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
-C1224,estimate,"23 中兴通讯股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
+C1216,press,in talks with lenders to raise about $17 billion to buy chips from Nvidia Corp.,amount,not_in_filings,2026-12-19
+C1217,filing,"8 上海澜起红利企业管理合伙企业（有限合伙） 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
+C1218,filing,"10 拓荆科技股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
+C1219,filing,"12 通富微电子股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
+C1220,filing,"13 中微半导体（上海）有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
+C1221,filing,"14 北京屹唐半导体科技股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
+C1222,filing,"15 华勤技术股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
+C1223,filing,"20 深圳三快网络科技有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
+C1224,filing,"23 中兴通讯股份有限公司 与发行人经营业务具有战略合作关系或长期合作愿景的大型企业或其下属企业 18,244,803 0.27% 157,999,993.98 18",amount,confirmed_filing,2026-12-21
 C1225,estimate,"关联采购 腾讯云 1,870.59 1,137.72 434.61 …… 服务器：报告期内，公司向腾讯云采购通用或定制服务器用于 AI 加速卡及模组的适配研发",amount,confirmed_filing,2026-12-21
 C1226,estimate,"In 3Q26, major customers (listed alphabetically) included Alphabet, Amazon, Apple, Hong Kong Techtronics, and Supreme Electronics",link,still_undisclosed,2026-12-19
 C1227,estimate,"Samsung SDS Co., Ltd. 110,512 61 2,218,940 283,952",amount,confirmed_filing,2026-12-21
@@ -1302,7 +1302,7 @@ C1237,estimate,"公司前 5 大客户资料 序号 客户名称 销售额（元�
 C1238,estimate,"公司前 5 大客户资料 序号 客户名称 销售额（元） 占年度销售总额比例 1 客户一 1,859,200,670.93 12.99%",input,confirmed_filing,2026-12-21
 C1239,estimate,"公司前 5 大客户资料 序号 客户名称 销售额（元） 占年度销售总额比例 1 客户一 93,476,575.06 4.37%",input,confirmed_filing,2026-12-21
 C1240,estimate,"公司前 5 大客户资料 序号 客户名称 销售额（元） 占年度销售总额比例 1 客户一 93,476,575.06 4.37%",input,confirmed_filing,2026-12-21
-C1241,estimate,"The 53,681,800 common shares of KDDI tendered by the Company will be purchased by KDDI.",input,confirmed_filing,2026-12-21
+C1241,company_release,"The 53,681,800 common shares of KDDI tendered by the Company will be purchased by KDDI.",input,confirmed_filing,2026-12-21
 C1242,estimate,"Par un contrat conclu le 10 mai 2024 avec Hewlett-Packard France SAS, LightOn a adhéré au programme de partenariat technologique HPE « Technology Partners Program » en contrepartie d’une cotisation annuelle, pour une durée indéterminée.",link,confirmed_filing,2026-12-21
 C1243,filing,"On June 30, 2025, we completed the acquisition of the VeloCloud business (""VeloCloud"") from Broadcom for total cash consideration of $ 300.0 million.",amount,confirmed_filing,2026-12-22
 C1244,estimate,"we use third-party contractors for packaging, assembly and testing, including Amkor Technology Inc. (Amkor) and Advanced Semiconductor Engineering, Inc. (ASE) for packaging our IC products, King Yuan Electronics Company (KYEC) and Sigurd Microelectronics Corp. (Sigurd) for testing our IC products and BizLink Technology, Inc. (BizLink) for manufacturing our AEC products.",link,confirmed_filing,2026-12-21
@@ -1351,7 +1351,7 @@ C1286,estimate,"NVIDIA DGX B200 : ~515.000 USD (8 card B200, RAM GPU 1,44 TB, hi
 C1287,estimate,Swisscom Group plans to invest up to 100 million Swiss Francs into AI solutions over the next years.,input,confirmed_filing,2026-12-21
 C1288,estimate,"The operator said it is the first offering on the CEE market based on Nvidia DGX SuperPOD with DGX B200 systems and Pure Storage FlashBlade, the “consolidated scale-out file and object storage platform”.",link,confirmed_second_reader,2026-12-21
 C1289,estimate,"Subject to further planning work, S7 could have a total power capacity of 650 megawatts.",input,confirmed_second_reader,2026-12-21
-C1290,estimate,Cash base rent billings in the first 12 months in which all three phases are billing are expected to be approximately $190 million.,amount,confirmed_second_reader,2026-12-21
+C1290,press,Cash base rent billings in the first 12 months in which all three phases are billing are expected to be approximately $190 million.,amount,confirmed_second_reader,2026-12-21
 C1291,estimate,The first stage of the new partnership is underpinned by approximately 40MW of CDC data centre capacity to deliver innovative AI Factory capability.,input,confirmed_filing,2026-12-21
 C1292,estimate,"Nvidia joined as an investor at Firmus’s $330m raise in late 2025, at which point the company’s valuation stood at $1.9bn.",input,confirmed_second_reader,2026-12-21
 C1293,estimate,has raised $505m in new equity at a $5.5bn valuation,input,confirmed_second_reader,2026-12-21
@@ -1462,13 +1462,13 @@ C1402,estimate,253 亿大单：宝德 76 亿、昆仑 63 亿、华鲲 51 亿、�
 C1403,estimate,253 亿大单：宝德 76 亿、昆仑 63 亿、华鲲 51 亿、百信 38 亿、长江 25 亿,amount,confirmed_second_reader,2026-12-21
 C1404,estimate,4月9日，南都湾财社记者从具身智能企业深圳众擎机器人方面获悉，其于近期完成了总额2亿美元的B轮融资。,input,confirmed_second_reader,2026-12-21
 C1405,estimate,硅星人独家获悉，近期，具身智能初创公司众擎机器人连续完成了近10亿元人民币的两轮融资。其中Pre-A++轮由小鹏汽车作为基石出资人发起设立的星航资本投资。A1轮融资由京东领投，宁德时代旗下溥泉资本、银泰集团等产投，以及华控基金、达晨财智旗下国晨基金、黄浦江资本等财投参投。,input,confirmed_second_reader,2026-12-21
-C1406,estimate,"Hangzhou Duoxiang held approximately 7.42% and 9.85% of our total issued share capital as of the submission date of our [REDACTED] for the [REDACTED] and the commencement date of the 12-month pre-[REDACTED] period, respectively.",input,confirmed_filing,2026-12-21
+C1406,filing,"Hangzhou Duoxiang held approximately 7.42% and 9.85% of our total issued share capital as of the submission date of our [REDACTED] for the [REDACTED] and the commencement date of the 12-month pre-[REDACTED] period, respectively.",input,confirmed_filing,2026-12-21
 C1407,estimate,"The series A financing investors included Hangzhou Duoxiang Network Technology Co., Ltd. (杭州多項網絡科技有限公司) (“Hangzhou Duoxiang”), Hubble Technology, and Beijing Sinovation.",input,confirmed_filing,2026-12-21
-C1408,estimate,Meituan held approximately 1.05% of our total issued share capital as of the Latest Practicable Date.,input,confirmed_filing,2026-12-21
-C1409,estimate,"Series Angel+ 2024-2025 1,632,050 40.34 65,840 65,840",input,confirmed_filing,2026-12-21
-C1410,estimate,Guangzhou Biren held approximately 0.39% of our total issued share capital as of the Latest Practicable Date.,input,confirmed_filing,2026-12-21
+C1408,filing,Meituan held approximately 1.05% of our total issued share capital as of the Latest Practicable Date.,input,confirmed_filing,2026-12-21
+C1409,filing,"Series Angel+ 2024-2025 1,632,050 40.34 65,840 65,840",input,confirmed_filing,2026-12-21
+C1410,filing,Guangzhou Biren held approximately 0.39% of our total issued share capital as of the Latest Practicable Date.,input,confirmed_filing,2026-12-21
 C1411,estimate,Zhejiang SenseTime and Guoxiang Shangheng held in aggregate approximately 0.64% of our total issued share capital as of the Latest Practicable Date.,input,confirmed_filing,2026-12-21
-C1412,estimate,Unicom Cybersecurity held approximately 0.65% of our total issued share capital as of the Latest Practicable Date.,input,confirmed_filing,2026-12-21
+C1412,filing,Unicom Cybersecurity held approximately 0.65% of our total issued share capital as of the Latest Practicable Date.,input,confirmed_filing,2026-12-21
 C1413,estimate,据悉，公司2026年以来累计融资金额近29亿元，资金将投向推理引擎、异构算力调度、模型与芯片适配等核心技术研发，以及Token（词元）供应平台建设和全球市场拓展。,input,confirmed_second_reader,2026-12-21
 C1414,estimate,가온전선은 지난달 글로벌 빅테크 기업 메타와 4조원 규모의 버스덕트 공급 계약을 맺은 데 이어 구글과 아마존에도 버스덕트를 공급하기로 했다.,input,confirmed_second_reader,2026-12-21
 C1415,estimate,"가온전선은 최근 글로벌 빅테크 기업들과 총 5조원 규모의 버스덕트 장기계약을 확보한 상태다. 구글(약 1조2000억원), 메타(약 4조원 수준)인 것으로 업계는 파악하고 있다.",amount,confirmed_second_reader,2026-12-21
@@ -1482,7 +1482,7 @@ C1422,estimate,"Today, we’re pleased to announce a new round of financing: our
 C1423,estimate,"Today, we’re pleased to announce a new round of financing: our Series D of $2.3B at a $29.3B post-money valuation.",input,confirmed_filing,2026-12-21
 C1426,filing,"Infrastructure Supply Agreement based on Strategic Partnership Agreement: 1) Amount: US$ 450,000,000 2) Supply Details: Infrastructure such as network and data centers 3) Supplier: KT Corporation, KT Cloud",amount,confirmed_filing,2026-12-21
 C1427,estimate,"The Parent Company entered into a contract with SK Inc. for the use of Amazon Web Services (“AWS”). In accordance with the contract, the Parent Company is entitled to receive AWS services for a ten-year period beginning in July 2025, with a total contract value of USD 800,000,000 .",input,confirmed_filing,2026-12-21
-C1428,estimate,"Perplexity signed a $750 million, three-year deal with Microsoft",amount,confirmed_second_reader,2026-12-21
+C1428,press,"Perplexity signed a $750 million, three-year deal with Microsoft",amount,confirmed_second_reader,2026-12-21
 C1429,estimate,"Since its launch in 2022, Perplexity has used core AWS services such as Amazon Elastic Compute Cloud (Amazon EC2)—which provides secure and resizable compute capacity for virtually any workload—to power the backend, front end, and search components of its product.",link,confirmed_filing,2026-12-21
 C1430,estimate,"Sacra estimates that Perplexity reached $1B in annualized revenue in November 2026, up from $232M at the end of 2025.",input,confirmed_second_reader,2026-12-21
 C1431,estimate,"Sacra estimates that Perplexity reached $1B in annualized revenue in November 2026, up from $232M at the end of 2025.",input,confirmed_second_reader,2026-12-21
@@ -1611,7 +1611,7 @@ C1556,press,奇鋐預計於2026年第3季開始供應TPU V8的水冷板產品，
 C1557,company_release,而富世達成功取得輝達認證，成為GB200與GB300系列水冷轉接頭的首批台灣供應商，同時亦切入多項ASIC伺服器專案，目前送樣對象涵蓋多家CSP與組裝廠。,link,confirmed_second_reader,2026-12-21
 C1558,press,川湖不僅穩固了全球高階 AI 伺服器滑軌八至九成的寡占市占，更順利名列輝達次世代 Vera Rubin 平台（包含 VR72、VR144 等系列）的推薦供應商名單（RVL）。,link,confirmed_second_reader,2026-12-21
 C1559,estimate,"華碩2025年集團合併營收達7,389.07億元，年增26%，創歷年營收新高，其中AI伺服器業績首度突破千億元，占比超過2成",input,confirmed_second_reader,2026-12-21
-C1560,estimate,"京元電子(2449)公告取得234套機器設備,每單位平均價格新台幣583萬9420元,交易總金額新台幣13億6642萬4173元,交易相對人為鴻勁精密股份有限公司,取得具體目的為供生產使用。",amount,confirmed_second_reader,2026-12-21
+C1560,press,"京元電子(2449)公告取得234套機器設備,每單位平均價格新台幣583萬9420元,交易總金額新台幣13億6642萬4173元,交易相對人為鴻勁精密股份有限公司,取得具體目的為供生產使用。",amount,confirmed_second_reader,2026-12-21
 C1561,estimate,"""資料年月"": ""11511"", ""公司代號"": ""6223"", ""公司名稱"": ""旺矽"", ""累計營業收入-當月累計營收"": ""19615416""",input,confirmed_filing,2026-12-21
 C1562,press,"Of that, $500 million goes to GlobalWafers as strategic financing — subject to definitive agreements and closing conditions — for its 300mm raw silicon wafer plant in Sherman, Texas",amount,confirmed_second_reader,2026-12-21
 C1563,estimate,"""資料年月"":""11511"",""公司代號"":""7734"",""公司名稱"":""印能科技"",""產業別"":""半導體業"",""營業收入-當月營收"":""572671"",""營業收入-上月營收"":""410480"",""營業收入-去年當月營收"":""160045"",""營業收入-上月比較增減(%)"":""39.51252192555057"",""營業收入-去年同月增減(%)"":""257.81873847980256"",""累計營業收入-當月累計營收"":""3886833""",input,confirmed_filing,2026-12-21
@@ -1762,7 +1762,7 @@ C1709,estimate,"(3) 회사 매출액의 10% 이상을 차지하는 외부 고객
 C1710,estimate,"(3) 회사 매출액의 10% 이상을 차지하는 외부 고객과 관련된 정보 (단위 : 천원) 구분 매출액 당기 전기 고객 A 40,558,497 29,676,789 고객 B 30,601,094 8,356,642 고객 C 20,066,081 30,887,254 고객 D 15,935,475 21,889,911 고객 E 11,803,303 27,233,138",input,confirmed_filing,2026-12-21
 C1711,estimate,"(3) 회사 매출액의 10% 이상을 차지하는 외부 고객과 관련된 정보 (단위 : 천원) 구분 매출액 당기 전기 고객 A 40,558,497 29,676,789 고객 B 30,601,094 8,356,642 고객 C 20,066,081 30,887,254 고객 D 15,935,475 21,889,911 고객 E 11,803,303 27,233,138",input,confirmed_filing,2026-12-21
 C1712,estimate,"현재로서는 낸드플래시가 대부분으로, D램은 사실상 마이크론에만 장비를 납품하고 있다.",link,confirmed_second_reader,2026-12-21
-C1713,estimate,京セラは22日、封止材・ペーストなど半導体関連製品、化成品コンポジット製品を製造、販売するケミカル事業を新設する会社に移し、材料メーカーの住友ベークライトに全株式を譲渡すると発表した。譲渡額は約300億円。,amount,confirmed_second_reader,2026-12-21
+C1713,press,京セラは22日、封止材・ペーストなど半導体関連製品、化成品コンポジット製品を製造、販売するケミカル事業を新設する会社に移し、材料メーカーの住友ベークライトに全株式を譲渡すると発表した。譲渡額は約300億円。,amount,confirmed_second_reader,2026-12-21
 C1714,estimate,"European AI cloud company Nebius has signed an agreement with Greenergy Data Centers to install 22MW of capacity at a data center in Hüüru, to the west of Estonia’s capital city, Tallinn.",input,confirmed_second_reader,2026-12-22
 C1715,estimate,字节是润泽科技的第一大客户（营收占比约 60%），近期合作已通过长期协议固化：,input,confirmed_second_reader,2026-12-22
 C1716,estimate,报告期内，公司前五大客户收入占比分别为 53.41%、55.60%、56.44%和 69.78%。,input,confirmed_filing,2026-12-22
@@ -2173,7 +2173,7 @@ C2123,estimate,"The named book, from Evergy's own slides: Digital Realty and Bea
 C2124,estimate,"Under a capacity commitment framework (CCF) already embedded in tariffs approved by the Missouri Public Service Commission (PSC), Google is supporting the development of more than 500 MW of additional capacity through its partnership with St. Louis-based electric and gas utility Ameren, though it is unclear whether the 500 MW is part of the 1 GW total.",input,confirmed_second_reader,2026-12-22
 C2125,estimate,"The new agreements build on Google and Clearway’s existing 71.5 MW PPA in operation in West Virginia, bringing the total partnership to 1.24 GW.",input,confirmed_filing,2026-12-22
 C2126,estimate,"The agreement is anchored by a firm reservation of 400 megawatts (“MW”) delivered during 2027, with a contracted payment structure that aligns with the expected returns under an ESA with end users",input,confirmed_filing,2026-12-22
-C2127,estimate,ANNOUNCEMENT: SWI Compute launches with ~ $1 Billion of NVIDIA systems,input,confirmed_filing,2026-12-22
+C2127,company_release,ANNOUNCEMENT: SWI Compute launches with ~ $1 Billion of NVIDIA systems,input,confirmed_filing,2026-12-22
 C2128,estimate,NH-4010: The industry’s lowest power 51.2 Tbps switch based on Broadcom Tomahawk 5 silicon.,link,source_upgraded,2026-12-22
 C2129,estimate,"The new raise was led by Premji Invest with participation from Nvidia Corp., Salesforce Ventures, Seligman Ventures, Temasek and several existing backers.",input,confirmed_second_reader,2026-12-22
 C2130,estimate,"The new raise was led by Premji Invest with participation from Nvidia Corp., Salesforce Ventures, Seligman Ventures, Temasek and several existing backers.",input,confirmed_second_reader,2026-12-22
@@ -2442,7 +2442,7 @@ C2392,estimate,"Along with Nvidia’s NVentures, other investors in the Series C
 C2393,estimate,"Sequoia Capital, which led OpenEvidence’s Series A round earlier in 2025, followed on in this round.",input,confirmed_second_reader,2026-12-22
 C2394,estimate,"The Series C round was led by Alphabet Inc.’s GV fund. Sequoia, Kleiner Perkins, Blackstone, Thrive Capital, Coatue, Bond and Craft participated as well.",input,confirmed_second_reader,2026-12-22
 C2395,press,"Menlo put about $500m through a special-purpose vehicle, a one-off entity built to pool money for a single deal. It added $250m from its own fund and from firm insiders.",amount,confirmed_second_reader,2026-12-22
-C2396,estimate,"Significant investors in this round include: Accel, Addition, Alpha Wave Global, Altimeter, AMP PBC, Appaloosa LP, Baillie Gifford, Bessemer Venture Partners, affiliated funds of BlackRock, Blackstone, D1 Capital Partners, Fidelity Management & Research Company, General Catalyst, Greenoaks, Growth Equity at Goldman Sachs Alternatives, Insight Partners, Jane Street, JPMorganChase through its Security and Resiliency Initiative and Growth Equity Partners, Lightspeed Venture Partners, Menlo Ventures",link,confirmed_filing,2026-12-22
+C2396,company_release,"Significant investors in this round include: Accel, Addition, Alpha Wave Global, Altimeter, AMP PBC, Appaloosa LP, Baillie Gifford, Bessemer Venture Partners, affiliated funds of BlackRock, Blackstone, D1 Capital Partners, Fidelity Management & Research Company, General Catalyst, Greenoaks, Growth Equity at Goldman Sachs Alternatives, Insight Partners, Jane Street, JPMorganChase through its Security and Resiliency Initiative and Growth Equity Partners, Lightspeed Venture Partners, Menlo Ventures",link,confirmed_filing,2026-12-22
 C2397,press,"Over the past year, Menlo has put $100m each into Lovable, the Swedish coding startup valued at $6.6bn, the music generator Suno, and the voice-dictation company Wispr.",amount,confirmed_second_reader,2026-12-22
 C2398,press,"Over the past year, Menlo has put $100m each into Lovable, the Swedish coding startup valued at $6.6bn, the music generator Suno, and the voice-dictation company Wispr.",amount,confirmed_second_reader,2026-12-22
 C2399,estimate,"Menlo Ventures co-led the round with the Scaleup Europe Fund, a European Commission-backed vehicle managed by Swedish investment firm EQT AB.",input,confirmed_second_reader,2026-12-22
@@ -2671,9 +2671,8 @@ C2625,estimate,"H2O and Oracle built a joint Terraform quick start that deploys 
 C2626,estimate,"Instabase is multicloud, but in September 2022, it chose to create its software-as-a-service (SaaS) stack fully on Amazon Web Services (AWS) for improved performance, availability, and cost.",link,confirmed_filing,2026-12-22
 C2627,estimate,"To enable Microsoft Azure service billing and authentication, your environment must be connected to Azure Cognitive Services billing endpoints.",link,source_upgraded,2026-12-22
 C2628,estimate,"Mercury led the delivery of Digital Realty’s 76MW Paris Digital Park campus in La Courneuve, France.",input,source_upgraded,2026-12-22
-C2629,estimate,"Under the Cooperation and Commitment Agreement, AEP and Quanta will collaborate on the design, engineering, procurement and construction of 765 kV and other high-voltage transmission facilities.",link,confirmed_filing,2026-12-22
 C2630,estimate,Reducto leverages Gemini Enterprise Agent Platform and AI Studio alongside its core models to automate high-stakes workflows and power production AI pipelines at scale.,link,confirmed_filing,2026-12-22
-C2631,estimate,"The sale left the fund's largest private investment intact, an Anthropic stake acquired for roughly $320 million at a $60 billion valuation.",amount,source_upgraded,2026-12-22
+C2631,press,"The sale left the fund's largest private investment intact, an Anthropic stake acquired for roughly $320 million at a $60 billion valuation.",amount,source_upgraded,2026-12-22
 C2632,estimate,"Significant investors in this round include AMP PBC, Baillie Gifford, Blackstone, Brookfield, D.E. Shaw Ventures, DST Global, Fidelity Management & Research Company, General Catalyst, Insight Partners, Jane Street, Lightspeed Venture Partners, MGX, NTTVC, NX1 Capital, Situational Awareness LP, T. Rowe Price Associates, Inc., T. Rowe Price Investment Management, Inc., and Temasek.",link,source_upgraded,2026-12-22
 C2633,estimate,"The round was led by Jane Street, one of the most tech-savvy Wall Street firms, and Situational Awareness LP, whose founder Leopold Aschenbrenner wrote the definitive memo on AGI.",link,source_upgraded,2026-12-22
 C2634,press,"The venture fund Spark Capital, which invested around $777M in Anthropic across several funding rounds, could earn approximately a 12-fold return ahead of the company's upcoming IPO.",amount,source_upgraded,2026-12-22
@@ -2698,6 +2697,45 @@ C2653,estimate,"MENLO PARK, Calif., Dec. 14, 2026 (GLOBE NEWSWIRE) -- ChronoScal
 C2654,estimate,中证网讯（记者 张军）日前，宝信软件与腾讯云达成全面战略合作，双方将在制造业行业基础云平台建设、工业互联网发展、创新解决方案研发等领域开展联合探索。,link,source_upgraded,2026-12-22
 C2655,press,US private equity group Blackstone has bought a controlling stake in data centre business Winthrop Technologies in a deal that values the Irish company at more than €800 million.,amount,corrected,2026-12-22
 C2657,estimate,"“Key anticipated DC rollouts include Microsoft’s Southeast Asia Region 3, which we think is related to the 370 acres of land in Johor that Microsoft purchased between 2023 and 2025, it said.",link,source_upgraded,2026-12-22
+C2658,estimate,Commercial operations have just begun at two solar sites totaling 260 MW,,not_checked,
+C2659,estimate,Redwood Energy's second-life EV battery systems integrated via Redwood's Pack Manager technology,,not_checked,
+C2660,estimate,added Alphabet Inc.'s Google as an investor,,not_checked,
+C2661,estimate,"The NNN Lease covers two data halls, each with 26,400 kilowatts of critical load power.",,not_checked,
+C2662,estimate,"SoftBank co-led the round alongside a16z, D. E. Shaw Ventures, MGX, TPG",,not_checked,
+C2663,estimate,"The round was co-led by D. E. Shaw Ventures, Dragoneer, Founders Fund, ICONIQ, and MGX.",,not_checked,
+C2664,estimate,"Significant investors in this round include AMP PBC, Baillie Gifford, Blackstone, Brookfield, D.E. Shaw Ventures",,not_checked,
+C2665,estimate,"with participation from Battery Ventures, Blackbird, D.E. Shaw Ventures, Durable Capital Partners",,not_checked,
+C2666,estimate,"Additional investors in the round include Battery Ventures, Blackbird, BOND, CapitalG, Conviction, D. E. Shaw Ventures",,not_checked,
+C2667,estimate,"The additions include institutions such as BlackRock, Wellington, D.E. Shaw, and Schroders",,not_checked,
+C2668,estimate,PROENERGY announced today a contract to deliver a manufactured equipment solution with 13 PE6000 aeroderivative gas turbine generator sets for Crusoe,,not_checked,
+C2669,estimate,猛士 M817 也是首批搭载华为乾崑智驾 ADS 4 的越野车,,not_checked,
+C2670,estimate,该车顶配版本搭载华为乾崑智驾 ADS 4,,not_checked,
+C2671,estimate,该系统基于英伟达 Orin-X 高算力平台,,not_checked,
+C2672,estimate,广泛接入百度文心一言、微软OpenAI等通用大模型能力的同时,,not_checked,
+C2673,estimate,并依托阿里云和千问大模型打造生产级的Agent运行底座,,not_checked,
+C2674,estimate,掌阅科技使用了亚马逊云科技的机器学习平台 Amazon SageMaker,,not_checked,
+C2675,estimate,武汉长江计算科技有限公司(以下简称“长江计算”)和北京神州鲲泰信息技术有限公司,,not_checked,
+C2676,estimate,2026 年 12 月 8 日发布中标候选人，宝德、昆仑、华鲲、百信、长江（中）,,not_checked,
+C2677,estimate,"Through the integration of Gemini 1.5 Pro and Gemini 1.5 Flash, OPPO AI Phones have reached new levels of performance",,not_checked,
+C2678,estimate,vivo leverages Gemini on Vertex AI to quickly integrate multi-language writing,,not_checked,
+C2679,estimate,携程集团使用 Agent Search on Gemini 作为 TripGenie 的检索引擎,,not_checked,
+C2680,estimate,Trip.com Group uses AWS Graviton-powered Amazon Elastic Compute Cloud (Amazon EC2) instances,,not_checked,
+C2681,estimate,完美世界遊戲於 2022 年開始在微軟 Azure OpenAI 及其他 Azure AI 服務上探索 AI 時代的遊戲創新,,not_checked,
+C2682,estimate,海光信息（688041）将基于DCU(深度计算单元)深算系列产品向奇安信（688561）提供国产算力服务，支撑其QAX-GPT安全大模型的训练与推理,,not_checked,
+C2683,estimate,"All Zelestra installations backed by Meta PPAs, totaling 1.4 GW of capacity, are expected to be operational by 2028.",,not_checked,
+C2684,estimate,Skeleton Technologies has secured a strategic investment led by Siemens,,not_checked,
+C2685,company_release,"placed by Denver-based Liberty Energy, a leading U.S. energy services company",,not_checked,
+C2686,estimate,"OutSystems launched Agentic Enterprise Orchestration and Agentic Solutions, both powered by Amazon Bedrock.",,not_checked,
+C2687,estimate,care are la bază soluția Azure OpenAI Service,,not_checked,
+C2688,estimate,The integration of Tencent Cloud's advanced AI solutions will further personalize and enrich the marketplace experience for both shoppers and sellers.,,not_checked,
+C2689,estimate,eMAG va folosi de acum soluțiile AI Amazon Web Services pentru a livra experiențe de căutare și recomandare next-level clienților săi,,not_checked,
+C2690,estimate,leveraging the full capabilities of IBM's watsonx portfolio,,not_checked,
+C2691,estimate,28 racks of next-generation Nvidia DGX Vera Rubin NVL72 systems in the UAE,,not_checked,
+C2692,filing,前三季度向华为采购智算服务器金额不足 1000 万元,,not_checked,
+C2693,estimate,通过深度整合阿里巴巴旗下通义千问大模型的强大算法能力,,not_checked,
+C2694,estimate,公司中标了中国电信（601728）Token工厂项目标包一15%的份额,,not_checked,
+C2695,filing,预计第 3 个模块在服务期限内的总收入为 4.48 亿元,,not_checked,
+C2696,estimate,腾讯河北怀来东园数据中心“风光储,,not_checked,
 S001,official_text,"ESMC is a joint venture between Taiwan Semiconductor Manufacturing Company (‘TSMC'), Bosch, Infineon, and NXP.",link,confirmed_filing,2026-12-21
 S002,estimate,Bereits am 25. Februar 2026 hatte der Haushaltsausschuss des Deutschen Bundestags Verträge mit zwei deutschen Herstellern von Loitering Munition gebilligt.,link,not_in_filings,2026-12-19
 S003,press,"The expansion of the computing capacity in Europe for both traditional HPC simulation as well as AI training and modeling continues apace, with the Leibniz-Rechenzentrum lab in Germany announcing late last week (when we took a day of holiday) that it would be shelling out €250 million – about $262.7 million at current exchange rates – to build a hybrid CPU-GPU cluster based on Nvidia compute engines to tackle both kinds of high performance computing.",amount,confirmed_second_reader,2026-12-21
@@ -2707,16 +2745,16 @@ S006,official_text,"In December 2024, ESMC, our subsidiary in Germany, entered i
 S007,estimate,PIF retains a 51% stake in HUMAIN,input,source_upgraded,2026-12-19
 S008,filing,"On January 8, 2025, the Company issued US$2,000,000,000 zero coupon convertible bonds due 2028 to Alat International Investments Company; …at the adjusted conversion price of HK$9.70… approximately 11.49% of the issued Shares, as enlarged",amount,confirmed_filing,2026-12-19
 S009,estimate,"Cohere, a leading provider of sovereign AI for regulated industries and governments, today announced the initial close of its Series E funding round targeting up to CAD $7 billion, which would represent a CAD $35.7 billion valuation.",input,confirmed_second_reader,2026-12-21
-S010,estimate,The $1.5 billion commitment towards Groq AI infrastructure represents a defining moment for both Groq and the Kingdom to deliver on the Vision 2030 goal of an AI-powered economy in Saudi Arabia.,amount,confirmed_filing,2026-12-21
+S010,company_release,The $1.5 billion commitment towards Groq AI infrastructure represents a defining moment for both Groq and the Kingdom to deliver on the Vision 2030 goal of an AI-powered economy in Saudi Arabia.,amount,confirmed_filing,2026-12-21
 S011,official_text,"PIF retains a 51% stake in HUMAIN, while Aramco acquires a 49% stake by transferring key AI assets and contributing approximately SAR 9.9 billion ($2.6 billion) in cash in 2026 to HUMAIN",amount,source_upgraded,2026-12-19
 S012,company_release,"Aramco, one of the world’s leading integrated energy and chemicals companies, and Microsoft have signed a non-binding Memorandum of Understanding (MoU) to help Aramco explore a series of digital initiatives designed to accelerate industrial artificial intelligence (AI) adoption, enhance digital capabilities, and strengthen workforce development in Saudi Arabia.",link,confirmed_filing,2026-12-21
 S013,company_release,"NVIDIA: MoU related to developing advanced Industrial AI computing infrastructure, establishing an AI Hub and AI Enterprise platforms, an Engineering and Robotics Center of Excellence, training and upskilling, and collaborating with NVIDIA’s startup ecosystem.",link,confirmed_filing,2026-12-21
 S014,filing,"P7 China Holdings PCC Limited (“Prosperity7”) 495,390 213,030,000",amount,confirmed_filing,2026-12-19
-S015,estimate,reference_number=C-2025-2026-Q4-00274; vendor_name=COHERE INC.; contract_date=2026-03-26; contract_value=1356000.0; owner_org_title=Shared Services Canada; description_en=License/Maintenance fees for Application Software (including COTS) and Application Development and Delivery Software,amount,confirmed_filing,2026-12-21
+S015,press,reference_number=C-2025-2026-Q4-00274; vendor_name=COHERE INC.; contract_date=2026-03-26; contract_value=1356000.0; owner_org_title=Shared Services Canada; description_en=License/Maintenance fees for Application Software (including COTS) and Application Development and Delivery Software,amount,confirmed_filing,2026-12-21
 S016,estimate,the Government of Canada has finalized its investment of up to $240 million in Cohere Inc.’s $725 million project,input,confirmed_filing,2026-12-21
-S017,estimate,reference_number=C-2026-2027-Q1-04464; vendor_name=Palantir Technologies Canada Inc.; contract_date=2025-06-13; contract_value=3700750.0; owner_org_title=National Defence; description_en=Information technology and telecommunications consultants,amount,confirmed_filing,2026-12-21
+S017,press,reference_number=C-2026-2027-Q1-04464; vendor_name=Palantir Technologies Canada Inc.; contract_date=2025-06-13; contract_value=3700750.0; owner_org_title=National Defence; description_en=Information technology and telecommunications consultants,amount,confirmed_filing,2026-12-21
 S018,company_release,Fourth quarter AMD Instinct MI308 revenue to China was approximately $390 million.,amount,confirmed_filing,2026-12-19
-S019,estimate,"For the fiscal years ended March 31, 2026, 2025 and 2024, revenues attributable to our relationship with Arm China were approximately 16%, 17% and 21% of our total revenue, respectively.",input,confirmed_filing,2026-12-19
+S019,filing,"For the fiscal years ended March 31, 2026, 2025 and 2024, revenues attributable to our relationship with Arm China were approximately 16%, 17% and 21% of our total revenue, respectively.",input,confirmed_filing,2026-12-19
 S020,estimate,"China | 7,251.8 | 48.6 | 10,195.1 | 72.7 | 9,519.7 | 70.9 (net sales and long-lived assets by region, € millions, 2023 to 2025)",amount,confirmed_filing,2026-12-19
 S021,filing,"In fiscal year 2026, 24%, 21%, and 14% of our revenue came from shipments or deliveries to Taiwan, Singapore and China (including Hong Kong), respectively. In fiscal year 2025, 10%, 17%, and 17% [...]",input,confirmed_filing,2026-12-19
 S022,filing,"China | 12,694 | 15,532 | 14,854",amount,confirmed_filing,2026-12-19
@@ -2735,7 +2773,7 @@ S034,estimate,"On July 28, the Ministry of Science and ICT announced that Naver 
 S035,estimate,"Excluding initial execution funds, simply applying the K-Chips Act credit rate to the investment amounts of the two companies could reduce their burden by about 5.88 trillion won (Samsung Electronics 4 trillion won, SK Hynix 1.88 trillion won).",amount,confirmed_second_reader,2026-12-21
 S036,estimate,"Excluding initial execution funds, simply applying the K-Chips Act credit rate to the investment amounts of the two companies could reduce their burden by about 5.88 trillion won (Samsung Electronics 4 trillion won, SK Hynix 1.88 trillion won).",amount,confirmed_second_reader,2026-12-21
 S037,filing,"ADIA 65,000,000 3,200,840 12.61%",amount,confirmed_filing,2026-12-19
-S038,estimate,"an investment of ₹ 5,683.50 crore by a wholly owned subsidiary of the Abu Dhabi Investment Authority (“ADIA”)",amount,source_upgraded,2026-12-19
+S038,press,"an investment of ₹ 5,683.50 crore by a wholly owned subsidiary of the Abu Dhabi Investment Authority (“ADIA”)",amount,source_upgraded,2026-12-19
 S039,estimate,MGX is in talks to provide hundreds of millions of dollars to Anthropic,input,confirmed_second_reader,2026-12-21
 S040,estimate,"The documents, though partially redacted, still allow for a precise idea of the distribution of their equity stakes: 70% for MGX, 25% for Bpifrance, 4% for Nvidia, and 1% for Mistral AI.",input,confirmed_second_reader,2026-12-21
 S041,estimate,"Coatue led, joined by Blackstone, MGX, T. Rowe Price and new investor Sixth Street Growth.",input,confirmed_second_reader,2026-12-21
@@ -2756,19 +2794,19 @@ S055,estimate,"7 Tata Communications Ltd 256 448 256 100 - - - - - - - - - 1,060
 S056,estimate,"The Government of India, through the India Semiconductor Mission, has committed 50% fiscal support on a pari-passu basis for eligible project costs—demonstrating unwavering national commitment to building a world-class semiconductor ecosystem within Indian borders.",input,confirmed_second_reader,2026-12-21
 S057,official_text,Japan has committed to invest $550 billion across America.,amount,confirmed_filing,2026-12-19
 S058,estimate,The ABCI 3.0 cluster cost ¥35 billion,amount,not_in_filings,2026-12-19
-S059,estimate,"We also receive incentives from the Japanese Ministry of Economy, Trade and Industry to support the production of DRAM using EUV lithography [...] The remaining unrecognized commitment was for up to 536 billion Japanese yen (approximately $ 3.4 billion) as of September 3, 2026.",amount,source_upgraded,2026-12-19
+S059,filing,"We also receive incentives from the Japanese Ministry of Economy, Trade and Industry to support the production of DRAM using EUV lithography [...] The remaining unrecognized commitment was for up to 536 billion Japanese yen (approximately $ 3.4 billion) as of September 3, 2026.",amount,source_upgraded,2026-12-19
 S060,estimate,"Japan’s Digital Agency will make Gennai, a new AI tool powered by OpenAI’s advanced AI technology, available to government employees, with the goal of using AI to drive innovative public sector use cases.",link,confirmed_filing,2026-12-21
 S061,official_text,This includes the $33.3 billion in Japanese funding for 9.2 GW of new natural gas generation.,amount,confirmed_filing,2026-12-19
-S062,estimate,"Subsidiaries such as TSMC Arizona, ESMC, JASM and TSMC Nanjing received subsidies from the governments of the United States, Germany, Japan and China",link,filing_unreachable,2026-12-19
+S062,press,"Subsidiaries such as TSMC Arizona, ESMC, JASM and TSMC Nanjing received subsidies from the governments of the United States, Germany, Japan and China",link,filing_unreachable,2026-12-19
 S063,estimate,"We have raised $30 billion in Series G funding led by GIC and Coatue, valuing Anthropic at $380 billion post-money.",input,confirmed_filing,2026-12-21
 S064,estimate,totalOfferingAmount 3901017922 ; totalAmountSold 3108543889 ; totalNumberAlreadyInvested 108,input,not_in_filings,2026-12-19
 S065,estimate,"Building on this momentum, Databricks is completing investments in the company in excess of $7 billion, including ~$5B of equity financing at a $134 billion valuation and ~$2B of additional debt capacity.",input,confirmed_filing,2026-12-21
 S066,estimate,totalOfferingAmount 19999999972 ; totalAmountSold 16599961030 ; totalNumberAlreadyInvested 131 ; isEquityType true,input,corrected,2026-12-19
-S067,estimate,"Qatar Investment Authority (“QIA”), through a wholly-owned subsidiary, will invest ₹ 8,278 crore into RRVL [...] QIA’s investment will translate into a minority equity stake of 0.99% in RRVL on a fully-diluted basis.",amount,source_upgraded,2026-12-19
+S067,press,"Qatar Investment Authority (“QIA”), through a wholly-owned subsidiary, will invest ₹ 8,278 crore into RRVL [...] QIA’s investment will translate into a minority equity stake of 0.99% in RRVL on a fully-diluted basis.",amount,source_upgraded,2026-12-19
 S068,estimate,£36 million investment to increase the AI Research Resource supercomputing capacity at Cambridge sixfold by spring 2026,input,confirmed_filing,2026-12-21
-S069,estimate,"IBCA Data Governance, Integration & AI Capabilities",amount,confirmed_filing,2026-12-21
+S069,official_text,"IBCA Data Governance, Integration & AI Capabilities",amount,confirmed_filing,2026-12-21
 S070,estimate,"the government injects £36 million to increase the power of one of the UK’s leading supercomputing centres sixfold [...] AMD Instinct’s latest MI355X GPUs [...] integrated by Dell Technologies, who supply the supercomputer infrastructure, and highly innovative UK AI software stack supplied by UK SME StackHPC.",amount,corrected,2026-12-19
-S071,estimate,"II.1.7) Total value of the procurement (excluding VAT) Value excluding VAT: £175,875,000",amount,confirmed_filing,2026-12-21
+S071,official_text,"II.1.7) Total value of the procurement (excluding VAT) Value excluding VAT: £175,875,000",amount,confirmed_filing,2026-12-21
 S072,estimate,"The computing power of Isambard-AI, designed and delivered by HPE, is based on the NVIDIA GH200 Grace Hopper Superchip, with a total of 5448 available across phases 1 and 2.",input,confirmed_filing,2026-12-21
 S073,estimate,"This memorandum is voluntary, not legally binding, and without prejudice to any binding agreements.",link,confirmed_filing,2026-12-19
 S074,estimate,"Under the terms of the contract, the Authority pays for data platform services as they are consumed according to an agreed pricing schedule and therefore the contract value could increase to a forecasted amount of £330m.",input,confirmed_filing,2026-12-21
@@ -2777,7 +2815,7 @@ S076,company_release,the Company had entered into lease agreements primarily rel
 S077,estimate,"GIC's total investment across these rounds is put at more than $4.5 billion, with one estimate placing it in the $4.5 to $5 billion range.",input,confirmed_second_reader,2026-12-21
 S078,estimate,totalOfferingAmount 3901017922 ; totalAmountSold 3108543889 ; totalNumberAlreadyInvested 108,input,not_in_filings,2026-12-19
 S079,estimate,The company is raising $10 billion of expected non-dilutive financing and has completed $8.6 billion to date.,input,confirmed_filing,2026-12-21
-S080,estimate,"GIC | 16-Oct-20 | 5,512.50 | 1.18% (RRVL has received cumulative subscription amount of ₹ 47,265 crore from the following financial partners)",amount,source_upgraded,2026-12-19
+S080,press,"GIC | 16-Oct-20 | 5,512.50 | 1.18% (RRVL has received cumulative subscription amount of ₹ 47,265 crore from the following financial partners)",amount,source_upgraded,2026-12-19
 S081,filing,ALIBABA GROUP HLDG LTD SPONSORED ADS 01609W102 141228195 1313262 SH,amount,confirmed_filing,2026-12-19
 S082,filing,AMAZON COM INC COM 023135106 [...] 1213288994 4869713 SH,amount,confirmed_filing,2026-12-19
 S083,filing,ADVANCED MICRO DEVICES INC COM 007903107 [...] 23645136 38651 SH,amount,confirmed_filing,2026-12-19
@@ -2798,7 +2836,7 @@ S097,estimate,"Among foundation-model developers, the portfolio spans Anthropic,
 S098,estimate,SPACE EXPLORATION TECHN CORP CLASS A COM STK 84615Q103 ... 1159561102 7686339 SH,amount,confirmed_filing,2026-12-19
 S099,filing,NVIDIA CORPORATION COM 67066G104 1781329743 7799850 SH,amount,confirmed_filing,2026-12-19
 S100,estimate,"There was also significant participation from a diverse set of global institutions including Altimeter [...] Sequoia Capital, Sound Ventures, Temasek, Thrive Capital",link,source_upgraded,2026-12-19
-S101,estimate,ORACLE CORP COM 68389X105 70711048,amount,confirmed_filing,2026-12-19
+S101,filing,ORACLE CORP COM 68389X105 70711048,amount,confirmed_filing,2026-12-19
 S102,press,"Samsung Electronics and SK Hynix rallied on Wednesday on a report that Singapore state investor Temasek planned to directly invest in these two chipmakers, marking the fund's first bid into the South Korean stock market.",link,confirmed_second_reader,2026-12-21
 S104,press,SK HYNIX INC AMERICAN DEPOSIT 7901508 42908,amount,not_in_filings,2026-12-19
 S106,estimate,"Underpinning these are vertically integrated mega-caps that operate across the entire chain — Alphabet, Amazon, Microsoft, Alibaba, Tencent, ByteDance and SpaceX.",link,confirmed_second_reader,2026-12-21
@@ -2809,29 +2847,29 @@ S110,estimate,"the National Development Fund of the R.O.C., which owned 6.38% of
 S111,estimate,290000000 [...] CON-0001 2026-03-16+01:00 2026-04-14+01:00 [...] ORG-0004 E4 VIA MARTIRI DELLA LIBERTA 66 SCANDIANO [...] ORG-0005 Dell SpA via Spadolini 5 Milan,amount,confirmed_filing,2026-12-19
 S112,estimate,"Value of all contracts awarded in this notice: 54 998 279,05 EUR",amount,confirmed_filing,2026-12-21
 S114,estimate,is co-funded with an expected total budget of EUR 273 000 000 [...] The EuroHPC JU will fund 50% of the total cost of the new machine [...] a highly-scalable Booster Module based on NVIDIA technology,input,confirmed_filing,2026-12-19
-S115,estimate,Department of Defense Announces Joint Warfighting Cloud Capability Procurement,link,confirmed_filing,2026-12-19
+S115,official_text,Department of Defense Announces Joint Warfighting Cloud Capability Procurement,link,confirmed_filing,2026-12-19
 S116,official_text,"With more than $1 billion in public-private investment, DOE, together with AMD and HPE, is delivering new AI capacity in record time.",link,confirmed_filing,2026-12-22
 S117,official_text,have all been awarded up to $200 million in two-year contracts,amount,confirmed_second_reader,2026-12-21
-S118,estimate,"PURCHASE OF WAFER SCALE ENGINE, HARDWARE AND SOFTWARE SUPPORT, & REMOTE ACCESS FROM CEREBRAS.",link,confirmed_filing,2026-12-19
-S119,estimate,70RTAC26FC0000024 DATABRICKS FEDERAL LLC 56999999.61 Department of Homeland Security 2026-07-31,amount,confirmed_filing,2026-12-19
+S118,official_text,"PURCHASE OF WAFER SCALE ENGINE, HARDWARE AND SOFTWARE SUPPORT, & REMOTE ACCESS FROM CEREBRAS.",link,confirmed_filing,2026-12-19
+S119,official_text,70RTAC26FC0000024 DATABRICKS FEDERAL LLC 56999999.61 Department of Homeland Security 2026-07-31,amount,confirmed_filing,2026-12-19
 S120,estimate,"We did tease out a budget for the system – not the system and the NRE expenses, not the system plus NRE plus an operational budget, but the system budget – as being somewhere between $250 million and $300 million.",input,confirmed_second_reader,2026-12-21
 S121,official_text,"The Department of Defense announces the awarding of the Joint Warfighting Cloud Capability (JWCC) contracts to Amazon Web Services Inc. (AWS), Google Support Services LLC, Microsoft Corporation, and Oracle.",link,confirmed_filing,2026-12-21
 S122,estimate,"HPE (NYSE: HPE) announced that the Defense Information Systems Agency, a combat support agency of the Department of War, has awarded HPE with Production Other Transaction Authority, a 10-year period of performance worth life cycle value of $931 million, for a distributed hybrid multi-cloud solution to modernize their data centers.",amount,confirmed_filing,2026-12-21
 S123,filing,the U.S. government agreed to make disbursements to us consisting of (1) the acceleration of certain disbursements under an amendment to our November 2024 Direct Funding Agreement (DFA) under the CHIPS and Science Act of 2022 (CHIPS Act) with the DOC in the amount of $5.7 billion and (2) $3.2 billion of disbursements in respect of our existing agreement with the U.S. government under the CHIPS Act Secure Enclave program,amount,source_upgraded,2026-12-19
 S124,filing,"In 2025, we also entered into a direct funding agreement with the U.S. Department of Commerce for up to $ 275 million in direct funding for our fab in Manassas, Virginia.",amount,corrected,2026-12-19
-S125,estimate,"Microsoft Corporation $393,789,969 29% 3 Oracle America, Inc. $148,771,914 11%",input,corrected,2026-12-21
+S125,official_text,"Microsoft Corporation $393,789,969 29% 3 Oracle America, Inc. $148,771,914 11%",input,corrected,2026-12-21
 S126,official_text,"The awards to Anthropic, Google, OpenAI [...] xAI – each with a $200M ceiling – will enable the Department to leverage the technology and talent of U.S. frontier AI companies",amount,confirmed_filing,2026-12-19
 S127,filing,"Revealed plans to accelerate seven new supercomputers, including with Oracle to build the U.S. Department of Energy’s largest AI supercomputer, Solstice, featuring 100,000 NVIDIA Blackwell GPUs, plus another system, Equinox, featuring 10,000 NVIDIA Blackwell GPUs.",link,source_upgraded,2026-12-19
 S128,official_text,have all been awarded up to $200 million in two-year contracts,amount,confirmed_second_reader,2026-12-21
-S129,estimate,"Microsoft Corporation $393,789,969 29% 3 Oracle America, Inc. $148,771,914 11%",input,corrected,2026-12-21
+S129,official_text,"Microsoft Corporation $393,789,969 29% 3 Oracle America, Inc. $148,771,914 11%",input,corrected,2026-12-21
 S130,estimate,U.S. government revenue grew 96% year-over-year and 18% quarter-over-quarter to $953 million,input,confirmed_filing,2026-12-19
-S131,estimate,It was that fortuitous contact that resulted in a $2 million CIA investment and the subsequent success of Palantir.,amount,confirmed_second_reader,2026-12-22
+S131,press,It was that fortuitous contact that resulted in a $2 million CIA investment and the subsequent success of Palantir.,amount,confirmed_second_reader,2026-12-22
 S132,official_text,Department of Commerce awarded Samsung Electronics (Samsung) up to $4.745 billion in direct funding under the CHIPS Incentives Program’s Funding Opportunity for Commercial Fabrication facilities.,amount,confirmed_filing,2026-12-21
 S134,estimate,"expanded its enterprise agreement with Scale AI, increasing the total potential value from $100 million to $500 million",amount,source_upgraded,2026-12-19
 S135,official_text,Department of Commerce awarded SK hynix up to $458 million in direct funding under the CHIPS Incentives Program’s Funding Opportunity for Commercial Fabrication Facilities.,amount,confirmed_filing,2026-12-21
 S136,filing,"In November 2024, TSMC Arizona Corporation (“TSMC Arizona”) entered into agreements with the U.S. Department of Commerce for the receipt of certain incentives pursuant to the U.S. CHIPS Act, which includes up to US$6.6 billion in total direct funding and up to US$5 billion of proposed loans.",amount,source_upgraded,2026-12-19
 S139,estimate,"Income tax credits ( 61,905.4 ) ( 46,577.5 ) ( 62,262.2 )",amount,confirmed_filing,2026-12-19
-S140,estimate,"2 中国国有企业结构调整基金二期股份有限公司 ……11,547,344 0.17% 99,999,999.04 30；1-1 全国社保基金一零九组合 ……46,189,376 0.69% 399,999,996.16 12",input,source_upgraded,2026-12-19
+S140,filing,"2 中国国有企业结构调整基金二期股份有限公司 ……11,547,344 0.17% 99,999,999.04 30；1-1 全国社保基金一零九组合 ……46,189,376 0.69% 399,999,996.16 12",input,source_upgraded,2026-12-19
 S141,estimate,"Samsung Electronics led the round, joined by co-leads Scaleup Europe Fund, managed by EQT, and existing investor PSG Equity.",link,source_upgraded,2026-12-19
 S142,estimate,Reuters adds that the system costs roughly $400 million and is one of fewer than a dozen units worldwide.,input,confirmed_second_reader,2026-12-21
 S143,estimate,The China National Artificial Intelligence Industry Investment Fund invested another 1 billion yuan this round,input,confirmed_second_reader,2026-12-21
@@ -2874,7 +2912,7 @@ S180,estimate,the UK government's Sovereign AI Fund,link,not_in_filings,2026-12-
 S181,estimate,"Other new investors are Catalio, the NATO Innovation Fund, Rockefeller",link,not_in_filings,2026-12-19
 S182,press,"it won the top prize in the Large AI Grand Challenge competition, which includes 250,000 euros",amount,not_in_filings,2026-12-19
 S183,estimate,the computational resources of the Jean Zay supercomputer through the Grand Challenge program,link,confirmed_filing,2026-12-19
-S184,estimate,The company is receiving EUR 920 million in state support,amount,confirmed_filing,2026-12-19
+S184,press,The company is receiving EUR 920 million in state support,amount,confirmed_filing,2026-12-19
 S185,official_text,"ESMC is a joint venture between Taiwan Semiconductor Manufacturing Company (‘TSMC'), Bosch, Infineon, and NXP.",link,confirmed_filing,2026-12-21
 S186,filing,The aid will take the form of a €2 billion direct grant to ST to support its planned investment of €5 billion in capital expenditure.,amount,confirmed_filing,2026-12-19
 S187,filing,"On October 4, 2022, the European Commission approved, under EU State Aid rules, a support up to €292.5 million through the Italian Recovery and Resilience Plan",amount,confirmed_filing,2026-12-19
@@ -2915,7 +2953,7 @@ S221,estimate,"合计 125,262,859.39 29,293,094.72",amount,confirmed_filing,2026
 S222,estimate,"与资产相关 40,527；与收益相关 240,180；合计 280,707 74,842（单位：千元）",amount,confirmed_filing,2026-12-19
 S223,estimate,"合计 19,176,300.83 3,817,423.88",amount,confirmed_filing,2026-12-19
 S224,estimate,2.2.11 Government grants; Other income 170 533,amount,confirmed_filing,2026-12-19
-S225,estimate,"標的資產的最終對價為人民幣40,600.91百萬元……國家集成電路基金 26,514,880,000 357,343,396；北京经济技术开发区市场监督管理局已于 2026 年 6 月 12 日核准标的公司……49%股权已经变更登记至公司名下",input,corrected,2026-12-19
+S225,filing,"標的資產的最終對價為人民幣40,600.91百萬元……國家集成電路基金 26,514,880,000 357,343,396；北京经济技术开发区市场监督管理局已于 2026 年 6 月 12 日核准标的公司……49%股权已经变更登记至公司名下",input,corrected,2026-12-19
 S226,press,据《湖北日报》，“过去十余年间，省市区三级国资持续加码存储产业，累计资金支持超过300亿元，即便企业长期亏损，国资股东依然追加投入”。,amount,confirmed_second_reader,2026-12-21
 S227,estimate,主要股东中，大基金二期认缴出资128.87亿元，持股比例达到12.24%，位居第四大单一持股股东；大基金（一期）持股则相应稀释，持股比例从约24%降至12.88%。,amount,confirmed_second_reader,2026-12-21
 S228,estimate,"巽鑫（上海）投资有限公司 68,473,916 10.94 国有法人；华芯投资管理有限责任公司－国家集成电路产业投资基金二期股份有限公司 23,076,115 3.69 国有法人",input,confirmed_filing,2026-12-19
@@ -2927,7 +2965,7 @@ S233,estimate,"截至 2025 年 12 月 31 日，中科算源持有公司股份 65
 S234,estimate,"北京中科算源资产管理有限公司 -24,594,333 214,793,948 14.68 0 无 0 国有法人",input,confirmed_filing,2026-12-19
 S235,estimate,"成都产业投资集团有限公司 167,600,000 7.21 国有法人；成都高新投资集团有限公司 137,600,000 5.92 国有法人；成都高新集萃科技有限公司 90,000,000 3.87 国有法人",input,confirmed_filing,2026-12-19
 S236,estimate,"上海国盛资本管理有限公司－盛芯启程私募投资基金（上海）合伙企业（有限合伙） 19,588,689 4.17",input,confirmed_filing,2026-12-19
-S237,estimate,"中国电子投资控股有限公司 -17,117,936 48,045,935 4.19 0 0 国有法人",input,confirmed_filing,2026-12-19
+S237,filing,"中国电子投资控股有限公司 -17,117,936 48,045,935 4.19 0 0 国有法人",input,confirmed_filing,2026-12-19
 S238,estimate,"计入当期损益的政府补助……827,502,791.66 933,138,071.97 791,098,788.52",amount,confirmed_filing,2026-12-19
 S239,estimate,"计入当期损益的政府补助，但与……581,502,783.19 553,336,171.77 375,035,289.63",amount,confirmed_filing,2026-12-19
 S240,estimate,"计入当期损益的专项补助（与公司正常经营业务密切相关……除外） 35,923.90 45,291.00 57,540.92（单位：万元）",amount,confirmed_filing,2026-12-19
@@ -2952,7 +2990,7 @@ S259,estimate,第3期では、実車に統合可能なマルチモーダルモ�
 S261,filing,"補助金の受取額 28,581 8,748",amount,corrected,2026-12-19
 S263,estimate,"On the public side, the National Growth Fund contributed 250 billion won and Korea Development Bank invested 50 billion won, bringing total policy funding to 300 billion won.",amount,confirmed_second_reader,2026-12-21
 S264,estimate,"Korea Development Bank invested 50 billion won, bringing total policy funding to 300 billion won",amount,not_in_filings,2026-12-19
-S265,estimate,"South Korea’s National Growth Fund contributed $280 million, making it the largest investor in the round.",amount,confirmed_second_reader,2026-12-21
+S265,press,"South Korea’s National Growth Fund contributed $280 million, making it the largest investor in the round.",amount,confirmed_second_reader,2026-12-21
 S266,estimate,"Major investors included the state-run Korea Development Bank (30 billion won), Industrial Bank of Korea (10 billion won) and its affiliates IBK Securities (6 billion won) and IBK Venture Investment (5 billion won), as well as Eugene-Growth Finance Fund (11.6 billion won).",amount,confirmed_second_reader,2026-12-21
 S267,estimate,정부는 각 팀이 자체 AI 모델 개발 전략에 특화된 데이터셋을 구축·가공할 수 있도록 팀별 28억원을 추가로 지원한다,amount,not_in_filings,2026-12-19
 S268,estimate,정부는 각 팀이 자체 AI 모델 개발 전략에 특화된 데이터셋을 구축·가공할 수 있도록 팀별 28억원을 추가로 지원한다,amount,not_in_filings,2026-12-19
@@ -2965,7 +3003,7 @@ S274,estimate,selected as GPU providers for the project in a separate bidding pr
 S275,estimate,"Temasek Holdings (Private) Limited 8,304,071,181 234,305,969",input,source_upgraded,2026-12-19
 S276,estimate,"Temasek Holdings (Private) Ltd 371,408,292 20.64",input,confirmed_filing,2026-12-19
 S277,estimate,The Singtel Investor has committed the amount of S$740 million (the Committed Sum) by way of an equity injection into Opal Holdco I Pte. Ltd.,amount,source_upgraded,2026-12-19
-S278,estimate,The aid will take the form of an approximately €1.3 billion direct grant to Silicon Box to support its investment worth €3.2 billion in total.,amount,source_upgraded,2026-12-19
+S278,official_text,The aid will take the form of an approximately €1.3 billion direct grant to Silicon Box to support its investment worth €3.2 billion in total.,amount,source_upgraded,2026-12-19
 S279,estimate,PDG’s previous funding rounds included a $505 million equity raise led by Abu Dhabi’s Mubadala Investment Company in 2022 and $230 million in debt refinancing obtained from China Merchants Bank in 2021.,input,confirmed_second_reader,2026-12-21
 S280,estimate,"Investment tax credits (5,629,713) (3,136,127)",amount,confirmed_filing,2026-12-19
 S281,estimate,"Income tax credits ( 1,921,721 ) ( 2,250,870 ) ( 3,175,371 ) ( 101,223 )",amount,confirmed_filing,2026-12-19
@@ -2983,7 +3021,7 @@ S293,estimate,"Financial assistance for the selected organisations covers actual
 S294,estimate,"Financial assistance for the selected organisations covers actual compute usage costs, with an additional 25% earmarked for ancillary expenses such as datasets and personnel. Total support includes Sarvam AI ₹246.72 crore, Gnani AI ₹177.27 crore, Gan AI ₹110.03 crore, Soket AI ₹177.08 crore, [...] Tech Mahindra ₹2.66 crore, Zenteq ₹206.49 crore",amount,corrected,2026-12-19
 S295,estimate,plus de 10 000 GPU Nvidia B300 de la grappe au profit de la mission IndiaAI,input,not_in_filings,2026-12-19
 S297,estimate,"4 000 crores INR (588 M C$) pour acquérir 8,2 % de CtrlS",amount,confirmed_filing,2026-12-19
-S298,estimate,government grant of NIS 160 million,amount,not_in_filings,2026-12-19
+S298,press,government grant of NIS 160 million,amount,not_in_filings,2026-12-19
 S299,estimate,"The Ministry of Finance has cancelled a grant of NIS 1.3 billion that was due to Intel for work on the expansion in 2025, which did not occur, but at this stage has left in place a grant planned for the end of 2026 of NIS 1.06 billion, in case Intel goes back to investing in the factory.",input,confirmed_second_reader,2026-12-21
 S300,filing,"net of government participation of $1.0 million, $0.3 million and $0.5 million, respectively",amount,confirmed_filing,2026-12-19
 S301,estimate,designed through a collaboration between the Labs and tech company NextSilicon,link,confirmed_filing,2026-12-19
@@ -3000,12 +3038,12 @@ S311,estimate,计入当期损益的政府补助,link,confirmed_filing,2026-12-19
 S312,estimate,"计入当期损益的政府补助…71,394,372.14",amount,confirmed_filing,2026-12-19
 S313,estimate,"计入当期损益的政府补助 70,424,357",amount,confirmed_filing,2026-12-19
 S314,estimate,"计入当期损益的政府补助…62,242,720.73",amount,confirmed_filing,2026-12-19
-S315,estimate,"公司拟通过公开摘牌方式受让国家集成电路产业投资基金二期股份有限公司…持有的公司控股子公司长川制造公司 33.33%股权…交易价格为 46,286.67 万元，并已按照合同约定于 2026 年 4 月 16 日一次性付清",amount,corrected,2026-12-19
+S315,filing,"公司拟通过公开摘牌方式受让国家集成电路产业投资基金二期股份有限公司…持有的公司控股子公司长川制造公司 33.33%股权…交易价格为 46,286.67 万元，并已按照合同约定于 2026 年 4 月 16 日一次性付清",amount,corrected,2026-12-19
 S316,estimate,"引领区基金 9,659,452 2.41 ; 中国国有企业结构调整基金股份有限公司 7,040,507 1.76",input,confirmed_filing,2026-12-19
 S317,press,"6 中移股权 普通股 41,522,377 2.5833 ; 无锡产业发展集团有限公司 有限合伙人 230,000.00 99.96 ; 发行人第一大股东无锡产发基金持股比例为 10.89%",link,confirmed_filing,2026-12-19
 S318,estimate,"Biren was valued at approximately 14 billion yuan ($2 billion) prior to a funding round in the first half of 2025, when it raised about 1.5 billion yuan from investors including the Guangdong and Shanghai governments, Reuters reported in June.",input,confirmed_second_reader,2026-12-21
 S319,estimate,2026年11 月 5 日视频生成大模型公司 Sand.ai （三呆科技）宣布完成 2 亿美元 A+ 轮融资。,input,confirmed_second_reader,2026-12-21
-S320,estimate,"ADIA 789,850 1.45% 0.07% Yes [...] ADIA 200,000 0.37% 0.02% A Cornerstone Investor and an existing Shareholder",input,corrected,2026-12-19
+S320,filing,"ADIA 789,850 1.45% 0.07% Yes [...] ADIA 200,000 0.37% 0.02% A Cornerstone Investor and an existing Shareholder",input,corrected,2026-12-19
 S321,press,招股书显示，新加坡淡马锡通过旗下太白投资和淡明资本认购3亿美元…阿里巴巴和腾讯各认购5000万美元，阿布扎比投资局（ADIA）…亦在其中,amount,corrected,2026-12-19
 S322,estimate,華城持續獲台電強韌電網計畫訂單，4月至7月陸續拿下台電161KV、345KV電力級變壓器及改良套管型桿上變壓器等重電設備等逾20億元標案，累計在手訂單超過300億元。,input,confirmed_second_reader,2026-12-21
 S323,company_release,"Common shares 4,350 yen per one (1) common share (the ""Tender Offer Price"")",input,confirmed_filing,2026-12-19
@@ -3025,19 +3063,19 @@ S336,estimate,其中，国家集成电路产业投资基金二期发行前持股
 S337,estimate,"CPP Investments and GIC will each control a 37.5% equity interest in the joint venture, and Equinix will own a 25% equity interest",input,confirmed_filing,2026-12-19
 S338,estimate,"CPP Investments and GIC will each control a 37.5% equity interest in the joint venture, and Equinix will own a 25% equity interest",input,confirmed_filing,2026-12-19
 S339,estimate,"with the mutual understanding and commitment to support from the U.S. federal government, the State of Texas and local stakeholders",link,confirmed_filing,2026-12-19
-S340,estimate,"其中全国社会保障基金理事会获配 933,402 股，获配金额为 140,757,021.60 元",amount,confirmed_filing,2026-12-21
+S340,filing,"其中全国社会保障基金理事会获配 933,402 股，获配金额为 140,757,021.60 元",amount,confirmed_filing,2026-12-21
 S341,estimate,"Beijing Zhongguancun Science City Phase II Technology Growth Equity Investment Partnership (Limited Partnership) (北京中關村科學城二期科技成長股權投資合夥企業 (有限合夥)) (“Zhongguancun Science City”) 826,211 500,000,000",amount,confirmed_filing,2026-12-21
 S342,estimate,"4 新疆深创投 3.0952 4,000.0000",amount,confirmed_filing,2026-12-21
-S343,estimate,"Value of all contracts awarded in this notice: 39 500 000,00 EUR",amount,confirmed_filing,2026-12-21
-S344,estimate,"Value of all contracts awarded in this notice: 4 880 000,00 EUR",amount,confirmed_filing,2026-12-21
-S345,estimate,"Value of all contracts awarded in this notice: 7 800 000,00 EUR",amount,confirmed_filing,2026-12-21
-S346,estimate,"确定北方华创为本次公开征集受让方，将其持有公司股份 16,899,750 股（占公司总股本的 8.41%）全部协议转让至北方华创，交易价格为 85.71 元/股，交易总价款为 1,448,477,572.50 元。",amount,confirmed_filing,2026-12-21
+S343,official_text,"Value of all contracts awarded in this notice: 39 500 000,00 EUR",amount,confirmed_filing,2026-12-21
+S344,official_text,"Value of all contracts awarded in this notice: 4 880 000,00 EUR",amount,confirmed_filing,2026-12-21
+S345,official_text,"Value of all contracts awarded in this notice: 7 800 000,00 EUR",amount,confirmed_filing,2026-12-21
+S346,filing,"确定北方华创为本次公开征集受让方，将其持有公司股份 16,899,750 股（占公司总股本的 8.41%）全部协议转让至北方华创，交易价格为 85.71 元/股，交易总价款为 1,448,477,572.50 元。",amount,confirmed_filing,2026-12-21
 S347,estimate,"Taiwan $ 27,613 $ 18,965 U.S. 14,463 8,445 Singapore 12,345 10,669",input,confirmed_filing,2026-12-21
 S348,filing,We have also signed a non-binding term sheet with the State of New York that provides for up to $5.5 billion in funding for the planned four-fab facility over the next 20-plus years through a combination of tax credits for qualified capital investments and incentives for eligible new job wages.,amount,confirmed_filing,2026-12-22
 S350,estimate,"A Scala Data Centers concluiu um financiamento estruturado de US$ 500 milhões com a Coatue Tactical Solutions e com o fundo de pensão Investment Management Corporation of Ontario (IMCO), um dos maiores investidores institucionais do Canadá.",input,confirmed_second_reader,2026-12-21
 S351,press,"PANO - The Military Industry-Telecoms Group (Viettel) officially put the NVIDIA DGX B200 supercomputing system, the first of its kind to be owned by Vietnam, into operation on February 6.",link,confirmed_second_reader,2026-12-21
 S352,estimate,"Today, Swisscom's majority shareholder holds 51% of the shares.",input,confirmed_filing,2026-12-21
-S353,estimate,Australia’s National Reconstruction Fund Corporation (NRFC) has committed AUD 200 million to Macquarie Technology Group,amount,confirmed_second_reader,2026-12-21
+S353,press,Australia’s National Reconstruction Fund Corporation (NRFC) has committed AUD 200 million to Macquarie Technology Group,amount,confirmed_second_reader,2026-12-21
 S354,official_text,"The National Reconstruction Fund Corporation (NRFC) has announced a $32 million equity investment in Harrison.ai, a Sydney-based pioneer of artificial intelligence (AI) technology for the medical sector.",amount,confirmed_filing,2026-12-21
 S355,estimate,"Under the deal, CPP Investments has committed to buy a 12 per cent interest in AirTrunk, as part of the deal which values the business at an implied enterprise value of more than A$24 billion (C$21.9 billion).",input,confirmed_second_reader,2026-12-21
 S356,filing,"We also benefit from other tax incentives generally available to technology companies in Taiwan, such as tax credits applicable against corporate income tax that range from 10% to 25% of qualified research and development expenditures and 3% to 5% of the amount of investment in certain qualified equipment and technology. These tax incentives resulted in tax savings of approximately NT$3,074 million, NT$1,652 million and NT$1,050 million (US$33 million) in 2023, 2024, and 2025, respectively.",amount,confirmed_filing,2026-12-21
@@ -3064,7 +3102,7 @@ S377,filing,"X-energy maintains a strong relationship with the DOE and in Decemb
 S378,estimate,"Pour amorcer son projet, Evroc a levé 50,6 millions d'euros en mars dernier.",input,confirmed_second_reader,2026-12-21
 S379,estimate,"new investors including AT&T Ventures, John Deere and Qatar Investment Authority (QIA)",input,confirmed_second_reader,2026-12-21
 S380,official_text,"A Texas Enterprise Fund (TEF) grant of $31,485,000 with a $30,000 Veteran Created Job Bonus and a Texas Semiconductor Innovation (TSIF) grant of $230 million have been extended to TSMC.",amount,confirmed_filing,2026-12-22
-S381,estimate,"The first tranche is ¥387.3bn, drawn from Japan’s GX Economy Transition Bonds, and only the first two years are locked.",input,confirmed_second_reader,2026-12-22
+S381,press,"The first tranche is ¥387.3bn, drawn from Japan’s GX Economy Transition Bonds, and only the first two years are locked.",input,confirmed_second_reader,2026-12-22
 S382,filing,"U.S. $ 5,206 India 1,491 Japan 929 Singapore 269 Other 10 $ 7,905",amount,confirmed_filing,2026-12-21
 S383,estimate,"초기 출자 규모는 총 4000억원이다. 공공이 1160억원, 민간이 2840억원을 출자한다.",amount,confirmed_second_reader,2026-12-22
 S384,estimate,"The LIA has begun deploying AI solutions provided by leading global technology companies, including Microsoft, as part of its daily operations.",link,confirmed_filing,2026-12-22
@@ -3087,4 +3125,6 @@ S400,estimate,"The transaction is AIP’s first investment and an important step
 S401,estimate,"The investment was led by Founders Fund, with participation from new and existing investors, including Fidelity, Long Journey Ventures, Mubadala, NVIDIA, Ribbit Capital, and Valor Equity Partners.",input,confirmed_filing,2026-12-22
 S402,estimate,"SAN FRANCISCO and DENVER – October 24 – Crusoe, the AI factory company, today announced the initial closing of its anticipated $1.375 billion Series E round, bringing the company's expected valuation to over $10 billion. The oversubscribed round was co-led by technology investors Valor Equity Partners and Mubadala Capital",input,confirmed_filing,2026-12-22
 S403,estimate,"DENVER – September 17, 2026 – Crusoe, the industry’s first vertically-integrated AI infrastructure provider, today announced the initial closing of its anticipated $3.9 billion Series F funding round, at a $30.9 billion post-money valuation. The oversubscribed round was co-led by Atreides Management, Mubadala Capital, and Valor Equity Partners",input,confirmed_filing,2026-12-22
-S404,estimate,8月31日，快手在港交所公告，该基金投资其视频生成大模型可灵AI境内主体14亿元，持股约1.14%。,input,confirmed_second_reader,2026-12-22
+S404,press,8月31日，快手在港交所公告，该基金投资其视频生成大模型可灵AI境内主体14亿元，持股约1.14%。,input,confirmed_second_reader,2026-12-22
+S405,estimate,Singapore’s state-owned investor Temasek Holdings Pte,,not_checked,
+S406,estimate,"Another startup, NeuroDX (IntelliHealth), is working on a 20 billion parameter foundation model for EEG signal analysis",,not_checked,

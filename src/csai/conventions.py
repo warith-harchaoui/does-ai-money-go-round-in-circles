@@ -40,5 +40,5 @@ LAYERS = {
 
 # The date the study is computed at, the only place it is written: the stale values, the cascade (csai.cascade.T0)
 # and the captions of the maps and the extra figures read it. CSAI_STUDY_DATE overrides it.
-STUDY_DATE = os.environ.get("CSAI_STUDY_DATE", "2026-12-27")
+STUDY_DATE = os.environ.get("CSAI_STUDY_DATE", "2026-12-28")
 STALE_YEARS = 2

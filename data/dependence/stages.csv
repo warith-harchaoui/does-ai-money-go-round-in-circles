@@ -1267,7 +1267,6 @@ id_me,application,digital identity AI application,application d'IA d'identité n
 h2o_ai,application,enterprise AI cloud application,application cloud d'IA d'entreprise
 instabase,application,enterprise AI automation application,application d'automatisation par IA
 mercury_engineering,power_cooling,general contractor and MEP builder of data centers (decision 89),entrepreneur général et génie électrique-climatique de centres de données (décision 89)
-quanta_services,power_cooling,grid interconnection and data-center infrastructure contractor (decision 89),constructeur de raccordements électriques et d'infrastructures de centres de données (décision 89)
 reducto,application,AI document-processing software application,application logicielle de traitement documentaire par IA
 shield_ai,application,AI defense autonomy software,logiciels autonomes de défense par IA
 bilibili,application,video platform and AI applications,plateforme vidéo et applications d'IA
@@ -1276,3 +1275,44 @@ stn_inc,datacenter_host,modular AI data-center operator,opérateur de centres de
 baosight,datacenter_host,Baozhiyun AI data-center operator,opérateur de centres de données d'IA Baozhiyun
 winthrop_technologies,power_cooling,data-center general contractor (decision 89),constructeur général de centres de données (décision 89)
 sunway_construction,power_cooling,data-center general contractor (decision 89),constructeur général de centres de données (décision 89)
+lattice_semiconductor,chip_design,low-power FPGAs for AI servers (fabless),FPGA basse consommation pour serveurs d'IA (sans usine)
+mn8_energy,power_cooling,solar electricity under long-term PPAs,électricité solaire sous contrats d'achat de long terme
+redwood_materials,power_cooling,second-life battery storage for AI data centers,stockage par batteries de seconde vie pour centres de données d'IA
+soluna,datacenter_host,AI data-center campuses in Texas,campus de centres de données d'IA au Texas
+rhoda_ai,model,robotics foundation models,modèles de fondation robotiques
+proenergy,power_cooling,on-site aeroderivative gas turbines for AI data centers,turbines à gaz aérodérivées sur site pour centres de données d'IA
+dongfeng,application,cars with Huawei driving systems,automobile aux systèmes de conduite de Huawei
+chery,application,cars with Huawei driving systems,automobile aux systèmes de conduite de Huawei
+great_wall_motor,application,cars with Nvidia driving chips,automobile aux puces de conduite Nvidia
+kingdee,application,business software with Ernie,logiciels de gestion sur Ernie
+full_truck_alliance,application,freight platform with Qwen agents,plateforme de fret aux agents Qwen
+ireader,application,reading platform with generative AI,plateforme de lecture à l'IA générative
+kanzhun,application,"recruiting first, Nanbeige models","recrutement d'abord, modèles Nanbeige"
+iquest,model,code models,modèles de code
+jereh,power_cooling,gas turbine power for data centers,électricité à turbine à gaz pour centres de données
+changjiang_computing,systems,Kunpeng and Ascend servers and super-nodes,serveurs et supernœuds Kunpeng ou Ascend
+oppo,application,phones with Gemini features,téléphones aux fonctions bâties sur Gemini
+vivo,application,phones with Gemini features,téléphones aux fonctions bâties sur Gemini
+trip_com,application,"travel assistant on Gemini, LLM training on AWS","assistant de voyage sur Gemini, entraînement de modèles sur AWS"
+perfect_world,application,game production with Azure OpenAI,production de jeux avec Azure OpenAI
+qi_an_xin,application,security model trained on Hygon compute,modèle de sécurité entraîné sur le calcul de Hygon
+koh_young,equipment,3D inspection tools for server boards and optical modules,outils d'inspection 3D pour cartes de serveurs ou modules optiques
+zelestra,power_cooling,solar power under long-term PPAs,électricité solaire sous contrats d'achat de long terme
+skeleton_technologies,power_cooling,power storage for AI data centers,stockage de puissance pour centres de données d'IA
+wartsila,power_cooling,gas engines for on-site data-center power,moteurs à gaz pour l'électricité sur site des centres de données
+socomec,power_cooling,UPS and power switching for data centers,onduleurs et commutation électrique pour centres de données
+outsystems,application,low-code and agentic software,logiciel sans code et agents
+banca_transilvania,application,bank using AI models,banque qui emploie des modèles d'IA
+emag,application,online retail buying AI services,commerce en ligne qui achète des services d'IA
+first_abu_dhabi_bank,application,bank buying IBM watsonx through its Egyptian subsidiary,banque qui achète watsonx d'IBM par sa filiale égyptienne
+aleria,cloud,sovereign GPU cloud,cloud de GPU souverain
+neurodx,model,EEG foundation model MANAS-1,modèle de fondation EEG MANAS-1
+beijing_teamsun_technology,application,IT projects on Huawei AI servers,projets informatiques sur serveurs d'IA de Huawei
+rokid,application,AI glasses running Qwen,lunettes à IA sur Qwen
+business_intelligence_of_oriental_nations,cloud,token generation services,services de génération de jetons
+insigma_technology,datacenter_host,hosting of Alibaba Cloud data halls,hébergement de salles d'Alibaba Cloud
+jinko_power_technology,power_cooling,solar microgrids for data centers,micro-réseaux solaires pour centres de données
+suzhou_everbright_photonics,systems,EML laser chips for optical transceivers,puces laser EML pour émetteurs-récepteurs optiques
+wuxi_taclink_optoelectronics_technology,systems,800G datacom optical modules,modules optiques 800G pour centres de données
+shanghai_v_test_semiconductor_tech,foundry,outsourced testing of computing chips,test sous-traité de puces de calcul
+dingtong,systems,high-speed connector parts for AI servers,pièces de connecteurs rapides pour serveurs d'IA

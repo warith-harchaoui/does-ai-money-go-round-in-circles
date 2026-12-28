@@ -90,8 +90,8 @@ def main() -> None:
             title=("Qualité de la preuve par zone de la cible" if is_fr else "Evidence quality by target region"),
             subtitle=("Part des flux en cours (%) selon le mode de chiffrage : publié, estimé ou non communiqué."
                       if is_fr else "Share of current company flows (%) by pricing proof: reported, estimated, or undisclosed."),
-            caption=f"{args.snapshot} · DATA/FLOWS_COMPANIES.CSV · CC BY 4.0",
-            y_label="%",
+            source=f"{args.snapshot} · DATA/FLOWS_COMPANIES.CSV · CC BY 4.0",
+            y_axis_title="%",
         )
         exports(ev_svg)
 
@@ -115,7 +115,7 @@ def main() -> None:
             title=("Les 10 plus grands flux d’IA" if is_fr else "Top 10 AI flows"),
             subtitle=("Lecture centrale sur un an (G$) des 10 plus grands flux en cours."
                       if is_fr else "Central one-year reading ($B) of the 10 largest current flows."),
-            caption=f"{args.snapshot} · DATA/FLOWS_COMPANIES.CSV · CC BY 4.0",
+            source=f"{args.snapshot} · DATA/FLOWS_COMPANIES.CSV · CC BY 4.0",
             x_label="",
             y_label="",
             # each bar carries its amount, written $148B in English and 148G$ in French

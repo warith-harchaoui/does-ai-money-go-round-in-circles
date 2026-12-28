@@ -436,10 +436,11 @@ def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.
     equity = set(zip(f[f.kind == "investment"].source, f[f.kind == "investment"].target))
     twice = loans[[(a, b) in equity for a, b in zip(loans.fund, loans.final_borrower)]]
     # a pair already read: every equity flow of the fund to the borrower names the loan in its calculation
-    inv = f[f.kind == "investment"]
-    read = [all(d in str(c) for c in inv[(inv.source == a) & (inv.target == b)].calculation_en)
-            for d, a, b in zip(twice.debt_id, twice.fund, twice.final_borrower)]
-    twice = twice[[not x for x in read]]
+    if len(twice) and "calculation_en" in f:
+        inv = f[f.kind == "investment"]
+        read = [all(d in str(c) for c in inv[(inv.source == a) & (inv.target == b)].calculation_en)
+                for d, a, b in zip(twice.debt_id, twice.fund, twice.final_borrower)]
+        twice = twice[[not x for x in read]]
     warnings_ = [(f"debt/instruments.csv: loan of a fund that also invests in the borrower through a flow, check the "
                  f"flow holds only equity in {list(twice.debt_id)[:10]}")] if len(twice) else []
     if fs is not None:

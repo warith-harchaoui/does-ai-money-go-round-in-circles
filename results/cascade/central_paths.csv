@@ -159,7 +159,7 @@ openai,2,0,amazon,compute,usa,17.25,False,,,accounts
 openai,2,0,softbank,compute,japon,7.35,False,,,not tested
 openai,2,0,tensorwave,compute,usa,4.85,True,1,failed buyers hold 100% of its promises,concentration rule
 openai,2,0,dell,hardware,usa,4.4,False,,,not tested
-openai,2,0,coreweave,compute,usa,4.308,True,1,cover -1.6 bn < 0,accounts
+openai,2,0,coreweave,compute,usa,4.308,True,1,cover -1.5 bn < 0,accounts
 openai,2,0,google,compute,usa,2.25,False,,,accounts
 openai,2,0,cerebras,hardware,usa,2,True,1,failed buyers hold 83% of its promises,concentration rule
 openai,2,0,skhynix,hardware,coree,1.5,False,,,not tested

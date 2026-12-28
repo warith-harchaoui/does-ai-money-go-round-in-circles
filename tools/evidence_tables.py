@@ -61,6 +61,7 @@ import csv
 import datetime as dt
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -68,7 +69,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+# the merge dry run points CSAI_EVIDENCE_DATA at its staged copy of data/, to check the tables it would rebuild
+DATA = Path(os.environ.get("CSAI_EVIDENCE_DATA", ROOT / "data"))
 PRIV = ROOT / ".private" / "recensement"
 ENR = PRIV / "enrichissement"
 CURATED = ENR / "preuves"
@@ -609,8 +611,11 @@ def excluded_dossiers() -> list[dict]:
         if c:
             for k, ck in (("name", "label"), ("country", "country"), ("layer", "layer")):
                 d.setdefault(k, c[ck])
-    return [d for i, d in dos.items() if i not in nodes and d["decisions"][-1]["verdict"] not in
-            ("entre", "entre_sur_estimation")]
+    # a company refused at review stays out whatever its batch said (Aolani, 28/12/2026: the batch let it in, the
+    # review refused it); a refused company that enters later leaves nodes_retires.txt first
+    refused = {x.strip() for x in (rp.read_text().splitlines() if rp.exists() else []) if x.strip()}
+    return [d for i, d in dos.items() if i not in nodes and (i in refused or d["decisions"][-1]["verdict"] not in
+            ("entre", "entre_sur_estimation"))]
 
 
 REOPEN = re.compile(r"à reprendre|à rouvrir|reste à reprendre|budget (de recherche )?(s'est )?épuisé|"
@@ -717,6 +722,7 @@ def source_type(url: str, proof: str, keys: set[str]) -> str:
     return "press"
 
 
+CJK = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]")
 QUOTE = re.compile(r"“([^”]{12,})”|\"([^\"]{12,})\"|«\s*([^»]{12,}?)\s*»")
 
 
@@ -743,7 +749,8 @@ def quote_of(row: dict, checks: list[dict]) -> tuple[str, str]:
     for col in ("calculation_en", "note_en", "calculation_fr", "note_fr"):
         for m in QUOTE.finditer(row.get(col, "")):
             q = next(g for g in m.groups() if g)
-            if len(q.split()) >= 6 and len(q) > len(best):
+            # six words, or ten characters of a script written without spaces (Chinese, Japanese, Korean hanja)
+            if (len(q.split()) >= 6 or len(CJK.findall(q)) >= 10) and len(q) > len(best):
                 best = q
         if best:
             break

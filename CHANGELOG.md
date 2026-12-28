@@ -4,12 +4,12 @@ Each version gives what changed in the data, in the measures and in the headline
 A version names the date its tables reflect; the census keeps being updated after it, without a freeze. The
 counting rules cited by number are in [RULES.md](RULES.md), the measures in [METHODS.md](METHODS.md).
 
-## 2.0.0, 20 December 2026, census updated on 27 December 2026
+## 2.0.0, 20 December 2026, census updated on 28 December 2026
 
 The census changes the object of the study: it followed 80 companies chosen by hand, it now follows every company
-that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,328<!-- /n --> companies in 18 study zones
-and 55 countries, <!-- n:flows_companies -->2,699<!-- /n --> flows between companies
-(<!-- n:flows_companies_current -->2,419<!-- /n --> current), <!-- n:flows_states -->390<!-- /n --> rows of public
+that passes a written threshold in its layer. The dataset holds <!-- n:nodes -->1,369<!-- /n --> companies in 18 study zones
+and <!-- n:countries -->56<!-- /n --> countries, <!-- n:flows_companies -->2,737<!-- /n --> flows between companies
+(<!-- n:flows_companies_current -->2,457<!-- /n --> current), <!-- n:flows_states -->392<!-- /n --> rows of public
 money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
 
 ### Data
@@ -133,6 +133,13 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
   pays a state, as the desktop versions do. Both give $97B of current subsidies. In the cascade, the debt axis runs to
   $175B, past the largest 95th percentile ($174B). The axis used to stop at $125B and cut that range without a mark.
   Secondary text is printed in a darker gray, which clears a 4.5:1 contrast.
+- **28 December 2026.** The 382 companies left out with a note to reopen are examined again, in two passes.
+  Forty-two enter, among them Lattice Semiconductor, Wärtsilä, Trip.com, OPPO, vivo, Dongfeng and Rokid; the others
+  stay out with the search written. Quanta Services leaves the dataset under decision 89, which takes 25% of
+  data-center construction as AI in 2025: its AI work comes to about $0.93B, under the $1B threshold. Aolani stays
+  out, put on the US Entity List on 18 December 2026. The 72 company values dated before 27 December 2024 are searched
+  again, which gives Lancium, Inceptive and Silicon Box a newer one. The 16 pairs of flows that the checks took for possible
+  duplicates prove distinct. Each row now says how it differs from its sibling.
 
 ### Measures
 
@@ -148,7 +155,7 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
   Anthropic stops paying without roll-over, Broadcom fails over one year in 10.9% of draws instead of 33.9%. Nvidia,
   whose guarantees of OpenAI's leases start in 2028, no longer fails in any scenario. The study date, 27 December
   2026, is written once in `csai.conventions`; the cascade, the stale values and the captions read it.
-  `results/measures.json` adds the reading of BIS Bulletin 137: <!-- n:results/measures.json:deterministic.H1_mid.investments_with_trade_share|pct -->80.9<!-- /n -->% of the value of current investments is made
+  `results/measures.json` adds the reading of BIS Bulletin 137: <!-- n:results/measures.json:deterministic.H1_mid.investments_with_trade_share|pct -->80.8<!-- /n -->% of the value of current investments is made
   between two companies that also trade (README, « Next to BIS Bulletin 137 »).
 - **14 December 2026, nature and horizon of every amount.** `csai.nature` labels each amount as paid, committed or
   announced, with its periodicity and its horizon. The measures and the cascade read every published duration and
@@ -162,8 +169,8 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
 ### Headline numbers
 
 The headline numbers are recomputed from the tables above at each update, in `results/measures.json` and
-`results/debt.json`. The run on the tables of 27 December 2026, with <!-- n:nodes -->1,328<!-- /n --> nodes, gives $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,700<!-- /n --> billion of
-current purchases, a round-trip share of <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->%, <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.6<!-- /n -->% of purchases by the two labs and $<!-- n:results/debt.json:totals.ai_debt.mid|int -->1,077<!-- /n --> billion of
+`results/debt.json`. The run on the tables of 28 December 2026, with <!-- n:nodes -->1,369<!-- /n --> nodes, gives $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,702<!-- /n --> billion of
+current purchases, a round-trip share of <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->%, <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.5<!-- /n -->% of purchases by the two labs and $<!-- n:results/debt.json:totals.ai_debt.mid|int -->1,077<!-- /n --> billion of
 AI-related debt at the mid reading. Earlier runs, from the latest back:
 
 - $3,693 billion, 5.6% and 54.5% with 1,328 nodes on 22 December;
@@ -200,7 +207,7 @@ reflect.
 ### Résumé en français
 
 Le recensement change l'objet de l'étude : elle suivait 80 entreprises choisies à la main, elle suit désormais chaque entreprise qui
-passe le seuil écrit de sa couche. Elle en compte <!-- n:nodes|int,fr -->1 328<!-- /n --> dans <!-- n:zones -->18<!-- /n --> zones d'étude et <!-- n:countries -->55<!-- /n --> pays, avec leurs flux, l'argent public qu'elles
+passe le seuil écrit de sa couche. Elle en compte <!-- n:nodes|int,fr -->1 369<!-- /n --> dans <!-- n:zones -->18<!-- /n --> zones d'étude et <!-- n:countries -->56<!-- /n --> pays, avec leurs flux, l'argent public qu'elles
 reçoivent et leur dette. Le 19 décembre, chaque ligne est rouverte face à sa source première. Les exclusions sont rouvertes selon des
 consignes écrites (écarter en dernier recours, recouper par deux sources, estimer avec une fourchette). Le 20 décembre, Cognition et
 Perplexity entrent dans les usages, les dépôts sud-coréens sont relus sans clé, un rachat payé en actions se compte une fois. La
@@ -211,9 +218,9 @@ Sierra, Lovable, OpenEvidence, Apptronik, Higgsfield AI et Browave. Une quatriè
 de la confiance basse grâce à une seconde source ; elle ajoute 41 flux, dont les achats de TSMC nommés dans ses budgets d'usines,
 puis Humanoid. Un serveur acheté à un assembleur se compte une fois, GPU compris (règle 74). Une cinquième passe relit mot pour mot la citation de chaque flux ; 27 entreprises de plus entrent, dont Hugging Face, Canva,
 OpenRouter, Infosys et NIO. Désormais 10 % des flux entre
-entreprises ont un montant publié, 85 % une estimation, 5 % aucun montant. Une neuvième passe relit les montants restés vides après deux recherches ; elle en estime trois et clôt les autres sur un motif écrit. Le test de survie des vendeurs lit leurs derniers dépôts : la trésorerie d'Oracle perd les 6,5 Md$ d'avances qu'il doit rembourser après une règle américaine de novembre 2026, le bail de Tencent chez Oracle passe au passé. Une dixième passe relit l'arithmétique des estimations sur les pages déjà citées et écrit le taux BCE de chaque conversion ; six entreprises chinoises entrent, dont Megvii, Geely et TAL. Une onzième passe fait entrer les grandes entreprises hors du secteur qui achètent de l'IA à une entreprise suivie (décision 86), de Novartis et Roche à ExxonMobil, Netflix et Spotify. Un montant manquant s'estime désormais toujours par une méthode écrite, sauf règle de comptage contraire (décision 87). Une douzième passe estime les montants restés vides après deux recherches et une relecture ; le dépôt de SpaceX ramène les ventes de l'API de xAI à leur vrai niveau. Le 27 décembre, les 310 estimations écrites en un seul point reçoivent un montant publié ou une fourchette. Dans la cascade, une garantie compte désormais pour l'exposition que donnent les dépôts. La part du carnet qu'emportent les clients d'un vendeur ne dépasse plus ce carnet. Une relecture des tables de data/ retire un doublon. Dix-huit logos pris dans leur version pour fond sombre ne dessinaient rien sur la page blanche des figures : leur encre passe au presque noir. Les figures pour téléphone appliquent désormais la règle qui exclut de l'argent public une entreprise payant un État. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
-nombres phares sont recalculés à chaque mise à jour des tables. Sur celles du 27 décembre 2026, les achats en cours
-atteignent <!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int,fr -->3 700<!-- /n --> Md$, la part d'aller-retour <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct,fr -->5,6<!-- /n --> %, la part des deux laboratoires <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct,fr -->54,6<!-- /n --> % et la dette liée à
+entreprises ont un montant publié, 85 % une estimation, 5 % aucun montant. Une neuvième passe relit les montants restés vides après deux recherches ; elle en estime trois et clôt les autres sur un motif écrit. Le test de survie des vendeurs lit leurs derniers dépôts : la trésorerie d'Oracle perd les 6,5 Md$ d'avances qu'il doit rembourser après une règle américaine de novembre 2026, le bail de Tencent chez Oracle passe au passé. Une dixième passe relit l'arithmétique des estimations sur les pages déjà citées et écrit le taux BCE de chaque conversion ; six entreprises chinoises entrent, dont Megvii, Geely et TAL. Une onzième passe fait entrer les grandes entreprises hors du secteur qui achètent de l'IA à une entreprise suivie (décision 86), de Novartis et Roche à ExxonMobil, Netflix et Spotify. Un montant manquant s'estime désormais toujours par une méthode écrite, sauf règle de comptage contraire (décision 87). Une douzième passe estime les montants restés vides après deux recherches et une relecture ; le dépôt de SpaceX ramène les ventes de l'API de xAI à leur vrai niveau. Le 27 décembre, les 310 estimations écrites en un seul point reçoivent un montant publié ou une fourchette. Dans la cascade, une garantie compte désormais pour l'exposition que donnent les dépôts. La part du carnet qu'emportent les clients d'un vendeur ne dépasse plus ce carnet. Une relecture des tables de data/ retire un doublon. Dix-huit logos pris dans leur version pour fond sombre ne dessinaient rien sur la page blanche des figures : leur encre passe au presque noir. Les figures pour téléphone appliquent désormais la règle qui exclut de l'argent public une entreprise payant un État. Le 28 décembre, les 382 entreprises écartées avec une note de réouverture sont réexaminées en deux passes ; 42 entrent, dont Lattice Semiconductor, Wärtsilä, Trip.com, OPPO, vivo, Dongfeng et Rokid. Quanta Services quitte le relevé selon la décision 89, qui compte 25 % d'IA dans la construction de centres de données en 2025. Les seize paires de flux que les contrôles prenaient pour des doublons se révèlent distinctes. La méthode ([METHODE.md](METHODE.md)) et les règles de comptage ([REGLES.md](REGLES.md)) deviennent publiques. Les
+nombres phares sont recalculés à chaque mise à jour des tables. Sur celles du 28 décembre 2026, les achats en cours
+atteignent <!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int,fr -->3 702<!-- /n --> Md$, la part d'aller-retour <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct,fr -->5,6<!-- /n --> %, la part des deux laboratoires <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct,fr -->54,5<!-- /n --> % et la dette liée à
 l'IA <!-- n:results/debt.json:totals.ai_debt.mid|int,fr -->1 077<!-- /n --> Md$ en lecture médiane.
 
 ## 1.1, 1 December 2026
