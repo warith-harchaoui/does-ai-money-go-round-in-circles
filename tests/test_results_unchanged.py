@@ -180,3 +180,16 @@ def test_every_table_is_written_at_twelve_digits():
             if 'float_format="%.12g"' not in s[m.end():k]:
                 bare.append(f"{p.name}:{s.count(chr(10), 0, m.start()) + 1}")
     assert not bare, f"to_csv without float_format=\"%.12g\": {bare}"
+
+
+def test_every_written_number_has_at_most_twelve_digits():
+    """pandas skips float_format on a column of dtype object, so the written tables are read back as well."""
+    number = re.compile(r"(?<![\w.])-?\d+\.\d+(?:e[-+]?\d+)?(?![\w.])")
+    long = []
+    for p in sorted((ROOT / "results").rglob("*.csv")):
+        for line in p.read_text(encoding="utf-8").splitlines()[1:]:
+            for t in number.findall(line):
+                digits = t.lstrip("-").split("e")[0].replace(".", "").lstrip("0")
+                if len(digits) > 12:
+                    long.append(f"{p.relative_to(ROOT)}: {t}")
+    assert not long, f"{len(long)} numbers written past twelve digits, first {long[:3]}"

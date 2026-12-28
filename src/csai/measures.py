@@ -816,7 +816,8 @@ def concentration_table(fc: pd.DataFrame, v: pd.Series) -> pd.DataFrame:
         rows[s] = {"buyers": fc[(fc.kind == "purchase") & (fc.target == s)].source.nunique(), "sales_bn": k.sum(),
                    "hhi": (sh ** 2).sum(), "effective_buyers": 1 / (sh ** 2).sum(), "top_buyer": sh.idxmax(),
                    "top_share": sh.max()}
-    return pd.DataFrame(rows).T.sort_values("sales_bn", ascending=False, kind="stable")
+    # The transpose leaves every column of dtype object, which to_csv writes without its float_format.
+    return pd.DataFrame(rows).T.infer_objects().sort_values("sales_bn", ascending=False, kind="stable")
 
 
 def region_matrix(fc: pd.DataFrame, v: pd.Series) -> pd.DataFrame:
