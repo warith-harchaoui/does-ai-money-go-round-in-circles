@@ -38,7 +38,8 @@ verify:   test
 # manifest rewrites tests/results.sha256, after a change of results that is meant
 manifest: ; $(PY) tests/test_results_unchanged.py
 lint:     ; $(PY) -m ruff check src tests tools
-# the CI runs on this machine, on a clean checkout of HEAD (tools/ci.sh); hooks makes git push run ci first
+# the CI runs on this machine, on a clean checkout of HEAD (tools/ci.sh); hooks makes git push refuse a commit
+# that ci has not passed: run make ci, then git push
 ci:       ; tools/ci.sh fast
 ci-full:  ; tools/ci.sh full
 hooks:    ; git config core.hooksPath .githooks

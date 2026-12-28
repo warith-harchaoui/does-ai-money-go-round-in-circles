@@ -10,6 +10,7 @@
 #
 # Both run on a clean detached checkout of COMMIT (default HEAD) in ~/.cache/csai-ci/wt, never on a working tree
 # another session is editing, with the Python packages pinned in requirements.txt installed in ~/.cache/csai-ci/venv.
+# A green run leaves a mark in ~/.cache/csai-ci/green/, which the pre-push hook reads instead of running it again.
 set -eu
 
 MODE=${1:-fast}
@@ -58,4 +59,5 @@ else
     # the figures are redrawn from the tables (rsvg-convert and the fonts of fonts/ installed, see requirements.txt)
     make figures PY="$PY"
 fi
+mkdir -p "$CACHE/green" && touch "$CACHE/green/$MODE-$COMMIT"
 echo "ci $MODE green on $COMMIT"

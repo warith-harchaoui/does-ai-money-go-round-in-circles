@@ -1,5 +1,7 @@
 #!/bin/sh
 # The gate of the local CI: a push goes out only when tools/ci.sh fast is green on every commit it sends.
+# Git opens its connection before this hook runs, and GitHub drops it after a few idle minutes: run `make ci` before
+# pushing, so the hook finds the green mark of the commit and lets the push out at once.
 # Installed by `make hooks` (git config core.hooksPath .githooks); the user's global hooks still run first.
 set -eu
 
@@ -15,5 +17,7 @@ ZERO=0000000000000000000000000000000000000000
 printf '%s\n' "$INPUT" | while read -r _ local_sha _ _; do
     # a deleted branch sends no commit to check
     [ -z "${local_sha:-}" ] || [ "$local_sha" = "$ZERO" ] && continue
+    [ -e "${CSAI_CI_CACHE:-$HOME/.cache/csai-ci}/green/fast-$local_sha" ] && continue
     tools/ci.sh fast "$local_sha" || { echo "pre-push: local CI red on $local_sha, push refused" >&2; exit 1; }
+    echo "pre-push: CI green; if the remote dropped the connection meanwhile, push again" >&2
 done
