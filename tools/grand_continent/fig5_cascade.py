@@ -11,7 +11,7 @@ elles (results/cascade.json, without_prepayments, marché fermé seulement).
 import math
 import sys
 
-from depot import TEST, N, defaut, fr, perdu
+from depot import ETUDE, TEST, N, defaut, fr, perdu
 from svg import *
 
 # id du dépôt, nom affiché, couche ; les commandes perdues et les parts de tirages en défaut sont lues dans
@@ -192,5 +192,5 @@ s.lines(40, ly + 58,
 
 s.footer(["Commandes perdues : la part annuelle des promesses d'achat d'OpenAI, au second tour comprise, surtout des livraisons encore à venir. Mille tirages à graine aléatoire fixe, horizon d'un an.",
           "Défaut de liquidité simulé : l'entreprise tombe quand sa trésorerie, ses titres liquides et son flux d'exploitation ne couvrent plus la marge perdue, les achats promis, la dette échue non refinancée et les garanties appelées.",
-          "Avances : paiements anticipés que CoreWeave annonce pour la fin de 2026, comptés dans sa trésorerie moins la part d'OpenAI. Source : simulation des auteurs, relevé au 22 décembre 2026."])
+          f"Avances : paiements anticipés que CoreWeave annonce pour la fin de 2026, comptés dans sa trésorerie moins la part d'OpenAI. Source : simulation des auteurs, relevé au {ETUDE}."])
 s.save(sys.argv[1])

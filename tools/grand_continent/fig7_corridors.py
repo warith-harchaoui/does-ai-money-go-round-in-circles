@@ -2,9 +2,10 @@
 
 Compulse l'intégralité des données du dépôt does-ai-money-go-round-in-circles sur la même projection
 azimutale équivalente de Lambert (pôle Nord au centre) :
-- tous les corridors transfrontaliers d'achats d'IA chiffrés >= 1 Md$ (43 corridors, 98 % des 781 Md$) ;
-- tout l'argent public en cours chiffré reçu par pays (728 Md$ sur 23 pays : subventions, participations,
-  achats publics et portefeuilles souverains).
+- tous les corridors transfrontaliers d'achats d'IA chiffrés >= 1 Md$ ;
+- tout l'argent public en cours chiffré reçu par pays (subventions, participations, achats publics et
+  portefeuilles souverains), sans les paiements d'une entreprise à un État.
+Les totaux se lisent dans le titre de la carte, calculés à chaque tracé.
 
 Usage : python3 fig7_corridors.py ../figures/fig7-corridors.svg
 """
@@ -18,7 +19,7 @@ import tempfile
 from collections import defaultdict
 from pathlib import Path
 
-from depot import DEPOT, FLUX, flux, fr
+from depot import DEPOT, FLUX, STUDY_DATE, flux, fr
 from sprezzature_maps import make_flow_map, make_symbol_map
 
 MAPS_ROOT = Path.home() / "sprezzature-maps"
@@ -113,7 +114,8 @@ def main():
     pub_totals = defaultdict(float)
     with open(DEPOT / "data" / "flows_states.csv", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
-            if r["current"] != "True":
+            # une entreprise qui paie un État n'est pas de l'argent public, comme dans depot.py et csai.measures.states
+            if r["current"] != "True" or r["direction"] == "entreprise_vers_pays":
                 continue
             amt = float(r["stock_mid"] or 0) + float(r["yearly_mid"] or 0)
             if amt <= 0:
@@ -203,7 +205,7 @@ def main():
                     f"Flèches bleues : les {len(leading)} flux d’achats entre pays ({fr(total_flow_bn, 0)} Md$, 100 %). "
                     f"Cercles : {fr(total_pub_bn, 0)} Md$ publics, {fr(total_priv_bn, 0)} Md$ privés, et {len(unpriced_countries)} pays sans flux chiffré en cours."
                 ),
-                "caption": "2026-12-22 · LAMBERT AZIMUTALE · PÔLE NORD · DOES-AI-MONEY-GO-ROUND-IN-CIRCLES · NATURAL EARTH",
+                "caption": f"{STUDY_DATE} · LAMBERT AZIMUTALE · PÔLE NORD · DOES-AI-MONEY-GO-ROUND-IN-CIRCLES · NATURAL EARTH",
                 "unit": "Md$",
             },
             out=f_svg_path,

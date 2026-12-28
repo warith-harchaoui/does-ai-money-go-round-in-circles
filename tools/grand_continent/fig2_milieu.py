@@ -7,7 +7,7 @@ extrémités, puis les prêteurs en bas : la dette liée à l'IA de chaque couch
 import csv
 import sys
 
-from depot import DEPOT, D, N, fr
+from depot import DEPOT, ETUDE, D, N, fr
 from svg import *
 
 NC = N["couches"]
@@ -173,7 +173,7 @@ pied_dette = ("Dette : somme des dettes centrales des emprunteurs du relevé, ch
 if DETTE_AUTRES:
     pied_dette += f", comme les {fr(DETTE_AUTRES, 0)} Md$ d'emprunteurs sans couche"
 pied_dette += "."
-s.footer(["Montants en cours au 22 décembre 2026, valeur centrale, flux annuel compté une année. Largeur des flèches proportionnelle au montant.",
+s.footer([f"Montants en cours au {ETUDE}, valeur centrale, flux annuel compté une année. Largeur des flèches proportionnelle au montant.",
           "Seuls les achats entre couches apparaissent. Ceux qu'une couche fait en son sein restent hors figure. Participations comptées toutes, qu'un achat leur réponde ou non.",
           pied_dette,
           "Source : relevé des auteurs, publié avec son code sur GitHub (does-ai-money-go-round-in-circles)."])

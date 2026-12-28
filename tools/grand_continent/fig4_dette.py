@@ -11,7 +11,7 @@ import io
 import math
 import sys
 
-from depot import DEPOT, LEND, D, N, fr, pct
+from depot import DEPOT, ETUDE, LEND, D, N, fr, pct
 from svg import *
 
 MOIS = {"01": "janvier", "02": "février", "03": "mars", "04": "avril", "05": "mai", "06": "juin",
@@ -81,7 +81,7 @@ s = SVG(W, H, TITRE,
         f"{md(AVANT_2031)} sont dus avant fin {BORNE}, {md(SANS_ECHEANCE)} n'ont pas d'échéance "
         f"publiée. {md(HORS_BILAN)} sont hors bilan. Les garanties des vendeurs, {md(GARANTIES_TOTAL)} "
         f"en valeur haute, restent hors du total.")
-s.header("Figure 5", TITRE, "Dette liée à l'IA dans la lecture centrale de notre base, au 22 décembre 2026")
+s.header("Figure 5", TITRE, f"Dette liée à l'IA dans la lecture centrale de notre base, au {ETUDE}")
 s.text(40, 138, f"Lecture centrale : dette directe plus emprunts généraux des grands investisseurs depuis {ERE}. "
        "Garanties et lignes non tirées exclues.", size=13, fill=INK3)
 

@@ -2,7 +2,7 @@
 import math
 import sys
 
-from depot import EXPO, N, fr
+from depot import DEPOT, ETUDE, EXPO, N, _csv, date_fr, fr
 from svg import *
 
 # id du dépôt, nom affiché, couche, mention ; montants et rapports lus dans results/measures.json (exposure_top)
@@ -125,7 +125,10 @@ s.circle(lx + 4, ly - 5, 4.5, PAPER, stroke=INK, sw=2)
 s.circle(lx + 36, ly - 5, 6, INK)
 s.text(lx + 50, ly, "trait fin : de la part ferme seule à l'engagement total", size=13.5, fill=INK)
 
-s.footer(["Valeur de marché des fonds propres : capitalisation boursière au 22 décembre 2026, ou dernière valorisation publiée pour une entreprise non cotée.",
-          "Engagements en cours au 22 décembre 2026. Amazon, Microsoft et Google rangés au calcul.",
+# Les capitalisations ont leur propre date (value_date de nodes.csv), plus ancienne que la date d'étude.
+_COTE = max(r["value_date"] for r in _csv(DEPOT / "data" / "nodes.csv")
+            if r["id"] in {k for k, _, _, _ in CHOIX} and r["value_measure"] == "market cap")
+s.footer([f"Valeur de marché des fonds propres : capitalisation boursière au {date_fr(_COTE)}, ou dernière valorisation publiée pour une entreprise non cotée.",
+          f"Engagements en cours au {ETUDE}. Amazon, Microsoft et Google rangés au calcul.",
           f"Source : relevé des auteurs ({N['flux']} flux), publié avec son code sur GitHub (does-ai-money-go-round-in-circles)."])
 s.save(sys.argv[1])

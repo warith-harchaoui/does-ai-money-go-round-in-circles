@@ -22,7 +22,7 @@ import re
 import sys
 from pathlib import Path
 
-from depot import N, fr, pct
+from depot import ETUDE, N, fr, pct
 from svg import *
 
 LIVRE = Path(os.environ.get("LIVRE", Path.home() / "ai_dangers"))
@@ -134,7 +134,7 @@ s.footer(["Aire d'un disque : les engagements d'achat en cours dont l'entreprise
           (f"Les {n_fleches} flèches vont de l'acheteur au vendeur, bleues pour un achat en cours au montant publié ou estimé, "
           "grises pour un achat passé ou seulement évoqué. Les investissements ne figurent pas sur cette carte."),
           _absents,
-          ("Source : relevé des auteurs au 22 décembre 2026, publié sur GitHub (does-ai-money-go-round-in-circles) ; "
+          (f"Source : relevé des auteurs au {ETUDE}, publié sur GitHub (does-ai-money-go-round-in-circles) ; "
           "placement par zones, faisceaux entre zones.")])
 s.save(sys.argv[1])
 import subprocess

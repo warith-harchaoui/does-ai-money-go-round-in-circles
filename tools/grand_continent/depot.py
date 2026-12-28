@@ -8,10 +8,16 @@ build.py suffit à mettre les figures à jour ; la vérification signale toute p
 import csv
 import json
 import os
+import sys
 from pathlib import Path
 
 DEPOT = Path(os.environ.get("CSAI_DEPOT", Path(__file__).resolve().parents[2]))
 RES = DEPOT / "results"
+sys.path.insert(0, str(DEPOT / "src"))
+from csai.conventions import STUDY_DATE
+
+MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+        "novembre", "décembre")
 
 
 def _json(nom):
@@ -28,6 +34,16 @@ def fr(x, nd=1):
     """Nombre à la française : virgule décimale, espace fine insécable pour les milliers."""
     s = f"{x:,.{nd}f}".replace(",", " ").replace(".", ",")
     return s
+
+
+def date_fr(iso):
+    """Date ISO (2026-12-28) en toutes lettres : 28 décembre 2026."""
+    a, m, j = (int(x) for x in iso.split("-"))
+    return f"{j}{'er' if j == 1 else ''} {MOIS[m - 1]} {a}"
+
+
+# Date d'étude du relevé, celle de csai.conventions, que les pieds de figure et les cartouches impriment.
+ETUDE = date_fr(STUDY_DATE)
 
 
 def pct(x, nd=1):
