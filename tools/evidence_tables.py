@@ -58,6 +58,7 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import csv
+import datetime as dt
 import io
 import json
 import re
@@ -824,7 +825,8 @@ def history(rel: str) -> list[tuple[str, str, dict]]:
         day = subprocess.run(["git", "show", "-s", "--format=%ad", "--date=short", rev], cwd=ROOT,
                              capture_output=True, text=True, check=True).stdout.strip()
         out.append((rev, day, {r[col]: r for r in rows}))
-    out.append(("worktree", "2026-12-20", {r[col]: r for r in read(DATA / rel)}))
+    # a change not yet committed is dated the day the tables are rebuilt
+    out.append(("worktree", dt.datetime.now(dt.UTC).astimezone().date().isoformat(), {r[col]: r for r in read(DATA / rel)}))
     return out
 
 
@@ -896,6 +898,13 @@ def errata() -> list[dict]:
             rows.append({"table": rel, "row_id": i, "column": column, "old_value": ov, "new_value": nv,
                          "reason_en": clean(reason_en, "en"), "reason_fr": clean(reason_fr, "fr"),
                          "source_url": src, "date": snaps[k_new][1]})
+    # controle/errata_raisons.csv (table, row_id, column, reason_en, reason_fr): a reason written by hand replaces the
+    # generic one of the verdict
+    own = {(r["table"], r["row_id"], r["column"]): r for r in read(ENR / "controle" / "errata_raisons.csv")}
+    for r in rows:
+        o = own.get((r["table"], r["row_id"], r["column"]))
+        if o:
+            r["reason_en"], r["reason_fr"] = o["reason_en"], o["reason_fr"]
     return sorted(rows, key=lambda r: (r["date"], r["table"], r["row_id"], r["column"]))
 
 

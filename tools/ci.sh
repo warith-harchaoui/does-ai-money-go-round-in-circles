@@ -8,7 +8,7 @@
 # hash, reproduces the dependence and the cascade exactly, and redraws the figures; run it after a change of data/
 # or of src/csai, and once a day.
 #
-# Both run on a clean detached checkout of COMMIT (default HEAD) in ~/.cache/csai-ci/wt, never on a working tree
+# Both run on a clean detached checkout of COMMIT (default HEAD) in ~/.cache/csai-ci/wt-MODE, never on a working tree
 # another session is editing, with the Python packages pinned in requirements.txt installed in ~/.cache/csai-ci/venv.
 # A green run leaves a mark in ~/.cache/csai-ci/green/, which the pre-push hook reads instead of running it again.
 set -eu
@@ -17,7 +17,8 @@ MODE=${1:-fast}
 REPO=$(git rev-parse --show-toplevel)
 COMMIT=$(git -C "$REPO" rev-parse --verify "${2:-HEAD}^{commit}")
 CACHE=${CSAI_CI_CACHE:-$HOME/.cache/csai-ci}
-WT=$CACHE/wt
+# one checkout per mode, so that a fast run never removes the checkout of a full run still going
+WT=$CACHE/wt-$MODE
 VENV=$CACHE/venv
 # the versions the workflows pinned, outside requirements.txt
 TOOLS="pytest==9.1.1 ruff==0.16.10"

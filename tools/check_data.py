@@ -68,7 +68,7 @@ from csai.conventions import (
 # Words that name a round, a tranche or a distinct deal in a flow's note: two flows of the same (payer, payee, kind,
 # year) are told apart when each note holds one of them.
 ROUND_WORDS = re.compile(r"\b(?:round|tranche|series [a-z0-9]|seed|ipo|pre-ipo|phase|first|second|third|follow-on|"
-                         r"extension|expansion|additional|top-up|new order|second order|batch)\b", re.IGNORECASE)
+                         r"extension|expansion|additional|top-up|new order|second order|batch|distinct from)\b", re.IGNORECASE)
 # Required columns of the tables checked for their structure; extra columns are left to the dictionary check.
 COLUMNS = {
     "external_anchors.csv": ["key", "value", "unit", "date", "proof", "source_title", "source_url", "quote_or_note"],
@@ -419,7 +419,8 @@ def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.
     warnings : list of str
         A loan of ``debt/instruments.csv`` whose lender is a fund (through ``dataset_node``) while an investment flow
         runs from that fund to the same borrower: a loan stays in the debt files and is never written again as a flow,
-        so the pair is to be read, to make sure the flow holds only equity. Also a state fund's investment written
+        so the pair is to be read, to make sure the flow holds only equity; a pair is read once every such
+        flow names the loan's ``debt_id`` in its ``calculation_en``. Also a state fund's investment written
         both in ``flows_states.csv`` (under its vehicle) and in ``flows_companies.csv`` (as source), same company,
         year and amount: the money would count twice. A fund named only in the note of another lender's line is not
         seen by this check.
@@ -434,6 +435,11 @@ def finance_rules(n: pd.DataFrame, f: pd.DataFrame, ins: pd.DataFrame, lend: pd.
     loans = loans[loans.fund.isin(fund)]
     equity = set(zip(f[f.kind == "investment"].source, f[f.kind == "investment"].target))
     twice = loans[[(a, b) in equity for a, b in zip(loans.fund, loans.final_borrower)]]
+    # a pair already read: every equity flow of the fund to the borrower names the loan in its calculation
+    inv = f[f.kind == "investment"]
+    read = [all(d in str(c) for c in inv[(inv.source == a) & (inv.target == b)].calculation_en)
+            for d, a, b in zip(twice.debt_id, twice.fund, twice.final_borrower)]
+    twice = twice[[not x for x in read]]
     warnings_ = [(f"debt/instruments.csv: loan of a fund that also invests in the borrower through a flow, check the "
                  f"flow holds only equity in {list(twice.debt_id)[:10]}")] if len(twice) else []
     if fs is not None:
