@@ -1,0 +1,6 @@
+#!/bin/sh
+# core.hooksPath .githooks hides the user's global hooks: this one passes the call on to its global twin.
+GLOBAL=$(git config --global core.hooksPath 2>/dev/null || true)
+HOOK=$GLOBAL/$(basename "$0")
+[ -n "$GLOBAL" ] && [ -x "$HOOK" ] && exec "$HOOK" "$@"
+exit 0

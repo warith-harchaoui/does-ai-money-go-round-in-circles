@@ -27,7 +27,8 @@ and figure recomputed. The issue is closed with the commit that brings the flow 
 
 **Pull requests.** The tables of `data/` are exported from the study's working files, so a pull request on them is
 read as a proposal and copied in by hand. Fixes to the code, the docs or the figures' text are welcome as pull
-requests. Please run `make lint` (ruff 0.16.10, the version the CI pins) and `make check` first.
+requests. Please run `make ci` first. It lints the code with ruff 0.16.10, checks the tables and runs the fast tests on a
+clean checkout of your commit. The CI runs on the contributor's machine: the study uses no hosted CI.
 
 ### Updating the dataset over time
 
@@ -79,8 +80,9 @@ puis les mesures et les figures sont recalculées. Le ticket est fermé par le c
 
 **Pull requests.** Les tables de `data/` sont exportées des fichiers de travail de l'étude : une pull request qui
 les modifie est lue comme une proposition et reportée à la main. Les corrections du code, de la documentation ou des
-textes des figures sont bienvenues en pull request. Lancez d'abord `make lint` (ruff 0.16.10, la version que la CI
-épingle) puis `make check`.
+textes des figures sont bienvenues en pull request. Lancez d'abord `make ci`. La commande passe le code à ruff 0.16.10, contrôle
+les tables et lance les tests rapides sur une copie propre de votre commit. La CI tourne sur la machine du
+contributeur : l'étude n'utilise aucune CI hébergée.
 
 ### Mettre à jour les données dans le temps
 

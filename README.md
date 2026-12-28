@@ -2,9 +2,6 @@
 
 [🇫🇷](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/LISEZMOI.md) · [🇬🇧](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/blob/main/README.md)
 
-[![check](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/check.yml)
-[![full](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/full.yml/badge.svg)](https://github.com/warith-harchaoui/does-ai-money-go-round-in-circles/actions/workflows/full.yml)
-
 <p align="center"><a href="figures/boucle-en.svg"><img src="figures/boucle-en.png" width="100%" alt="The AI money loop is open: purchases (blue) dwarf the sellers' stakes (orange) between models, compute and hardware"></a></p>
 
 <p align="center"><em>The AI money loop is open: purchases (blue, $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,700<!-- /n --> billion) dwarf the sellers' stakes in their customers (orange). Width is proportional to the amount.</em></p>

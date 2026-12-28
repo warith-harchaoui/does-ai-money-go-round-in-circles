@@ -1,0 +1,19 @@
+#!/bin/sh
+# The gate of the local CI: a push goes out only when tools/ci.sh fast is green on every commit it sends.
+# Installed by `make hooks` (git config core.hooksPath .githooks); the user's global hooks still run first.
+set -eu
+
+GLOBAL=$(git config --global core.hooksPath 2>/dev/null || true)
+if [ -n "$GLOBAL" ] && [ -x "$GLOBAL/pre-push" ]; then
+    INPUT=$(cat)
+    printf '%s\n' "$INPUT" | "$GLOBAL/pre-push" "$@"
+else
+    INPUT=$(cat)
+fi
+
+ZERO=0000000000000000000000000000000000000000
+printf '%s\n' "$INPUT" | while read -r _ local_sha _ _; do
+    # a deleted branch sends no commit to check
+    [ -z "${local_sha:-}" ] || [ "$local_sha" = "$ZERO" ] && continue
+    tools/ci.sh fast "$local_sha" || { echo "pre-push: local CI red on $local_sha, push refused" >&2; exit 1; }
+done
