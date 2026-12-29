@@ -23,6 +23,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+import os_helper as osh
+
 SRC = Path(__file__).resolve().parent / "fig6_sources"
 OUT = Path(__file__).resolve().parent / "fig6_europe_data.csv"
 
@@ -151,8 +153,12 @@ def main():
                     "source"])
         w.writerows(rows)
     for r in rows:
-        print(*r, sep=" | ")
+        osh.info(" | ".join(map(str, r)))
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+    from csai.conventions import init_logging
+    init_logging()
     main()

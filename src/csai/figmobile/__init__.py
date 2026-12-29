@@ -20,7 +20,10 @@ __license__ = "BSD-3-Clause"
 import importlib
 import sys
 
+import os_helper as osh
+
 from .. import svg as S
+from ..conventions import init_logging
 from ..figures import OUT
 
 # The figures that have a phone variant, in the order they are written. A dash in a name becomes an
@@ -49,8 +52,9 @@ def main(only: list[str] | None = None) -> None:
         for lang in ("fr", "en"):
             # One set of files per language: figures/<name>-<lang>-mobile.svg, .pdf and .png.
             S.save(mod.figure(lang), OUT / f"{name}-{lang}-mobile")
-            print("wrote", name, lang, "mobile")
+            osh.info(f"wrote {name} {lang} mobile")
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

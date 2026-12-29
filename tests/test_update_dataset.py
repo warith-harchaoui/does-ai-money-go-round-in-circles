@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 import importlib
-import shutil
 import sys
 from pathlib import Path
 
+import os_helper as osh
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +15,7 @@ import update_dataset
 
 def _seed_data(tmp_path: Path) -> Path:
     d = tmp_path / "data"
-    (d / "dependence").mkdir(parents=True)
+    osh.make_directory(d / "dependence")
     pd.DataFrame([{
         "id": "nvidia", "label": "Nvidia", "role_en": "GPU maker", "region": "usa",
         "role_fr": "fabricant", "region_en": "USA", "layer": "hardware", "layer_note": "",
@@ -56,7 +56,7 @@ def _seed_data(tmp_path: Path) -> Path:
 def test_incremental_update_dry_run_and_apply(tmp_path):
     data_dir = _seed_data(tmp_path)
     batch = tmp_path / "updates_2027_01"
-    batch.mkdir()
+    osh.make_directory(batch)
 
     pd.DataFrame([{
         "id": "acme", "label": "Acme AI", "role_en": "AI app", "region": "europe",
@@ -107,7 +107,7 @@ def test_incremental_update_dry_run_and_apply(tmp_path):
 
     ev = pd.read_csv(data_dir / "flows_evidence.csv")
     assert list(ev["flow_id"]) == ["C2"]
-    shutil.rmtree(batch)
+    osh.remove_directory(str(batch))
 
 
 def test_study_date_env_override(monkeypatch):
@@ -124,7 +124,7 @@ def test_cross_border_follows_the_study_zones(tmp_path):
     """A new flow between two countries of one study zone does not cross a border; a flag the batch writes is kept."""
     data_dir = _seed_data(tmp_path)
     batch = tmp_path / "updates_zone"
-    batch.mkdir()
+    osh.make_directory(batch)
     pd.DataFrame([{
         "id": "cerebras_ca", "label": "Cerebras CA", "role_en": "chips", "region": "usa", "role_fr": "puces",
         "layer": "hardware", "value_measure": "valuation", "value_bn_usd": "8", "value_date": "2027-01-10",
@@ -145,7 +145,7 @@ def test_node_edit_reaches_existing_flows(tmp_path):
     """An edit of a company's layer in nodes.csv rewrites the layer the flows that name it carry."""
     data_dir = _seed_data(tmp_path)
     batch = tmp_path / "updates_layer"
-    batch.mkdir()
+    osh.make_directory(batch)
     pd.DataFrame([{"file": "nodes.csv", "id": "nvidia", "column": "layer", "value": "compute"}]).to_csv(
         batch / "edits.csv", index=False)
     update_dataset.apply_update(batch, data_dir, apply=True)

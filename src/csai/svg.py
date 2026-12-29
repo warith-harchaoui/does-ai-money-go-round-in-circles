@@ -26,11 +26,12 @@ __license__ = "BSD-3-Clause"
 
 import math
 import os
-import subprocess
+import shlex
 from functools import cache, lru_cache
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+import os_helper as osh
 from PIL import ImageFont
 
 from . import marks as M
@@ -414,7 +415,7 @@ def flag_ratio(cid: str) -> float:
 # Latin Modern, the report's fonts: $CSAI_FONT_DIR, else the repository's fonts/ folder, else the user's fonts
 FONT_DIR = Path(os.environ.get("CSAI_FONT_DIR") or next(
     (d for d in (ROOT / "fonts", Path.home() / "Library" / "Fonts", Path.home() / ".fonts",
-                 Path.home() / ".local" / "share" / "fonts") if (d / "lmsans10-regular.otf").exists()),
+                 Path.home() / ".local" / "share" / "fonts") if osh.file_exists(d / "lmsans10-regular.otf")),
     ROOT / "fonts"))
 # OpenType file of each (role, bold) pair; a pair missing here falls back to the regular file of its role
 FONT_FILES = {
@@ -1104,17 +1105,18 @@ def save(svg: Svg, out: Path, png_width: int = 2200) -> None:
 
     Raises
     ------
-    subprocess.CalledProcessError
-        When rsvg-convert fails.
+    AssertionError
+        When rsvg-convert fails (``osh.system`` checks its exit code).
     """
-    out.parent.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(out.parent)
     out.with_suffix(".svg").write_text(svg.markup(), encoding="utf-8")
     # SOURCE_DATE_EPOCH fixes the date written in the PDF (1 December 2025 by default), for identical files
-    env = dict(os.environ, SOURCE_DATE_EPOCH=os.environ.get("SOURCE_DATE_EPOCH", "1764547200"))
-    subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(out.with_suffix(".pdf")), str(out.with_suffix(".svg"))],
-                   check=True, env=env)
+    # (osh.system takes no environment: rsvg-convert inherits this process's, where the default is set)
+    os.environ.setdefault("SOURCE_DATE_EPOCH", "1764547200")
+    osh.system(shlex.join(["rsvg-convert", "-f", "pdf", "-o", str(out.with_suffix(".pdf")),
+                           str(out.with_suffix(".svg"))]))
     # the PNG on a white background, png_width pixels wide (2200 by default, sharp on high-density screens); a very
     # tall figure is narrowed so that its height stays under the 32,767 pixels rsvg-convert can render
     png_width = min(png_width, int(32000 * svg.w / svg.h)) if svg.h else png_width
-    subprocess.run(["rsvg-convert", "-w", str(png_width), "-b", "#FFFFFF", "-o", str(out.with_suffix(".png")),
-                    str(out.with_suffix(".svg"))], check=True, env=env)
+    osh.system(shlex.join(["rsvg-convert", "-w", str(png_width), "-b", "#FFFFFF", "-o", str(out.with_suffix(".png")),
+                           str(out.with_suffix(".svg"))]))

@@ -14,11 +14,24 @@ fonttools==4.62.1
 # the texts of the figures, French and English, read from src/csai/i18n.yaml
 pyyaml==6.0.2
 
+# files, temporary folders, commands, logging and timers (osh.system, osh.make_directory, osh.info…)
+os-helper==4.2.1
+
 # installed with pandas, pinned for exact reproducibility
 python-dateutil==2.9.0.post0
 pytz==2026.2
 tzdata==2026.2
 six==1.17.0
+# installed with os-helper, pinned for exact reproducibility
+certifi==2026.11.20
+charset-normalizer==3.4.4
+idna==3.18
+psutil==7.2.2
+python-dotenv==1.2.2
+requests==2.33.1
+tqdm==4.67.3
+urllib3==2.6.3
+validators==0.34.0
 
 # The figures also need the rsvg-convert command (librsvg 2.61, outside pip: brew install librsvg, or apt install
 # librsvg2-bin) and the Latin Modern fonts of fonts/ installed where it finds them (~/Library/Fonts, ~/.fonts).

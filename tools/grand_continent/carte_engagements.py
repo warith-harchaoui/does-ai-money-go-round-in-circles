@@ -25,9 +25,11 @@ import io
 import math
 import os
 import re
-import subprocess
+import shlex
 from html import escape
 from pathlib import Path
+
+import os_helper as osh
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
@@ -256,27 +258,27 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == "cherche":
         from multiprocessing import Pool
         a, b = int(sys.argv[2]), int(sys.argv[3])
-        with Pool(int(os.environ.get("PROCS", "6"))) as p:
+        with Pool(osh.get_nb_workers(int(os.environ.get("PROCS", "6")))) as p:
             for g, nd, msg in p.imap_unordered(_cherche, [(g, hors) for g in range(a, b)]):
-                print(g, "impossible" if nd is None else nd, msg[:2], flush=True)
+                osh.info(f"{g} {'impossible' if nd is None else nd} {msg[:2]}")
         return
     graine = int(os.environ.get("GRAINE", GRAINE))
     svg, defauts, journal, n, scene = essai(mod, graine, hors)
     for d in journal + defauts:
-        print("DÉFAUT :", d)
+        osh.warning(f"DÉFAUT : {d}")
     sortie = Path(sys.argv[1]) if len(sys.argv) > 1 else SORTIE
-    sortie.parent.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(sortie.parent)
     dep = dependance()
     svg, cl = post_traite(mod, svg, scene, dep, n)
     sortie.write_text(svg, encoding="utf-8")
     import json
     sortie.with_name("carte-engagements-ids.json").write_text(json.dumps(sorted(scene["pos"])), encoding="utf-8")
-    r = subprocess.run([mod.rz.OUTIL, "check", str(sortie)], capture_output=True, text=True, check=False)
-    print(f"graine {graine} ; {len(scene['pos'])} entreprises, {n} flèches ; hors page : {sorted(hors) or 'aucune'}")
+    r = osh.system(shlex.join([str(mod.rz.OUTIL), "check", str(sortie)]), check_exitcode=False)
+    osh.info(f"graine {graine} ; {len(scene['pos'])} entreprises, {n} flèches ; hors page : {sorted(hors) or 'aucune'}")
     for c in ("labo", "rouge", "rose", "sans"):
-        print(c, ":", ", ".join(f"{NOEUDS[i]['label']} {dep[i] if dep[i] is None else round(dep[i], 3)}"
-                                for i in scene["pos"] if cl[i] == c))
-    print("check :", (r.stdout + r.stderr).strip().splitlines()[-1:])
+        osh.info(f"{c} : " + ", ".join(f"{NOEUDS[i]['label']} {dep[i] if dep[i] is None else round(dep[i], 3)}"
+                                       for i in scene["pos"] if cl[i] == c))
+    osh.info(f"check : {(r['out'] + r['err']).strip().splitlines()[-1:]}")
 
 
 if __name__ == "__main__":

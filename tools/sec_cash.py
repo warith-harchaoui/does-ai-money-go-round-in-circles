@@ -30,6 +30,8 @@ import datetime as dt
 import json
 from pathlib import Path
 
+import os_helper as osh
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "sec"
 OUT = ROOT / "data" / "hyperscaler_cash.csv"
@@ -162,8 +164,12 @@ def main() -> None:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(rows)} quarters")
+    osh.info(f"wrote {OUT.relative_to(ROOT)}: {len(rows)} quarters")
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from csai.conventions import init_logging
+    init_logging()
     main()

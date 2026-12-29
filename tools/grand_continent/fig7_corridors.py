@@ -15,10 +15,10 @@ import json
 import math
 import re
 import sys
-import tempfile
 from collections import defaultdict
 from pathlib import Path
 
+import os_helper as osh
 from depot import DEPOT, FLUX, STUDY_DATE, flux, fr
 from sprezzature_maps import make_flow_map, make_symbol_map
 
@@ -187,7 +187,7 @@ def main():
             "category": "non_publie",
         })
 
-    with tempfile.TemporaryDirectory() as tmpdir:
+    with osh.temporary_folder() as tmpdir:
         tmp = Path(tmpdir)
         f_svg_path = tmp / "flows.svg"
         s_svg_path = tmp / "symbols.svg"
@@ -251,7 +251,7 @@ def main():
         merged = re.sub(r'(<g id="caption">.*?y=")(\d+(?:\.\d+)?)(")', lambda m: f"{m.group(1)}{float(m.group(2)) + 24:g}{m.group(3)}", merged, count=1, flags=re.DOTALL)
     merged = _enlarge_small_arrowheads(merged, min_len=9.0)
     out.write_text(merged, encoding="utf-8")
-    print(f"wrote {out} ({len(leading)} corridors, {len(points)} pays publics, total pub={total_pub_bn:.1f})")
+    osh.info(f"wrote {out} ({len(leading)} corridors, {len(points)} pays publics, total pub={total_pub_bn:.1f})")
 
 
 if __name__ == "__main__":

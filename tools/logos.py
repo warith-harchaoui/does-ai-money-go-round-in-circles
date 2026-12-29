@@ -35,11 +35,13 @@ __license__ = "BSD-3-Clause"
 
 import csv
 import re
-import subprocess
+import shlex
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from xml.sax.saxutils import escape as esc
+
+import os_helper as osh
 
 # The folder of this file, which holds the logos and SOURCES.csv.
 # the logo files: this script lives in tools/, the files in data/logos/
@@ -318,8 +320,8 @@ def existe(nid: str) -> bool:
         True when the SVG of every company of the group exists.
     """
     if nid == "musk":
-        return all((ICI / f"{n}.svg").exists() for n in MUSK)
-    return nid not in SANS_LOGO and ((ICI / f"{nid}.svg").exists() or (ICI / f"{nid}.png").exists())
+        return all(osh.file_exists(ICI / f"{n}.svg") for n in MUSK)
+    return nid not in SANS_LOGO and (osh.file_exists(ICI / f"{nid}.svg") or osh.file_exists(ICI / f"{nid}.png"))
 
 
 def bitmap(nid: str) -> bool:
@@ -335,7 +337,7 @@ def bitmap(nid: str) -> bool:
     bool
         True when ``<nid>.png`` exists and ``<nid>.svg`` does not.
     """
-    return not (ICI / f"{nid}.svg").exists() and (ICI / f"{nid}.png").exists()
+    return not osh.file_exists(ICI / f"{nid}.svg") and osh.file_exists(ICI / f"{nid}.png")
 
 
 def _logo_bitmap(nid: str) -> tuple[str, float, str]:
@@ -615,17 +617,16 @@ def cadre_serre(chemin: Path, vb: str) -> str:
 
     Raises
     ------
-    subprocess.CalledProcessError
-        When rsvg-convert fails.
+    AssertionError
+        When rsvg-convert fails (``osh.system`` checks its exit code).
     """
     from PIL import Image
     x0, y0, vw, vh = (float(v) for v in vb.split())
-    # Render to a temporary PNG next to the file, 1200 pixels wide: enough detail for a 1% margin.
-    tmp = chemin.with_suffix(".cadre.png")
+    # Render to a temporary PNG, 1200 pixels wide: enough detail for a 1% margin.
     larg_px = 1200
-    subprocess.run(["rsvg-convert", "-w", str(larg_px), "-o", str(tmp), str(chemin)], check=True)
-    im = Image.open(tmp).convert("RGBA")
-    tmp.unlink()
+    with osh.temporary_filename(suffix=".png") as tmp:
+        osh.system(shlex.join(["rsvg-convert", "-w", str(larg_px), "-o", tmp, str(chemin)]))
+        im = Image.open(tmp).convert("RGBA")
     # Bounding box of the pixels with an alpha above 8 (fainter ones count as empty).
     boite = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()
     if not boite:
@@ -660,8 +661,8 @@ def nettoie(brut_chemin: Path, nid: str, viewbox: str | None = None) -> Path:
     ValueError
         When the raw file declares an entity, keeps forbidden markup after cleaning, or holds a ``url(...)``
         pointing outside the document.
-    subprocess.CalledProcessError
-        When rsvg-convert fails during the cropping.
+    AssertionError
+        When rsvg-convert fails (``osh.system`` checks its exit code) during the cropping.
     """
     brut = brut_chemin.read_text(encoding="utf-8")
     vb, _, dedans = assainit(brut, "", viewbox)
@@ -735,8 +736,8 @@ def planche(sortie: Path) -> None:
     """
     # Every logo file of the folder (an id with both an SVG and a PNG counts once), the sheets themselves
     # excluded, plus the assembled Musk group.
-    ids = sorted({p.stem for p in list(ICI.glob("*.svg")) + list(ICI.glob("*.png"))
-                  if not p.stem.startswith("planche")}) + ["musk"]
+    ids = sorted({Path(p).stem for ext in ("*.svg", "*.png") for p in osh.recursive_glob(ICI, ext)
+                  if not Path(p).stem.startswith("planche")}) + ["musk"]
     # Six cells per row, each 120 by 70: the logo fitted in 34 by 104 near the top, its id under it.
     col, bw, bh = 6, 120, 70
     out = []
@@ -756,11 +757,14 @@ def planche(sortie: Path) -> None:
 # Command line: nettoie_png <raw.png> <id>, nettoie <raw.svg> <id> [viewBox], or planche [output.svg]. Each
 # command prints the path it wrote; any other first word does nothing.
 if __name__ == "__main__":
+    sys.path.insert(0, str(ICI.parents[1] / "src"))
+    from csai.conventions import init_logging
+    init_logging()
     if sys.argv[1:2] == ["nettoie_png"]:
-        print(nettoie_png(Path(sys.argv[2]), sys.argv[3]))
+        osh.info(str(nettoie_png(Path(sys.argv[2]), sys.argv[3])))
     elif sys.argv[1:2] == ["nettoie"]:
-        print(nettoie(Path(sys.argv[2]), sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None))
+        osh.info(str(nettoie(Path(sys.argv[2]), sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)))
     elif sys.argv[1:2] == ["planche"]:
         dest = Path(sys.argv[2]) if len(sys.argv) > 2 else ICI / "planche.svg"
         planche(dest)
-        print(dest)
+        osh.info(str(dest))

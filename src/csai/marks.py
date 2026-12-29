@@ -28,14 +28,14 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import math
-import subprocess
-import tempfile
+import shlex
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 import numpy as np
+import os_helper as osh
 from PIL import Image
 
 RASTER_H = 240          # height in pixels of the drawing the ink is measured on
@@ -107,15 +107,15 @@ def _render(doc: str, height: int) -> Image.Image:
     ------
     FileNotFoundError
         When the ``rsvg-convert`` program is not installed.
-    subprocess.CalledProcessError
-        When rsvg-convert fails on the document.
+    AssertionError
+        When rsvg-convert fails on the document (``osh.system`` checks its exit code).
     """
     # rsvg-convert reads and writes files, so the document goes through a temporary folder deleted afterward
-    with tempfile.TemporaryDirectory() as d:
+    with osh.temporary_folder() as d:
         src, out = Path(d) / "l.svg", Path(d) / "l.png"
         src.write_text(doc, encoding="utf-8")
         # -h fixes the height in pixels, -b paints the white page the ink is measured against
-        subprocess.run(["rsvg-convert", "-h", str(height), "-b", "white", "-o", str(out), str(src)], check=True)
+        osh.system(shlex.join(["rsvg-convert", "-h", str(height), "-b", "white", "-o", str(out), str(src)]))
         return Image.open(out).convert("RGB")
 
 
@@ -142,8 +142,8 @@ def _measure(doc: str) -> Ink:
     ------
     IndexError
         When the document has no ``viewBox`` attribute.
-    subprocess.CalledProcessError
-        When rsvg-convert fails on the document.
+    AssertionError
+        When rsvg-convert fails on the document (``osh.system`` checks its exit code).
     """
     # the four numbers of the viewBox attribute: x, y, width, height in the document's own units
     vb = tuple(float(v) for v in doc.split('viewBox="', 1)[1].split('"', 1)[0].split())
@@ -179,8 +179,8 @@ def measure(doc: str) -> Ink:
     ------
     IndexError
         When the document has no ``viewBox`` attribute.
-    subprocess.CalledProcessError
-        When rsvg-convert fails on the document.
+    AssertionError
+        When rsvg-convert fails on the document (``osh.system`` checks its exit code).
     """
     return _measure(doc)
 

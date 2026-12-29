@@ -46,6 +46,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import os_helper as osh
 import pandas as pd
 
 # Repository root (this file lives in tools/), and src/ on the import path so that the script runs without installing
@@ -63,6 +64,7 @@ from csai.conventions import (
     STALE_YEARS,
     STATUS,
     STUDY_DATE,
+    init_logging,
 )
 
 # Words that name a round, a tranche or a distinct deal in a flow's note: two flows of the same (payer, payee, kind,
@@ -204,7 +206,7 @@ def flows(path: str, actor_cols: tuple[str, ...]) -> None:
     point = f[(f.proof == "estimated") & (f.bound == "exact")]
     if len(point):
         warnings.append(f"{path}: {len(point)} estimates without a range (rule 58), such as {list(point.flow_id)[:10]}")
-    print(f"{path}: {len(f)} rows checked")
+    osh.info(f"{path}: {len(f)} rows checked")
 
 
 def debt() -> None:
@@ -226,7 +228,7 @@ def debt() -> None:
             parse(r.amount_text)
         except ValueError as e:
             problems.append(f"debt/instruments.csv: {r.debt_id} amount does not parse: {e}")
-    print(f"debt/instruments.csv: {len(d)} rows checked")
+    osh.info(f"debt/instruments.csv: {len(d)} rows checked")
     # Exposure of a guarantee at a horizon: an existing guarantee, a horizon of the cascade, never above the cap.
     g = pd.read_csv(ROOT / "data" / "debt" / "guarantee_exposure.csv")
     cap = {r.debt_id: parse(r.amount_text).stock_high for r in d[d.layer == "contingent"].itertuples()}
@@ -264,7 +266,7 @@ def overrides() -> None:
         nature.table()
     except ValueError as e:
         problems.append(f"flows_nature_overrides.csv: {e}")
-    print(f"flows_nature_overrides.csv: {len(ov)} rows checked")
+    osh.info(f"flows_nature_overrides.csv: {len(ov)} rows checked")
 
 
 def ids_in(values: pd.Series, known: set, label: str) -> None:
@@ -325,7 +327,7 @@ def nodes_table(n: pd.DataFrame) -> None:
     bad = n[n.layer.isin(LAYERS) & (n.layer_fr != n.layer.map(LAYERS))]
     check(bad.empty, f"nodes.csv: layer_fr does not match layer in {list(bad.id)[:8]}")
     # A country id is known when data/flags/ holds its flag; each id has one English label and each label one id.
-    flags = {p.stem for p in (ROOT / "data" / "flags").glob("*.svg")}
+    flags = {Path(p).stem for p in osh.recursive_glob(ROOT / "data" / "flags", "*.svg")}
     bad = n[~n.country.isin(flags)]
     check(bad.empty, f"nodes.csv: country without a flag in data/flags/ in {list(bad.id)[:8]}")
     pairs = n[["country", "country_en"]].drop_duplicates()
@@ -343,7 +345,7 @@ def nodes_table(n: pd.DataFrame) -> None:
     if len(old):
         warnings.append(f"nodes.csv: {len(old)} values dated before {limit.date()} (value_stale in "
                         f"results/tables/inventory_nodes.csv), e.g. {list(old.id)[:6]}")
-    print(f"nodes.csv: {len(n)} rows checked")
+    osh.info(f"nodes.csv: {len(n)} rows checked")
 
 
 def copied_columns(n: pd.DataFrame) -> None:
@@ -485,7 +487,7 @@ def debt_links(nodes: set) -> None:
     ids_in(mat.borrower, nodes, "debt/maturities.csv: borrower")
     check(eq.raise_id.is_unique, "debt/equity_raises.csv: duplicate raise_id")
     ids_in(eq.company, nodes, "debt/equity_raises.csv: company")
-    print(f"debt/: lenders {len(lend)}, tranches {len(tr)}, maturities {len(mat)}, equity raises {len(eq)} checked")
+    osh.info(f"debt/: lenders {len(lend)}, tranches {len(tr)}, maturities {len(mat)}, equity raises {len(eq)} checked")
 
 
 def other_tables(nodes: set) -> None:
@@ -535,7 +537,7 @@ def other_tables(nodes: set) -> None:
     for k in ("cascade/finances.csv", "cascade/finances_filed.csv"):
         check(t[k].company.is_unique, f"{k}: duplicate company")
         ids_in(t[k].company, nodes, f"{k}: company")
-    print(f"external_anchors.csv: {len(a)} rows, hyperscaler_cash.csv: {len(h)} rows, dependence/ and cascade/ checked")
+    osh.info(f"external_anchors.csv: {len(a)} rows, hyperscaler_cash.csv: {len(h)} rows, dependence/ and cascade/ checked")
 
 
 # ---------------------------------------------------------------- coverage of the dictionaries
@@ -584,7 +586,7 @@ def documented_files() -> list[Path]:
     """
     out = []
     for d in ("data", "results"):
-        out += [p.relative_to(ROOT) for p in (ROOT / d).rglob("*") if p.suffix in (".csv", ".json")]
+        out += [Path(p).relative_to(ROOT) for ext in ("*.csv", "*.json") for p in osh.recursive_glob(ROOT / d, ext)]
     return sorted(out)
 
 
@@ -664,9 +666,8 @@ def white_logos() -> list[str]:
     list of str
         The file names of the logos that fail.
     """
-    import io
+    import shlex
     import shutil
-    import subprocess
 
     from PIL import Image
 
@@ -676,10 +677,14 @@ def white_logos() -> list[str]:
         if f.suffix == ".png":
             im = Image.open(f)
         elif f.suffix == ".svg" and rsvg:
-            out = subprocess.run([rsvg, "-h", "120", str(f)], capture_output=True, check=False)
-            if out.returncode:
-                continue
-            im = Image.open(io.BytesIO(out.stdout))
+            # osh.system reads the output as text: the PNG goes through a temporary file
+            with osh.temporary_filename(suffix=".png") as png:
+                try:
+                    osh.system(shlex.join([rsvg, "-h", "120", "-o", png, str(f)]))
+                except AssertionError:
+                    continue
+                im = Image.open(png)
+                im.load()
         else:
             continue
         px = np.asarray(im.convert("RGBA")).astype(float)
@@ -735,6 +740,7 @@ def dictionary_gaps(dictionary: str) -> list[str]:
 if __name__ == "__main__":
     # Run every check, then print all problems at once and exit with status 1 when there is at least one, which makes
     # `make check` fail. Warnings are printed before and never fail.
+    init_logging()
     n = pd.read_csv(ROOT / "data" / "nodes.csv")
     nodes_table(n)
     copied_columns(n)
@@ -756,10 +762,10 @@ if __name__ == "__main__":
         problems.append(f"logos/{logo}: white ink, invisible on the white page of the figures")
     for dic in DICTIONARIES:
         problems.extend(dictionary_gaps(dic))
-    print(f"dictionaries: {len(documented_files())} files of data/ and results/ looked up")
+    osh.info(f"dictionaries: {len(documented_files())} files of data/ and results/ looked up")
     if warnings:
-        print("\nwarnings (not failing):\n" + "\n".join(warnings))
+        osh.warning("\nwarnings (not failing):\n" + "\n".join(warnings))
     if problems:
-        print("\nproblems:\n" + "\n".join(problems))
+        osh.error("\nproblems:\n" + "\n".join(problems))
         sys.exit(1)
-    print("all checks passed")
+    osh.info("all checks passed")

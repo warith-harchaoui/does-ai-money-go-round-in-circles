@@ -44,6 +44,8 @@ import datetime as dt
 import json
 from pathlib import Path
 
+import os_helper as osh
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "sec"
 OUT = ROOT / "data" / "cascade" / "finances.csv"
@@ -234,7 +236,7 @@ def filed_elsewhere() -> list[dict]:
         One row per company in the columns of ``finances.csv``; ``accession`` stays empty, ``source_url`` is the filed
         document; an empty list when ``FILED`` does not exist.
     """
-    if not FILED.exists():
+    if not osh.file_exists(FILED):
         return []
     # imported here: the SEC rows need neither pandas nor the ECB rates
     import sys
@@ -321,14 +323,19 @@ def main() -> None:
                      "source_url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/",
                      "prepay_next_bn": PREPAY.get(node, ("", ""))[0], "prepay_source_url": PREPAY.get(node, ("", ""))[1]})
     rows += filed_elsewhere()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(OUT.parent)
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
     for r in rows:
-        print(r["company"], r["period_end"], r["span"], r["revenue_bn"], r["ocf_bn"], r["cash_bn"], r["liquidity_bn"])
+        osh.info(" ".join(str(r[k]) for k in ("company", "period_end", "span", "revenue_bn", "ocf_bn", "cash_bn",
+                                              "liquidity_bn")))
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from csai.conventions import init_logging
+    init_logging()
     main()

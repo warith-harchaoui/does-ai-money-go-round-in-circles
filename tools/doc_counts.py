@@ -48,6 +48,7 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
+import os_helper as osh
 import pandas as pd
 
 # Repository root (this file lives in tools/).
@@ -162,9 +163,9 @@ def count(key: str) -> float:
     if name in COUNTS_OF and arg:
         return COUNTS_OF[name](arg)
     path = ROOT / name
-    if path.suffix == ".csv" and path.is_file():
+    if path.suffix == ".csv" and osh.file_exists(path):
         return len(pd.read_csv(path))
-    if path.suffix == ".json" and path.is_file() and arg:
+    if path.suffix == ".json" and osh.file_exists(path) and arg:
         return _result(key)
     raise KeyError(f"unknown count key {key!r}")
 
@@ -308,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
         text = path.read_text(encoding="utf-8")
         new, changes = rewrite(text, is_french(path))
         for key, old, now in changes:
-            print(f"{path.name}: {key} {old} -> {now}")
+            osh.info(f"{path.name}: {key} {old} -> {now}")
         if changes and args.check:
             status = 1
         elif changes:
@@ -317,4 +318,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "src"))
+    from csai.conventions import init_logging
+    init_logging()
     sys.exit(main())

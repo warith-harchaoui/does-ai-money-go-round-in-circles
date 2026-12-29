@@ -118,6 +118,8 @@ class SVG:
 import os as _os
 from pathlib import Path as _Path
 
+import os_helper as _osh
+
 _LOGOS = _Path(_os.environ.get("CSAI_DEPOT", _Path.home() / "does-ai-money-go-round-in-circles")) / "data" / "logos"
 
 
@@ -125,7 +127,7 @@ def logo_source(cid):
     """Chemin du logo d'une entreprise du dépôt (SVG de préférence), ou None."""
     for ext in (".svg", ".png"):
         p = _LOGOS / f"{cid}{ext}"
-        if p.exists():
+        if _osh.file_exists(p):
             return p
     return None
 

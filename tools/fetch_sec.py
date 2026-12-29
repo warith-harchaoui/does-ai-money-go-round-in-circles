@@ -42,6 +42,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import os_helper as osh
+
 # Repository root (this file lives in tools/), the folder of the company facts and its record of downloads.
 ROOT = Path(__file__).resolve().parents[1]
 SEC = ROOT / "data" / "sec"
@@ -120,7 +122,7 @@ def get(url: str) -> bytes:
             floor, why = 0.0, type(e).__name__
         # Full jitter: a uniform wait up to the capped exponential, never shorter than Retry-After.
         wait = max(floor, random.uniform(0, min(CAP, BASE * 2 ** k)))
-        print(f"  refused ({why}), attempt {k + 1}/{ATTEMPTS}; waiting {wait:.0f} s")
+        osh.warning(f"  refused ({why}), attempt {k + 1}/{ATTEMPTS}; waiting {wait:.0f} s")
         time.sleep(wait)
     raise RuntimeError(f"{url}: refused {ATTEMPTS} times, stopped")
 
@@ -156,25 +158,25 @@ def main(argv: list[str]) -> int:
     todo = filers()
     unknown = [a for a in argv if a not in todo]
     if unknown:
-        print(f"unknown filers {unknown}; known: {list(todo)}")
+        osh.error(f"unknown filers {unknown}; known: {list(todo)}")
         return 1
     if argv:
         todo = {k: todo[k] for k in argv}
-    SEC.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(SEC)
     rows = {}
-    if SOURCES.exists():
+    if osh.file_exists(SOURCES):
         with SOURCES.open(encoding="utf-8") as f:
             rows = {r["local_name"]: r for r in csv.DictReader(f)}
     for n, (name, cik) in enumerate(todo.items()):
         if n:
             time.sleep(random.uniform(*PAUSE))
         url = URL.format(cik=cik)
-        print(f"{name}: {url}")
+        osh.info(f"{name}: {url}")
         try:
             body = get(url)
             json.loads(body)
         except (RuntimeError, ValueError) as e:
-            print(f"stopped: {e}")
+            osh.error(f"stopped: {e}")
             record(rows)
             return 1
         # Write to a temporary file, then replace: an interrupted download never leaves half a file.
@@ -189,4 +191,7 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT / "src"))
+    from csai.conventions import init_logging
+    init_logging()
     sys.exit(main(sys.argv[1:]))

@@ -63,12 +63,17 @@ import io
 import json
 import os
 import re
-import subprocess
+import shlex
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
+import os_helper as osh
+
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from csai.conventions import init_logging
+
 # the merge dry run points CSAI_EVIDENCE_DATA at its staged copy of data/, to check the tables it would rebuild
 DATA = Path(os.environ.get("CSAI_EVIDENCE_DATA", ROOT / "data"))
 PRIV = ROOT / ".private" / "recensement"
@@ -203,7 +208,7 @@ def read(path: Path | str) -> list[dict]:
         Its rows, every cell a string.
     """
     p = Path(path)
-    if not p.exists():
+    if not osh.file_exists(p):
         return []
     with open(p, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -226,7 +231,28 @@ def write(name: str, header: list[str], rows: list[dict]) -> None:
         w.writeheader()
         for r in rows:
             w.writerow({k: r.get(k, "") for k in header})
-    print(f"data/{name}: {len(rows)} rows")
+    osh.info(f"data/{name}: {len(rows)} rows")
+
+
+def git(*args: str) -> str:
+    """Run a git command in the repository and return what it prints.
+
+    Parameters
+    ----------
+    *args : str
+        The git subcommand and its arguments.
+
+    Returns
+    -------
+    str
+        The standard output.
+
+    Raises
+    ------
+    AssertionError
+        When git exits with a non-zero code (``osh.system`` checks it).
+    """
+    return osh.system(shlex.join(["git", "-C", str(ROOT), *args]))["out"]
 
 
 def git_csv(rev: str, rel: str) -> list[dict] | None:
@@ -244,11 +270,11 @@ def git_csv(rev: str, rel: str) -> list[dict] | None:
     list of dict or None
         The rows, or None when the file is absent at that commit.
     """
-    r = subprocess.run(["git", "show", f"{rev}:data/{rel}"], cwd=ROOT, capture_output=True, text=True,
-                       check=False)
-    if r.returncode:
+    try:
+        out = git("show", f"{rev}:data/{rel}")
+    except AssertionError:          # osh.system's verdict on a non-zero exit: no such file at that commit
         return None
-    return list(csv.DictReader(io.StringIO(r.stdout)))
+    return list(csv.DictReader(io.StringIO(out)))
 
 
 def lot_order() -> list[str]:
@@ -350,7 +376,7 @@ def first_url(*texts: str) -> str:
 def census_rows() -> dict[str, dict]:
     """Rows of the consolidated census (``consolide/*.csv``), by company id."""
     out = {}
-    for p in sorted((PRIV / "consolide").glob("*.csv")):
+    for p in sorted(map(Path, osh.recursive_glob(PRIV / "consolide", "*.csv"))):
         if p.name == "journal.csv":
             continue
         for r in read(p):
@@ -411,7 +437,7 @@ def report_lines(lot: str, cid: str) -> str:
         The lines, pipes removed, joined by a space.
     """
     p = ENR / lot / "rapport.md"
-    if not p.exists():
+    if not osh.file_exists(p):
         return ""
     keep = [ln for ln in p.read_text(encoding="utf-8").splitlines()
             if f"`{cid}`" in ln or re.match(rf"^\|\s*{re.escape(cid)}\s*\|", ln)]
@@ -589,7 +615,7 @@ def excluded_dossiers() -> list[dict]:
                     "notes_en": r["notes"], "inclusion_reason": r["inclusion_reason"]},
                 name=r["label"], country=r["country"], layer=r["layer"])
     rp = ENR / "controle" / "nodes_retires.txt"
-    for i in (x.strip() for x in (rp.read_text().splitlines() if rp.exists() else []) if x.strip()):
+    for i in (x.strip() for x in (rp.read_text().splitlines() if osh.file_exists(rp) else []) if x.strip()):
         add(i, {"lot": "controle", "date": "2026-12-19", "verdict": "refused_at_review"})
     for r in reexamined():
         # a batch also reopens flows and debt lines (C…, S…, A…, D…, E-…) in its reexamen.csv: not companies
@@ -613,7 +639,7 @@ def excluded_dossiers() -> list[dict]:
                 d.setdefault(k, c[ck])
     # a company refused at review stays out whatever its batch said (Aolani, 28/12/2026: the batch let it in, the
     # review refused it); a refused company that enters later leaves nodes_retires.txt first
-    refused = {x.strip() for x in (rp.read_text().splitlines() if rp.exists() else []) if x.strip()}
+    refused = {x.strip() for x in (rp.read_text().splitlines() if osh.file_exists(rp) else []) if x.strip()}
     return [d for i, d in dos.items() if i not in nodes and (i in refused or d["decisions"][-1]["verdict"] not in
             ("entre", "entre_sur_estimation"))]
 
@@ -627,7 +653,7 @@ def excluded() -> list[dict]:
     hand = {r["id"]: r for r in read(CURATED / "excluded.csv")}
     # ids a batch wrote in its reexamen.csv as a note (a logo, a flow already written), not a company left out
     ip = CURATED / "excluded_ignore.txt"
-    ignore = {x.strip() for x in (ip.read_text().splitlines() if ip.exists() else []) if x.strip() and not x.startswith("#")}
+    ignore = {x.strip() for x in (ip.read_text().splitlines() if osh.file_exists(ip) else []) if x.strip() and not x.startswith("#")}
     iso = {}
     for r in census_rows().values():
         iso[r["country"]] = r["pays"]
@@ -820,8 +846,7 @@ def history(rel: str) -> list[tuple[str, str, dict]]:
         (revision, ISO date, {id: row}).
     """
     col = next(c for r_, c, _ in TABLES.values() if r_ == rel)
-    revs = subprocess.run(["git", "rev-list", "--reverse", f"{BASE}^..HEAD", "--", f"data/{rel}"], cwd=ROOT,
-                          capture_output=True, text=True, check=True).stdout.split()
+    revs = git("rev-list", "--reverse", f"{BASE}^..HEAD", "--", f"data/{rel}").split()
     if BASE not in [r[:7] for r in revs]:
         revs = [BASE] + revs
     out = []
@@ -829,8 +854,7 @@ def history(rel: str) -> list[tuple[str, str, dict]]:
         rows = git_csv(rev, rel)
         if rows is None:
             continue
-        day = subprocess.run(["git", "show", "-s", "--format=%ad", "--date=short", rev], cwd=ROOT,
-                             capture_output=True, text=True, check=True).stdout.strip()
+        day = git("show", "-s", "--format=%ad", "--date=short", rev).strip()
         out.append((rev, day, {r[col]: r for r in rows}))
     # a change not yet committed is dated the day the tables are rebuilt
     out.append(("worktree", dt.datetime.now(dt.UTC).astimezone().date().isoformat(), {r[col]: r for r in read(DATA / rel)}))
@@ -840,7 +864,7 @@ def history(rel: str) -> list[tuple[str, str, dict]]:
 def errata() -> list[dict]:
     """Rows of data/errata.csv: each substantive cell a checking batch changed on a published row."""
     order = lot_order()
-    lots = [lot for lot in order if (ENR / lot / "verification.csv").exists()] + ["controle"]
+    lots = [lot for lot in order if osh.file_exists(ENR / lot / "verification.csv")] + ["controle"]
     ren = renumbering()
     lender_source: dict[str, str] = {}
     for r in read(DATA / "debt" / "instruments.csv"):
@@ -919,11 +943,11 @@ def main() -> None:
     """Write the four tables, or with ``--dossiers DIR`` the raw private material for writing the evidence by hand."""
     if "--dossiers" in sys.argv:
         out = Path(sys.argv[sys.argv.index("--dossiers") + 1])
-        out.mkdir(parents=True, exist_ok=True)
+        osh.make_directory(out)
         for name, items in (("inclusion", inclusion_dossiers()), ("excluded", excluded_dossiers())):
             with open(out / f"{name}.jsonl", "w", encoding="utf-8") as f:
                 f.writelines(json.dumps(d, ensure_ascii=False) + "\n" for d in items)
-            print(f"{out}/{name}.jsonl: {len(items)} dossiers")
+            osh.info(f"{out}/{name}.jsonl: {len(items)} dossiers")
         return
     write("inclusion.csv", ["id", "inclusion_rule", "inclusion_evidence_en", "inclusion_evidence_fr", "estimated",
                             "source_url"], inclusion())
@@ -936,4 +960,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

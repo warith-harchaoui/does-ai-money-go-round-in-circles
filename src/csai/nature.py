@@ -58,7 +58,10 @@ import math
 import re
 from pathlib import Path
 
+import os_helper as osh
 import pandas as pd
+
+from .conventions import init_logging
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -530,11 +533,12 @@ def main() -> pd.DataFrame:
         The table written.
     """
     nat = table()
-    TAB.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(TAB)
     nat.to_csv(TAB / "flows_nature.csv", index=False, float_format="%.12g")
-    print(nat.groupby(["amount_nature", "nature_rule"]).size().to_string())
+    osh.info(nat.groupby(["amount_nature", "nature_rule"]).size().to_string())
     return nat
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

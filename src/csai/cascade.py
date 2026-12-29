@@ -71,11 +71,12 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
+import os_helper as osh
 import pandas as pd
 
 from . import debt as dbt
 from . import nature
-from .conventions import STUDY_DATE
+from .conventions import STUDY_DATE, init_logging
 
 # repository root: this file is src/csai/cascade.py, two levels below it
 ROOT = Path(__file__).resolve().parents[2]
@@ -918,7 +919,7 @@ def main() -> None:
     """
     t = load()
     ctx = make_context(t)
-    OUT.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(OUT)
     summ, allf = [], []
     # Monte Carlo runs: every scenario, horizon and roll-over level
     for name in SCENARIOS:
@@ -978,8 +979,9 @@ def main() -> None:
                                                    encoding="utf-8")
     cols = ["scenario", "horizon_years", "refi", "n_failed_p50", "debt_in_default_mid_p50",
             "share_draws_chipmaker_failed", "lost_hardware_bn_per_year_p50"]
-    print(flat[cols].to_string())
+    osh.info(flat[cols].to_string())
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

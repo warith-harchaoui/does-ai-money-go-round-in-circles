@@ -14,6 +14,8 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 # ``python -m csai.figmobile [names...]`` runs main(), which reads the figure names from the
 # command line (every figure when there is none).
+from ..conventions import init_logging
 from . import main
 
+init_logging()
 main()

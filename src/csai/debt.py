@@ -52,9 +52,11 @@ import json
 from pathlib import Path
 
 import numpy as np
+import os_helper as osh
 import pandas as pd
 
 from .amounts import parse
+from .conventions import init_logging
 
 # Repository root (this file lives in src/csai/). DEBT, CUR and RAW all point to data/debt/: the names say what is read
 # (current tables, raw downloads), not where. OUT holds the clean copy of the debt layer; TAB holds the tables shared
@@ -444,8 +446,8 @@ def main() -> None:
     ``results/tables/exposure_sellers_H1.csv`` from ``make results``. Also prints the headline sections of
     ``debt.json`` and the readings of each borrower.
     """
-    OUT.mkdir(parents=True, exist_ok=True)
-    TAB.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(OUT)
+    osh.make_directory(TAB)
     fx = fx_rates()
     d = load_instruments(fx)
     nodes = pd.read_csv(CLEAN / "nodes.csv").set_index("id")
@@ -619,11 +621,12 @@ def main() -> None:
     }
     # default=lambda o: None writes any value JSON cannot encode as null.
     (RES / "debt.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: None))
-    print(json.dumps({k: out[k] for k in ("inventory", "totals", "shares_mid", "gpu_secured", "bis_crosscheck")}, indent=1,
+    osh.info(json.dumps({k: out[k] for k in ("inventory", "totals", "shares_mid", "gpu_secured", "bis_crosscheck")}, indent=1,
                      ensure_ascii=False, default=lambda o: None))
-    print(r[["debt_low", "debt_mid", "debt_high", "off_balance_mid", "value_bn_usd", "debt_mid_over_value",
+    osh.info(r[["debt_low", "debt_mid", "debt_high", "off_balance_mid", "value_bn_usd", "debt_mid_over_value",
              "labs_promises_mid", "debt_mid_over_labs_promises_mid"]].round(3).to_string())
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

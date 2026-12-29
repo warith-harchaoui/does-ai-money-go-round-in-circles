@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
 from collections import Counter
 from datetime import date
 from pathlib import Path
-from subprocess import run
 
+import os_helper as osh
 import pandas as pd
 from sprezzature_maps import make_flow_map, make_symbol_map
 
@@ -64,7 +65,7 @@ def geography(maps_root: Path, countries: set[str]) -> tuple[dict, dict]:
 
 def exports(path: Path) -> None:
     for fmt in ("png", "pdf"):
-        run(["rsvg-convert", "-f", fmt, "-o", str(path.with_suffix(f".{fmt}")), str(path)], check=True)
+        osh.system(shlex.join(["rsvg-convert", "-f", fmt, "-o", str(path.with_suffix(f".{fmt}")), str(path)]))
 
 
 def main() -> None:
@@ -88,7 +89,7 @@ def main() -> None:
     leading = totals.head(FLOW_COUNT)
     share = 100 * leading.sum() / totals.sum()
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(OUT)
     for lang in ("en", "fr"):
         is_fr = lang == "fr"
         projection_label = "LAMBERT AZIMUTALE · PÔLE NORD" if is_fr else "LAMBERT AZIMUTHAL · NORTH POLE"
@@ -125,4 +126,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    from csai.conventions import init_logging
+    init_logging()
     main()

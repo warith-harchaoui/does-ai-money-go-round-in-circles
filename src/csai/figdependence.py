@@ -25,6 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .conventions import init_logging
 from .i18n import tr
 from .svg import (
     BLUE,
@@ -203,4 +204,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

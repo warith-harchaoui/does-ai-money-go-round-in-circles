@@ -137,8 +137,10 @@ s.footer(["Aire d'un disque : les engagements d'achat en cours dont l'entreprise
           (f"Source : relevé des auteurs au {ETUDE}, publié sur GitHub (does-ai-money-go-round-in-circles) ; "
           "placement par zones, faisceaux entre zones.")])
 s.save(sys.argv[1])
-import subprocess
+import shlex
+
+import os_helper as osh
 
 _svg = Path(sys.argv[1])
-subprocess.run(["rsvg-convert", "-z", "1.5", "-o", str(_svg.with_suffix(".png")), str(_svg)], check=True)
-subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(_svg.with_suffix(".pdf")), str(_svg)], check=True)
+osh.system(shlex.join(["rsvg-convert", "-z", "1.5", "-o", str(_svg.with_suffix(".png")), str(_svg)]))
+osh.system(shlex.join(["rsvg-convert", "-f", "pdf", "-o", str(_svg.with_suffix(".pdf")), str(_svg)]))

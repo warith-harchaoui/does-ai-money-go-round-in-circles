@@ -58,7 +58,10 @@ import zlib
 from pathlib import Path
 
 import numpy as np
+import os_helper as osh
 import pandas as pd
+
+from .conventions import init_logging
 
 # repository root: this file is src/csai/dependence.py, two levels below it
 ROOT = Path(__file__).resolve().parents[2]
@@ -498,7 +501,7 @@ def main() -> None:
     r = relations(t)
     # every relation, both directions, each drawn alone (nothing cut)
     d, _ = draws(t, r)
-    OUT.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(OUT)
     # leave out the raw draws (columns starting with _) and the internal key
     keep = [c for c in d.columns if not c.startswith("_") and c != "key"]
     d[keep].round(3).to_csv(OUT / "ratios_by_relation.csv", index=False, float_format="%.12g")
@@ -545,12 +548,13 @@ def main() -> None:
     }
     (ROOT / "results" / "dependence.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
                                                       encoding="utf-8")
-    print(json.dumps({k: summary[k] for k in ("relations", "rows_both_directions", "exposed_buyers_on_sellers",
+    osh.info(json.dumps({k: summary[k] for k in ("relations", "rows_both_directions", "exposed_buyers_on_sellers",
                                               "exposed_sellers_on_clients", "orders_of_magnitude")}, indent=1))
-    print(sens.to_string())
-    print(st[["scenario", "relations_cut", "exposed_p50", "ratio_p50_median", "ratio_p50_min", "ratio_p50_max",
+    osh.info(sens.to_string())
+    osh.info(st[["scenario", "relations_cut", "exposed_p50", "ratio_p50_median", "ratio_p50_min", "ratio_p50_max",
               "deprivation_p50_median_days"]].to_string())
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

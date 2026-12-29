@@ -23,11 +23,12 @@ from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
+import os_helper as osh
 import pandas as pd
 
 from . import nature as NAT
 from . import svg as S
-from .conventions import STUDY_DATE
+from .conventions import STUDY_DATE, init_logging
 from .i18n import has, tr
 from .measures import net_of_tranches
 from .svg import (
@@ -2031,8 +2032,9 @@ def main(only: list[str] | None = None) -> None:
             continue
         for lang in ("fr", "en"):
             S.save(f(lang), OUT / f"{name_}-{lang}")
-            print("wrote", name_, lang)
+            osh.info(f"wrote {name_} {lang}")
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

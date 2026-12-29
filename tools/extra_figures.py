@@ -8,16 +8,17 @@ from __future__ import annotations
 
 import argparse
 import os
-import subprocess
+import shlex
 import sys
 from pathlib import Path
 
+import os_helper as osh
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures" / "extra"
 sys.path.insert(0, str(ROOT / "src"))
-from csai.conventions import CURRENT, REGIONS, STUDY_DATE
+from csai.conventions import CURRENT, REGIONS, STUDY_DATE, init_logging
 
 DEFAULT_DATE = STUDY_DATE
 from csai.figures import name
@@ -26,8 +27,8 @@ from csai.measures import value
 
 def exports(svg: Path) -> None:
     """Export SVG to PDF and PNG via rsvg-convert."""
-    subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(svg.with_suffix(".pdf")), str(svg)], check=True)
-    subprocess.run(["rsvg-convert", "-z", "2", "-f", "png", "-o", str(svg.with_suffix(".png")), str(svg)], check=True)
+    osh.system(shlex.join(["rsvg-convert", "-f", "pdf", "-o", str(svg.with_suffix(".pdf")), str(svg)]))
+    osh.system(shlex.join(["rsvg-convert", "-z", "2", "-f", "png", "-o", str(svg.with_suffix(".png")), str(svg)]))
 
 
 def main() -> None:
@@ -64,7 +65,7 @@ def main() -> None:
     # 2. Top 12 current flows (H1 central reading)
     top12 = cur.sort_values("v_mid", ascending=False).head(12).copy()
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(OUT)
     for lang in ("en", "fr"):
         is_fr = lang == "fr"
         # Stacked bar: proof share (%) per zone
@@ -131,4 +132,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

@@ -42,6 +42,7 @@ from pathlib import Path
 
 import networkx as nx
 import numpy as np
+import os_helper as osh
 import pandas as pd
 
 from . import nature
@@ -67,7 +68,7 @@ FINANCE = "finance"
 # per setting, enough for stable 5th and 95th percentiles.
 RNG_SEED = 20261122
 N_DRAWS = 2000
-from .conventions import STALE_YEARS, STUDY_DATE
+from .conventions import STALE_YEARS, STUDY_DATE, init_logging
 
 
 # --------------------------------------------------------------------------- loading and valuing
@@ -1038,7 +1039,7 @@ def main() -> None:
     ``measures.json`` (inventory, investment links, break-even, labs' balance), the Monte Carlo summaries and the
     deterministic measures.
     """
-    TAB.mkdir(parents=True, exist_ok=True)
+    osh.make_directory(TAB)
     nodes, fc, fs, anchors = load()
     # Every company that appears in a flow, sorted so that the matrices have a stable order; the measures run on the
     # current flows only (status active, reduced or announced).
@@ -1276,11 +1277,12 @@ def main() -> None:
     # default=lambda o: None writes any value JSON cannot encode as null; ensure_ascii=False keeps « ≈ » and accented
     # names readable.
     (RES / "measures.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: None))
-    print(json.dumps({k: out[k] for k in ("inventory", "investment_links", "breakeven", "labs_balance")}, indent=1,
+    osh.info(json.dumps({k: out[k] for k in ("inventory", "investment_links", "breakeven", "labs_balance")}, indent=1,
                      ensure_ascii=False))
-    print(json.dumps(out["montecarlo"], indent=1))
-    print(json.dumps({k: {kk: vv for kk, vv in d.items() if kk != "lab_coverage"} for k, d in det.items()}, indent=1))
+    osh.info(json.dumps(out["montecarlo"], indent=1))
+    osh.info(json.dumps({k: {kk: vv for kk, vv in d.items() if kk != "lab_coverage"} for k, d in det.items()}, indent=1))
 
 
 if __name__ == "__main__":
+    init_logging()
     main()

@@ -15,8 +15,14 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 import glob
 import re
+import sys
 from pathlib import Path
 from xml.dom import minidom
+
+import os_helper as osh
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from csai.conventions import init_logging
 
 # Where the numbers of each figure come from, keyed by the figure's base name (the file name without its
 # language and its "-mobile" suffix). The text lands in the comment at the top of every SVG, so a reader who opens
@@ -30,7 +36,10 @@ SRC = {"boucle": "results/tables/layers_purchase_H1_mid.csv, layers_investment_H
        "tresorerie": "data/hyperscaler_cash.csv (tools/sec_cash.py, from data/sec/)",
        "asml": "data/flows_companies.csv, data/nodes.csv"}
 # Paths are relative: the script runs from the repository root (``make figures`` calls it there).
-for p in sorted(glob.glob("figures/*.svg")):
+init_logging()
+# the top level of figures/ only (glob, not osh.recursive_glob): its subfolders hold other figures, named otherwise
+SVGS = sorted(glob.glob("figures/*.svg"))
+for p in SVGS:
     s = Path(p).read_text()
     # Drop the drawing's private data-* attributes (data-marque, for one): they only serve the build passes.
     s = re.sub(r'\s+data-[a-z-]+="[^"]*"', "", s)
@@ -55,4 +64,4 @@ for p in sorted(glob.glob("figures/*.svg")):
         head = f"<!--\n  {title}\n  {'Phone version, 360 wide. ' if mob else ''}Numbers: {SRC[base]}.\n  \"Does AI money go round in circles?\", Warith Harchaoui, 2026. License CC BY 4.0.\n-->"
     # Overwrite the file in place; the XML declaration is gone (documentElement only), the header comes first.
     Path(p).write_text(head + "\n" + xml + "\n")
-print("tidied", len(glob.glob("figures/*.svg")), "SVG")
+osh.info(f"tidied {len(SVGS)} SVG")

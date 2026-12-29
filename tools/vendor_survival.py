@@ -52,6 +52,8 @@ import json
 import math
 from pathlib import Path
 
+import os_helper as osh
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "sec"
 OUT = ROOT / "data" / "dependence" / "vendor_survival.csv"
@@ -259,10 +261,10 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
     for r in rows:
-        print(r["vendor"], r["covered"], r.get("cash_months", ""), r.get("backlog_months", ""), r.get("form", ""))
+        osh.info(" ".join(str(r.get(k, "")) for k in ("vendor", "covered", "cash_months", "backlog_months", "form")))
     # then split each backlog among the seller's clients, writing backlog_allocation.csv
     for a in allocate(rows):
-        print(a["seller"], a["buyer"], a["allocation_rule"], a["lost_backlog_bn"])
+        osh.info(" ".join(str(a[k]) for k in ("seller", "buyer", "allocation_rule", "lost_backlog_bn")))
 
 
 def floor3(x: float) -> float:
@@ -384,4 +386,8 @@ def allocate(vend: list[dict]) -> list[dict]:
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from csai.conventions import init_logging
+    init_logging()
     main()

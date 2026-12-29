@@ -14,7 +14,10 @@ from pathlib import Path
 DEPOT = Path(os.environ.get("CSAI_DEPOT", Path(__file__).resolve().parents[2]))
 RES = DEPOT / "results"
 sys.path.insert(0, str(DEPOT / "src"))
-from csai.conventions import STUDY_DATE
+from csai.conventions import STUDY_DATE, init_logging
+
+# every script of the paper imports this module: its messages go out through os_helper from here on
+init_logging()
 
 MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
         "novembre", "décembre")

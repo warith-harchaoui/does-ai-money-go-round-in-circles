@@ -20,6 +20,8 @@ __license__ = "BSD-3-Clause"
 import sys
 from pathlib import Path
 
+import os_helper as osh
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import evidence_tables
@@ -61,7 +63,7 @@ def test_flow_and_debt_ids_are_not_companies():
 def test_portee_later_batch_wins(tmp_path, monkeypatch):
     """portee.csv gives a quotation's scope, the later batch of the order winning, an unknown value left out."""
     for lot, rows in (("a", "C1,link\nC2,amount\n"), ("b", "C1,input\nC3,other\n")):
-        (tmp_path / lot).mkdir()
+        osh.make_directory(tmp_path / lot)
         (tmp_path / lot / "portee.csv").write_text("flow_id,quote_of\n" + rows, encoding="utf-8")
     monkeypatch.setattr(evidence_tables, "ENR", tmp_path)
     monkeypatch.setattr(evidence_tables, "lot_order", lambda: ["a", "b"])

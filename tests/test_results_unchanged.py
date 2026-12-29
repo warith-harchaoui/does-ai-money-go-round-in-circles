@@ -35,6 +35,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
+import os_helper as osh
 import pandas as pd
 import pytest
 
@@ -51,8 +52,9 @@ def digests() -> dict[str, str]:
         Path to hexadecimal digest, sorted by path.
     """
     out = {}
-    for p in sorted((ROOT / "results").rglob("*")):
-        if p.is_file():
+    # sorted as paths, not strings ("a/b" before "a-b"), the order the manifest was written in
+    for p in sorted(map(Path, osh.recursive_glob(ROOT / "results", "*"))):
+        if osh.file_exists(p):
             out[p.relative_to(ROOT).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 
@@ -139,7 +141,7 @@ def published_bytes(path: str, digest: str) -> bytes | None:
     bytes or None
         The first of the two whose hash is ``digest``, or None when neither is.
     """
-    disk = (ROOT / path).read_bytes() if (ROOT / path).is_file() else b""
+    disk = (ROOT / path).read_bytes() if osh.file_exists(ROOT / path) else b""
     head = subprocess.run(["git", "show", f"HEAD:{path}"], cwd=ROOT, capture_output=True, check=False).stdout
     return next((b for b in (disk, head) if hashlib.sha256(b).hexdigest() == digest), None)
 
@@ -164,7 +166,10 @@ def test_results_unchanged():
 if __name__ == "__main__":
     # python tests/test_results_unchanged.py writes the manifest from results/ as it stands (make manifest)
     MANIFEST.write_text("".join(f"{h}  {p}\n" for p, h in digests().items()))
-    print(f"wrote {MANIFEST.relative_to(ROOT)}")
+    sys.path.insert(0, str(ROOT / "src"))
+    from csai.conventions import init_logging
+    init_logging()
+    osh.info(f"wrote {MANIFEST.relative_to(ROOT)}")
 
 
 def test_every_table_is_written_at_twelve_digits():
@@ -186,7 +191,7 @@ def test_every_written_number_has_at_most_twelve_digits():
     """pandas skips float_format on a column of dtype object, so the written tables are read back as well."""
     number = re.compile(r"(?<![\w.])-?\d+\.\d+(?:e[-+]?\d+)?(?![\w.])")
     long = []
-    for p in sorted((ROOT / "results").rglob("*.csv")):
+    for p in sorted(map(Path, osh.recursive_glob(ROOT / "results", "*.csv"))):
         for line in p.read_text(encoding="utf-8").splitlines()[1:]:
             for t in number.findall(line):
                 digits = t.lstrip("-").split("e")[0].replace(".", "").lstrip("0")

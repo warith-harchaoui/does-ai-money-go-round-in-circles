@@ -49,6 +49,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import os_helper as osh
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [ROOT / "data" / "flows_companies.csv", ROOT / "data" / "flows_states.csv",
            ROOT / "data" / "debt" / "instruments.csv"]
@@ -90,7 +92,7 @@ def done_rows() -> dict[str, dict[str, str]]:
     dict
         Address to row; empty when data/archive.csv does not exist yet.
     """
-    if not OUT.exists():
+    if not osh.file_exists(OUT):
         return {}
     with OUT.open(newline="", encoding="utf-8") as f:
         return {r["url"]: r for r in csv.DictReader(f)}
@@ -125,12 +127,12 @@ def lookup(url: str) -> dict[str, str] | None:
         except urllib.error.HTTPError as e:
             header = e.headers.get("Retry-After") if e.headers else None
             retry_after = float(header) if header and header.isdigit() else 0.0
-            print(f"HTTP {e.code} on {url}", file=sys.stderr, flush=True)
+            osh.warning(f"HTTP {e.code} on {url}")
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
-            print(f"{type(e).__name__} on {url}: {e}", file=sys.stderr, flush=True)
+            osh.warning(f"{type(e).__name__} on {url}: {e}")
         if k + 1 < MAX_ATTEMPTS:
             wait = max(retry_after, 0.0) + random.uniform(0, min(300, 5 * 2 ** k))
-            print(f"  attempt {k + 1} failed, waiting {wait:.0f} s", file=sys.stderr, flush=True)
+            osh.warning(f"  attempt {k + 1} failed, waiting {wait:.0f} s")
             time.sleep(wait)
     return None
 
@@ -160,21 +162,21 @@ def save(url: str) -> str | None:
             return "saved"
         except urllib.error.HTTPError as e:
             if 400 <= e.code < 500 and e.code != 429:
-                print(f"HTTP {e.code} on {url}: not capturable", file=sys.stderr, flush=True)
+                osh.warning(f"HTTP {e.code} on {url}: not capturable")
                 return "refused"
             if 520 <= e.code <= 530:
                 origin_errors += 1
                 if origin_errors >= 2:
-                    print(f"HTTP {e.code} twice on {url}: the archive cannot fetch it", file=sys.stderr, flush=True)
+                    osh.warning(f"HTTP {e.code} twice on {url}: the archive cannot fetch it")
                     return "failed"
             header = e.headers.get("Retry-After") if e.headers else None
             retry_after = float(header) if header and header.isdigit() else 0.0
-            print(f"HTTP {e.code} on {url}", file=sys.stderr, flush=True)
+            osh.warning(f"HTTP {e.code} on {url}")
         except (urllib.error.URLError, TimeoutError, OSError) as e:
-            print(f"{type(e).__name__} on {url}: {e}", file=sys.stderr, flush=True)
+            osh.warning(f"{type(e).__name__} on {url}: {e}")
         if k + 1 < MAX_ATTEMPTS:
             wait = max(retry_after, 60.0 if k == 0 else 0.0) + random.uniform(0, min(300, 5 * 2 ** k))
-            print(f"  attempt {k + 1} failed, waiting {wait:.0f} s", file=sys.stderr, flush=True)
+            osh.warning(f"  attempt {k + 1} failed, waiting {wait:.0f} s")
             time.sleep(wait)
     return None
 
@@ -195,28 +197,28 @@ def save_all(journal: Path) -> int:
     """
     rows = done_rows()
     done = set()
-    if journal.exists():
+    if osh.file_exists(journal):
         done = {line.split("\t", 1)[0] for line in journal.read_text(encoding="utf-8").splitlines() if line}
     todo = [u for u, r in rows.items() if r["status"] == "none" and u not in done]
-    print(f"{len(todo)} addresses to capture, {len(done)} already in the journal", flush=True)
-    start = time.monotonic()
+    osh.info(f"{len(todo)} addresses to capture, {len(done)} already in the journal")
+    start = osh.tic()
     failed_in_a_row = 0
     for i, url in enumerate(todo, 1):
         outcome = save(url)
         if outcome is None:
-            print("five failed attempts in a row: stopping, run again later to resume", file=sys.stderr)
+            osh.error("five failed attempts in a row: stopping, run again later to resume")
             return 1
         failed_in_a_row = failed_in_a_row + 1 if outcome == "failed" else 0
         if failed_in_a_row >= 3:
-            print("three addresses in a row could not be fetched: stopping, run again later", file=sys.stderr)
+            osh.error("three addresses in a row could not be fetched: stopping, run again later")
             return 1
         with journal.open("a", encoding="utf-8") as f:
             f.write(f"{url}\t{outcome}\n")
         if i % 10 == 0:
-            print(f"{i}/{len(todo)} done, {time.monotonic() - start:.0f} s", flush=True)
+            osh.info(f"{i}/{len(todo)} done, {osh.toc(start):.0f} s")
         if i < len(todo):
             time.sleep(random.uniform(8.0, 15.0))
-    print(f"finished in {time.monotonic() - start:.0f} s", flush=True)
+    osh.info(f"finished in {osh.toc(start):.0f} s")
     return 0
 
 
@@ -237,8 +239,8 @@ def main(recheck: bool = False) -> int:
     rows = done_rows()
     todo = [u for u in urls if u not in rows or rows[u]["status"] == "error"
             or (recheck and rows[u]["status"] == "none")]
-    print(f"{len(urls)} addresses, {len(urls) - len(todo)} already checked, {len(todo)} to check", flush=True)
-    start = time.monotonic()
+    osh.info(f"{len(urls)} addresses, {len(urls) - len(todo)} already checked, {len(todo)} to check")
+    start = osh.tic()
     stopped = False
     for i, url in enumerate(todo, 1):
         row = lookup(url)
@@ -256,16 +258,16 @@ def main(recheck: bool = False) -> int:
             writer.writerows(ordered)
         tmp.replace(OUT)
         if i % 25 == 0 or stopped:
-            print(f"{i}/{len(todo)} done, {time.monotonic() - start:.0f} s", flush=True)
+            osh.info(f"{i}/{len(todo)} done, {osh.toc(start):.0f} s")
         if stopped:
-            print("five failed attempts in a row: stopping, run again later to resume", file=sys.stderr)
+            osh.error("five failed attempts in a row: stopping, run again later to resume")
             return 1
         if i < len(todo):
             time.sleep(random.uniform(1.5, 4.0))
     counts: dict[str, int] = {}
     for r in rows.values():
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    print(f"finished in {time.monotonic() - start:.0f} s: {counts}", flush=True)
+    osh.info(f"finished in {osh.toc(start):.0f} s: {counts}")
     return 0
 
 
@@ -277,4 +279,7 @@ if __name__ == "__main__":
     parser.add_argument("--checked-on", default=CHECKED_ON, help="day of the check written to data/archive.csv")
     args = parser.parse_args()
     CHECKED_ON = args.checked_on
+    sys.path.insert(0, str(ROOT / "src"))
+    from csai.conventions import init_logging
+    init_logging()
     sys.exit(save_all(Path(args.journal)) if args.save else main(recheck=args.recheck))

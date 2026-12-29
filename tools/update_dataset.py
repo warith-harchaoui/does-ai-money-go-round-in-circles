@@ -14,23 +14,23 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
+import os_helper as osh
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from csai.amounts import parse
-from csai.conventions import CURRENT, LAYERS, REGIONS
+from csai.conventions import CURRENT, LAYERS, REGIONS, init_logging
 
 NUM_COLS = ("stock_low", "stock_mid", "stock_high", "yearly_low", "yearly_mid", "yearly_high",
             "disclosed", "proof", "bound", "partial")
 
 
 def _read_csv(path: Path) -> pd.DataFrame:
-    if not path.exists():
+    if not osh.file_exists(path):
         return pd.DataFrame()
     return pd.read_csv(path, dtype=str, keep_default_na=False)
 
@@ -249,13 +249,13 @@ def apply_update(batch_dir: Path, data_dir: Path, *, apply: bool = False) -> dic
         stages.to_csv(st_p, index=False)
 
     logos_dir = batch_dir / "logos"
-    if logos_dir.is_dir():
+    if osh.dir_exists(logos_dir):
         dst_logos = data_dir / "logos"
-        dst_logos.mkdir(parents=True, exist_ok=True)
+        osh.make_directory(dst_logos)
         copied = 0
         for p in logos_dir.iterdir():
-            if p.is_file() and p.suffix.lower() in {".svg", ".png"}:
-                shutil.copy2(p, dst_logos / p.name)
+            if osh.file_exists(p) and p.suffix.lower() in {".svg", ".png"}:
+                osh.copyfile(str(p), str(dst_logos / p.name))
                 copied += 1
         summary["logos_copied"] = copied
 
@@ -270,22 +270,25 @@ def main() -> None:
     args = parser.parse_args()
 
     checked = args.apply and args.data_dir.resolve() == (ROOT / "data").resolve()
-    with tempfile.TemporaryDirectory() as tmp:
-        # a copy of data/ before writing, put back when the check fails
+    with osh.temporary_folder() as tmp:
+        # a copy of data/ before writing, put back when the check fails (os_helper copies files, not trees)
         backup = Path(tmp) / "data"
         if checked:
             shutil.copytree(args.data_dir, backup)
         summary = apply_update(args.batch_dir, args.data_dir, apply=args.apply)
         mode = "APPLIED" if args.apply else "DRY-RUN"
-        print(f"[{mode}] {args.batch_dir}: {summary}")
+        osh.info(f"[{mode}] {args.batch_dir}: {summary}")
         if checked:
+            # subprocess, not osh.system: the check's report shows as it runs, failure included, which osh.system
+            # keeps to itself when the exit code is not 0
             res = subprocess.run([sys.executable, str(ROOT / "tools" / "check_data.py")], cwd=ROOT, check=False)
             if res.returncode:
-                shutil.rmtree(args.data_dir)
+                osh.remove_directory(str(args.data_dir))
                 shutil.copytree(backup, args.data_dir)
-                print("check_data.py failed: data/ is back as it was before the update", file=sys.stderr)
+                osh.error("check_data.py failed: data/ is back as it was before the update")
                 sys.exit(res.returncode)
 
 
 if __name__ == "__main__":
+    init_logging()
     main()
