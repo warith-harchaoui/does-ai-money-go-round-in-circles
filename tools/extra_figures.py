@@ -89,9 +89,12 @@ def main() -> None:
             language=lang,
             title=("Qualité de la preuve par zone de la cible" if is_fr else "Evidence quality by target region"),
             subtitle=("Part des flux en cours (%) selon le mode de chiffrage : publié, estimé ou non communiqué."
-                      if is_fr else "Share of current company flows (%) by pricing proof: reported, estimated, or undisclosed."),
+                      if is_fr else "Share of current company flows (%) by pricing proof: reported, estimated or undisclosed."),
             source=f"{args.snapshot} · DATA/FLOWS_COMPANIES.CSV · CC BY 4.0",
-            y_axis_title="%",
+            # the ticks carry their « % », an axis title would repeat it
+            y_axis_title="",
+            # one bar per zone, its name on the left: « Corée du Sud » and « Canada » touched under columns
+            horizontal=True,
         )
         exports(ev_svg)
 
