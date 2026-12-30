@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -271,10 +270,10 @@ def main() -> None:
 
     checked = args.apply and args.data_dir.resolve() == (ROOT / "data").resolve()
     with osh.temporary_folder() as tmp:
-        # a copy of data/ before writing, put back when the check fails (os_helper copies files, not trees)
+        # a copy of data/ before writing, put back when the check fails
         backup = Path(tmp) / "data"
         if checked:
-            shutil.copytree(args.data_dir, backup)
+            osh.copy_directory(str(args.data_dir), str(backup))
         summary = apply_update(args.batch_dir, args.data_dir, apply=args.apply)
         mode = "APPLIED" if args.apply else "DRY-RUN"
         osh.info(f"[{mode}] {args.batch_dir}: {summary}")
@@ -283,8 +282,7 @@ def main() -> None:
             # keeps to itself when the exit code is not 0
             res = subprocess.run([sys.executable, str(ROOT / "tools" / "check_data.py")], cwd=ROOT, check=False)
             if res.returncode:
-                osh.remove_directory(str(args.data_dir))
-                shutil.copytree(backup, args.data_dir)
+                osh.copy_directory(str(backup), str(args.data_dir), overwrite=True)
                 osh.error("check_data.py failed: data/ is back as it was before the update")
                 sys.exit(res.returncode)
 

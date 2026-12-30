@@ -15,7 +15,7 @@ fonttools==4.62.1
 pyyaml==6.0.2
 
 # files, temporary folders, commands, logging and timers (osh.system, osh.make_directory, osh.info…)
-os-helper==4.2.1
+os-helper==5.1.1
 
 # installed with pandas, pinned for exact reproducibility
 python-dateutil==2.9.0.post0

@@ -49,6 +49,7 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import json
+import logging
 from pathlib import Path
 
 import numpy as np
@@ -57,6 +58,8 @@ import pandas as pd
 
 from .amounts import parse
 from .conventions import init_logging
+
+logger = logging.getLogger(__name__)
 
 # Repository root (this file lives in src/csai/). DEBT, CUR and RAW all point to data/debt/: the names say what is read
 # (current tables, raw downloads), not where. OUT holds the clean copy of the debt layer; TAB holds the tables shared
@@ -621,10 +624,10 @@ def main() -> None:
     }
     # default=lambda o: None writes any value JSON cannot encode as null.
     (RES / "debt.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: None))
-    osh.info(json.dumps({k: out[k] for k in ("inventory", "totals", "shares_mid", "gpu_secured", "bis_crosscheck")}, indent=1,
-                     ensure_ascii=False, default=lambda o: None))
-    osh.info(r[["debt_low", "debt_mid", "debt_high", "off_balance_mid", "value_bn_usd", "debt_mid_over_value",
-             "labs_promises_mid", "debt_mid_over_labs_promises_mid"]].round(3).to_string())
+    logger.info(json.dumps({k: out[k] for k in ("inventory", "totals", "shares_mid", "gpu_secured", "bis_crosscheck")}, indent=1,
+                        ensure_ascii=False, default=lambda o: None))
+    logger.info(r[["debt_low", "debt_mid", "debt_high", "off_balance_mid", "value_bn_usd", "debt_mid_over_value",
+                "labs_promises_mid", "debt_mid_over_labs_promises_mid"]].round(3).to_string())
 
 
 if __name__ == "__main__":

@@ -63,7 +63,6 @@ import io
 import json
 import os
 import re
-import shlex
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -252,7 +251,7 @@ def git(*args: str) -> str:
     AssertionError
         When git exits with a non-zero code (``osh.system`` checks it).
     """
-    return osh.system(shlex.join(["git", "-C", str(ROOT), *args]))["out"]
+    return osh.system(["git", "-C", str(ROOT), *args])["out"]
 
 
 def git_csv(rev: str, rel: str) -> list[dict] | None:

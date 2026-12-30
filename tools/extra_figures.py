@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import shlex
 import sys
 from pathlib import Path
 
@@ -27,8 +26,8 @@ from csai.measures import value
 
 def exports(svg: Path) -> None:
     """Export SVG to PDF and PNG via rsvg-convert."""
-    osh.system(shlex.join(["rsvg-convert", "-f", "pdf", "-o", str(svg.with_suffix(".pdf")), str(svg)]))
-    osh.system(shlex.join(["rsvg-convert", "-z", "2", "-f", "png", "-o", str(svg.with_suffix(".png")), str(svg)]))
+    osh.system(["rsvg-convert", "-f", "pdf", "-o", str(svg.with_suffix(".pdf")), str(svg)])
+    osh.system(["rsvg-convert", "-z", "2", "-f", "png", "-o", str(svg.with_suffix(".png")), str(svg)])
 
 
 def main() -> None:

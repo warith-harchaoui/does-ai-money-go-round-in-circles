@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shlex
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -65,7 +64,7 @@ def geography(maps_root: Path, countries: set[str]) -> tuple[dict, dict]:
 
 def exports(path: Path) -> None:
     for fmt in ("png", "pdf"):
-        osh.system(shlex.join(["rsvg-convert", "-f", fmt, "-o", str(path.with_suffix(f".{fmt}")), str(path)]))
+        osh.system(["rsvg-convert", "-f", fmt, "-o", str(path.with_suffix(f".{fmt}")), str(path)])
 
 
 def main() -> None:

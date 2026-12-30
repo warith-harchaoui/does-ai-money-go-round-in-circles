@@ -66,6 +66,7 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import json
+import logging
 import zlib
 from collections import Counter
 from pathlib import Path
@@ -77,6 +78,8 @@ import pandas as pd
 from . import debt as dbt
 from . import nature
 from .conventions import STUDY_DATE, init_logging
+
+logger = logging.getLogger(__name__)
 
 # repository root: this file is src/csai/cascade.py, two levels below it
 ROOT = Path(__file__).resolve().parents[2]
@@ -979,7 +982,7 @@ def main() -> None:
                                                    encoding="utf-8")
     cols = ["scenario", "horizon_years", "refi", "n_failed_p50", "debt_in_default_mid_p50",
             "share_draws_chipmaker_failed", "lost_hardware_bn_per_year_p50"]
-    osh.info(flat[cols].to_string())
+    logger.info(flat[cols].to_string())
 
 
 if __name__ == "__main__":

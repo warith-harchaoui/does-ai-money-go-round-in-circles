@@ -28,7 +28,6 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import math
-import shlex
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -115,7 +114,7 @@ def _render(doc: str, height: int) -> Image.Image:
         src, out = Path(d) / "l.svg", Path(d) / "l.png"
         src.write_text(doc, encoding="utf-8")
         # -h fixes the height in pixels, -b paints the white page the ink is measured against
-        osh.system(shlex.join(["rsvg-convert", "-h", str(height), "-b", "white", "-o", str(out), str(src)]))
+        osh.system(["rsvg-convert", "-h", str(height), "-b", "white", "-o", str(out), str(src)])
         return Image.open(out).convert("RGB")
 
 

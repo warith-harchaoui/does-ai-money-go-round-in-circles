@@ -25,7 +25,6 @@ import io
 import math
 import os
 import re
-import shlex
 from html import escape
 from pathlib import Path
 
@@ -273,7 +272,7 @@ def main():
     sortie.write_text(svg, encoding="utf-8")
     import json
     sortie.with_name("carte-engagements-ids.json").write_text(json.dumps(sorted(scene["pos"])), encoding="utf-8")
-    r = osh.system(shlex.join([str(mod.rz.OUTIL), "check", str(sortie)]), check_exitcode=False)
+    r = osh.system([str(mod.rz.OUTIL), "check", str(sortie)], check_exitcode=False)
     osh.info(f"graine {graine} ; {len(scene['pos'])} entreprises, {n} flèches ; hors page : {sorted(hors) or 'aucune'}")
     for c in ("labo", "rouge", "rose", "sans"):
         osh.info(f"{c} : " + ", ".join(f"{NOEUDS[i]['label']} {dep[i] if dep[i] is None else round(dep[i], 3)}"

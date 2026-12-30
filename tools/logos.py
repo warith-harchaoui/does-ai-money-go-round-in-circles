@@ -35,7 +35,6 @@ __license__ = "BSD-3-Clause"
 
 import csv
 import re
-import shlex
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -625,7 +624,7 @@ def cadre_serre(chemin: Path, vb: str) -> str:
     # Render to a temporary PNG, 1200 pixels wide: enough detail for a 1% margin.
     larg_px = 1200
     with osh.temporary_filename(suffix=".png") as tmp:
-        osh.system(shlex.join(["rsvg-convert", "-w", str(larg_px), "-o", tmp, str(chemin)]))
+        osh.system(["rsvg-convert", "-w", str(larg_px), "-o", tmp, str(chemin)])
         im = Image.open(tmp).convert("RGBA")
     # Bounding box of the pixels with an alpha above 8 (fainter ones count as empty).
     boite = im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox()

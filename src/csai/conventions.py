@@ -48,12 +48,13 @@ STALE_YEARS = 2
 
 
 def init_logging() -> None:
-    """Send the log lines of os_helper to stdout as bare messages, the way the scripts printed them.
+    """Send the log lines to stdout as bare messages, the way the scripts printed them.
 
     Every command of the repository (``python -m csai.measures``, ``tools/check_data.py``…) calls it once before its
-    work, then reports through ``osh.info``, ``osh.warning`` and ``osh.error``. Those write to the ``os_helper``
-    logger; the helpers themselves (``osh.system``, ``osh.make_directory``, ``osh.temporary_folder``…) narrate each
-    call on its child loggers (``os_helper.system_utils``…), one line per logo drawn: the children keep their
+    work. A module of ``src/csai`` reports through its own logger (``logging.getLogger(__name__)``), a script of
+    ``tools/`` through ``osh.info``, ``osh.warning`` and ``osh.error``: both reach the root handler set here. The
+    helpers themselves (``osh.system``, ``osh.make_directory``, ``osh.temporary_folder``…) narrate each call on the
+    child loggers of ``os_helper`` (``os_helper.system_utils``…), one line per logo drawn: the children keep their
     warnings and errors only.
     """
     osh.init_logging(log_format="%(message)s", use_colors=False)

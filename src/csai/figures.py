@@ -18,12 +18,12 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import json
+import logging
 import math
 from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
-import os_helper as osh
 import pandas as pd
 
 from . import nature as NAT
@@ -45,6 +45,8 @@ from .svg import (
     fmt,
     pct,
 )
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
@@ -2032,7 +2034,7 @@ def main(only: list[str] | None = None) -> None:
             continue
         for lang in ("fr", "en"):
             S.save(f(lang), OUT / f"{name_}-{lang}")
-            osh.info(f"wrote {name_} {lang}")
+            logger.info(f"wrote {name_} {lang}")
 
 
 if __name__ == "__main__":

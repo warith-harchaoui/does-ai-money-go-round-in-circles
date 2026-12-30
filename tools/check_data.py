@@ -666,12 +666,9 @@ def white_logos() -> list[str]:
     list of str
         The file names of the logos that fail.
     """
-    import shlex
-    import shutil
-
     from PIL import Image
 
-    rsvg = shutil.which("rsvg-convert")
+    rsvg = osh.which("rsvg-convert")
     bad = []
     for f in sorted((ROOT / "data" / "logos").iterdir()):
         if f.suffix == ".png":
@@ -680,7 +677,7 @@ def white_logos() -> list[str]:
             # osh.system reads the output as text: the PNG goes through a temporary file
             with osh.temporary_filename(suffix=".png") as png:
                 try:
-                    osh.system(shlex.join([rsvg, "-h", "120", "-o", png, str(f)]))
+                    osh.system([rsvg, "-h", "120", "-o", png, str(f)])
                 except AssertionError:
                     continue
                 im = Image.open(png)

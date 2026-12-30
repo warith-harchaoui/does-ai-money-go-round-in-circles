@@ -26,7 +26,6 @@ __license__ = "BSD-3-Clause"
 
 import math
 import os
-import shlex
 from functools import cache, lru_cache
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -1113,10 +1112,10 @@ def save(svg: Svg, out: Path, png_width: int = 2200) -> None:
     # SOURCE_DATE_EPOCH fixes the date written in the PDF (1 December 2025 by default), for identical files
     # (osh.system takes no environment: rsvg-convert inherits this process's, where the default is set)
     os.environ.setdefault("SOURCE_DATE_EPOCH", "1764547200")
-    osh.system(shlex.join(["rsvg-convert", "-f", "pdf", "-o", str(out.with_suffix(".pdf")),
-                           str(out.with_suffix(".svg"))]))
+    osh.system(["rsvg-convert", "-f", "pdf", "-o", str(out.with_suffix(".pdf")),
+                str(out.with_suffix(".svg"))])
     # the PNG on a white background, png_width pixels wide (2200 by default, sharp on high-density screens); a very
     # tall figure is narrowed so that its height stays under the 32,767 pixels rsvg-convert can render
     png_width = min(png_width, int(32000 * svg.w / svg.h)) if svg.h else png_width
-    osh.system(shlex.join(["rsvg-convert", "-w", str(png_width), "-b", "#FFFFFF", "-o", str(out.with_suffix(".png")),
-                           str(out.with_suffix(".svg"))]))
+    osh.system(["rsvg-convert", "-w", str(png_width), "-b", "#FFFFFF", "-o", str(out.with_suffix(".png")),
+                str(out.with_suffix(".svg"))])

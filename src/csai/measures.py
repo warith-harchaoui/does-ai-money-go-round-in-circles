@@ -38,6 +38,7 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import json
+import logging
 from pathlib import Path
 
 import networkx as nx
@@ -46,6 +47,8 @@ import os_helper as osh
 import pandas as pd
 
 from . import nature
+
+logger = logging.getLogger(__name__)
 
 # Repository root (this file lives in src/csai/). The tables are read from data/ and every output goes under results/.
 ROOT = Path(__file__).resolve().parents[2]
@@ -1277,10 +1280,10 @@ def main() -> None:
     # default=lambda o: None writes any value JSON cannot encode as null; ensure_ascii=False keeps « ≈ » and accented
     # names readable.
     (RES / "measures.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: None))
-    osh.info(json.dumps({k: out[k] for k in ("inventory", "investment_links", "breakeven", "labs_balance")}, indent=1,
-                     ensure_ascii=False))
-    osh.info(json.dumps(out["montecarlo"], indent=1))
-    osh.info(json.dumps({k: {kk: vv for kk, vv in d.items() if kk != "lab_coverage"} for k, d in det.items()}, indent=1))
+    logger.info(json.dumps({k: out[k] for k in ("inventory", "investment_links", "breakeven", "labs_balance")}, indent=1,
+                        ensure_ascii=False))
+    logger.info(json.dumps(out["montecarlo"], indent=1))
+    logger.info(json.dumps({k: {kk: vv for kk, vv in d.items() if kk != "lab_coverage"} for k, d in det.items()}, indent=1))
 
 
 if __name__ == "__main__":

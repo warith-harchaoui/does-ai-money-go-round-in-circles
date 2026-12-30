@@ -54,6 +54,7 @@ __email__ = "warithmetics@deraison.ai"
 __license__ = "BSD-3-Clause"
 
 import json
+import logging
 import zlib
 from pathlib import Path
 
@@ -62,6 +63,8 @@ import os_helper as osh
 import pandas as pd
 
 from .conventions import init_logging
+
+logger = logging.getLogger(__name__)
 
 # repository root: this file is src/csai/dependence.py, two levels below it
 ROOT = Path(__file__).resolve().parents[2]
@@ -548,11 +551,11 @@ def main() -> None:
     }
     (ROOT / "results" / "dependence.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n",
                                                       encoding="utf-8")
-    osh.info(json.dumps({k: summary[k] for k in ("relations", "rows_both_directions", "exposed_buyers_on_sellers",
-                                              "exposed_sellers_on_clients", "orders_of_magnitude")}, indent=1))
-    osh.info(sens.to_string())
-    osh.info(st[["scenario", "relations_cut", "exposed_p50", "ratio_p50_median", "ratio_p50_min", "ratio_p50_max",
-              "deprivation_p50_median_days"]].to_string())
+    logger.info(json.dumps({k: summary[k] for k in ("relations", "rows_both_directions", "exposed_buyers_on_sellers",
+                                                 "exposed_sellers_on_clients", "orders_of_magnitude")}, indent=1))
+    logger.info(sens.to_string())
+    logger.info(st[["scenario", "relations_cut", "exposed_p50", "ratio_p50_median", "ratio_p50_min", "ratio_p50_max",
+                 "deprivation_p50_median_days"]].to_string())
 
 
 if __name__ == "__main__":
