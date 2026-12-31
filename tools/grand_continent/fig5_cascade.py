@@ -42,7 +42,7 @@ BLOCS = [
         {"k": "coreweave", "nom": "CoreWeave", "couche": "loueur", "note": "sans elles", "logo": False, "perdu": None,
              "parts": (None, None, N["coreweave_sans_prepaiements"])}]),
     (["Entreprises sans comptes publiés : règle de concentration (elles tombent quand les clients",
-      "défaillants tiennent 40, 50 ou 60 % de leurs engagements reçus, seuil fixé au hasard à chaque tirage)"],
+      "défaillants tiennent au moins une part de leurs engagements reçus tirée au hasard entre 40 et 60 %)"],
      [ligne(k, n, c) for k, n, c in SANS_COMPTES]),
 ]
 COL = {"loueur": RED, "materiel": BLUE, "geant": INK2}
