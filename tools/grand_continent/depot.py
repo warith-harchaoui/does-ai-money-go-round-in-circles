@@ -260,6 +260,15 @@ N = {
     "chine_vers_usa": {r["source_region"]: float(r["usa"]) for r in _csv(RES / "tables" / "regions_all_H1_mid.csv")}["chine"],
     "recettes_an": M["roundtrip_variants"]["yearly"]["receipts_per_year_bn"],
     "materiel_perdu_an": scenario("openai", 1.0)["lost_hardware_bn_per_year_p50"],
+    # Broadcom, Nvidia et AMD, les trois concepteurs de puces de la figure 6 : la somme de leurs commandes perdues
+    # (moyennes des tirages, entreprise par entreprise), plus haute que la médiane de toute la couche matériel
+    "puces_trois_perdu_an": sum(perdu("openai", k) for k in ("broadcom", "nvidia", "amd")),
+    # les deux laboratoires en défaut, marché fermé, un an : part des tirages où Broadcom tombe quand ses garanties de
+    # valeur résiduelle ne sont pas appelées dans l'horizon (results/cascade/guarantee_variants.csv, lecture none)
+    "broadcom_deux_sans_garanties": next(
+        float(r["share_failed"]) for r in _csv(RES / "cascade" / "guarantee_variants.csv")
+         if r["rvg_reading"] == "none" and r["scenario"] == "both" and r["horizon_years"] == "1"
+         and float(r["refi"]) == 0.0 and r["company"] == "broadcom"),
     "dette_en_defaut": scenario("openai", 0.0)["debt_in_default_mid_p5_p50_p95"][1],
     "dette_en_defaut_non_publiee": scenario("openai", 0.0)["unpublished_holders_mid_p50"],
     # les deux laboratoires en défaut, marché fermé, un an : dette en défaut (médiane, 95e centile)

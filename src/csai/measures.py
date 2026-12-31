@@ -449,6 +449,50 @@ def core(fc: pd.DataFrame, v: pd.Series, ids: list[str]) -> dict:
     }
 
 
+def roundtrip_published_only(fcc: pd.DataFrame, ids: list[str]) -> pd.DataFrame:
+    """Compute the round-trip share on the published amounts alone, beside the share on every amount.
+
+    A flow whose amount is estimated (``proof`` ``estimated``) or undisclosed counts zero, on both sides of the bound:
+    the stakes and the purchases that remain are those a company, a regulator or the press published (``reported``).
+
+    Parameters
+    ----------
+    fcc : pandas.DataFrame
+        The current flows between companies, with the amount columns of ``csai.amounts`` and ``proof``.
+    ids : list of str
+        Company ids, as for :func:`core`.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per horizon (1 and 5 years) and reading (``low``, ``mid``, ``high``): ``horizon_years``, ``reading``,
+        ``n_purchases_published`` and ``n_investments_published`` (flows counted), ``purchases_published_bn``,
+        ``investments_published_bn``, ``roundtrip_published_bn`` (billions of US dollars),
+        ``share_published_network`` (published round trips over published purchases),
+        ``share_published_over_all_purchases`` (published round trips over every purchase, estimates included) and
+        ``share_all_amounts`` (the share of ``deterministic`` in ``measures.json``).
+    """
+    pub = (fcc.proof == "reported").to_numpy()
+    keep = in_system(fcc).to_numpy() & pub
+    rows = []
+    for H in (1, 5):
+        for which in ("low", "mid", "high"):
+            v = value(fcc, which, H)
+            every = core(fcc, v, ids)
+            # estimated and undisclosed amounts set to NaN, which core counts as zero
+            only = core(fcc, v.where(pub), ids)
+            rows.append({"horizon_years": H, "reading": which,
+                         "n_purchases_published": int((keep & (fcc.kind == "purchase").to_numpy()).sum()),
+                         "n_investments_published": int((keep & (fcc.kind == "investment").to_numpy()).sum()),
+                         "purchases_published_bn": only["total_purchases"],
+                         "investments_published_bn": only["total_investments"],
+                         "roundtrip_published_bn": only["roundtrip_dollars"],
+                         "share_published_network": only["roundtrip_share_of_purchases"],
+                         "share_published_over_all_purchases": only["roundtrip_dollars"] / every["total_purchases"],
+                         "share_all_amounts": every["roundtrip_share_of_purchases"]})
+    return pd.DataFrame(rows)
+
+
 # --------------------------------------------------------------------------- Monte Carlo over the uncertainty of each amount
 class Sampler:
     """Random valuations of every flow.
@@ -1099,6 +1143,8 @@ def main() -> None:
               "roundtrip_bn": back[a, b]} for a, b in zip(*np.nonzero(back))]
     rt = pd.DataFrame(pairs).sort_values("roundtrip_bn", ascending=False, kind="stable")
     rt.to_csv(TAB / "roundtrip_pairs.csv", index=False, float_format="%.12g")
+    # the same share on the published amounts alone (stakes and purchases marked reported), estimates counting zero
+    roundtrip_published_only(fcc, ids).to_csv(TAB / "roundtrip_published_only.csv", index=False, float_format="%.12g")
     # Leontief: each seller's sales paid, by any path, with the money it invested itself (mid, H = 1)
     leo = leontief_money(P, I)
     lt = pd.DataFrame({"seller": ids, "sales_bn": leo["sales"], "own_money_back_bn": leo["seller_roundtrip"]})

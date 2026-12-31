@@ -49,6 +49,12 @@ horizon, the new money an open market provides, the maturity of an instrument wh
 useful life of a GPU taken as collateral. The roll-over of maturities is not drawn: it is the scenario's lever, at
 100 %, 50 % and 0 %.
 
+Broadcom's residual value guarantees of the racks leased to Anthropic are called, per its 10-K (Note 14), when the
+lessee defaults, for the gap between part of the lease still owed and what the racks fetch: the central reading counts
+what they expose at the end of the horizon. Two variants rerun the scenarios where Anthropic stops paying, with the
+same draws: only the leases already commenced at the study date (``started``), then no call within the horizon
+(``none``), written to ``guarantee_variants.csv`` and ``guarantee_variants_scenarios.csv``.
+
 No threshold on the results, no verdict: every output is a share of draws or a quantile.
 
 Author
@@ -120,6 +126,19 @@ ASSUME = {
     "theta": (0.4, 0.5, 0.6),        # share of promises held by failed buyers that sinks a company without accounts
     "life": (3.0, 4.5, 6.0),         # useful life of a GPU taken as collateral, years
 }
+# The instrument of data/debt/instruments.csv that the guarantee variants move: Broadcom's residual value guarantees
+# (RVG) of the racks leased to Anthropic (D148, D362). Its 10-K (Note 14) calls them on a lease default, for 72.5 % or
+# 85 % of the lease still owed less what the racks fetch on re-lease or sale, not at the end of the lease.
+RVG = "residual_value_guarantee"
+# Readings of the residual value guarantees: "filed", the central one, counts what each exposes at the end of the
+# horizon (guarantee_exposure.csv); "started" freezes it at the exposure filed before the study date (horizon 0 of the
+# same table: only the leases already commenced, the lessee defaulting at once and no rack deployed after); "none"
+# calls none within the horizon (Broadcom assumes the lease, re-lets or resells the racks first)
+RVG_READINGS = ("filed", "started", "none")
+# the scenarios and roll-over levels the two variants run: those where Anthropic, the lessee, stops paying, with the
+# market open and closed
+RVG_SCENARIOS = ("anthropic", "both")
+RVG_REFI = (1.0, 0.0)
 
 
 # --------------------------------------------------------------------------- inputs
@@ -382,13 +401,45 @@ def run(ctx: dict, val: np.ndarray, a: dict, shock: dict, h: float, refi: float)
             missing[v] = 1.0
 
 
-def make_context(t: dict) -> dict:
+def guarantee_exposure(t: dict, x, h: int, rvg: str = "filed") -> float:
+    """Give what one guarantee exposes at the end of a horizon, under one reading of the residual value guarantees.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``; reads ``gexp``.
+    x : namedtuple
+        A row of ``t["ins"]``, with ``debt_id`` and ``bn_high`` (and ``instrument`` when the table has it).
+    h : int
+        The horizon, in years.
+    rvg : str, optional
+        A reading of ``RVG_READINGS``. Default ``"filed"``, the central one.
+
+    Returns
+    -------
+    float
+        Billions of US dollars: the row of ``guarantee_exposure.csv`` for the horizon, else the high amount; for a
+        residual value guarantee, the row of horizon 0 under ``"started"`` (the horizon's reading when there is none),
+        zero under ``"none"``.
+    """
+    if rvg not in RVG_READINGS:
+        raise ValueError(f"unknown reading of the residual value guarantees: {rvg!r}, expected one of {RVG_READINGS}")
+    filed = t["gexp"].get((x.debt_id, h), x.bn_high)
+    if getattr(x, "instrument", None) != RVG or rvg == "filed":
+        return filed
+    return 0.0 if rvg == "none" else t["gexp"].get((x.debt_id, 0), filed)
+
+
+def make_context(t: dict, rvg: str = "filed") -> dict:
     """Precompute what every cascade reuses: the promise arrays, the accounts, the principal due, the guarantees.
 
     Parameters
     ----------
     t : dict
         The tables returned by ``load``.
+    rvg : str, optional
+        The reading of the residual value guarantees, one of ``RVG_READINGS`` (see ``guarantee_exposure``). Default
+        ``"filed"``, the central one.
 
     Returns
     -------
@@ -400,6 +451,8 @@ def make_context(t: dict) -> dict:
         ``data/debt/guarantee_exposure.csv``, else the high amount); ``arr``: the arrays of ``promise_arrays``; ``test``: the failure test of
         one seller. The caller sets ``ctx["val"]`` (the yearly values of the promises) before any cascade runs.
     """
+    if rvg not in RVG_READINGS:
+        raise ValueError(f"unknown reading of the residual value guarantees: {rvg!r}, expected one of {RVG_READINGS}")
     p, fin = t["p"], t["fin"]
     src, tgt = p["source"].to_numpy(), p["target"].to_numpy()
     # principal due for every company that is tested or a lab, at every horizon and for each maturity assumed for
@@ -409,7 +462,7 @@ def make_context(t: dict) -> dict:
     # active guarantees: (borrower, guarantor, amount exposed at the end of each horizon in billions of US dollars); the
     # exposure filed for a horizon when there is one, else the high amount; a company guaranteeing itself is left out
     g = t["ins"][(t["ins"]["layer"] == "contingent") & t["ins"]["status"].eq("active")]
-    guar = [(x.final_borrower, x.guarantor, {h: t["gexp"].get((x.debt_id, h), x.bn_high) for h in HORIZONS})
+    guar = [(x.final_borrower, x.guarantor, {h: guarantee_exposure(t, x, h, rvg) for h in HORIZONS})
             for x in g.itertuples()
             if isinstance(x.guarantor, str) and not np.isnan(x.bn_high) and x.final_borrower != x.guarantor]
     firm_mask = p["firm"].to_numpy()
@@ -913,12 +966,79 @@ def time_vs_money(firms: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def guarantee_variants(t: dict, firms: pd.DataFrame, flat: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Run the scenarios where Anthropic stops paying again, under each other reading of the residual value guarantees.
+
+    The draws are those of the central runs (same seed per scenario, horizon and roll-over level): only what the
+    residual value guarantees expose changes, so each difference with the central reading comes from them alone.
+
+    Parameters
+    ----------
+    t : dict
+        The tables returned by ``load``.
+    firms : pandas.DataFrame
+        The per-company results of the central runs, as concatenated by ``main``.
+    flat : pandas.DataFrame
+        The per-scenario summary of the central runs, one column per percentile, as written to ``scenarios.csv``.
+
+    Returns
+    -------
+    firms_v : pandas.DataFrame
+        One row per reading of ``RVG_READINGS``, scenario of ``RVG_SCENARIOS``, horizon, roll-over level of
+        ``RVG_REFI`` and company that the shock brings down in at least one draw under one of the readings:
+        ``rvg_reading``, ``scenario``, ``horizon_years``, ``refi``, ``company``, ``tested``, ``share_failed``.
+    scen_v : pandas.DataFrame
+        One row per reading, scenario, horizon and roll-over level: ``n_failed_p50``, ``debt_in_default_mid_p5``,
+        ``debt_in_default_mid_p50``, ``debt_in_default_mid_p95`` (billions of US dollars) and
+        ``share_draws_chipmaker_failed``.
+    """
+    keys = ["scenario", "horizon_years", "refi"]
+    cols = ["n_failed_p50", "debt_in_default_mid_p5", "debt_in_default_mid_p50", "debt_in_default_mid_p95",
+            "share_draws_chipmaker_failed"]
+    sel = lambda d: d[d["scenario"].isin(RVG_SCENARIOS) & d["refi"].isin(RVG_REFI)]
+    fr = [sel(firms)[keys + ["company", "tested", "share_failed"]].assign(rvg_reading="filed")]
+    sc = [sel(flat)[keys + cols].assign(rvg_reading="filed")]
+    for rvg in RVG_READINGS[1:]:
+        ctx = make_context(t, rvg)
+        for name in RVG_SCENARIOS:
+            for h in HORIZONS:
+                for refi in RVG_REFI:
+                    d, f = simulate(t, ctx, name, h, refi)
+                    s = summarize(d)
+                    lo, mid, hi = s["debt_in_default_mid_p5_p50_p95"]
+                    sc.append(pd.DataFrame([{"scenario": name, "horizon_years": h, "refi": refi,
+                                             "n_failed_p50": s["n_failed_p5_p50_p95"][1],
+                                             "debt_in_default_mid_p5": lo, "debt_in_default_mid_p50": mid,
+                                             "debt_in_default_mid_p95": hi,
+                                             "share_draws_chipmaker_failed": s["share_draws_chipmaker_failed"],
+                                             "rvg_reading": rvg}]))
+                    fr.append(f.assign(scenario=name, horizon_years=h, refi=refi, rvg_reading=rvg)[
+                        keys + ["company", "tested", "share_failed", "rvg_reading"]])
+    order = {r: i for i, r in enumerate(RVG_READINGS)}
+    firms_v = pd.concat(fr, ignore_index=True)
+    firms_v["share_failed"] = firms_v["share_failed"].round(3)
+    # keep the companies brought down in at least one draw under one reading, for that scenario, horizon and level
+    hit = firms_v[firms_v["share_failed"] > 0].groupby(keys)["company"].agg(set).to_dict()
+    firms_v = firms_v[[c in hit.get(k, set()) for c, k in zip(firms_v["company"],
+                                                               zip(*(firms_v[x] for x in keys)))]]
+    lead = ["rvg_reading"] + keys
+    firms_v = (firms_v.assign(_o=firms_v["rvg_reading"].map(order))
+               .sort_values(["_o", "scenario", "horizon_years", "refi", "company"], ascending=[True, True, True, False, True],
+                            kind="stable")
+               .drop(columns="_o")[lead + ["company", "tested", "share_failed"]].reset_index(drop=True))
+    scen_v = pd.concat(sc, ignore_index=True)
+    scen_v = (scen_v.assign(_o=scen_v["rvg_reading"].map(order))
+              .sort_values(["_o", "scenario", "horizon_years", "refi"], ascending=[True, True, True, False], kind="stable")
+              .drop(columns="_o")[lead + cols].reset_index(drop=True))
+    return firms_v, scen_v
+
+
 def main() -> None:
     """Run every scenario, horizon and roll-over level, and write the results.
 
-    Writes ``results/cascade/scenarios.csv``, ``firms.csv``, ``central_paths.csv``, ``sensitivity.csv`` and
-    ``time_vs_money_openai.csv``, then ``results/cascade.json`` (amounts in billions of US dollars), and prints the
-    headline columns of every scenario.
+    Writes ``results/cascade/scenarios.csv``, ``firms.csv``, ``central_paths.csv``, ``sensitivity.csv``,
+    ``time_vs_money_openai.csv``, ``guarantee_variants.csv`` and ``guarantee_variants_scenarios.csv``, then
+    ``results/cascade.json`` (amounts in billions of US dollars), and prints the headline columns of every scenario.
     """
     t = load()
     ctx = make_context(t)
@@ -971,6 +1091,11 @@ def main() -> None:
                             "debt_in_default_mid_p5_p50_p95": s0["debt_in_default_mid_p5_p50_p95"]})
     tvm = time_vs_money(firms)
     tvm.to_csv(OUT / "time_vs_money_openai.csv", index=False, float_format="%.12g")
+    # the scenarios where Anthropic stops paying, again with Broadcom's residual value guarantees counted only for the
+    # leases already commenced, then not called within the horizon
+    gv_firms, gv_scen = guarantee_variants(t, firms, flat)
+    gv_firms.to_csv(OUT / "guarantee_variants.csv", index=False, float_format="%.12g")
+    gv_scen.to_csv(OUT / "guarantee_variants_scenarios.csv", index=False, float_format="%.12g")
     out = {"seed": RNG_SEED, "draws": N_DRAWS, "t0": STUDY_DATE, "horizons_years": list(HORIZONS), "refi_levels": list(REFI),
                "assumptions": {k: list(v) for k, v in ASSUME.items()}, "dataset_only": list(DATASET_ONLY),
                "tested_with_accounts": sorted(t["fin"].index),

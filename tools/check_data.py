@@ -215,7 +215,8 @@ def debt() -> None:
     Notes
     -----
     Checks unique ``debt_id``, an http ``source_url`` and an ``amount_text`` that parses, then each row of
-    ``guarantee_exposure.csv`` against the guarantee it reads (horizon 1 or 2, between 0 and the cap). Problems go to
+    ``guarantee_exposure.csv`` against the guarantee it reads (horizon 0, 1 or 2, between 0 and the cap; horizon 0 is
+    the exposure filed before the study date, which only the guarantee variants of the cascade read). Problems go to
     ``problems``.
     """
     # Same checks for the debt instruments: unique id, a web source and an amount text that parses.
@@ -235,7 +236,8 @@ def debt() -> None:
     check(not g.duplicated(["debt_id", "horizon_years"]).any(), "debt/guarantee_exposure.csv: duplicate row")
     for r in g.itertuples():
         check(r.debt_id in cap, f"debt/guarantee_exposure.csv: {r.debt_id} is not a guarantee of instruments.csv")
-        check(r.horizon_years in (1, 2), f"debt/guarantee_exposure.csv: {r.debt_id} horizon {r.horizon_years} not 1 or 2")
+        check(r.horizon_years in (0, 1, 2),
+              f"debt/guarantee_exposure.csv: {r.debt_id} horizon {r.horizon_years} not 0, 1 or 2")
         check(0 <= r.exposure_bn_usd <= cap.get(r.debt_id, float("inf")),
               f"debt/guarantee_exposure.csv: {r.debt_id} exposure {r.exposure_bn_usd} outside 0 to its cap")
         check(str(r.source_url).startswith("http") and isinstance(r.method_en, str) and isinstance(r.method_fr, str),

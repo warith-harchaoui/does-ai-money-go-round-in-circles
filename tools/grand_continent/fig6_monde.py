@@ -23,9 +23,11 @@ import sys
 from pathlib import Path
 
 from depot import ETUDE, N, fr, pct
+from pins import source
 from svg import *
 
-LIVRE = Path(os.environ.get("LIVRE", Path.home() / "ai_dangers"))
+# le livre au commit figé de pins.py ; LIVRE désigne un autre arbre, pour développer
+LIVRE = Path(os.environ["LIVRE"]) if os.environ.get("LIVRE") else source("ai_dangers")
 PLANCHE = Path(sys.argv[1]).with_name("carte-engagements-planche.svg")
 sys.path.insert(0, str(LIVRE / "web"))
 from sync_figures import vers_roboto

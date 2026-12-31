@@ -81,6 +81,16 @@ the time to a published end date (read by `csai.nature`), otherwise 3, 5 or 8 ye
 to Nvidia's investment in OpenAI. The pairs of the whole network are listed in
 `results/tables/roundtrip_pairs.csv`.
 
+**On the published amounts alone.** Of the 2,457 current flows, 300 have a published amount (`reported`), 2,104 an
+estimated one, 53 none. A variant recomputes the share with every estimated or undisclosed amount set to zero, on
+both sides of the bound (`results/tables/roundtrip_published_only.csv`). That leaves 174 purchases and 115 stakes,
+those of the funds set apart. At the mid reading under H1, the published round trip comes to $137.3 billion. Amazon
+in OpenAI provides 50 of it, Google and Amazon in Anthropic 40 and 33. Over the $1,399.6 billion of published
+purchases it makes 9.8%. Over all purchases, estimates included, it makes 3.7%, against 5.6% on all amounts. The
+pairs of Nvidia and of Microsoft with OpenAI drop out, since OpenAI's purchases from them are all estimated. The
+Monte Carlo draws, below, draw each range between its bounds, then multiply each of the 2,104 estimates by a
+log-normal factor. There the share runs from 4.0% to 5.6% under `H1_zero`, with a median of 4.8%.
+
 ## Finn cycling index
 
 **Question.** What share of all the money moving through the network moves in a loop?
@@ -252,6 +262,22 @@ guarantees of Anthropic's rack leases rise from 1.5 at 1 November 2026 to a peak
 deployed to a peak of about 40 (D148). The guarantees Nvidia gives OpenAI's leases (D086) take effect only from
 February 2028, with the first of nine phases. Each of these guarantees covers only the gap between part of the
 lease still owed and the resale value of the racks. Without such a row, the cap counts.
+
+**When Broadcom pays its residual value guarantees.** Broadcom's 10-K (Note 14) and its 8-K of 27 October 2026 (Item
+2.03) set the trigger of D148 and D362. The guarantee pays when the lessee defaults on its lease while the racks are
+worth less than what remains owed. Broadcom then owes 72.5% (D148) or 85% (D362) of the lease still owed, less what
+re-letting or selling the racks brings in. This payment falls due at the lessee's default, without waiting for the
+end of the lease as an ordinary residual value guarantee would. The central reading keeps that timing, with the
+exposure reached at the end of the horizon. The 10-K still gives Broadcom remedies that delay or shrink the payment:
+assume the lease while it finds another lessee, restructure the lease, resell the racks to the seller at a fixed
+price under conditions, arrange their sale to a third party. The variants rerun the same draws of the scenarios
+where Anthropic stops paying, with the market open then closed. The `started` variant counts only the leases
+commenced before the study date, the exposure filed at 1 November 2026 (zero for D148, 1.5 for D362). The `none`
+variant calls neither guarantee within the horizon. Over one year with the market closed, when OpenAI and Anthropic
+both stop paying, Broadcom fails in 46% of draws on the central reading, 1.2% in the `started` variant, 1.0% in the
+`none` variant. When OpenAI alone stops paying, Broadcom fails in 1.9% of draws. The guarantees thus explain almost
+all the gap between the two scenarios. `results/cascade/guarantee_variants.csv` gives every company hit,
+`guarantee_variants_scenarios.csv` the debt in default.
 
 **Concentration rule.** A compute company without published accounts (Nscale, Fluidstack, Lambda, Crusoe,
 TensorWave, Vultr, Together, Hut 8, Cerebras, Volta, Start Campus, Yotta) fails when its failed buyers held at least

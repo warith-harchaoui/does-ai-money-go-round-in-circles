@@ -33,9 +33,11 @@ import os_helper as osh
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 from depot import DEPOT, FLUX, flux, fr
+from pins import source
 from svg import BLUE, BLUE_L, RED, RED_L
 
-LIVRE = Path(os.environ.get("LIVRE", Path.home() / "ai_dangers"))
+# le livre au commit figé de pins.py ; LIVRE désigne un autre arbre, pour développer
+LIVRE = Path(os.environ["LIVRE"]) if os.environ.get("LIVRE") else source("ai_dangers")
 MONDE_MAKE = LIVRE / "figures" / "graphe_flux_monde" / "make.py"
 SORTIE = DEPOT / "figures" / "grand_continent" / "carte-engagements-planche.svg"
 LABOS = ("openai", "anthropic")
@@ -251,7 +253,25 @@ def post_traite(mod, svg, scene, dep, n):
     return svg, cl
 
 
+# La planche publiée, figée dans le dépôt : le générateur du livre lit des tables d'ai_dangers que son dépôt ne
+# garde pas toutes au même commit, si bien qu'aucun commit d'ai_dangers ne la redessine à l'identique. Sans
+# CSAI_GC_REDRAW=1, main la recopie ; avec, il la redessine depuis LIVRE (un autre dessin, à figer ensuite ici).
+FIGEE = ICI / "figee"
+
+
+def recopie_figee(sortie: Path) -> None:
+    """Copie la planche figée et la liste de ses entreprises à côté de ``sortie``."""
+    osh.make_directory(sortie.parent)
+    sortie.write_bytes((FIGEE / "carte-engagements-planche.svg").read_bytes())
+    ids = "carte-engagements-ids.json"
+    sortie.with_name(ids).write_bytes((FIGEE / ids).read_bytes())
+    osh.info(f"planche figée recopiée dans {sortie} (CSAI_GC_REDRAW=1 pour la redessiner)")
+
+
 def main():
+    if not os.environ.get("CSAI_GC_REDRAW") and not (len(sys.argv) > 1 and sys.argv[1] == "cherche"):
+        recopie_figee(Path(sys.argv[1]) if len(sys.argv) > 1 else SORTIE)
+        return
     mod = charge_generateur()
     hors = set(filter(None, os.environ["HORS_PAGE"].split(","))) if "HORS_PAGE" in os.environ else HORS_PAGE
     if len(sys.argv) > 1 and sys.argv[1] == "cherche":

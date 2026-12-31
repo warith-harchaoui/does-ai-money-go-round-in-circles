@@ -15,9 +15,12 @@ from collections import defaultdict
 from pathlib import Path
 
 from depot import DEPOT, FLUX, STUDY_DATE, flux, fr
+from pins import use_maps
+
+# sprezzature-maps et sprezzature-figures aux commits figés de pins.py, avant leurs copies installées
+MAPS_ROOT = use_maps()
 from sprezzature_maps import make_symbol_map
 
-MAPS_ROOT = Path.home() / "sprezzature-maps"
 FRAME = {
     "bbox": [-180, -49, 180, 90],
     "projection": {"name": "Lambert azimuthal equal-area", "center": [-25, 90]},

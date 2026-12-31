@@ -42,7 +42,7 @@ def tables(extra: list[dict] | None = None, fin: dict | None = None, ins: list[d
                       promise("lambda", "nvidia", 1.0), promise("meta", "nvidia", 100.0)] + (extra or []))
     fin = fin or {"nvidia": {"liquidity_bn": 50.0, "ocf_bn": 60.0, "revenue_bn": 100.0, "prepay_next_bn": np.nan}}
     ins_cols = ["debt_id", "counted", "final_borrower", "bn_mid", "bn_high", "maturity_first", "maturity_last", "layer",
-                "status", "guarantor"]
+                "status", "guarantor", "instrument"]
     return {
         "p": p,
         "nodes": pd.DataFrame({"value_bn_usd": [3000.0], "region": ["usa"], "layer": ["hardware"]}, index=["nvidia"]),
@@ -69,6 +69,41 @@ def test_guarantee_counts_what_it_exposes_at_each_horizon():
     # paid at one year: nothing, so Nvidia's cover is the same as without the guarantee
     t = tables(ins=[g], gexp={("D1", 1): 0.0})
     assert "nvidia" not in cascade(t, {"openai": 1.0})["failed"]
+
+
+def rvg(debt_id: str = "D1", cap: float = 500.0, instrument: str = cs.RVG) -> dict:
+    """A residual value guarantee by Nvidia of OpenAI's rack leases, capped at ``cap`` billions."""
+    return {"debt_id": debt_id, "counted": False, "final_borrower": "openai", "bn_mid": cap, "bn_high": cap,
+            "maturity_first": np.nan, "maturity_last": np.nan, "layer": "contingent", "status": "active",
+            "guarantor": "nvidia", "instrument": instrument}
+
+
+def test_residual_value_guarantee_readings():
+    """Filed: the exposure of each horizon; started: the one filed before the study date; none: zero. A guarantee of
+    another instrument keeps its filed exposure under every reading."""
+    gexp = {("D1", 0): 1.5, ("D1", 1): 28.0, ("D2", 1): 3.0}
+    t = tables(ins=[rvg("D1"), rvg("D2", 10.0, "lease_guarantee")], gexp=gexp)
+    exposed = {r: cs.make_context(t, r)["guar"] for r in cs.RVG_READINGS}
+    assert exposed["filed"] == [("openai", "nvidia", {1: 28.0, 2: 500.0}), ("openai", "nvidia", {1: 3.0, 2: 10.0})]
+    assert exposed["started"] == [("openai", "nvidia", {1: 1.5, 2: 1.5}), ("openai", "nvidia", {1: 3.0, 2: 10.0})]
+    assert exposed["none"] == [("openai", "nvidia", {1: 0.0, 2: 0.0}), ("openai", "nvidia", {1: 3.0, 2: 10.0})]
+    # a residual value guarantee without a row of horizon 0 keeps the reading of each horizon under "started"
+    t = tables(ins=[rvg("D1")], gexp={("D1", 1): 28.0})
+    assert cs.make_context(t, "started")["guar"] == [("openai", "nvidia", {1: 28.0, 2: 500.0})]
+    with pytest.raises(ValueError):
+        cs.make_context(t, "end_of_lease")
+
+
+def test_residual_value_guarantee_alone_sinks_the_guarantor():
+    """With the market closed (no new money), Nvidia holds the loss of Lambda's 1 a year, not half of a 500 guarantee:
+    it fails when the guarantee is called, holds when it is not."""
+    def failed(reading: str) -> dict:
+        ctx = cs.make_context(tables(ins=[rvg()], gexp={("D1", 0): 0.0}), reading)
+        ctx["val"] = cs.yearly_values(ctx["arr"], None)
+        return cs.run(ctx, ctx["val"], cs.central(), {"openai": 1.0}, 1.0, 0.0)["failed"]
+    assert "nvidia" in failed("filed")
+    assert "nvidia" not in failed("started")
+    assert "nvidia" not in failed("none")
 
 
 def test_chain_of_two_failures_then_stops():

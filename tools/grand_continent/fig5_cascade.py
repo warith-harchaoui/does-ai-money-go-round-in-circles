@@ -71,7 +71,7 @@ for titre, lignes in BLOCS:
     POS.append((titre, lignes, yt, ys))
     y = ys[-1] + RH / 2 + 10
 Y_AXE = y + 6
-H = Y_AXE + 250
+H = Y_AXE + 272   # quatre lignes de texte sous la légende, au-dessus du pied
 
 
 def pct_phrase(p):
@@ -182,12 +182,14 @@ s.rect(lx + 2, ly - 11, 12, 12, PAPER, stroke=RED, sw=1.8, rx=1.5)
 s.text(lx + 24, ly, "règle de concentration", size=13.5, fill=INK)
 s.text(40, ly + 24, "L'aire du cercle ou du carré suit la part des tirages où l'entreprise tombe.",
        size=13.5, fill=INK)
-# ce que la figure ne range pas : le total des fabricants et le scénario des deux laboratoires
+# ce que la figure ne range pas : le total des trois concepteurs de puces qu'elle montre (la somme de leurs lignes,
+# non la médiane de toute la couche matériel) et le scénario des deux laboratoires
 s.lines(40, ly + 58,
-        [f"Ensemble, les fabricants de puces perdent environ {fr(round(N['materiel_perdu_an'], -1), 0)} Md$ de commandes par an.",
+        [f"Broadcom, Nvidia et AMD perdent à eux trois environ {fr(round(N['puces_trois_perdu_an'], -1), 0)} Md$ de commandes par an.",
          (f"Si les deux laboratoires cessent de payer, marché fermé : Broadcom tombe dans {round(100 * defaut('both', 'broadcom', 0.0))} % des tirages, "
          f"CoreWeave dans {round(100 * defaut('both', 'coreweave', 0.0))} % ;"),
-         f"les entreprises qui tombent alors, laboratoires exclus, doivent environ {fr(N['dette_en_defaut_deux'], 0)} Md$ (jusqu'à {fr(N['dette_en_defaut_deux_p95'], 0)} Md$ dans les 5 % de tirages les plus sombres), avant tout recouvrement."],
+         f"les entreprises qui tombent alors, laboratoires exclus, doivent environ {fr(N['dette_en_defaut_deux'], 0)} Md$ (jusqu'à {fr(N['dette_en_defaut_deux_p95'], 0)} Md$ dans les 5 % de tirages les plus sombres), avant tout recouvrement.",
+         f"Si les garanties de valeur résiduelle que Broadcom donne aux baies louées à Anthropic ne sont pas appelées dans l'année, Broadcom ne tombe plus que dans {round(100 * N['broadcom_deux_sans_garanties'])} % des tirages."],
         size=13.5, fill=INK, lh=1.4)
 
 s.footer(["Commandes perdues : la part annuelle des promesses d'achat d'OpenAI, au second tour comprise, surtout des livraisons encore à venir. Mille tirages à graine aléatoire fixe, horizon d'un an.",

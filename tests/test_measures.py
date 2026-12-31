@@ -133,6 +133,26 @@ def test_core_toy_network():
     assert np.isnan(c["lab_coverage"]["anthropic"]["coverage_all"])
 
 
+def test_roundtrip_published_only():
+    """With OpenAI's purchase from Nvidia estimated, the published network keeps Oracle's two purchases and Nvidia's
+    stake: no round trip is left, over 16 of published purchases; every amount gives the 2 / 18 of the toy network."""
+    fc = toy_flows().assign(proof=["reported", "estimated", "reported", "reported"])
+    for r in ("low", "high"):
+        fc[f"stock_{r}"], fc[f"yearly_{r}"] = fc.stock_mid, fc.yearly_mid
+    t = m.roundtrip_published_only(fc, ids()).set_index(["horizon_years", "reading"])
+    row = t.loc[(1, "mid")]
+    assert row.n_purchases_published == 2 and row.n_investments_published == 1
+    assert row.purchases_published_bn == pytest.approx(16.0)
+    assert row.investments_published_bn == pytest.approx(4.0)
+    assert row.roundtrip_published_bn == pytest.approx(0.0)
+    assert row.share_all_amounts == pytest.approx(2 / 18)
+    # every amount published: the two readings meet
+    fc["proof"] = "reported"
+    row = m.roundtrip_published_only(fc, ids()).set_index(["horizon_years", "reading"]).loc[(5, "high")]
+    assert row.share_published_network == pytest.approx(2 / 18)
+    assert row.share_published_over_all_purchases == pytest.approx(2 / 18)
+
+
 def test_value_counts_yearly_part_h_years():
     """``value`` adds the yearly part H times to the one-off part."""
     df = pd.DataFrame({"stock_mid": [2.0, np.nan], "yearly_mid": [1.0, np.nan]})

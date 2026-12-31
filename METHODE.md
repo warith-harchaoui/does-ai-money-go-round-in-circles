@@ -82,6 +82,17 @@ gardent leur montant entier (`roundtrip_variants.yearly`). Une lecture **avec ga
 de Nvidia chez OpenAI la garantie que Nvidia donne aux baux d'OpenAI (ligne de dette D086). Les paires du réseau
 entier sont listées dans `results/tables/roundtrip_pairs.csv`.
 
+**Sur les seuls montants publiés.** Des 2 457 flux en cours, 300 portent un montant publié (`reported`), 2 104 un
+montant estimé, 53 aucun montant. Une variante recalcule la part en comptant zéro pour chaque montant estimé ou non
+communiqué, des deux côtés de la borne (`results/tables/roundtrip_published_only.csv`). Restent 174 achats et 115
+participations, celles des fonds mises à part. En lecture médiane sous H1, l'aller-retour publié vaut 137,3
+milliards de dollars. Amazon chez OpenAI en fournit 50, Google et Amazon chez Anthropic 40 et 33. Rapporté aux 1
+399,6 milliards d'achats publiés, il fait 9,8 %. Rapporté à tous les achats, estimations comprises, il fait 3,7 %,
+contre 5,6 % sur tous les montants. Les paires de Nvidia et de Microsoft avec OpenAI disparaissent, car les achats
+d'OpenAI chez elles sont tous estimés. Les tirages de Monte-Carlo, plus bas, tirent chaque fourchette entre ses
+bornes, puis multiplient chacune des 2 104 estimations par un facteur log-normal. La part y va de 4,0 % à 5,6 % sous
+`H1_zero`, avec une médiane de 4,8 %.
+
 ## L'indice de recyclage de Finn
 
 **Question.** Quelle part de tout l'argent qui traverse le réseau y tourne en boucle ?
@@ -257,6 +268,23 @@ valeur résiduelle de Broadcom sur les baux de baies d'Anthropic montent de 1,5 
 (D086) ne prennent effet qu'à partir de février 2028, avec la première de neuf phases. Chacune de ces garanties ne
 couvre que l'écart entre une part du loyer encore dû et la valeur de revente des baies. Sans ligne, le plafond
 compte.
+
+**Quand Broadcom paie ses garanties de valeur résiduelle.** Le 10-K de Broadcom (note 14) et son 8-K du 27 octobre
+2026 (rubrique 2.03) fixent le déclencheur de D148 et de D362. La garantie joue quand le locataire fait défaut sur
+son bail alors que les baies valent moins que ce qui reste dû. Broadcom doit alors 72,5 % (D148) ou 85 % (D362) du
+loyer encore dû, moins ce que rapporte la relocation ou la vente des baies. Ce paiement tombe au défaut du
+locataire, sans attendre la fin du bail comme une garantie de valeur résiduelle ordinaire. La lecture centrale garde
+ce calendrier, avec l'exposition atteinte à la fin de l'horizon. Le 10-K donne pourtant à Broadcom des recours qui
+retardent ou réduisent le paiement : reprendre le bail en cherchant un autre locataire, restructurer le bail,
+revendre les baies au vendeur à prix fixé sous conditions, organiser leur vente à un tiers. Les variantes reprennent
+les mêmes tirages des scénarios où Anthropic cesse de payer, marché ouvert puis fermé. La variante `started` ne
+compte que les baux commencés avant la date d'étude, l'exposition déposée au 1er novembre 2026 (zéro pour D148, 1,5
+pour D362). La variante `none` n'appelle aucune de ces garanties dans l'horizon. Sur un an, marché fermé, quand
+OpenAI et Anthropic cessent tous deux de payer, Broadcom tombe dans 46 % des tirages en lecture centrale, 1,2 % dans
+la variante `started`, 1,0 % dans la variante `none`. Quand OpenAI seul cesse de payer, Broadcom tombe dans 1,9 %
+des tirages. Les garanties expliquent donc presque tout l'écart entre les deux scénarios.
+`results/cascade/guarantee_variants.csv` donne chaque entreprise touchée, `guarantee_variants_scenarios.csv` la
+dette en défaut.
 
 **Règle de concentration.** Un loueur de calcul sans comptes publiés (Nscale, Fluidstack, Lambda, Crusoe,
 TensorWave, Vultr, Together, Hut 8, Cerebras, Volta, Start Campus, Yotta) tombe quand ses acheteurs défaillants
