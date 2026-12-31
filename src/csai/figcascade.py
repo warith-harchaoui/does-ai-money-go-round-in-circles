@@ -180,7 +180,8 @@ def debt(lang: str) -> None:
 
     Reads ``results/cascade/scenarios.csv``. For each scenario and roll-over level, a bar gives the median of the draws
     of the mid debt in default and a whisker its 5 to 95 % range, in billions of US dollars on an axis that reaches the largest 95th percentile; the
-    own debt of the lab that stops paying is written apart (not for ``openai_half``, where OpenAI does not fail). Writes
+    own debt of the lab that stops paying and the median debt of the vehicles it backs (``csai.cascade.lab_vehicle_debt``)
+    are written apart (not for ``openai_half``, where OpenAI does not fail). Writes
     ``figures/cascade/debt-{lang}``.
 
     Parameters
@@ -217,7 +218,12 @@ def debt(lang: str) -> None:
         # own debt of the lab that stops paying; OpenAI paying half does not fail, so none is shown
         if sc != "openai_half":
             own = float(d[d["scenario"] == sc]["debt_of_failed_labs_mid"].iloc[0])
-            s.text(40, y + 34, t("own", x=money_compact(own, lang)), size=12.5, fill=NEUTRAL)
+            # debt of the vehicles backed by the failed labs, median of the draws: one amount when the three roll-over
+            # levels agree, else the lowest and the highest
+            veh = sorted({round(float(x), 1) for x in d[d["scenario"] == sc]["lab_vehicles_mid_p50"]})
+            vx = money_compact(veh[0], lang) if len(veh) == 1 else t("range", lo=money_compact(veh[0], lang),
+                                                                         hi=money_compact(veh[-1], lang))
+            s.text(40, y + 34, t("own", x=money_compact(own, lang), v=vx), size=12.5, fill=NEUTRAL)
         for j, r in enumerate(REFI):
             row = d[(d["scenario"] == sc) & (d["refi"] == r)].iloc[0]
             cy = y + 60 + j * 26

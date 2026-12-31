@@ -269,7 +269,20 @@ N = {
         float(r["share_failed"]) for r in _csv(RES / "cascade" / "guarantee_variants.csv")
          if r["rvg_reading"] == "none" and r["scenario"] == "both" and r["horizon_years"] == "1"
          and float(r["refi"]) == 0.0 and r["company"] == "broadcom"),
+    # les deux laboratoires en défaut, marché fermé, un an : part des tirages où Broadcom tombe quand ses garanties
+    # couvrent chaque baie prévue dans l'horizon, livrée à un locataire qui ne paie plus (lecture haute, filed)
+    "broadcom_deux_garanties_hautes": next(
+        float(r["share_failed"]) for r in _csv(RES / "cascade" / "guarantee_variants.csv")
+         if r["rvg_reading"] == "filed" and r["scenario"] == "both" and r["horizon_years"] == "1"
+         and float(r["refi"]) == 0.0 and r["company"] == "broadcom"),
     "dette_en_defaut": scenario("openai", 0.0)["debt_in_default_mid_p5_p50_p95"][1],
+    # dette des véhicules hors bilan adossés aux loyers du laboratoire défaillant, puis le total avec la dette en défaut
+    # (médianes, marché fermé, un an)
+    "vehicules_openai": scenario("openai", 0.0)["lab_vehicles_mid_p5_p50_p95"][1],
+    "dette_avec_vehicules": scenario("openai", 0.0)["debt_in_default_with_vehicles_mid_p5_p50_p95"][1],
+    "vehicules_deux": scenario("both", 0.0)["lab_vehicles_mid_p5_p50_p95"][1],
+    "dette_avec_vehicules_deux": scenario("both", 0.0)["debt_in_default_with_vehicles_mid_p5_p50_p95"][1],
+    "dette_avec_vehicules_deux_p95": scenario("both", 0.0)["debt_in_default_with_vehicles_mid_p5_p50_p95"][2],
     "dette_en_defaut_non_publiee": scenario("openai", 0.0)["unpublished_holders_mid_p50"],
     # les deux laboratoires en défaut, marché fermé, un an : dette en défaut (médiane, 95e centile)
     "dette_en_defaut_deux": scenario("both", 0.0)["debt_in_default_mid_p5_p50_p95"][1],

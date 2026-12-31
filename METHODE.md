@@ -269,22 +269,36 @@ valeur résiduelle de Broadcom sur les baux de baies d'Anthropic montent de 1,5 
 couvre que l'écart entre une part du loyer encore dû et la valeur de revente des baies. Sans ligne, le plafond
 compte.
 
-**Quand Broadcom paie ses garanties de valeur résiduelle.** Le 10-K de Broadcom (note 14) et son 8-K du 27 octobre
-2026 (rubrique 2.03) fixent le déclencheur de D148 et de D362. La garantie joue quand le locataire fait défaut sur
-son bail alors que les baies valent moins que ce qui reste dû. Broadcom doit alors 72,5 % (D148) ou 85 % (D362) du
-loyer encore dû, moins ce que rapporte la relocation ou la vente des baies. Ce paiement tombe au défaut du
-locataire, sans attendre la fin du bail comme une garantie de valeur résiduelle ordinaire. La lecture centrale garde
-ce calendrier, avec l'exposition atteinte à la fin de l'horizon. Le 10-K donne pourtant à Broadcom des recours qui
-retardent ou réduisent le paiement : reprendre le bail en cherchant un autre locataire, restructurer le bail,
-revendre les baies au vendeur à prix fixé sous conditions, organiser leur vente à un tiers. Les variantes reprennent
-les mêmes tirages des scénarios où Anthropic cesse de payer, marché ouvert puis fermé. La variante `started` ne
-compte que les baux commencés avant la date d'étude, l'exposition déposée au 1er novembre 2026 (zéro pour D148, 1,5
-pour D362). La variante `none` n'appelle aucune de ces garanties dans l'horizon. Sur un an, marché fermé, quand
-OpenAI et Anthropic cessent tous deux de payer, Broadcom tombe dans 46 % des tirages en lecture centrale, 1,2 % dans
-la variante `started`, 1,0 % dans la variante `none`. Quand OpenAI seul cesse de payer, Broadcom tombe dans 1,9 %
-des tirages. Les garanties expliquent donc presque tout l'écart entre les deux scénarios.
-`results/cascade/guarantee_variants.csv` donne chaque entreprise touchée, `guarantee_variants_scenarios.csv` la
-dette en défaut.
+**Quand Broadcom paie ses garanties de valeur résiduelle.** Son 10-K (note 14) et son 8-K du 27 octobre 2026 (rubrique
+2.03) fixent le déclencheur de D148 et de D362. La garantie joue quand le locataire fait défaut sur son bail alors que
+les baies valent moins que ce qui reste dû. Broadcom doit alors 72,5 % (D148) ou 85 % (D362) du loyer encore dû, moins
+ce que rapporte la relocation ou la vente des baies. Ce paiement tombe au défaut du locataire, sans attendre la fin du
+bail comme une garantie de valeur résiduelle ordinaire. Le 10-K laisse pourtant à Broadcom des recours qui retardent
+ou réduisent le paiement. Broadcom garde le droit de reprendre le bail le temps de trouver un autre locataire, de le
+restructurer, de revendre les baies au vendeur à un prix fixé sous conditions ou d'organiser leur vente à un tiers. La
+lecture centrale (`started`) ne compte que les baux commencés avant la date d'étude, soit l'exposition déposée au 1er
+novembre 2026 (zéro pour D148, 1,5 pour D362). Un locataire qui cesse de payer ne reçoit plus de baies, si bien
+qu'aucun bail ne commence après son défaut. La part de l'exposition payée dans l'horizon, tirée entre 0 et 100 %,
+tient lieu de la valeur de revente des baies, que les dépôts lus ne chiffrent pas. Les variantes reprennent les mêmes
+tirages des scénarios où Anthropic cesse de payer, marché ouvert puis fermé. La variante `filed`, le cas haut, compte
+ce que les garanties exposent à la fin de l'horizon, comme si chaque baie prévue était livrée à un locataire qui ne
+paie plus. La variante `none` n'appelle ces garanties à aucun moment de l'horizon. Sur un an, marché fermé, quand
+OpenAI et Anthropic cessent tous deux de payer, Broadcom tombe dans 1,2 % des tirages en lecture centrale, 46 % dans
+la variante `filed`, 1,0 % dans la variante `none`. Quand OpenAI seul cesse de payer, Broadcom tombe dans 1,9 % des
+tirages, sur des tirages à graine distincte. `results/cascade/guarantee_variants.csv` donne chaque entreprise touchée,
+`guarantee_variants_scenarios.csv` la dette en défaut.
+
+**Dette des véhicules adossés aux laboratoires.** La dette en défaut compte les entreprises que le choc fait tomber,
+hors laboratoires du choc. Une part de la dette que seul le loyer d'un laboratoire rembourse échappe à ce compte. Des
+sociétés de projet hors bilan l'empruntent, sans recours contre le locataire. Les véhicules qui louent des baies ou
+des campus à Anthropic doivent 113 milliards de dollars en lecture médiane, toute la dette inscrite au nom
+d'Anthropic. Les campus Stargate qu'Oracle loue pour OpenAI en doivent 79,4 (`TENANT_VEHICLES` de `csai.cascade`).
+Polaris Forge 2, d'Applied Digital, qu'Oracle loue aussi, reste dehors faute d'utilisateur final publié. La cascade
+donne la dette de ces véhicules à part (`lab_vehicles_mid` dans `scenarios.csv`), puis le total qu'elle fait avec la
+dette en défaut. Un véhicule loué à Oracle ne compte que dans les tirages où Oracle tient : quand Oracle tombe, sa
+dette en défaut le contient déjà. Sur un an, marché fermé, quand OpenAI et Anthropic cessent tous deux de payer, la
+dette en défaut vaut 31 milliards de dollars en médiane et 173 au 95e centile. Avec les véhicules, elle passe à 223 et
+294 milliards.
 
 **Règle de concentration.** Un loueur de calcul sans comptes publiés (Nscale, Fluidstack, Lambda, Crusoe,
 TensorWave, Vultr, Together, Hut 8, Cerebras, Volta, Start Campus, Yotta) tombe quand ses acheteurs défaillants

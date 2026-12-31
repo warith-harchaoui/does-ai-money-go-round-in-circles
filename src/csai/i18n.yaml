@@ -697,8 +697,8 @@ cascade:
     fr: "La dette en défaut, scénario par scénario"
     en: "The debt in default, scenario by scenario"
   b_sub:
-    fr: "Dette des entreprises que le choc fait tomber dans l'année, G$, médiane des tirages et étendue de 5 à 95 % ; la dette propre du laboratoire défaillant est donnée à part"
-    en: "Debt of the companies the shock brings down within the year, $B, median of the draws and 5 to 95% range; the failing lab's own debt is given apart"
+    fr: "Dette des entreprises que le choc fait tomber dans l'année, G$, médiane des tirages et étendue de 5 à 95 % ; la dette propre des laboratoires défaillants est donnée à part, comme celle des véhicules hors bilan que remboursent leurs seuls loyers"
+    en: "Debt of the companies the shock brings down within the year, $B, median of the draws and 5 to 95% range; the failing labs' own debt is given apart, as is that of the off-balance vehicles repaid by their rents alone"
   scen:
     openai:
       fr: "OpenAI cesse de payer"
@@ -713,9 +713,13 @@ cascade:
       fr: "OpenAI paie la moitié"
       en: "OpenAI pays half"
   # x is the amount, formatted by figcascade._n
+  # x is the lab's own debt, v the median debt of the vehicles its rents repay, both formatted by svg.money_compact
   own:
-    fr: "dette propre du laboratoire défaillant : {x}"
-    en: "failing lab's own debt: {x}"
+    fr: "hors des barres : dette propre des laboratoires défaillants {x} ; dette des véhicules adossés à leurs loyers {v} en médiane"
+    en: "outside the bars: the failing labs' own debt {x}; debt of the vehicles backed by their rents {v} at the median"
+  range:
+    fr: "de {lo} à {hi}"
+    en: "{lo} to {hi}"
   b_note:
     fr: "Lecture centrale de la base de la dette (dette directe et dette émise depuis septembre 2025, au montant annoncé). Les porteurs de la plus grande part de cette dette ne sont pas publiés."
     en: "Central reading of the debt base (direct debt and debt issued since September 2025, at the headline amount). The holders of most of this debt are not published."

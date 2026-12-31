@@ -239,8 +239,8 @@ py = TOP0 + 3 * PH
 entete(py, "4", "Véhicules et garanties",
        [("Hors bilan : dette d'une société de projet, remboursée par les loyers du campus et par rien d'autre, "
         "absente des comptes du client."),
-        ("Garantie : le vendeur promet de payer les loyers ou de racheter les puces à leur valeur résiduelle si "
-        "le client fait défaut.")])
+        ("Garantie : si le client fait défaut, le vendeur paie les loyers ou l'écart entre une part du loyer dû "
+        "et le prix de revente des puces.")])
 y = py + 44
 x = segment(X(0), y, AU_BILAN, RED, f"{md(AU_BILAN)} Md$", "au bilan de l'emprunteur")
 x = segment(x, y, HORS_BILAN, RED_L, f"{md(HORS_BILAN)} Md$, soit {pct(HORS_BILAN / TOTAL, 0)} %",

@@ -106,6 +106,36 @@ def test_residual_value_guarantee_alone_sinks_the_guarantor():
     assert "nvidia" not in failed("none")
 
 
+def test_central_reading_counts_only_the_leases_started():
+    """The central reading of the residual value guarantees is the one of the leases commenced at the study date."""
+    assert cs.RVG_READINGS[0] == "started"
+    t = tables(ins=[rvg("D1")], gexp={("D1", 0): 1.5, ("D1", 1): 28.0})
+    assert cs.make_context(t)["guar"] == cs.make_context(t, "started")["guar"]
+
+
+def vehicle(debt_id: str, borrower: str, bn: float, vehicle: str | float = "spv", off: bool = True) -> dict:
+    """A counted, AI-linked debt row of ``bn`` billions, borrowed by ``vehicle`` for the tenant ``borrower``."""
+    return {"debt_id": debt_id, "counted": True, "final_borrower": borrower, "bn_mid": bn, "ai_link": "direct",
+            "off_balance": off, "borrower_vehicle": vehicle}
+
+
+def test_lab_vehicle_debt(monkeypatch):
+    """The vehicles leased to a failed lab count; those sublet to it count while their tenant stands; a lab's or a
+    tenant's own debt never counts."""
+    monkeypatch.setattr(cs, "TENANT_VEHICLES", {"V2": "openai"})
+    ins = pd.DataFrame([vehicle("V1", "anthropic", 60.0), vehicle("V2", "oracle", 20.0),
+                        vehicle("V3", "oracle", 5.0), vehicle("B1", "oracle", 50.0, np.nan, False),
+                        vehicle("B2", "anthropic", 7.0, np.nan, False)])
+    t = {"ins": ins}
+    assert cs.lab_vehicle_debt(t, {"anthropic"}, set()) == (60.0, 0.0)
+    assert cs.lab_vehicle_debt(t, {"openai"}, set()) == (0.0, 20.0)
+    assert cs.lab_vehicle_debt(t, {"openai", "anthropic"}, set()) == (60.0, 20.0)
+    # Oracle fails: its debt in default already holds the vehicle it leases
+    assert cs.lab_vehicle_debt(t, {"openai"}, {"oracle"}) == (0.0, 0.0)
+    # a tenant shocked with the lab: its vehicles count once, as its own
+    assert cs.lab_vehicle_debt(t, {"openai", "oracle"}, set()) == (25.0, 0.0)
+
+
 def test_chain_of_two_failures_then_stops():
     """OpenAI stops: Nscale falls in round 1, Lambda in round 2, Nvidia holds and the cascade stops."""
     res = cascade(tables(), {"openai": 1.0})

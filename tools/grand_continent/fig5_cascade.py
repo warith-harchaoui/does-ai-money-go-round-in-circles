@@ -71,7 +71,12 @@ for titre, lignes in BLOCS:
     POS.append((titre, lignes, yt, ys))
     y = ys[-1] + RH / 2 + 10
 Y_AXE = y + 6
-H = Y_AXE + 272   # quatre lignes de texte sous la légende, au-dessus du pied
+H = Y_AXE + 292   # cinq lignes de texte sous la légende, au-dessus du pied
+
+
+def part(p):
+    """Une part de tirages en pourcentage à la française : une décimale sous 10 %, aucune au-dessus."""
+    return fr(100 * p, 1 if 0 < p < 0.1 else 0)
 
 
 def pct_phrase(p):
@@ -186,10 +191,11 @@ s.text(40, ly + 24, "L'aire du cercle ou du carré suit la part des tirages où 
 # non la médiane de toute la couche matériel) et le scénario des deux laboratoires
 s.lines(40, ly + 58,
         [f"Broadcom, Nvidia et AMD perdent à eux trois environ {fr(round(N['puces_trois_perdu_an'], -1), 0)} Md$ de commandes par an.",
-         (f"Si les deux laboratoires cessent de payer, marché fermé : Broadcom tombe dans {round(100 * defaut('both', 'broadcom', 0.0))} % des tirages, "
-         f"CoreWeave dans {round(100 * defaut('both', 'coreweave', 0.0))} % ;"),
-         f"les entreprises qui tombent alors, laboratoires exclus, doivent environ {fr(N['dette_en_defaut_deux'], 0)} Md$ (jusqu'à {fr(N['dette_en_defaut_deux_p95'], 0)} Md$ dans les 5 % de tirages les plus sombres), avant tout recouvrement.",
-         f"Si les garanties de valeur résiduelle que Broadcom donne aux baies louées à Anthropic ne sont pas appelées dans l'année, Broadcom ne tombe plus que dans {round(100 * N['broadcom_deux_sans_garanties'])} % des tirages."],
+         (f"Si les deux laboratoires cessent de payer, marché fermé : Broadcom tombe dans {part(defaut('both', 'broadcom', 0.0))} % des tirages, "
+         f"CoreWeave dans {part(defaut('both', 'coreweave', 0.0))} %."),
+         f"Les entreprises qui tombent alors, laboratoires exclus, doivent environ {fr(N['dette_en_defaut_deux'], 0)} Md$ avant tout recouvrement, jusqu'à {fr(N['dette_en_defaut_deux_p95'], 0)} Md$ dans les 5 % de tirages les plus sombres.",
+         f"Les véhicules hors bilan que remboursent les seuls loyers des deux laboratoires en doivent {fr(N['vehicules_deux'], 0)} Md$ de plus.",
+         f"Si chaque baie prévue dans l'année est livrée à Anthropic sous la garantie de Broadcom, Broadcom tombe dans {part(N['broadcom_deux_garanties_hautes'])} % des tirages."],
         size=13.5, fill=INK, lh=1.4)
 
 s.footer(["Commandes perdues : la part annuelle des promesses d'achat d'OpenAI, au second tour comprise, surtout des livraisons encore à venir. Mille tirages à graine aléatoire fixe, horizon d'un an.",
