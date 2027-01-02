@@ -67,8 +67,8 @@ def flow(p0, ctrl, p1, amount, color, trim0=48, trim1=60):
 
 # OpenAI -> Oracle (promesse) : le gros trait en bas
 flow(OA, (390, 650), OR, OA_OR, BLUE, trim0=70, trim1=78)
-# Oracle -> Nvidia (puces)
-flow(OR, (175, 330), NV, OR_NV, BLUE, trim0=40, trim1=62)
+# Oracle -> Nvidia (puces) : la flèche arrive de biais sous le cadre de Nvidia, trim1 arrête sa pointe au bord bas du cadre
+flow(OR, (175, 330), NV, OR_NV, BLUE, trim0=40, trim1=104)
 # Nvidia -> OpenAI (investissement)
 flow(NV, (560, 300), OA, NV_OA, ORANGE, trim0=62, trim1=42)
 
