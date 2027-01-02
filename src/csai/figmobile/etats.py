@@ -38,11 +38,12 @@ from ..figures import (
     SMALL,
     TURQUOISE,
     VEHICLE_NAMES,
-    fmt,
+    etats_foot,
     logo_row,
     money,
     net_of_tranches,
     nodes,
+    paid_total,
     priced_count,
 )
 from ..i18n import has, tr
@@ -82,8 +83,8 @@ def figure(lang: str) -> S.Svg:
     fs = pd.read_csv(DATA_CLEAN / "flows_states.csv")
     nd = nodes()
     # Current money paid out by states only (a company paying a state, entreprise_vers_pays, is not public money,
-    # as on the desktop figure). Each company goes to its layer's column, a company with no layer to "public" (state
-    # to state), and the compute renters to their own column.
+    # as on the desktop figure). Each company goes to its layer's column, a recipient outside the dataset to "public",
+    # and the compute renters to their own column.
     fs = fs[fs.current & (fs.direction != "entreprise_vers_pays")].copy()
     fs["col"] = fs.company.map(nd.layer).fillna("public")
     fs.loc[fs.company.isin(RENTERS), "col"] = "renters"
@@ -97,7 +98,7 @@ def figure(lang: str) -> S.Svg:
           "national_purchases": TURQUOISE}
     # Layers (the columns of the desktop matrix) in display order, then their labels, on one line each.
     cols = ["hardware", "compute", "renters", "models", "uses", "public"]
-    # A fund (finance layer) gets its block only when a state pays one, before the state-to-state block.
+    # A fund (finance layer) gets its block only when a state pays one, before the block of the recipients outside the dataset.
     if (fs.col == "finance").any():
         cols.insert(-1, "finance")
     CL = {c: " ".join(tr(f"etats.column.{c}", lang)) for c in cols}
@@ -215,12 +216,10 @@ def figure(lang: str) -> S.Svg:
                 lx += s.logo(v_, lx, cy + 17.5 - SMALL * S.CAP / 2 - fsz / 2, 60, fsz, VEHICLE_NAMES.get(v_, v_),
                              size=fsz, min_height=ffl) + 6
         assert lx - 6 < X1 - 32, (c, lx)      # the logos never reach the amount
-        # Amount in bn, or an en dash when no amount is published.
-        amt = fmt(r.v, lang, 0 if r.v >= 10 else 1) if r.v > 0 else "–"
-        s.text(X1, cy + 17.5, amt, size=SMALL, role="mono", anchor="end")
+        s.text(X1, cy + 17.5, paid_total(r.v, lang), size=SMALL, role="mono", anchor="end")
     # Footnote: what the dash and the logos stand for.
     fy = py + 10 + len(byc) * ch + 22
-    foot = tr("etats.foot", lang)
+    foot = etats_foot(byc.v, lang)
     fy = s.lines(X0, fy, S.wrap(foot, X1 - X0, SUB, "serif"), size=SUB, role="serif")
     # Final height: 16 units under the footnote.
     s.h = fy + 16

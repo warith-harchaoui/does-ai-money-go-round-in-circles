@@ -14,7 +14,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from depot import DEPOT, FLUX, STUDY_DATE, flux, fr
+from depot import DEPOT, FLUX, STUDY_DATE, TRANCHE_OF, flux, fr
 from pins import use_maps
 
 # sprezzature-maps et sprezzature-figures aux commits figés de pins.py, avant leurs copies installées
@@ -104,7 +104,8 @@ def main():
     with open(DEPOT / "data" / "flows_states.csv", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             # une entreprise qui paie un État n'est pas de l'argent public, comme dans depot.py et csai.measures.states
-            if r["current"] != "True" or r["direction"] == "entreprise_vers_pays":
+            # une tranche est déjà comptée dans sa promesse (S061 dans S057)
+            if r["current"] != "True" or r["direction"] == "entreprise_vers_pays" or r["flow_id"] in TRANCHE_OF:
                 continue
             amt = float(r["stock_mid"] or 0) + float(r["yearly_mid"] or 0)
             if amt <= 0:
@@ -178,7 +179,7 @@ def main():
             "title": "Qui investit dans l’IA ? Capitaux publics et privés par pays d’origine",
             "subtitle": (
                 f"Disques concentriques (le plus petit devant) : {fr(total_pub, 0)} Md$ publics ({len(pub_src)} pays), "
-                f"{fr(total_priv, 0)} Md$ privés ({len(priv_src)} pays), et {len(unpriced_inv)} pays actifs sans montant publié."
+                f"{fr(total_priv, 0)} Md$ privés ({len(priv_src)} pays) ; {len(unpriced_inv)} pays actifs sans montant publié."
             ),
             "caption": f"{STUDY_DATE} · LAMBERT AZIMUTALE · PÔLE NORD · DOES-AI-MONEY-GO-ROUND-IN-CIRCLES · NATURAL EARTH",
             "unit": "Md$",

@@ -47,7 +47,7 @@ import os_helper as osh
 ICI = Path(__file__).resolve().parents[1] / "data" / "logos"
 
 # The players with no logo of their own keep their name as text.
-SANS_LOGO = {"japon", "campus", "chine", "etats_unis"}
+SANS_LOGO = {"japon", "campus", "chine", "etats_unis", "investai"}
 # Cleaned files are cropped tight around the drawing (``nettoie``):
 # no margin to correct here.
 VIEWBOX: dict = {}

@@ -138,6 +138,12 @@ Cognition's own flows run from C1439 to C1443.
 country counts that flow only once. *Example.* Japan's 33.3 for SB Energy's gas plants (S061) belongs to its $550
 billion pledge to the United States (S057).
 
+**A public pledge counts for its public share.** A state or the European Union that announces an amount gets a row, even
+with no recipient named, if nothing shows a habit of breaking its pledges. Private money announced at the same moment
+stays out. *Example.* InvestAI (S407) counts the Union's €50 billion, without the €150 billion pledged by private
+investors. Japan's $550 billion (S057) counts in full, although the deal covers the whole economy and prices no share
+for AI.
+
 **A duplicate leaves.** Two rows that describe the same payment keep one. *Example.* C654 left as a duplicate of
 C488 (Equinix → atNorth, 0.869).
 **A fund's loan stays a loan** (rule 82). A loan from a fund is written once, in `data/debt/instruments.csv`, whose

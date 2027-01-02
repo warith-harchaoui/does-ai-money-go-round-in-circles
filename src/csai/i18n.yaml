@@ -371,8 +371,8 @@ etats:
       fr: ["Fonds"]
       en: ["Funds"]
     public:
-      fr: ["État", "à État"]
-      en: ["State", "to state"]
+      fr: ["Hors", "relevé"]
+      en: ["Outside", "dataset"]
   # number of flows in a cell, n = 1 and n > 1
   flows_one:
     fr: "{n} flux"
@@ -430,9 +430,13 @@ etats:
     ue:
       fr: "Union européenne"
       en: "European Union"
+  # what the dash stands for, printed only when a row of the table shows one
+  foot_dash:
+    fr: "– : flux en cours, aucun montant publié."
+    en: "–: current flows, no amount published."
   foot:
-    fr: "– : flux en cours, aucun montant publié. Logos : fonds et véhicules publics de chaque pays."
-    en: "–: current flows, no amount published. Logos: each country's funds and public vehicles."
+    fr: "Logos : fonds et véhicules publics de chaque pays."
+    en: "Logos: each country's funds and public vehicles."
 
 # =============================================================================== 7. two bubbles, two paths of the loss
 bulles:
@@ -697,8 +701,8 @@ cascade:
     fr: "La dette en défaut, scénario par scénario"
     en: "The debt in default, scenario by scenario"
   b_sub:
-    fr: "Dette des entreprises que le choc fait tomber dans l'année, G$, médiane des tirages et étendue de 5 à 95 % ; la dette propre des laboratoires défaillants est donnée à part, comme celle des véhicules hors bilan que remboursent leurs seuls loyers"
-    en: "Debt of the companies the shock brings down within the year, $B, median of the draws and 5 to 95% range; the failing labs' own debt is given apart, as is that of the off-balance vehicles repaid by their rents alone"
+    fr: "Dette des entreprises que le choc fait tomber dans l'année, G$, médiane des tirages et étendue de 5 à 95 %. La dette propre des laboratoires défaillants est donnée à part, comme celle des véhicules hors bilan qu'aucune autre entreprise ne rembourse à leur place"
+    en: "Debt of the companies the shock brings down within the year, $B, median of the draws and 5 to 95% range. The failing labs' own debt is given apart, as is that of the off-balance vehicles that no other company repays in their place"
   scen:
     openai:
       fr: "OpenAI cesse de payer"
@@ -713,16 +717,16 @@ cascade:
       fr: "OpenAI paie la moitié"
       en: "OpenAI pays half"
   # x is the amount, formatted by figcascade._n
-  # x is the lab's own debt, v the median debt of the vehicles its rents repay, both formatted by svg.money_compact
+  # x is the lab's own debt, v the debt of the vehicles it alone repays, both formatted by svg.money_compact
   own:
-    fr: "hors des barres : dette propre des laboratoires défaillants {x} ; dette des véhicules adossés à leurs loyers {v} en médiane"
-    en: "outside the bars: the failing labs' own debt {x}; debt of the vehicles backed by their rents {v} at the median"
+    fr: "hors des barres : dette propre des laboratoires défaillants {x} ; dette des véhicules qu'ils sont seuls à rembourser {v}"
+    en: "outside the bars: the failing labs' own debt {x}; debt of the vehicles they alone repay {v}"
   range:
     fr: "de {lo} à {hi}"
     en: "{lo} to {hi}"
   b_note:
-    fr: "Lecture centrale de la base de la dette (dette directe et dette émise depuis septembre 2025, au montant annoncé). Les porteurs de la plus grande part de cette dette ne sont pas publiés."
-    en: "Central reading of the debt base (direct debt and debt issued since September 2025, at the headline amount). The holders of most of this debt are not published."
+    fr: "Le nombre à gauche de l'axe est la médiane, celui au bout du trait la valeur que dépassent 5 % des tirages. Lecture centrale de la base de la dette (dette directe et dette émise depuis septembre 2025, au montant annoncé). Les porteurs de la plus grande part de cette dette ne sont pas publiés."
+    en: "The number left of the axis is the median, the one at the end of the line the value that 5% of the draws exceed. Central reading of the debt base (direct debt and debt issued since September 2025, at the headline amount). The holders of most of this debt are not published."
   unit:
     fr: "G$"
     en: "$B"

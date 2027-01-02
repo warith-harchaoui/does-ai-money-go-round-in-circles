@@ -30,7 +30,7 @@ repository:
 
 ## What the data says, in one paragraph
 
-The dataset holds <!-- n:flows_companies -->2,737<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,457<!-- /n --> of them current on 28 December 2026. Another <!-- n:flows_states -->392<!-- /n --> flows
+The dataset holds <!-- n:flows_companies -->2,737<!-- /n --> money flows between companies, <!-- n:flows_companies_current -->2,457<!-- /n --> of them current on 28 December 2026. Another <!-- n:flows_states -->393<!-- /n --> flows
 run between governments and these companies. Each flow has its source, its date (to the day when a source gives it), its
 status and its amount, or the mention "not disclosed". The sellers' stakes in their customers cover <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5.6<!-- /n -->% of the
 $<!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3,702<!-- /n --> billion of current purchases. Two AI labs, OpenAI and Anthropic, account for <!-- n:results/measures.json:deterministic.H1_mid.labs_share_of_purchases|pct -->54.5<!-- /n -->% of these purchases.
@@ -164,11 +164,11 @@ GitHub shows every CSV file listed next as a searchable table: click its name to
 | table | rows | what it holds |
 |---|---|---|
 | [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2,737<!-- /n --> | every flow between two companies: who pays whom, purchase or investment, amount, year, status, source, calculation |
-| [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->392<!-- /n --> | every flow between a government (or a public fund) and a company |
+| [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->393<!-- /n --> | every flow between a government (or a public fund) and a company |
 | [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1,369<!-- /n --> | the companies: study zone, country, layer (hardware, compute, models, uses), value with its source |
 | [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1,369<!-- /n --> | why each company is in: the threshold rule it passes, the figure that passes it, its source, whether it is an estimate |
 | [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2,601<!-- /n --> | the companies examined and left out: the threshold missed, the figure found, the sources searched, the reason, the date |
-| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->3,129<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->3,130<!-- /n --> | how each flow of both flow tables was checked: kind of source, quoted sentence, verdict, date |
 | [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->717<!-- /n --> | each correction made to a row already published: old value, new value, reason, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->2,634<!-- /n --> | archived copies of the sources (Wayback Machine), filled one request at a time |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | numbers taken from outside the flows (filings, revenue, bond issuance), each with its source |

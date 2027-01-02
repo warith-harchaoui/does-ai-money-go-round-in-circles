@@ -161,8 +161,8 @@ def flows(path: str, actor_cols: tuple[str, ...]) -> None:
 
     Notes
     -----
-    Checks unique ``flow_id``, known actors (the ``company`` column also accepts ``etats_unis`` and
-    ``campus``), known ``kind`` and ``status``, a ``current`` column that matches the status, an http
+    Checks unique ``flow_id``, known actors (the ``company`` column also accepts ``etats_unis``,
+    ``campus`` and ``investai``), known ``kind`` and ``status``, a ``current`` column that matches the status, an http
     ``source_url``, a ``date`` written ``YYYY``, ``YYYY-MM`` or ``YYYY-MM-DD`` with a known ``date_kind``, and an
     ``amount_text_en`` that parses into the stored ``stock_*``, ``yearly_*`` and ``proof`` columns. Problems go to
     ``problems``.
@@ -174,9 +174,9 @@ def flows(path: str, actor_cols: tuple[str, ...]) -> None:
     for col in actor_cols:
         bad = f[~f[col].isin(nodes)]
         if col == "company":
-            # The company column of the states table also accepts the United States government (etats_unis) and the
-            # Paris AI campus (campus), two counterparties that are not rows of nodes.csv.
-            bad = bad[~bad[col].isin({"etats_unis", "campus"})]
+            # The company column of the states table also accepts the United States government (etats_unis), the Paris
+            # AI campus (campus) and the projects InvestAI will choose (investai), which are not rows of nodes.csv.
+            bad = bad[~bad[col].isin({"etats_unis", "campus", "investai"})]
         check(bad.empty, f"{path}: unknown {col} in {list(bad.flow_id)[:5]}")
     check(f.kind.isin(KINDS).all(), f"{path}: unknown kind")
     check(f.status.isin(STATUS).all(), f"{path}: unknown status")
@@ -215,9 +215,9 @@ def debt() -> None:
     Notes
     -----
     Checks unique ``debt_id``, an http ``source_url`` and an ``amount_text`` that parses, then each row of
-    ``guarantee_exposure.csv`` against the guarantee it reads (horizon 0, 1 or 2, between 0 and the cap; horizon 0 is
-    the exposure filed before the study date, which only the guarantee variants of the cascade read). Problems go to
-    ``problems``.
+    ``guarantee_exposure.csv`` against the guarantee it reads (horizon 0 for the readings ``started`` and ``to_date``,
+    1 or 2 for ``filed``, between 0 and the cap) and each row of ``vehicle_rents.csv`` (an off-balance loan, shares
+    between 0 and 1 that never fall from one reading to the next). Problems go to ``problems``.
     """
     # Same checks for the debt instruments: unique id, a web source and an amount text that parses.
     d = pd.read_csv(ROOT / "data" / "debt" / "instruments.csv")
@@ -233,15 +233,25 @@ def debt() -> None:
     # Exposure of a guarantee at a horizon: an existing guarantee, a horizon of the cascade, never above the cap.
     g = pd.read_csv(ROOT / "data" / "debt" / "guarantee_exposure.csv")
     cap = {r.debt_id: parse(r.amount_text).stock_high for r in d[d.layer == "contingent"].itertuples()}
-    check(not g.duplicated(["debt_id", "horizon_years"]).any(), "debt/guarantee_exposure.csv: duplicate row")
+    check(not g.duplicated(["debt_id", "reading", "horizon_years"]).any(), "debt/guarantee_exposure.csv: duplicate row")
     for r in g.itertuples():
         check(r.debt_id in cap, f"debt/guarantee_exposure.csv: {r.debt_id} is not a guarantee of instruments.csv")
-        check(r.horizon_years in (0, 1, 2),
-              f"debt/guarantee_exposure.csv: {r.debt_id} horizon {r.horizon_years} not 0, 1 or 2")
+        check(r.horizon_years in {"started": (0,), "to_date": (0,), "filed": (1, 2)}.get(r.reading, ()),
+              f"debt/guarantee_exposure.csv: {r.debt_id} horizon {r.horizon_years} does not go with reading {r.reading}")
         check(0 <= r.exposure_bn_usd <= cap.get(r.debt_id, float("inf")),
               f"debt/guarantee_exposure.csv: {r.debt_id} exposure {r.exposure_bn_usd} outside 0 to its cap")
         check(str(r.source_url).startswith("http") and isinstance(r.method_en, str) and isinstance(r.method_fr, str),
               f"debt/guarantee_exposure.csv: {r.debt_id} needs a source and a method in both languages")
+    # Share of each vehicle's loan that a lab alone repays: an off-balance loan, shares in order, a source and a method.
+    off = set(d[d.off_balance.eq(True) & d.borrower_vehicle.notna()].debt_id)
+    v = pd.read_csv(ROOT / "data" / "debt" / "vehicle_rents.csv")
+    check(v.debt_id.is_unique, "debt/vehicle_rents.csv: duplicate debt_id")
+    for r in v.itertuples():
+        check(r.debt_id in off, f"debt/vehicle_rents.csv: {r.debt_id} is not the loan of an off-balance vehicle")
+        check(0 <= r.share_started <= r.share_to_date <= r.share_filed_1 <= r.share_filed_2 <= 1,
+              f"debt/vehicle_rents.csv: {r.debt_id} shares out of order or outside 0 to 1")
+        check(str(r.source_url).startswith("http") and isinstance(r.method_en, str) and isinstance(r.method_fr, str),
+              f"debt/vehicle_rents.csv: {r.debt_id} needs a source and a method in both languages")
 
 
 def overrides() -> None:

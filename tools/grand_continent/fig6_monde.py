@@ -129,7 +129,7 @@ _absents = (f"{_LETTRES.get(len(ABSENTS), len(ABSENTS))} entreprises du relevé 
             f"({', '.join(ABSENTS)}) ; le relevé public les donne toutes." if 0 < len(ABSENTS) <= 13
             else f"La carte dessine {n_acteurs} des {fr(N['entreprises'], 0)} entreprises du relevé ; "
             f"le relevé public donne les {fr(len(ABSENTS), 0)} autres." if ABSENTS
-            else f"Les {N['entreprises']} entreprises du relevé figurent toutes sur la carte.")
+            else f"Les {fr(N['entreprises'], 0)} entreprises du relevé figurent toutes sur la carte.")
 s.footer(["Aire d'un disque : les engagements d'achat en cours dont l'entreprise est partie, qu'elle les signe ou les reçoive.",
           (f"Remplissage : les engagements reçus d'OpenAI et d'Anthropic divisés par la valeur de marché des fonds propres, "
           f"en rouge à {TXT['rouge']}, en rouge clair {TXT['rose']} ; OpenAI et Anthropic, qui signent, sont en bleu clair."),

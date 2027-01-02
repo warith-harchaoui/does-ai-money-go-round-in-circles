@@ -30,7 +30,7 @@ Chaque nombre de l'étude vient avec sa source, son statut de preuve et sa méth
 
 ## Ce que disent les données, en un paragraphe
 
-Le relevé compte <!-- n:flows_companies -->2 737<!-- /n --> flux d'argent entre entreprises, dont <!-- n:flows_companies_current -->2 457<!-- /n --> en cours au 28 décembre 2026. S'y ajoutent <!-- n:flows_states -->392<!-- /n -->
+Le relevé compte <!-- n:flows_companies -->2 737<!-- /n --> flux d'argent entre entreprises, dont <!-- n:flows_companies_current -->2 457<!-- /n --> en cours au 28 décembre 2026. S'y ajoutent <!-- n:flows_states -->393<!-- /n -->
 flux entre des États et ces entreprises. Chaque flux a sa source, sa date (au jour près quand une source la donne),
 son statut et son montant, à défaut la mention « non communiqué ». Les participations des vendeurs chez leurs
 clients couvrent <!-- n:results/measures.json:deterministic.H1_mid.roundtrip_share_of_purchases|pct -->5,6<!-- /n --> % des <!-- n:results/measures.json:deterministic.H1_mid.total_purchases|int -->3 702<!-- /n --> milliards de dollars d'achats en cours. Deux laboratoires d'IA, OpenAI et Anthropic,
@@ -174,11 +174,11 @@ GitHub affiche chaque fichier CSV du tableau suivant comme un tableau consultabl
 | table | lignes | contenu |
 |---|---|---|
 | [`data/flows_companies.csv`](data/flows_companies.csv) | <!-- n:flows_companies -->2 737<!-- /n --> | chaque flux entre deux entreprises : qui paie qui, achat ou investissement, montant, année, statut, source, calcul |
-| [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->392<!-- /n --> | chaque flux entre un État (ou un fonds public) et une entreprise |
+| [`data/flows_states.csv`](data/flows_states.csv) | <!-- n:flows_states -->393<!-- /n --> | chaque flux entre un État (ou un fonds public) et une entreprise |
 | [`data/nodes.csv`](data/nodes.csv) | <!-- n:nodes -->1 369<!-- /n --> | les entreprises : zone d'étude, pays, couche (matériel, calcul, modèles, usages), valeur et sa source |
 | [`data/inclusion.csv`](data/inclusion.csv) | <!-- n:data/inclusion.csv -->1 369<!-- /n --> | la raison d'entrée de chaque entreprise : la règle de seuil qu'elle passe, le chiffre qui la passe, sa source, s'il est estimé |
 | [`data/excluded.csv`](data/excluded.csv) | <!-- n:data/excluded.csv -->2 601<!-- /n --> | les entreprises examinées et laissées dehors : le seuil manqué, le chiffre trouvé, les sources cherchées, le motif, la date |
-| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->3 129<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
+| [`data/flows_evidence.csv`](data/flows_evidence.csv) | <!-- n:data/flows_evidence.csv -->3 130<!-- /n --> | la vérification de chaque flux des deux tables de flux : sorte de source, phrase citée, verdict, date |
 | [`data/errata.csv`](data/errata.csv) | <!-- n:data/errata.csv -->717<!-- /n --> | chaque correction faite à une ligne déjà publiée : ancienne valeur, nouvelle valeur, motif, source, date |
 | [`data/archive.csv`](data/archive.csv) | <!-- n:data/archive.csv -->2 634<!-- /n --> | les copies archivées des sources (Wayback Machine), remplies une requête à la fois |
 | [`data/external_anchors.csv`](data/external_anchors.csv) | <!-- n:external_anchors -->174<!-- /n --> | les nombres pris hors des flux (comptes déposés, revenus, émissions d'obligations), chacun avec sa source |

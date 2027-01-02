@@ -15,6 +15,7 @@ DEPOT = Path(os.environ.get("CSAI_DEPOT", Path(__file__).resolve().parents[2]))
 RES = DEPOT / "results"
 sys.path.insert(0, str(DEPOT / "src"))
 from csai.conventions import STUDY_DATE, init_logging
+from csai.measures import TRANCHE_OF
 
 # every script of the paper imports this module: its messages go out through os_helper from here on
 init_logging()
@@ -60,7 +61,7 @@ C = _json("cascade.json")
 H1 = M["deterministic"]["H1_mid"]
 MC = M["montecarlo"]
 
-# Flux du relevé, pour les montants du circuit de la figure 1.
+# Flux du relevé, pour les montants et les dates du triangle de la figure 1.
 FLUX = {r["flow_id"]: r for r in _csv(DEPOT / "data" / "flows_companies.csv")}
 COUCHE_DE = {r["id"]: r["layer"] for r in _csv(DEPOT / "data" / "nodes.csv")}
 COUCHES = {}
@@ -71,6 +72,12 @@ for r in _csv(DEPOT / "data" / "nodes.csv"):
 def flux(fid):
     """Montant central d'un flux du relevé, en milliards de dollars."""
     return float(FLUX[fid]["stock_mid"] or 0) + float(FLUX[fid]["yearly_mid"] or 0)
+
+
+def mois_flux(fid):
+    """Mois et année d'un flux du relevé, en toutes lettres : mai 2025."""
+    a, m = FLUX[fid]["date"].split("-")[:2]
+    return f"{MOIS[int(m) - 1]} {a}"
 
 
 # Achats d'une couche à l'autre (lignes : acheteur, colonnes : vendeur), en milliards de dollars.
@@ -121,6 +128,14 @@ def scenario(nom, refi, horizon=1):
     raise KeyError((nom, refi, horizon))
 
 
+def variante(lecture, nom="both", refi=0.0, horizon=1):
+    """Résultats agrégés d'un scénario sous une lecture des garanties de Broadcom et des prêts versés aux véhicules."""
+    for r in _csv(RES / "cascade" / "guarantee_variants_scenarios.csv"):
+        if (r["rvg_reading"], r["scenario"], float(r["refi"]), int(r["horizon_years"])) == (lecture, nom, refi, horizon):
+            return {k: float(v) for k, v in r.items() if k not in ("rvg_reading", "scenario")}
+    raise KeyError((lecture, nom, refi, horizon))
+
+
 def _bornes(cle):
     """Plus petite et plus grande valeur d'une mesure sur les quatre jeux d'hypothèses (5e et 95e centiles)."""
     return (min(MC[h][cle]["p05"] for h in MC), max(MC[h][cle]["p95"] for h in MC))
@@ -152,9 +167,11 @@ for _r in _csv(DEPOT / "data" / "flows_states.csv"):
     if _r["current"] != "True" or _m <= 0 or _r["direction"] == "entreprise_vers_pays":
         continue
     _c = {"United States": "USA"}.get(_r["country_en"], _r["country_en"])
-    for _e in (("France", "United Arab Emirates") if _c == "France and UAE" else (_c,)):
-        PUBLIC_EMIS[_e] = PUBLIC_EMIS.get(_e, 0.0) + _m / (2 if _c == "France and UAE" else 1)
-    if _r["company"] == "etats_unis":   # promesse d'un État à un autre, sans entreprise du relevé
+    # une tranche (S061) est déjà comptée dans sa promesse (S057) : le pays émetteur ne la compte qu'une fois
+    if _r["flow_id"] not in TRANCHE_OF:
+        for _e in (("France", "United Arab Emirates") if _c == "France and UAE" else (_c,)):
+            PUBLIC_EMIS[_e] = PUBLIC_EMIS.get(_e, 0.0) + _m / (2 if _c == "France and UAE" else 1)
+    if _r["company"] in ("etats_unis", "investai"):   # promesse publique sans entreprise destinataire (S057, InvestAI)
         ETAT_A_ETAT[_c] = ETAT_A_ETAT.get(_c, 0.0) + _m
     elif _PAYS.get(_r["company"]):
         PUBLIC_RECU[_PAYS[_r["company"]]] = PUBLIC_RECU.get(_PAYS[_r["company"]], 0.0) + _m
@@ -276,13 +293,14 @@ N = {
          if r["rvg_reading"] == "filed" and r["scenario"] == "both" and r["horizon_years"] == "1"
          and float(r["refi"]) == 0.0 and r["company"] == "broadcom"),
     "dette_en_defaut": scenario("openai", 0.0)["debt_in_default_mid_p5_p50_p95"][1],
-    # dette des véhicules hors bilan adossés aux loyers du laboratoire défaillant, puis le total avec la dette en défaut
-    # (médianes, marché fermé, un an)
-    "vehicules_openai": scenario("openai", 0.0)["lab_vehicles_mid_p5_p50_p95"][1],
-    "dette_avec_vehicules": scenario("openai", 0.0)["debt_in_default_with_vehicles_mid_p5_p50_p95"][1],
-    "vehicules_deux": scenario("both", 0.0)["lab_vehicles_mid_p5_p50_p95"][1],
-    "dette_avec_vehicules_deux": scenario("both", 0.0)["debt_in_default_with_vehicles_mid_p5_p50_p95"][1],
-    "dette_avec_vehicules_deux_p95": scenario("both", 0.0)["debt_in_default_with_vehicles_mid_p5_p50_p95"][2],
+    # les deux laboratoires en défaut, marché fermé, un an : dette des véhicules hors bilan qu'aucune autre entreprise ne
+    # rembourse à leur place, puis le total avec la dette en défaut (médiane, 95e centile). Chaque valeur est un couple :
+    # les baies livrées au dernier dépôt de Broadcom (« started »), puis l'argent versé à la date d'étude (« to_date »)
+    "vehicules_deux": tuple(variante(k)["lab_vehicles_mid"] for k in ("started", "to_date")),
+    "dette_avec_vehicules_deux": tuple(variante(k)["debt_in_default_with_vehicles_mid_p50"]
+                                       for k in ("started", "to_date")),
+    "dette_avec_vehicules_deux_p95": tuple(variante(k)["debt_in_default_with_vehicles_mid_p95"]
+                                           for k in ("started", "to_date")),
     "dette_en_defaut_non_publiee": scenario("openai", 0.0)["unpublished_holders_mid_p50"],
     # les deux laboratoires en défaut, marché fermé, un an : dette en défaut (médiane, 95e centile)
     "dette_en_defaut_deux": scenario("both", 0.0)["debt_in_default_mid_p5_p50_p95"][1],

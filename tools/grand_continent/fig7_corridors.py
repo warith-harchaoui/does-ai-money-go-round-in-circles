@@ -206,7 +206,7 @@ def main():
                 "title": "Achats transfrontaliers, argent public et participations privées dans l’IA",
                 "subtitle": (
                     f"Flèches bleues : les {len(leading)} flux d’achats entre pays ({fr(total_flow_bn, 0)} Md$, 100 %). "
-                    f"Cercles : {fr(total_pub_bn, 0)} Md$ publics, {fr(total_priv_bn, 0)} Md$ privés, et {len(unpriced_countries)} pays sans flux chiffré en cours."
+                    f"Cercles : {fr(total_pub_bn, 0)} Md$ publics, {fr(total_priv_bn, 0)} Md$ privés ; {len(unpriced_countries)} pays sans flux chiffré en cours."
                 ),
                 "caption": f"{STUDY_DATE} · LAMBERT AZIMUTALE · PÔLE NORD · DOES-AI-MONEY-GO-ROUND-IN-CIRCLES · NATURAL EARTH",
                 "unit": "Md$",

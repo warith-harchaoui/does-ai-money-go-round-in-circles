@@ -958,11 +958,52 @@ def priced_count(n: int, k: int, lang: str) -> str:
 MAX_STATES = 20
 
 
+def paid_total(v: float, lang: str) -> str:
+    """Write a country's public money in the table of the paying states.
+
+    Parameters
+    ----------
+    v : float
+        The total, in billions of US dollars; 0 when none of the country's flows has a published amount.
+    lang : str
+        ``"fr"`` or ``"en"``.
+
+    Returns
+    -------
+    str
+        The total, with one decimal below 10; ``"<0.1"`` for an amount that one decimal would write 0.0; an en dash for 0.
+    """
+    if v <= 0:
+        return "–"
+    if v < 0.05:
+        return "<" + fmt(0.1, lang, 1)
+    return fmt(v, lang, 0 if v >= 10 else 1)
+
+
+def etats_foot(totals: pd.Series, lang: str) -> str:
+    """Write the note under the table of the paying states: the dash, when a row shows one, then the logos.
+
+    Parameters
+    ----------
+    totals : pandas.Series
+        The totals the table prints, in billions of US dollars.
+    lang : str
+        ``"fr"`` or ``"en"``.
+
+    Returns
+    -------
+    str
+        The note.
+    """
+    dash = [tr("etats.foot_dash", lang)] if (totals <= 0).any() else []
+    return " ".join([*dash, tr("etats.foot", lang)])
+
+
 def fig_etats(lang: str) -> S.Svg:
     """Draw figure 6, public money by kind and by layer, then who pays, country by country.
 
     A grid crosses five kinds of public money (rows) with six columns: hardware, other compute, compute renters
-    (framed in dashed red), models, uses and state to state. Each cell holds a disc whose area is proportional to the
+    (framed in dashed red), models, uses and the recipients outside the dataset. Each cell holds a disc whose area is proportional to the
     current amount (stock plus one year of yearly flows, in billions of US dollars), its number of flows and how many
     carry an amount. Below come the logos of the two compute columns, then a two-column table of the countries that
     pay: flag, name, logos of their public funds and vehicles, current amount. China's purchases are not public money
@@ -999,7 +1040,7 @@ def fig_etats(lang: str) -> S.Svg:
     TC = {"subsidy": PURPLE, "public_purchase": BLUE, "equity_or_commitment": ORANGE, "portfolio": BROWN,
           "national_purchases": TURQUOISE}
     cols = ["hardware", "compute", "renters", "models", "uses", "public"]
-    # a fund (finance layer) gets its column only when a state pays one, before the state-to-state column
+    # a fund (finance layer) gets its column only when a state pays one, before the column of the recipients outside the dataset
     if (fs.col == "finance").any():
         cols.insert(-1, "finance")
     # the column heads, one or two lines each, are the etats.column texts of i18n.yaml
@@ -1109,11 +1150,9 @@ def fig_etats(lang: str) -> S.Svg:
             s.text(lx, cy + 16.5, f"+{hidden}", size=SMALL, fill=S.NEUTRAL)
             lx += S.width(f"+{hidden}", SMALL) + 6
         assert lx - 6 < cx + cellw - 12 - 32, (c, lx)  # the logos never reach the amount
-        # an en dash stands for current flows whose amount is not published
-        amt = fmt(r.v, lang, 0 if r.v >= 10 else 1) if r.v > 0 else "–"
-        s.text(cx + cellw - 12, cy + 16.5, amt, size=SMALL, role="mono", anchor="end")
+        s.text(cx + cellw - 12, cy + 16.5, paid_total(r.v, lang), size=SMALL, role="mono", anchor="end")
     s.h = py + 12 + rows_n * ch + 26    # the figure ends under the table and its one-line note
-    s.text(24, s.h - 10, tr("etats.foot", lang), size=12.5, role="serif")
+    s.text(24, s.h - 10, etats_foot(byc.v, lang), size=12.5, role="serif")
     return s
 
 

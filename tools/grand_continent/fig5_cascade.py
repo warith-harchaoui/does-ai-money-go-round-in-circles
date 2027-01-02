@@ -194,7 +194,7 @@ s.lines(40, ly + 58,
          (f"Si les deux laboratoires cessent de payer, marché fermé : Broadcom tombe dans {part(defaut('both', 'broadcom', 0.0))} % des tirages, "
          f"CoreWeave dans {part(defaut('both', 'coreweave', 0.0))} %."),
          f"Les entreprises qui tombent alors, laboratoires exclus, doivent environ {fr(N['dette_en_defaut_deux'], 0)} Md$ avant tout recouvrement, jusqu'à {fr(N['dette_en_defaut_deux_p95'], 0)} Md$ dans les 5 % de tirages les plus sombres.",
-         f"Les véhicules hors bilan que remboursent les seuls loyers des deux laboratoires en doivent {fr(N['vehicules_deux'], 0)} Md$ de plus.",
+         f"Les véhicules hors bilan que les deux laboratoires sont seuls à rembourser en doivent {fr(N['vehicules_deux'][0], 0)} à {fr(N['vehicules_deux'][1], 0)} Md$ de plus, selon l'argent déjà versé.",
          f"Si chaque baie prévue dans l'année est livrée à Anthropic sous la garantie de Broadcom, Broadcom tombe dans {part(N['broadcom_deux_garanties_hautes'])} % des tirages."],
         size=13.5, fill=INK, lh=1.4)
 

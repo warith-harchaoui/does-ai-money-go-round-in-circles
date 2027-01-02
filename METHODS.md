@@ -274,24 +274,31 @@ central reading (`started`) counts only the leases commenced before the study da
 2026 (zero for D148, 1.5 for D362). A lessee that stops paying is delivered no further racks, so no new lease
 commences after its default. The share of the exposure paid within the horizon, drawn between 0 and 100%, stands for
 the resale value of the racks, which the filings read do not price. The variants rerun the same draws of the scenarios
-where Anthropic stops paying, with the market open then closed. The `filed` variant, the high case, counts what the
+where Anthropic stops paying, with the market open then closed. The `to_date` variant raises the exposure to the study
+date along the filed schedule (zero for D148, 7.0 for D362). The `filed` variant, the high case, counts what the
 guarantees expose at the end of the horizon, as if each rack scheduled by then were delivered to a lessee that no
 longer pays. The `none` variant calls neither guarantee within the horizon. Over one year with the market closed, when
-OpenAI and Anthropic both stop paying, Broadcom fails in 1.2% of draws on the central reading, 46% in the `filed`
-variant, 1.0% in the `none` variant. When OpenAI alone stops paying, Broadcom fails in 1.9% of draws, under a seed of
-its own. `results/cascade/guarantee_variants.csv` gives every company hit, `guarantee_variants_scenarios.csv` the debt
-in default.
+OpenAI and Anthropic both stop paying, Broadcom fails in 1.2% of draws on the central reading, 2.2% in the
+`to_date` variant, 46% in the `filed` variant, 1.0% in the `none` variant. When OpenAI alone stops paying, Broadcom
+fails in 1.9% of draws, under a seed of its own. `results/cascade/guarantee_variants.csv` gives every company hit,
+`guarantee_variants_scenarios.csv` the debt in default.
 
 **Debt of the vehicles backed by the labs.** The debt in default counts the companies the shock brings down, the labs
-of the shock left out. Some of the debt whose only source of repayment is a lab's rent belongs to neither. Off-balance
-project companies borrow it, without recourse to the tenant. The vehicles that lease racks or campuses to Anthropic
-owe 113 billion dollars at the mid reading, the whole of the debt filed under Anthropic. The Stargate campuses that
-Oracle leases for OpenAI owe 79.4 billion (`TENANT_VEHICLES` of `csai.cascade`). Applied Digital's Polaris Forge 2,
-also leased by Oracle, stays out for want of a published end user. The cascade gives the debt of these vehicles apart
-(`lab_vehicles_mid` in `scenarios.csv`), then its sum with the debt in default. A vehicle leased to Oracle counts only
-in the draws where Oracle stands: when Oracle fails, its debt in default already holds it. Over one year with the
-market closed, when OpenAI and Anthropic both stop paying, the debt in default comes to 31 billion dollars at the
-median and 173 at the 95th percentile. With the vehicles, it comes to 223 and 294.
+of the shock left out. Anthropic borrows nothing in its own name. Off-balance project companies borrow 113 billion
+dollars, at the mid reading, to buy the racks it rents or to build its campus. `data/debt/vehicle_rents.csv` gives the
+share of each loan that no company but the failing lab repays. Google guarantees the rent that repays the senior loan
+of the Hubbard campus (D149, 14.2), which counts for zero. The junior loan of the same campus (D150, 1.3) has no
+guarantor and counts in full. The rack loan of June 2026 (D161, 34.5) is released in about sixteen stages. It counts
+for 5% on the leases commenced at 1 November 2026, for 44% on the money released by the study date. The rack loan of
+October 2026 (D162, 63) buys racks delivered from 2027. It counts for zero, because a lessee that stops paying is
+delivered no racks. The Stargate campuses that Oracle leases for OpenAI stay out, because Oracle owes their rent
+whether OpenAI pays or not. When Oracle fails, its debt in default holds them.
+
+Over one year with the market closed, when OpenAI and Anthropic both stop paying, the debt in default comes to 31
+billion dollars at the median and 173 at the 95th percentile. These vehicles add 3 to 16 billion. The total comes to
+34 to 47 billion at the median, 176 to 190 at the 95th percentile. The low end is the central reading (`started`),
+written to `scenarios.csv`. The high end takes the guarantees and the released money at the study date (`to_date`),
+written to `guarantee_variants_scenarios.csv`. These amounts are owed, before anything the lenders recover.
 
 **Concentration rule.** A compute company without published accounts (Nscale, Fluidstack, Lambda, Crusoe,
 TensorWave, Vultr, Together, Hut 8, Cerebras, Volta, Start Campus, Yotta) fails when its failed buyers held at least

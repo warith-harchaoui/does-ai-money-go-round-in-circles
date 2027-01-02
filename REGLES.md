@@ -150,6 +150,12 @@ Cognition vont de C1439 à C1443.
 ligne. Un total par pays ne compte ce flux qu'une fois. *Exemple.* Les 33,3 du Japon pour les centrales à gaz de SB
 Energy (S061) font partie de sa promesse de 550 milliards de dollars aux États-Unis (S057).
 
+**Une promesse publique compte pour sa part publique.** Un État ou l'Union européenne qui annonce un montant reçoit une
+ligne, même sans destinataire nommé, si rien ne montre qu'il a l'habitude de manquer à ses promesses. L'argent privé
+annoncé au même moment reste dehors. *Exemple.* InvestAI (S407) compte les 50 milliards d'euros de l'Union, sans les
+150 milliards promis par des investisseurs privés. Les 550 milliards du Japon (S057) comptent en entier, alors que
+l'accord couvre toute l'économie et ne chiffre pas de part pour l'IA.
+
 **Un doublon sort.** Deux lignes qui décrivent le même paiement n'en gardent qu'une. *Exemple.* C654 est sortie
 comme doublon de C488 (Equinix → atNorth, 0,869).
 **Le prêt d'un fonds reste un prêt** (règle 82). Un prêt consenti par un fonds s'écrit une seule fois, dans

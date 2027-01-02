@@ -96,6 +96,103 @@ started,both,2,0,tensorwave,concentration rule,1
 started,both,2,0,terawulf,accounts,0.293
 started,both,2,0,volta,concentration rule,1
 started,both,2,0,yotta,concentration rule,0.001
+to_date,anthropic,1,1,broadcom,accounts,0
+to_date,anthropic,1,1,fluidstack,concentration rule,0.983
+to_date,anthropic,1,1,hut8,concentration rule,0.013
+to_date,anthropic,1,1,lambda,concentration rule,1
+to_date,anthropic,1,1,nscale,concentration rule,0.194
+to_date,anthropic,1,1,start_campus,concentration rule,0.194
+to_date,anthropic,1,1,terawulf,accounts,0.003
+to_date,anthropic,1,1,volta,concentration rule,1
+to_date,anthropic,1,0,broadcom,accounts,0
+to_date,anthropic,1,0,fluidstack,concentration rule,0.987
+to_date,anthropic,1,0,hut8,concentration rule,0.019
+to_date,anthropic,1,0,lambda,concentration rule,1
+to_date,anthropic,1,0,nscale,concentration rule,0.183
+to_date,anthropic,1,0,start_campus,concentration rule,0.183
+to_date,anthropic,1,0,terawulf,accounts,0.015
+to_date,anthropic,1,0,volta,concentration rule,1
+to_date,anthropic,2,1,cipher,accounts,0.001
+to_date,anthropic,2,1,fluidstack,concentration rule,0.99
+to_date,anthropic,2,1,hut8,concentration rule,0.019
+to_date,anthropic,2,1,lambda,concentration rule,1
+to_date,anthropic,2,1,nscale,concentration rule,0.183
+to_date,anthropic,2,1,start_campus,concentration rule,0.183
+to_date,anthropic,2,1,terawulf,accounts,0.128
+to_date,anthropic,2,1,volta,concentration rule,1
+to_date,anthropic,2,0,broadcom,accounts,0
+to_date,anthropic,2,0,cipher,accounts,0.058
+to_date,anthropic,2,0,core_scientific,accounts,0.032
+to_date,anthropic,2,0,coreweave,accounts,0.032
+to_date,anthropic,2,0,fluidstack,concentration rule,0.99
+to_date,anthropic,2,0,hut8,concentration rule,0.015
+to_date,anthropic,2,0,lambda,concentration rule,1
+to_date,anthropic,2,0,nscale,concentration rule,0.187
+to_date,anthropic,2,0,start_campus,concentration rule,0.187
+to_date,anthropic,2,0,terawulf,accounts,0.254
+to_date,anthropic,2,0,volta,concentration rule,1
+to_date,both,1,1,broadcom,accounts,0.001
+to_date,both,1,1,cerebras,concentration rule,1
+to_date,both,1,1,fluidstack,concentration rule,0.986
+to_date,both,1,1,hut8,concentration rule,0.015
+to_date,both,1,1,lambda,concentration rule,1
+to_date,both,1,1,nscale,concentration rule,0.19
+to_date,both,1,1,oracle,accounts,0.001
+to_date,both,1,1,start_campus,concentration rule,0.19
+to_date,both,1,1,tensorwave,concentration rule,1
+to_date,both,1,1,terawulf,accounts,0.002
+to_date,both,1,1,volta,concentration rule,1
+to_date,both,1,0,amazon,accounts,0.001
+to_date,both,1,0,amd,accounts,0.01
+to_date,both,1,0,broadcom,accounts,0.022
+to_date,both,1,0,cerebras,concentration rule,1
+to_date,both,1,0,core_scientific,accounts,0.291
+to_date,both,1,0,coreweave,accounts,0.291
+to_date,both,1,0,crusoe,concentration rule,0.005
+to_date,both,1,0,fluidstack,concentration rule,0.992
+to_date,both,1,0,hut8,concentration rule,0.018
+to_date,both,1,0,lambda,concentration rule,1
+to_date,both,1,0,nscale,concentration rule,0.211
+to_date,both,1,0,oracle,accounts,0.08
+to_date,both,1,0,start_campus,concentration rule,0.211
+to_date,both,1,0,tensorwave,concentration rule,1
+to_date,both,1,0,terawulf,accounts,0.009
+to_date,both,1,0,volta,concentration rule,1
+to_date,both,2,1,amd,accounts,0.005
+to_date,both,2,1,broadcom,accounts,0.002
+to_date,both,2,1,cerebras,concentration rule,1
+to_date,both,2,1,cipher,accounts,0.001
+to_date,both,2,1,coreweave,accounts,0.001
+to_date,both,2,1,fluidstack,concentration rule,0.991
+to_date,both,2,1,hut8,concentration rule,0.012
+to_date,both,2,1,lambda,concentration rule,1
+to_date,both,2,1,nscale,concentration rule,0.188
+to_date,both,2,1,oracle,accounts,0.018
+to_date,both,2,1,start_campus,concentration rule,0.188
+to_date,both,2,1,tensorwave,concentration rule,1
+to_date,both,2,1,terawulf,accounts,0.106
+to_date,both,2,1,volta,concentration rule,1
+to_date,both,2,0,amd,accounts,0.121
+to_date,both,2,0,broadcom,accounts,0.079
+to_date,both,2,0,cerebras,concentration rule,1
+to_date,both,2,0,cipher,accounts,0.065
+to_date,both,2,0,core_scientific,accounts,0.652
+to_date,both,2,0,coreweave,accounts,0.667
+to_date,both,2,0,crusoe,concentration rule,0.017
+to_date,both,2,0,fluidstack,concentration rule,0.991
+to_date,both,2,0,hut8,concentration rule,0.017
+to_date,both,2,0,iren,accounts,0.001
+to_date,both,2,0,lambda,concentration rule,1
+to_date,both,2,0,microsoft,accounts,0.003
+to_date,both,2,0,nebius,accounts,0.003
+to_date,both,2,0,nscale,concentration rule,0.219
+to_date,both,2,0,nvidia,accounts,0.001
+to_date,both,2,0,oracle,accounts,0.371
+to_date,both,2,0,start_campus,concentration rule,0.219
+to_date,both,2,0,tensorwave,concentration rule,1
+to_date,both,2,0,terawulf,accounts,0.293
+to_date,both,2,0,volta,concentration rule,1
+to_date,both,2,0,yotta,concentration rule,0.001
 filed,anthropic,1,1,broadcom,accounts,0.001
 filed,anthropic,1,1,fluidstack,concentration rule,0.983
 filed,anthropic,1,1,hut8,concentration rule,0.013

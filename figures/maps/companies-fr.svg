@@ -1582,15 +1582,15 @@
 <text x="921.8" y="865.0" text-anchor="middle" font-family="Roboto, system-ui, sans-serif" font-size="10" fill="#1D1D1F" paint-order="stroke" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round">Israël</text>
 </g>
 <g id="legend">
-<circle cx="81.0" cy="1301.0" r="41.0" fill="none" stroke="#6E6E73" stroke-width="0.8"/>
-<path d="M 81.0,1260.0 L 136.0,1260.0" stroke="#6E6E73" stroke-width="0.5"/>
-<text x="140.0" y="1263.0" font-family="Roboto, system-ui, sans-serif" font-size="10" fill="#6E6E73">527</text>
-<circle cx="81.0" cy="1321.5" r="20.5" fill="none" stroke="#6E6E73" stroke-width="0.8"/>
-<path d="M 81.0,1301.0 L 136.0,1301.0" stroke="#6E6E73" stroke-width="0.5"/>
-<text x="140.0" y="1304.0" font-family="Roboto, system-ui, sans-serif" font-size="10" fill="#6E6E73">132</text>
-<circle cx="81.0" cy="1331.8" r="10.2" fill="none" stroke="#6E6E73" stroke-width="0.8"/>
-<path d="M 81.0,1321.5 L 136.0,1321.5" stroke="#6E6E73" stroke-width="0.5"/>
-<text x="140.0" y="1324.5" font-family="Roboto, system-ui, sans-serif" font-size="10" fill="#6E6E73">32,9</text>
+<circle cx="81.0" cy="1301.3" r="40.7" fill="none" stroke="#6E6E73" stroke-width="0.8"/>
+<path d="M 81.0,1260.5 L 136.0,1260.5" stroke="#6E6E73" stroke-width="0.5"/>
+<text x="140.0" y="1263.5" font-family="Roboto, system-ui, sans-serif" font-size="10" fill="#6E6E73">520</text>
+<circle cx="81.0" cy="1321.6" r="20.4" fill="none" stroke="#6E6E73" stroke-width="0.8"/>
+<path d="M 81.0,1301.3 L 136.0,1301.3" stroke="#6E6E73" stroke-width="0.5"/>
+<text x="140.0" y="1304.3" font-family="Roboto, system-ui, sans-serif" font-size="10" fill="#6E6E73">130</text>
+<circle cx="81.0" cy="1331.9" r="10.1" fill="none" stroke="#6E6E73" stroke-width="0.8"/>
+<path d="M 81.0,1321.8 L 136.0,1321.8" stroke="#6E6E73" stroke-width="0.5"/>
+<text x="140.0" y="1324.8" font-family="Roboto, system-ui, sans-serif" font-size="10" fill="#6E6E73">32</text>
 <text x="40.0" y="1355.0" font-family="Roboto, system-ui, sans-serif" font-size="10" fill="#6E6E73">nœuds, surface du cercle</text>
 </g>
 <g id="title-block">

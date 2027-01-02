@@ -53,16 +53,19 @@ Broadcom's residual value guarantees of the racks leased to Anthropic are called
 lessee defaults, for the gap between part of the lease still owed and what the racks fetch. The central reading
 (``started``) counts only the leases already commenced at the study date: a lessee that stops paying is delivered no
 further racks, so no new lease commences. The drawn share ``payout`` of the exposure paid within the horizon (0 to
-100 %) stands for the resale value the gap takes away, since no resale price of the racks is published. Two variants rerun the scenarios where Anthropic stops paying,
-with the same draws: what the guarantees expose at the end of the horizon if every scheduled rack is delivered
+100 %) stands for the resale value the gap takes away, since no resale price of the racks is published. Three variants
+rerun the scenarios where Anthropic stops paying, with the same draws: the exposure raised to the study date along the
+filed schedule (``to_date``), what the guarantees expose at the end of the horizon if every scheduled rack is delivered
 (``filed``, the high case), then no call within the horizon (``none``), written to ``guarantee_variants.csv`` and
 ``guarantee_variants_scenarios.csv``.
 
 The debt in default counts the companies the shock brings down, the labs of the shock left out. The debt of the
-vehicles backed by those labs is given apart, then added for a total: the off-balance, non-recourse project companies
-whose only source of repayment is the rent of a lab that stops paying. They are of two kinds: the vehicles leased to
-the lab itself, taken out of the lab's own debt; the vehicles leased to a tenant that sublets them to the lab
-(``TENANT_VEHICLES``), counted while that tenant stands, since the debt of a failed tenant already includes them.
+vehicles backed by those labs is given apart, then added for a total: the off-balance project companies that no one
+but a lab that stops paying repays. ``data/debt/vehicle_rents.csv`` gives the share of each loan that counts, under the
+same deliveries as the guarantees: nothing where a company still standing pays the rent in the lab's place (Google for
+the Hubbard campus), only the money already released where the lenders release it as the racks arrive, nothing for racks
+not yet delivered. The campuses Oracle leases for OpenAI stay out: Oracle owes their rent, whether OpenAI pays or not.
+When Oracle fails, its own debt in default holds them.
 
 No threshold on the results, no verdict: every output is a share of draws or a quantile.
 
@@ -140,18 +143,13 @@ ASSUME = {
 # 85 % of the lease still owed less what the racks fetch on re-lease or sale, not at the end of the lease.
 RVG = "residual_value_guarantee"
 # Readings of the residual value guarantees, the central one first: "started" freezes what each exposes at the exposure
-# filed before the study date (horizon 0 of guarantee_exposure.csv: only the leases already commenced, the lessee
-# defaulting at once and no rack deployed after); "filed", the high case, counts what each exposes at the end of the
-# horizon, every scheduled rack delivered to a lessee that no longer pays; "none" calls none within the horizon
-# (Broadcom assumes the lease, re-lets or resells the racks first)
-RVG_READINGS = ("started", "filed", "none")
-# Vehicles leased to a tenant that sublets them to a lab, debt_id -> that lab: the Stargate campuses Oracle leases for
-# OpenAI. Abilene (D013, D014; notes of instruments.csv), Shackelford County and Port Washington (D009, D010; flows C499
-# and C2108), Doña Ana County (D011; OpenAI, "Five new Stargate sites", the source of flow C183), Saline Township (D012;
-# flow C500). Applied Digital's Polaris Forge 2 (D151), also leased by Oracle, has no published end user and stays out.
-TENANT_VEHICLES = {"D009": "openai", "D010": "openai", "D011": "openai", "D012": "openai", "D013": "openai",
-                   "D014": "openai"}
-# the scenarios and roll-over levels the two variants run: those where Anthropic, the lessee, stops paying, with the
+# filed before the study date (reading "started" of guarantee_exposure.csv: only the leases already commenced, the lessee
+# defaulting at once and no rack deployed after); "to_date" raises that exposure to the study date along the filed
+# schedule; "filed", the high case, counts what each exposes at the end of the horizon, every scheduled rack delivered to
+# a lessee that no longer pays; "none" calls none within the horizon (Broadcom assumes the lease, re-lets or resells the
+# racks first). The debt of the vehicles that buy the racks follows the same deliveries (data/debt/vehicle_rents.csv).
+RVG_READINGS = ("started", "to_date", "filed", "none")
+# the scenarios and roll-over levels the variants run: those where Anthropic, the lessee, stops paying, with the
 # market open and closed
 RVG_SCENARIOS = ("anthropic", "both")
 RVG_REFI = (1.0, 0.0)
@@ -176,7 +174,15 @@ def load() -> dict:
         ``alloc`` (dict[tuple[str, str], float]): the backlog each (buyer, seller) pair takes away, billions of US
         dollars, from ``backlog_allocation.csv``;
         ``backlog`` (pandas.Series): the filed backlog of each seller covered by ``vendor_survival.csv``, billions of US
-        dollars.
+        dollars;
+        ``gexp`` (dict): what a guarantee exposes, billions of US dollars, by (debt id, horizon in years), horizon 0 for
+        the exposure filed before the study date, and by (debt id, ``"to_date"``) for the exposure at the study date;
+        ``rents`` (pandas.DataFrame): ``data/debt/vehicle_rents.csv`` indexed by debt id.
+
+    Raises
+    ------
+    ValueError
+        When a vehicle leased to a lab has no row in ``vehicle_rents.csv``, or a row there has no such vehicle.
     """
     fc = pd.read_csv(DATA / "flows_companies.csv")
     nodes = pd.read_csv(DATA / "nodes.csv").set_index("id")
@@ -193,10 +199,11 @@ def load() -> dict:
     # the lenders
     instruments = dbt.load_instruments(dbt.fx_rates())
     readings = dbt.readings(instruments)
-    # every vehicle sublet to a lab is an off-balance row with a named vehicle, or the list has gone stale
-    tv = instruments[instruments["debt_id"].isin(TENANT_VEHICLES)]
-    if len(tv) != len(TENANT_VEHICLES) or not (tv["off_balance"].eq(True) & tv["borrower_vehicle"].notna()).all():
-        raise ValueError(f"TENANT_VEHICLES no longer matches data/debt/instruments.csv: {sorted(TENANT_VEHICLES)}")
+    # every vehicle leased to a lab says which share of its loan the lab alone repays, or the table has gone stale
+    rents = pd.read_csv(DATA / "debt" / "vehicle_rents.csv").set_index("debt_id")
+    leased = set(lab_vehicles(instruments, set(LABS))["debt_id"])
+    if leased != set(rents.index):
+        raise ValueError(f"data/debt/vehicle_rents.csv and the vehicles leased to the labs differ: {sorted(leased ^ set(rents.index))}")
     sched = pd.read_csv(DATA / "debt" / "maturities.csv")
     lenders = pd.read_csv(DATA / "debt" / "lenders.csv").set_index("lender_id")
     # split of each covered seller's filed backlog among its clients, the same one csai.dependence reads
@@ -208,9 +215,10 @@ def load() -> dict:
     # what a guarantee exposes at the end of each horizon when the filings give less than its cap (racks not yet
     # delivered, leases not yet commenced): (debt_id, horizon in years) -> billions of US dollars
     gexp = pd.read_csv(DATA / "debt" / "guarantee_exposure.csv")
-    gexp = {(d, int(h)): float(x) for d, h, x in zip(gexp["debt_id"], gexp["horizon_years"], gexp["exposure_bn_usd"])}
+    gexp = {(d, r if r == "to_date" else int(h)): float(x)
+            for d, r, h, x in zip(gexp["debt_id"], gexp["reading"], gexp["horizon_years"], gexp["exposure_bn_usd"])}
     return {"p": p, "nodes": nodes, "fin": fin, "ins": instruments, "readings": readings, "sched": sched, "lenders": lenders,
-                "alloc": alloc, "backlog": backlog, "gexp": gexp}
+                "alloc": alloc, "backlog": backlog, "gexp": gexp, "rents": rents}
 
 
 def principal_due(t: dict, company: str, h: float, unknown_years: float = 5.0) -> float:
@@ -439,15 +447,19 @@ def guarantee_exposure(t: dict, x, h: int, rvg: str = "started") -> float:
     -------
     float
         Billions of US dollars: the row of ``guarantee_exposure.csv`` for the horizon, else the high amount; for a
-        residual value guarantee, the row of horizon 0 under ``"started"`` (the horizon's reading when there is none),
-        zero under ``"none"``.
+        residual value guarantee, the exposure filed before the study date under ``"started"`` (the horizon's reading
+        when there is none), the exposure at the study date under ``"to_date"`` (the one of ``"started"`` when there is
+        none), zero under ``"none"``.
     """
     if rvg not in RVG_READINGS:
         raise ValueError(f"unknown reading of the residual value guarantees: {rvg!r}, expected one of {RVG_READINGS}")
     filed = t["gexp"].get((x.debt_id, h), x.bn_high)
     if getattr(x, "instrument", None) != RVG or rvg == "filed":
         return filed
-    return 0.0 if rvg == "none" else t["gexp"].get((x.debt_id, 0), filed)
+    if rvg == "none":
+        return 0.0
+    started = t["gexp"].get((x.debt_id, 0), filed)
+    return t["gexp"].get((x.debt_id, "to_date"), started) if rvg == "to_date" else started
 
 
 def make_context(t: dict, rvg: str = "started") -> dict:
@@ -469,7 +481,7 @@ def make_context(t: dict, rvg: str = "started") -> dict:
         billions of US dollars; ``guar`` (list[tuple[str, str, dict[int, float]]]): each active guarantee as (borrower,
         guarantor, amount exposed at the end of each horizon in billions of US dollars: the row of
         ``data/debt/guarantee_exposure.csv``, else the high amount); ``arr``: the arrays of ``promise_arrays``; ``test``: the failure test of
-        one seller. The caller sets ``ctx["val"]`` (the yearly values of the promises) before any cascade runs.
+        one seller; ``rvg``: the reading. The caller sets ``ctx["val"]`` (the yearly values of the promises) before any cascade runs.
     """
     if rvg not in RVG_READINGS:
         raise ValueError(f"unknown reading of the residual value guarantees: {rvg!r}, expected one of {RVG_READINGS}")
@@ -491,7 +503,7 @@ def make_context(t: dict, rvg: str = "started") -> dict:
     value = t["nodes"]["value_bn_usd"].fillna(0.0).to_dict()
     fins = {c: r for c, r in fin.to_dict("index").items()}
     bl = backlog.to_dict()
-    ctx = {"src": src, "tgt": tgt, "due": due, "guar": guar, "arr": promise_arrays(p)}
+    ctx = {"src": src, "tgt": tgt, "due": due, "guar": guar, "arr": promise_arrays(p), "rvg": rvg}
 
     def test(v, l, a, h, refi, missing):
         """Test whether seller ``v`` fails, and say why.
@@ -629,39 +641,53 @@ def _debt_in_default(t: dict, failed: set) -> dict:
                 "off_balance_mid": float(off)}
 
 
-def lab_vehicle_debt(t: dict, labs: set, failed: set) -> tuple[float, float]:
-    """Sum the debt of the vehicles backed by the labs that stop paying, at the mid reading.
+def lab_vehicles(ins: pd.DataFrame, labs: set) -> pd.DataFrame:
+    """Select the loans of the vehicles leased to some labs.
 
-    A vehicle is an off-balance project company with a named borrowing entity (``borrower_vehicle``), counted and
-    linked to AI (``ai_link`` ``direct`` or ``ai_era``). The result is kept in ``t["_vehicle_memo"]``.
+    Parameters
+    ----------
+    ins : pandas.DataFrame
+        The debt instruments of ``csai.debt``.
+    labs : set[str]
+        The ids of the labs.
+
+    Returns
+    -------
+    pandas.DataFrame
+        The counted rows linked to AI (``ai_link`` ``direct`` or ``ai_era``), off the balance sheet, borrowed by a named
+        vehicle (``borrower_vehicle``) for one of the labs (``final_borrower``).
+    """
+    return ins[ins["counted"] & ins["ai_link"].isin(["direct", "ai_era"]) & ins["off_balance"].eq(True)
+               & ins["borrower_vehicle"].notna() & ins["final_borrower"].isin(labs)]
+
+
+def lab_vehicle_debt(t: dict, labs: set, h: int, rvg: str = "started") -> tuple[float, float]:
+    """Sum the debt of the vehicles leased to the labs that stop paying, at the mid reading.
 
     Parameters
     ----------
     t : dict
-        The tables returned by ``load``; reads ``ins``.
+        The tables returned by ``load``; reads ``ins`` and ``rents``.
     labs : set[str]
         The labs that stop paying all their promises.
-    failed : set[str]
-        The companies the shock brings down: a vehicle leased to one of them is already in its debt, so it is left out.
+    h : int
+        The horizon, in years; only the ``"filed"`` reading depends on it.
+    rvg : str, optional
+        A reading of ``RVG_READINGS``, which sets the racks delivered and so the money released. Default ``"started"``.
+        ``"none"`` keeps the deliveries of ``"started"``.
 
     Returns
     -------
     tuple[float, float]
-        Billions of US dollars: the debt of the vehicles leased to the labs themselves, then that of the vehicles of
-        ``TENANT_VEHICLES`` leased to a tenant still standing for one of those labs.
+        Billions of US dollars: the part no one but those labs repays (each loan times its share in
+        ``vehicle_rents.csv``), then the whole of the loans.
     """
-    tenants = {b for b in t["ins"].loc[t["ins"]["debt_id"].isin(TENANT_VEHICLES), "final_borrower"]}
-    key = (frozenset(labs), frozenset(failed & tenants))
-    memo = t.setdefault("_vehicle_memo", {})
-    if key not in memo:
-        ins = t["ins"]
-        v = ins[ins["counted"] & ins["ai_link"].isin(["direct", "ai_era"]) & ins["off_balance"].eq(True)
-                & ins["borrower_vehicle"].notna()]
-        own = v[v["final_borrower"].isin(labs)]["bn_mid"].sum()
-        # a tenant among the failed companies, or a lab of the shock itself, already counts these rows elsewhere
-        sub = v[v["debt_id"].map(TENANT_VEHICLES).isin(labs) & ~v["final_borrower"].isin(failed | labs)]["bn_mid"].sum()
-        memo[key] = (float(own), float(sub))
-    return memo[key]
+    v = lab_vehicles(t["ins"], labs)
+    if v.empty:
+        return 0.0, 0.0
+    col = f"share_filed_{h}" if rvg == "filed" else "share_to_date" if rvg == "to_date" else "share_started"
+    share = v["debt_id"].map(t["rents"][col])
+    return float((v["bn_mid"] * share).sum()), float(v["bn_mid"].sum())
 
 
 def gpu_loss(t: dict, failed: set, life: float, h: float) -> tuple[float, float]:
@@ -792,8 +818,9 @@ def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.D
     draws : pandas.DataFrame
         One row per draw: ``n_failed`` (failures caused), ``rounds``, ``chipmaker_failed``, the debt in default of the
         failures caused (``debt_*``), the own debt of the labs that stop paying all, their vehicles taken out
-        (``debt_of_failed_labs_mid``), the debt of the vehicles they back (``lab_vehicles_mid``, see
-        ``lab_vehicle_debt``) and its sum with the debt in default (``debt_with_vehicles_mid``), the
+        (``debt_of_failed_labs_mid``), the debt of the vehicles that they alone repay (``lab_vehicles_mid``, see
+        ``lab_vehicle_debt``, under the reading of ``ctx``) and its sum with the debt in default
+        (``debt_with_vehicles_mid``), the
         GPU-secured and uncovered debt, and the yearly revenue lost by each layer (``lost_*``), all in billions of US
         dollars.
     firms : pandas.DataFrame
@@ -806,6 +833,10 @@ def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.D
     shock = SCENARIOS[name]
     draws, firms = [], Counter()
     base_fail, lost_tot = Counter(), Counter()
+    # the labs that stop paying all, their own debt and the debt of the vehicles they alone repay: the same in every draw
+    labs = {k for k, x in shock.items() if x >= 1.0}
+    veh, veh_all = lab_vehicle_debt(t, labs, h, ctx["rvg"])
+    labs_own = debt_in_default(t, labs)["mid"] - veh_all
     # each draw: value the promises, draw the assumptions, run once without the shock and once with it
     for _ in range(N_DRAWS):
         ctx["val"] = yearly_values(ctx["arr"], rng)
@@ -821,11 +852,8 @@ def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.D
             firms[c] += 1
         for c, l in res["lost"].items():
             lost_tot[c] += l
-        # debt in default of the failures caused; the labs' own debt and the debt of the vehicles they back, given apart
+        # debt in default of the failures caused
         dd = debt_in_default(t, caused)
-        labs = {k for k, s in shock.items() if s >= 1.0}
-        dl = debt_in_default(t, labs)
-        veh_own, veh_sub = lab_vehicle_debt(t, labs, caused)
         g_tot, g_loss = gpu_loss(t, caused, a["life"], h)
         lay = Counter()
         for c, l in res["lost"].items():
@@ -834,8 +862,8 @@ def simulate(t: dict, ctx: dict, name: str, h: float, refi: float) -> tuple[pd.D
         rounds = max([r for r, _ in res["failed"].values()] + [0])
         draws.append(dict(n_failed=len(caused), rounds=rounds,
                           chipmaker_failed=int(any(c in CHIPMAKERS for c in caused)),
-                          **{f"debt_{k}": v for k, v in dd.items()}, debt_of_failed_labs_mid=dl["mid"] - veh_own,
-                          lab_vehicles_mid=veh_own + veh_sub, debt_with_vehicles_mid=dd["mid"] + veh_own + veh_sub,
+                          **{f"debt_{k}": v for k, v in dd.items()}, debt_of_failed_labs_mid=labs_own,
+                          lab_vehicles_mid=veh, debt_with_vehicles_mid=dd["mid"] + veh,
                           gpu_secured=g_tot, gpu_uncovered=g_loss,
                           **{f"lost_{k}": lay.get(k, 0.0) for k in GROUPS}))
     d = pd.DataFrame(draws)
@@ -902,19 +930,19 @@ def summarize(d: pd.DataFrame) -> dict:
     Returns
     -------
     dict
-        The 5th, 50th and 95th percentiles of the failures caused, of the mid debt in default, of the debt of the
-        vehicles backed by the failed labs and of the sum of both, the median number of rounds, the share of draws in
-        which a chip maker fails, the own debt of the failed labs, the medians of the other debt readings, of the GPU-secured and uncovered debt (with their means) and of the yearly revenue lost by
-        each layer; amounts in billions of US dollars, rounded to three decimals.
+        The 5th, 50th and 95th percentiles of the failures caused, of the mid debt in default and of its sum with the
+        debt of the vehicles the failed labs alone repay, that debt, the median number of rounds, the share of draws in
+        which a chip maker fails, the own debt of the failed labs, the medians of the other debt readings, of the
+        GPU-secured and uncovered debt (with their means) and of the yearly revenue lost by each layer; amounts in billions of US dollars, rounded to three decimals.
     """
-    # 5th, 50th and 95th percentiles across the draws; the labs' own debt is the same in every draw, so the first row
-    # gives it
+    # 5th, 50th and 95th percentiles across the draws; the labs' own debt and that of their vehicles are the same in
+    # every draw, so the first row gives them
     q = lambda s: [round(float(np.percentile(s, x)), 3) for x in (5, 50, 95)]
     return dict(n_failed_p5_p50_p95=q(d["n_failed"]), rounds_p50=float(np.median(d["rounds"])),
                 share_draws_chipmaker_failed=round(float(d["chipmaker_failed"].mean()), 3),
                 debt_of_failed_labs_mid=round(float(d["debt_of_failed_labs_mid"].iloc[0]), 3),
                 debt_in_default_mid_p5_p50_p95=q(d["debt_mid"]),
-                lab_vehicles_mid_p5_p50_p95=q(d["lab_vehicles_mid"]),
+                lab_vehicles_mid=round(float(d["lab_vehicles_mid"].iloc[0]), 3),
                 debt_in_default_with_vehicles_mid_p5_p50_p95=q(d["debt_with_vehicles_mid"]),
                 debt_in_default_low_p50=q(d["debt_low"])[1],
                 debt_in_default_high_p50=q(d["debt_high"])[1],
@@ -1052,13 +1080,14 @@ def guarantee_variants(t: dict, firms: pd.DataFrame, flat: pd.DataFrame) -> tupl
         ``rvg_reading``, ``scenario``, ``horizon_years``, ``refi``, ``company``, ``tested``, ``share_failed``.
     scen_v : pandas.DataFrame
         One row per reading, scenario, horizon and roll-over level: ``n_failed_p50``, ``debt_in_default_mid_p5``,
-        ``debt_in_default_mid_p50``, ``debt_in_default_mid_p95``, ``debt_in_default_with_vehicles_mid_p50``,
-        ``debt_in_default_with_vehicles_mid_p95`` (the same debt plus that of the vehicles backed by the failed labs;
-        billions of US dollars) and ``share_draws_chipmaker_failed``.
+        ``debt_in_default_mid_p50``, ``debt_in_default_mid_p95``, ``lab_vehicles_mid`` (the debt of the vehicles the
+        failed labs alone repay, under that reading), ``debt_in_default_with_vehicles_mid_p50``,
+        ``debt_in_default_with_vehicles_mid_p95`` (the debt in default plus that of these vehicles; billions of US
+        dollars) and ``share_draws_chipmaker_failed``.
     """
     keys = ["scenario", "horizon_years", "refi"]
     cols = ["n_failed_p50", "debt_in_default_mid_p5", "debt_in_default_mid_p50", "debt_in_default_mid_p95",
-            "debt_in_default_with_vehicles_mid_p50", "debt_in_default_with_vehicles_mid_p95",
+            "lab_vehicles_mid", "debt_in_default_with_vehicles_mid_p50", "debt_in_default_with_vehicles_mid_p95",
             "share_draws_chipmaker_failed"]
     sel = lambda d: d[d["scenario"].isin(RVG_SCENARIOS) & d["refi"].isin(RVG_REFI)]
     fr = [sel(firms)[keys + ["company", "tested", "share_failed"]].assign(rvg_reading=RVG_READINGS[0])]
@@ -1076,6 +1105,7 @@ def guarantee_variants(t: dict, firms: pd.DataFrame, flat: pd.DataFrame) -> tupl
                                              "n_failed_p50": s["n_failed_p5_p50_p95"][1],
                                              "debt_in_default_mid_p5": lo, "debt_in_default_mid_p50": mid,
                                              "debt_in_default_mid_p95": hi,
+                                             "lab_vehicles_mid": s["lab_vehicles_mid"],
                                              "debt_in_default_with_vehicles_mid_p50": wmid,
                                              "debt_in_default_with_vehicles_mid_p95": whi,
                                              "share_draws_chipmaker_failed": s["share_draws_chipmaker_failed"],
@@ -1159,8 +1189,9 @@ def main() -> None:
                             "debt_in_default_mid_p5_p50_p95": s0["debt_in_default_mid_p5_p50_p95"]})
     tvm = time_vs_money(firms)
     tvm.to_csv(OUT / "time_vs_money_openai.csv", index=False, float_format="%.12g")
-    # the scenarios where Anthropic stops paying, again with Broadcom's residual value guarantees counted for every
-    # rack scheduled within the horizon, then not called within the horizon
+    # the scenarios where Anthropic stops paying, again with Broadcom's residual value guarantees and the loans of the
+    # rack vehicles raised to the study date, then counted for every rack scheduled within the horizon, then with no
+    # guarantee called within the horizon
     gv_firms, gv_scen = guarantee_variants(t, firms, flat)
     gv_firms.to_csv(OUT / "guarantee_variants.csv", index=False, float_format="%.12g")
     gv_scen.to_csv(OUT / "guarantee_variants_scenarios.csv", index=False, float_format="%.12g")

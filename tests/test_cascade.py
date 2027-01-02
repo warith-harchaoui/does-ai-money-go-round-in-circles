@@ -1,6 +1,6 @@
 """Tests of csai.cascade on a toy chain: a lab stops paying, one seller falls, it drags a second one, then it stops.
 
-Run ``make test`` (or ``PYTHONPATH=src python -m pytest tests``). No file of ``data/`` is read: the tables that
+Run ``make test`` (or ``PYTHONPATH=src python -m pytest tests``). One test alone reads ``data/``: the tables that
 ``csai.cascade.load`` returns are built by hand, with the columns ``make_context`` and ``run`` read.
 
 The chain: OpenAI pays Nscale 10 a year, Nscale pays Lambda 5 a year, Lambda pays Nvidia 1 a year, Meta pays Nvidia
@@ -79,17 +79,21 @@ def rvg(debt_id: str = "D1", cap: float = 500.0, instrument: str = cs.RVG) -> di
 
 
 def test_residual_value_guarantee_readings():
-    """Filed: the exposure of each horizon; started: the one filed before the study date; none: zero. A guarantee of
-    another instrument keeps its filed exposure under every reading."""
-    gexp = {("D1", 0): 1.5, ("D1", 1): 28.0, ("D2", 1): 3.0}
+    """Filed: the exposure of each horizon; started: the one filed before the study date; to_date: the one at the study
+    date; none: zero. A guarantee of another instrument keeps its filed exposure under every reading."""
+    gexp = {("D1", 0): 1.5, ("D1", "to_date"): 7.0, ("D1", 1): 28.0, ("D2", 1): 3.0}
     t = tables(ins=[rvg("D1"), rvg("D2", 10.0, "lease_guarantee")], gexp=gexp)
     exposed = {r: cs.make_context(t, r)["guar"] for r in cs.RVG_READINGS}
     assert exposed["filed"] == [("openai", "nvidia", {1: 28.0, 2: 500.0}), ("openai", "nvidia", {1: 3.0, 2: 10.0})]
     assert exposed["started"] == [("openai", "nvidia", {1: 1.5, 2: 1.5}), ("openai", "nvidia", {1: 3.0, 2: 10.0})]
+    assert exposed["to_date"] == [("openai", "nvidia", {1: 7.0, 2: 7.0}), ("openai", "nvidia", {1: 3.0, 2: 10.0})]
     assert exposed["none"] == [("openai", "nvidia", {1: 0.0, 2: 0.0}), ("openai", "nvidia", {1: 3.0, 2: 10.0})]
     # a residual value guarantee without a row of horizon 0 keeps the reading of each horizon under "started"
     t = tables(ins=[rvg("D1")], gexp={("D1", 1): 28.0})
     assert cs.make_context(t, "started")["guar"] == [("openai", "nvidia", {1: 28.0, 2: 500.0})]
+    # without an exposure at the study date, "to_date" reads the one filed before it
+    t = tables(ins=[rvg("D1")], gexp={("D1", 0): 1.5, ("D1", 1): 28.0})
+    assert cs.make_context(t, "to_date")["guar"] == cs.make_context(t, "started")["guar"]
     with pytest.raises(ValueError):
         cs.make_context(t, "end_of_lease")
 
@@ -119,21 +123,35 @@ def vehicle(debt_id: str, borrower: str, bn: float, vehicle: str | float = "spv"
             "off_balance": off, "borrower_vehicle": vehicle}
 
 
-def test_lab_vehicle_debt(monkeypatch):
-    """The vehicles leased to a failed lab count; those sublet to it count while their tenant stands; a lab's or a
-    tenant's own debt never counts."""
-    monkeypatch.setattr(cs, "TENANT_VEHICLES", {"V2": "openai"})
-    ins = pd.DataFrame([vehicle("V1", "anthropic", 60.0), vehicle("V2", "oracle", 20.0),
-                        vehicle("V3", "oracle", 5.0), vehicle("B1", "oracle", 50.0, np.nan, False),
-                        vehicle("B2", "anthropic", 7.0, np.nan, False)])
-    t = {"ins": ins}
-    assert cs.lab_vehicle_debt(t, {"anthropic"}, set()) == (60.0, 0.0)
-    assert cs.lab_vehicle_debt(t, {"openai"}, set()) == (0.0, 20.0)
-    assert cs.lab_vehicle_debt(t, {"openai", "anthropic"}, set()) == (60.0, 20.0)
-    # Oracle fails: its debt in default already holds the vehicle it leases
-    assert cs.lab_vehicle_debt(t, {"openai"}, {"oracle"}) == (0.0, 0.0)
-    # a tenant shocked with the lab: its vehicles count once, as its own
-    assert cs.lab_vehicle_debt(t, {"openai", "oracle"}, set()) == (25.0, 0.0)
+def rents(**shares: tuple[float, float, float, float]) -> pd.DataFrame:
+    """The table of ``vehicle_rents.csv``: the shares of each loan under started, to_date, then filed at 1 and 2 years."""
+    return pd.DataFrame.from_dict(shares, orient="index",
+                                  columns=["share_started", "share_to_date", "share_filed_1", "share_filed_2"])
+
+
+def test_lab_vehicle_debt():
+    """Each loan of a vehicle leased to a failed lab counts for the share that lab alone repays under the reading. The
+    campus a standing tenant leases for the lab, a lab's own debt and another lab's vehicles never count."""
+    ins = pd.DataFrame([vehicle("V1", "anthropic", 60.0), vehicle("V2", "anthropic", 10.0),
+                        vehicle("V3", "oracle", 20.0), vehicle("B1", "anthropic", 7.0, np.nan, False)])
+    t = {"ins": ins, "rents": rents(V1=(0.1, 0.4, 0.5, 1.0), V2=(0.0, 0.0, 0.0, 0.0))}
+    got = {(r, h): cs.lab_vehicle_debt(t, {"anthropic"}, h, r) for r in cs.RVG_READINGS for h in cs.HORIZONS}
+    assert got == {("started", 1): (6.0, 70.0), ("started", 2): (6.0, 70.0), ("to_date", 1): (24.0, 70.0),
+                   ("to_date", 2): (24.0, 70.0), ("filed", 1): (30.0, 70.0), ("filed", 2): (60.0, 70.0),
+                   ("none", 1): (6.0, 70.0), ("none", 2): (6.0, 70.0)}
+    # Oracle, not OpenAI, owes the rent of the campus it leases for OpenAI
+    assert cs.lab_vehicle_debt(t, {"openai"}, 1) == (0.0, 0.0)
+
+
+def test_vehicles_of_the_dataset():
+    """In data/, every vehicle leased to a lab has its share, and none of Oracle's campuses or of the debt Google
+    guarantees counts."""
+    t = cs.load()
+    assert set(cs.lab_vehicles(t["ins"], set(cs.LABS))["debt_id"]) == set(t["rents"].index)
+    assert cs.lab_vehicle_debt(t, {"openai"}, 1) == (0.0, 0.0)
+    assert (t["rents"].loc["D149"].filter(like="share_") == 0).all()
+    low, high = (cs.lab_vehicle_debt(t, {"anthropic"}, 1, r)[0] for r in ("started", "to_date"))
+    assert 1.3 < low < high < 20.0
 
 
 def test_chain_of_two_failures_then_stops():

@@ -130,5 +130,5 @@ _COTE = max(r["value_date"] for r in _csv(DEPOT / "data" / "nodes.csv")
             if r["id"] in {k for k, _, _, _ in CHOIX} and r["value_measure"] == "market cap")
 s.footer([f"Valeur de marché des fonds propres : capitalisation boursière au {date_fr(_COTE)}, ou dernière valorisation publiée pour une entreprise non cotée.",
           f"Engagements en cours au {ETUDE}. Amazon, Microsoft et Google rangés au calcul.",
-          f"Source : relevé des auteurs ({N['flux']} flux), publié avec son code sur GitHub (does-ai-money-go-round-in-circles)."])
+          f"Source : relevé des auteurs ({fr(N['flux'], 0)} flux), publié avec son code sur GitHub (does-ai-money-go-round-in-circles)."])
 s.save(sys.argv[1])

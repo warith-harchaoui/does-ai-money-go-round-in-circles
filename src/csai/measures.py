@@ -1046,7 +1046,7 @@ def states(fs: pd.DataFrame, nodes: pd.DataFrame, exposed: list[str]) -> dict:
 
     Notes
     -----
-    Values are at H = 1. Money to a company outside ``nodes``, to ``campus`` or to ``etats_unis`` goes to the
+    Values are at H = 1. Money to a company outside ``nodes``, to ``campus``, ``etats_unis`` or ``investai`` goes to the
     ``public`` layer. Rows where a company pays a state (``direction`` = ``entreprise_vers_pays``) are left out.
     """
     # Only money a state pays out counts as public money: the rows where a company pays a state
@@ -1056,10 +1056,10 @@ def states(fs: pd.DataFrame, nodes: pd.DataFrame, exposed: list[str]) -> dict:
     s["v_mid"] = value(s, "mid", 1.0)
     s["v_low"] = value(s, "low", 1.0)
     lay = nodes.set_index("id").layer
-    # Layer of the receiving company; a recipient that is not a company (the United States government, etats_unis, or
-    # the Paris AI campus, campus) counts as public.
+    # Layer of the receiving company; a recipient that is not a company (the United States government, etats_unis,
+    # the Paris AI campus, campus, or the projects InvestAI will choose, investai) counts as public.
     s["target_layer"] = s.company.map(lay).fillna("public")
-    s.loc[s.company.isin(["campus", "etats_unis"]), "target_layer"] = "public"
+    s.loc[s.company.isin(["campus", "etats_unis", "investai"]), "target_layer"] = "public"
     cur = s[s.current]
     by_type = cur.groupby("money_type").agg(n=("flow_id", "size"), disclosed=("disclosed", "sum"),
                                             bn_mid=("v_mid", "sum"), bn_low=("v_low", "sum"))
@@ -1271,7 +1271,8 @@ def main() -> None:
     # Two readings of the round-trip share. A yearly one: each purchase promise spread over its duration, published or
     # up to an end date (csai.nature, read the same way by csai.cascade), or over a default duration (3, 5 or 8 years),
     # while stakes count in full.
-    # A guarantee one: Nvidia's guarantee of OpenAI's leases (debt row D086) counted as money Nvidia already paid in.
+    # A guarantee one: Nvidia's guarantee of the leases an OpenAI affiliate owes SB Energy subsidiaries (land, power,
+    # shell; debt row D086) counted as money Nvidia already paid in.
     v1 = value(fcc, "mid", 1)
     pur = fcc.index[fcc.kind == "purchase"]
     # the horizon of each purchase, published or up to an end date, read once by csai.nature; NaN when none is

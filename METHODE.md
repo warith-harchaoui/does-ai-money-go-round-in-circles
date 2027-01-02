@@ -280,25 +280,32 @@ lecture centrale (`started`) ne compte que les baux commencés avant la date d'�
 novembre 2026 (zéro pour D148, 1,5 pour D362). Un locataire qui cesse de payer ne reçoit plus de baies, si bien
 qu'aucun bail ne commence après son défaut. La part de l'exposition payée dans l'horizon, tirée entre 0 et 100 %,
 tient lieu de la valeur de revente des baies, que les dépôts lus ne chiffrent pas. Les variantes reprennent les mêmes
-tirages des scénarios où Anthropic cesse de payer, marché ouvert puis fermé. La variante `filed`, le cas haut, compte
+tirages des scénarios où Anthropic cesse de payer, marché ouvert puis fermé. La variante `to_date` calcule l'exposition
+à la date d'étude d'après le calendrier déposé (zéro pour D148, 7,0 pour D362). La variante `filed`, le cas haut, compte
 ce que les garanties exposent à la fin de l'horizon, comme si chaque baie prévue était livrée à un locataire qui ne
 paie plus. La variante `none` n'appelle ces garanties à aucun moment de l'horizon. Sur un an, marché fermé, quand
-OpenAI et Anthropic cessent tous deux de payer, Broadcom tombe dans 1,2 % des tirages en lecture centrale, 46 % dans
-la variante `filed`, 1,0 % dans la variante `none`. Quand OpenAI seul cesse de payer, Broadcom tombe dans 1,9 % des
-tirages, sur des tirages à graine distincte. `results/cascade/guarantee_variants.csv` donne chaque entreprise touchée,
+OpenAI et Anthropic cessent tous deux de payer, Broadcom tombe dans 1,2 % des tirages en lecture centrale, 2,2 % dans
+la variante `to_date`, 46 % dans la variante `filed`, 1,0 % dans la variante `none`. Quand OpenAI seul cesse de payer,
+Broadcom tombe dans 1,9 % des tirages, sur des tirages à graine distincte. `results/cascade/guarantee_variants.csv` donne chaque entreprise touchée,
 `guarantee_variants_scenarios.csv` la dette en défaut.
 
 **Dette des véhicules adossés aux laboratoires.** La dette en défaut compte les entreprises que le choc fait tomber,
-hors laboratoires du choc. Une part de la dette que seul le loyer d'un laboratoire rembourse échappe à ce compte. Des
-sociétés de projet hors bilan l'empruntent, sans recours contre le locataire. Les véhicules qui louent des baies ou
-des campus à Anthropic doivent 113 milliards de dollars en lecture médiane, toute la dette inscrite au nom
-d'Anthropic. Les campus Stargate qu'Oracle loue pour OpenAI en doivent 79,4 (`TENANT_VEHICLES` de `csai.cascade`).
-Polaris Forge 2, d'Applied Digital, qu'Oracle loue aussi, reste dehors faute d'utilisateur final publié. La cascade
-donne la dette de ces véhicules à part (`lab_vehicles_mid` dans `scenarios.csv`), puis le total qu'elle fait avec la
-dette en défaut. Un véhicule loué à Oracle ne compte que dans les tirages où Oracle tient : quand Oracle tombe, sa
-dette en défaut le contient déjà. Sur un an, marché fermé, quand OpenAI et Anthropic cessent tous deux de payer, la
-dette en défaut vaut 31 milliards de dollars en médiane et 173 au 95e centile. Avec les véhicules, elle passe à 223 et
-294 milliards.
+hors laboratoires du choc. Anthropic n'emprunte rien en son nom. Des sociétés de projet hors bilan empruntent 113
+milliards de dollars, en lecture médiane, pour acheter les baies qu'il loue ou bâtir son campus.
+`data/debt/vehicle_rents.csv` donne la part de chaque prêt qu'aucune autre entreprise ne rembourse à la place du
+laboratoire défaillant. Google garantit le loyer qui rembourse le prêt senior du campus de Hubbard (D149, 14,2) : ce
+prêt compte pour zéro. Le prêt subordonné du même campus (D150, 1,3) n'a pas de garant et compte en entier. Le prêt de
+juin 2026 pour des baies (D161, 34,5) est versé en seize étapes environ. Il compte pour 5 % d'après les baux commencés
+au 1er novembre 2026, pour 44 % d'après l'argent versé à la date d'étude. Le prêt d'octobre 2026 (D162, 63) achète des
+baies livrées à partir de 2027. Il compte pour zéro, car un locataire qui cesse de payer ne reçoit plus de baies. Les
+campus Stargate qu'Oracle loue pour OpenAI restent dehors, car Oracle en doit le loyer, qu'OpenAI paie ou non. Quand
+Oracle tombe, sa dette en défaut les contient.
+
+Sur un an, marché fermé, quand OpenAI et Anthropic cessent tous deux de payer, la dette en défaut vaut 31 milliards de
+dollars en médiane et 173 au 95e centile. Ces véhicules y ajoutent 3 à 16 milliards. Le total va de 34 à 47 milliards
+en médiane, de 176 à 190 au 95e centile. La borne basse est la lecture centrale (`started`), écrite dans
+`scenarios.csv`. La borne haute prend les garanties et l'argent versé à la date d'étude (`to_date`), dans
+`guarantee_variants_scenarios.csv`. Ces montants sont dus, avant tout recouvrement par les prêteurs.
 
 **Règle de concentration.** Un loueur de calcul sans comptes publiés (Nscale, Fluidstack, Lambda, Crusoe,
 TensorWave, Vultr, Together, Hut 8, Cerebras, Volta, Start Campus, Yotta) tombe quand ses acheteurs défaillants

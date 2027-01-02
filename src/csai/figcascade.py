@@ -40,6 +40,7 @@ from .svg import (
     Svg,
     money_compact,
     save,
+    width,
     wrap,
 )
 
@@ -179,9 +180,11 @@ def debt(lang: str) -> None:
     """Draw the figure of the debt in default, scenario by scenario, over one year.
 
     Reads ``results/cascade/scenarios.csv``. For each scenario and roll-over level, a bar gives the median of the draws
-    of the mid debt in default and a whisker its 5 to 95 % range, in billions of US dollars on an axis that reaches the largest 95th percentile; the
-    own debt of the lab that stops paying and the median debt of the vehicles it backs (``csai.cascade.lab_vehicle_debt``)
-    are written apart (not for ``openai_half``, where OpenAI does not fail). Writes
+    of the mid debt in default, written left of the axis, and a whisker its 5 to 95 % range, whose high end is written
+    beside it, in billions of US dollars on an axis that reaches the largest 95th percentile; the
+    own debt of the lab that stops paying and the debt of the vehicles it alone repays (``csai.cascade.lab_vehicle_debt``,
+    from the racks delivered at the last filing to those financed at the study date, ``started`` and ``to_date`` in
+    ``guarantee_variants_scenarios.csv``) are written apart (not for ``openai_half``, where OpenAI does not fail). Writes
     ``figures/cascade/debt-{lang}``.
 
     Parameters
@@ -193,6 +196,8 @@ def debt(lang: str) -> None:
     d = pd.read_csv(RES / "scenarios.csv")
     # one-year horizon only
     d = d[d["horizon_years"] == 1]
+    gv = pd.read_csv(RES / "guarantee_variants_scenarios.csv")
+    gv = gv[(gv["horizon_years"] == 1) & gv["rvg_reading"].isin(["started", "to_date"])]
     scen = ["openai", "anthropic", "both", "openai_half"]
     W, left, right, top = 1200, 200, 60, 140
     # height of a scenario block, in pixels: its title, three roll-over rows of 26 pixels, a gap
@@ -218,25 +223,30 @@ def debt(lang: str) -> None:
         # own debt of the lab that stops paying; OpenAI paying half does not fail, so none is shown
         if sc != "openai_half":
             own = float(d[d["scenario"] == sc]["debt_of_failed_labs_mid"].iloc[0])
-            # debt of the vehicles backed by the failed labs, median of the draws: one amount when the three roll-over
-            # levels agree, else the lowest and the highest
-            veh = sorted({round(float(x), 1) for x in d[d["scenario"] == sc]["lab_vehicles_mid_p50"]})
+            # debt of the vehicles the failed labs alone repay, the same in every draw: one amount, or the lowest and
+            # the highest of the two readings where Anthropic stops paying
+            veh = sorted({round(float(x), 1) for x in [*d[d["scenario"] == sc]["lab_vehicles_mid"],
+                                                       *gv[gv["scenario"] == sc]["lab_vehicles_mid"]]})
             vx = money_compact(veh[0], lang) if len(veh) == 1 else t("range", lo=money_compact(veh[0], lang),
                                                                          hi=money_compact(veh[-1], lang))
             s.text(40, y + 34, t("own", x=money_compact(own, lang), v=vx), size=12.5, fill=NEUTRAL)
         for j, r in enumerate(REFI):
             row = d[(d["scenario"] == sc) & (d["refi"] == r)].iloc[0]
             cy = y + 60 + j * 26
-            s.text(left - 12, cy + 5, t(f"refi.{REFI_KEY[r]}"), size=13, anchor="end")
+            s.text(left - 48, cy + 5, t(f"refi.{REFI_KEY[r]}"), size=13, anchor="end")
             # mid debt in default: median bar, 5 to 95 % whisker across the draws
             p5, p50, p95 = row["debt_in_default_mid_p5"], row["debt_in_default_mid_p50"], row["debt_in_default_mid_p95"]
+            s.text(left - 10, cy + 5, _n(p50, lang), size=13, role="mono", anchor="end")
             s.rect(left, cy - 7, X(p50) - left, 14, fill=LIGHT[RED], stroke=RED, sw=0.8)
             # whisker only when the range is not empty
             if p95 > p5:
                 s.line(X(p5), cy, X(p95), cy, stroke=INK, sw=1.2)
                 s.line(X(p5), cy - 5, X(p5), cy + 5, stroke=INK, sw=1.2)
                 s.line(X(p95), cy - 5, X(p95), cy + 5, stroke=INK, sw=1.2)
-            s.text(max(X(p95), X(p50)) + 8, cy + 5, _n(p50, lang), size=13, role="mono")
+                # the 95th percentile at the end of the whisker, moved past a grid line it would sit on
+                lx, lw = X(p95) + 8, width(_n(p95, lang), 13, "mono")
+                lx = max([lx, *(X(v) + 5 for v in range(0, int(vmax) + 1, 25) if lx - 3 < X(v) < lx + lw + 3)])
+                s.text(lx, cy + 5, _n(p95, lang), size=13, role="mono", fill=NEUTRAL)
     s.lines(40, y1 + 44, wrap(t("b_note"), W - 80, 13), size=13, role="serif", fill=NEUTRAL)
     save(s, OUT / f"debt-{lang}")
 

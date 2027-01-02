@@ -2,25 +2,27 @@
 import math
 import sys
 
-from depot import ETUDE, N, flux, fr, pct
+from depot import ETUDE, N, flux, fr, mois_flux, pct
 from svg import *
 
-NV_OA, OA_OR, OR_NV = flux("C017"), flux("C183"), flux("C130")  # circuit : investissement, promesse, commandes
+NV_OA, OA_OR, OR_NV = flux("C017"), flux("C183"), flux("C130")  # triangle : investissement, promesse, commandes
 PART = N["aller_retour"]          # participations des vendeurs chez leurs clients, sur les achats en cours
 AN = N["aller_retour_an"]         # la même part, chaque promesse ramenée à une année de paiements (cinq ans par défaut)
 AN3, AN8 = N["aller_retour_an_3"], N["aller_retour_an_8"]
 LO, HI = N["aller_retour_bornes"]
 
 W, H = 1240, 800
-s = SVG(W, H, "Un circuit visible, une part faible dans le réseau recensé",
-        "À gauche, le circuit Nvidia, OpenAI, Oracle avec ses montants. À droite, un carré compare les engagements "
+s = SVG(W, H, "Un triangle visible, une part faible dans le réseau recensé",
+        f"À gauche, trois flux entre Nvidia, OpenAI et Oracle, avec leurs montants et leurs dates. Les commandes d'Oracle à Nvidia sont rapportées en {mois_flux('C130')}, "
+        f"la promesse d'OpenAI à Oracle est annoncée en {mois_flux('C183')}. L'investissement de Nvidia chez OpenAI entre dans un tour de table clos le 31 mars 2026. "
+        "Aucune source ne suit un même dollar d'un flux à l'autre. À droite, un carré compare les engagements "
         f"d'achat en cours entre {fr(N['entreprises'], 0)} entreprises de l'IA ({fr(N['achats'], 0)} milliards de dollars) aux participations "
         f"des vendeurs chez leurs clients ayant un achat en face ({fr(N['aller_retour_bn'], 0)} milliards), soit {pct(PART)} % au plus. "
         f"Un panneau distinct donne la convention annuelle : {pct(AN, 0)} % quand chaque achat est ramené à une seule année de paiements.")
-s.header("Figure 1", "Un circuit visible, une part faible dans le réseau recensé",
-         "Un circuit réel entre trois entreprises, puis sa part dans les engagements d'achat recensés, sous nos conventions")
+s.header("Figure 1", "Un triangle visible, une part faible dans le réseau recensé",
+         "Trois flux entre trois entreprises, puis la part des allers-retours dans les engagements d'achat recensés, sous nos conventions")
 
-# --- panneau gauche : le circuit -------------------------------------------------
+# --- panneau gauche : le triangle ------------------------------------------------
 NV = (390, 236)
 OA = (615, 520)
 OR = (165, 520)
@@ -70,7 +72,7 @@ flow(OR, (175, 330), NV, OR_NV, BLUE, trim0=40, trim1=62)
 # Nvidia -> OpenAI (investissement)
 flow(NV, (560, 300), OA, NV_OA, ORANGE, trim0=62, trim1=42)
 
-# les trois logos du circuit, à poids égal
+# les trois logos du triangle, à poids égal
 logos(s, [("nvidia", "Nvidia", node(NV, "Nvidia", "fabricant de puces", PAPER)),
           ("openai", "OpenAI", node(OA, "OpenAI", "laboratoire", PAPER)),
           ("oracle", "Oracle", node(OR, "Oracle", "loueur de calcul", PAPER))], anchor="center")
@@ -80,16 +82,17 @@ s.lines(600, 250, ["Investissement de", "Nvidia chez OpenAI :", f"{fr(NV_OA, 0)}
 s.lines(600, 312, ["tour de table clos", "le 31 mars 2026 ;", "jusqu'à 100 Md$", "annoncés en 2025"], size=13, fill=INK2)
 s.lines(52, 330, ["Commandes de puces", "d'Oracle à Nvidia :", f"≈ {fr(OR_NV, 0)} Md$"],
         size=14.5, fill=BLUE, weight=700)
+s.lines(52, 392, ["rapportées", f"en {mois_flux('C130')}"], size=13, fill=INK2)
 s.lines(390, 690, [f"Promesse d'OpenAI à Oracle : plus de {fr(OA_OR, 0)} Md$ sur cinq ans"],
         size=14.5, fill=BLUE, weight=700, anchor="middle")
-s.text(390, 710, "location de puissance de calcul (Stargate)", size=13, fill=INK2,
+s.text(390, 710, f"annoncée en {mois_flux('C183')} : location de puissance de calcul (Stargate)", size=13, fill=INK2,
        anchor="middle")
 
 # lecture au centre
-s.lines(390, 410, ["Le dollar placé par Nvidia",
-                   "chez OpenAI part en loyers",
-                   "chez Oracle, qui le rend",
-                   "à Nvidia en commandes."], size=14, fill=INK, anchor="middle",
+s.lines(390, 410, ["Trois flux entre",
+                   "les mêmes sociétés,",
+                   "sans dollar traçable",
+                   "de l'un à l'autre."], size=14, fill=INK, anchor="middle",
         family=SERIF, italic=True)
 
 # --- séparateur ---------------------------------------------------------------
@@ -98,7 +101,7 @@ s.line(768, 150, 768, 740, stroke=RULE, sw=1)
 # --- panneau droit, résultat principal : un carré, une part -----------------------
 X0, Y0 = 800, 190
 PW = 400                       # largeur des deux cadres de droite
-s.text(X0, 168, f"Sur tout le réseau : {N['entreprises']} entreprises, {N['flux_en_cours']} flux en cours",
+s.text(X0, 168, f"Sur tout le réseau : {fr(N['entreprises'], 0)} entreprises, {fr(N['flux_en_cours'], 0)} flux en cours",
        size=15, weight=700)
 MH = 296                       # hauteur du cadre principal
 s.rect(X0, Y0, PW, MH, PAPER, stroke=INK, sw=1.2, rx=6)
@@ -112,9 +115,9 @@ s.lines(SX + 10, SY + 46, ["d'engagements d'achat", "en cours"], size=12, fill=B
 # le carré orange : les participations, à l'aire proportionnelle
 c = side * math.sqrt(PART)
 s.rect(SX, SY + side - c, c, c, ORANGE, stroke="none")
-# l'étiquette commence un peu au-dessus du carré orange, sur le bleu pâle, pour finir avant son bord bas
-s.text(SX + c + 8, SY + side - c + 4, f"{fr(N['aller_retour_bn'], 0)} Md$", size=13, weight=700, fill=INK)
-s.lines(SX + c + 8, SY + side - c + 18, ["de participations", "des vendeurs chez", "leurs clients"], size=11.5, lh=1.1, fill=INK)
+# l'étiquette commence au-dessus du carré orange, sur le bleu pâle, pour finir avant le bord bas du cadre bleu
+s.text(SX + c + 8, SY + side - c - 4, f"{fr(N['aller_retour_bn'], 0)} Md$", size=13, weight=700, fill=INK)
+s.lines(SX + c + 8, SY + side - c + 10, ["de participations", "des vendeurs chez", "leurs clients"], size=11.5, lh=1.1, fill=INK)
 
 # la part, en grand, à droite du carré
 TX = SX + side + 18
@@ -145,5 +148,5 @@ s.lines(X0 + 14, Y1 + 94,
 
 s.footer([(f"Sources : relevé de {fr(N['flux'], 0)} flux, dont {fr(N['flux_en_cours'], 0)} en cours, entre {fr(N['entreprises'], 0)} entreprises au {ETUDE}, publié avec son code sur GitHub "
           "(does-ai-money-go-round-in-circles) ;"),
-          "Reuters et OpenAI pour le circuit. Épaisseur des flèches proportionnelle au montant. ≈ : estimation à partir de montants publiés."])
+          "Reuters et OpenAI pour le triangle. Épaisseur des flèches proportionnelle au montant. ≈ : estimation à partir de montants publiés."])
 s.save(sys.argv[1])

@@ -77,7 +77,7 @@ s = SVG(W, H, "La même chute en Bourse, deux suites différentes",
         f"{mois_long(_bc['debut'])} au creux de {mois_long(_bc['fin'])}. L'indice perd presque autant dans les deux "
         "cas ; la production, l'emploi et le chômage se dégradent bien plus après 2007.")
 s.header("Figure 7", "La même chute en Bourse, deux suites différentes en zone euro",
-         "Bulle Internet (financée d'abord par des actions, malgré l'endettement des télécoms) et crise de 2008 (portée par le crédit) : "
+         "Bulle Internet et crise de 2008 (portée par le crédit) : "
          "même indice, mêmes définitions, mêmes fenêtres")
 
 X1, X2, BW = 400, 830, 340
