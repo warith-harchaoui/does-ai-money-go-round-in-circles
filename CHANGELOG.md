@@ -142,9 +142,9 @@ money, <!-- n:debt_instruments -->413<!-- /n --> rows of debt.
   duplicates prove distinct. Each row now says how it differs from its sibling.
 - **1 January 2027, public pledges.** The European Union's InvestAI pledge enters for its public share, €50 billion
   (S407). The €150 billion announced by private investors at the same moment stays out. Japan's $550 billion pledge
-  to the United States (S057) keeps its row. Its note now names the loans the Japanese public bank JBIC has signed
-  under it, up to $1,976 million and $739 million, about $8.1 billion with the private banks. The paper's maps no longer
-  add S061, a tranche of S057, to the whole pledge.
+  to the United States (S057) keeps its row. Its note now names the loans signed under it by the Japanese public bank
+  JBIC and private banks, at most $14.9 billion by 18 December 2026. The paper's maps no longer add S061, a tranche of
+  S057, to the whole pledge.
 
 ### Measures
 
